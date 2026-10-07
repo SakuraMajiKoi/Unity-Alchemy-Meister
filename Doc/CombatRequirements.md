@@ -1,0 +1,2297 @@
+# Combat requirements and staged recovery plan
+
+### Current C3 full cold raw producer join326 — 2026-10-08
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Fresh capture aligns all15,897 pinned300 instruction boundaries, then joins17,482 numeric raw operations chronologically with source/font/text/explicit targets. Earlier299 fixture covered10,563 only: omitted4 resets1F6,3,153 erases1F7,1,483 color203,67 copies21D,230 color202,1,970 active-source215 queries and12 timed-atlas239 commands. Earlier390-record cold result is a narrower fixture, not full saved-prefix record ownership. Full unaged replay leaves279 records/51,615 words, SHA72D41DEB652FCFC5606CE2E74413B36199FC14839FC5BA3397DB9BCA61E22701. Two fresh processes156,905 checks each; complete words equal separate full canonical VM dispatch; exact narrower subset still independently matches pinned299 command packet.
+
+Queries write an isolated synthetic scratch global, not original game destinations. Captured resolved operands establish reached numeric setter scope; this is not complete game control-flow/state reconstruction. Finite start timestamps remain0 because20C manager passes do not run. Source masks/unknown718/7,547 commands,345 text draws,144 selections/72 clears,294 separate allocations and zero active upload/grid/RNG changes remain unchanged325. Initial narrower-count failures retained. No Assets/GPU/shipping changes. Evidence:Tools/Artifacts/CombatC3Animated/NativeJoinedRaw326Acceptance.json.
+
+Next: reconstruct authentic20C manager/queue/configured-view/window/native-clock chronology and lazy finite starts, then startup718/versioned producer/allocation-cursor save/live factory and corrected12-phase video/state/RNG/replay/save/input/audio/60FPS. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return; existing build only. Urgent postcombat queue unchanged.
+
+
+### Historical C3 joined explicit targets325 and startup audit324 — 2026-10-08
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+All144 witnessed20D selections and72 native20E color/depth clears now execute on same canonical source/target/device owners alongside323 source/font/text replay. Shared1024x576 D16 depth and actual owned backbuffer prepared cold. Two fresh processes verify10,354,688 full-clear RGBA pixels, exact alias content-version/full-knownness publication and target format. All294 distinct allocations,345 text draws, prior written-channel masks/commands/unknown718 list remain unchanged; zero active upload/grid or RNG change. Every clear immediately follows an explicit target selection without an omitted20C. Actual20C queue/view/record/window/clock draws remain unexecuted here; no rendered gameplay acceptance claimed. Failed missing-depth/ordinary-only diagnostic-read attempts retained; final uses correct defined render-target readback. No Assets/GPU/shipping changes.
+
+324 independent structural decoder checks all505 SYSTEM4 and496 patched TITLE instructions against effective byte identities and matching Readable listings (5,398 checks each fresh process). Correct TITLE reference is ENG_Patched/patch/TITLE.bin; other TITLE variants differ. Native70 five-operand reader independently checked from current Kamidori handler; structural catalog decoding does not enable runtime opcode semantics. Neither script contains opcode9. Static23D/1FA presence remains branch-dependent and cannot initialize source718 unconditionally. Evidence:Tools/Artifacts/CombatC3Animated/NativeJoinedTargets325Acceptance.json.
+
+Next: join witnessed cold raw-record commands with source/font/target producers in chronological replay, then recover authentic manager-clock/startup718, versioned producer/save/live factory and corrected12-phase video/state/RNG/replay/save/input/audio/60FPS. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return; existing build only. Urgent postcombat queue unchanged.
+
+
+### Historical C3 joined source/font/text replay323 — 2026-10-08
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Same canonical source/font/text owners replay7,547 source commands,1,049 font callbacks,206 native1A4 layout writes and345 direct draws using294 distinct cold allocations. Two fresh processes pass4,922 text checks and799,186,448 complete allocation-byte comparisons against independent CPU glyph/cache replay; prior322 written-channel masks/commands and ten unknown718 queries unchanged.844 GDI calls during cold preparation only; zero active upload/grid or RNG changes. Original strings/imagery remain internal; reports expose numeric counts only.
+
+Before/after instruction counters differ by one and reset across restored execution phases; supplementary layout replay follows captured chronological draw ordinal instead. Correct native layout opcode is1A4, not79. Initial failed pairing/layout runs retained. Explicit MS Mincho/zero face-tail/proportional1/blank-extent1 root remains a fixture; this does not close authentic startup/catalog/default heap bytes or native12-phase/gameplay60FPS gates. No Assets/GPU/shipping changes this step. Evidence:Tools/Artifacts/CombatC3Animated/NativeJoinedText323Acceptance.json.
+
+Next: native startup/source718 and authentic manager-clock history, then versioned producer/allocation-cursor save/live factory and corrected12-phase video/state/RNG/replay/save/input/audio/60FPS. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return; existing build only. Urgent postcombat queue unchanged.
+
+
+### Historical C3 fresh native allocation history322 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Native recreations now have explicit one-shot FIFO pools: distinct cold-created physical textures per witnessed creation, exact current geometry/token binding, no reusable fallback on exhaustion. No clear or guessed pixel baseline. All294 ordinary/kind1/kind2 creations consume their own allocation in full7,547-command writer replay; two fresh processes2,901,281 checks/2,880,000 known channels, masks/commands unchanged315, zero active upload/grid. Ten initial718 queries still unresolved. Ordinary fixture proves separate payloads, previous writes cannot contaminate next allocation, retirement/exhaustion guards; .NET/Unity1,775 checks/442 pixels each.
+
+321 cold preparation also passes two fresh captures:345 actual direct draws (289 text/56 numeric),690 pinned hash/metadata checks,4 raw/query profiles,72 glyph packets/8,240 bitmap bytes,2 extents/1 ellipse. Excluded1,021 sprite-digit events carrying stale LastDrawCommand. Unknown original strings/bitmaps remain internal; hash/count-only artifacts. Joined active text/cache/native startup not yet proved.
+
+Full .NET initial second process failed existing final direct-text budget composite check; original failure retained without exact timing telemetry. Added failure-only count/timing journal, strict threshold unchanged. Two fresh full reruns and fresh Unity PASS, direct-text maxima6.4116/1.2189/3.1831ms; complete source/font/movie/raw/save/frame regressions pass. This is scoped synthetic timing, not gameplay60FPS acceptance. Protected originals/checkpoints/shipping/GPU unchanged. Evidence:Tools/Artifacts/CombatC3Animated/NativeOccurrences322Acceptance.json.
+
+Next: join source/font/direct-text/cache replay using exact occurrence pools; recover native startup/initial718/clock, versioned allocation cursors/producer save/live factory, then corrected12-phase video/state/RNG/replay/save/input/audio/60FPS. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return; existing build only. Urgent postcombat queue unchanged.
+
+
+### Historical C3 reached font replay and partial texture sampling320 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+319 compiles all1,049 witnessed font callbacks into sealed graphs, then replays same VM/source/shared reference ownership with zero active GDI. Two explicit Gothic/Mincho fixture roots preserve differing exact family histories (3 versus5); roots/catalog filters/scales/zero face tail are explicit fixtures, not complete native startup adoption. Each profile22,030 checks, final16/weight0, family/history/epoch/RNG preserved.
+
+Reached text/gauge textures remain partially written. Native sprite sampling has no whole-content initialization predicate; removed that extra RenderSpriteVertices guard while retaining exact source/target token ownership and held-write rejection. Actual allocation bytes are sampled without clear/seed or content-version/knownness changes; full read/save guards remain explicit. Agent test PASS two fresh .NET/fresh Unity96 before-/after-glyph complete range comparisons,1,179,744 assertions/294,912 pixels each, against separately uploaded CPU expected bytes seeded from inactive actual allocation snapshots. Existing317 glyph counts unchanged; full source/font/movie/raw/save/frame suites PASS. No preparation during actual draws. GPU unchanged313; pinned backend reused. Protected originals/checkpoints/shipping unchanged. Evidence:Tools/Artifacts/CombatC3Animated/NativeFreshSampling320Acceptance.json. No native video/gameplay60FPS acceptance claimed.
+
+Next: bind actual reached direct text/glyph/cache recipes and private source history in same producer; native startup/initial718/clock/versioned producer save/live factory and corrected12-phase video/state/RNG/replay/save/input/audio/60FPS remain. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return; existing build only. Urgent postcombat queue unchanged.
+
+
+### Historical C3 native startup numeric configuration318 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Unqualified S4IC settings are real per-game overrides: ScreenX1024/ScreenY576, CreateObject2, AutoFreeTex3, EnableAntiFont1, UseProportionalFont1, BlankExtentMode1. Native473780 importer maps CreateObject/AutoFreeTex/EnableAntiFont to typed set keys; earlier qualified catalog misses were not defaults. Native588D0 initializes548/35584/313BC/313D0/35598/355E8 to0 and scales to1. Immutable copied SYS4REG has32-bit texture/AA1/level0/knownMS Mincho, but does not prove current port preferences.
+
+Agent test: PASS two fresh numeric/configuration/reconstructed-prefix audits, identical reports,142371 inputs/RNG2888055511; strict native instruction and protected hash checks. Native47B6B0 writes718=-1 even for absent source unless B638 locked; configured reset/load release paths are enabled. Reconstructed saved prefix witnesses no opcode9 before first216@SC0000:8400C, so initial718 is not yet recovered. Full SYSTEM4 parser remains unsupported at70@70; failure retained. No native reset injected, heap bytes inferred or installed AppData/registry/settings accessed. Evidence:Tools/Artifacts/CombatC3Animated/NativeStartupNumeric318Acceptance.json.
+
+Next: joined reached font/text producer with explicit native startup profile, recover source-query startup ownership, then native-clock/versioned producer save/live factory and corrected12-phase video/state/RNG/replay/save/input/audio/60FPS. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return; existing build only. Urgent postcombat queue unchanged.
+
+
+### Historical C3 native fresh glyph destination317 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Reached direct-text sources71/42/140 are created without a witnessed whole-surface fill. Glyph writer incorrectly required fully defined destination despite native blend reading actual allocation bytes only within clipped footprint. Removed that precondition; private current ownership/B610 locking and exact native mono/gray4/gray8 kernels remain. Partial glyphs publish one content version at unlock, preserve outside bytes and leave PixelsDefined false; full-content reads remain gated. No clear, seed or guessed initial pixels.
+
+Agent test: PASS two fresh host .NET/fresh Unity48 actual1F8/B610 cases,42,722 assertions/10,608 pixels each. Independent accepted CPU kernel verifies overlap/clipping/RGBA/alpha and untouched allocation bytes across all three formats; no active upload/grid preparation, RNG unchanged, stale ownership rejected. Complete source/font/movie/raw/save/frame suites PASS. GPU unchanged313; pinned6,356,992-pixel backend regression reused. Protected originals/checkpoints/shipping unchanged. Evidence:Tools/Artifacts/CombatC3Animated/NativeFreshGlyph317Acceptance.json. No native video/gameplay60FPS acceptance claimed.
+
+Next: native configuration/font startup and reached font/text history, initial718 ownership, native-clock/versioned producer save/live factory and corrected12-phase video/state/RNG/replay/save/input/audio/60FPS. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return; existing build only. Urgent postcombat queue unchanged.
+
+
+### Historical C3 initial resource hint sensitivity316 — 2026-10-07
+
+Next planned implementation317: remove the nonnative whole-destination-defined restriction from exact glyph writes into fresh private sources. Preserve current allocation bytes, native mono/gray blend/clipping, B610 ownership, one content publication and undefined-content metadata. Test against independently accepted CPU glyph kernel plus real physical allocation snapshots; retain full-read/save guards and all existing frame/state/save/RNG gates. No invented clear or presentation replacement.
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Two fresh processes each replay six reconstructed saved-prefix profiles: existing baseline and substituted0/−1/INT_MIN/INT_MAX/42 only at ten initially unowned216 queries. All profiles produce identical7,206 source-write commands and final global integer/float/string/source/font hashes,142371 inputs/RNG2888055511. Internal string processing remains hash-only; no media shown. This proves selected cache-miss hints have no observed effect at this boundary, not native initial values or arbitrary/colliding-hint behavior. Native718 stays unknown; no production fallback installed.
+
+Agent test: PASS twelve reconstructed profiles, exact source hash0ADE2FC20656704DFC80337441386C83E1BCEBDE27E416E50C9110689CB4BC47/state hash373767F71D84E8531A92A42D48D274BEA20AA6CAF566DBAEC30F3868DE1B95B1. Protected originals/checkpoints/shipping/GPU unchanged. Evidence:Tools/Artifacts/CombatC3Animated/NativeInitialResourceSensitivity316Acceptance.json. Readable SC0000/READICON/DRAWCH/DRAWCHP show these queries feed resource equality cache guards; effective/native authorities still required for startup ownership. No native video/gameplay60FPS acceptance claimed.
+
+Next: explicit native configuration/font startup and initial resource-query ownership, then joined font/native-clock/versioned producer save/live factory and corrected12-phase video/state/RNG/replay/save/input/audio/60FPS. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return; existing build only. Urgent postcombat queue unchanged.
+
+
+### Historical C3 reached source writer history315 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Same canonical source/loader/creator/writer/target owners now replay every witnessed source operation:294 creates,144 image loads,140 retires,3,334 fills,3,294 copies,157 dimension queries and184 resource queries (7,547 visited). Independent CPU known-channel masks verify every written fill/copy footprint, including partially initialized66/67/68; unknown initial allocation bytes never adopted. Real native32-bit textures prepared once from312/313 recipes and captured owned-device464 capability; replay adds no texture upload or child-grid preparation. Font/text and manager operations are separate and not synthesized.
+
+Agent test: PASS two fresh host processes2,901,280 assertions/2,880,000 exact written channels each, identical reports; no replay upload/grid/RNG mutation. Ten initial718 queries remain unresolved:slots4/5/6/69/143/152/153/154/155/501. Those queries recorded without supplying values or writing VM destinations. Native42B010 reads718 directly; engine48F110 malloc→413E50 and existing constructor exports do not prove a default. AutoFreeTex-dependent release paths identified but activation not inferred. Initial fail-fast replay evidence retained. Thus this closes witnessed writer replay, not complete native source bootstrap/prefix.
+
+Read-only Ghidra launcher now uses workspace-owned APPDATA/JVM user.home and rejects launcher errors; owned exports verify all new native evidence. Protected originals/checkpoints/shipping/GPU unchanged. Evidence:Tools/Artifacts/CombatC3Animated/NativeSourceWriterHistory315Acceptance.json. No native video/gameplay60FPS acceptance claimed.
+
+Next: explicit native configuration/font startup and initial resource-query ownership, then joined font/native-clock/versioned producer save/live factory and corrected12-phase video/state/RNG/replay/save/input/audio/60FPS. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return; existing build only. Urgent postcombat queue unchanged.
+
+
+### Historical C3 native fresh partial destination copy314 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Reached history creates gauge textures66/67/68 then fills/copies small fragments, without full initial fill. Existing207 copier incorrectly required a fully defined destination even though native4975D8 writes only clipped rectangle and leaves all outside bytes untouched. Removed that destination precondition; source read still requires defined input, successful copy publishes one content version, and only complete copy marks full destination defined. Diagnostic inactive allocation snapshots verify preservation without declaring unknown initial bytes initialized or saving them. No implicit clear or manufactured blank pixels.
+
+Agent test: PASS two fresh host .NET/fresh Unity16 actual1F9/1F8/207 cases,14,195 assertions/3,536 pixels each. Partial writes match input RGBA and preserve every untouched allocation byte; ordinary full read rejects until complete copy; immutable input/RNG unchanged and no active upload/grid preparation. Existing full source-copy/render/bootstrap/font/movie/raw/save/frame regressions PASS. GPU unchanged from313; pinned6,356,992-pixel backend regression reused. Protected originals/checkpoints/shipping unchanged. Evidence:Tools/Artifacts/CombatC3Animated/NativeFreshPartial314Acceptance.json.
+
+Next: complete reached source history, recover initial queried718 metadata ownership, then joined font/clock/save/live factory and corrected12-phase video/state/RNG/replay/save/input/audio/60FPS. Prototype source replay correctly rejects first unowned718 query at slot5/SC0000:8400C; no legacy default adopted. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return; existing build only. Urgent postcombat queue unchanged.
+
+
+### Historical C3 reached physical image cache313 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+All51 witnessed image/key/mode recipes now pass real owned D3D9 upload and internal logical RGBA readback:18,201,324 pixels,171 children (40 ordinary plus131 divided). Existing preparer receives explicit32-bit profile and witnessed128 division; unsupported device padding still rejects. Diagnostic source readback now validates full retained child grid before read-only locks and gathers row-major logical pixels; draw path unchanged. Canonical loader fixture binds/replaces51 variants in owned slot900, verifies metrics/kind/resource718/key71C/created728/current payload and retired epochs, then rejects retired access. Native load has zero additional texture upload or child-grid preparation.
+
+Agent test: PASS two fresh host processes72,805,758 checks/18,201,324 exact pixels each; identical reports. Complete backend6,356,992-pixel rendering regression PASS,max9.274ms; fresh Unity full physical/source/font/movie/raw/save/frame suites PASS. No original image/text/audio viewed. Protected originals/checkpoints/shipping unchanged; development DLLFE118FC54F0955F3323FACDE4DC6FF27A7DD753F8D85C9BA5090737BFFC76D27. Evidence:Tools/Artifacts/CombatC3Animated/NativeReachedCache313Acceptance.json. Setup/readback work is not representative gameplay60FPS acceptance.
+
+Next: replay reached private source and font history in same canonical producer; native-clock/versioned save/live factory and corrected12-phase video/state/RNG/replay/save/input/audio/60FPS remain. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return; existing build only. Urgent postcombat queue unchanged.
+
+
+### Historical C3 reached image recipes/division312 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+All144 witnessed image loads now have51 immutable effective-VFS image/key/mode recipes,18,201,324 logical32-bit pixels and11 created variants. Two fresh numeric replays prove complete image-load order against pinned300, saved142371 inputs/RNG2888055511 and one authored248@SYSTEM4:814 setting division128 from initial256. Eleven divided recipes require131 native logical children. Static422910 proves setter writes global5B552C;433670 allocates row-major ordinary children with final-edge remainders;4321D0 uses same global for keyed upload. Existing Readable SYSTEM4 reference agrees. No texture edge inferred from final legacy state.
+
+Agent test: PASS two fresh CPU processes, identical recipe hash872A215BB29B00B3F948241762425FC75C1E55D45FC1AF1900E3ADF94DF8ECE5, all51 formats supported. Original pixels decoded/hash-checked internally only; no media viewed. Protected original/checkpoint/shipping/GPU hashes unchanged. Evidence:Tools/Artifacts/CombatC3Animated/NativeSourcePreparation312Acceptance.json. Native32-bit profile remains explicit; absent SYS4INI catalog values do not establish configuration defaults. No physical/native-video/performance acceptance claimed.
+
+Next: bind these witnessed recipes to physical canonical cache, replay private source/font history, then native-clock/versioned save/live factory and corrected12-phase video/state/RNG/replay/save/input/audio/60FPS. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return; existing build only. Urgent postcombat queue unchanged.
+
+
+### Historical C3 cached ordinary read-only copy311 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Pinned300 numeric history contains3,294 source copies: ordinary64→67(3,078),64→68(216). Fill destinations3/66 and direct-text destinations71/42/140 are ordinary. No kind1/2/3 copy is witnessed in that inventory; unobserved writers and future scopes remain separate. Previous copier incorrectly required a private mutable writer for input, rejecting immutable loaded images. Copy now validates current same-table physical input epoch without write permission; destination still requires exact private writer. One-child ordinary cached images accepted; divided/render-target input remains rejected. Source pixels/version stay unchanged and stale/retired epoch rejects before physical copy.
+
+Agent test: PASS two fresh host .NET/fresh Unity891 checks/221 exact source pixels and complete rendered comparison each, actual1F9 cached ordinary load→actual207 private copy. Hidden RGB/alpha, immutable source/version, retired epoch and RNG preservation verified.128 warm copy/full-frame samples zero allocation/upload/grid and within16.67ms; scoped workload only. Existing full bootstrap/physical/font/movie/raw/save/frame suites PASS. Initial Unity compile failure retained: test-only modern SHA256 APIs replaced with compatible calls. GPU unchanged from309, pinned6,356,992-pixel regression reused. Protected hashes unchanged. Evidence:Tools/Artifacts/CombatC3Animated/NativeReadonlyCopy311Acceptance.json and NativeReadonlyCopy311Dependencies.json.
+
+Next: replay reached source/private pixel and font preparation history through same canonical producer, then native-clock/versioned save/live factory and corrected12-phase video/state/RNG/replay/save/input/audio/60FPS. Native resource bootstrap remains partial; no legacy elapsed state transplant. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return; existing build only. Urgent postcombat queue unchanged.
+
+
+### Historical C3 shared native scratch/window bootstrap310 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Native481D70 resource branch now shares exact source table, copied-record host, physical raster, target owner and creator. Cold preparation requires absent36/37/38 and rejects foreign owners. Initialization creates36 then37 with native shader-derived kind/logical dimensions, publishes B6C8/B6CC1, optionally creates38 with window dimensions/kind2, selects/clears38/restores actual backbuffer, then publishes B6D0=1. Canonical created/resource metadata and retained source epochs follow existing creator. Scratch textures remain undefined; only window38 gains defined clear contents. Cold stage cannot overwrite retained epochs. Sprite/material/light and reset remain separate owners; resource branch is not full startup acceptance.
+
+Agent test: PASS two fresh host .NET/fresh Unity across all three shader levels,9,437,210 assertions/2,359,296 exact full-size publication pixels per level/run. Kind/geometry/created728/resource718/startup flags, undefined scratch versus cleared window, selected backbuffer and repeated cold-stage rejection verified.128 complete warm publications per level zero allocation/upload/grid and within16.67ms; explicit scoped workload. Existing309/308/307/306/305/304/full font/movie/raw/save/frame suites PASS. GPU unchanged from309; accepted6,356,992-pixel backend regression reused by pinned hash. Protected hashes unchanged. Evidence:Tools/Artifacts/CombatC3Animated/NativeScratchBootstrap310Acceptance.json. No native video or representative gameplay60FPS acceptance claimed.
+
+Next: reached private source/divided/font/native-clock history, versioned producer save/live factory and corrected12-phase video/state/RNG/replay/save/input/audio/60FPS. Static reset77890/lost-owner4789B0/restored-owner4832B0 recovered for later device lifecycle; reset stays unsupported, no guessed success. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return; existing build only. Urgent postcombat queue unchanged.
+
+
+### Historical C3 native device parameters/full-size publication309 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Recovered477C20 now produces explicit backbuffer parameters from existing canonical window initialization: logical versus window versus adapter branch order, adapter format, count1/no MSAA, windowed COPY3 versus fullscreen DISCARD1, automatic D16/Flags1, requested interval0..4→IMMEDIATE/ONE/TWO/THREE/FOUR. Unknown interval requires retained448. Native476E80 auto policy is HAL then REF, each hardware→software→mixed; explicit software2 mapping verified. Managed host additionally preserves caller FPU while recovered PC24 math remains explicit. Actual adapter0 snapshot and swap-chain parameter query stay inactive setup work. Physical host accepts owned hidden windowed contexts; fullscreen/reset remains separate, never alters desktop or installed preferences.
+
+Agent test: PASS two fresh host .NET/fresh Unity9,437,473 assertions/2,359,296 color-clear/COPY-retention pixels each,90 numeric profiles/two actual HW/SW contexts. Actual swap-chain words, 1024×576 retained backbuffer, automatic-depth ownership and active-query rejection verified. Full-size range/source38/window publication with actual captured464 also PASS9,437,200 checks/2,359,296 exact pixels each;128 warm complete publications zero allocation/upload/grid,Unity max0.3139ms. Hidden diagnostic client window means this is scoped full-size raster work, not representative gameplay/scanout acceptance. Existing physical/font/movie/raw/save/frame suites PASS. Backend6,356,992 exact pixels PASS,max8.8636ms. Protected hashes unchanged; development DLLE4A494DEAE9173BB6EE8A544AC368CF9387FA225D482B81F305D6BF7908EA831. Evidence:Tools/Artifacts/CombatC3Animated/NativeDeviceParameters309Acceptance.json.
+
+Next: actual shared scratch/window/source bootstrap and reached source/divided/font/native-clock history, versioned producer save/live factory and corrected12-phase video/state/RNG/replay/save/input/audio/60FPS. Installed configuration remains untouched; settings require explicit owned snapshot. Still-bound recreate/reset remains gate. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return; existing build only. Urgent postcombat queue unchanged.
+
+
+### Historical C3 direct native window publication308 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Recovered483390 selects actual backbuffer, clears color/depth, begins shared scene, directly draws current source38 rectangle(0,0,470,474) through481FD0/47DAC0 and ends. Native outer0/mode1/backbuffer overrides blend to ONE/ZERO; prepared selector2 represents that override only, not arbitrary native blend2/3. Current source epoch/geometry and same target/raster/record owner required. Native copied-record4864E0 clears B58C before return: window publication starts from identity/outer/window matrices, never inherits last record/view transform. No invented retained draw record.
+
+Agent test: PASS two fresh host .NET/fresh Unity16,400 assertions/4,096 exact pixels/four independent comparisons each. Full range redirects38, draws, publishes actual backbuffer and Presents; nonopaque alpha copy, scaling/translation, cropped/empty source bounds and nonzero preceding record matrix verified.128 complete warm frames zero allocation/upload/grid; Unity max0.3883ms, scoped synthetic workload only. Full prior physical/font/movie/raw/save/frame suites PASS. Updated backend6,356,992 exact pixels PASS,max8.1101ms. Original/checkpoint/shipping hashes unchanged; development DLL7AA324E7D410E58110A89BE0D064E08D0D41CA901B341DB08DDCEB20FE8B81EC. Evidence:Tools/Artifacts/CombatC3Animated/NativeWindowPublication308Acceptance.json. No native12-phase video or representative gameplay60FPS acceptance claimed.
+
+Next: join recovered native window initialization and actual device/backbuffer parameters, then reached source/divided/font/native-clock bootstrap, producer save/live factory and corrected12-phase video/state/RNG/replay/save/input/audio/60FPS. Geometry/capability in308 are explicit fixtures, not original settings. Still-bound recreate/reset remains gate. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return; existing build only. Urgent postcombat queue unchanged.
+
+
+### Historical C3 actual backbuffer/Present ownership307 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Prepared backbuffer now retains actual GetBackBuffer0 COM surface/description/readback; it is not a source texture or replacement render target. Native selection re-queries current device backbuffer and rejects changed surface identity before binding. Canonical target owner reports-1 only while actual surface remains selected; alias targets still validate current source epoch. Actual20D unsigned backbuffer operands, mode1 actual20E window38 clear/restore/backbuffer clear and full20C render/Present share this owner. Texture sampling/replacement of backbuffer rejects before destination/selection mutation. Diagnostic pixels captured before discard Present.
+
+Native478160/477A00 recovered: active458==1 or ended460==0 skips physical Present; only literal S_OK succeeds. Non-device-lost results use explicit failure callback, including positive nonzero HRESULT. Device-lost88760868 calls recovered reset owner, nonzero reset result aborts; zero retries at most10 times. Ended460 retained after success. Actual device-reset implementation remains unsupported and throws if reached; no guessed recovery or silent retry policy.
+
+Agent test: PASS two fresh host .NET/fresh Unity10,267 checks/4,096 window-clear/before-discard pixels and2 actual Presents each. Native scene guards, success/positive failure/lost retry order/10-attempt bound/reset abort and unchanged RNG/legacy publication tested. Existing306 profiles/305 canonical queue/304 target routing/302-303 source epochs plus full font/movie/raw/save/frame suites PASS. Updated backend6,356,992 exact pixels PASS,max8.2812ms. Original/checkpoint/shipping hashes unchanged; development DLL977D78CF181AA2D430828A6CEE7BFED34545AC63718A2F6A75B9731516880A7A. Evidence:Tools/Artifacts/CombatC3Animated/NativeBackbuffer307Acceptance.json. No production native video/gameplay60FPS acceptance claimed.
+
+Next: recovered483390 direct source38 window publication, native window ONE/ZERO override and matrix/geometry ownership, then complete source/divided/font/native-clock bootstrap, producer save/live factory and corrected12-phase video/state/RNG/replay/save/input/audio/60FPS. Current physical backbuffer belongs to explicit owned diagnostic context; original geometry not inferred from it. Still-bound recreate/reset remains gate. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return; existing build only. Urgent postcombat queue unchanged.
+
+
+### Historical C3 native scratch/window/device profile306 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Static481D70/481C60 prove scratch36/37 use logical device44C/450 dimensions and kind2 below shader level2, kind1 at level2. Mode1 creates window38 from independent470/474 dimensions, kind2, selects/clears it then selects backbuffer. Requested shader0..2 overrides caps; other signed requests select native unsigned PixelShaderVersion thresholdsFFFF0100/FFFF0200. Native477C20 computes464 by CheckDeviceFormat(adapter0,device454,adapterFormat41C,usage0,TEXTURE3,X8R8G8B8=22), accepting all nonnegative HRESULTs. Existing default kind/capability guesses are forbidden.
+
+Owned setup API now captures actual device shader/type and exact supplied adapter-format capability result; no active-frame device query permitted. Display-format query is explicit owned-device fact, not inferred original configuration. Native bootstrap value plan retains requested policy and separate logical/window geometry. Nine physical scratch/window profiles follow this captured capability and clear sampling alpha correctly. This does not install full native initialization or window/backbuffer publication.
+
+Agent test: PASS two fresh host .NET/fresh Unity87,762 assertions/21,888 clear pixels each; shader threshold/override/mode/geometry/SETNS boundaries, repeat actual query and active-frame rejection. Existing canonical queue18 frames/147,456 pixels/128 zero-allocation warm frames plus full302/303/304/font/movie/raw/save/frame suites PASS. Updated backend6,356,992 exact pixels PASS,max8.2397ms. Original/checkpoint/shipping hashes unchanged; development DLL111EA5389EFD03E66C9434687C85008560A9DE099BB2DDD1C1942B2EC9DD6219. Evidence:Tools/Artifacts/CombatC3Animated/NativeTargetBootstrap306Acceptance.json. No representative gameplay60FPS or native video acceptance claimed.
+
+Next: actual backbuffer/window38 selected-target ownership and recovered483390 publication/477A00 Present, then complete native source/divided/font/clock bootstrap, producer save/live factory and corrected12-phase video/state/RNG/replay/save/input/audio/60FPS. Still-bound recreation/reset remains separate gate. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return; existing build only. Urgent postcombat queue unchanged.
+
+
+### Historical C3 canonical queue/full-frame ownership305 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Type0 queue worker now optionally traverses same canonical raw registry as full range. Signed underlay/range order, inactive range lookup and post-draw10000 suppression follow recovered48959C..489B1D; full range clears every stored suppression word. Queue physical targets validate current canonical source/target token and use same native selector/color-depth clear as actual20D/20E. Range/worker/queue/manager/physical target owners must match. Queued copied draw receives range-derived view flag; ordinary manager draw still forwards0. Legacy path remains accepted reference. Native source36/37/38 bootstrap/window/backbuffer/capability remain required; synthetic fixture does not establish authored initialization.
+
+Agent test: PASS two fresh host .NET/fresh Unity18 full frames across3 shader levels/6 clocks,590,017 checks/147,456 pixels each against independent accepted legacy worker/direct physical draws. Signed keys, suppressed underlays, inactive range record, nonzero configured-view translation, queue target restoration and complete scene/manager/suppression tail verified. Foreign raw registry and same-size wrong canonical target reject before device mutation.128 warm complete queue/full-range frames zero allocation/upload/grid; Unity max1.0941ms, scoped workload only. Existing full302/303/304/source/font/movie/raw/save/frame suites PASS. Original/checkpoint/shipping/GPU hashes unchanged. Evidence:Tools/Artifacts/CombatC3Animated/NativeCanonicalQueue305Acceptance.json.
+
+Next: recover native internal scratch36/37/window38 creation and backbuffer/window selected-target ownership, then required reached source/divided/font/native-clock bootstrap, producer save/live factory and corrected12-phase video/state/RNG/replay/save/input/audio/60FPS. Retained bound recreation and capability remain separate gates. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return; existing build only. Urgent postcombat queue unchanged.
+
+
+### Historical C3 actual selected-target VM/projection304 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Native selection now issues SetRenderTarget alone; actual GetViewport during inactive preparation confirms its reset to each destination. Existing230 exact single24/half-pixel projection is cached per physical target/token. Dynamic sprite begin/draw retains same selected destination and rejects target switch inside active batch. Fixed-destination path remains unchanged. Actual canonical1F8/20B/1FB/20D/20E/full20C sequence shares current source geometry, sampled GPU texture and selected destination; native clear defines contents, full present draws correct source rectangle/destination pixels, atomic present retains raw native clock and unheld present samples once. Explicit fixture has empty queue and disabled outer matrix; window/backbuffer/queued transitions are not substituted.
+
+Agent test: PASS two fresh host .NET/fresh Unity3 selected destinations/6 actual full frames,3,194,919 checks/1,277,952 pixels each; dynamic versus accepted fixed sprite2,555,967 checks/638,976 pixels.4,096 warm select/clear/draw publications zero allocation/upload, within16.67ms; scoped cost only. Existing302/303 source-target/depth/epoch and full font/movie/raw/save/frame suites PASS. Updated backend6,356,992 exact pixels PASS,max8.5489ms. Fixture origin/Manager-clock failures retained and corrected without runtime timing change. Original/checkpoint/shipping hashes unchanged. Evidence:Tools/Artifacts/CombatC3Animated/NativeSelectedTarget304Acceptance.json.
+
+Next: canonical raw-record queue traversal/suppression and shared selected-target ownership, then backbuffer/window, required source/divided/font/native-clock bootstrap, producer save/live factory and corrected12-phase video/state/RNG/replay/save/input/audio/60FPS. Queue worker currently traverses legacy records; canonical raw range alone does not close queued draw ownership. Still-bound recreation/capability remain separate gates. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return; existing build only. Urgent postcombat queue unchanged.
+
+
+### Historical C3 canonical created-target source epochs303 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Actual1F8/1FA now bind explicitly prepared32-bit kind1/2 source geometry/epoch to same sampled GPU texture and target. Target producer validates same source table, physical payload, current geometry, kind/dimensions and target token. Fresh creation resets logical contents to undefined without clear/upload; native direct target clear defines them. Source retirement removes draw binding, while device retains bound surface until rebind; stale source epochs cannot select it. Selection metadata becomes unknown after external physical rebind, and clear then rejects before mutation. Recreating still-bound target remains explicit unsupported separate-lease gate; recycled allocation cannot silently reset preceding bound texture.
+
+Agent test: PASS two fresh .NET/fresh Unity3 profiles/6 actual create-retire cycles,393,280 assertions/98,304 clear pixels each, zero active upload/grid and unchanged RNG. Existing3029-profile physical/source-target/depth tests and full font/movie/raw/save/frame suites PASS. Guard failure retained and corrected: single-texture draw preparation now accepts verified render-target aliases alongside managed ordinary textures, preserving division/ownership checks. Fixture slot80 collision preserved existing movie ownership; new fixtures require initially absent880..882. Protected original/checkpoint/shipping hashes unchanged. Evidence:Tools/Artifacts/CombatC3Animated/NativeCreatedTargetOwner303Acceptance.json. Direct target methods only: actual20D/20E host routing/backbuffer/window/queue/dynamic projection/save/factory/native video/full gameplay60FPS remain gates.
+
+Next: join actual20D/20E and selected-target raster/projection ownership, then canonical queued transitions/backbuffer, required source/divided/font/clock bootstrap, producer save/live factory and corrected12-phase video/state/RNG/replay/save/input/audio/60FPS. Still-bound replacement needs distinct prepared lease if authentically reached. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return; existing build only. Background graphics/Unity tests use authorized host session; urgent postcombat queue unchanged.
+
+
+### Historical C3 shared GPU target/source and D16 primitive302 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Prepared32-bit kind1/2 surface allocates one default-pool render-target texture shared by target and source COM owners, with exact level format/dimensions/usage/pool checks. Kind1 and kind2 fallback use A8; explicit supplied464 true selects X8 forkind2. Fresh contents remain undefined; actual color/depth clear defines full contents and subsequent target writes change source content version without upload. X8 normalized read alpha255 matches native texture sampling. Independent replacement of either alias half and ordinary managed LockRect reject. Shared prepared D16 depth belongs to context, is released before device, and clear issues native flags3/color0/depth1/stencil0 without implicit target selection. This is a physical primitive; canonical VM source epochs/target bindings and live capability acquisition remain open.
+
+Agent test: PASS two fresh host .NET and fresh Unity9 profiles (64x256/64x512/1024x576, kind1/2 fallback/2 opaque),23,003,221 checks/5,750,784 pixels per run;4,096 full clear/write/sample warm publications zero managed allocation/upload. Unity max0.8408ms; scoped cost only. Existing source/font/movie/raw/save/frame suites PASS. Final backend6,356,992 exact-pixel regression PASS, max10.1578ms. Initial blend expectation failure retained and corrected against accepted native blend contract. Protected original/checkpoint/shipping hashes unchanged. Evidence:Tools/Artifacts/CombatC3Animated/NativeCreatedTarget302Acceptance.json. No representative gameplay60FPS, native12-phase video or production save/factory acceptance claimed.
+
+Next: bind canonical createdkind1/2 source geometry/epoch to same target/source texture and actual20D/20E, preserving retired bound-target lifetime and rejecting unprepared replacement; then required source/divided/font/bootstrap, native clock/save/live factory and corrected12-phase native video/state/RNG/replay/save/input/audio/60FPS. Background graphics/Unity tests require host-session access; sandbox GPU/license failures are retained and explained. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return; existing build regression only. Urgent postcombat queue unchanged.
+
+
+### Historical C3 native atomic/target/present commands301 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison; host-session Unity/device regressions now pass; canonical target/depth ownership remains open.
+
+Explicit native presentation policy now routes actual1F4/1F5 through native635D8 hold/635DC nesting: outer begin samples raw DWORD time once into same graphics55DF0/55DF4 owner; nested begin/end do not sample. Outer end releases then dispatches one queued callback unless callback already active, preserving callback entry PC and caller continuation. Actual20C samples only outside atomic and invokes existing full-frame range worker even during atomic. Actual20D uses native unsigned0..999 source-slot test; other operands select backbuffer-1. Actual20E requires explicit color/depth clear owner (flags3,color0,depth1,stencil0); window mode backbuffer clears38 then restores/clears-1. Color-only prepared raster is rejected before mutation, never substituted. Legacy route remains unchanged.
+
+Agent test: PASS two fresh .NET37 command assertions/process plus coupled view/raw/cold-prefix regressions;390 records/72,150 cold words retain previous hash. Actual native movie wait/force/journal regression PASS twice after retained intermittent DirectSound topology failure and successful verified-mute diagnostic. Initial sandbox Unity/license exit198 and D3D9 CreateDevice8876086A failures retained; authorized background host-session tests resolve both without renderer/timing changes. Fresh Unity37 command assertions plus full physical/font/movie/raw/save/frame regressions PASS; two fresh host .NET full physical regressions PASS. License refresh unnecessary. New commands use explicit synthetic target host; physical canonical source/target/depth binding and full gameplay60FPS remain unaccepted. Protected original/checkpoint/shipping hashes unchanged. Evidence:Tools/Artifacts/CombatC3Animated/NativePresentationCommands301Acceptance.json.
+
+Native bootstrap research also proves targets1/2 createdkind2(1024x576), target14kind1(1024x576), target70kind1(64x256). Nativekind2 format depends on device464 capability (X8R8G8B8 versus A8R8G8B8 for32-bit); do not infer all targets are A8. Native device initializes shared automatic D16 depth. Source/target texture alias, lifetime, content validity, capability, default-depth and canonical source epoch must be recovered before physical20D/20E ownership; dedicated Doc/CombatNativeTargetCommands.md records contracts.
+
+Next: canonical createdkind1/2 target/source and shared D16 ownership, then authentic source/font/clock bootstrap, producer save/live factory and corrected12-phase native video/60FPS/state/RNG/replay/save/input/audio. Sandbox environment failures resolved by background host-session execution; license refresh unnecessary. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return; this tests existing build only. Urgent postcombat graphics/window/resolution/fullscreen/movement/Control-SP-FS/load<=2s queue unchanged.
+
+
+### Historical C3 reached source/font/target bootstrap inventory300 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Two fresh reconstructed VM replays at unchanged input142,371/RNG2888055511 capture7,547 source operations,1,049 font changes,1,366 text operations and5,935 target/manager operations;31,794 numeric/hash-only events identical (inventory SHA B560E4DA99FE9EE75F95A9CDD05EAF1B222E03839022ADC542260D09FBCB6736). All20 reached script identities match effective/Readable BIN hashes. Anonymous root is proved per full opcode/operand bytes against SYSTEM4/GAMESTART, including extracted SYSTEM4 canvas bootstrap; this is not full SYSTEM4 startup recovery. Text/family contents are hashes only; unknown text/images/audio never displayed or played. Installed save/preferences untouched.
+
+Live metadata inventory identifies30 sources:18 ordinary and11 divided loaded entries plus one kind1 created render target among kind totals. Kind1 is gauge target70,64x256; shared canvas3 is ordinary kind0,1024x576. Other created live ordinary sources66/67/68(72x122) and71(1024x576) require actual writer contents. All seven cold finite and14 ambient records from299 still reference present sources; no stale-source pruning shortcut. Reached font requests use known full-width MS Gothic after initial empty legacy logical face; sizes14/16/20/22/26, weights0/700, aspect0. Final request size16/weight0/drawMode1. Headless catalog is empty; native font startup/catalog/config not inferred from it. Actual20D target selections include1/2/14/70;20E clears72 times;20C presents4,232 times;1F4/1F5 each588. Real target/source lifecycle and native init ownership remain required.
+
+Agent test: PASS identical full numeric inventory across two fresh processes; protected original/checkpoint/shipping hashes unchanged. Tools-only research addition, no production source change or new Unity/pixel/frame-budget acceptance. Evidence:Tools/Artifacts/CombatC3Animated/NativePrefixOwnership300Acceptance.json. Legacy clock/source metadata stay observations; no native boundary state transplanted.
+
+Next: recover actual20D/20E/20C and kind1 target/source ownership, joining existing native range/queue and prepared source factory, then required reached divided/private/font bootstrap and versioned producer save/live factory. Corrected12-phase native video/60FPS/state/RNG/replay/save/input/audio remain gates. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return. No optional confirmation pause. Urgent postcombat queue unchanged.
+
+### Historical C3 witnessed native record-prefix inventory299 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Pinned numeric saved-prefix observation at input142,371 now feeds10,563 witnessed resolved integer record commands through canonical VM handlers on isolated same-owner raw registry. All390 retained records/72,150 words match exactly across two fresh .NET processes and real Unity; cold binary SHA212CE3126504CE2B24A5C2E83215C8722A453FCF273277494EAE13EBD14625F3. No legacy elapsed time or settled animation state adopted. Seven finite owners0/1/2/5/6/41900/50050 and14 ambient owners retain native zero start timestamps. Surface lifecycle/font/catalog/actual draw and native clock history remain separate;390 native retained nodes versus293 legacy layers is an inventory distinction, not accepted native rendering.
+
+Agent test: PASS21,520 cold canonical VM checks/process and existing configured-view/raw-record tests; fresh Unity complete physical/font/raw/save/frame suites PASS. Original/checkpoint/shipping hashes unchanged. Test-only path/command-invocation failures retained and fixed. Physical-only .NET mode does not invoke raw prefix:299 proof uses dedicated canonical VM invocation; no claim from discarded physical299 run. Evidence:Tools/Artifacts/CombatC3Animated/NativeRecordPrefix299Acceptance.json. This is preparation inventory, not gameplay frame-budget or native boundary acceptance.
+
+Next: capture actual reached source/font/manager bootstrap history and identify which retained records require native draw/clock ownership, then versioned producer save/live factory and corrected12-phase native video/60FPS/state/RNG/replay/save/input/audio. Never settle native channels from legacy elapsed time or transplant legacy finite flags. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return. No optional confirmation pause. Urgent postcombat queue unchanged.
+
+### Historical C3 native movie-bank presence298 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Native9F6EC now belongs to retained same-VM movie bank. Successful prepared schedule sets1 at native236 tail; zero skips scan with zero local aggregates without consuming renderer readiness. Nonzero scan clears first, then marks each current slot before eligibility/Run/readiness/pending/interlock/EOF. EOF/source retirement does not retroactively clear presence; following empty scan clears it. Explicit complete same-owner bank validation rejects missing/foreign prepared lifecycles before mutation. Validation is linear and allocation-free; no inferred bank from IsPlaying or decoder readiness.
+
+Agent test: PASS two .NET/fresh Unity4 lifecycle cases/998 checks including17 presence assertions,4,096 warm complete publication/manager/render samples zero allocation/upload/grid, Unity max0.2153ms. Actual canonical VM/recreate and all physical/font/raw/save/frame regressions PASS. Fresh Unity real runtime42 frames/max1.8401ms. Actual legacy wait/forced effects/journal replay twice .NET/fresh Unity PASS (Unity106 polling-dependent checks). Protected files unchanged. Boxed dictionary enumeration and misplaced test assertion failures retained and fixed. Evidence:Tools/Artifacts/CombatC3Animated/NativeMoviePresence298Acceptance.json.
+
+Next: authentic saved-prefix record/source/font ownership inventory and versioned producer save/live factory, then corrected12-phase native video/60FPS/state/RNG/replay/save/input/audio. Other movie formats/masks/live236 reload remain separate reached-contract gates. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return. No optional confirmation pause. Urgent postcombat queue unchanged.
+
+### Historical C3 native created-source movie replacement297 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Actual1F8/236 now proven together: prepared ordinary creation leaves native contents undefined and42C0;236 retains undefined contents until a real complete RGB24 callback defines them and Run sets42C1. Repeating1F8 detaches active movie before source destruction/replacement, resets logical content validity without invented EOF clear, publishes fresh geometry/status and rejects old movie/source epochs against recycled GPU allocation. Two preprepared movie leases and existing prepared GPU allocation reused; no active upload/grid. Native695B0 does not call stop/cleanup before live236 reload, so that distinct case remains gated.
+
+Agent test: PASS two .NET/fresh Unity2 replacement cycles/184,832 opaque callback source pixels/184,851 ownership/content checks per process;2 actual loads/2 native starts/0 EOF. Full physical/font/raw/save/frame regressions PASS; protected files unchanged. Evidence:Tools/Artifacts/CombatC3Animated/NativeMovieRecreate297Acceptance.json. Test integration changed only;296 runtime remains accepted. These cycles prove prepared lifecycle ownership, not full authored prefix, save contents, native cadence/video or gameplay60FPS acceptance.
+
+Next: native global movie-presence9F6EC and complete manager bank ownership, then authentic prefix/versioned source-font-cache save/live factory and corrected12-phase native video/60FPS/state/RNG/replay/save/input/audio. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return. No optional confirmation pause. Urgent postcombat queue unchanged.
+
+### Historical C3 actual canonical movie VM ownership296 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Actual236 accepts only explicitly prepared same-VM canonical ordinary destination; native allocation precedes destination check/resource evaluation and progress9 is retained.23A progress5 reads source42C as boolean, null returns0. Successful creation initializes42C0; completed Run sets1;69330 detachment sets0. Actual1FA stops movie before repeated source read, even whileB638 holds allocation, without manager EOF fill. Callback retirement preserves source718/71C/728/B638 ownership and joins backend cleanup; unlocked destruction occurs once. Unknown source status remains gated.
+
+Agent test: PASS two .NET/fresh Unity92,434 VM checks/process, real muted first callback, held/unlocked destruction and absent-destination allocation order. Full physical/font/raw/save/frame regressions PASS. Fresh Unity real runtime42 frames/max4.2465ms; ordered callback10 full source/frame comparisons/924,160 pixels/8,192 warm samples zero allocation/upload/grid, max0.9765ms. Actual legacy wait/forced effects/journal replay twice .NET/fresh Unity PASS; check count varies with Run barrier polling (Unity104 this run), all semantic assertions retained. Protected files unchanged. Evidence:Tools/Artifacts/CombatC3Animated/NativeMovieVm296Acceptance.json.
+
+Earlier292-style worker timeout now explained: diagnostic test required three changing frames through latest-frame polling, which may coalesce intermediate callbacks. Optional bounded32 ordered diagnostic capture retains existing immutable packet references; normal production transport remains latest-only, graph clock unchanged. Test consumes captured indices. Failed compile and observer-timeout evidence retained. This does not establish all transport robustness or authored cadence.
+
+Next: actual source recreate/load/reload ownership and stale callback rejection, then authentic prefix/versioned source-font-cache save/live factory and corrected12-phase native video/60FPS/state/RNG/replay/save/input/audio. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return. No optional confirmation pause. Urgent postcombat queue unchanged.
+
+### Historical C3 real canonical movie runtime295 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Explicit internal canonical mode joins same prepared source/writer/movie owner, lifecycle, real KMB4 rendered callbacks and native ascending manager. Load retains existing texture: paused decoded preroll is not DoRenderSample readiness. Rendered callbacks copy before native ready/pending/interlock sampling, then fresh position/EOF. First/last picture, native EOF bounds retain/clear,728, following retired-bank pass and joined cleanup proven. Default native clock and muted research policy retained. Actual VM236 source validation/source-first cleanup, production audio/config/save/factory/cadence/video/full gameplay remain separate gates.
+
+Agent test: PASS two .NET/fresh Unity2 real movie policies,42 Unity callbacks/rendered frames,462,257 checks, zero active source upload/grid. First callback diagnostic formatting caused repeatable19.091ms stall; numeric onset fields now captured only, chronological formatting deferred to explicit evidence retrieval, exact values/order tested. Final .NET peaks2.6552/2.6485ms; Unity peak3.3441ms. Unity cleanup originally waited on blocked main-context continuation; backend-only retirement now awaits without context after host-owned retirement. Failed evidence retained. Existing physical/font/raw/save/frame regressions and twice .NET/Unity109 actual legacy movie wait/effect checks PASS; protected originals/checkpoints/shipping unchanged. Scoped runtime cost is not representative full gameplay60FPS acceptance. Evidence:Tools/Artifacts/CombatC3Animated/NativeMovieRuntime295Acceptance.json.
+
+Next: actual VM236 canonical destination validation and movie-first source release/recreate/reload ownership without invented EOF fill on destruction, then authentic prefix/save/live factory and corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio. Initial292 worker exit remains unexplained transport robustness concern. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return. No optional confirmation pause. Urgent postcombat queue unchanged.
+
+
+### Historical C3 canonical movie lifecycle/manager294 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Existing prepared lifecycle accepts same canonical picture/source/epoch without legacy pixel snapshots. Native EOF keeps flags&3==2; otherwise47F960(null,0,0) fills retained bounds and sets728, preserving outside pixels. Stale/retired owner cannot write and backend retirement remains idempotent. Ascending native manager now consumes ready, samples pending, samples copy interlock, then fresh position/EOF, preserving captured clock and sampled aggregates across asynchronous continuations. Completed frame-signal query rejects partial passes; EOF does not clear earlier sampled flags, next retired-bank pass does.
+
+Agent test: PASS two .NET/fresh Unity4 flag cases/884 source pixels plus4 complete settled frames/981 checks;4,096 whole publication/manager/render samples zero allocation/upload/grid, Unity p950.044ms/max0.2403ms. Initial interface-enumerator allocation caught and corrected with same indexed ascending validation. Existing real/synthetic movie picture and font/source/raw/save/finite/queue/composition PASS. Actual legacy muted native wait/effect regression twice .NET plus Unity109 checks PASS; protected files unchanged. Evidence:Tools/Artifacts/CombatC3Animated/NativeMovieLifecycle294Acceptance.json.
+
+Next: optional explicit canonical source mode for actual prepared movie runtime, joining real first-rendered callbacks/lifecycle/manager without assuming decoded preroll delivery is native texture readiness. Then authentic prefix/save/live factory and corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio. Initial292 worker exit remains unexplained transport robustness concern. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return. No optional confirmation pause. Urgent postcombat queue unchanged.
+
+
+### Historical C3 movie renderer ready/interlock293 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Same canonical picture now owns native468DC0 renderer5B4/5B8 zeros.68230 valid copy increments interlock, skips reentrant copy with success, unlocks/publishes then sets ready before decrement; explicit lock/write failure unwinds without new readiness.404E90 consumes ready once;404EF0 increments/tests/decrements without consuming it. Empty clipped valid sample still signals ready. Foreign/stale ownership rejects before flag/content mutation. State remains distinct from movie43C/flags440 and manager dirtyB574. Null/media/pointer errors and full manager/lifecycle/save remain separate gates.
+
+Agent test: PASS independent4,096 operation traces/12,296 checks, real separate-thread interlock/reentry and4,096 warm state cycles zero allocation; two .NET/fresh Unity max0.0027ms. Existing128 synthetic picture and10 real muted callback/source/full-frame comparisons now verify one consumed ready event after complete write;8,192 real-frame warm samples Unity max0.9561ms. Font/source/raw/save/finite/queue/composition regressions PASS, protected files unchanged. Evidence:Tools/Artifacts/CombatC3Animated/NativeMoviePictureState293Acceptance.json.
+
+Next: canonical movie lifecycle and native ascending manager capture, preserving ready-before-pending-before-interlock-before-position order, then authentic prefix/save/live factory and corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio. Initial292 worker exit remains unexplained transport robustness concern. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return. No optional confirmation pause. Urgent postcombat queue unchanged.
+
+
+### Historical C3 real movie callbacks292 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Owned x86 KMB4 controls/runtime transport now delivers real effectiveVFS13419 preroll, first rendered callback and three changing callbacks per mode into same canonical private RGB24 source. Both modes retain default graph clock and verified mute before Run/after Stop; GPU/VM mutation stays on calling raster thread, pipe reader carries bytes only. Complete source pixels and frame compositions equal independent opaque-alpha reference. Retirement invalidates owner before late publication. No cadence,5B4/interlock/native manager, audio production, save/factory/video/full gameplay acceptance claimed.
+
+Agent test: PASS two .NET/fresh Unity2 modes/10 real callback comparisons/924,160 exact source pixels/924,229 checks;6 changing frames and8,192 warm copy/range frames, zero allocation/upload/grid, Unity p950.2336ms/max5.0684ms. Existing291/290/font/text/raw/save/finite/queue/composition regressions PASS; protected files unchanged. Initial owned worker stream exit retained; retirement diagnostics now preserve native stderr. Subsequent passes do not establish transport robustness or explain initial exit. Evidence:Tools/Artifacts/CombatC3Animated/NativeMovieCallback292Acceptance.json.
+
+Next: recover renderer5B4 new-picture consumption and5B8 copy interlock in same canonical owner, then native movie lifecycle/manager/authentic prefix/save/live factory and corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return. No optional confirmation pause. Urgent postcombat queue unchanged.
+
+
+### Historical C3 canonical movie picture291 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Captured same-VM movie bank/source epoch now binds ordinary private canonical texture. Native68230 unmasked RGB24 copies identical sample coordinates inside retained bounds, writes opaque alpha, preserves outside pixels and publishes content once after complete unlock. Independent padded bottom-up BGR oracle covers negative/partial/empty bounds and368-to304 dimensions. Stale/foreign/new-source/new-movie epoch callbacks reject before mutation. No legacy texture snapshots, RNG changes, fontB610 or invented movie ready flag. Actual decoder callbacks,5B4/lifecycle/manager timing, other movie formats/masks, audio/config/save and production factory remain gates.
+
+Agent test: PASS two .NET/fresh Unity128 cases/765,848 source pixels plus128 complete frames/766,621 checks.4,096 warm304 picture/range frames zero allocation/upload/grid, Unity p950.2325ms/max0.9547ms. Full backend6,356,992 pixels PASS/max8.2784ms; existing source-copy/font/text/rawVM/save/finite/queue/composition regressions PASS. Initial reference upload division mismatch corrected before adoption; failed evidence retained. Protected originals/checkpoints/shipping unchanged. Evidence:Tools/Artifacts/CombatC3Animated/NativeMoviePicture291Acceptance.json.
+
+Next: real muted native decoder callbacks into same canonical picture owner, then authentic prefix/settings/source/save/live factory and corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return. No optional confirmation pause. Urgent postcombat queue unchanged.
+
+
+### Historical C3 physical native surface copy290 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Same canonical207 writer now copies ordinary kind0/managed/A8R8G8B8/equal extent pixels into existing private texture, preserving hidden RGB/alpha/outside pixels. Native490E9A alias source snapshot and4975D8 raw-byte fast copy recovered; system32 D3DX9_24 is an independent owned-library oracle, original game code never executes. Alias scratch preallocated with source preparation; no active texture/scratch/grid creation. Publication increments destination content once after successful copy. Stale/shared/locked/wrong-kind/undefined-partial/nonmatching bindings gate. Native kind1/2/divided3 staging/error/undefined coverage remains open.
+
+Agent test: PASS two .NET/fresh Unity512 actual207 cases (256 alias attempts;75 nonempty copies),113,152 exact source pixels plus512 complete frames/115,203 checks against system D3DX plus independent snapshots.4,096 warm copy/range frames zero allocation/upload/grid, exact timings in acceptance. Existing full backend6,356,992 pixels, rawVM12,421/font/text/cache/source/frame/finite/queue/composition/save203/prefix regressions PASS; protected originals/checkpoints/shipping unchanged. Development backend adds rectangle-copy ABI1 beside existing APIs; new DLL hash in acceptance. Initial C++ CopyRect/Win32-name collision fixed before adoption, failed logs retained.
+
+Effective/readable DRAWMINIMAP BIN SHA A157AD7C6C3024F4F4F638F531E0074DEE019EF6A98904971C23173795077B94 identical;21 numeric207 callers retained. Old effective-call-sites.csv identifies decompiled TXT hash, not BIN identity; use Corpus/effective-sys4-scripts.csv for bytes. Static caller proof is not authentic execution acceptance.
+
+Next: join native movie-picture copy to canonical private source owner, then authentic prefix/live settings/font/source save and corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio. Urgent postcombat queue unchanged. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return. No optional confirmation pause. Evidence:NativeSourceCopy290Acceptance.json.
+
+
+### Historical C3 canonical surface copy289 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. No production native presentation factory installed. Continue until corrected build requires mandatory comparison.
+
+Actual207 now dispatches through canonical source owner with progress17, all native repeated reads and wrapped rectangle arithmetic.47E670 marks destination728 before source/destination validation, clips destination then source while shifting corresponding edges, tests only source emptiness and skips physical worker for empty rectangles. Captured same-table copier is required; missing/foreign/unprepared/error paths remain internal gates rather than guessed native logging policy. No legacy layer/blit/RNG/manager dirty mutation. No GPU copy implementation yet.
+
+Agent test: PASS independent Python/two .NET/fresh Unity4,096 cases/49,719 checks,70 nonempty calls and4,026 empty cases;4,096 warm dispatches zero allocation. Existing physical/font/text/source/frame/finite/queue/composition/save203/rawVM12,421 regressions PASS; protected originals/checkpoints/shipping/backend unchanged. Initial Unity wrapper rejected raw aggregate12,420 after one obsolete unsupported207 assertion was removed; added meaningful manager dirty/RNG copy invariant and explicit copy report gate, retained failure. Final Unity PASS. Evidence:NativeSurfaceCopy289Acceptance.json.
+
+Next: recover exact same-format D3DX copy pixel/alias/ownership path and attach prepared physical copier, then movie-picture producer/authentic prefix and versioned save. Native settings/reset288 stays explicit; corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio and urgent postcombat queue unchanged. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return. No optional confirmation pause.
+
+
+### Historical C3 font configuration/reset evidence288 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. Joined prepared font/text owner287 remains accepted. Continue until corrected build requires mandatory comparison.
+
+Read-only native proof resolves main-context aliases: font base14938 makes main49EBC font35584 (AntiFontLevel), and main45CF4 font313BC (UseProportionalFont). Earlier direct-offset census missed the startup level writer. Constructor471270 defaults: EnableAntiFont0, UseAntiFont1, AntiFontLevel0, UseProportionalFont0, BlankExtentMode0 and known MS Gothic; these precede game settings/persisted overrides and are not assumed live preferences. Startup415A20 conditionally applies raw UseAntiFont through413DC0 before writing level, then reads proportional/face before58C10; catalog setup follows later.465500 persists bool(raw!=0) before raw413DC0. Changed548 rebuilds, resets both cache banks, then4596F0 reapplies source scale through58F20 (another primary reset/rebuild plus secondary rebuild) and regenerates retained ADV slots1..9. Unchanged548 skips those effects. No invented level-only cache reset or format-key field.
+
+Agent test: PASS read-only metadata/default/alias/caller-order verification; evidence NativeFontConfiguration288Evidence.json. No new runtime/startup/save/factory/video/gameplay acceptance. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return. No optional confirmation pause.
+
+Next: actual207/source-copy/movie writer and authentic presentation prefix; derive required font/settings scope from reachable startup. Live AA/ADV rebuild, complete settings import and versioned producer save remain explicit gates before their production use. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio and urgent postcombat queue unchanged.
+
+
+### Historical C3 joined prepared font/text owner287 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Concrete font session now also owns actual204/205 through prepared profiles selected only by completed native callback generations. Each profile verifies exact raw primary, native requested size/aspect/weight, catalog index/pitch/reference box, selected face-history index and owned base/reference metrics. No arbitrary captured-epoch revival: standalone284 profiles remain strict; session profiles become current only for selected node/effect and accepted epoch. Runtime worker changes node without VM rebinding; same shared geometry/cache persists. Color/effect/repeated rebuilds and face/aspect/weight/size changes preserve native cache keys and earlier resident bitmaps. Missing/empty source/string still skips native drawing. SourceB61C1/scale1/displayAspect0/known Mincho/Gothic/gray4 are captured scope, not recovered startup/configuration.
+
+Two owned x86 repeats/independent Python/two .NET/fresh Unity PASS32 sequences/512 font callbacks/544 states followed by1,088 actual204/205 draws:4,456,448 exact source pixels plus1,088 complete frames/4,485,857 checks. Native cache/shared geometry/flags after every draw exact.4,096 warm authorized rebuild/direct/numeric/full-range frames zero allocation/active GDI/upload/grid work; Unity p950.1124ms/max0.3934ms. Existing286 raw callback,2842,048 source/full-frame cases/8,388,608 pixels,1,728 old effects/7,077,888 pixels/rawVM12,421/font/cache/history/finite/queue/composition/save203/prefix regressions PASS. Protected originals/saves/player/backend unchanged. No new producer save, production factory, native-video or full gameplay60FPS acceptance.
+
+Next: recover actual startup/default/configuration and548/35584/reset caller ownership, then source-copy/movie/authentic presentation prefix and versioned save.35584 direct census has constructor zero as sole direct writer; do not assume saved AntiFontLevel controls it without actual caller proof. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped287 same font/text/cache/source/complete-frame owner and Unity regressions. Current user test optional: shipping179 Load Data, known leftward action, instant forecast/RMB return. No optional confirmation pause. Evidence: Tools/Artifacts/CombatC3Animated/NativeFontSessionText287Acceptance.json.
+
+### Historical C3 concrete prepared font callbacks286 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Sealed prepared raw-font graph now owns actual075/076/077/078/2BD/2DB/1A5 callbacks on same VM/source/shared glyph cache/31424. Native size163D0 nonzero aspect runs52080 prepass before52320 and preserves rotated width; primary bold leaves rotated weight. Colors/effects/repeated selections still rebuild. GDI272 snapshots retain all metric/ownership fields; repeated self edges require every raw356/GDI444 byte unchanged. Family selection applies rebuild, primary history, logical face, rotated history in native order. Known catalog/config/root are explicit; unknown/error/vertical policy remains gated. Runtime graph lookup/publish has no GDI/encoding/graph allocation and preserves cache/35598/3147C. Strict epoch tracking rejects stale profiles and retains VM logical assignment on late internal unprepared size failure.
+
+285 two owned x86/two .NET PASS128 prepass/layout cases/63,492 bytes/63,746 checks,81 inherited widths retained.286 two owned x86/two .NET/fresh Unity PASS32 sequences/512 actual operations/544 exact native raw/field/reference/current states/193,668 bytes/206,785 checks.4,096 warm callbacks zero allocation/active GDI; timings in acceptance. Existing2842,048 exact source/full-frame cases/8,388,608 pixels,1,728 old effects/7,077,888 pixels/rawVM12,421/font/cache/history/finite/queue/composition/save203/prefix regressions PASS. Protected originals/saves/player/backend unchanged. No new font/cache save, production factory, native-video or full gameplay60FPS acceptance.
+
+Next: bind prepared direct text to selected native font node through same concrete callback owner, preserving resident glyph packets across changes and permitting only authorized completed generations. Then native startup/default/configuration,548/35584 reset, source-copy/movie/authentic prefix and versioned save. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped285–286 native prepass/actual callbacks/shared state/Unity regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeFontSession286Acceptance.json.
+
+### Historical C3 shared prepared direct text284 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Same VM/source-table owner now joins prepared direct51B70/base glyph packets, native decorated cache and shared31424/35598/3147C through actual204/205 and private GPU/B610. Ordinary calibration/temporary flags and decorated miss-only calibration preserve native ownership. Mode1 baseline uses reference ascent; other modes use initial base ascent. All three aspects/four effects/two blank-extent modes retain native spacing, signed-SAR/ordered ellipse pixels and cache hit geometry. Existing history resolves selected initial family at native bootstrap index2. Missing/empty sources skip35598; unsupported controls/zero-bitmap allocation and stale profiles gate before source writes. Single captured bitmap format only; dynamic format reset remains open.
+
+Two owned x86 captures/independent Python/two .NET/fresh Unity PASS128 profiles/2,048 actual draws/8,388,608 exact source pixels plus2,048 complete rendered frames/8,716,220 checks.16,384 warm paired text/numeric/range frames zero allocation/active GDI/upload/grid work; Unity frame timings in acceptance. Existing1,728 effect cases/7,077,888 pixels/rawVM12,421/font/cache/history/finite/queue/composition/save203/prefix regressions PASS. Earlier empty-bitmap corpus correctly rejected, retained; nonempty bounded corpus plus explicit rejection check accepted. Protected originals/saves/player/backend unchanged. No dynamic native font/save/factory/video/full gameplay60FPS acceptance.
+
+Next: concrete raw font transitions/canonical callback owner and native startup/configuration. Native163D0 nonzero aspect requires52080 before52320 and retains rotated width; mode0 width reset cannot stand in for it. Existing279 explicit52320 raw layout is not acceptance of complete nonzero-aspect075 sequencing. Recover preceding reference/current geometry and native rebuild/history order, then join prepared profiles. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped284 actual text/shared cache/source/full-frame/Unity regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeDirectText284Acceptance.json.
+
+### Historical C3 native decorated glyph cache283 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Direct35598=0/31478=0 cache keys preserve native low height byte, low(weight+1), encoded existing face-history index, character word and C-string truncation. Signed-byte hash wraps*33. Width/aspect/format/color are not added to keys.4097 buckets/75% historical insertion count/growth+4097/ascending rehash recovered. Ring4096 advances2; miss erases first occupied hash node with current ring value, preserves count and creates native collision holes, then retires paired ownership before replacement. Resident cache hit returns original prepared packet ID; no allocation/GDI. Bounded preallocated tables support12291 buckets; greater/full/zero-bitmap/GGO-error/physical pointers remain gated.
+
+548 changed413DC0 rebuilds then resets hashes/rings/pointer arrays; unchanged548 retains state.52320/463080 alone does not reset. Explicit cache model remains unjoined to glyph/pixel/shared VM/config/save/factory owners. Native C-string zero-byte aliasing caught incorrect synthetic warm/fill expectations; corrected dedicated boundary sequences, retained truncation cases and failed evidence.
+
+Two owned x86 repeats/independent Python/two .NET/current Unity PASS8,192 operations/401,428 bytes/157,188 checks;170 hits/8,021 misses, two growths/one reset, two still-resident queries hidden by eviction holes. Every key/hash/hit/miss/old packet/ring/count/capacity plus final table/pair residency exact.128 warm misses include3073 insertion growth; Unity p950.0068ms/max0.0416ms; hits p950.0001ms/max0.0021ms. Zero allocation/GDI. Existing rawVM12,421/glyph128/82,724bytes/direct spacing4,096/all1,728 effects7,077,888 pixels/font/finite/queue/composition/save203/prefix PASS. Protected originals/saves/player/backend unchanged. No active shared font/save/factory/video/full gameplay60FPS acceptance.
+
+Next: join prepared direct glyph packets, native cache, shared font/current31424/35598/3147C and same actual204/205 GPU owner; then raw-font transition/canonical callback owner and native startup/configuration. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped283 native cache/x86/Python/.NET/current Unity/source/frame/save regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeDecoratedGlyphCache283Acceptance.json.
+
+### Historical C3 native direct glyph preparation282 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Prepared direct35598=0 uncached45E4E0 or decorated460250-miss query now composes actual51B70 ASCII calibration and GGO bitmap preparation. Native31478 disables calibration; fullwidth/mode0 use raw primary. Preserve exact raw60/current31424/GM20/bitmap and independent signed-SAR effect bitmap. Explicit catalog flags/known families include MS Mincho. Packet lookup has zero active allocation/GDI; no runtime font creation. Resident decorated cache hits must retain original packets and bypass calibration.
+
+Native ordinary restores/deletes preceding temporary before every next nonblank glyph, then optionally calibrates ASCII; decorated restores base after calibrated miss. Wrapper44F8A0 uses initial selected ascent, substitutes reference ascent only for mode1. Per-glyph calibrated ascent does not replace initial draw baseline. Native52320/463080 rebuild does not clear decorated cache. Raw/shared ownership, logical3147C, cache key/residency and failure policy remain required before active producer integration.
+
+Two owned x86 repeats/two .NET/current Unity PASS128 cases/82,724 exact bytes/87,626 checks;42 calibrated, modes48/40/40, formats44/42/42.2,050 GDI calls confined to preparation;128 warm reads zero allocation/active GDI. Fresh Unity-session owned captures match every raw/geometry/bitmap byte. Existing rawVM12,421/direct spacing4,096/font/history/bootstrap/aspect/global/full-layout/catalog/all1,728 effects7,077,888 pixels/finite/queue/composition/save203/prefix PASS. Protected originals/saves/player/backend unchanged. No live cache/font/save/factory/video/full gameplay60FPS acceptance.
+
+Next: actual decorated cache key/residency/shared owner and prepared raw font transitions, then concrete startup/catalog/default configuration and direct surface drawing. Cache423F30/42DD80 and native bootstrap/hash initialization under review. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped282 direct glyph/x86/.NET/current Unity/source/frame/save regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeDirectGlyph282Acceptance.json.
+
+### Historical C3 native direct text advance281 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Native direct35598=0 advance distinguishes plain45E4E0 from decorated460250. Successful plain glyph always uses actual signed gmCellIncX; decorated mode0 does likewise, but decorated modes1/2 use reference313E8 divided2 for ASCII/1 for double-byte, +double0.5 then truncate. Blank paths differ: ordinary uses configured extent or signed reference integer half; decorated uses configured extent only for aspects<=1, otherwise requested313D4 integer half. Decorated mode2 ignores configured blank extent. No scaled/ADV/failed-GGO transfer. New kernel remains uninstalled pending coherent glyph/font owner.
+
+Two owned x86 PC24 repeats/independent rational oracle/two .NET/current Unity PASS4,096 cases/16,388 output bytes/4,105 checks,1,026 plain/decorated split cases.128 warm full-kernel reads zero allocation/GDI; timings in acceptance. Full-head audit caught initial wrongly generalized blank oracle; earlier281Checked/Verified/Verified2/Unity evidence retained and rejected, superseded by281Corrected/CorrectedUnity. Existing rawVM12,421/font/history/bootstrap/aspect/global/full-layout/catalog/all1,728 effects7,077,888 pixels/finite/queue/composition/save203/prefix PASS. Protected originals/saves/player/backend unchanged. No live glyph/cache/save/factory/video/full gameplay60FPS acceptance.
+
+Next: prepare actual per-glyph51B70/base-font packets and shared font owner, respecting native decorated cache key/residency while ordinary renderer has no decorated cache. Native52320 recolor463080 does not clear glyph cache; do not invent rebuild invalidation. Concrete startup/catalog/default configuration and direct surface baseline remain required. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped281 direct advance/x86/rational/.NET/current Unity/source/frame/save regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeDirectTextAdvance281Acceptance.json.
+
+### Historical C3 exact native font-family history280 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Recovered58C10/2C080 family history: resize2 creates two blank strings, then push initial face. Exact byte/length lookup starts at index1. New selection after rebuild resizes by one blank then pushes family; primary and rotated histories independent. Empty selections can diverge counts. Immutable prepared history nodes preserve blanks, repeated/case/@ names and detached prior states; no active allocation. Canonical string metadata is not STL RAM/pointers/capacity.
+
+Static error chain034F0/4766D0/476650/431C00 logs unknown family then returns; negative catalog lookup does not inherently abort2C080 raw writes/rebuild/history. Callback may affect logging; do not invent fatal family-validation policy. Separate mode1 missing-family vector access remains unsupported. Original code never executed, original logs/settings untouched.
+
+Two owned x86 repeats/two .NET/current Unity PASS32 sequences/288 snapshots/132,548 exact bytes/129,316 checks;121 asymmetric snapshots.128 warm reads Unity p950.0023ms/max0.0043ms, zero allocation/active GDI. Current font/bootstrap/aspect/global/full-layout/catalog/selection/rawVM12,421/all1,728 effects7,077,888 pixels/finite/queue/composition/save203/prefix PASS. Protected originals/saves/player/backend unchanged. No live font-selection/cache/save/factory/video/full gameplay60FPS acceptance.
+
+Next: prepared selected-family raw transition and shared font/glyph owner, concrete startup/catalog/default configuration and direct surface aspect baseline/advance. Preserve native raw assignment/rebuild/primary-history/logical-face/rotated-history order and retained raw tails. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped280 exact native history/x86/.NET/current Unity/source/frame/save regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeFontHistory280Acceptance.json.
+
+### Historical C3 complete bounded native font layout279 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Bounded52320 setup now composes primary/rotated/reference/scaled raw records for native modes0/1/2, referenceTM/GM/current31424, native35588/8C/90 and distinct storage sizes. Nonzero aspect calibrates primary, then sourceB61C0 separately scales adjusted height and recalibrates scaled copy. Assembly confirms second local size is positive(requested313D4*scaleY+0.5)/truncation; it is NOT negated scaled height. Corrected both code/oracle before tests. DisplayAspectMode1 unequal scales correct width afterward. Primary storage follows adjusted height; rotated height/storage follow requested size. Native primary bold leaves rotated weight intact. Same typed layout now feeds proven GDI ownership272. Explicit captured catalog/raw configuration remains; actual live producer/startup/cache/save/factory remains required.
+
+Two owned x86 PC24 repeats/two .NET/current Unity PASS128 cases/45,572 exact raw/native-field/reference/current-GM bytes/46,851 checks; modes44/44/40,64 scaled cases.4,246 GDI calls confined to preparation;128 warm reads zero allocation/active GDI. Current Unity timings in acceptance. Existing bootstrap/aspect/global/catalog/selection/rawVM12,421/all1,728 effects7,077,888 pixels/font/layout/GDI/finite/queue/composition/save203/prefix PASS. Protected originals/saves/player/backend unchanged. No new-producer save/factory/video/full gameplay60FPS acceptance.
+
+Next: exact selected-family/raw state/history vectors and prepared transition/glyph owner, concrete catalog/default/bootstrap caller and direct surface mode1 baseline/advance. Native42BF30 is resize and42BFF0 is push_back: initial face vectors contain two blanks then initial family; new family adds blank plus family after rebuild, with exact duplicate search from index1. Error/log sink policy under read-only review. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped279 complete native layout/x86/.NET/current Unity/source/frame/save regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeFontCompleteLayout279Acceptance.json.
+
+### Historical C3 native global font calibration278 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Recovered52080 setup wrapper always queries4FF60 MS Gothic reference, then displayAspectMode0 bypasses calibration for absent/fixed non-IPA family: current height/2 width, newly measured reference GM. Other paths delegate51340/51910 for8C83, then copy only adjusted height/width into supplied record, preserving all styles/face/tails. Mode2 fixed/short helpers preserve caller geometry. Explicit global/local size, captured catalog flags and caller bbox retained. Actual native catalog/default/bootstrap/full52320/scaled transitions/live glyph-cache producer remain required.
+
+Two owned x86 PC24 repeats/two .NET/current Unity PASS128 cases/43,012 exact raw/reference/GDI/calibration bytes/50,978 checks;32 per-glyph fallback/6 short/10 tall/32 proportional/16 fixed/32 global bypass.2,790 GDI calls confined to preparation;128 warm reads zero allocation/active GDI. Current Unity timings in acceptance. Fresh owned Unity captures preserve all semantic bytes; only TM digitized aspect device metadata may differ. Existing bootstrap/aspect/catalog/selection/rawVM12,421/all1,728 effects7,077,888 pixels/font/layout/GDI/finite/queue/composition/save203/prefix PASS. Protected originals/saves/player/backend unchanged. No new-producer save/factory/video/full gameplay60FPS acceptance.
+
+Next: full primary/scaled/rotated52320 profile transition and same prepared native font/glyph owner, concrete native catalog/default/bootstrap caller; direct surface aspect baseline/advance. Native original saved settings copy identifies known MS Mincho family, AspectMode0/UseAntiFont1/AntiFontLevel0; snapshot is reference evidence, not assumed current live preferences. Native415A20 reads set:UseProportionalFont and message:Font; preserve actual configuration source/ownership. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped278 native global calibration/x86/.NET/current Unity/source/frame/save regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeFontGlobal278Acceptance.json.
+
+### Historical C3 canonical font-family selection277 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Canonical1A5 now requires selection capability on same prepared font owner: progress3, string-read operand1, then2C080 worker callback. VM does not assign logical face before worker validates family; no legacy font fallback. Repeated/case/@/empty input reaches worker exactly, without claiming native acceptance of those synthetic inputs. Unprepared/fault/rebind/cross-owner behavior preserved; worker-owned partial changes retained on exception and active guard released. Actual2C080 raw font/rebuild/face-vector/error policy remains required.
+
+Two .NET/current Unity PASS55 new opcode checks; rawVM12,421. Current bootstrap64/17,412bytes, aspect128/43,012bytes, catalog32/928families/33,668bytes, all1,728 effect cases/7,077,888 pixels, font/layout/GDI/finite/queue/composition/save203/prefix regressions PASS. Protected originals/saves/player/backend unchanged. Callback sequencing does not claim concrete selected-font producer/startup/GDI/vector/new-content save/factory/video/full gameplay60FPS acceptance.
+
+Next: concrete global52080/52320 raw font transition and calibrated glyph/cache owner, sharing35598 and preserving native rebuild order/generations; actual native caller/catalog/default configuration then direct surface aspect baseline/advance. Direct surface35598=0 uses actual glyph advance in aspect1/2; ADV reference-cell layout is distinct. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped277 actualVM selection/.NET/current Unity/source/frame/save regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeFontSelection277Acceptance.json.
+
+### Historical C3 native aspect font helpers276 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Recovered51340/51910/4FF60 bounded preparation preserves native mode1 reference/selected-family TM/GGO, pitch/IPA P exceptions, ASCII/fullwidth width calibration and PC24 arithmetic. Mode2 absent/fixed-family fallback writes positive half width while retaining height/output geometry and calls no GDI. Mode2 tall branch uses global requested313D4, updates31424 and optional geometry; short branch preserves geometry. Mode1 fallback copies original geometry before optional ASCII calibration. Explicit captured catalog flags/prior geometry/reference bbox required. Missing mode1 ASCII family reaches fatal vector policy; zero denominator/unbounded/unknown failures remain gates. Temporary font/DC ownership and caller DPI restored. Actual catalog/font/glyph cache/live producer integration remains required.
+
+Two owned x86 PC24 repeats/two .NET/current Unity PASS128 cases/43,012 exact raw/GDI/geometry/branch bytes/43,619 checks. Branch counts48 fallback/6 short/10 tall/32 proportional/32 fixed.1,713 GDI calls confined to preparation;128 warm reads zero allocation/active GDI. Current Unity timings in acceptance. First test caught missing short branch; known MS Gothic cases added and failed evidence retained. Fresh owned Unity captures preserve all semantic bytes; only TM digitized aspect device metadata may differ. All1,728 effect cases/7,077,888 pixels, rawVM12,366/font/bootstrap/layout/GDI/finite/queue/composition/save203/prefix regressions PASS. Protected originals/saves/player/backend unchanged. No actual startup/selected-font producer/new-content save/factory/video/full gameplay60FPS acceptance.
+
+Next: native51B70 calibrated per-glyph cache/selected-font ownership and mode1 draw baseline/advance, concrete catalog/default/bootstrap integration; movie/source-copy and authentic prefix. Native renderer calibrates ASCII only when31478=0/nonzero313D0, uses reference ascent for mode1 and authored reference advances; do not substitute unchanged mode0 packets. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped276 native aspect helper/x86/.NET/current Unity/source/frame/save regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeFontAspect276Acceptance.json.
+
+### Historical C3 native raw font bootstrap275 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Recovered58C10 pre-52320 boundary prepares exact primary/secondary/rotated-primary/rotated-secondary60-byte records and eight font/effect/aspect scalars. Primary-24/-12 and secondary-8/-4; both rotated angles2700. Only primary rotated face gets@; secondary rotated retains ordinary native MS Gothic face. Native copy/CRT string writes preserve bytes beyond NUL. Explicit prior record and bounded nonempty ANSI face required; unknown oversized/empty error policy gates. Pointer bindings/string vectors/GDI/whole startup side effects remain separate recovery.
+
+Independent Python/native metadata, two owned x86 CRT repetitions/two .NET/current Unity PASS64 cases/17,412 exact bytes/18,116 checks.128 warm record reads zero allocation/GDI; timings in acceptance. Current catalog commands74/rawVM12,366; all1,728 effect cases/7,077,888 pixels, font/layout/GDI/finite/queue/composition/save203/prefix regressions PASS. Protected originals/saves/player/backend unchanged. No actual startup/selected-font producer/new-content save/factory/video/full gameplay60FPS acceptance.
+
+Next: selected-font/aspect1/2 helper ownership and prepared glyph/cache integration, actual caller/catalog configuration; movie/source-copy and authentic prefix. Native51340/51910/51B70/52080/4FF60 read-only evidence retained; never assume aspect1 means unchanged mode0 glyphs. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped275 native raw bootstrap/x86/Python/.NET/current Unity/source/frame/save regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeFontBootstrap275Acceptance.json.
+
+### Historical C3 canonical native font catalog commands274 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Canonical2DC/2DD/2DE now use same-VM/source-table prepared catalog owner. Native progress3/5, count empty-minus1, index-read/name-copy-before-destination and query-read/lookup-before-destination ordering retained. Missing prepared query gates before destination; callback exceptions release ownership guards. No legacy case-insensitive fallback. Concrete273 adapter retains lossless CP932 names, first matching duplicate and exactly one leading@; query encoding occurs only during preparation. Foreign/rebinding/reentrant workers rejected. Actual startup configuration/default selected-font/aspect/save integration remains open.
+
+Two .NET/current Unity PASS74 new three-opcode checks; raw VM12,366. Concrete adapter plus owned x86 repeated catalog PASS32 configurations/928 ordered families/33,668 bytes/37,394 checks.128 warm catalog+adapter calls allocate zero/call no GDI; current Unity timings recorded in acceptance. Effective SYSTEM4/CHECKCONFIG/SELFONT numeric font sites match immutable Readable BIN revisions; census uses complete opcode ledger rather than incomplete runtime parser. Initial census/compile failures retained. All1,728 effect cases/7,077,888 pixels, font/layout/GDI/finite/queue/composition/save203/prefix regressions PASS. Protected originals/saves/player/backend unchanged. No authentic startup/font producer/prefix/new-content save/factory/video/full gameplay60FPS acceptance.
+
+Next: native bootstrap/default raw font state, actual caller/catalog configuration and aspect1/2; movie/source-copy and authentic prefix. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain. Historical workspace test labels explicitly demoted; current-only handoff rule retained.
+
+Agent test: PASS scoped274 VM/native catalog adapter/x86/.NET/current Unity/source/frame/save regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeFontCatalogCommands274Acceptance.json.
+
+### Historical C3 native font-family catalog273 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Recovered458040/455010/423A50 preparation now enumerates charset128/outprecision8, accepts non-raster matching charset, excludes leading@, retains exact order/duplicates/ANSI names and LOGFONT pitch byte. Explicit blocked names, native313BC proportional policy and packed required-glyph threshold prune in native order. Native special constants are IPA P family names (9/13 ANSI bytes), not assumed MS names. Prepared lookup compares exact bytes/length and ignores exactly one leading@; empty count/lookup return-1. Canonical names/pitch metadata captured, not original string-vector RAM/physical pointers. Native empty-before-enumeration/glyph-pass and GDI-failure policy remain gated. Actual startup configuration/defaults/2DC-2DE VM/font state/aspect/save integration remain subsequent recovery.
+
+Owned x86 two identical repeats/two .NET/current Unity PASS32 configurations/928 ordered family packets/33,668 exact bytes/35,410 checks.9,168 GDI calls confined to preparation; caller thread DPI restored.128 warm lookup runs Unity p950.0001ms/max0.0023ms, zero allocation/active GDI. Fresh native Unity-session captures match every accepted semantic byte. First managed test incorrectly assumed shortening a name cannot match another family; corrected bounded-length assertion, failed evidence retained. Existing1,728 physical effect cases/7,077,888 pixels/complete frames, rawVM12,292/font/layout/ownership/angular/finite/queue/composition/save203/prefix regressions pass. Protected originals/saves/player/backend unchanged. No full authentic font producer/prefix/new-content save/factory/video/full gameplay60FPS acceptance.
+
+Next: canonical2DC/2DD/2DE sequencing over prepared native catalog, actual startup catalog/default/raw selected-font state/aspect1/2 integration; movie/source-copy and authentic prefix. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped273 native catalog/x86/.NET/current Unity/source/frame/save regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeFontCatalog273Acceptance.json.
+
+### Historical C3 native selected-font GDI ownership272 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Recovered bounded44FE00/52320 GDI preparation now preserves preceding primary/rotated/reference/scaled owners, reference query/restoration, old rotated deletion followed by failed old/null selection, unselected new rotated creation, and final current/scaled replacement. Native rotated metrics query describes stock font when old rotated exists, otherwise preceding selected primary/stock; it does not describe the newly created rotated font. Stock444 owner retained. Immutable result stores exact seven56-byte diagnostic/selected metric packets, reference GGO20 and eight normalized ownership/return observations; no physical HANDLE value comparison. GDI preparation only, temporary DPI-unaware thread context/restored caller, no global/window change. Actual active font-command state integration, defaults/catalog/aspect/failure/save policy remain subsequent gates.
+
+Owned x86 two identical repeats/two .NET/current Unity PASS96 owner/profile combinations/42,628 exact bytes/43,585 checks; verified271 next raw profiles and every metric/geometry/selection byte.3,648 GDI calls confined to preparation.128 warm reads Unity p950.0003ms/max0.0021ms; zero active GDI/allocation. Fresh owned x86 per Unity session verifies all semantic bytes against immutable accepted captures; only tmDigitizedAspectX/Y device metadata may change, and current raw packets compare exactly. Existing1,728 physical effect cases/7,077,888 source pixels/complete frames, rawVM12,292, numeric/rawfont/finite/queue/composition/save203/prefix regressions pass. First Unity run failed asset import because two new GUIDs had33 characters; fixed32-character GUIDs, failed evidence retained. Protected originals/saves/player/backend unchanged. No new-producer save/factory/video/full gameplay60FPS acceptance.
+
+Next: actual font-command/prepared selected-font state integration and native bootstrap/catalog/aspect1/2; movie/source-copy and authentic prefix. New native catalog evidence458040/455010 and constructor588D0 retained for next review. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped272 native GDI ownership/x86/.NET/current Unity/source/frame/save regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeFontRebuild272Acceptance.json.
+
+### Historical C3 native mode0 raw font layout271 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Recovered163D0/52320 mode0 arithmetic now prepares immutable primary/rotated/reference/scaled60-byte records, native35588/8C/90 and exact distinct glyph-storage sizes. Size setter resets both signed half-widths; rebuild retains widths and restores heights. Primary bold does not overwrite rotated weight. Native reference face0057D0D4 and double0.5 verified read-only. Nonzero sourceB61C bypasses scaling; sourceB61C0 uses explicit single24/truncation and optional AspectMode1 width correction. No transferred prequel odd/32/33-size adjustment. Vertical/empty face, aspect1/2, exceptional scaling and53-bit policy remain explicit gates. GDI handles/metrics/cache retirement and actual command-worker ownership are subsequent recovery, not claimed by numeric snapshots.
+
+Owned x86 two identical repeats/independent rational24/two .NET/current Unity PASS512 cases/133,124 exact packet bytes/126,472 checks. Every raw record byte and storage/native field compared; prepared snapshots detached from input/copy mutation.128 warm reads Unity p950.0002ms/max0.0021ms, zero allocation/GDI. Existing six font command/12,292 rawVM checks and1,728 physical effect cases/7,077,888 pixels/complete frames, finite/queue/composition/GDI/save203/prefix regressions pass. Protected originals/saves/player/backend unchanged. Scoped font-record preparation does not close authentic font bootstrap/ownership/aspect, new-content save, prefix, video or full gameplay60FPS.
+
+Next: recover52320 GDI selection/retirement and actual prepared font-command rebuild ownership, then catalog/aspect1/2, movie/source-copy and authentic prefix. Native rotated metrics query occurs after creating but before selecting the new rotated font; preserve actual selected-object ownership rather than assuming new rotated metrics. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped271 raw font/x86/independent/.NET/current Unity/source/frame/save regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeFontLayout271Acceptance.json.
+
+### Historical C3 native font command sequencing270 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Canonical075/076/077/078/2BD/2DB now dispatch only through a same-VM/source-table prepared font worker: progress3, operand1 read, logical assignment, then size163D0 or rebuild52320 callback. RGB low24 swaps to COLORREF; signed aspect313D0 retained; any nonzero bold means700. Repeated values still rebuild. Unprepared/throwing callback preserves preceding state; absent/foreign owner cannot fall through to legacy style. Callback owner rebind and cross font/text reentry guarded. Captured physical profiles now explicitly initialized; callback proof does not claim actual raw font/GDI/bootstrap/catalog/aspect recovery. Captured mode0 additionally rejects changed/restored313D0 epoch before source writes.
+
+Two .NET/current Unity PASS111 new six-opcode sequencing checks/12,292 rawVM checks; all1,728 effect0-3 cases/7,077,888 exact source pixels/complete frames, current GDI/angular/physical/finite/queue/composition/save203/prefix regressions pass. Warm angular Unity p950.0451ms/max0.0593ms, zero allocation/GDI/upload/grid. Effective BTL/FIELD font sites independently match immutable Readable BIN copies; SYS4433 OpenMaid confirms2DB but revision-local native assembly remains authority. Protected originals/saves/player/backend unchanged. No new-producer save/full native prefix/video/full gameplay60FPS acceptance.
+
+Next: actual native mode0 raw LOGFONTA/reference/scaled font rebuild and prepared profile ownership; then catalog/aspect1/2, movie/source-copy and authentic prefix. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped270 actualVM sequencing/.NET/current Unity/source/frame/save regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeFontCommands270Acceptance.json.
+
+### Historical C3 native angular glyph integration269 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Captured mode0 now supports proven55C3: each selected glyph writes secondary554 at every immutable native angular offset in original order, including duplicates, then primary550 once and advances once. Radius pairs explicitly prepared before active draws; actual1A4 selects cached pair. Missing pair gates before35598/B610/source writes. Native trig/rounding268 unchanged; no active trig/GDI/bitmap allocation.
+
+Two .NET/current Unity PASS768 angular default/configured cases/3,145,728 exact source pixels/768 complete canonical frames. All effects0-3 total1,728 cases/7,077,888 pixels/complete frames.128 warm angular runs: Unity default p950.0454ms/max0.0797ms; configured p950.0467ms/max0.0534ms; zero allocation/GDI/upload/grid. Numeric512 radius pairs/20,213 offsets and current font/physical/finite/queue/composition/12,181 VM/save203/prefix regressions pass. Protected originals/saves/player/backend unchanged. Scoped captured-profile proof does not close actual native selected-font producer, source-content save, authentic prefix, factory, video or full gameplay60FPS.
+
+Next: actual native font rebuild/bootstrap/reference/catalog/aspect and style opcode sequencing; movie/source-copy and authentic prefix. Native076/077 both call52320 after color assignment: color-only epoch bypass would miss font/metrics/storage transitions. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped269 actualVM/source/frame/.NET/current Unity/save regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeTextEllipse269Acceptance.json.
+
+### Historical C3 native angular offset preparation268 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Recovered460A8C/45DEC0 under explicit single24/nearest: ordered angle[0,360) accumulation,360/(stored sqrt(sum568+56C)*8) step; actual argument=single24(angle*180/pi), X=sine(argument)*568, Y=cosine(argument)*56C, signed half-away/store/truncate. Exact bounded native SSE2 polynomial/table operations transcribed from56680E/56665E; no conventional trig/degree conversion. Rational rounding prevents double rounding; repeats/order retained. Sum0 gives one sample; negative sum/abs radius>4096/53-bit policy remain gates. Immutable offsets prepared outside active draws; no text/GPU integration yet.
+
+Owned x86 two identical repeats/independent rational24+decimal sqrt+original SSE2 instruction interpreter/two .NET/current Unity PASS512 radius pairs/20,213 ordered offsets/657,060 exact bytes/83,418 checks.128 warm offset reads: Unity p950.0001ms/max0.002ms, zero allocation/trig/GDI. Current effects0-2/source/frame/GDI/numeric/physical/finite/queue/composition/12,181 VM/save203/prefix regressions pass. Original code never loaded/executed; numeric tables read only. Protected originals/saves/player/backend unchanged. Earlier cosine-first/conventional-angle descriptions superseded by native instruction evidence.
+
+Next: join prepared55C3 ordered secondary glyph samples then primary to actual204/205/B610/GPU; actual font/reference/catalog/aspect, movie/source-copy and authentic prefix. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped268 numeric preparation/x86/interpreter/.NET/current Unity/save regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeTextEllipse268Acceptance.json.
+
+
+### Historical C3 native repeated glyph effect267 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Captured mode0 now accepts proven55C2: original primary550 glyph then same-metric primary glyph using separate prepared DC8 bitmap, followed by one advance. Every transformed byte uses native SAR signed-byte shift2, including mono sign bits/padding; no opacity approximation. Preparation only; no active bitmap allocation.0/1 unchanged;3/invalid selectors and changed epoch remain gated.
+
+Two .NET/current Unity PASS96 repeated default/configured cases/393,216 exact pixels/96 full canonical frames, plus existing768 displaced cases/3,145,728 pixels and96 plain cases.128 warm repeated runs: Unity default p950.0414ms/max0.1966ms; configured p950.0406ms/max0.1039ms; zero allocation/GDI/upload/grid. Current native GDI/display metadata, numeric, physical/finite/queue/composition/12,181 VM/save203/prefix regressions pass. Protected originals/saves/player/backend unchanged. Full native font/aspect/prefix/new-content save/factory/video/fullgameplay60FPS acceptance remains open.
+
+Next: native55C3 angular offset/rounding/cache, actual font/reference/catalog/aspect, movie/source-copy and authentic prefix. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped267 actualVM/source/frame/.NET/current Unity/save regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeTextRepeat267Acceptance.json.
+
+
+### Historical C3 native effect-offset sequencing266 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Canonical registry-attached1A4 now matches original41D5B0: progress5, Y2 read beforeX1, both signed568/56C writes only after both reads succeed. Bad operands retain preceding offsets/count; malformed arity retains fresh root progress0. No record creation/RNG mutation. Legacy route separate; native style/font rebuild still required.
+
+Two .NET/current Unity PASS12,181 actualVM checks, including seven new1A4 order/progress/global/error/state checks. Existing768 displaced/default/configured cases/3,145,728 exact source pixels/complete frames,96 plain cases, native GDI/current display metadata, physical/finite/queue/composition/save203/prefix regressions pass. Warm default displaced path Unity p950.0440ms/max0.1066ms; zero allocation/GDI/upload/grid. Initial arity test incorrectly assumed root retained77; corrected to proven root initialization0, failure retained. Protected originals/saves/player/backend unchanged. No new-producer save/fullnativeprefix/video/fullgameplay60FPS acceptance.
+
+Next: recover remaining native55C effects and actual font/reference/catalog/aspect, movie/source-copy producers and authentic prefix. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped266 canonical1A4/.NET/current Unity/source/frame/save regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeTextOffset266Acceptance.json.
+
+
+### Historical C3 native displaced text effect265 — 2026-10-07
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Captured mode0 producer now accepts proven55C1: each selected ANSI glyph uses secondary554 at signed/wrapped568/56C displacement, then primary550 at normal origin, then advances once. Same full-stringB610 ownership/bounds/native32-bit coverage.0 unchanged;2/3/changed effect epochs gate. Actual78/1A4 literal state→204/205→privateGPU→canonical range tested; native style/font rebuild and1A4 error sequencing remain separate.
+
+Two .NET/current Unity PASS768 displaced default/configured cases/3,145,728 exact pixels/768 complete rendered frames across mono/gray4/gray8 and eight zero/signed/clipped/wrapped offsets.128 warm runs: Unity default p950.0479ms/max0.1460ms; configured p950.0458ms/max0.0763ms; zero allocation/GDI/upload/grid. Existing96 plain/configured cases, native GDI/numeric/physical/finite/queue/composition/12,174 VM/save203/prefix regressions pass.
+
+DPI investigation retained failed Unity runs: fresh owned native capture confirms only tmDigitizedAspectX/Y changed96→120, while all glyph geometry/extents/bitmap/pixels remain exact. Original manifest has no DPI opt-in. GDI preparation uses temporary DPI-unaware thread context/restores caller; tests cover four caller DPI contexts. Unity wrapper captures two identical fresh owned x86 font/metrics oracles per run, verifies every semantic byte against immutable accepted captures and compares current raw metrics exactly; no pixel tolerance or forced96 metadata. No global/window DPI/prefs change. Protected originals/saves/player/backend unchanged.
+
+Next: canonical1A4 native Y/X/progress5 sequencing, actual native font/reference/catalog/aspect andremaining55C effects, movie/source-copy and authentic prefix. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped265 actualVM displaced glyph/source/frame/.NET/current Unity/save regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeTextShadow265Acceptance.json.
+
+
+### Historical C3 configured native blank extents264 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Actual204/205 captured mode0 now supports config==1 ANSI20/8140 spacing and exact numeric half-width2*20/full-width8140 alignment. Other config values retain native raw-height/default313E8 arithmetic. GDI preparation reproduces404DA0 terminated three-byte buffer/strlen. Font/GDI bitmap bytes remain unchanged. Configured control09/other unproven controls gate before active source/B610/35598 writes: owned native runs themselves vary, even with native termination; no guessed tab width or alternate API substituted. Initial two equal control repeats were insufficient and superseded by eight-run failure evidence.
+
+Two .NET/current Unity PASS48 configured cases/196,608 exact source pixels/48 complete canonical frames, plus unchanged48 default cases.128 warm configured format/font/lock/glyph/unlock/compose frames: Unity p950.0634ms/max0.1338ms, zero allocation/GDI/upload/grid work. Current GDI/numeric/physical/finite/queue/composition/12,174 VM/save203/prefix regressions pass. Protected originals/saves/player/backend unchanged. Scoped captured-profile proof does not close actual native font/reference/catalog/aspect/55C/control policy/source-content save/factory/video/full gameplay60FPS acceptance.
+
+Next: recover actual native font/style/reference/catalog/aspect and55C decoration, movie/source-copy producers and authentic prefix. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped264 normal-space/numeric/.NET/current Unity/save regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeBlankExtent264Acceptance.json.
+
+
+### Historical C3 native GDI reference metrics/extents263 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Selected ANSI font preparation now separately caches GGO_METRICS0/20-byte geometry and packed-character GetTextExtentPoint32A/8-byteSIZE, including spaces and reference character8C83. No bitmap fabricated; metrics-only packet rejects bitmap stride. Existing1/5/6glyph bytes unchanged. Explicit native reference/default/catalog/aspect-selected profiles remain required; bitmap advance/legacy defaultface cannot replace actual extents.
+
+Owned x86 two identical repeats/two .NET/current Unity PASS12 raw profiles/216 metric packets/6,720 bytes.128 warmed metric/extent reads: Unity p950.0001ms/max0.0021ms, zero allocation/GDI calls. Full current actual204/205/GPU/GDI/native glyph/physical/finite/queue/composition/12,174 VM/save203/prefix regressions pass. Initial GGO_METRICS return-zero assumption corrected: actual success28 is metrics-only, only GDI_ERROR indicates failure per Microsoft API contract. Failures retained. Protected originals/saves/player/backend unchanged. No native-video/full gameplay60FPS/new-producer save acceptance yet.
+
+Next: join configured blank extents, actual native font/style/reference/catalog/aspect state and55C decoration, movie/source-copy producers and authentic prefix. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped263 reference metrics/extents/x86/.NET/current Unity/save regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeFontMetrics263Acceptance.json.
+
+
+### Historical C3 prepared plain text/source producer262 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Actual204/205 can now join same-VM/source-table/private physical writer, selected ANSI GDI glyph cache, native numeric formatter and whole-stringB610 lock/unlock. Required explicit captured domain:313D0=0/55C=0/blank-extent config0/display32/font548/35584/profile/313E8space advance. Native single/double-byte parsing, controls/spaces, signed advance, baselineY+ascent, primaryCOLORREF and source clipping preserved. Missing source/empty Cstring skip35598 clear; nonempty normal source clears before metric/helper. Complete cache preflight avoids active GDI fallback. Font/style rebuild epoch changes gate even when logical values restored; profile reconstruction remains required.
+
+Two .NET/current Unity PASS48 actualVM direct/numeric/mono/gray4/gray8 cases/196,608 exact source pixels/48 complete canonical range frames versus independent Python composition of verified x86 GDI packets.128 warm formatter→font→whole-run lock/glyph/unlock/range frames: Unity p950.0453ms/max0.1187ms, zero allocation/GDI/upload/grid work. Missing/empty/unprepared/profile/aspect/owner guards plus legacy metadata/RNG preservation covered. Existing12,174 VM/physical/finite/full queue/composition/save203/prefix regressions pass. Protected originals/saves/player/backend unchanged. Captured profile proof does not close native script font/aspect/55C/extent-mode1/new-content save/factory/video/full gameplay60FPS acceptance.
+
+Next: actual native selected font/style/aspect/reference metrics and configured text extents,55C decoration/movie/source-copy producers and authentic prefix. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped262 actualVM/font/B610/GPU/.NET/current Unity/save regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativePlainText262Acceptance.json.
+
+
+### Historical C3 actual204/205 command sequencing261 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Canonical204/205 can now use explicitly prepared same-VM/same-source-table text producer.204 progress9 thenY/X/string/slot;205 progress13 thenX/flags/width/value→formatter→Y/slot→draw. Formatter callbacks can mutate late global operands; late failures preserve preceding formatter effects. Reusable32-byte numeric result; malformed output, wrong owner/rebind/reentry and unknown font/source/extent gate. No legacy text metadata fallback. Captured callback adapters prove command order, not actual selected font/GPU text producer integration.
+
+Two .NET/current Unity PASS12,174 actualVM checks, including28 new text success/operand/formatter/output/owner/error/state cases. Current physical/GDI/GPU glyph/finite/full queue/composition/native save203/prefix regressions pass. Initial overly broad signature edit narrowed; retained failed build. Raw185/legacy text metadata/resource/RNG preserved; protected originals/saves/player/backend unchanged. No native-video/full gameplay60FPS acceptance yet.
+
+Next: join actual prepared ANSI font/extent/plain/55C writers and nativeB610 to204/205, recover script font/aspect/substitution, movie/source-copy and authentic prefix. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped261 actualVM order/.NET/current Unity/physical/save regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeTextCommands261Acceptance.json.
+
+
+### Historical C3 native205 numeric formatter260 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+407260/4181F0 pure prepared-buffer formatter now preserves native sign/zero-sign precedence, zero-fill/omission/low decimal truncation, sign-with-no-position#, INT_MIN remainder behavior, full-width CP932 bytes, flag2-before4 alignment and32-bit wrap/signed truncation. Exact caller tail preserved; reusable scratch and zero active allocation. Blank extent remains explicit required selected-font result. Negative/oversized unsafe buffer widths gate before writes; native stack-corruption policy not copied. Raw205/font callbacks/source writer still separate; legacy formatter/digit atlas unchanged.
+
+Owned x86 two identical repeats/independent Python/two .NET/current Unity PASS8,192 packets/262,144 caller bytes/16,391 checks.128 warmed formatter calls: Unity p950.0001ms/max0.0103ms/zero allocation. Current ANSI GDI/GPU/physical/finite/full queue/composition/raw VM/save203/prefix regressions pass. Protected originals/saves/player/backend unchanged. No native-video/full gameplay60FPS acceptance yet.
+
+Next: actual204/205 read/format/draw command ownership, selected-font/extent/aspect/substitution/55C producer integration, movie/source-copy and authentic prefix. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped260 native formatter/x86/Python/.NET/current Unity/save regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeNumeric260Acceptance.json.
+
+
+### Historical C3 selected ANSI GDI preparation259 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Explicit immutable60-byte selected LOGFONTA now uses native DISPLAY information DC/CreateFontIndirectA/GetTextMetricsA/GetGlyphOutlineA/identityMAT2, with complete signed font/profile/packed-character/format cache. Native548/35584 selects mono1/gray4-5/gray8-6. Cache miss gates; no GDI/fallback allocation during active lookup. Native empty bitmap may retain1x1 metrics: preserve metrics and skip pixel operation. Script-selected font/aspect/substitution/55C/204/205 sequencing not inferred; accepted legacy Unicode/default-font/glyph renderer unchanged.
+
+Owned x86 two byte-identical repeats, independent Python complete pixel oracle, two .NET and current Unity PASS12 profiles/576 packets/94,624 bitmap bytes/2,359,296 oracle pixels/576 actual GPU frames. Warm lookup→lock/write/glyph/unlock/render128 frames: Unity p950.0156ms/max0.2101ms, zero allocations/GDI calls/source preparation. Full existing physical/finite/queue/composition/VM/save203/prefix regressions pass. Probe linker/empty bitmap failures corrected and retained. Protected originals/saves/player/backend unchanged. No native-video/full gameplay60FPS acceptance yet.
+
+Next: recover actual native selected font state, aspect mode/ASCII substitution and204/205/55C command producers, movie/source-copy and authentic prefix. Corrected12-phase/video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped259 actual ANSI GDI/native glyph pixels/GPU/.NET/current Unity/save regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeFont259Acceptance.json.
+
+
+### Historical C3 nativeB610 texture/glyph ownership258 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Fresh source bootstrap now writes nativeB610=-1. Same-table normal private LockRect publishes slot only after success; UnlockRect clears only after success. Failed callbacks preserve precedingB610/current geometry. Nested/reentrant/wrong-slot/lifecycle/setup replacement gated; recovered valid domain is one owned normal texture. Glyph clip must match actualB610 source bounds and bound draw payload. Exact257 arithmetic now writes actual locked GPU bytes without readback/reupload/recreation; texture cannot be sampled before unlock. Actual GDI/font/55C/204/205/movie producers remain separate.
+
+Two .NET/current Unity PASS12,146 VM/ownership checks;512 glyph packets/98,304 exact GPU pixels/512 complete canonical frames against independent257 x86/Python oracle.128 warmed lock/glyph/unlock/compose frames: zero allocations/resource creation; Unity p950.0463ms/max0.1462ms. Existing196,608 physical oracle pixels,6,356,992 full backend pixels, original/private/created/finite/full queue/composition/native save203/prefix regressions pass. Protected originals/saves/player unchanged; development optional source-glyph ABI1 added beside target2/source-write1/source-copy1/created1/XYZ1. No actual font/native-video/full gameplay60FPS acceptance yet.
+
+Next: native selected GDI font/metric/bitmap producers and204/205 read/format/draw sequencing,55C decoration/movie producers and authentic prefix. Live device/window/input/audio, corrected12-phase/native-video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped258 nativeB610/GPU glyph/.NET/current Unity/full backend/save regressions. Evidence: Tools/Artifacts/CombatC3Animated/NativeTextureGlyph258Acceptance.json.
+
+
+### Historical C3 native glyph byte kernel257 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Pure required native32-bit45CFF0 glyph kernel now preserves mono packed bits/gray4 divide17/gray8 divide65, retained bounds/integer origins, COLORREF channels, zero coverage skip, transparent hiddenRGB replacement, RGB blend and max-alpha. Selected native GDI font/format flags/55C/205 numeric formatting/B610 texture lock producers are not inferred. Existing accepted legacy64/alpha-over renderer untouched. Documentation corrects original204 Y/X/string/ID and205 X/flags/width/value/formatter/Y/ID read order.
+
+Owned x86 plus independent Python byte oracle PASS512 packets/98,304 pixels/two identical repeats. Two .NET/current Unity PASS98,308 checks/zero warmed allocations; invalid GDI coverage rejects before writes. Full native-created/private original/physical range/queue/composition/finite/raw VM/native save203/prefix regressions pass. Initial new CLI mode omitted allowed-mode guard; corrected, retained failure. Protected originals/saves/player/backend unchanged. No actual font/source/GPU glyph/native-video/gameplay60FPS acceptance yet.
+
+Next: B610 native lock/unlock/source ownership and direct GPU glyph byte application, then actual GDI font/55C/204/205/movie producers and complete authentic prefix. Live device/window/input/audio, corrected12-phase/native-video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped257 native glyph byte oracle/.NET/current Unity/render/save regressions.  Evidence: Tools/Artifacts/CombatC3Animated/NativeGlyphRaster257Acceptance.json.
+
+
+### Historical C3 native-created kind0 content ownership256 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Canonical1F8 can now bind required private prepared native kind0 texture: level1/usage0/32-bit/managed/exact unpadded dimensions, no initial clear or upload. Every new logical creation invalidates pixel readiness; no guessed blank/white/preceding-owner contents displayed.208 metrics/full bounds available before authored initialization. Full RGBA write or full nonnegative-alpha20B fill defines content; partial/negative-alpha initialization keeps display/read gated. Same source-table/physical/writer owner required. Other native kinds/divided/padding/device/failure policy remain gated.
+
+Two .NET/current Unity PASS: four actual VM create/fill/render cycles/884 exact white/transparent/partial-alpha pixels/four canonical frame comparisons; replacement, unspecified read/draw, partial fill and release covered.128 warmed create/fill/range frames: Unity p950.0957ms/max1.6246ms, no active texture/grid creation. Existing196,608 physical oracle pixels/11,568 checks,6,356,992 full backend pixels, private original1,275,400 pixels/full queue/composition/finite/12,129 raw VM/native save203/prefix regressions pass. Protected originals/saves/player unchanged; optional created-source ABI1 beside target2/source-write1/source-copy1/XYZ1. Isolated frames are not full gameplay60FPS or native-video acceptance.
+
+Next: native text/font/glyph/B610 ownership and movie/source-copy producers, then full authentic prefix/live device/window/input/audio. Fresh257 font review exposes accepted legacy glyph differences: native gray8 divides65 and alpha=max(existing,coverage), unlike legacy64/alpha-over. Recover native path separately; accepted legacy renderer untouched. Corrected12-phase/native-video/60FPS/state/RNG/replay/save/input/audio gates and urgent postcombat queue remain.
+
+Agent test: PASS scoped256 actual VM/native-created pixels/GPU/.NET/current Unity/full backend/save regressions.  Evidence: Tools/Artifacts/CombatC3Animated/NativeCreatedSource256Acceptance.json.
+
+
+### Historical C3 private ordinary image ownership255 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Prepared ordinary load can now own explicit private slot/resource/key GPU texture. Exact immutable source bytes copied into existing private texture before native bind; writer joins same physical geometry/token. Shared cache remains immutable. Private mapping rejects cross-slot texture alias, wrong key/dimensions/owner; writer rejects a payload different from actual draw source. Release/reload restores full native content before display; content version separate from logical source epoch. Divided/native creation/text/movie paths remain separate.
+
+Two .NET/current Unity PASS: eight actual VM load/fill/render/release/reload cycles,7,072 exact synthetic pixels/eight rendered comparisons; original13366/14172 match all1,275,400 logical pixels.128 warmed original private-load-plus-range frames: Unity p951.2125ms/max1.6351ms, no active texture/grid creation. Copy has zero managed allocations. Existing196,608 physical oracle pixels/10,187 checks,6,356,992 full backend pixels, full queue/composition/finite/12,129 raw VM/native save203/prefix regressions pass. Original workloads here are isolated source/range frames, not full gameplay/native-video acceptance. Protected originals/saves/player unchanged; development optional source-copy ABI1 added beside target2/source-write1/XYZ1.
+
+Next: native-created kind0 private sources with unspecified initial content, authored initialization before display, then text/movie/B610 producers and complete prefix. Live device/window/input/audio and corrected12-phase/native-video/60FPS/state/RNG/replay/save/input/audio gates remain. Urgent postcombat queue unchanged.
+
+Agent test: PASS scoped255 actual VM/private original bytes/GPU/.NET/current Unity/full backend/save regressions.  Evidence: Tools/Artifacts/CombatC3Animated/PrivateImageOwnership255Acceptance.json.
+
+
+### Historical C3 canonical rectangle content producer254 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Raw20B now preserves native X/Y/size/alpha/RGB/slot evaluation, signed wrap and alpha upper-only clamp.47F960728=1 publication precedes source validation and retained-bounds clipping; empty rectangles bypass virtual fill. Same-table private ordinary source writer uses actual existing GPU lock/fill/unlock. Geometry/resource718/key71C/raw185/legacy FIELD/RNG preserved. Unrecovered204/205/207 now gate under canonical owner instead of falling through to legacy metadata. Missing source/virtual failure retain preceding728 write; out-of-table memory corruption/native exception policy remains gated.
+
+Two .NET/current Unity PASS12,129 actual VM checks. Eight authored fill variants:1,768 exact source pixels/eight canonical rendered comparisons against independently prepared expected bytes, zero active upload/grid work.128 warmed fill-plus-range frames: zero allocations; Unity p950.0419ms/max0.2772ms. Existing196,608 physical oracle pixels/2,352 checks/full queue/composition/finite/native save203/prefix regressions pass. These isolated synthetic frames do not establish gameplay60FPS/native-video acceptance. First physical test exposed absent private edge0 child-grid route; explicit matching ordinary child route fixed, failure retained. Protected originals/saves/player/backend unchanged.
+
+Next: native private created/loaded source content ownership and shared-cache copy-on-write, then text/movie writers/B610 and complete prefix. Live device/window/input/audio and corrected12-phase/native-video/60FPS/state/RNG/replay/save/input/audio gates remain. Urgent postcombat queue unchanged.
+
+Agent test: PASS scoped254 actual VM/native clipping/private GPU/.NET/current Unity/save regressions.  Evidence: Tools/Artifacts/CombatC3Animated/NativeSurfaceFill254Acceptance.json.
+
+
+### Historical C3 private mutable GPU transport253 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Optional source-write ABI1 added beside target ABI2/XYZ ABI1. Explicit private ordinary RGBA texture owns native full level0 LockRect, validated RGBA and32-bit native fill writes, UnlockRect and separate content version. Existing GPU resource/token/child dimensions remain stable. Negative alpha preserves alpha; nonnegative low byte replaces it. No blank native creation inferred. Shared immutable cached or divided textures reject writes; mutable textures cannot enter shared image cache. Retired/foreign/unlocked/double-lock/locked-replacement/rectangle guards covered.
+
+Two .NET/current Unity PASS64 cases/28,432 checks/28,288 exact source plus GPU pixels; warmed128 writes zero managed allocations/texture preparation delta. Unity p950.0005ms/max0.0029ms. Existing6,356,992 backend regression pixels,196,608 raw range pixels,1,932,288 queue pixels/768 composition pixels/finite/source lifetime/native save203/prefix regressions pass. Protected originals/saves/player unchanged. Development DLL updated with optional export; shipping179 DLL untouched. Isolated transport measurements are not gameplay60FPS acceptance.
+
+Next: native20B rectangle read/clip/fill sequence and private source producer ownership; nativeB610 initialization/lock/unlock, created/text/movie writers and complete prefix remain. Live device/window/input/audio plus corrected12-phase/native-video/60FPS/state/RNG/replay/save/input/audio gates remain. Urgent postcombat queue unchanged.
+
+Agent test: PASS scoped253 numeric GPU transport/.NET/current Unity/full backend/save regressions.  Evidence: Tools/Artifacts/CombatC3Animated/PreparedMutableSource253Acceptance.json.
+
+
+### Historical C3 original logical image preparation252 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Read-only VFS preparation now decodes required native32-bit standard positive-height BMP24/32 and known ACGF8/24/ACIF sections into top-down RGBA, with exact fullARGB key/hash/dimensions. Native BMP fixed-header/sequential/bottom-up interpretation preserved; broader accepted Unity decoder remains unchanged. Unsupported formats/profiles, native allocated padding/device format and mutable source contents remain gated. Cache upload/child preparation occurs outside active commands; duplicate physical key and active preparation reject before upload.
+
+Two .NET/current Unity PASS: 10 independent packets; Unity1,276,439 checks including all1,275,400 original first-battle pixels against accepted decoder. Actual VM249/208 loads prepared originals without active decode/upload/grid work.11,997 raw VM checks,196,608 physical oracle pixels/539 checks/zero hot draw allocations and full queue/composition/finite/save203/prefix regressions pass. Cached Unity p950.0039ms/max0.0062ms; not gameplay FPS acceptance. Protected originals/saves/player/backend unchanged.
+
+Next: native writable texture/LockRect/UnlockRect ownership and created/text/movie content. Fresh431D00 shows divided writable access throws; ordinary46C590 returns D3D texture40C, not CPU bytes. Immutable loaded cache requires private mutable ownership before writers. Complete prefix/live window/device/input/audio and corrected12-phase/native-video/60FPS/state/RNG/replay/save/input/audio gates remain. Urgent postcombat queue unchanged.
+
+Agent test: PASS scoped252 numeric/.NET/current Unity/original logical bytes/physical/save regressions.  Evidence: Tools/Artifacts/CombatC3Animated/NativeImagePreparation252Acceptance.json.
+
+
+### Historical C3 prepared cached physical image loader251 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Canonical1F9/249 now connects cached required native dimensions/hash/key/mode variants to precomputed physical child grids, fresh logical source owners and GPU range draw. Bind performs no VFS/decode/child construction/upload. Retirement removes matching physical slot; next native draw sees absent source and returns false after evaluation. Distinct archive leases reject stale/foreign release, loader rebind and initialization/release reentry. Captured immutable synthetic pixels prove connection, not actual original decode/device-format/window/cache adoption.
+
+Two .NET/current Unity PASS11,997 actual VM checks and196,608 physical oracle pixels/525 checks/zero hot draw allocations. Ordinary/divided cached frames equal captured physical references; release leaves target unchanged.128 warmed loads per process: Unity p950.0043ms/max0.0085ms, zero grid/upload delta. These isolated immediate operations are not representative gameplay60FPS acceptance. Finite/full queue/composition/save203/prefix regressions pass; originals/checkpoints/shipping/backend unchanged. First synthetic header omitted required1C; corrected and retained failure.
+
+Next: actual immutable VFS/image byte decode/preparation/native32-bit upload facts, then mutable created/text/movie content, complete prefix/live window/device/input/audio and corrected12-phase/native-video/60FPS/state/RNG/replay/save/input/audio acceptance. Urgent postcombat queue unchanged.
+
+Agent test: PASS scoped251 actual VM/.NET/current Unity/physical cached loader/shared GPU/save regressions.  Evidence: Tools/Artifacts/CombatC3Animated/PreparedCachedImage251Acceptance.json.
+
+
+### Historical C3 fresh native source ownership250 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Explicit pristine bootstrap follows484DF0 paired descendingA5A8/B638 zero loop and413E50 exact1000 movie-pointer clear. Required native fresh source/movie absence and zero release locks now produced; reload718/key71C/created728 remain unknown until real writers. Bootstrap rejects captured/active/repeated state. Full window/device/startup not claimed.
+
+Two .NET/current Unity PASS11,973 actual VM checks including1000 fresh releases/resource queries, zero missing metrics and untouched unknown words. Physical/current Unity196,608 pixels/278 checks/zero hot draw allocations plus finite/full queue/composition/save203/prefix regressions pass. Originals/checkpoints/shipping/backend unchanged. No native-video/gameplay60FPS acceptance.
+
+Next: cached physical image source producer and native-created mutable pixel ownership, text/movie content writers/full prefix, then live window/device/input/audio and corrected12-phase/native-video/60FPS/state/RNG/replay/save/input/audio acceptance. Urgent postcombat queue unchanged.
+
+Agent test: PASS scoped250 actual VM/.NET/current Unity/shared GPU/save regressions.  Evidence: Tools/Artifacts/CombatC3Animated/NativeSurfaceStartup250Acceptance.json.
+
+
+### Historical C3 native image loader producer249 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Canonical1F9/249 now retires movie before source resolution/key/repeated slot read; same-table prepared archive lease required. Unconditional old-source destruction precedes new unknown owner/virtual upload. Source/backend publishes actual partial fields. Successful bind precedes718 identity/71C key/728 flag update; failed upload clears only718, retains prior key/flag and partial source. Signed native key conversion preserved. Lease rejects foreign/repeated release and backend rebind. Owned cleanup on invalid operands is transport protection, not recovered native exception policy. Adapter proof does not claim actual VFS/decode/upload/cache/device format recovery.
+
+Two .NET/current Unity PASS6,969 actual VM checks; physical/current Unity196,608 pixels/278 checks/zero hot draw allocations and finite/full queue/composition/save203/prefix regressions pass. Ordinary/divided modes, callback-mutated repeated slot, upload failure and lease ownership covered. Originals/checkpoints/shipping/backend unchanged. No native-video/gameplay60FPS acceptance.
+
+Next: fresh native source/movie pointer and lock initialization, then cached physical image/create producer, text/movie content writers and complete prefix; live window/device/input/audio and corrected12-phase/native-video/60FPS/state/RNG/replay/save/input/audio acceptance remain. Urgent postcombat queue unchanged.
+
+Agent test: PASS scoped249 actual VM/.NET/current Unity/shared GPU/save regressions.  Evidence: Tools/Artifacts/CombatC3Animated/NativeSurfaceLoader249Acceptance.json.
+
+
+### Historical C3 native created-surface producer248 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Canonical1F8 retires first movie owner, reads kind/height/width/repeatedID, clears718/sets728 before unconditional old source destructor, assigns new unknown source before virtual initialization. Successful46B020/433670 path publishes authored dimensions/kind/full bounds before physical binding. Failed initialization retains new unknown owner without fabricated metrics/bind. Same-table prepared backend required; callback adapter proves sequencing, not native device allocation/format/blank content or production cache acceptance.
+
+Two .NET/current Unity PASS6,877 actual VM checks. Physical/current Unity196,608 oracle pixels/278 checks/zero hot draw allocations plus created-source frame equality pass with explicitly supplied synthetic pixels. Existing finite/full queue/composition/save203/prefix regressions pass; originals/checkpoints/shipping/backend unchanged. No native-video/gameplay60FPS acceptance.
+
+Next: native1F9/249 loader/read order/content ownership and prepared cached physical source producer, text/movie writers and complete prefix; then live window/device/input/audio and corrected12-phase/native-video/60FPS/state/RNG/replay/save/input/audio acceptance. Urgent postcombat queue unchanged.
+
+Agent test: PASS scoped248 actual VM/.NET/current Unity/shared GPU/save regressions.  Evidence: Tools/Artifacts/CombatC3Animated/NativeSurfaceCreate248Acceptance.json.
+
+
+### Historical C3 native surface release/resource identity247 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Canonical1FA retires captured movie owner before rereading slot, then honors required nativeB638 lock. Unlocked release clears718 before source destructor and nulls geometry afterward; locked source keeps identity/geometry.216 reads canonical reload metadata before integer destination. Unknown lifecycle facts gate; raw1F8/1F9 no longer fall through to legacy resources. Captured retirement callbacks are explicit; live movie/loader producers remain required.
+
+Two .NET/current Unity PASS6,858 actual VM checks including callback-mutated integer pointer, locked/missing/repeated release, resource error/read order. Physical/current Unity196,608 pixels/272 checks/zero hot allocations pass with native release retiring bound geometry. Finite/full queue/composition/save203/prefix regressions pass; originals/checkpoints/shipping/backend unchanged. Initial local naming build failure corrected; evidence retained. No native-video/gameplay60FPS acceptance.
+
+Next: native source creation/load producers and text/movie content writers, then complete prefix/live window/device/input/audio and corrected12-phase/native-video/60FPS/state/RNG/replay/save/input/audio acceptance. Urgent postcombat queue unchanged.
+
+Agent test: PASS scoped247 actual VM/.NET/current Unity/shared GPU/save regressions.  Evidence: Tools/Artifacts/CombatC3Animated/NativeSurfaceRelease247Acceptance.json.
+
+
+### Historical C3 captured native surface geometry246 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Canonical208 reads required captured native410/414 metrics independently of upload padding/bounds;209 preserves repeated coordinate reads, wrapped bounds, progress and ordered/partial destinations. Same source-table geometry now feeds copied physical clipping immediately. Foreign/replaced/retired bindings reject. Record reset preserves separate source table. Missing metrics zero without creation; unrecovered native error policies remain gated. Captured setup is not live native creation/load/release ownership.
+
+Two .NET/current Unity PASS6,839 actual VM checks; two physical/current Unity PASS196,608 pixels/271 checks/zero hot allocations. Mutable empty bounds preserve target without physical scene. Existing finite159,742/full queue1,932,288/composition768/save203/prefix142,371 inputs/RNG2888055511 regressions pass. Originals/checkpoints/shipping/backend unchanged; no native-video/gameplay60FPS acceptance.
+
+Next: native source creation/load/release and movie/text writer ownership, then complete prefix/live window/device/input/audio and corrected12-phase/native-video/60FPS/state/RNG/replay/save/input/audio acceptance. Urgent postcombat queue unchanged.
+
+Agent test: PASS scoped246 actual VM/.NET/current Unity/shared GPU/save regressions.  Evidence: Tools/Artifacts/CombatC3Animated/NativeSurfaceGeometry246Acceptance.json.
+
+
+### Historical C3 native digit record producer245 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Canonical2DA owns eleven cached profiles with known-word masks and native partial writes.23B validates profile before ID, rereads count and erases signed span before per-visible X/Y reads; signed remainder, packed IDs, pixel center division, alignment/zero-fill precedence and wrapped RECT/position preserved. Invisible arithmetic-only tail skipped; no authored wait changed. Unknown profile fields reject. Legacy historical edge discrepancies documented, not accepted as parity.
+
+Two .NET/current Unity PASS6,823 actual VM checks including520 independent decimal/layout cases, all185 existing-record preservation through signed wrap, count0/INT_MIN and coordinate/error/partial-profile cases. Existing finite159,742/raw manager196,608/full queue1,932,288/composition768/fresh save203/prefix142,371 inputs/RNG2888055511 pass; originals/checkpoints/shipping/backend unchanged. No native-video/gameplay60FPS acceptance.
+
+Next: native surface410/414 metrics and per-source209 bounds, source/text/movie writer ownership and complete prefix; then live window/device/input/audio before corrected12-phase/native-video/60FPS/state/RNG/replay/save/input/audio acceptance. Fresh416250/47BA80 confirms per-source geometry, independent of upload padding. Urgent postcombat queue unchanged.
+
+Agent test: PASS scoped245 actual VM/.NET/current Unity/shared GPU/save regressions.  Evidence: Tools/Artifacts/CombatC3Animated/NativeRawDigits245Acceptance.json.
+
+### Historical C3 native finite rotation244 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Finite rotation now follows fresh79170 proof: axis reciprocal multiply versus angle direct division, storedfloat duration, unchanged current/target during interpolation, raw tail2D4..2E0, strict delay, endpoint matrix/axis/angle/reset. Shared clock/order/force/detach/pending retained. Positive finite rotation no longer draw gate; perspective remains gated.
+
+Owned x86/rational24/two .NET/current Unity PASS4,096 cases/81,920 oracle words/159,742 copied checks,2,158 duration-rounding and1,310 angle-division differences exposed; zero hot allocations. Current Unity2,410 actual VM/raw manager196,608/full queue1,932,288/composition768/fresh save203 and prefix142,371 inputs/RNG2888055511 regressions PASS. Oracle initially used Python float1/d instead of Fraction; corrected, failure retained. Both243217-assertion exchanges unchanged; shipping/checkpoints/originals/backend unchanged. No native-video/gameplay60FPS acceptance.
+
+Next: raw internal digit/text/resource writer and complete prefix ownership, then live resources/window/device/movie/input/audio before corrected12-phase/native-video/60FPS/state/RNG/replay/save/input/audio acceptance. Urgent postcombat queue unchanged.
+
+Agent test: PASS scoped244 native/rational/copied/.NET/current Unity/shared GPU/save regressions.  Evidence: Tools/Artifacts/CombatC3Animated/NativeFiniteRotation244Acceptance.json.
+
+### Historical C3 raw integer pointers/prepared rotation243 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Canonical raw reader now retains exact6/12 integer-pointer FILD before percentage division; legacy numeric reader unchanged. Explicit registry preparation resolves rotation hardware before active work.1FE/21F preserve four numeric reads before reversed integers/ID, full current/target matrices, axis/angle/shared start/pending and inactive target gating. Positive finite rotation interpolation remains draw gate, not declared recovered.
+
+Two .NET/current Unity PASS2,410 actual VM checks,64 current/target matrices versus independent223 oracle and saved-prefix142,371 inputs/RNG2888055511 unchanged. Raw manager196,608/full queue1,932,288/composition768/fresh save203 regressions PASS; originals/checkpoints/shipping unchanged. No native-video/gameplay60FPS acceptance.
+
+Next: native finite rotation interpolation/raw tail writeback; full raw prefix/internal writers/live resources/window/device/movie/input/audio remain before corrected12-phase/native-video/60FPS/state/RNG/replay/save/input/audio acceptance. Urgent postcombat queue unchanged.
+
+Agent test: PASS scoped243 actual VM/.NET/current Unity/shared GPU/save regressions.  Evidence: Tools/Artifacts/CombatC3Animated/NativeRawVm243Acceptance.json.
+
+### Historical C3 raw getters/color/ambient/atlas242 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Actual VM218/21A reads retained vectors regardless of active bit; missing reads zero without creation, destination writes preserve order/partial publication.202/203/232 retains alpha/RGB order, conditional ID rereads, missing-white/current color inheritance and explicit alpha clamp. Native ambient mapping231 atlas/232 color/233 scale/234 axis/235 translation;230 clears proven cyclic fields only.239 reverse reads and inactive timed ensure. Existing control/clear/query add no dirty. Exceptional float/pointer ownership remains gated.
+
+Two .NET/current Unity PASS98 actual VM checks and saved-prefix142,371 inputs/RNG2888055511 unchanged. Raw manager196,608 pixels/full queue1,932,288/composition768/fresh save203 regressions PASS; protected originals/checkpoints/shipping unchanged. No native-video/gameplay60FPS acceptance.
+
+Next: integer-pointer numeric reads and prepared immediate/timed rotation setters, then full raw prefix/internal writers/live resources/window/device/movie/input/audio before corrected12-phase/native-video/60FPS/state/RNG/replay/save/input/audio acceptance. Urgent postcombat queue unchanged.
+
+Agent test: PASS scoped242 actual VM/.NET/current Unity/shared GPU/save regressions.  Evidence: Tools/Artifacts/CombatC3Animated/NativeRawVm242Acceptance.json.
+
+### Historical C3 actual VM canonical raw binding241 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Actual VM1F6/1F7/1FB/1FD/1FF/214/215/217/219/21D/21E/220/242 now route to attached raw registry. Native progress/read order, repeated RECT reads, exact integer percentage division, full185 copy/swap and inactive timed ensure preserved. No legacy scene/layer synthesis. Unrecovered raw setters stop honestly. Source/window/internal writers/full raw prefix/save remain gates.
+
+Two .NET/current Unity PASS52 actual VM checks; saved-prefix142,371 inputs/RNG2888055511 unchanged. Existing raw manager196,608 pixels, full queue1,932,288 pixels/composition768 and fresh native save203 regressions PASS. First fixture lacked input-bank promotion and used incorrect overflow sum; corrected and retained failures. No native-video/gameplay60FPS acceptance; protected originals/checkpoints/shipping unchanged.
+
+Next: remaining raw getters/color/ambient/atlas and numeric reader contracts, then complete authentic raw prefix/live sources/window/device/movie/input/audio before corrected12-phase/native-video/60FPS/state/RNG/replay/save/input/audio acceptance. Urgent postcombat queue unchanged.
+
+Agent test: PASS scoped241 actual VM/.NET/current Unity/shared GPU/save regressions.  Evidence: Tools/Artifacts/CombatC3Animated/NativeRawVm241Acceptance.json.
+
+### Historical C3 canonical raw manager/range240 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Native range/whole manager can now traverse canonical raw registry in signed order without legacy layer snapshots. Matching host registry required. Active/non-suppressed predicate and signed range retained; suppression10000 clears on every visited slot, including inactive/out-of-range/extreme keys. Queue phase precedes capture; structural mutation during traversal rejects. Prepared raw range adapter couples copied physical drawer and enforces89C20 flag0. Captured raw slots traverse without allocations.
+
+Two .NET/current Unity PASS64 independent234 packet/D3D frames/196,608 pixels/process,267 raw-manager/ownership/device/clock checks, zero active allocations. Failed physical begin preserves force/pending/dirty; next successful manager consumes retained force. First extended fixture forgot to consume force before timed test; corrected fixture and retained failure. Whole-map signed extremes, suppression cleanup, missing source endpoints pass. Current Unity full XYZ/queue/fade/arithmetic/actual VM/prefix/fresh save203 regressions PASS; originals/checkpoints/shipping unchanged. Synthetic only; no native-video/gameplay60FPS acceptance.
+
+Next: actual VM raw record setters/lifecycle and complete prefix ownership, then live resources/window/device/movie picture-copy/input/audio before corrected12-phase/native-video/60FPS/state/RNG/replay/save/input/audio acceptance. Urgent postcombat queue unchanged.
+
+Agent test: PASS scoped240 raw manager-to-physical/.NET/current Unity/GPU/save regressions.  Evidence: Tools/Artifacts/CombatC3Animated/NativeRawRange240Acceptance.json.
+
+
+### Historical C3 copied record physical draw239 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Copied raw record now connects to same-manager finite/ambient composition, ordinary configured-view signed range/flag bypass, supplied native bounds, clipping/no-center position and prepared source/CPU/GPU. Physical host requires active registry callback; direct invocation rejects. Missing source returns false after evaluation, commits raw start/endpoint/pending as native; empty clip returns true without physical scene. Source tokens reject retirement. Explicit captured matrices/window/target/source facts required; special mode2 view decomposition, blend/window/center branches and live producers remain gates.
+
+Independent234 packet/D3D oracle versus two .NET/current Unity PASS64 complete static raw-record frames/196,608 pixels/process,263 ownership/raw/clock checks and zero active allocations. Supplied native bounds intentionally independent of upload dimensions. Current Unity full XYZ/queue/fade/arithmetic/actual VM/prefix/fresh save203 regressions PASS; protected originals/checkpoints/shipping unchanged. Synthetic cost only; no native-video/gameplay60FPS acceptance.
+
+Next: make native manager/range traverse raw registry and clear per-record suppression, then actual VM setters/prefix/live source/window/device/movie picture-copy/input/audio before corrected12-phase/native-video/60FPS/state/RNG/replay/save/input/audio acceptance. Urgent postcombat queue unchanged.
+
+Agent test: PASS scoped239 copied record physical/.NET/current Unity/GPU/save regressions.  Evidence: Tools/Artifacts/CombatC3Animated/PreparedRecordRaster239Acceptance.json.
+
+
+### Historical C3 native sprite no-center position238 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Native47DAC0 no-center position now retains outer/selected/source/window branches, source20..29 FMUL/FADD(+0.5)/truncate/FILD24 and ordinary offset/factor additions. Pinned00574620 double3FE0000000000000 proves bias omitted by decompilation. Captured facts required. XYZ raw-word API preserves untouched Z and bypassed coordinates; unsupported touched arithmetic rejects. Centered overload/live source/window/device owners remain gates.
+
+Owned x86/independent rational24/two .NET/current Unity PASS4,096 cases/12,288 words/12,293 checks,469 negative biased conversions, zero active allocations. First Unity caught float-argument quieting of untouched signaling NaN Z; corrected raw-word API passes. Failure artifacts retained. Current Unity connected/full XYZ/queue/fade/arithmetic/actual VM/prefix/fresh save203 regressions PASS; protected originals/checkpoints/shipping unchanged. No native-video/gameplay60FPS acceptance.
+
+Next: connect copied record/ordinary view/bounds/position/prepared physical draw and raw writeback, then complete actual VM setters/prefix/live resources/window/device/movie picture-copy/input/audio before corrected12-phase/native-video/60FPS/state/RNG/replay/save/input/audio acceptance. Urgent postcombat queue unchanged.
+
+Agent test: PASS scoped238 raw numeric position/.NET/current Unity/GPU/save regressions.  Evidence: Tools/Artifacts/CombatC3Animated/NativeSpritePosition238Acceptance.json.
+
+
+### Historical C3 actual VM record lifecycle237 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Actual VM1F7/21D/214 now publishes progress5 before operand2 then operand1;215 progress precedes source lookup/write. Both renderer/scene retirement retain native signed-end comparison: wrapped positive range empty, count<=1 single erase. Successful ordinary commands preserve state. Native raw registry236 retains complete lifecycle ownership; live raw setter/source/window/physical graph remains unjoined.
+
+Two .NET/current Unity PASS30 actual VM order/progress/error/range checks plus combined raw/GPU/arithmetic/window/prefix/fresh save203 suites. Authentic replay inputs142,371/RNG2888055511 preserved. Both217-assertion exchanges PASS/byte-identical; fixture SHA2CDFCD2F3CA7B14C7237E672DBF9978B79AF7E2944066309890CDADADE9E08C0 unchanged. Regression first failed because old oracle expected unsigned wrapped erase; corrected oracle uses signed native843C0 comparison, failure retained. Protected originals/checkpoints/shipping unchanged. No native-video/gameplay60FPS acceptance.
+
+Next: complete required sprite window-position/matrix/source policy and raw VM setter/prefix ownership, then movie picture-copy/input/audio before corrected12-phase native-video/performance/state/RNG/replay/save/input/audio acceptance. Urgent postcombat queue unchanged.
+
+Agent test: PASS scoped237 actual VM/.NET/current Unity/GPU/save/exchange regressions.  Evidence: Tools/Artifacts/CombatC3Animated/NativeRecordLifecycle237Acceptance.json.
+
+
+### Historical C3 native raw record lifecycle236 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Native raw registry supports reset/erase/copy/swap/active source query. Reset preserves pending/both clocks, clears Dirty/Force/Origin/Delay and conditionally all flags on10000. Erase dirties only present slots; signed range overflow preserved through sparse traversal. Clone copies all185; missing source creates nothing. Swap preserves existing slot identities; sole record moves by payload copy; all branches dirty. Actual VM/setter/source/window/physical owners remain unjoined.
+
+Two .NET/current Unity PASS214,902 checks including3,000 independent lifecycle model steps, raw payloads, reset/transition aliases, signed overflow and zero hot allocations. Current Unity connected/full XYZ/queue/fade/arithmetic/window/prefix/fresh save203 regressions PASS. Numeric authentic saved-prefix observer retains142,371 inputs/RNG2888055511. Protected originals/checkpoints/shipping unchanged. No native-video/gameplay60FPS acceptance.
+
+Next: authentic VM operand order and complete raw setter/prefix ownership, then live source/window/viewport/device and movie picture-copy/input/audio policy before corrected12-phase native-video/performance/state/RNG/replay/save/input/audio acceptance. Urgent postcombat queue unchanged.
+
+Agent test: PASS scoped236 raw lifecycle/.NET/current Unity/GPU regressions/shared save.  Evidence: Tools/Artifacts/CombatC3Animated/NativeRecordLifecycle236Acceptance.json.
+
+
+### Historical C3 native record initializer/copied registry235 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Shared478A40 initializer overwrites all185 words with native white/eight-matrix defaults; configured view now uses same initializer without changing reset dirtiness. Registry ensure preserves existing slot identity/raw words, creates initialized missing signed-key slots and dirties once. One reusable copied owner retains registry until draw returns, then commits all185 even when physical draw reports false. Inactive slots skip; foreign host/missing direct lookup/reentry/unsupported exception/raw mutation reject. Native unchecked missing map insertion is undefined and never recreated. Reset/invalidate/copy/VM/source/window/physical host remain unjoined.
+
+Owned native-shaped initializer/independent integer oracle PASS1,024 cases/190,464 words/two outputs; two .NET/current Unity PASS189,640 checks/zero existing-slot draw allocations. Initial sorted-map lookup allocated24 bytes/call; retained diagnostic and replaced hot lookup with dictionary plus signed key list prepared only at creation. Current Unity connected/full XYZ/queue/fade pixels, arithmetic/window/prefix/fresh native save203 suites PASS. Protected originals/checkpoints/shipping/backends unchanged. No native-video/gameplay60FPS acceptance.
+
+Next: native record reset/invalidation/copy/query lifecycle and authentic VM setter ownership, then live source/window/viewport/device and movie picture-copy/input/audio policy before corrected12-phase native-video/performance/state/RNG/replay/save/input/audio acceptance. Urgent postcombat graphics/window/fullscreen/resolution/movement/gauges/ready save<=2s unchanged.
+
+Agent test: PASS scoped235 integer/raw/copied ownership/.NET/current Unity/GPU regressions/shared save.  Evidence: Tools/Artifacts/CombatC3Animated/NativeRecordRegistry235Acceptance.json.
+
+### Historical C3 connected prepared source/CPU/GPU234 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+One prepared owner now connects divided-source232, quad230, CPU batch231 and physical XYZ/UV233. Child bindings retain actual queried texture dimensions and owning host identity; foreign/forged children, changed upload division and replaced source/target reject. Explicit supplied projection/matrix/capacity/dispatch and successful captured outer scene required; synchronous borrowed buffer consumed before return. All immutable geometry/bindings prepared before gameplay. Original source/window/device/registry owners and factory remain unjoined.
+
+Independent integer/rational24 traversal plus rational32 CPU arithmetic using pinned RCPPS hardware witnesses, separate native-shaped D3D buffers, two .NET/current Unity PASS64 complete multi-child/nonidentity/homogeneous frames/196,608 pixels/process;136 ownership checks, zero active allocations. Current Unity complete submission p950.0942ms/max8.3849ms, synthetic only. Existing full XYZ393,216/queue-fade1,932,288/VM768/Unity composition768 pixels and current arithmetic/window/prefix/fresh native save203 suites PASS. Backend ABI2/extension1 SHA B481548B70EEEBA663D0302AC4A0F10BC55B89C31525D726CF71326DB5BC1323 unchanged since233. Protected originals/checkpoints/shipping unchanged. No native-video/gameplay60FPS acceptance.
+
+Next: native raw record registry initialization/creation/reset/copy and post-draw writeback, then live source/window/viewport/device/VM prefix/movie picture-copy/input/audio owners before corrected12-phase native-video/performance/state/RNG/replay/save/input/audio acceptance. Urgent postcombat graphics/window/fullscreen/resolution/movement/gauges/ready save<=2s unchanged.
+
+Agent test: PASS scoped234 connected synthetic CPU/GPU/.NET/current Unity/GPU regressions/shared save.  Evidence: Tools/Artifacts/CombatC3Animated/PreparedSpriteConnection234Acceptance.json.
+
+### Historical C3 full XYZ/UV physical sprite path233 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Owned target raster ABI2 now provides optional sprite-vertices extension ABI1: required source/target tokens, actual child dimensions, stride24 XYZ/color/UV and explicit projection16. Native triangle order0/1/2,2/1/3 retained; fixed-function identity world/view, linear/clamp and source-alpha selector0/1. Index/state resources prepared before active use; source replacement rejects before output mutation; inherited depth state retained and cached state restored after draw. Native source/window/viewport/device producers, buffer locks and HRESULT policy remain gates.
+
+Separate native-shaped D3D vertex/index-buffer oracle versus repeated .NET/current Unity PASS128 synthetic batches/393,216 pixels/process, zero active managed allocations; partial children, outside UV, alpha0/1, Z clipping and packet offsets covered. Same-context old ABI2 pixels exact after XYZ state restoration. Current Unity submission p95 0.0124ms/max0.0276ms; synthetic cost only, not gameplay60FPS acceptance. Rebuilt backend SHA B481548B70EEEBA663D0302AC4A0F10BC55B89C31525D726CF71326DB5BC1323. Prior GPU queue/fade1932288 pixels/process,768 VM pixels and Unity3x256 composition; current arithmetic/divided/batch/window/prefix/fresh native save203 PASS. Original/checkpoint/shipping hashes unchanged. Initial fixture path/child-count mistakes corrected; no native-video acceptance.
+
+Next: connect prepared divided-source/CPU batch/physical sink with explicit owner identity, then native source/window/viewport/device and post-draw copied-record registry writeback; live VM/prefix/movie picture-copy/input/audio policy before corrected12-phase native-video/performance/state/RNG/replay/save/input/audio acceptance. Urgent postcombat graphics/window/fullscreen/resolution/movement/gauges/ready save<=2s unchanged.
+
+Agent test: PASS scoped233 independent physical oracle/.NET/current Unity/GPU regressions/shared save.  Evidence: Tools/Artifacts/CombatC3Animated/NativeSpriteVertices233Acceptance.json.
+
+### Historical C3 native divided-source traversal232 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Prepared431EB0 traversal now preserves row-major source children, original X reset per row, stored24 accumulated X/Y advances, copied Z=+0 and required actual texture dimensions before cached UV products. Correct earlier177 child-clamping assumption:46B240 forwards RECT directly to Sprite.Draw; sampler clamps out-of-range UVs. Supplied positive in-grid source/division/child facts required. Child identity list retained independently; zero active allocations. Actual live source/division/capability/texture producer and physical drawing remain unjoined.
+
+Owned x86/independent rational24 PASS2,048 cases/1,050,624 words/two identical outputs;36 accumulated-position differences and1,213 rectangles outside actual child dimensions exposed. Two .NET/current Unity PASS1,052,678 checks/zero active allocations. Current batch202,004/coordinate655,366/quad172,039/clip66,565/ambient469,393/pivot30,015/finite/rotation/window24+53/view/static-prefix/fresh native save203 suites PASS. Protected originals/checkpoints/shipping/backends unchanged. No physical/native-video/gameplay60FPS acceptance.
+
+Next: native XYZ/UV physical draw and actual source/window/viewport/device owners, post-draw copied-record registry writeback, live VM/prefix/movie picture-copy/input/audio policy before corrected12-phase native-video/performance/state/RNG/replay/save/input/audio acceptance. Urgent postcombat graphics/window/fullscreen/resolution/movement/gauges/ready save<=2s unchanged.
+
+Agent test: PASS scoped232 native/rational/.NET/current Unity/shared save proof.  Evidence: Tools/Artifacts/CombatC3Animated/NativeDividedSource232Acceptance.json.
+
+### Historical C3 native CPU sprite batch ownership231 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Prepared Begin16 CPU queue now transforms pending vertices under previous matrix before SetTransform replacement, advances retained cursor, skips exact numeric identity (signed zero accepted), and preserves contiguous texture order at Flush/End. Incremental transforms retain original explicit10/12 scalar/bulk threshold and operate from reached cursor without touching earlier vertices. Required initial matrix, fixed prepared capacity, opaque texture identity and synchronous borrowed-buffer sink. Failed preparation/submission requires retirement. Actual source lifetime, device states, native ring-buffer offsets and failure/HRESULT behavior remain unjoined.
+
+Two .NET/current Unity PASS1,860 independent229 native/rational fixture cases/202,004 batch checks; coordinate suite655,366 checks also PASS after range overload. Zero active allocations including nonidentity transforms. Current Unity quad172,039/clip66,565/ambient469,393/pivot30,015/finite/rotation/window24+53/view/static-prefix/fresh native save203 suites PASS. Protected originals/checkpoints/shipping/backends unchanged. Initial231 shared run exposed wrong fixture filename; corrected before acceptance. No physical batch/native-video/gameplay60FPS acceptance.
+
+Next: native divided-source child traversal/clipping/position, actual source/window/viewport/device and physical draw/post-draw registry writeback; live VM/prefix/movie picture-copy/input/audio owners before corrected12-phase native-video/performance/state/RNG/replay/save/input/audio acceptance. Urgent postcombat graphics/window/fullscreen/resolution/movement/gauges/ready save<=2s unchanged.
+
+Agent test: PASS scoped231 CPU ownership/.NET/current Unity/shared save proof.  Evidence: Tools/Artifacts/CombatC3Animated/NativeSpriteBatch231Acceptance.json.
+
+### Historical C3 native sprite quad/UV and projection230 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Native no-center Draw now preserves TL/BL/TR/BR stride24 XYZ/color/UV, signed width/height and cached texture reciprocals before exact integer UV products. Begin16 projection retains supplied viewport offsets and authored half-pixel terms with staged24 arithmetic. Required texture/viewport facts are explicit; upload/window dimensions never substituted. Unsupported integer/nonfinite/subnormal domains reject before publication. Actual source, viewport, batch/flush and physical draw owners remain unjoined.
+
+Owned x86/independent rational24 PASS4,096 cases/172,032 words, two identical outputs;234 direct UV division differences exposed. Two .NET/current Unity PASS172,039 checks/zero active allocations. Current Unity coordinate655,366/clipping66,565/ambient469,393/pivot30,015/finite/rotation/window24+53/view/static-prefix/fresh native save203 suites PASS. Protected originals/checkpoints/shipping/backends unchanged. No native-video/transformed-record/gameplay60FPS acceptance.
+
+Next: actual source/window/viewport and SetTransform/Begin/Flush/End ownership, physical draw/post-draw registry writeback and live VM/prefix/movie picture-copy/input/audio policy before corrected12-phase native-video/performance/state/RNG/replay/save/input/audio acceptance. Urgent postcombat graphics/window/fullscreen/resolution/movement/gauges/ready save<=2s unchanged.
+
+Agent test: PASS scoped230 native/rational/.NET/current Unity/shared save proof.  Evidence: Tools/Artifacts/CombatC3Animated/NativeSpriteGeometry230Acceptance.json.
+
+### Historical C3 native sprite coordinate array229 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Native sprite coordinate array now preserves in-place stride24 XYZ/color/UV, opaque fields and untouched tail. Explicit threshold10/12 selects native four-vertex sums versus scalar remainder. Scalar uses paired x/y and z/translation; bulk sequentially adds z then translation. Hardware RCPPS estimate followed by stored32 refinement2*r-(r*w)*r and XYZ multiply retained; no exact division/affine substitute. Zero-W/nonfinite/subnormal arithmetic and unproved thresholds reject. New owned pure sys4_sprite_math.dll ABI1 SHA FB2C6D7C10E7717B38046882F8356BD494C351FDB238B59345894C7A19CBACC3; existing rotation/raster/integer/movie backends unchanged. Prepare resolves ABI/estimate binding before active work. Actual native process dispatch/batch/flush owner remains unjoined.
+
+Owned x86/independent rational32 oracle PASS4,096 cases/655,360 words, two identical outputs;3,569 threshold-profile differences exposed. Hardware reciprocal estimates are CPU witnesses, not CPU-independent mathematical oracle. Two .NET/current Unity PASS655,366 checks/zero active allocations. Current Unity clipping66,565/ambient469,393/pivot30,015/finite/rotation/window24+53/view/static-prefix/fresh native save203 suites PASS. Protected originals/checkpoints/shipping unchanged.227 physical GPU evidence remains scoped historical; no native-video/transformed-record/gameplay60FPS acceptance.
+
+Next: native sprite quad/UV and viewport projection, actual source/window/batch owners, physical draw/post-draw registry writeback and live VM/prefix/movie picture-copy/input/audio policy before corrected12-phase native-video/performance/state/RNG/replay/save/input/audio acceptance. Urgent postcombat graphics/window/fullscreen/resolution/movement/gauges/ready save<=2s unchanged.
+
+Agent test: PASS scoped229 owned CPU/rational/.NET/current Unity/shared save proof.  Evidence: Tools/Artifacts/CombatC3Animated/NativeSpriteTransform229Acceptance.json.
+
+### Historical C3 native sprite source clipping228 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+47DAC0 local source clipping now preserves signed-wrapped differences, stored24 integer-to-float deltas, authored +0 on unused position axes, right/bottom clamps then optional doubled-offset expansion with signed32 wrap and final empty-success decision. Supplied native source41C..428 bounds required; upload dimensions never substituted. Pure local result cannot alter raw185 copied record. Bounded native assembly rejects decompiler float-to-int aliases. Full source/window producer and sprite matrix/quad/raster remain unjoined.
+
+Owned x86/independent integer-rational oracle PASS8,320 cases/66,560 words, two identical outputs; two .NET/current Unity PASS66,565 checks/zero active allocations. Current Unity finite/ambient/window24+53/view/static-prefix/fresh native save suites PASS.227 GPU/resource-lifetime proof remains historical scoped1,932,288 pixels/process plus768 VM/renderer pixels; no backend change. Protected originals/checkpoints/shipping unchanged. No native-video/transformed-record/gameplay60FPS acceptance.
+
+Next: recover exact sprite vertex/4x4 transformation and required source/window branches, physical draw/post-draw registry writeback and live VM/prefix/movie picture-copy/input/audio owners before corrected12-phase native-video/performance/state/RNG/replay/save/input/audio gates. Urgent postcombat graphics/window/fullscreen/resolution/movement/gauges/ready save<=2s unchanged.
+
+Agent test: PASS scoped228 numeric oracle/.NET/current Unity/shared save proof.  Evidence: Tools/Artifacts/CombatC3Animated/NativeSpriteClip228Acceptance.json.
+
+### Historical C3 prepared GPU source lifetime227 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Prepared raster now retains source-upload tokens separately from target/effect tokens. Successful upload replaces identity; failed upload preserves old native source/token; missing/foreign/replaced resources reject through explicit reached RequireSource. Token dimensions/edge are upload facts, not native source clip bounds. Native47DAC0 looks up live A5A8 binding at draw entry; copied185-word record does not carry source pointer. Actual live binding/source bounds and physical draw remain unjoined.
+
+227Physical two fresh .NET processes/current227Unity PASS1,932,288 GPU pixels/process,768 actual-VM pixels; Unity renderer3 compositions/768 pixels. Real resource replacement/failure suite PASS7 checks/zero active allocations; complete coordinator zero allocations. Current Unity225-226 ambient469,393/pivot30,015 and all finite/rotation/window24+53/view/prefix198/fresh native save203 suites PASS. Prior226 numeric exchanges byte-identical; protected originals/checkpoints/shipping/native backend unchanged. Scoped synthetic composition proof, no native-video/transformed-record/gameplay60FPS acceptance.
+
+Next: recover native source clipping/4x4 geometry/window branches and draw/post-draw writeback, then actual VM/prefix/source registry/movie picture-copy/input/audio owners before corrected12-phase native-video/performance/state/RNG/replay/save/input/audio acceptance. Urgent postcombat graphics/window/fullscreen/resolution/movement/gauges/ready save<=2s unchanged.
+
+Agent test: PASS scoped227 repeated GPU/current Unity/resource lifecycle/shared save proofs.  Evidence: Tools/Artifacts/CombatC3Animated/PreparedSourceLifetime227Acceptance.json.
+
+### Historical C3 copied ambient record outputs225-226 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Copied-record ambient evaluation now follows finite preparation with separate five captured start clocks, unsigned32 color/atlas arithmetic, identity-to-target scale/translation, native generated rotation, odd-period overshoot and signed matrix-weight wrap. Ambient never raises finite PendingB57C; atlas dirties only when current/previous integer source frames differ. Opcode230 clears ambient4, atlas start21C and five periods220..230 while retaining four other starts and targets; existing-record reset does not dirty. Native assembly corrects decompiler float aliases. Required ambient pivot owner preserves outer bypass and offset-before-selected acquisition; selected38 applies offsets only in mode1. Complete finite/ambient pivot composition uses proved SSE arithmetic without skipping atlas-only pivot multiplications. Missing/foreign owners, invalid atlas metadata and unjoined perspective decomposition reject; no guessed OS geometry.
+
+225 owned x86/independent rational oracle PASS10,000 pivots/30,000 coefficients; two .NET/current Unity PASS30,015 checks.226 owned x86/independent integer/rational24 oracle PASS2,048 mixed finite/ambient cases/503,808 words, two identical outputs; rotation primitives remain native CPU witnesses. Final two .NET/current Unity PASS469,393 checks, zero allocations with all five ambient channels and complete matrix composition active. Existing finite local393,222/rotation138,233/copied-record254/view/window24+53/prefix198/first-pass195/fresh save203 suites PASS.226Regression all prior families/both217-assertion exchanges byte-identical; this regression preceded reset correction, which final .NET/current Unity directly verify. Initial226Unity retained; native230 reset review corrected its overbroad start clearing before acceptance. Protected originals/checkpoints/shipping/backends unchanged. No new physical transformed-draw/native-video/gameplay60FPS acceptance.
+
+Expanded effective BTL/FIELD numeric census includes202/203/233..235/239. BTL has32 timed colors/40 immediate colors/two finite atlases and no230..235; saved prefix still reaches12 resets/613 ambient atlases/five ambient colors. Legacy native flags do not expose that ambient owner; do not infer absence or reconstruct clocks from legacy elapsed values. Source binding word4 differs from asset kind.
+
+Next: bind native copied-record/source/target lifetime, full geometry/physical draw/post-draw writeback and actual VM/prefix/replay owners; preserve required projection branch and movie picture/copy/input/audio gates. Corrected12-phase native-video and60FPS/state/RNG/replay/save/input/audio acceptance still required. Postcombat urgent graphics/window/fullscreen/resolution/movement/gauges/ready save<=2s queue unchanged.
+
+Agent test: PASS scoped225-226 native/integer/rational/.NET/current Unity/regression.  Evidence: Tools/Artifacts/CombatC3Animated/NativeRecordAmbient226Acceptance.json.
+
+### Historical C3 finite local color/atlas224 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Copied native record now retains local prepared color/source rectangle separately from raw current/target fields.79170 finite color and239 atlas preserve native unsigned32 multiply-wrap/division, strict delayed visibility, shared zero start, coupled pending, force/detach, endpoint raw writeback and target-white reset. Inactive setters write nothing; invalid positive atlas metadata and unjoined perspective/finite rotation reject before raw mutation. Prepared getters reject incomplete preparation. Native word4 is source binding ID from1FB, distinct from asset kind.
+
+Owned x86/independent integer oracle PASS2,048 cases/393,216 words, two identical outputs. Two .NET processes/current Unity PASS393,222 checks, zero active color/atlas/matrix allocations. Authored Crossed Swords239 delay0/duration1000/28frames/7columns/flags0 tested with synthetic128 rectangle: strict initial hiding, intermediate frame14 and final collapse/raw writeback/wait completion. No source pixels decoded or rendered acceptance inferred. Copied-record composition suite254 checks; native rotation138,233 checks/current geometry24+53/prefix198/first-pass195/fresh native save203 PASS.224Regression prior families/both217-assertion exchanges byte-identical; protected originals/checkpoints/shipping/backends unchanged.
+
+Next: recover ambient record outputs and required window/projection branches, then source/target lifetime, native geometry/physical draw/post-draw writeback and live VM/prefix/replay owners. Finite rotation evaluation remains a generic gate; effective BTL and saved trace contain no21F. Complete movie picture/copy/input/audio policy before corrected12-phase native-video/60FPS/state/RNG/replay/save/input/audio gates. Postcombat urgent graphics/window/fullscreen/resolution/movement/gauges/ready save<=2s queue unchanged.
+
+Agent test: PASS scoped224 native/integer/.NET/current Unity/regression.  Evidence: Tools/Artifacts/CombatC3Animated/NativeRecordColorAtlas224Acceptance.json.
+
+
+### Historical C3 native generated rotation223 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Native rotation dispatch492E3D retains scalar492E66 FSINCOS under explicit SSE policy; normalization4915AA uses SSE49304 RSQRTSS/refinement. Angle conversion uses stored-single pi0057FDD0, staged24 multiply and divide180. New owned pure hardware helper preserves caller x87 control word; no managed sine/cosine approximation. Prepared rotation uses independent24 stored arithmetic and caller-owned scratch. Explicit finite/normal and bounded angle domain; original process/registry dispatch not observed. Other dispatch profiles remain gates.
+
+Owned x86/independent rational oracle PASS6,283 angles/100,528 matrix coefficients, two identical outputs. Hardware sine/cosine/normalization witnesses are native CPU instruction evidence, not a CPU-independent mathematical transcendental oracle. Two .NET processes/current Unity PASS138,233 checks, zero active allocations/control word unchanged; generated immediate/timed rotation setters retain separate axis/degrees/current/target fields and reject arithmetic before raw mutation. Combined copied-record suite now255 checks. Timed rotation evaluation, ambient, finite color/atlas, projection/source/physical draw/VM/prefix/writeback remain unjoined. Source scope is internal, not rendered/native-video acceptance.
+
+223Unity current compilation/existing matrix/window24+53/initialization/prefix198/first-pass195/fresh native save203 checks PASS;223Regression all prior families/both217-assertion exchanges PASS byte-identically. New sys4_rotation_math.dll ABI1 SHA9A0D5AC5A61F248DD32D9085F63CA6C6B6FE1B99C0D1455F386B864729B94032; existing raster/integer/movie backend and protected original/checkpoint/shipping hashes unchanged. No new GPU/player/native-video/gameplay60FPS acceptance.
+
+Next: join native finite color/atlas local output (including239 Crossed Swords) and ambient/required window/projection branches, then copied-record source/target lifetime/post-draw writeback and live VM/prefix/replay owners. Full movie picture/copy/input/audio policy and corrected12-phase native-video/60FPS/state/RNG/replay/save/input/audio gates still required. Postcombat urgent queue unchanged.
+
+Agent test: PASS scoped223 native/rational/hardware/.NET/current Unity/regression.  Evidence: Tools/Artifacts/CombatC3Animated/NativeRotationMath223Acceptance.json.
+
+
+### Historical C3 copied native record matrices222 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until concrete corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Native4864E0 copies185 raw words before79170 evaluation and commits updated copy only after draw. New internal copied-record owner retains all supplied words independently; immediate anchor/draw-position/scale/translation setters and reached finite scale/translation matrices preserve current/target/local distinctions, shared zero start, unsigned delay/deadline, force/detach and ambient finite pending. Ordinary inactive timed setters write nothing. Required perspective and unsupported positive color/rotation/atlas channels reject before mutation. No legacy elapsed-clock adoption or raw record reconstruction from scene vectors.
+
+Prepared record matrix host composes T(-adjusted anchor), scale, retained raw rotation, translation, T(anchor) with independently proved native SSE arithmetic. Required window/projection callbacks remain synthetic; no ambient evaluator, configured-view append, source rectangle/color/pixel/resource draw or post-draw registry commit joined. Unready/failed passes expose no seeded matrix. Native generated rotation and special mode2/kind20..29 decomposition remain separate gates.
+
+222ComposedShared two .NET processes and222ComposedUnity actual current project compilation PASS236 shared checks/zero active finite and composition allocations. Existing Unity arithmetic/window24+53/initialization/prefix198/first-pass195/fresh native save203 checks PASS.222Regression prior families and both217-assertion exchanges PASS byte-identically; protected saves/original/shipping unchanged. Native code exports and numeric-only actual saved-prefix trace:11,214 relevant commands,293 live records, no currently finite records, input142,371/RNG2888055511. Static BTL has5 scale/32 translation animation sites; source/reference hashes retained. No new GPU/player/native-video/gameplay60FPS acceptance;221 GPU evidence remains scoped historical.
+
+Next: recover native generated rotation/ambient and required window/projection branches; join copied-record source/target lifetime and exact post-draw writeback, actual VM/prefix/replay owners. Complete movie picture/copy and input/audio policy before corrected player and12 native-video plus60FPS/state/RNG/replay/save/input/audio gates. Urgent postcombat graphics/window/fullscreen/resolution/movement/Control/SP/FS gauges/ready save<=2s unchanged.
+
+Agent test: PASS scoped222 native evidence/numeric observation/.NET/current Unity/regression. Current user test optional: shipping179, Load Data, known leftward action, instant forecast, RMB instant FIELD return. No optional confirmation pause. Evidence: Tools/Artifacts/CombatC3Animated/NativeRecordMatrices222Acceptance.json; design: Doc/CombatNativeRecordMatrices.md.
+
+
+### Historical C3 live configured queue range221 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue autonomously until corrected build requires mandatory comparison. No production native presentation factory installed.
+
+Prepared type0 queue now reads live configured first428/count42C from the same graphics-manager owner. Attachment rejects missing/foreign owners before physical queries; range host rejects omitted or different prepared view before publication. Native command FirstA14 determines both scratch-group view masks, including signed overflow. Fixed-range fixtures remain available for their scoped proofs.
+
+221Physical two fresh .NET processes and221Unity current full-project compilation PASS1,932,288 GPU pixel comparisons/process,768 actual-VM pixels and zero active coordinator allocations. Unity renderer PASS3 compositions/768 pixels. New live range tests PASS13 checks per shader level0/1/2; existing arithmetic/window24+53/initialization15/prefix198/first-pass195/fresh native save203 checks PASS.221Regression prior families and both217-assertion exchanges PASS byte-identically; protected originals/checkpoints/shipping unchanged. Physical reports were individually checked; wrapper report guards added afterward, before Unity verification. No backend change or new transformed-record/native-video/gameplay60FPS acceptance.
+
+Next: recover native per-record matrix and copied-record/source/target ownership; ordinary legacy interpolation is not accepted native matrix evidence. Join movie picture/copy and complete input/audio policy before concrete corrected player and12 native-video plus60FPS/state/RNG/replay/save/input/audio gates. Urgent postcombat graphics/window/fullscreen/resolution/movement/Control/SP/FS gauges/ready save<=2s queue unchanged.
+
+Agent test: PASS scoped221 physical/current Unity/regression. Current user test optional: shipping179, Load Data, known leftward action, instant forecast, RMB instant FIELD return. No optional confirmation pause. Evidence: Tools/Artifacts/CombatC3Animated/PreparedQueueView221Acceptance.json.
+
+
+### Historical C3 native window precision / first view pass219-220 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until concrete corrected build requires mandatory comparison. No production native presentation factory installed.
+
+219 recovers six display defaults, required numeric initialization/adapter/selection order and explicit FPU ownership. Native CRT0055F1CB sets53-bit precision through00568BD2 before D3D creation later establishes24-bit policy. Geometry-before-device initialization cannot silently use runtime24. Prepared geometry now supports explicit24/53 profiles; caller must select initialization precision. Owned x86 and independent rational oracle PASS4,410 cases/141,120 words per profile, two repeats; seven cases differ. Shared .NET/current Unity PASS145,534 checks per profile, zero active update/snapshot allocations. Required numeric initialization/default/provider-order tests PASS15 per profile using effective logical1024x576. Platform adapter/selected-mode enumeration, installed preferences, client-size/reset and actual host FPU producer remain unjoined. Source settings remain explicit, not guessed from screenshots.
+
+220 allows recovered active static view to initialize B5D0 through its first complete captured owner pass. Attachment exposes no seeded retained matrix; matrix reads reject until ready; failed source cannot publish temporary identity. Disabled/timed prefixes require retained recovery. Current actual saved raw prefix passes195 readiness/185 preserved-word checks; prepared window/selection inputs are synthetic. No historical B5D0 reconstruction or production bootstrap acceptance claimed. Existing warm retained-matrix path unchanged.
+
+NativeWindowPrecision219Unity and PreparedFirstViewPass220Unity current project compilations/shared arithmetic/view/window/prefix/save tests PASS;198 prefix and203 fresh native replay checks retain original words/range/state/RNG.220Regression all prior families and both217-assertion exchanges PASS byte-identically. Protected original/Quick/bak/shipping hashes unchanged. First219Unity wrapper failed because count edit accidentally changed165 to155; test report itself165/zero allocations; exact guard repaired. Earlier219Shared wrapper expected16 checks versus actual15; corrected and retained failures. No gameplay/native-video/FPS acceptance from these scoped proofs; GPU backend unchanged,217 GPU evidence historical.
+
+Next: join live configured range to prepared queue owner, then native per-record matrix/source/target and movie picture/copy ownership; complete recorded input/audio session before corrected player and12 native-video plus60FPS/state/RNG/replay/save/input/audio gates. Urgent postcombat graphics/window/fullscreen/resolution/movement/gauges/ready save<=2s unchanged.
+
+Agent test: PASS scoped219-220 native/rational/.NET/current Unity/first-pass/fresh replay/regression. Current user test optional: shipping179, Load Data, known leftward action, instant forecast, RMB instant FIELD return. No optional confirmation pause. Evidence: Tools/Artifacts/CombatC3Animated/PreparedFirstViewPass220Acceptance.json.
+
+
+### Historical C3 retained numeric window geometry218 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue until concrete corrected build needs mandatory user comparison. No production native presentation factory installed.
+
+218 implements00476820 retained numeric geometry: nonvirtual signed centering preserves supplied/requested fields and raw matrix; virtual modes0/1/2 recover fitted sizes, explicit24 ratios, aspect branches, staged centering/truncation, viewport, scale matrix and factors. Unknown virtual modes reset matrix/requested dimensions while retaining other fields. Sizes/settings required from owning host. Proved virtual size domain1..16,777,216; unsupported arithmetic rejects before mutation. No OS/default/preference substitution.
+
+Owned x86 and independent rational oracle PASS4,410 cases/141,120 retained words, two identical outputs. Shared .NET/current Unity PASS145,534 checks, zero prewarmed update/snapshot allocations.218Regression all prior families/two217-assertion exchanges PASS byte-identically.218UnityVerified current compilation/all shared view/window/arithmetic tests plus198 prefix/203 fresh native replay checks PASS. First native compile failed on MASM reserved size operand; repaired integerSize name. First Unity snapshot fixture incorrectly demanded signaling-NaN payload retention through Mono float fields; raw32-word state stays exact, finite geometry bit-exact, unsupported NaNs rejected by pivot arithmetic. Failed evidence retained.
+
+Native218 exports00471270/0042DD80 prove initial display ScreenMode/VirtualFullScreen/AspectMode/FullScreenWidth/FullScreenHeight/VirtualFullScreenType defaults all0; stored preferences may override. Installed preferences never read.219 exports00477B20/004773A0/004130E0 retained for initialization/size selection review. Actual settings/adapter/client-size provider, retained B5D0 and live presentation remain OPEN. No backend/shipping change.217 GPU proof historical scoped evidence; no native-video/gameplay60FPS acceptance.
+
+Next: bind numeric initialization to required settings/adapter dimensions, then retained view composition/live record/source/target/movie copy and complete input/audio session. Corrected build must pass12 native-video phases plus performance/state/RNG/replay/save/input/audio gates. Urgent postcombat queue unchanged.
+
+Agent test: PASS scoped218 native/rational/.NET/current Unity/fresh replay/regression. Current user test optional: shipping179, Load Data, known leftward action, instant forecast, RMB instant FIELD return. No optional confirmation pause. Evidence: Tools/Artifacts/CombatC3Animated/NativeWindowGeometry218Acceptance.json.
+
+
+### Historical C3 static native view-prefix recovery217 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue autonomously until concrete corrected build requires mandatory user comparison. No production native presentation factory installed.
+
+217 recovers static embedded view at actual saved input boundary142,371. Numeric-only trace records81 reached229/22A/22C/22D/22F commands. Last229 resets earlier timed pans, then22C sets translation262/-262/0 and22A sets scale80/80/100; retained range1/49999 and pivot250/550/0. Conservative prefix mirror rejects unresolved operands, still-timed channels, unobserved legacy mutation, foreign owners and partial setup. Never adopts legacy animation completion as native timing proof. Raw185-word view restoration leaves gameplay/RNG, legacy counters and save format unchanged; retained B5D0/window/manager state remains separate.
+
+Owned x86 and independent exact-rational construction PASS81 commands/187 record-and-range words. Shared .NET and actual Unity prefix tests PASS198 checks; fresh native savev5 replay PASS203 checks including all restored words/range.217Regression all prior families and both217-assertion exchanges PASS byte-identically.217UnityVerified current full-project compilation and combined GPU/renderer/view/window/arithmetic/prefix/save tests PASS:1,932,288 GPU pixels,768 actual VM pixels,3 compositions/768 pixels; reported active allocations0. First217Unity compile failed on test-only WorkspaceRoot API mismatch; explicit fixture path repairs shared harness. Failure retained. Original/checkpoint/bak/shipping hashes unchanged.
+
+Scope: static raw view prefix proved; retained B5D0, live window settings/default/size/recalculation producers, transformed records/sources/targets and production presentation remain OPEN. Current Unity/GPU proof is scoped; no native-video or representative gameplay60FPS acceptance. Existing intentional timing, input, audio, RNG, replay/save and pixel gates remain. Next: recover native window initialization/settings and retained view composition, then live record/movie copy and complete session policy. Urgent postcombat graphics/window/fullscreen/resolution/movement/Control/SP/FS gauges/ready save<=2s queue unchanged.
+
+Agent test: PASS scoped217 native/.NET/current Unity/GPU/fresh replay/regression. Current user test optional: shipping179, Load Data, known leftward action, instant forecast, RMB instant FIELD return. No optional confirmation pause. Evidence: Tools/Artifacts/CombatC3Animated/NativeConfiguredView217Acceptance.json.
+
+
+### Historical C3 prepared window/view ownership216 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue autonomously until concrete corrected build requires mandatory user comparison. No production native presentation factory installed.
+
+216 prepared window-pivot owner binds retained raw view pivot to required outer/selected-target/one numeric window snapshot producers. Native short-circuit order preserved: outer composite skips selected/window; non38 target skips window; disabled configured range skips every producer. Matching view/manager identity required; missing/foreign producers reject before queries. Native integer offset/factor helper drives B5D0 composition without overwriting raw pivot. SAME shared body .NET and actual Unity64 Mono PASS15 ownership/composition checks, zero allocations. Actual VM14 checks now use typed window owner; fixture outer bypass rejects accidental physical geometry queries. GPU fixture disabled view rejects all window/target/composite queries.
+
+216Regression all historical families and both217-assertion exchanges PASS byte-identically.216Physical two-process GPU PASS1,932,288 oracle pixels/process plus768 VM pixels, zero coordinator allocations.216UnityFinal actual Unity6000.5.8f1 compiles current project and runs combined GPU/renderer/view/VM/window/arithmetic bodies:1,932,288 GPU pixels,768 VM pixels,3 renderer compositions/768 pixels;24,185 weighted arithmetic,98,404 SSE arithmetic,165 view state,17 prepared composition,14 VM,28,360 numeric window and15 prepared window-owner checks, zero reported active allocations. Normal licensing access resolves entitlements; earlier214 restricted-context license failure retained, no user Hub refresh needed for216 run. Earlier GPU creation failure cause remains unproved.
+
+Read-only216 native window writers00476820/00477C20 and initializer004063E0 prove geometry requires retained logical/display sizes, mode48C, flags478/488 and AspectMode484. Numeric-only original SYS4INI catalog scan confirms CREATEOBJECT2/SCREENX1024/SCREENY576. Requested display preferences absent from catalog; do not assume defaults or substitute OS dimensions. No unknown strings/images/audio, installed saves/preferences/registry or original process inspected. Live window snapshot initialization/recalculation and native saved-prefix view reconstruction remain OPEN. Required geometry callbacks in tests supply numeric snapshots; no production or native-video/FPS claim.
+
+Next: recover native window settings/default/retained-size producers and native view prefix restoration, then bind live transformed records/sources/targets and movie picture/copy ownership, complete message/mouse/skip/input/prepared PCM/voice/BGM session. Concrete corrected build must pass all12 native-video phases and same-build60FPS/state/RNG/replay/save/input/audio gates before mandatory comparison. Urgent postcombat graphics/window/fullscreen/resolution/movement/Control/SP/FS gauges/ready save<=2s queue unchanged.
+
+Agent test: PASS scoped216 .NET/GPU/actual Unity/current compilation and regression; production/native-video/gameplay gates OPEN. Current user test optional: shipping179, Load Data, known leftward action, instant forecast, RMB instant FIELD return. No optional confirmation pause. See CombatNativeMovieManager.md and PreparedWindowPivot216Acceptance.json.
+
+
+### Historical C3 configured-view composition/routing212-215 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue autonomously until concrete corrected build requires mandatory user comparison. No production native presentation factory installed.
+
+212 native dispatch review distinguishes AMD3DNow4FBC99 from current SSE policy4F91CE; SSE rows0/3 use paired sums, rows1/2 sequential sums. Exact-rational32,800 coefficient checks, two owned x86 outputs and .NET/actual Unity64 Mono PASS98,404 checks, zero allocations. CPU supports SSE/SSE2; original registry override/process dispatch not observed.213 prepared configured-view composition preserves retained B5D0, Count0 skip, identity reset before required pivot callback, T(-pivot) → finite scale/rotation/translation matrices → T(pivot). .NET/actual Unity shared PASS17 prepared plus165 state checks, zero allocations. Required callback fixtures remain synthetic.
+
+214 actual VM229/22A/22C/22D/22F routes to separately owned embedded view only under validated recorded owner graph. Native229 reset/range precedes pivot reads; numeric floats supported; no legacy global view aging before reached range. Shared VM PASS14 checks and full214Regression/two217 exchange assertions PASS. Production attachment at saved input boundary142,371 cannot invent view state from earlier FIELD commands: native prefix/snapshot reconstruction remains required. Current214 Unity attempt exits198 before compilation: “No valid Unity Editor license found.” Earlier212/213 Unity evidence remains scoped historical; current214/215 Editor/player acceptance OPEN pending Hub refresh.
+
+215PhysicalDiagnostic fresh instrumented shared GPU fixture PASS twice:1,932,288 oracle pixels/process plus768 VM pixels and3 compositions/768 pixels, zero coordinator allocations, unchanged backend. Earlier214Physical/214PhysicalVerified creation failures stage3 HRESULT0x8876086A retained. Isolated native, managed/apphost/SDK, nested-launcher and VFS/oracle-prefix creation pass; cause unproved. No backend workaround or failure promotion.
+
+215 numeric native window/pivot helper recovers79170 branch ownership: outerB61C or selected non38 bypass; flag488 overrides offsets/factors; device mode2/kind20..29 multiplies then FIADD; other mode2 divides exact integer offset by stored factor then adds; other modes add exact integer offset; Z retained. FILD retains exact integer; arithmetic rounds24. Independent rational/x86/.NET proof PASS9,452 cases/28,360 shared checks, zero allocations. Nonfinite/subnormal result domains explicitly reject. Bundled32 Mono repeats same28,360 shared checks PASS/zero allocations after replacing compiler-unsupported relational patterns with equivalent comparisons. Full215Regression all prior families and both217-assertion exchanges PASS. Actual retained window-state producer and live record/source/target geometry remain required; helper alone is not physical window integration or gameplay FPS proof.
+
+Next: recover retained native window/view producers and native prefix restore before atomic activation; join live transformed records/sources/targets and movie picture/copy ownership, message/mouse/skip/input/prepared PCM/voice/BGM policy. Corrected build must pass all12 native-video phases plus same-build60FPS/state/RNG/replay/save/input/audio gates. Urgent postcombat graphics/window/fullscreen/resolution/movement/Control/SP/FS gauges/ready save<=2s queue unchanged.
+
+Agent test: PASS scoped SSE/view/VM/GPU/window arithmetic; current Unity compilation blocked by licensing; production/native-video/gameplay gates OPEN. Current user test optional: shipping179, Load Data, known leftward action, instant forecast, RMB instant FIELD return. Continue work; no optional confirmation pause. See CombatNativeMovieManager.md.
+
+
+### Historical C3 force/view recovery208-211 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue autonomously until corrected build requires mandatory user comparison.208 prepared graphics-wait host preserves native full-frame force → ten SFX scheduler active-word cancellation → delayed-voice cancellation → ascending movie completion. Loaded/playing SFX and retained scheduler metadata stay intact. Empty recorded movie bank remains valid before Load; immediate force Run observations replay at command boundary without invented Update.208ImmediateReplay all prior families/two217 exchange assertions PASS;208Unity prepared GPU/VM PASS;208UnityMovie shared physical movie/replay/retirement PASS104 checks.
+
+209 effective numeric BTL/FIELD scan and native exports recover separate embedded configured view430/range428/42C/B5D0, independent from outer Axxx matrices and ordinary active-layer filtering.210 initial direct-division helper/oracle agreed with each other but missed native stored reciprocal stage4797EC–479810; superseded evidence excluded from native acceptance. Corrected210Rational oracle independently verifies24,180 coefficients with exact-rational staged rounding and two identical owned x86 outputs. Two .NET runs and bundled Mono repeats PASS/zero allocations.211Unity SAME shared bodies actual64-bit Mono PASS24,185 arithmetic checks plus165 embedded-view checks, zero allocations. Different legacy-difference counts reflect different legacy JIT arithmetic; accepted native coefficients match exactly.
+
+211 internal unbound configured-view state retains raw185 words, eight constructor identity matrices, signed ranges/pivot bits, shared zero-clock sentinel, reached scale/translation targets, strict delay/unsigned wrapped deadline, nonpositive duration, force/detach, target identity reset and native pending/dirty ownership.211Regression all prior families/two217 exchange assertions PASS. Positive color/rotation/atlas channels reject before mutation; native pivot/window adjustment, ordered matrix composition and VM/physical-host binding remain OPEN. No production presentation factory installed. Partial Ghidra exports from out-of-function range retained as invalid evidence; exporter now rejects missing decompilation despite process exit0.
+
+Next: prove native matrix dispatch/composition and window/pivot producers, then attach embedded view and live record/source/target geometry to recorded host. Join movie picture/copy ownership and message/mouse/skip/input/prepared PCM/voice/BGM session policy. Concrete corrected player must pass all12 native-video presentation/timing phases and same-build60FPS/state/RNG/replay/save/input/audio gates before mandatory comparison. Postcombat graphics/window/fullscreen/resolution/movement/Control/SP/FS gauges/ready save<=2s queue unchanged.
+
+Agent test: PASS scoped force/journal/movie/GPU/arithmetic/embedded-view/Unity/regression evidence; production/native-video/gameplay gates OPEN. Current user test optional: shipping179, Load Data, known leftward action, instant forecast, RMB instant FIELD return. No pause or request to test unfinished internals. See CombatNativeMovieManager.md.
+
+
+### Historical C3 native movie/frame ownership205-207 - 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue autonomously until corrected build needs mandatory user comparison.205-206 optional prepared KMB4 movie mode retains one clock across asynchronous Run, samples wait before fresh EOF, clears cache on next completed pass, and rejects outstanding-work queries/bank mutation. Force completion finishes slots in ascending order: requested volume0 preserves enable, fresh Stop/double seek to Stop-0.001 then pending native Run bypasses delay. Typed policy/wait/force/volume journal reproduces physical operation boundaries without backend replay. Native savev5 physical movie restoration now follows outcome validation. Legacy paths remain unchanged; no production factory installed.
+
+206Joined two fresh .NET physical processes PASS; same shared body206UnityJoined actual64-bit Mono PASS108 checks: normal playback, two delayed force slots, serialized backend-free replay, bank rejection and cancellation with no later seek/Run. Reentrant Mono cancellation required publishing one bridge retirement task before transport shutdown, then joining controls/cleanup. Earlier x64 preparation, replay ordinal, duplicate retirement and Unity stall/cache insertion failures retained. Fresh evidence guard added after reused regression/save name rejection. Historical families/two217 exchange assertions PASS in207Regression. Isolated retirement15.59ms is not gameplay FPS proof.
+
+207 native frame gate reproduces00411A40 device/copy/view/host/interlock/dirty/new-picture predicates, updates prior/current B570/B56C only under native clock ownership, and rejects foreign pass before publication. Ambient bit4 triggers dirty query even on inactive/suppressed records.207Regression PASS3723 gate checks/process.207Physical two-process prepared GPU and207Unity actual64-bit Mono PASS exact1,932,288 oracle pixels/process plus768 VM pixels and3 compositions/768 pixels, zero active coordinator allocations. Synthetic predicate inputs do not prove actual device/view/copy/new-picture providers or native-video/full-game60FPS parity.
+
+Next: bind reached native full-frame/forced-manager producers, live configured view/transformed sources/targets/window and recorded movie picture/copy ownership; complete message/mouse/skip/input/prepared PCM/voice/BGM session policy. Then concrete corrected player, all12 native-video presentation/timing phases and same-build60FPS/state/RNG/replay/save/input/audio gates before mandatory comparison. Urgent postcombat graphics/window/fullscreen/resolution/movement/Control/SP/FS gauges/ready save<=2s queue unchanged. See CombatNativeMovieManager.md; native source and artifact hashes retained per milestone.
+
+Agent test: PASS scoped native movie/replay/retirement/frame/GPU/Unity proofs; production presentation/native-video/gameplay gates OPEN. Current user test optional: shipping179, Load Data, known leftward action, instant forecast, RMB instant FIELD return. No request to pause or test unfinished internals.
+
+### Historical C3 atomic policy/save203-204 - 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged.203 atomically validates clock origin/root bank/input/BGM/voice/queue/range/wait owner graph before publishing attachments; no physical queries or audio commands during attachment. Foreign/duplicate bundles reject before partial activation.203 two-process GPU/actual-VM proof and actual Unity64 Mono PASS30,231 checks/1,932,288 oracle pixels,768 VM pixels,3 compositions/768 pixels and zero active coordinator allocations. Historical exchange/state/save guards remain unchanged. This is an internal bundle, not full input/message/mouse/window/movie/presentation readiness.
+
+204 GameSession journals explicit native-policy event4 at exact input boundary and switches native ticks away from legacy root input/latch injection and invented movie-host milliseconds. Complete prepared host factory is required; none installed by production UI. Stable clock/input/BGM proxies resume consumed replay after a recorded physical-clock rebase, preserving gameplay elapsed time. Workspace saves dynamically write v5 ONLY for complete recorded native policy; ordinary legacy saves continue writing byte-compatible v4, and v1-v4 load paths remain. Native v5 carries clock/input/audio journal plus movie journal and validates activation pairing/factory before replay. Incomplete standalone native clocks still reject before save/temp/backup writes. Physical live restoration occurs only after saved outcome validation. Invalid factory graph rejects before initial clock sample/event/partial publication, releasing prepared owner.
+
+204Complete PASS17 checks/process in two fresh headless processes: original checkpoint142,371 inputs,4 new idle ticks, exact activation origin, fresh v5 restore/every global integer/RNG/elapsed clock, no replay physical queries/input/audio, immediate re-save of boundary rebase, resumed recording, missing factory rejection and exactly-once release. First fixture misread12-byte magic as11; failed evidence retained and corrected, format not changed. SAME testbody204Unity PASS17 checks in actual64-bit Mono; saved checkpoints isolated under Ported Game/Saves/AgentTests. Strict fixture host throws on raster/view/window/movie paths, so this proves session/replay protocol, not physical input/audio/gameplay presentation. Legacy regression/all prior families and repeated217 authentic exchange byte-identical; originals/QUICKSAVE/bak/shipping unchanged. NativeSession204Acceptance.json pins current sources/results.
+
+Next: bind actual full frame/movie/view/per-record physical host, message/mouse/skip/input and prepared Unity PCM/voice/BGM owners to the versioned policy; preserve old replay and prove clocks/cancellation/target lifetime. Full reached non-type0 queues/window/device reset/generic readiness remain open. Then corrected concrete player, all12 native-video presentation/timing phases and same-build60FPS/state/RNG/replay/save/input/audio acceptance before mandatory user comparison. Urgent postcombat graphics/window/resolution/fullscreen/movement/gauges/ready save<=2s queue unchanged. Continue autonomously; no optional milestone confirmation pause.
+
+Agent test: PASS atomic prepared GPU/Unity and v5 protocol scopes; physical session/native-video/gameplay gates OPEN. Current user test remains optional shipping179 forecast/RMB smoke, not a request to pause or test unfinished integration.
+
+
+### Historical C3 VM/range/frame ownership198-202 - 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. Continue autonomously until mandatory corrected-build user comparison; no optional milestone pause.198 actual VM223/224 binding rejects unrecorded/non-root/foreign or duplicate owners.223 target preparation precedes command publication; creation alone dirties native B574, same-key replacement resets start without creation dirty.224 clears separate command tree without object retirement or dirty write. Legacy v1-v4 paths retained.198Verified19 checks and repeated217 exchange assertions PASS; first uint fixture compile failure retained.
+
+199 per-record finite update preserves proved coupled color/atlas/translation/scale/rotation, force and detach behavior, without aging unrelated records or clearing suppression.199Verified888 finite checks PASS plus historical families/repeated exchange. First extracted-loop continue compile failure retained.200 prepared range host connects actual queue/scratch/effect physical work to native range ownership; explicit view/record/window/overlay callbacks remain caller contracts. Prepared record/key caches and cached physical delegates remove active traversal allocations and reject replaced identities. Callback preparation now belongs to target lifetime, permitting a command to replace its destination with another prepared surface.201222 binding requires exactly the same records/queue/wait manager, consumes retained B56C and does not resample time or run the compatibility counter/entity approximation.
+
+201Verified two processes PASS30,219 checks/process and3,864,576 exact GPU pixels total plus768 actual VM223/222 pixels per process.201Unity repeats30,219/1,932,288 oracle pixels plus768 VM pixels and3 renderer compositions/768 pixels. First missing VFS constructor argument retained/repaired.202 full-frame00489C40 uses same proved range setup/tail with all signed keys including int extrema;27 range/frame ordering checks PASS. Critical correction: native range-bound VM skips legacy whole-registry Render/Entity animation updates before native draw visits; otherwise unrelated entrances started early on another clock. New clock-advancing actual-VM test keeps unreached entrance sentinel/channel intact. Field/movie legacy paths remain unjoined; no production full-manager claim.
+
+202Verified two processes PASS30,222 checks/process,3,864,576 oracle pixels total and768 VM pixels per process.202Unity actual64-bit Mono PASS30,222 checks/1,932,288 oracle pixels,768 VM pixels,3 renderer compositions/768 pixels and zero active coordinator allocations. Synthetic source/clock inputs and isolated maxima are not gameplay60FPS or native-video acceptance.202Regression all historical families and repeated217 exchange fixture byte-identical; protected original/QUICKSAVE/bak/shipping hashes unchanged. PreparedFrameVm202Acceptance.json pins changed sources/backend/native evidence/reference indexes and accepted results.
+
+Remaining: native full host gating/configured view/live transformed raster/window/device reset, reached non-type0 queue variants, movie manager joining, atomic recorded clock/input/audio GameSession policy and versioned workspace saves. Current save guard still rejects native clock activation before writes. Then concrete corrected build and all12 native-video presentation/timing phases plus same-build performance/state/RNG/replay/input/audio acceptance before mandatory user comparison. Urgent postcombat graphics/window/resolution/fullscreen/movement/gauges/ready save<=2s queue unchanged.
+
+Agent test: PASS scoped native-owned VM/range/frame physical and Unity proofs; full gameplay/native-video/session gates OPEN. Current user test remains optional shipping179 forecast/RMB smoke, not a confirmation request during uninterrupted work. Mandatory comparison requires a concrete corrected agent-ready build.
+
+
+### Historical C3 prepared coordinator / Unity195–197 — 2026-10-06
+
+C3 OPEN; C4 gated; shipping179 unchanged. User directs uninterrupted next-step work until mandatory user comparison is ready; no optional milestone confirmation pause. Exact Unity6000.5.8f1 licensing now works:196Unity current-source compilation and104 retained snapshot compositions/59,827,913 pixels PASS. Earlier191/192 licensing failures remain historical, no current licensing blocker.
+
+Read-only195 native initialization/tail exports prove empty-tree bypass, sticky200/201 handle chosen once,203 initialization at level>1 before any visit, compilation failure abort with successful earlier handle retained, signed tree traversal and single selected-target restore/dirty tail. Raw matrix service copies three48-word current/saved blocks exactly, signed nesting/wrap and mode ownership, no NaN normalization.195Complete214 ownership checks and27 type0 worker checks plus all prior families/two217 exchanges PASS. Fallback alone uses nested matrix save/reset/restore; shader branch does not. Prepared key order and live record order cache invalidate on structural changes, preserving live fields without per-pass sorting/delegate allocation.
+
+Prepared physical type0 host binds verified callbacks, actual scratch/source draws, physical selection-before-selected-state commit and effect tokens. Optional203 setup validates retained payload hash and both SlideBlur/ZoomBlur techniques; no blur variant draw or new opcode activation. Changed backendC2FE4988FE4B6468D8C2092D142B587BE4914BCF2A139E56D851B922C85B5E8C/source4B6E6243655D212D9034CBD3AEDE5CF17526C0D37D1B568D2F852162D2FFF875 retainsABI2. Native196StateOracle independently applies zero-start visit before x87 sampling and emits repeated GPU pixels/live start/pending/duration fields for1,258 cases at levels0/1/2.
+
+196Verified and197Managed each PASS two processes:30,204 checks/process,3,864,576 exact pixels total, zero prewarmed ACTIVE coordinator allocations. Initial allocation failures traced24bytes/case to fixture re-registering commands, not worker; retained diagnostics. Active allocation gate correctly repeats registered commands; per-case setup remains outside it, pixel/state checks unchanged.195/196 regressions all prior headless families/two217 exchanges byte-identical.196Fade2,576,384 exact pixels,196Gauge6,356,992 and196Sampling262,144 PASS on changed backend. Protected originals/checkpoint/bak/shipping hashes unchanged.
+
+197UnityVerified executes SAME shared fixture in actual64-bit Unity Mono:30,204 checks/1,932,288 exact GPU pixels, zero active allocations, plus3 actual target-bank/Compose/Texture2D compositions/768 pixels PASS.197Unity first worker already passed; renderer publication failed because fixture reused a lease invalidated by Publish. Corrected by acquiring current lease, not weakening bank ownership; failed run retained. Editor-only friend visibility permits direct shared fixture access and is excluded from player builds. Synthetic inputs/isolated timings are not native-video or gameplay60FPS acceptance. Full configured view/window/device reset, all reached command variants/record/movie manager, atomic clock/input/audio/versioned save joining remain unactivated.
+
+Next: bind reached VM render/queue ownership and full graphics/movie manager under atomic recorded session policy; preserve oldv1-v4 replay and reject incomplete native-policy saves before writes. Then actual native-video12-phase and same-build performance/state/save/RNG/input/audio acceptance before mandatory user comparison. Urgent postcombat graphics/window/resolution/fullscreen/movement/gauges/ready save<=2s queue unchanged.
+
+Agent test: PASS explicit prepared type0 physical/Unity ownership scope and historical regressions; full manager/session/native-video gates OPEN. Current user test remains optional shipping179 forecast/RMB smoke, not a confirmation request during this uninterrupted run. Mandatory native combat comparison will be requested only for concrete agent-ready corrected build.
+
+### Historical C3 prepared clock-derived Fade194 — 2026-10-05
+
+C3 OPEN; C4 gated; shipping179 unchanged. Internal prepared Fade owns hash-verified RCDATA200/201 compiled during setup by installed system D3DX24. Captured destination/scratch/effect tokens reject stale replacement, feedback, wrong authored owner and absent successful outer Begin before pixel mutation. Callback uses proved explicit24 Progress24 without clamping, source lookup/upload/readback/compilation or managed allocation. Identity-matrix full-scratch FVF244/36-byte/two-UV quad follows native half-pixel coordinates and depth tail; reviewed installed interface contracts preserve Fade/Alpha/Tex0/Tex1, Begin0/BeginPass/CommitChanges/draw/EndPass/End sequencing. Effect state and caller scene ownership verified. No production queue or shader activation.
+
+NativeQueueClockFade194Oracle PASS:owned x86 HAL0x24/native-shaped144-byte VB,1,258 retained signed-clock/delay/duration/force cases, both effect levels, two byte-identical runs. Source textures first draw into scratch through native blend; actual24 x87 sample independently supplies progress. PreparedQueueFade194Compiled PASS:two processes,10,090 checks/process,2,576,384 exact pixels total, distinct/nonempty level outputs, sentinel retention, failed resource/stale effect/target guards, restored pixel shader/mip samplers/native depth tail and outer Begin/End state.100 prewarmed submissions per level allocate zero managed bytes; isolated submission maxima0.5452/0.4531ms are not gameplay FPS evidence. Initial194/194Verified compile namespace failures retained; corrected Compiled evidence authoritative.
+
+Changed backend8680CE1DD7A88850C93154939DED9B8B73C745F79BE9D1D3781C971FAD0557F3/sourceCCE0DBC9955B3EECF48C0A0F95830ECABDF6F1C57B179AEF972324455F5AFD77 keeps ABI2, adds optional prepare/fade/state exports and unbinds texture1 before destination selection. Fallback194 regression1,288,192 exact pixels/zero managed allocations; gauge1946,356,992 pixels/isolated max8.9528ms; sampling194262,144 pixels/max1.0784ms PASS. Headless prior families and repeated217 authentic exchange fixture PASS byte-identical. Original/checkpoint/bak/shipping hashes unchanged. PreparedQueueFade194Acceptance.json pins sources, binaries and both system D3DX runtimes.
+
+Scope remains owned synthetic clock/GPU inputs, identity transform, installed compiler and current device. Full native matrix/queue/window/reset/device/manager/lazy203 ownership, embedded compiler pixel equivalence and atomic recorded clock/input/audio/versioned session-save joining remain open.189 raw zero-alpha diagnostics remain distinct historical evidence; new normal-blend scratch comparison does not independently reprove raw nonzero-RGB/zero-alpha shader output. Editor/player acceptance remains gated by192 licensing-client failure despite active Hub status; no unchanged retry, no new Unity/native-video/gameplay60FPS claim. All12 presentation/timing/state/save/RNG/replay/input/audio gates and urgent postcombat queue unchanged.
+
+Next: recover full queued worker initialization/order and effect203/scratch/matrix ownership; bind prepared callbacks to coordinator only after exact state/order proof. Join atomic session policy before production222/21C activation, then native-video and same-build gameplay acceptance.
+
+Agent test: PASS prepared Fade/fallback/gauge/sampling and repeated headless/exchange scope; Unity/full manager/native-video gates OPEN. Current user test — optional: shipping Ported Game/Build/KamidoriPort.exe, Load Data, known leftward action, inspect instant forecast, RMB; expect instant controllable FIELD return. No new visible feature this step.
+
+### Historical C3 device-host verification193 — 2026-10-05
+
+C3 OPEN; C4 gated; shipping179 unchanged. Exact current backend49A324DDE37D93A125741909894251272EF62E17CA32E4F2BA616ED9A830B148 now succeeds through absolute-path managed calls and normal prepared wrapper. TargetDevice193Absolute and TargetDevice193ManagedVerified capture X64/MTA, completion stage9, selected flags70 decimal (0x46), exact loaded backend/systemD3D9/NVIDIA driver paths and SHA256; two fresh managed processes succeed. Same DLL previously succeeded in owned native host. Earlier192 stage3/0x8876086A failure cannot currently be reproduced; cause remains unknown. Do not attribute success to new renderer fix: no backend changes this milestone. Added bounded reproducible loaded-module diagnostics; failed tests remain failed evidence.
+
+PreparedQueueFallback193HostVerified PASS:two processes,2,525 checks/process,1,288,192 exact pixels, all256 alpha values, retained target/outer-Begin/thread/replacement guards and zero callback allocations. Selected hardware/multithread/FPU-preserve0x46 reported. PreparedTarget193Gauge PASS:6,356,992 exact pixels/97 submissions twice, isolated max7.5069ms. PreparedTarget193Sampling PASS:262,144 exact pixels, isolated max1.1075ms. Total7,907,328 comparisons against retained physical/static-input oracles; not native-video/gameplay60FPS acceptance. Protected original/checkpoint/bak/shipping hashes unchanged.
+
+No production VM/queue/shader/wait/clock/input/audio/session/save activation or new player. Current owned backend pixel regressions can progress; original transient failure remains a monitored diagnostic concern. Unity6000.5.8f1 actual Editor rendering acceptance still unavailable after192 licensing-client timeout despite Hub showing active license; no unchanged retry. Bundled32-bit Mono remains arithmetic-only, no x64 GPU host acceptance. All native presentation/timing and same-build60FPS/state/save/RNG/replay/input/audio gates remain; urgent postcombat graphics/window/resolution/fullscreen/movement/gauges and ready initial save<=2s unchanged.
+
+Next: implement prepared Fade shader/effect ownership over captured scratch lifetimes, bind proved24-bit clock progression and compare both recovered effect levels against retained owned native-shaped pixels before full queue/session integration. Keep original embedded-compiler equivalence and full Unity gates explicit.
+
+Agent test: PASS repeated exact-current-backend managed creation/fallback/gauge/sampling; historical gameplay proof unchanged, Editor gate OPEN. Current user test — optional: shipping Ported Game/Build/KamidoriPort.exe, Load Data, known leftward action, inspect instant forecast, RMB; expect instant controllable FIELD return. No new visible feature this step.
+
+### Historical C3 prepared fallback192 / probe crash correction — 2026-10-05
+
+C3 OPEN; C4 gated; shipping179 unchanged. Prepared fallback callback now consumes explicit24 clock/progress/alpha, prepared distinct scratch/destination lifetimes and caller-owned successful outer Begin. No implicit clear/upload/readback/allocation. PreparedQueueFallback192Final proved 1,288,192 exact owned-x86-oracle GPU pixels across two processes (2,525 checks/process), all256 alpha values, stale/missing/feedback/ownership rejection and zero prewarmed allocations. This applies to retained backend887B352C..., not the later current device-selection revision. Headless regression/all prior families and repeated217 exchanges PASS.
+
+Current backend49A324DD... adds native hardware/mixed/software vertex-processing fallback order, multithread protection, preserved managed FPU and initialization diagnostics. Managed creation still FAILS at CreateDevice/stage3 HRESULT0x8876086A; owned x64 native host creates the SAME DLL successfully, stage9/flags0x46. Cause unresolved; no current-backend pixel acceptance. Earlier gauge/sampling creation failures retained. Exact bundled Mono CLI is32-bit: arithmetic proof valid, x64 GPU plugin correctly rejected. Editor retry after user reports Hub license active timed out300s with LicensingClient disconnections/entitlement failure; no current Unity rendering or gameplay60FPS claim.
+
+User-reported CombatBoundaryProbe.exe 0xe0434352 dialogs traced to unhandled managed probe failures. Program now catches exceptions, records full stderr and exits1; current-process SetErrorMode0x8003 prevents critical/open-file/GP-fault dialogs without changing machine policy. Generated Mono harnesses use same safety boundary. ProbeFailureHandling192Verified PASS: controlled exception and invalid arguments exit1, process error mode verified; protected saves/original/shipping hashes unchanged. ProbeFailureHandling192Mono repeats72,108 arithmetic checks twice PASS/zero allocations. Existing dialogs from old processes may be closed with OK. Underlying failed GPU test remains open and logged, never converted to PASS.
+
+Next: isolate managed-versus-native device initialization with exact same backend, close current-backend fallback/gauge/sampling proofs, then prepared Fade/full queue/session ownership. All native presentation/timing/state/save/RNG/replay/input/audio and active60FPS gates remain. Postcombat graphics/window/resolution/fullscreen/movement/Control/SP/FS gauges and ready initial save<=2s remain queued.
+
+Agent test: PASS failure handling, retained fallback pixels and repeated arithmetic/headless scope; current-backend managed GPU and Editor acceptance OPEN. Current user test — optional: shipping Ported Game/Build/KamidoriPort.exe, Load Data, known leftward action, inspect instant forecast, RMB; expect instant controllable FIELD return. No new player/visible feature.
+
+### Historical C3 explicit24 arithmetic service191 — 2026-10-05
+
+C3 OPEN; C4 gated; shipping179 unchanged. Internal Sys4NativeQueueProgress implements native single/nearest arithmetic with explicit float storage and exact integer quotient rounding; no thread FPU mutation, clamping or allocations. Existing unbound queue delegates identical pending predicate; live duration/Begin/force ownership unchanged. First stage-cast/double-division implementation failed retained midpoint row22779; replaced with exact normalized integer quotient/remainder/ties-even rounding. NativeQueueProgress191Exact and191MonoVerified PASS:72,108 checks/run, two repeats each .NET8 and exact Unity6000.5.8f1 bundled Mono,288,432 checks total;23,008 clock cases and3,083 raw alpha inputs against190 owned x86 oracle. Zero prewarmed allocations;100,000 helper pairs cost5.056/5.5248ms .NET,7.410/7.4216ms Mono, isolated helper evidence only.
+
+NativeQueueProgress191Regression all headless families and two217 exchanges PASS byte-identical, protected saves unchanged. NativeQueueProgress191Unity could not start Editor tests: exit198, no valid license, missing com.unity.editor.headless entitlement. Bundled Mono proves these source files compile/execute, not full Editor project or new rendering/composition acceptance. No unchanged-license retry. Prior188 renderer104 compositions/59,827,913pixels and shipping179 acceptance remain historical; no new Unity/FPS/native-video claim. Shipping assembly/original/checkpoint/bak hashes unchanged, no new player or production queue/222/21C/wait/session activation.
+
+Next: bind proved24-bit arithmetic to prepared fallback scratch composition, compare clock-derived GPU pixels and retained ownership/state; then prepared Fade/full queue/window/device/manager and atomic recorded clock/input/audio/versioned session-save policy. Editor license must be restored before next actual Editor/player acceptance. All12 native presentation/video/state/pixel and same-build gameplay60FPS/save/RNG/replay/input/audio gates remain; postcombat graphics/window/fullscreen/resolution/movement/gauges/ready save load<=2s remain queued.
+
+Agent test: PASS arithmetic .NET/bundled Mono and repeated queue/exchange; Editor composition BLOCKED by licensing. Current user test — optional: launch Ported Game/Build/KamidoriPort.exe, Load Data, known leftward action, inspect instant forecast, RMB; expect instant controllable FIELD return. Shipping179 unchanged; no new visible feature this step.
+
+### Historical C3 clock/progress/alpha arithmetic proof190 — 2026-10-05
+
+C3 OPEN; C4 gated; shipping179 unchanged. NativeQueueProgress190FinalVerified PASS:23,008 clock/start/delay/duration/force cases and3,083 standalone alpha bit patterns, three explicit nearest x87 precision profiles24/53/64, two repeats;156,546 compared records/626,184 fields exact against independent staged rational arithmetic. Signed wrapping comparisons, unsigned-clock conversion, unwrapped x87 start+delay, strict delay/endpoint, force exactly1, float storage, alpha multiplication/truncation/low-byte wrap and FPU-control restoration covered. No generic float/double expression adopted.53/64 differ128 adversarial cases;24 differs1334 records from each. NativeQueuePrecision190Create actual00476E80 passes device flags24/44/84 hex, all omit FPU_PRESERVE2. Owned matching x86 HAL flags24 selects control127 decimal (007F),24-bit nearest/masked, both repeats. Full host/reset/compiler/callback FPU ownership remains unjoined.
+
+No production/managed/backend/wait/session/save changes or new gameplay FPS/native-video acceptance. Original/checkpoint/bak/ship hashes unchanged. Earlier190 numeric runs retained; Counterexamples adds actual53/64 distinctions; FinalVerified adds native-shaped device selection and observed-control evidence.189 remains supplied-progress GPU raster proof; its generic double255 product is not accepted as native clock-derived alpha. See CombatNativeRangePresentation.md for instruction/proof scope and primary device contract.
+
+Next: implement explicit prepared24-bit progress/alpha service from proved staged arithmetic, compare against retained owned oracle, then bind prepared Fade/fallback effects and scratch lifetime to recovered full queue/window/device/manager. Join atomic recorded clock/input/audio/versioned target session-save policy before222/21C activation. All12 native-video phase/state/pixel and same-build gameplay60FPS/save/RNG/replay/input/audio gates remain. Postcombat graphics/window/resolution/fullscreen, movement, Control/SP/FS gauges and ready initial save load<=2s remain queued.
+
+Agent test: PASS bounded instruction-level arithmetic plus owned D3D device FPU selection. Current user test — optional: launch Ported Game/Build/KamidoriPort.exe, Load Data, known leftward action, inspect instant forecast, RMB; expect instant controllable FIELD return. Shipping179 unchanged; no new visible feature this step.
+
+### Historical C3 owned Fade/fallback physical proof189 — 2026-10-05
+
+C3 OPEN; C4 gated. Shipping179 unchanged. NativeQueueFade189Final PASS: owned hidden x86/x64 D3D9 probes, two repeats each, native-shaped vertex-buffer versus prepared draw comparison81,920 exact pixels. Includes retained resource200/201 Fade techniques, native144-byte FVF244/two-UV shader quad, eight supplied progress values, full two-scratch fallback, transparent inputs and isolated blend-disabled raw shader diagnostics. Midpoint levels differ1113 channels; nonempty output/progress-change checks prevent vacuous acceptance. Effect End restores pixel shader/mip sampler; quad depth tail remains true. Originals, protected checkpoint/bak and shipping assembly hashes unchanged. No production VM/backend, opcode, wait, session/save, audio or gameplay FPS change.
+
+Installed D3DX24 compiles both exact effect payloads; D3DX43 resource200 failed E_NOTIMPL, retained. Installed interface method slots differ from original embedded revision: use recovered method contracts, never copy raw slots between interfaces. This probe does not establish original embedded compiler bytecode/pixel equivalence, actual queued clock progress or native-video parity. Raw midpoint zero-alpha pixel is200=[30,41,11,0],201=[0,0,0,0] on this GPU/compiler; no safe-divide substitution adopted. Earlier compile/device/wrong-slot failures retained, corrected final evidence authoritative. See CombatNativeRangePresentation.md.
+
+Next: prove native signed/x87 clock-to-progress and alpha quantization boundaries; bind prepared effects/scratch ownership and recovered full queue/window/device/manager; join atomic recorded clock/input/audio/versioned target session-save policy before222/21C activation. Reprove all12 native intro/prehit/entrance/Crossed Swords/Attack Order/Podest/HP intermediate/settled gates and same-build gameplay60FPS/state/pixel/save/RNG/replay/input/audio before C3 closure. High-priority postcombat graphics/sampling/window/fullscreen/resolution, map movement, Control/SP/FS gauges and ready initial save load<=2s remain queued.
+
+Agent test: PASS for bounded owned Fade/fallback physical comparison. Current user test — optional: launch Ported Game/Build/KamidoriPort.exe, Load Data, select known leftward action, inspect complete instant forecast, then RMB; expect instant controllable FIELD return. Shipping179 unchanged; no new visible feature this step.
+
+### Historical C3 direct target sampling recovery188 — 2026-10-05
+
+C3 OPEN; C4 gated. Shipping remains build179/5A652190323D393067C4FB17255F076C50493C6777C2FB6FD3F64A61E6C37F53. Internal target/snapshot renderer fixtures are Unity Editor compiled and tested; no new shipping player build or production VM/wait activation.
+
+Native00476EF0/00476F30 recover nested scene ownership: only outer Begin/End invokes D3D; failed Begin preserves pending manager state; signed nesting wraps; outer End clears active before the call, ignores HRESULT and sets ended without implying Present.39 state checks PASS, repeated217 authentic exchange/all prior families byte-identical and protected saves unchanged. NativeDeviceScene181Physical: four owned x86/x64/repeated physical scenes have exactly one Begin/End each; all97 retained range submissions still compare12,713,984 actual pixels exactly. Static device/raster evidence only; no new gameplay FPS or original-video acceptance.
+
+Actual223004215B0/004862B0 and22400417E20/004846B0 recover separate queued command-tree ownership, surface-kind preparation, keyed record insertion and whole-tree clear. Existing port composition records are not full native queued execution; scene-object retirement cannot substitute for queue lifecycle. Native queue defaults/reuse and signed ordering reviewed; remaining worker effect/state execution must be recovered before publication. Readable numeric index and OpenMaid crossfade primer consulted; imported addresses remain untrusted. See CombatNativeRangePresentation.md.
+
+
+Internal182 adds a separate signed type0 transition queue with reviewed223 fields, same-key replacement, target preparation before writes, zero-start sentinel, and224 whole-tree clear.20 lifecycle/timing checks PASS with repeated217 exchange/all prior families byte-identical and protected saves unchanged (NativeSurfaceQueue182Verified). Scoped assembly evidence proves pending uses signed wrapped endpoint and force exactly1; completion clears duration only after successful target Begin. Native fallback alpha uses float progress, double255 multiplication and explicit truncation, not generic rounded opacity. Queue raster/shaders/dirty flag publication and physical/session binding remain open; no production activation or new Unity/FPS claim.
+
+
+Internal183 range-pass coordinator recovers00489DF0 operation order: successful nested Begin, optional38 redirect, manager reset, outer matrix/view/queue work, ascending live selected-record updates/draws, immediate suppression clear for every retained record, overlay, nested End,38 publication/backbuffer Present, outer restore, conditional whole-queue clear and force consumption.23 headless order/state/retention cases plus all prior families and two217 exchanges PASS (NativeRangePass183FinalVerified). No production host or queued raster is installed.
+
+NativeIncrementalTargets183Physical PASS: four owned x86/x64/repeated split-scene/empty-scene target comparisons preserve all pixels exactly (524,288 comparison pixels); wrong implicit clear differs262,144 channels per repeat. Ten analytical/13 pipeline/divided/allocation tests and12,713,984 actual retained gauge comparisons remain exact.222 never clears: removed the old capture helper's assumed clear; NativeRangePass183Reached proves97 explicit BTL20E@95F0 clears, counts76..172, tied to target lifetime/generation. New prepared packet is byte-identical to physical packet SHA6E86A261C9E822D91BE8AE83D9686E01991B3C189D8B57E3D6B5501D4D450AFE. Physical static retention evidence only; no original-video/production/clock/FPS acceptance.
+
+
+Internal184 target pixel bank adds immutable top-down straight RGBA output tied to retained target record/lifetime/generation and per-entry content version.26 ownership/publication/clear/reload/retirement checks PASS with repeated217 exchange/all prior families byte-identical and protected saves unchanged (NativeTargetPublication184Complete). Newly acquired target pixels remain unknown; only completed backend output or executed20E clear can publish. Clear pixels must be prepared separately and repeated clears reuse one immutable buffer without pixel allocation/copy. Old writes reject after publication/clear/reload/foreign ownership; old snapshots remain immutable. Prepared replay accepts183 explicit-clear witnesses and rejects historical unwitnessed clear assumptions; physical packet stays byte-identical. One intermediate test compiler error corrected and retained. Bank is unbound; no new Unity renderer/queue/wait activation, player build or FPS acceptance.
+
+Internal185 prepared raster backend now binds actual retained source/child pixels to owned D3D9 targets, recovered nested device/range-pass ownership and immutable target-bank publication in an isolated physical host. Sources, child textures, render/readback surfaces and draw arrays prepare before submission; no source uploads/texture allocations/readbacks inside native draw. Native-format RGBA conversion, child offsets/matrices, linear/clamp sampling and reviewed normal/additive blend use pinned183 physical headers; unreviewed padded allocations reject. ABI1 x64 plugin remains unactivated in gameplay. Generic queue/view/window/shader/session host integration and immutable renderer snapshot publication remain open.
+
+PreparedTargetRaster185Physical and PhysicalVerified PASS: each compares97 submissions twice, 6,356,992 pixels exactly against retained x86 native-shaped oracle (12,713,984 comparisons across both runs). Empty submission retains output; invalid source handle rejects before pixel mutation; preparation publishes no undefined contents. Backend maxima9.0507/7.5166ms include clear/range rendering/readback/bank publication; setup414.108ms in first run excluded. These isolated timings are not gameplay FPS or original-video/native timing acceptance. PreparedTargetRaster185Verified repeats217 exchange assertions twice byte-identically, all prior headless families PASS; checkpoints and shipping179 assembly unchanged. Native compiler failure from Windows min macro corrected with NOMINMAX and retained. Exact Unity6000.5.8f1 Editor script/plugin compilation PASS (PreparedTargetRaster185UnityCompile); shipping assembly unchanged. Editor compilation is not rendered runtime acceptance. See CombatNativeRangePresentation.md for binary/source identities and remaining integration gates.
+Internal186 explicitly publishes completed target-bank output into a replacement immutable Sys4TextureRecord. Captured render-target/committed/suspended contexts retain the original record/payload; later publication, clear or same-ID recreation cannot substitute newer pixels into older snapshots. Renderer consumes attached payloads, never live-bank lookup. One weakly cached top-down RGBA→bottom-up Color32 conversion per immutable payload preserves pixel identity; presentation Revision increments on handoff; old leases reject. FIELD association/text cache cannot overwrite owned target pixels, and changed input identity invalidates FIELD replay caches. Legacy VM222/21C still do not activate this host.
+
+NativeTargetSnapshots186Complete PASS:16 new record/snapshot/commit/retirement checks, all prior families and repeated217 exchanges byte-identical; protected saves unchanged. NativeTargetSnapshots186Physical PASS:97 submissions twice/6,356,992 pixels exact with renderer record handoff; isolated backend max8.5862ms, preparation363.7941ms excluded. NativeTargetSnapshots186UnityFinal PASS:104 actual Unity Editor Compose/Texture2D compositions,59,827,913 pixel comparisons. Covers97 authored four-crop gauge sets, clipping, visible-input guard, distinct controlled/transparent replacement, frozen committed pixels after replacement/retirement, and changed FIELD inputs with retained association. All97 retained gauge outputs share one nonempty static hash; this is not animated native-video acceptance. Earlier186Unity99 compositions lacked distinct replacement data; Complete101 adds it, Final104 adds FIELD cache coverage. Shipping179 assembly unchanged, no new player build/full gameplay FPS acceptance.
+Internal187 type0 queue coordinator recovers scratch36/37 select→clear→successful nested Begin→prefix/range draw→suppression→End, then destination select→clear→Begin→pending/completion→fallback-or-shader dispatch→End. Prefix draws active/non-suppressed records below own first, excluding opposite range, only when shader level<2. Every existing own-range record reaches native draw helper then receives suppression, even inactive/already suppressed. Configured-view eligibility derives once from firstA for both scratch passes. Failed scratch Begin skips its work but continues; failed destination Begin preserves duration/start ownership and skips pending/composite/End. Pending becomes visible before queue-tail dirty publication. Empty queue bypasses restore/dirty; nonempty tail restores original selected target once and dirties on pending or any nonzero force without consuming force or clearing queue.
+
+NativeType0QueueWorker187Complete PASS:21 synthetic order/failure/overlap/view/dispatch/pending/force/zero-clock/foreign-clock/empty-tree checks plus all prior families and repeated217 exchange assertions byte-identical; protected checkpoints/shipping179 unchanged. NativeType0QueueWorker187Unity PASS: current sources compile in exact Unity6000.5.8f1 and prior104 snapshot compositions/59,827,913 pixel comparisons pass. This coordinator has no production host: full signed tree traversal/lazy shader load, physical composite pixels, x87 progress/alpha, scratch allocation/lifetimes and window/device/session joining remain open. No new video/FPS/player acceptance. Retained native187 exports and readable/OpenMaid corroboration documented in CombatNativeRangePresentation.md.
+Internal188 prepared raster ABI2 adds direct kind1 target texture sampling with opaque target keys, actual dimensions, existing proven sprite quad/sampling/blend and nested scene owner. Texture0 unbinds before a sampled target becomes destination. Feedback, wrong source key/child and invalid descriptors reject before target selection/draw; no draw-time upload, allocation or readback. NativeTargetSampling188Physical PASS:262,144 exact pixels across two repeats,256 initial source alpha inputs×256 tint values×normal/additive blend versus exact GPU scratch-result upload comparison;8 retention/rejection/nesting/sampler-transition checks. Isolated max1.7509ms, not gameplay FPS acceptance.
+
+NativeTargetSampling188Verified repeats217 authentic exchanges/all prior families byte-identically;188GaugeRegression compares97 submissions twice/6,356,992 actual gauge pixels exactly on ABI2 (isolated max7.4199ms).188Unity current sources compile and104 prior target/snapshot/FIELD compositions59,827,913 pixels PASS. Shipping179/original/checkpoints unchanged. Read-only shader-quad/effect/resolver exports and RCDATA200/201/203 captured/hash-pinned. Native shader uses distinct36-byte/two-UV vertex layout;200 is linear RGBA fade ps_1_0,201 alpha-weighted RGB fade ps_2_0. Shader execution/zero-alpha behavior, native progress/alpha and full queued fallback composite remain physically unproved. No new VM/wait/video/gameplay activation.
+Next agent work: physically bind recovered Fade effect resources and distinct shader quad, prove both shader levels and full queued fallback/alpha progression including zero-alpha cases; finish full queue/window/device/manager and atomic recorded clock/input/audio/versioned session-save policy before generic222/native21C production activation. Reprove native intro/prehit/entrance/HP animation/settled gates and existing correctness/performance before closure. Urgent post-combat queue unchanged. Handoffs request only currently runnable user tests, marked optional or must.
+
+
+### Urgent post-combat parity queue — user report 2026-10-05
+
+Execute immediately after combat implementation/C3 closure, before expanding C4 gameplay. These are high-priority defects; they do not replace the open C3 attack/exchange wait and native presentation gates. User supplied paired port/native FIELD screenshots; turns and unit positions differ, so do not treat their numeric values as matched-state evidence.
+
+1. **Graphics quality and sampling:** investigate reported jagged port output against native at identical logical resolution and viewport. Recover native texture filtering, divided-texture boundaries, pixel alignment, alpha and final scaling; preserve accepted logical pixels until native evidence proves a correction. Include proper fullscreen, window fitting the selected resolution and resolution changes. No smoothing approximation or silent enhancement mode.
+2. **Map movement animation:** configuration enables animations but port moves without them. Recover authored movement frames, interpolation, ownership, interruption and pacing. Path selection and immediate responses remain instant; native movement animation retains its intentional duration. Verify enabled and disabled configurations, movement completion, RMB and save/load boundaries.
+3. **Control gauge:** reported fill/layout differs. Recover the native value producer, faction contributions, crop/placement and update ownership. Compare identical saved map state and turn; screenshot 34% versus 38% alone does not prove a calculation error.
+4. **FIELD SP/FS gauges:** reported empty despite populated numeric values. Recover retained target generation, alpha, transforms and gauge crops; reuse the generic C3 target recovery where proven. Do not replace gauges with bespoke UI.
+5. **Initial Unity save load:** target **2.0 seconds or less** from load selection to a fully rendered, controllable saved state. Measure cold-process and repeated loads separately, with breakdown of replay, data/image/movie/audio preparation and first composition. Preserve complete state, RNG, replay determinism and readiness; do not hide unfinished work behind an early ready marker. Native-compatible save reconstruction remains deferred.
+
+Acceptance: deterministic matched-state game-owned captures and configuration checks, native comparison including intermediate movement frames, complete load-to-control timing, and repeated representative active gameplay within 16.67 ms without avoidable visible stalls. Preserve authored animation/audio/waits, save/input/RNG gates. Agent proof precedes required user visual/timing confirmation. C3 remains OPEN; C4 remains gated until current combat correctness gates close.
+
+
+### Historical C3 source/raster proof180 — 2026-10-05
+
+C3 OPEN; C4 gated. Shipping build remains179/5A652190323D393067C4FB17255F076C50493C6777C2FB6FD3F64A61E6C37F53; no gameplay renderer/wait change activated. Handoffs list only a current runnable user test, optional or must. Future acceptance gates stay in the plan.
+
+Research now retains actual source192/13366/SO016.AGF (patched BMP32) by source lifetime/generation, with payload/pixel hashes and native upload orientation/key semantics. Nine source-input tests plus39 range ownership and repeated217 authentic exchange/all prior families PASS; protected originals/saves unchanged. Actual animated trace captures all97 submissions. Handler249 normalizes negative key toARGB0 before pixel upload: first raw-operand interpretation was wrong and its evidence is explicitly invalidated. Corrected source has key0/no matched pixels and RGBA SHA66B90AB869A77C9C2169F82B6A542A512B67DF0AD184BEF78BF63D09EFB72EB5.
+
+NativeRangeRaster180NormalizedPhysical PASS: owned x86/x64/repeated native-shaped and flattened D3D9 pipelines compare12,713,984 actual gauge pixels exactly across97 submissions. Existing synthetic raster/allocation proofs remain exact. This is static retained-input raster evidence, not original-video parity, production source readiness or FPS acceptance. Recovered229/00478E00 and actual captures prove view range[1,50000) excludes90000..90003 at every submission. Target/queue/device and window-offset integration still open. See CombatNativeRangePresentation.md and ReadableBinReference.md; first source-key run retained as invalid native input evidence.
+
+Next: join retained prepared source/child allocation ownership and device/queued work to generic222 target publication, then full manager/native21C under atomic recorded clock/input/audio/session-save policy. Preserve current179 regression/performance evidence and reprove the changed runtime before C3 closure. Urgent post-combat queue remains immediately after combat implementation. No optional confirmation pause.
+
+### Historical C3 retained range recovery179 — 2026-10-05
+
+C3 OPEN; C4 gated. User adds urgent post-combat graphics quality/window-resolution, configured movement animation, Control gauge, FIELD SP/FS gauges and fully rendered controllable initial Unity save load ≤2.0 seconds; see urgent queue in Plan.md/CombatRequirements.md. These additions do not waive native attack/exchange waits or the twelve combat visual/timing gates.
+
+Range captures now freeze the selected target record/lifetime, one observed live division size and immutable child fragments.39 ownership tests PASS with repeated217 authentic exchange assertions/all prior families and protected saves unchanged. Actual animated producer validates all97 submissions. Read-only native00490DFE/00490DD7/00490A22 recover device dimension normalization before texture creation. Four owned x86/x64 allocation probes retain exact actual GetLevelDesc sizes for eight reached child/target requests on this host. Ten analytical quad/13 native-shaped pipeline/divided raster proofs remain exact; whole-atlas substitute still differs58 channels. Evidence NativeRangeOwnership179Final/Reached and NativeChildAllocation179PhysicalFinal; two repaired compiler failures retained. Scope: immutable static inputs and bounded current-device synthetic allocations, not production target pixels/full manager/native timing acceptance.
+
+Build179 assembly5A652190323D393067C4FB17255F076C50493C6777C2FB6FD3F64A61E6C37F53 full animated/compact rendered/native/scalar/raw/savev4/all integer cells/RNG/prepared-muted-audio regression PASS. Shipping KMB3/pixelABI5/integerABI3 unchanged. Active profiles: animated A338frames/max18.103ms/two isolated overruns, B339frames/max16.321ms/zero overruns; compact A/B239frames/max16.151/16.172ms/zero overruns. Both machine comparisons PASS without repeated stalls. Retain animated outliers; no all-samples-under-budget or full-game claim. Current twelve-gate visual comparison remains unclosed; wait/target integration was not activated.
+
+Next: retain prepared actual divided-source payloads and device allocation identities, join configured view/queued/device ownership, publish native222 target pixels, then bind full manager/21C with atomic recorded clock/input/audio/versioned session saves. Re-run native intro/prehit/entrance/HP intermediate/settled comparisons and same-build state/pixel/performance gates before C3 closure. Mandatory user video/audio comparison follows an agent-ready corrected build; no optional confirmation pause. Older current headers are historical.
+
+### Historical C3 recovery178 — 2026-10-05
+
+C3 OPEN; C4 gated by all user-reported native presentation discrepancies. Build169 assembly0DAAA27800D873B604AA1B9F394BF294BEE993422A4ACE62602336FC236F6830 passes full animated/compact rendered/native/scalar/raw, numerical, fresh savev4, RNG and prepared muted audio regression. Repeated active profiles PASS: animated339frames maxima15.724/15.729ms; compact239frames16.376/15.765ms; all four zero overruns/collections. Existing exact opaque FIELD rectangle kernel replaces per-row managed copies without changing alias traversal/pixels/ABI5. Build16617.717/22.354ms repeated failure remains historical evidence. Build174 B3ECF5DB8C0973F4034CB981FB49DED9D382E6EEE682CA0028C7C28BFD6044E3 diagnostic surface/missing-layer regression passed; its profiles were not run. Current178 acceptance follows below.
+
+Internal ownership proofs remain696 finite graphics,160 movie pending-cache,643 native21C,275 retirement,3212 flags and577 movie effect checks, with repeated217 authentic exchange assertions and protected saves unchanged. Experimental172 KMB4 physical bridge preserves exact double native seek, repeated Run and fresh Stop-time query without diagnostic COM calls. Four physical48-command traces, four legacy68-command traces and28 managed/native checks PASS, including backward seek during playback with actual native NewSegment epochs. Native segment permits PTS rewind; source/pass/generation/delivery sequence remain strict. Shipping worker stays old KMB3 B09C80331F98A65A084FE1984F612DF21F25140413574D25CD71A518EADE4208. No production effect/journal/session activation claimed; failed170 physical preparation and managed preroll attempts retained.
+
+Compare-C3BattlePresentation.py now checks12 requested phase gates against59 actual-PTS native frames and diagnostic port captures. Presentation169/Comparison FAIL_COVERAGE: intro/prehit/entrance missing. Available damage/settled diffs are REVIEW_REQUIRED; phase-local pairing is diagnostic, not accepted timing. No arbitrary pixel threshold or parity claim. Native173 exports correct helper meanings:00404E90 consumes renderer5B4 new-frame flag;00404EF0 queries copy interlock5B8;0040A660 queries B574 dirty or any graphics ambient bit4. Outer00411A40 gates graphics manager through native host/device/copy/view/dirty state and captures clock before rendering; do not substitute unconditional animation updates.
+
+Range/target follow-up175–176: Build174 full rendered/savev4/RNG/prepared-audio regression PASS; explicit missing layers are50213/50214 on70 and52134..52137 on197. Both static battler surfaces194/195 load correctly. Reached BTL222@9CC8 requests a four-ID gauge range into selected197, but port only counts submission.35 internal immutable range/anchor/lifetime checks PASS. Actual native Sprite disables separate-alpha and uses linear/clamp sampling; native kind1/default32 format is A8R8G8B8. Owned x86/x64 synthetic D3D9 samples prove nearest target RGBA blending across all65536 alpha pairs/modes0/1;524288 physical-oracle pixel comparisons and repeated217 exchange assertions PASS. Accepted screen math unchanged. Full target raster/manager/journal integration remains open; no C3 closure. See CombatNativeRangePresentation.md; evidence NativeStaticRangeCapture175Verified,NativeTargetBlend176Quoted/Verified,Presentation174/Comparison FAIL_COVERAGE.
+
+Static raster/division follow-up177–178: ten synthetic D3D9 fixtures compare2621440 pixels exactly; thirteen native-shaped versus flattened pipeline fixtures compare3407872 pixels exactly. Divided-source oracle PASS; whole-atlas substitute differs58 channels. Actual animated BTL range captures97 times; initial three records correctly omit zero-SP gauge. Native249 uses divided owner, and SYSTEM4@814 opcode248 overrides PE256 edge to128. Restored exact248 setter plus authored startup initialization;34 geometry/setter checks and repeated217 exchange/all prior families PASS. SP crop spans four128 children; FS spans two. Requested child sizes require actual prepared GetLevelDesc dimensions. Build177 full rendered/save/RNG/prepared-audio PASS. Build178 8A413909A20D6C5FA3E836CBDE1228F5FAF18785FC2A4B1D5B389D55159EA836 full animated/compact rendered/native/scalar/raw/savev4/RNG/prepared-muted-audio PASS. Repeated active animated339frames15.418/15.737ms, zero overruns. Compact239frames A16.866ms isolated final-FIELD overrun retained; B15.773/C15.888ms zero overruns/collections. A/B and B/C machine comparisons PASS, no repeated stall; no all-samples-under-budget or full-game claim. Registry269/230/219/206, SHAFB1E2B3297A5C01B73F51970C8CBB8B594B438AE20B721FD35250F99DF55CDAE. No production range raster/full manager/native visual closure; C3 OPEN/C4 gated. See CombatNativeRangePresentation.md; failed initial diagnostic pointer cast retained and repaired.
+
+Next: prepare/retain actual divided-source child pixels and selected alpha target with native allocation/view ownership; bind reached222/full manager, then21C and atomic recorded clock/input/audio/versioned session-save policy. Preserve authored waits and accepted FIELD/forecast/cancel/RNG/save/replay/audio/input. Complete every requested rendered intro/prehit/intermediate/settled comparison and same-build performance proof before C3 closure. Required user native-video/audio comparison follows concrete agent-ready build; no optional confirmation pause. Earlier headers below are historical.
+
+### Historical C3 graphics recovery164 — 2026-10-05
+
+C3 OPEN; C4 gated. CombatNativeGraphicsWait.md records native retained graphics/shared+34 clock/whole-record retirement,275 ownership/sparse-range checks and643 internal native21C clock/input replay checks; repeated217 exchange/protected inputs PASS. Build163 full composition/save/audio regression passes,50 temporal captures;59 native actual-PTS frames extracted. Current live21C sequencing still fails Crossed Swords/prehit entrances; internal wait cannot become an unrecorded legacy-save default.164 sparse cleanup targets attributed3.888ms/152 calls; same-build gameplay profiles pending.163 finalFIELD19.619/19.406ms repeat FAIL retained. All user presentation requirements, atomic clock/input/audio/versioned replay, generic readiness and required final comparison remain gates.
+
+### C3 native presentation discrepancies — 2026-10-05 (current gates)
+
+User comparison found missing pre-hit battlers, HP/status bars and their updates, authored battler/status entrances, Crossed Swords, animated Attack Order and Podests. All are mandatory C3 correctness gates; C4 stays gated. See Doc/CombatBattlePresentation.md for recovery/comparison plan. Recover native initialization, ownership, sequencing, animation state and timing; no hardcoded/presentation-only substitutes. Use supplied animated2026-10-03 15-25-26 video including actual-PTS intermediate frames and full battle viewport. Old self-matching battle snapshots do not establish native parity. Existing timing/performance/save/RNG/replay/input/audio gates remain binding.
+
+Current compiled Build158 B318435C01279D644E2081DA851DB26B4798966C9C30088C58DBC8819BA93486: actual muted Unity audio requests through animated battle/results/tutorial/FIELD pass with zero cold decodes; prepared10 sound ordinals plus4 BGM tracks. FIELD futureBGM producer and result helper sound declarations now included. Compact active profiles repeat17.938/18.147ms at finalFIELD with collection: FAIL retained, not accepted. Animated16.210/17.657ms retains isolated overrun. Source159 allocation reductions pending compilation/proof. Earlier152/154 current headers are historical. Native timing/input/savev5/audio-fade/readiness gates remain open.
+
+Next actionable step: recover native battle presentation owners and temporal rendered evidence while repairing repeated final-return stalls. Agent test: existing numerical/save/audio readiness passes; visual native parity and current performance pending. User test optional during work; mandatory complete video/audio comparison only after concrete agent-ready C3 build.
+
+
+### Runtime152 and native owner recovery154 — 2026-10-05
+
+Current compiled player152: E020C10870E5BD1E9919ED70D5BEB0061E4912ADFDBAEE2540C5F91F124E02BE. Normal animated339-frame profiles max17.647/16.454ms: one isolated final-FIELD overrun retained; comparison PASS, not all-samples-under-budget. Compact239-frame profiles15.980/15.527ms, zero overruns, comparison PASS. Frame attribution retains animated17.037ms (managers1.563/instructions9.038/composition6.246), no collection. Opcode-cost instrumentation disables integer acceleration and is diagnostic only (24.287ms entry/48.702ms final return); never treat those timings as normal gameplay proof. Protected pixels/state/RNG/savev4 pass in these routes. Full final same-build presentation/cancel and native integration acceptance remain pending.
+
+Build148 repeated animated20.323/20.461ms FAIL retained. Extracting rare native route from hot dispatch in149 repaired animated15.152/16.109ms. Compact149 retained one17.533ms collection event. Loading-only explicit collection150 did not prevent gameplay collection overruns and was removed. Native callback bank reconstruction is now explicit opt-in, not default legacy-session work. Authentic legacy FIELD replay reconstructs root targets6044,6232,6420,6608,6868,6796,6862,6928,6951,6967,6944; promotion requires safe root boundary, never a cloned global callback bank.
+
+Source153/154 headless verified, newer than compiled152:80 fake owned-window checks include installation/rollback failure, retained delegate rooting, destruction and exact prior-procedure restoration. No physical window hook executed.27 actual-VM/audio checks include recorded native PCM music base getter/setter aliasing, separation from physical fade and fresh device-free replay. BGM journal commands avoid captured per-command delegates.36 native mouse-region checks prove distinct enter/leave/click tables40C/59C/72C, wrapped nonnegative key bindings7304, first-match/inclusive rectangles and leave-before-enter phase preservation through changed live hover. Post-instruction/message-manager/caret and physical position mapping remain unjoined.
+
+Native voice constructor0048FE90 sets owner+414=1 (engine14914); startup00415A20 and reconfiguration00409620 normalize registry sound.Voice to0/1, with actual manager/index binding via0048A0B0. Toggle004084F0 stops channel12 when disabling then writes registry and applies category setting. Legacy voice gate0 remains unchanged until explicit native policy initialization; no invented pointer availability. NativeVoiceInitialization151/NativeVoiceBinding153 and NativeMouseRouting154/Owners/Lifecycle/Reset154 retain read-only numeric evidence. NativeWindowRecovery153,NativeMusicBank153,NativeMouseRegion154 each repeat217 authentic exchange assertions byte-identically, protected originals/checkpoints unchanged.
+
+C3 OPEN; C4 gated. Continue autonomously: complete reached message/mouse/caret managers and physical ownership; atomic recorded GameSession clock/input/audio activation with versioned workspace save/replay; actual prepared PCM/voice/mixer; New Game readiness; then final same-build performance/pixel/state/save proofs and mandatory original-video user comparison. Earlier147/143 headers are historical, not current build identity. No blanket opcode/effect, full-game performance or physical audio parity claim.
+
+
+### Internal audio/input VM binding147 — 2026-10-05
+
+Source147 remains internal; compiled player remains Build143/A982C6EADE7BF7D7E35F87E647E9CE70A9C6C6FDF939E6716B498773541C4599. Shared clock journal now records ordered BGM base/physical commands, start/loop pairs, actual playing/voice-ended queries, raw mouse-held queries and one-event suppression.19 audio journal checks,17 actual-VM B7/C2/B8 checks,224 actual-VM physical flush checks and28 instruction-level skip/callback/voice-gate checks PASS. Fade arithmetic suite now7,071 checks; native play0 restarts retained track, identical nonzero track/loop reuses, B8 performs actual stop after pending fade completion. Native progress is field418; play/stop clear different410 and preserve418. Skip cancellation re-reads CancelMesSkipOnClick after flush/registry write; callback replacement uses reserved37 FIFO before original instruction. Deferred voice restart uses indexed owner and explicit14914 gate, preserving default0.
+
+Fresh serialized replay preserves clock/audio/input order, flags, gain, callback phase and registry mutation without physical audio/input queries or playback. NativeAudioJournal145,NativeBgmVm145Verified,NativeInputFlush146,NativeSkipVoiceGate147Verified retain evidence; latest147 repeats217 exchange assertions twice byte-identically with protected saves/inputs unchanged. Registry regenerated/validated:269 active/230 parser/218 managed/206 synthetic candidates, SHA1DAAA5AD466CB642032C08541C43B18D1975CD0594DAD222A1984F9599FEF7A5 unchanged. These are scoped internal bindings, not new blanket opcode/effect or physical production parity.
+
+C3 OPEN; C4 gated. Continue through native message acknowledgement/post-instruction mouse-region managers, game-owned physical capture, atomic GameSession timing/input and versioned save/replay, actual prepared PCM/voice/mixer binding, New Game readiness, then final same-build proofs and required original-video comparison. No optional confirmation pause; user authorization remains active. Current Build143 representative gameplay profiles remain accepted; source147 has no new player/performance acceptance claim.
+
+
+
+### Current runtime143 and internal audio144 — 2026-10-05
+
+Build143 full animated/default and compact native/scalar/raw pixels, fresh savev4/all integer cells/RNG and protected saves PASS. Four repeated representative active VM/composition/upload profiles: animated339frames each,max16.659/16.327ms; compact239frames each,max15.203/15.003ms; all zero overruns/consecutive overruns. Both143 comparisons PASS. AssemblyA982C6EADE7BF7D7E35F87E647E9CE70A9C6C6FDF939E6716B498773541C4599; native integer ABI3/pixel ABI5/movie worker unchanged. Current player143 supersedes141; no all-game performance claim.
+
+Internal native input recovery143 adds149 fake WinMM device checks,400,087 flagged-family/exact repeated-journal checks,96 actual-VM host FIFO/reserved37/sentinel-return checks and171 instruction-tail routing checks. Native skip08000000 selects held/mouse polling only after higher priority waits; nonzero nonblocking flags may still dispatch directly. Journal compression preserves every actual poll and replay call, not polling omission. Mutable callback resource37 survives sentinel return for later negative37 reuse. Physical capture/suppression/flagged VM side effects remain unintegrated; production timing/input/save policy unchanged.
+
+Source144 audio owners headless compiled only:7,065 native BGM base/factor/applied-gain/onset/stop arithmetic/order checks and107 periodic/voice-restoration manager checks PASS. Actual source/target factors initialize10000 at00469BE0; progress wraps signed32, uses +1 elapsed tick and two separate truncations. Physical fade never overwrites stored base. Voice restoration queries actual completion before72094/200/72098 guards and uses10ms step1; strict timer equality does not fire. Native backend/journal/Unity mixer binding and audible comparison remain open.
+
+NativeAudioOwners144Verified repeats217 exchange assertions twice byte-identically, preserves protected saves and all prior timing/input/bank tests. Evidence Player143VerifiedDefault/Compact,Player143GameplayDefaultA/B,Player143GameplayCompactA/B and both143 comparisons; native evidence NativeFlaggedFlush143,NativeCallbackQueue143. Initial instruction-selector compile error corrected; NativeInputRouting143Complete failure retained. Internal144 owners are not in player143; no new blanket opcode/effect coverage.
+
+C3 OPEN; C4 gated. Authorization to continue through C3 remains active; optional checks do not pause work. Remaining concrete deliverables: complete physical suppression/skip/callback/audio side-effect binding, atomic GameSession clock/input activation and versioned replay/save migration, actual PCM/voice completion journaling/mixer, generic NewGame readiness after authored unit/map population, then final same-build regression and mandatory original-video comparison. Agent test: current headless/rendered/save/performance proofs PASS; live policy integration pending. User test optional: launch Ported Game/Build/KamidoriPort.exe → Load Data → move left → instant complete forecast → right-click → instant FIELD return. User test must after agent-ready C3 integration: Engage, compare animations/audio/drop/dialogue with supplied original videos, verify controllable FIELD return and postbattle reload.
+
+
+
+### Internal physical input checkpoint142 — 2026-10-05
+
+Source142 (headless compiled; Unity player remains Build141) proves native physical queue ownership:2,172 keyboard/mouse/settings checks and90 joystick cache/latch/calibration checks PASS. Held polling preserves queued edges; release during waits clears held levels; edge polls consume once; native WM_KEYDOWN autorepeat does not enqueue. Effective SYSTEM4 literal bindings preserve native arrows/Backspace and author Z/Enter confirm, Space, C/Ctrl skip, X cancel and PgUp/PgDn. Authored right button maps cancel7. Changed literal contracts reject before partial binding publication.
+
+Native00471270 defaults ClickOnUp0,0048F110 reads set:ClickOnUp,0048DD90 chooses button down/up. Effective SYS4INI trailer explicitly sets CLICKONUP1: mouse release queues actions. Both SYS4INI original/reference SHA0F061F10505631B10DA734B090F6F424247FD95C96C4121AD823C837B7CBC652 match; bounded requested numeric-setting parser skips unrelated values and rejects malformed/truncated/duplicate requested settings. OpenMaid's different-image claim of no ClickOnUp reader is not adopted.
+
+Separate joystick held/edge snapshots refresh only unsigned elapsed>20ms, with independent timestamps and native zero initial snapshots. Direct axis reversal retains prior direction latch until neutral; buttons independently rearm on release. Calibration uses wrapped signed sum/2. Pure one-slot owner only: no physical Unity/OS capture, device initialization, authored controller binding import or session activation claim.
+
+Evidence NativePhysicalConfiguration142Complete: two byte-identical217-assertion exchanges, protected inputs/saves unchanged; prior119 clock/140 C8/510 CC-CD/22 worker/365 FE/27,683 callback-bank/103 VM-journal checks remain PASS. No new opcode parity coverage; existing production dispatch/timing/savev4 unchanged. Current Build141 four representative active profiles still provide accepted performance evidence; source142 has no new rendered/performance acceptance claim.
+
+C3 OPEN; C4 gated. Next actionable step: finish physical capture/flagged polling/controller configuration ownership, then atomic GameSession clock/input activation and versioned replay/save migration; audio/readiness and final same-build comparison follow. Agent test: internal source/headless proofs PASS; production activation pending. User test optional: launch Ported Game/Build/KamidoriPort.exe → Load Data → move left → complete instant forecast → right-click → instant FIELD return. User test must after agent-ready C3 integration: Engage and compare animations/audio/drop/dialogue with supplied videos, verify controllable FIELD return and postbattle reload.
+
+
+
+### C3 callback banks and repeated frame budgets — Build141, 2026-10-04 (latest)
+
+All five measured first-battle stalls pass two same-build profiles in both modes: animated339frames each,max15.460/15.271ms; compact239frames each,max15.908/15.602ms. All four runs zero overruns/consecutive overruns; both comparison JSONs PASS. Full animated/default and compact native/scalar/raw pixels, fresh savev4/all integer cells/RNG, nine animated movies/EOF and protected checkpoints PASS. Assembly3B062385CBF0FFD910F3BBFA58AB926D4AFCDF721187C7DD6C1B76FA45C29450; native pixel ABI5/integer ABI3/movie worker unchanged. Retain139 isolated0.057ms event and137/138 repeated failures below; current141 closure is representative workload only.
+
+Native bank recovery proves40 contexts*33 callback slots initialized-1, per-context disposal and current-slot+1 external calls versus explicit retained activation. Internal owner27,683 checks plus103 actual VM/combined-journal checks PASS. FB/FF/100/101 now have an internal new-policy binding with correct live count/neutral/multi-bit return PCs, native progress/invalid-index priority, skip-only flush and context bank preservation/disposal. Typed HeldInput/ConsumeInput observations share clock journal order; fresh serialized replay performs no host input polls/consumption and does not age VM time on input.119 clock/140 C8/510 CC-CD/22 worker/365 FE and repeated217 exchange assertions remain PASS. Registry validation PASS with unchanged269 active/230 parser/218 managed/206 synthetic candidates and SHA1DAAA5AD466CB642032C08541C43B18D1975CD0594DAD222A1984F9599FEF7A5.
+
+Production activation and save migration remain unimplemented; native-clock histories cannot write savev4. Physical device queue/held ordering, flagged instruction polls, mutable resource-slot replacement, versioned GameSession/replay, audio/fade/voice completion and generic New Game preparation still gate C3/C4. See CombatNativeInputDispatch.md. Evidence NativeInputBank139,NativeInputBankLifecycle139,NativeInputContextSlots140,NativeCallbackBank140,NativeCallbackVm140Complete,NativeCallbackJournal141Complete,Player141VerifiedDefault/Compact,Player141GameplayDefaultA/B,Player141GameplayCompactA/B and both141 comparisons.
+
+Next actionable step: finish recorded physical input/session integration, then audio/readiness and final same-build regression before mandatory original-video C3 comparison. Agent test: current internal/headless/rendered/save/performance proofs PASS; production integration pending. User test optional during work: launch Ported Game/Build/KamidoriPort.exe, Load Data, move left, verify immediate complete forecast and immediate right-click return. User test must when agent-ready: Engage once, compare animations/audio/drop/dialogue with supplied videos, verify instant controllable FIELD return and postbattle reload.
+
+### C3 direct RGBA upload checkpoint — Build139, 2026-10-04 (superseded)
+
+Readable RGBA32 presentation targets now receive existing Color32 bytes through SetPixelData rather than SetPixels32. No color conversion, texture ownership, pixels, state, clocks, opcode budget or authored timing change. Full animated/default and compact native/scalar/raw pixels, fresh savev4/all integer cells/RNG and protected saves PASS. Same-build comparisons PASS: animated339frames each,max16.727/16.005ms (A one isolated final-return0.057ms overrun, B zero); compact239frames each,max15.646/15.216ms,zero overruns. Retain the isolated animated event; do not claim all139 samples meet budget.138 animated repeat19.498/16.748ms and137 compact repeat18.031/20.349ms failures remain historical evidence below.
+
+Assembly3EDAAF219E9D76A97571CF530E4DC584D9646612C09DD5F8920B468F1CAF02F1; native integer ABI3/pixel ABI5/movie worker unchanged. Evidence Player139VerifiedDefault/Compact,Player139GameplayDefaultA/B,Player139GameplayCompactA/B and both139 comparison JSONs. Representative first-battle performance comparison closes; this does not establish full-game performance or native timing/audio parity.
+
+C3 OPEN; C4 gated.119 journal/140 C8/510 CC-CD/22 cooperative worker/365 FE tests remain internal, compiled and unactivated; legacyv1-v4 replay preserved. Next recover per-context callback bank initialization/reuse, implement recorded input/session policy and actual audio/fade/voice completion, prepare New Game after authored unit/map initialization, then final same-build regression and mandatory original-video user comparison. Agent test: current rendered/save/performance proofs PASS, integration pending. User test optional during work: launch Ported Game/Build/KamidoriPort.exe, Load Data, move left, verify complete instant forecast and right-click instant return. User test must after agent-ready C3 build: Engage and compare animations/audio/drop/dialogue/controllable FIELD return with supplied original videos.
+
+### C3 performance regression and internal timing contracts — Build138, 2026-10-04 (superseded)
+
+Build138 full animated/compact native/scalar/raw pixels, fresh savev4/all integer cells/RNG and protected saves PASS. Compact239-frame profiles max15.594/16.394ms, zero overruns, comparison PASS. Animated339-frame profiles repeat final FIELD return19.498/16.748ms, comparison FAIL. Diagnostic animated attribution17.178ms includes managers1.532ms, instructions9.103ms and composition6.348ms; no collection. Performance gate remains OPEN; Build125 is a historical passing reference, not current acceptance. Build137 compact18.031/20.349ms repeat failure retained;138 separates dormant native-clock helpers and lazily allocates deadline state, improving compact cost without activating timing or changing budgets.
+
+Internal proofs PASS:119 clock-journal,140 actual-VM C8,510 CC/CD,22 cooperative short-sleep worker and365 authored FE input-count checks; repeated217 authentic exchange and137332 native deadline assertions. Short0..9ms sleeps use one prepared owned worker with recorded boolean completion; pending sleep blocks instructions/managers. Native1..4ms completion tails remain authored synchronous sleeps. Effective SYSTEM4@6D0 declares count10; importing validated metadata does not execute unrecovered startup opcodes. No production timing activation or save migration; attached native policy rejects savev4 writes before creating files.
+
+Player138 assembly30C328226C26FE181D42D16DB9A3D8B6456FDC3F228A89C5FF7C2F85C2829828; pixel ABI5, integer ABI3 and movie worker unchanged. Evidence Player138VerifiedDefault/Compact,Player138GameplayDefaultA/B,Player138GameplayCompactA/B,Player138AnimatedAttribution and both138 comparison JSONs. Current registry269 active/230 parser literals/218 managed references/206 synthetic references, SHA1DAAA5AD466CB642032C08541C43B18D1975CD0594DAD222A1984F9599FEF7A5; reference counts are implementation candidates, not blanket parity coverage.
+
+C3 OPEN; C4 gated. Next correct repeated final-return cost, then complete per-context input banks/held-edge lifecycle and versioned native clock/session replay, actual audio/fade/voice completion, generic New Game readiness and final same-build runtime/user comparison. Doc/CombatNativeInputDispatch.md pins current contracts and authored SETCH/SETEN readiness producers. User check remains optional during internal work; mandatory original-video comparison follows agent-ready C3 build.
+
+### C3 recorded native timing contracts — Build133, 2026-10-04 (superseded)
+
+Internal timing binding now executes C8 using recorded manager/origin/completion clock observations and exact native deadline arithmetic.140 actual-VM checks cover30/60/120/240Hz, wrap, pending managers, no later opcode before completion, real caller-owned short sleeps/tails, skip-before-operand and no invented time on budget continuations.119 journal checks cover serialized restoration rebases without aging VM time.510 CC/CD checks cover signed interval/equality, skip, absent-target origin reset, operand order, resource ownership and fresh replay without host calls. Repeated217 authentic exchange assertions and137332 deadline assertions PASS. No production activation or savev5 integration; native timing activation rejects legacy save writes before creating any file.
+
+NativeCallbackOwner131 inventory finds63960 written only by CC; CD never takes a host input target. FF/100 own held-action callbacks separately. New internal policy follows that distinction; accepted v1-v4 policy remains unchanged. Input queue/held lifecycle, short-sleep hosting for FIELD polling, versioned session activation/replay, actual audio/fade/voice restoration and generic New Game readiness remain required before enabling the policy.
+
+Build133 full animated/compact pixels/native/scalar/raw/fresh savev4/all integers/RNG PASS; protected saves unchanged. Same-build automated active profile comparisons PASS: animated339frames each, maxima18.650/16.609ms (A has one final-return GC overrun, B zero; no repeated overrun); compact239frames each,max16.407/15.895ms,zero overruns. Retain isolated animated overrun; do not claim all133 samples meet budget. Build125 remains prior four-profile zero-overrun reference. Evidence RecordedNativePolicy133,NativeCallbackOwner131,Player133VerifiedDefault/Compact,Player133GameplayDefaultA/B,Player133GameplayCompactA/B and both133 comparison JSONs. C3 OPEN; C4 gated. Next complete recorded native input/session policy, then audio/readiness and final runtime/user comparison.
+
+### C3 animated and compact performance checkpoint — Build125, 2026-10-04 (superseded)
+
+All five requested stalls PASS repeated same-build active VM/composition/upload profiles in both authored modes. Current Build125 animated339frames each: maxima16.305/15.723ms; compact239frames each:16.598/15.883ms; all four runs zero overruns/consecutive overruns. Both automated comparisons PASS. Prior Build122 animated15.446/15.069ms and compact15.801/14.996ms also pass. Representative first-battle scope only; loading/setup/capture/save replay excluded. No production clock change, logical slice/budget change, opcode omission/fusion or authored delay suppression.
+
+Full animated/default graph-clock and compact rendered/native/scalar/raw/fresh FIELD replay/savev4/all integer/RNG PASS. Private prefix reuse preserves independent returned textures; ten ownership/storage cases PASS.512 exact native rectangle fill and six scoped pin cases PASS. Animated nine actual movie loads/starts/EOF; both routes preserve13 single-input dialogue acknowledgements and final controllable FIELD C8@5284/externaldepth0/nativecontextnone. Final actorHP/SP/FS17/10/17,target10HP0,item624qty1; RNG1677336477/draws6188. Accepted FIELD89AA4A54A1F766A855E5C359945682DCC9438416B3126B317E81EEB275F899D1, forecast/cancel and protected saves unchanged.
+
+Compact116 probe had omitted production Load's shared image/font/buffer preparation: cold CP/SO/CB/tutorial image decodes and three new viewport buffers explained entry/tutorial/final overruns.122 corrects the probe to use shared readiness regardless of animation preference; preparation validates unchanged RNG. It does not hide active work or add production behavior. Exact player assembly7553880C20D32AE27B7FC26FF08E5B189FB10D479B0CF014ADE00776AAD5D7A2; integer/pixel/worker identities unchanged from116.
+
+Native input117–119 proves manager consuming-edge polls versus instruction held-level polls, with flag1 waits preserving queued keyboard/mouse edges. Pure Sys4NativeDeadlineTimer is currently unattached;137332 arithmetic checks plus repeated217 authentic exchange assertions PASS. Reviewed CombatLiveTimingPolicy.md specifies clock observations/policy switch, v1–v4 legacy replay, real authored sleep tails, input order and audio completion journaling. NewGameReadinessInventory121 finds zero initialized movie sources at New Game startup versus eight at saved FIELD; generic readiness must follow authored unit/map initialization.
+
+Build123 unifies native A5198 manager/transition/audio flag ownership;163 bit/manager tests and full animated/compact pixel/save proofs PASS. Build124 isolated C8 skip/progress prototype passed54 synthetic cases but timed out old replay: skipped sleeps removed virtual-clock advancement. Change/tests removed; NativeHostFlagsLegacy125 repeated headless proofs restore compatibility. Native C8 changes require atomic new clock/replay policy. Current125 assemblyD196FA0578DE63EA972BA4BAAD9712B41A1E52D8C509DD1FF490393A7FEB2298; integer/pixel/worker identities unchanged. Full125 animated/compact pixels/save/RNG PASS.
+
+C3 OPEN; C4 still gated by live native timing/input/replay integration, production audio/cadence/BGM voice restoration, generic New Game readiness and final cleanup/regression before mandatory original-video comparison. Performance gate for the tested first battle is closed; preserve its accepted pixels/state/RNG and recheck after required behavior changes. Evidence Player125VerifiedDefault/Compact,Player125GameplayDefaultA/B,Player125GameplayCompactA/B,Player125GameplayComparison.json,Player125GameplayCompactComparison.json,NativeHostFlagsLegacy125,NewGameReadinessInventory121. Clock journal126 remains isolated pending complete policy/version integration; no save migration or new live timing default.
+
+### C3 five-boundary performance checkpoint — Build116, 2026-10-04 (superseded)
+
+All five requested gameplay stalls PASS two independent same-build default-clock profiles:339 active VM/composition/upload frames each, maxima15.722/15.746ms, zero overruns/consecutive overruns. Machine Player116GameplayComparison.json PASS. Loading/setup/capture/save replay excluded; no clock switch, budget inflation, opcode omission/fusion or logical slice changes. Scope is the tested first-battle workload, not all-game performance parity.
+
+Root correction: private per-render-state prefix storage copies the complete newly composed prefix into retained owned pixels instead of allocating another full viewport. Loading prepares current output and prefix storage. Previous prefix pixels are consumed before replacement; returned textures never alias private storage. Ten composition-storage cases cover output/prefix independence, explicit replacement, resize, blackening and caller-owned targets. Full default-clock rendered/native/scalar/raw/fresh FIELD replay/savev4/all integer/RNG PASS; nine movie loads/starts/EOF and thirteen single-input dialogue acknowledgements. Accepted FIELD89AA4A54A1F766A855E5C359945682DCC9438416B3126B317E81EEB275F899D1, forecast/cancel/protected saves unchanged; RNG1677336477/draws6188.
+
+Assembly389BC4134DDF52E400282DCE7A7C6FC9C6D7945C224FE3F79FDC024D4A3927AB; pixel ABI5 sourceF13333D756EC295D92B1626A29AC8F4D8F10A79CDD03316F83D746CAD055EE2D/moduleA91635CE457B724C6899845F4758877AB94D3E0387E7167AA652ED4887145929. Integer ABI3/moduleE850D91631D3E3470B460137B3D4DA6B92AD4D5953AD97AAFF54786CCBF47153 and x86 movie workerB09C80331F98A65A084FE1984F612DF21F25140413574D25CD71A518EADE4208 unchanged.512 native rectangle and six pin-scope fixtures PASS.
+
+C3 remains OPEN; C4 gated by remaining native wait/input/replay policy, production audio/clock/cadence/BGM voice restoration, generic New Game preparation and final default/compact/cancel/save/cleanup proof before mandatory original-video comparison. Next recover pending-wait input order and record timing policy before implementation; preserve legacyv1–v4 deterministic histories. No new opcode/effect coverage or save migration claimed. Evidence Player116VerifiedDefault,Player116GameplayDefaultA/B,Player116GameplayComparison.json.
+
+Native wait/input follow-up117–121: consuming manager-edge polls differ from held per-instruction polls; flag1 waits preserve queued edges while host messages/managers continue. Pure Sys4NativeDeadlineTimer remains unattached;137332 native arithmetic assertions and repeated217-case exchange PASS. See CombatHostWaitRecovery.md and reviewed CombatLiveTimingPolicy.md before live journal/timer wiring. NewGameReadinessInventory121 finds zero startup movie sources versus eight initialized FIELD sources; prepare at authored unit/map initialization, not only title click. Compact116 full pixels/save PASS but performance probe exposed omitted shared production loading preparation (cold image decodes/new viewport buffers). Build122 corrects probe preparation; compact/final same-build performance pending.
+
+### C3 scoped presentation storage checkpoint — Builds111–115, 2026-10-04 (superseded)
+
+C3 OPEN; C4 gated. Build111 B alone passes339 active frames/max16.649ms, but A final22.159ms fails: no repeated closure. Build112 final17.715/17.257ms,113 A21.825ms,114 final20.410/20.671ms remain failures.114 also repeats REWARD→FIELD18.722/18.714ms with a collection; machine comparison FAIL for both boundaries. Earlier four-boundary observations do not waive this regression.
+
+Full Builds111/112/113/114 default-clock animated/rendered/native/scalar/raw/fresh replay/savev4/all integer/RNG PASS. Blended uniform affine surfaces use exact SIMD; synchronous nested pixel pin scopes cache array addresses only and free all handles on return/error (six ownership cases). Fresh FileInfo path objects retain no metadata: every VFS resolution Refreshes existence/length/mtime, retaining override/deletion/restoration behavior.114 adds optional pixel ABI5 exact clipped rectangle fill, with512 independent scalar fixtures covering every byte alpha and SIMD tails; unavailable hosts retain managed formulas. Empty clipped rectangles remain no-op. Accepted FIELD89AA4A54A1F766A855E5C359945682DCC9438416B3126B317E81EEB275F899D1, forecast/cancel/protected saves unchanged; RNG1677336477/draws6188.
+
+Pixel ABI5 sourceF13333D756EC295D92B1626A29AC8F4D8F10A79CDD03316F83D746CAD055EE2D/moduleA91635CE457B724C6899845F4758877AB94D3E0387E7167AA652ED4887145929; Build114 assembly159D5E8DB02AE62AD0A9D7B79364A90464BCB96CD1183D6E4A000390D34E9963. Integer ABI3 and worker unchanged. Build115 attribution final21.505ms includes VM managers1.582/instructions8.975, composition10.764; prefix capture1.367ms allocates a full viewport.116 reuses private prefix storage and prepares it during loading; proof/performance pending. No opcode fusion/omission, logical slice/budget change, native timing change, new effect coverage or save migration.
+
+Next: prove owned prefix storage with independent fresh snapshots and repeated active profiles, then remaining native wait/input/replay, production audio/clock/cadence/BGM voice restoration, generic New Game readiness and final default/compact/cancel/save/cleanup before mandatory original-video comparison. Evidence Player111–114VerifiedDefault,Player112/114GameplayDefaultA/B,Player114GameplayComparison.json,Player114FrameAttribution,Player115PrefixAttribution,FreshFileInfoPaths113Verified,PixelRectangleFill114.
+
+### C3 integer journal and FIELD bounds checkpoint — Builds108–110, 2026-10-04 (superseded)
+
+C3 OPEN; C4 gated. First four requested boundaries remain below16.67ms in both Build108 and Build110 ordinary profiles. Final FIELD still repeats22.541/21.780ms (108),20.096/17.192ms (110); overall FAIL. No average/exit0 waiver. Build109 first profile final20.750ms also fails. Continue final composition and interop cost without changing logical ticks or instruction budgets.
+
+Owned integer ABI3 adds bounded1024-key insertion journal: update dense values/presence per instruction, append exact global/local key order before managed services/trace; resize/sparse/error/exception/observed/probed work stays managed. Reuse per-VM journal and array-identity pinned addresses. Synchronous immediate drain retains pins across logical slices, refreshing replaced arrays and disposing on every return/exception; no pins span authored waits or displayed-frame yields. Actual4426 differential fixtures include journal flush, one-instruction continuation, nested calls and resizes under retained pins; repeated217-case exchange PASS.
+
+FIELD surfaces retain conservative nontransparent bounds through rectangles/blits, including every touched destination pixel for alias safety.256 clipping/alias and identity/positive/negative affine fixtures PASS. Builds108/109/110 full default-clock rendered/native/scalar/raw/fresh replay/13 static FIELD/6 storage/11 layer-signature/savev4/all integer/RNG PASS. Accepted final FIELD89AA4A54A1F766A855E5C359945682DCC9438416B3126B317E81EEB275F899D1, forecast/cancel/protected saves unchanged; RNG1677336477/draws6188. Integer sourceD0DEDB607C3F9A7339082CA44468382CC5CA4E6B045AE5453A8669F9E21D4F85/moduleE850D91631D3E3470B460137B3D4DA6B92AD4D5953AD97AAFF54786CCBF47153; pixel ABI/movie worker unchanged.
+
+Next experiment111 routes blended uniform affine surfaces through the existing exact SIMD compositor; direct opaque bulk fills retain current path. Full pixel differential and two gameplay profiles required. Remaining native wait/input/replay, production audio/clock/cadence/BGM voice restoration, generic New Game readiness and final default/compact/cancel/save/cleanup precede mandatory original-video comparison. No opcode fusion/omission, new effect coverage or save migration. Evidence IntegerInsertionJournal108Verified, IntegerImmediatePins110, Player108/109/110VerifiedDefault, Player108/110GameplayDefaultA/B.
+
+### C3 local integer execution checkpoint — Builds104–107, 2026-10-04 (superseded)
+
+C3 OPEN; C4 gated. Owned native loop now includes local8F/5 call/return using one authoritative256-entry stack, while external calls, host services, waits, RNG and observed/probed instructions remain managed. Frame-scoped pins refresh replaced arrays and release on every return/exception. Actual4419 differential fixtures include nested calls, waits across calls, one-instruction budgets and stack overflow; repeated217-case exchange PASS.
+
+Build104 full default-clock rendered/native/scalar/raw/fresh replay/13 static FIELD/6 storage/11 layer-signature/savev4/all integer/RNG PASS. Final FIELD89AA4A54A1F766A855E5C359945682DCC9438416B3126B317E81EEB275F899D1 and forecast/cancel/protected saves unchanged; RNG1677336477/draws6188. Assembly8AC894E48AAAF2202B32CA58121C374D13AE57E8138D50C75E1EA5E013C4DE65; integer ABI2 source378EA5D71129466F354E5EB32877EAA49CE601AE108E19D82B301A240B262E48/module54AD707DAAD78F937E18BEF74A379B36BFB47D8581DA3F8768944AACECB46ECB. Pixel ABI/movie worker unchanged.
+
+Budget still FAIL: Build104 repeats entry18.518/16.803ms, final19.055/19.500ms. Build103 final23.690/21.296ms. Build106 attribution final21.188ms: native203937 instructions but11096 short invocations/2315 empty fallbacks; major boundaries include1FB, first-cell55,13F and RNG60. Nine unchanged pins still query native addresses per invocation. Build107 caches addresses under exact array identity for frame lifetime; headless IntegerPinnedAddresses107 PASS, player measurement pending. No budget inflation, changed logical slices, opcode fusion/omission, new effect coverage or save migration.
+
+Continue all five boundaries with repeated same-build gameplay and full correctness checks. Native wait/input/replay, production audio/clock/cadence/BGM voice restoration, generic New Game readiness and final default/compact/cancel/save/cleanup remain before mandatory original-video comparison. See CombatIntegerExecutionKernel.md. Evidence IntegerLocalCalls104Verified, Player104VerifiedDefault, Player104GameplayDefaultA/B, Player105FrameAttribution, Player106NativeStops.
+
+### C3 owned integer executor checkpoint — Build102, 2026-10-04 (superseded)
+
+C3 OPEN; C4 gated. Scalar dispatch/inlining/direct-operand and retained composition-variant experiments did not reliably close the final burst; pointer inlining/direct-operand/variant changes removed. Build101 repeated scenario17.362/16.801ms and final29.810/30.579ms FAIL despite full pixel/save correctness.
+
+Reviewed bounded clean-room native integer loop in CombatIntegerExecutionKernel.md. Every decoded instruction executes with original counters/budget; no fusion, memoized gameplay results, RNG or service execution. Instruction observers/write probes/waits disable it. First cell insertion, sparse/invalid/exceptional operands and services return before the instruction to managed execution. Explicit dense presence/pointer layouts preserve insertion order. Owned optional Windows x64 ABI1 falls back to managed on unsupported hosts; pixel ABI/movie worker unchanged.
+
+Build102 actual4407 differential fixtures plus repeated217-case exchange PASS. Full rendered/native/scalar/raw/fresh replay/13 static FIELD/6 storage/11 layer-signature/savev4/all integers/RNG PASS; 2042589 native instructions actually executed. Accepted final FIELD89AA4A54A1F766A855E5C359945682DCC9438416B3126B317E81EEB275F899D1, forecast/cancel/protected saves unchanged, RNG1677336477/draws6188. Active profile still FAIL entry17.735ms(collection1), final23.831ms; pinning per short native call needs removal before acceptance. Frame-scoped owned pins replace resized arrays before the next invocation and dispose on every return/exception; headless IntegerFramePins103 PASS, player test pending. Native source572BCD036636C863A64A26445586D1FEEF73589BDD2268A9E07CCC61954D44A7/module8A1F5F18A6878C3429A36CF4F1653DA9EBFCA84285A6FA04B7104920364EAC48; new identity included in gameplay comparator.
+
+Remaining native wait/input/replay, production audio/clock/cadence/BGM voice restoration, generic New Game readiness and final default/compact/cancel/save/cleanup precede mandatory original-video comparison. No new opcode/effect coverage or save migration claimed. Evidence IntegerNative102, IntegerKernelDifferentials102Verified, Player102VerifiedDefault, Player102GameplayDefaultA.
+
+### C3 integer operand checkpoint — Builds97–98, 2026-10-04 (superseded)
+
+C3 OPEN; C4 gated. Build97 two ordinary default-clock gameplay profiles keep entry, reward, tutorial redraw and scenario return below16.67ms; final FIELD return repeats25.332/27.150ms and remains a failure. Build97 full rendered/native/scalar/raw replay, thirteen static FIELD ownership cases, six presentation-storage cases, eleven layer-signature cases and fresh savev4/all integers/RNG PASS. Accepted FIELD/forecast/cancel pixels and protected saves unchanged; RNG1677336477/draws6188.
+
+Smaller literal/global/local integer read/write/move paths preserve pointer aliases, error precedence, write probes and instruction observers. Build98 additionally separates integer dispatch from nullable branch-result bookkeeping. Headless integer tests now include observer-requested sleep and one-instruction budgets; no instruction fusion/omission or wait policy change. Build98 profiles still fail final34.482/22.849ms; first run also has scenario return20.211ms. No durable fifth-boundary closure. Pointer operand dispatch inlining is the next measured experiment; final VM burst remains approximately214000 instructions. Evidence SmallOperandPaths97Verified, IntegerKernelBoundaries98, Player97VerifiedDefault, Player97GameplayDefaultA/B, Player98GameplayDefaultA/B.
+
+Native wait/input/replay, production audio/clock/cadence/BGM voice restoration, generic New Game readiness and final default/compact/cancel/save/cleanup remain open before mandatory original-video comparison. No new opcode/effect coverage or save migration claimed.
+
+### C3 replay storage checkpoint — Build96, 2026-10-04 (superseded)
+
+C3 OPEN; C4 gated. Build96 full default-clock animated route and savev4/all integers/RNG PASS. Thirteen static FIELD cases include retained/borrowed-buffer ownership; six composition-storage and eleven layer-signature cases PASS. Fresh full replay, scalar/native/raw pixels, accepted final FIELD89AA4A54A1F766A855E5C359945682DCC9438416B3126B317E81EEB275F899D1, forecast/cancel and protected saves unchanged. Assembly7FF38C81EC009B28289B8FB20631448ECAB6DC6587A59E1963CCEDF2FB462B28; pixel ABI4 and worker identities unchanged.
+
+Tutorial source alternatives118/120/121/122/175 come from literal assignments to the exact SC4500 global image-source cellFD41B; hash verified through Readable_BIN_Files/effective VFS. Loading-time image and Basic Latin glyph preparation execute no future VM/RNG and display no unknown content. Bounded64MiB private FIELD buffers borrow only arrays absent from every current/retained replay/prefix dependency; literal/current dimensions prepare storage during loading. Independent fresh replay stays unpooled. Attribution confirms zero new replay-buffer bytes on reward/scenario/final returns.
+
+Overall gameplay still FAIL. Build96 ordinary entry21.108/final22.460ms; attribution final30.783ms (VM18.095/compose10.449), no active buffer allocation. Reward/tutorial/scenario are below budget in this batch; entry regression prevents claiming the earlier Build90 budget observations as durable closure. Continue sequence from entry with smaller common integer operand paths, then recheck all five same-build boundaries. Native wait/input/replay, production audio/clock/cadence/BGM voice restoration and generic New Game readiness remain C3 gates before final default/compact/cancel/save/cleanup and mandatory original-video comparison. No opcode omission/fusion, authored timing change or save migration. Evidence Player96VerifiedDefault,Player96GameplayDefaultA,Player96Attribution,Player94FieldAttribution,TutorialImageReadiness92,BasicLatinReadiness93.
+
+### C3 entry/reward budget checkpoint — Build90, 2026-10-04 (superseded)
+
+C3 OPEN; C4 gated. Two independent Build90 default-clock active profiles keep SELACT→BTL and REWARD→FIELD below16.67ms. Tutorial SC4500 redraw repeats20.554/21.329ms; final FIELD repeats21.040/21.612ms. SC4500→FIELD below budget in these runs remains tracked for fresh confirmation after tutorial repair. Overall comparison FAIL; no average/exit0 waiver.
+
+Build90 full rendered route and fresh savev4/all integers/RNG PASS; final accepted FIELD/forecast/cancel pixels unchanged, nine movie loads/starts/EOF, RNG1677336477/draws6188. Six composition-storage cases now include explicit caller-owned display target reuse and resize versus independent fresh snapshots. Production and gameplay probe reuse display texture; snapshot callers retain independent textures. Fresh VFS file metadata is passed from each resolution into dimension validation, eliminating duplicate filesystem queries while preserving override/restoration, same-size timestamp invalidation and missing-source checks. Headless FreshVfsMetadata90 PASS. Small timer/transition accessor inlining changes no policy or instruction order.
+
+Assembly263390965DAA5AFAD37F1166F56F41CBF6DDEB508525B5EA122D2ADCEBABC02B; pixel/worker identities unchanged. Evidence Player90VerifiedDefault,Player90GameplayDefaultA/B,Player90GameplayComparison.json. Expanded Readable audit pins FIELD/DRAWCH/DRAWCHP/SC4500; see ReadableBinReference.md. Next: tutorial redraw, then scenario/final return, then remaining native timing/audio/readiness and final manual C3 gates. No new opcode/effect coverage, production clock change or save migration.
+
+### C3 cold presentation and readiness checkpoint — 2026-10-04 (superseded)
+
+C3 OPEN; C4 gated. Build86 full default-clock route, exact native/scalar/raw pixels, eleven static FIELD and eleven lower-layer signature cases, fresh replay/text/storage oracles, savev4/all integers/RNG PASS. Nine movie loads/starts/EOF; final FIELD89AA4A54A1F766A855E5C359945682DCC9438416B3126B317E81EEB275F899D1; RNG1677336477/draws6188; protected saves unchanged.
+
+Builds78–86 cost-only changes: bounded8MiB immutable solid templates; typed exact FIELD layer/transform signatures; exact sampled-region pixel comparison; loading-time Mono compilation of scripting methods and two explicitly initialized presentation roots, with unrelated static initializers excluded; declared/reached glyph/font readiness. No future VM execution, opcode omission, production clock change, authored wait/input/audio policy change or save migration. Headless40897 integer comparisons and repeated217-case exchange PASS.
+
+Build86 active profile338frames median2.909/p955.324/max29.278ms FAIL: entry20.175, SC4500→FIELD29.278, finalFIELD23.267; consecutive2. Build87 portrait preload correction also includes authored FIELD/DRAWCH/DRAWCHP columns7–10 alongside BTL11–14; appearance scratch is not an asset-readiness prerequisite. Entry18.167ms still FAIL; tutorial17.167, scenario21.942, final29.827. CP001AB was column8, not a missing HP alternative. Do not claim the earlier zero/absent appearance changes eliminated its cold decode. Entry remains first priority. FrameProfile attribution is separate from ordinary acceptance.
+
+Next: finish entry, then reward/tutorial/scenario/final return with repeated same-build representative profiles and exact functional/render/save proof. Native wait/input/replay, production clock/audio/cadence/BGM voice restoration and generic New Game readiness remain gates before final default/compact/cancel/cleanup and mandatory original-video comparison. Readable_BIN_Files included in numeric portrait/font investigation; no new opcode/effect parity claimed. See CombatC3Timing.md and evidence Player86VerifiedDefault, Player86GameplayDefaultA, Player86GameplayFrameProfile, Player87GameplayDefaultA and FieldPortraitReadiness87.
+
+### C3 five-stall continuation checkpoint — 2026-10-04 (superseded)
+
+C3 OPEN; C4 gated. Stable60FPS/16.67ms active gameplay and complete immediate publication remain mandatory. Build77 full default-clock animated route, scalar/native/raw pixel comparisons, eleven static FIELD dependency cases, four lower-layer signature cases, fresh full FIELD replay, disabled-prefix/text/storage oracles and fresh savev4/all integer/RNG PASS. Nine movie loads/starts/EOF; final FIELD89AA4A54A1F766A855E5C359945682DCC9438416B3126B317E81EEB275F899D1; RNG1677336477/draws6188; protected saves unchanged.
+
+Cost-only changes: loading-time Mono compilation747 methods on types WITHOUT static initializers (Build71 canary caught initializer execution; corrected72); exact opaque/transparent/untinted SIMD paths; bounded8MiB exact-bit integer sampling-map cache; incremental immutable FIELD source/first-touch index; authoritative bulk integer fills preserving presence/insertion order/uint wrapping/write probes. Headless40449 dictionary comparisons and repeated217-case exchange PASS. No VM instructions omitted/fused, production clock change, timer/input/audio policy change or save migration. Assembly14DF0057356C42701FDD389DC5AA285DD0C19FB60F227002EACAF18300F3DECB; pixel ABI4 module1C5A5A93B33514A4C5CE99B6C2C8F0E6B5AFE43BA98F9608C03DC99E61C00080; workerB09C80331F98A65A084FE1984F612DF21F25140413574D25CD71A518EADE4208.
+
+Build77 attribution profile338frames median3.099/p955.546/max23.592ms: entry22.768, tutorial17.299, final FIELD23.592ms FAIL; no consecutive overruns. FrameProfile adds diagnostic cost and is not acceptance. Build76 ordinary profile also has three overruns: entry21.933/tutorial21.476/final25.798ms. Reward and scenario return are below budget in these runs but not independently closed until repeated same-build acceptance. Current first priority remains entry; preserve sequence through all five. Evidence Player77VerifiedDefault,Player77GameplayDefault,BulkIntegerFill77 and CombatC3Timing.md/CombatNativePixelBackend.md.
+
+Next: close entry VM/cold presentation cost, then reward/tutorial/scenario/final return with repeated same-build full workload profiles. Native wait/input/replay policy, production audio/clock/cadence/BGM voice restoration and generic New Game readiness remain C3 gates. Final default/compact/cancel/save/cleanup proof precedes mandatory novice original-video comparison. Readable_BIN_Files remains required in every new opcode/file investigation; no blanket opcode/effect coverage added.
+
+### C3 static FIELD cache checkpoint — 2026-10-04 (superseded)
+
+Stable60FPS /16.67ms active gameplay target remains authoritative. C3 OPEN; C4 gated. Immediate entry/return stalls remain failures despite improved averages. Setup/loading/capture/save replay excluded from active-frame timers; authored timing, native waits/audio and replay/save policy unchanged.
+
+Build67 production/default graph-clock rendered route PASS: canonical/raw native versus scalar pixels, nine static-prefix dependency cases, fresh full FIELD replay on every capture, disabled layer-prefix cache, text/storage and fresh savev4/all integer/RNG proofs. Final FIELD89AA4A54A1F766A855E5C359945682DCC9438416B3126B317E81EEB275F899D1; RNG1677336477/draws6188;9movie loads/starts/EOF. Forecast/cancel/protected saves unchanged. AssemblyE59C333F1D9F2DE61B10187FB89C697994BE86288424E2A433A27A09C3AA1C25; native pixel ABI4 module400119D57E7D2A5F0D122F25E9E04F3B4BC20F8EF95E44570412F10F86B6CA09; workerB09C80331F98A65A084FE1984F612DF21F25140413574D25CD71A518EADE4208.
+
+Cache immutable FIELD command prefix with exact source/target input checks; execute dynamic suffix in original order. Keep per-replay writable metadata private and publish once per target. Direct immutable top-down canonical RGBA avoids extra movie conversion. Removed full opaque overwrite-pruning experiment: zero useful omitted operations. No opcode/effect coverage added, instructions skipped, production clock switch or save migration.
+
+Two same-build production-clock profiles still FAIL:338frames each, p957.346/7.169ms, max34.706/33.645ms, five overruns each/consecutive2. Entry, REWARD→FIELD, SC4500→FIELD and final FIELD return repeat. Compare-C3GameplayBudgets.ps1 records/fails repeated boundaries; averages cannot waive them. Evidence Tools/Artifacts/CombatC3Animated/Unity/Player67VerifiedDefault,Player67GameplayDefaultA/B,Player67GameplayComparison.json. See CombatC3Timing.md and CombatNativePixelBackend.md.
+
+Next: remove remaining entry/reward/tutorial/return composition and VM/asset-header costs; repeat same-build representative profiles and full pixel/state/save proofs. Native wait/input/replay policy, production audio/clock/cadence/BGM voice restoration and generic New Game readiness remain C3 gates. Include Doc/Readable_BIN_Files in opcode/file investigations alongside effective VFS/native/OpenMaid. Final agent-ready default/compact/cancel/save/cleanup precedes mandatory novice original-video comparison. No manual C3 acceptance claimed.
+
+
+### C3 representative gameplay checkpoint — 2026-10-04
+
+Target: stable 60 FPS / 16.67 ms gameplay frames; complete immediate publication, no avoidable visible stalls. Loading/setup/diagnostic work is measured separately. Preserve authored timing/waits, animation/audio cadence, accepted pixels/state and deterministic saves. C3 OPEN; C4 remains gated.
+
+Build60 exact pixel, text, five FIELD surfaces, disabled-prefix comparison, buffer storage, full animated return and fresh savev4/RNG tests PASS. Native SIMD verifies all 65026 byte-blend numerators and 108 opaque/uniform cases. RNG1677336477/draws6188; final FIELD89AA4A54A1F766A855E5C359945682DCC9438416B3126B317E81EEB275F899D1; protected saves unchanged. Player06FA7061163F2BCE93D1CAEF67032009F2476C897C15AEFE9F3F721F5DE87126; native pixel ABI3 module4E5306921E66D7A1B6F17ED39BE4AF5771E9A15CB1197A06CFB64EA72F4F1FE0.
+
+Representative VM+composition+upload workload still FAIL: 335 frames, median4.98 ms/p95 13.856 ms/max30.854 ms; six overruns, including consecutive FIELD return stalls. Build53 had67 overruns/p95 24.501 ms. Dense dispatch experiment removed after no measured benefit. Allocation-byte counter unsupported; collection evidence retained.
+
+See CombatC3Timing.md and CombatNativePixelBackend.md. Next: remaining movie/compositor allocation and immediate entry/return stalls. Native wait/input/replay policy, production clock/audio and generic New Game readiness remain open before final default/compact/cancel/save/cleanup and mandatory user comparison. SystemClock remains diagnostic. Include Doc/Readable_BIN_Files alongside effective VFS/native for opcode/file research; no blanket opcode/effect coverage upgrade. Original installations/runtime inputs/AppData/reference saves remain untouched.
+
+## Active performance target — user update2026-10-04
+
+Stable60FPS during gameplay;16.67ms representative gameplay frame budget.
+Immediate actions publish complete results without avoidable visible stalls.
+Preserve native authored waits/animation/audio pacing, accepted pixels/state,
+replay/save determinism. Isolated setup/loading/diagnostic costs outside gameplay
+do not fail alone; repeatable gameplay-visible stalls do. This supersedes earlier
+strict16ms checkpoint wording. Gameplay budget remains unverified; C3 OPEN/C4 gated.
+Build51 exact pixel/FIELD/animated/save route PASS; see CombatC3Timing.md.
+Include Doc/Readable_BIN_Files alongside effective VFS/native for opcode research.
+
+Initial plan: 2026-10-01. Latest status (2026-10-03): **C2 numeric dry-run gate concluded; C3 in progress, C4 not ready.** See latest closure below and `CombatExchangeDryRun.md` / `CombatFirstBattleIntegration.md`. Initial inventories below describe the original review baseline; appended milestones record subsequent implementation and remaining gates.
+
+## Starting point and accepted boundaries
+
+- Performance gate is user-confirmed closed. Retain FIELD elapsed-time scheduling, atomic burst publication, pixel checks, and checkpoint replay as regressions.
+- The supplied screenshot shows the combat-forecast shell and Engage control under `SELACT.BIN`. Some areas appear blank or overlapping; compare the original before deciding whether these are hidden-information/transitional states or incomplete rendering. Visible shell does not prove valid forecast values, legal actions, resolved combat, or a correct return to FIELD.
+- The overlay's `SELACT.BIN (0x447F)` identifies a script resource, not a byte offset. The reproducible numeric probe ends at **unsupported `0x191`, byte `0x3B48`**. Earlier notes identifying this SELACT stop as `0x193` were incorrect. User and scripted cursor paths must be matched before asserting they reached exactly the same instruction.
+- Entry fixture remains the message-144 FIELD checkpoint: 142,371 recorded inputs, `FIELD.BIN`, `0xC8 @ 0x5284`; whole-file SHA-256 `00E2E487EC7F848852DD70E0958ED84624AED21071D4CA55BE6861EDBDA156C2`. Preserve its original bytes and backup.
+- Fullscreen, window size matching selected resolution, resolution switching, aspect ratio, and input-coordinate scaling are required future presentation work. User accepts their deferral. They must not alter combat state, formulas, RNG, or script control flow. See the display backlog below.
+- Full native save compatibility stays deferred to PP3B. Combat must preserve the working workspace checkpoint and add state contracts needed by future snapshots.
+
+## Evidence authority and OpenMaidEngine use
+
+Use this order: pinned Kamidori script/data and its original native handlers; recorded original-game behavior; our numeric/runtime fixtures; OpenMaidEngine leads; wiki coverage prompts. Source interpretation still requires tests. A displayed number or matching screenshot alone cannot establish its formula.
+
+OpenMaidEngine's author warns that the project is a fast-track port, with potentially incorrect opcodes. Its `vm-map/opcodes.toml` distinguishes Himegari **SYS4422** evidence from Kamidori **SYS4433** evidence. Our pinned `age.exe` SHA-256 is `977923A70F4170A5BB5847CEF2A1F05EF1E79B45699C1204AF29243BE6EE84F4`, matching the executable identified in its Kamidori comparison section. This makes explicitly scoped SYS4433 findings useful corroboration. It does not validate Himegari addresses, global layouts, record counts, formulas, or every interpretation in that project.
+
+For each borrowed lead, record game/revision, source hash, handler address, operands, state effects, confidence, and the independent Kamidori check. Keep its behavior descriptions as research leads; implement clean-room contracts rather than copying engine code. Do not copy item/skill counts or global addresses into our runtime.
+
+Review sources:
+
+- `Doc/SrpgRuntime.md`, `Doc/GameSystemsChecklist.md`, `Doc/OpenMaidEngineReview.md`, `Doc/SaveFormat.md`.
+- Current corpus: `Tools/Artifacts/OpcodeCensus/Corpus/effective-sys4-scripts.csv` and its `Decompiled/` listings; opcode/call-site/native dispatch ledgers in the same census directory. The older SrpgBoundary corpus is historical evidence and omits mounted namespaces.
+- OpenMaidEngine `docs/engine-re.md`: SYS4433 comparison; DEBUGMAP-to-battle opcode cluster; movement/publication behavior; surface-resource query and Kamidori battle transition.
+- OpenMaidEngine `docs/script-inventory.md`, `vm-map/opcodes.toml`, `vm-map/globals.toml`: candidate owners, battle state, animation records, rewards, and growth. Verify the scope of every entry; generic `investigation` entries may describe Himegari.
+- Existing English/Japanese wiki links in `Doc/GameSystemsChecklist.md` supply skill, item, status, monster, and growth coverage prompts. They do not supply accepted formulas or binary layouts.
+
+## What is implemented, and what remains unproven
+
+| Area | Existing local foundation | Requirement before combat closure |
+| --- | --- | --- |
+| Resource access | Priority VFS, patched/mounted corpus, SYS4 parsing | Every reachable battle resource and override resolves to its exact effective source; dynamic script calls also inventoried |
+| Tactical field | Connected FIELD entry, movement, retained search contexts, HUD/objectives, responsive input | Preserve actor/target identity, tile coordinates, factions, action ownership, and state through forecast, battle, and return |
+| Selection/forecast | SELACT shell reached; CALCBTPARAM/CALCSUPPORT appear in numeric traces | Correct target/action legality, values/icons/hidden-information states, cancel and confirm, proven preview mutation and RNG behavior |
+| Arithmetic and VM | Integer/pointer/bank operations, deterministic RNG, calls, timers | All transitive combat opcode contracts proven; signedness, overflow, rounding, aliasing, branch order, and RNG sequence preserved |
+| Unit/item/skill data | Original initializers execute into VM banks | Named record views with verified fields; equipment/passive/active effects traced beside their catalog rows. Complete domain models remain open |
+| Resolution | Authored calculation scripts are present | Hit, critical, signed HP effects, resources, action order, reactions, conditions, defeat, rewards, and FIELD return remain unproven as a complete exchange |
+| Graphics/audio | Retained layers, surfaces, glyphs, transitions, general audio and startup video | Battle surfaces, effects, portraits, cut-ins, sprite/movie timelines, completion queries, delayed SFX/voice, and cleanup need authentic battle proof |
+| Persistence | Working v1/v2 workspace replay checkpoint | Preserve exact continuation after added host ticks; define combat/unit/condition/reward/VM/RNG state ownership for future snapshots |
+
+Do not implement a second hard-coded battle engine beside authored scripts. First determine which rules already live in scripts, which require missing native services, and which need reusable state views. Keep VM banks as the authoritative state until a proven migration exists; typed views must not become unsynchronized copies.
+
+## Initial dependency inventory
+
+The current effective census reports SELACT at **1,154 instructions / 58 distinct opcodes**, BTL at **3,076 / 94**, CALCBTPARAM at **395 / 17**, CALCDMG at **806 / 27**, CALCSUPPORT at **128 / 18**, ADDEXP at **284 / 43**, and SHOWGROW at **403 / 57**. These are syntax counts, not semantic coverage or estimates of implementation effort.
+
+The reviewed listings contain calls from SELACT into calculation helpers, from BTL into calculation/animation/growth helpers, and from ADDEXP into promotion/recalculation helpers. BTL also contains **two pointer-based script calls**; resolve their possible targets from producers, not just literal call sites. Audit the transitive graph through FIELD, SELACT, CALCSCOPE, CALCBTPARAM, CALCSUPPORT, CALCDMG, CALCILL, BTL, BTANINIT/BTANINIT2, BTRTN, ADDEXP, SHOWGROW, CALCCC, CALCREVISE, ROUND, SCJUMP, and actual item/reward callees. This is a seed list; the graph must establish the complete reachable set.
+
+| Contract to review first | Local finding | Verification required |
+| --- | --- | --- |
+| `0x191` | No runtime handler found; current probe stops here. Census: five SELACT calls and two BTL calls. SYS4433 handler `0x00427B60` | OpenMaidEngine's Himegari lead is signed 32-bit absolute value. Prove Kamidori operand order and `INT_MIN` behavior, then authentic forecast call site |
+| `0x193` | No runtime concat handler found; present in FIELD and patched ADDEXP, not the current SELACT stop. SYS4433 handler `0x0042CA00` | Verify strings, pointer/literal resolution, destination/source aliasing, and truncation/encoding rules when its route is reached |
+| `0x216` | C1f VM now reads canonical renderer resource ownership; BTL has one effective call. SYS4433 handler `0x0042B010` | Native writer/metrics evidence proves mode-0 resource, mode-1/created/released `-1` and shared image bank. BTL's saved-resource transition, locking and broader lifecycle still require C2 proof; see `CombatForecastPortrait.md` |
+| `0x23A` | No runtime dispatch found; BTL has one effective call. SYS4433 handler `0x0042B380` | Verify movie-surface activity/completion and lifetime; avoid permanent wait loops or guessed completion |
+| `0x2C0` | No runtime dispatch found; BTL has one effective call. SYS4433 handler `0x004233D0` | Verify delayed voice request, clock, replacement/cancellation, playback variant, and exact-once dispatch |
+| `0xD0`, `0x23C`, `0x24E` | Handlers already exist; BTL calls them. `0x24E` currently stores transition state | Audit clock ownership, animation-service flags and actual consumers, skip policy, input flushing, and save continuation; presence of a setter is insufficient |
+| `0x13A`, `0x23B`, `0x2DA`, `0x2D8` | Glyph/block-fill foundations already exist; forecast, battle, and growth use them | Check current battle calls, atlas/digit spacing, signed values, clipping, record lifetime, and clear/fill ranges; avoid replacing authored glyphs with host text |
+| Movie/effect family | Startup video works; no complete battle movie-surface service is evidenced | Inventory actual BTL/FIELD effect opcodes, decode modes, mutable surfaces, timing, blending, and teardown before choosing implementation batches |
+| Retained search contexts | Native Kamidori evidence identifies engine-owned slots 29/30/31; our retained contexts implement them | Himegari's scripted `0x06/0x08` preload ABI is a cross-game lead, not evidence that Kamidori needs that loader. Recheck full current corpus before changing the established owner |
+
+No unknown opcode may be treated as a no-op to enter or escape combat.
+
+## Required combat contracts
+
+### 1. Actor, target, and action selection
+
+- Runtime entity index versus unit-definition ID; two battle sides, acting side, target side, faction, map tile, facing where consumed, and action state.
+- Attack item/equipment, ordinary attack versus selected skill, elemental attributes, effective stats, terrain adjustments, range/shape/line of sight where used, conditions and boss/category exceptions.
+- Available/disabled actions, eligible targets, retaliation eligibility, support participants, cancel/reselect behavior, and Engage ownership.
+- Hidden/unrevealed enemy information and intentional unknown-value placeholders must follow original predicates; a blank or question mark is not automatically a rendering defect.
+- Inventory distinct action routes: ordinary/single-target battle, tactical area magic, combo/support, items, capture, and wait where actually present. An action may execute outside BTL; do not force every skill into a two-sided exchange.
+- Forecast fields must derive from the same verified preparation state consumed by resolution. Prove whether any forecast routine intentionally consumes RNG; never assume previews are pure.
+- Opening/hovering/canceling must preserve resources, action availability, progression flags, and RNG except for mutations explicitly proven in original code.
+
+### 2. Costs, order, and exchange calculation
+
+- Exact commit point for movement, attack, SP/FS, item charges, cooldowns, and once-per-turn flags; rejection/cancellation and insufficient-resource behavior.
+- Attack/retaliation order, speed comparisons, number of exchanges, additional actions, preemptive/counter behavior, dead-actor checks, and interruption rules.
+- Effective-stat construction from base stats, equipment, active skills, passives, support, terrain, and conditions, including priority and stacking/exclusion.
+- Hit/evasion, damage/healing, elemental resistance, criticals, minimum/maximum bounds, caps, integer division/overflow, and every RNG draw in order.
+- Reaction/passive activation, absorption/recovery, guard/cover, reflection, revive, immunity, status application and duration only as reached and proven. Wiki names are checklist prompts, not requirements to invent mechanics absent from this build.
+- Do not mutate persistent HP or rewards when merely calculating a display value. Record who produces intermediate results and who commits each change.
+
+### 3. Presentation and clock ownership
+
+- Two combatant figures/portraits, action labels and icons, initial/final HP/SP/FS, damage/miss/critical/recovery indicators, and authored number glyphs.
+- BTANINIT/BTANINIT2 resource joins, sprite/movie effect timelines, delay/duration/hit pulses, source/destination surfaces, blending, anchors, cut-ins, and unit voice-bank selection.
+- Monotonic clock sampling, movie completion, delayed audio, animation flags, click-to-skip and configured effect settings, pause/focus behavior, and explicit publication boundaries.
+- No transient erased map/minimap or half-built forecast/battle frame. No duplicate sound/voice requests from a redraw or repeated confirm. Respect the existing protected-scene registry if battle flow transfers to a registered scenario.
+- The current screenshot's apparently overlapping/blank forecast panels need an original comparison and layer/resource/ownership audit before accepting visual parity; do not imitate the screenshot with new coordinates.
+
+### 4. Outcomes, rewards, growth, and FIELD return
+
+- Surviving actor/target, target defeat, actor defeat, simultaneous outcomes if reachable, capture or other alternate exits only where the current route requires them.
+- HP/SP/FS clamping, conditions, knocked-out/dead unit state, map occupancy, selected unit, available actions, command/deployment totals, and faction/turn ownership.
+- Experience and weapon proficiency, level caps, growth accumulation/RNG, stat changes, skill learning/replacement, promotion, and resource changes caused by level-up.
+- Drop selection and inventory transactions, information/skill/enemy reveal flags, kill/capture counts, and other battle-linked progression mutations. Resolve whether each belongs to BTL, its return helper, FIELD, or a deferred stage-settlement path; prevent duplicate awards.
+- BTRTN/FIELD cleanup, timer/input callback ownership, layer/surface/audio retirement, camera/map restoration, outcome masks, SCJUMP events, objectives, turn completion, victory/defeat and map-exit handoff.
+- First accepted combat milestone includes a controlled return to a playable FIELD state. Battle animation ending alone is insufficient.
+
+### 5. State and persistence
+
+Inventory immutable catalogs separately from mutable entity/party, equipment, skill, condition, cooldown, map/turn, combat work buffers, rewards/inventory, discovery/progression, VM context/local banks, clock, and RNG state. For each field identify source, writer, lifetime, and future snapshot owner.
+
+Keep replay checkpoints working through forecast cancel, completed exchange, and post-battle FIELD. Determine original legal save boundaries before adding mid-battle save support. Measure journal growth under elapsed-time FIELD scheduling, existing input-count bounds, memory use, and replay time; the current bounded checkpoint is not evidence of a practical full-campaign save. Extend versioned state snapshots incrementally when their owners are proven; do not resume the native save-format project as a prerequisite for the first exchange.
+
+## Execution milestones and review gates
+
+2026-10-01 C0 investigation completed: see [CombatBoundaryEvidence.md](CombatBoundaryEvidence.md). Repeated numeric replay and unchanged-player replay reach `0x191 @ 0x3B48`; all 732 corpus hashes verify. Native `0x191` is ready for C1. Native `0x216` surface ownership is confirmed, with initialization/locking/load-mode edge cases retained for C2. Candidate graph includes mounted callbacks and reaction scripts; unresolved dynamic branches remain explicit. Current checkpoint has only the base animation callback, so mounted initialization is a separate dependency audit.
+
+2026-10-01 C1a implementation completed: see [CombatForecastAbsolute.md](CombatForecastAbsolute.md). Proven `0x191` executes three calls on the saved forecast route and reaches SELACT `0xC8 @ 0x58C` Waiting. Forty-six operand/boundary tests, two identical replays, forecast save continuation and rebuilt-player logical capture pass. Both sides' numeric forecast fields now render; original-value/hidden-information comparison, action-panel publication and cancellation remain C1b work. User comparison is mandatory before deeper combat implementation.
+
+Every implementation batch must first produce an evidence contract, review its dependencies and edge cases, implement only proven behavior, then run the selected proof. A new opcode stop pauses that route honestly and updates the requirements; it does not justify broad speculative handlers.
+
+| Milestone | Deliverables and exit condition | Agent acceptance | Visible acceptance |
+| --- | --- | --- | --- |
+| **C0 — Pin the forecast boundary** | Match the user's checkpoint/input route; effective resource hashes; transitive literal/dynamic call graph; opcode coverage; actor/target/action/RNG/resource snapshot; native contracts for immediate forecast gaps | Same checkpoint and input produce the same script/opcode/offset and numeric state; read-only source provenance validated | User check optional: Load Data, repeat the known leftward action, inspect forecast without Engage; record actual original forecast/cancel behavior if needed |
+| **C1 — Complete forecast and cancellation** | Verified immediate handlers including `0x191`; valid values/icons/selection; input/callback ownership; cancel/confirm contracts. No battle auto-start | Prepared values agree with pinned original/script calculations; repeated hover/cancel has proven mutation/RNG behavior; current save roundtrip passes | User check must: compare forecast against original, change target/action where available, cancel back to map; map and resources behave correctly |
+| **C2 — Bound one exchange** | Exact current actor/target catalogs and effects; transitive resolution contracts; costs/order/RNG; relevant presentation services; dry-run state fixture | Original/native/script evidence matches one exchange's ordered numeric results, RNG trace, costs and flags; include miss/hit/critical/bounds and applicable passives | User check optional while work remains headless: existing forecast still behaves correctly; no new battle presentation claim |
+| **C3 — Enter and return from first battle** | Authored BTL entry, effects/audio/timing, result application, needed reward/growth path, cleanup, FIELD return. Stop before an unverified map/story handoff | Deterministic exchange reaches FIELD with exact mutations, no duplicate costs/awards/audio, balanced contexts, and working checkpoint; game-owned captures at entry/result/return | User check must: Engage once from the confirmed forecast; compare attack/result with original; return to controllable map with correct unit/resources and instant response |
+| **C4 — Close branch families** | Separate batches for applicable retaliation/order, skills/passives, conditions, defeat/capture, level-up/proficiency/drop/discovery, AI exchange, turn and stage outcomes | State/RNG fixtures cover each reachable family and interaction priority; retry/cancel/skip and reward idempotence proved | User check must at first new major outcome/presentation; optional thereafter when automated captures cover the interaction |
+| **C5 — Generalize and audit** | Full installed combat-related corpus and data/effect coverage; later enemies/maps/append resources; persistent owner contracts and regression matrix | No unassessed reachable combat behavior; cross-map/turn/load continuation and performance regressions pass | User checks at new major routes; final acceptance requires complete playthrough coverage, not the first tutorial fight |
+
+C2 and C3 may require several small handler/service batches. Do not promise a testable full battle after only filling the first forecast opcode. Expand the minimum dependency set when the authentic route exposes it; keep later systems in the inventory without requiring the entire crafting/economy/game catalog before this first combat slice.
+
+2026-10-01 C1b interaction review: [CombatForecastCancellation.md](CombatForecastCancellation.md). User confirmed C1a handoff; disabled-action rejection, ordinary-action reselection, hover, RMB release/cancel, FIELD return and checkpoint continuation pass. Numeric values and RNG remain unchanged; sparse zero writes are explicitly recorded. Forecast name/action text remains blank because gameplay font globals are not initialized, despite 18 nonempty text commands. C1c must recover authored defaults/preference ownership and preserve replay before C1 presentation can close.
+
+## Display and resolution backlog
+
+Record separately from C0–C5, linked to `Doc/WindowMenuAndPortOptions.md`:
+
+- Recover original fullscreen/windowed modes, selected output resolution, default and config persistence; support window client size fitting selected resolution and changes during play.
+- Preserve authored logical **1024×576** canvas and aspect ratio; define scaling/letterboxing and pixel sampling from original evidence. Verify mouse/controller hit coordinates and diagnostic overlay ownership at every tested output size.
+- Handle monitor/display changes, DPI, minimize/restore, focus, fullscreen transition and native top-menu behavior without changing VM time/state or battle decisions beyond proven original focus behavior.
+- Separate gameplay captures at logical resolution from output-window assertions. The current whole-suite `1422×693` versus `1280×720` failure is an unresolved presentation/test-surface requirement, not proof of a combat formula failure. Do not silently weaken that test.
+- Acceptance: toggle supported modes/resolutions at Title and FIELD/forecast, verify full visible image and correct pointer targets, and prove identical gameplay/RNG/state for identical logical inputs. This work stays deferred unless it blocks a combat proof.
+
+## Pinned source manifest and review result
+
+Current effective binary hashes, from `Tools/Artifacts/OpcodeCensus/Corpus/effective-sys4-scripts.csv`:
+
+| Script | Effective source | SHA-256 |
+| --- | --- | --- |
+| FIELD.BIN | PatchLoose | `0C93C6815A7B6903564000FF470D4C5854B5BAAC4C994CDDCDA81899E25CBFD4` |
+| SELACT.BIN | RootLoose | `BCCA9B6F118B961B7580861C1EC061CAE9B82B26EFD3ADC3B2D5F4B4B3CF8480` |
+| CALCBTPARAM.BIN | RootLoose | `74AAD214966F3F929E0F7AFE5A1FE88C8597F9221D0683F52A7FD43777582D70` |
+| CALCSUPPORT.BIN | RootLoose | `9839B450E70162D050995F4BEB900F5BEB1ADBA761F8BA8BFF4FCB3245C9ED81` |
+| CALCDMG.BIN | RootLoose | `D47F30B8AFA9DDF5382B73D0DC790A29E7379C8B632336C20C7880460A0F78A9` |
+| BTL.BIN | RootLoose | `8687A3D9F18FA8F114E8B01FA010286F0C99CB012F22E3146D845C9C4E1D4404` |
+| ADDEXP.BIN | PatchLoose | `23BB6AC1E1AA83EF248BBACBA4CADD71801FA07188AED3938C4768034F52B40B` |
+
+Manifest SHA-256: `BB3FE12C802554ECBA0F58873814832B2B63CC85D7103972E0AA0E0E4877EB2C`. OpenMaidEngine `docs/engine-re.md`: `7CD56D04A32872CE3BEF5667C99613C14C4A7C31D9752F7068DBBD8DD97D9A08`; `vm-map/opcodes.toml`: `F8A16011EF6AA79BF04AE3093E1B920DEEE5517D8C4705FCA926596FE75654D7`; `vm-map/globals.toml`: `B13570D12935CBFB364FC86AFA8B1347CA058C47FE0A4171D20A21585D1F8E0F`.
+
+Review completed with read-only source/census/runtime inspection and the user's screenshot. No gameplay source, binary, save, or build was changed. Implementation scope must be chosen from C0 evidence, not from OpenMaidEngine's claim that battle arithmetic is already supported in its own port. Native dynamic comparisons must use numeric-only handlers or a guarded isolated original process; never access the installed Eushully save root or modify reference data.
+
+**Responsiveness requirement:** Immediate action calculations and UI changes must complete before the next displayed frame wherever the original responds instantly. Instruction budgets and computational helper calls cannot publish a partially constructed forecast. Many VM instructions execute in one displayed frame; preserve authored waits/animations rather than making every opcode a separate frame. C1e addresses this reported mismatch; see [CombatForecastAtomicPresentation.md](CombatForecastAtomicPresentation.md). Portrait/auxiliary publication is now C1f; C2 remains behind the complete forecast gate.
+
+2026-10-01 C1c bounded font/preference repair: [CombatForecastFonts.md](CombatForecastFonts.md). Authored current-data preference addresses and backing bank now reach gameplay; custom font retention and scratch-global exclusion pass. Existing saves/repeated forecast/cancel/RNG and exact built-player proofs PASS. All 18 forecast text commands have faces; names/actions visible. Auxiliary edge text still appears clipped; original presentation comparison remains open.
+
+2026-10-01 C1d: user confirms numbers; timing/transparency repairs documented in [CombatForecastTimingAndDim.md](CombatForecastTimingAndDim.md). SELACT now receives elapsed host milliseconds; built-player RMB release returns in one 16 ms test frame. Authored SYSTEM4 white canvas restores native dimming. Existing saves/RNG and FIELD cached/full hashes preserved. Large selected-unit portrait and auxiliary text publication remain open.
+
+2026-10-01 C1e timing is user-confirmed. C1f restores authored selected-unit portrait and verifies auxiliary text publication; see [CombatForecastPortrait.md](CombatForecastPortrait.md). Native 0x249 is a mode-1 load in the same surface bank as 0x1F9. Canonical metrics/resource ownership now repairs the zero-sized DRAWCHP portrait. Headless/shared-surface/atomic/cancel/RNG/save and final player proofs PASS. New portrait comparison remains mandatory. Locked release, masks, movie ownership and mounted initialization remain explicit combat dependencies.
+
+**Next actionable step:** C2a — review and numerically trace first Engage; inventory actor/target/action records, costs/order/RNG writers, animation/resources and the next unsupported contract before implementing one exchange. **Agent test:** deterministic native/source/numeric fixture plus complete first-frame forecast/cancel/save regressions. **User test — must now:** launch rebuilt player → Load Data → known leftward action; compare large portrait and complete readable forecast/class/name/weapon against original, then instant RMB return. Avoid Engage; first battle/return retains a separate mandatory gate.
+
+2026-10-01 C1f user confirmation received. C2a research complete: [CombatEngageBoundary.md](CombatEngageBoundary.md). Authored Engage commits pending FIELD movement (FS 17→16, x 2→1), with HP/SP and RNG unchanged. BTL does not execute: FIELD call 0x2383C fails whole-document parsing at 0x23A@0xF440. Complete BTL catalog gaps are 0x23A, 0x246, 0x2C0; recover movie status/rate and delayed-voice ownership/lifecycle before exchange math. Two numeric replays, atomic forecast/save and source hashes PASS. Exchange costs/formulas/RNG/animation/return remain open; these parser gaps must not become no-ops.
+
+**Next actionable step:** C2b — finish native movie/voice contracts, focused service implementation/tests and next numeric Engage frontier. **Agent test:** producer/retirement/constant/dispatch proof, operand/width/clock/lifecycle cases and Engage/forecast/cancel/save regressions; player integration proof when applicable. **User test — optional:** existing player → Load Data → known leftward action → forecast → right-click return. No new battle test yet; first battle/return retains mandatory comparison.
+
+2026-10-01 C2b bounded service implementation complete: [CombatMediaServices.md](CombatMediaServices.md). 0x23A/0x246/0x2C0 parser/owner contracts pass 33 assertions; real movie entry/backend and authentic service sites remain open. BTL now executes to 0x2BF@0x3F6C delayed restart of loaded channel 3 (mode 0, delay 400 ms). No new RNG/HP/SP damage. Headless repeated Engage, atomic forecast/cancel/save plus rebuilt-player service/forecast/cancel/load PASS; accepted pixels and save hashes unchanged.
+
+**Next actionable step:** C2c — delayed channel scheduler 0x2BF, including native bounds/cancellation/host order and next numeric Engage frontier. **Agent test:** native family, focused channel/clock/replay contracts and targeted player dispatch/regressions. **User test — optional:** rebuilt player → Load Data → forecast → right-click return. Full battle/return remains a separate mandatory gate.
+
+
+
+### C2c delayed SFX restart and silent buffer preparation — 2026-10-01
+
+User authorized continuation. See [CombatDelayedChannelPlayback.md](CombatDelayedChannelPlayback.md). Native 0x2BF uses ten replaceable channel schedules, raw uint32 delay/clock, zero start sentinel, ascending dispatch and shared host gate. Stop/unload does not cancel pending restart. Upper indices are ignored as native; negative out-of-bank ownership remains explicit unsupported. Native 0x0B4 loads without playback; managed channel and Unity presenter now prepare silently.
+
+Thirty new scheduler assertions, existing 33 media assertions, repeated deterministic Engage, atomic forecast/cancel/save and rebuilt Unity 6000.5.8f1 Audio/Forecast/Load PASS. Muted known-SFX player probe proves one decode, silent preparation, exact 400 ms threshold and one start. Compressed decoder readiness remains open. Authentic BTL schedules channel 3, then reaches movie-start **0x236@0x10D24** before the deadline; genuine delayed battle playback remains beyond that stop. RNG/damage unchanged; accepted forecast/cancel pixels and immutable saves unchanged. Assembly 90733422F69540E36209AD1697D3A5E3CCF3C84C7874E471FCD12AAC5F7B1858.
+
+**Next actionable step:** C2d — recover movie-start 0x236, pointer resource/delay, retained ownership, related lifecycle and real backend timing before implementation. **Agent test:** independent native contracts/resource provenance, focused cases, deterministic Engage and targeted backend player proof with forecast/cancel/load regressions. **User test — optional:** rebuilt player → Load Data → known leftward action → forecast → RMB return. First complete battle/return retains mandatory comparison gate.
+
+### C2d movie entry contract and backend capability — 2026-10-01
+
+User confirmed C2c. See [CombatMovieEntry.md](CombatMovieEntry.md). Research completes native 0x236 entry order/progress, retained ownership, uint32 delayed start, loop/EOF/surface retirement and related position/stop/seek contracts. Actual table pointers resolve to resource 0x346B=MVB010.MPG, flags/delay 0, surface 43 (304x304); MPEG header 368x368. No battle entry opcode implemented, RNG/damage unchanged. Exact repeated numeric fixture 5C795E1BF0450AF7BC8302E5DEF128E98B4B9CC8549B384EC6BD10E6B4D56248.
+
+Rebuilt Unity 6000.5.8f1 prepares exact VFS MPEG successfully without play/presentation/audio, taking 227.302 ms in this sample. Cold preparation on Engage therefore fails the instant-response requirement; readiness needs preparation before publication or measured synchronous decoding. OpenMaidEngine supplies a scoped MIT/FFmpeg primer; no new decoder dependency imported. A genuine Windows media-cache rename defect was fixed by closing output before rename; six focused cache assertions PASS. Existing media/channel/absolute/replay/cancel/save and final built-player preparation/forecast/cancel/load PASS. Accepted pixels and saves unchanged. Final assembly DF5650F66DF93D11C823614D8052E344329E10C98ACE41BB4A4F24017780528A. Movie lifecycle/backend parity remains open, distinct from successful preparation capability.
+
+**Next actionable step:** C2e — retained MPEG decoder/surface readiness with complete first-frame publication, then connect proven 0x236 lifecycle after readiness passes. **Agent test:** game-owned first/changing-frame evidence, lifecycle/timing cases, deterministic Engage to next honest stop, forecast/cancel/load regressions. **User test — optional now:** rebuilt player → Load Data → known leftward action → complete forecast immediately → RMB returns immediately. Battle entry/return keeps separate mandatory comparison once rendered.
+
+### C2e MPEG decoder foundation; original clock remains gated — 2026-10-01
+
+User authorized continuation during C2d. See [CombatMovieBackendPrototype.md](CombatMovieBackendPrototype.md). Byte-backed safe-handle decoder, pinned LGPL shared FFmpeg and retained MIT OpenMaidEngine adapter now compile/run. Three deterministic 22-frame sequences, changing hashes, seek-zero/buffer/EOF and audio timeline PASS. Unity game-owned render-target upload PASS, first decode-to-blit sample 20.230 ms excluding DLL/VFS setup. Exact assembly A649C4A4A6A37CF3FA6EF2E9254E264246F09B38416480DEB1EED5E5D5250855. This is a decoder prototype, not native 304x304 surface or full battle publication.
+
+Concrete integration risk found: same resource reports Unity length ~700 ms, FFmpeg-normalized stop 758 ms, standalone stopped/invisible x64 DirectShow stop ~997 ms. Standalone graph is not original SYS4433's custom indexed source. Original source time origin/stop metadata and 368-to-304 surface conversion must be proved before assigning native time or enabling 0x236. Decoder DLLs remain under Tools, not installed as Unity Plugins/system components. No combat-entry skip or guessed timer. Forecast/cancel/load regressions PASS; saves/pixels unchanged; damage/RNG unchanged.
+
+**Next actionable step:** C2f — recover original indexed movie-source time origin/stop metadata and canonical-surface conversion, then define/test native clock/frame ownership against working decoder. **Agent test:** native source/graph/scaling evidence, timestamp/lifecycle fixtures, targeted frame-owner and Engage/forecast/cancel/load proofs when integration changes. **User test — optional:** rebuilt player → Load Data → known leftward action → complete forecast immediately → RMB returns immediately. Actual battle remains unready; first rendered entry/return retains mandatory original comparison.
+
+### C2f1 surface dependency closed; graph timing open — 2026-10-01
+
+[CombatMovieSurfaceAndClock.md](CombatMovieSurfaceAndClock.md) proves unchanged-pixel top-left 368-to-304 clipping, retained surface bounds, bottom-up RGB sample handling and unchanged MPEG1System byte-source operations. Pure RGB24 copy foundation passes fifteen independent native sample-layout cases and exact resource clipping; it remains unconnected to movie VM/Unity. Raw PES timestamps and ffprobe explain the adapter's 758 ms normalized stop, without proving native graph's ~997 ms. Decoder and unchanged Engage/cancel/save regressions PASS. No movie opcode, clock, battle damage or new RNG implemented; accepted C2e player retained. Mask/RGB32/16-bit copy, native timing, canonical dynamic invalidation, synchronized audio and full battle/return remain open.
+
+**Next actionable step:** C2f2 — bounded stopped/invisible x86 MPEG1System byte-source graph metadata probe; compare topology/current/stop/seek before clock integration. **Agent test:** exact source/payload identities, numeric-only graph metadata and existing decoder/Engage/cancel/save contracts. **User test — optional:** current player → Load Data → known leftward action → complete forecast immediately → RMB returns immediately. First actual battle/return still requires original comparison.
+
+### C2f2 reconstructed graph metadata proven — 2026-10-01
+
+[CombatMovieGraphMetadata.md](CombatMovieGraphMetadata.md): x86/x64 file/custom byte-source graphs repeat original duration/stop 9970055/9970056 ticks, stopped seeks and RGB24 dimensions with zero samples. Source class/alignment and CBaseVideoRenderer base independently checked. In-memory mux-rate variants isolate rate-derived duration plus encoded-span floor, explaining why native-shaped graph metadata differs from adapter's 758 ms. No universal duration formula inferred. Twenty-four stopped graphs and decoder/Engage/cancel/save regressions PASS; installed player and saves unchanged. Delivered/running timestamps, synchronized audio, lifecycle/Unity integration and complete battle remain open; opcode 0x236 unsupported.
+
+**Next actionable step:** C2f3 — silent numeric delivered video/audio timestamp and EOF/seek proof; derive decoder-to-native clock mapping before movie integration. **Agent test:** exact source/topology, no image export/audible playback, repeated fixtures and decoder/Engage/cancel/save regressions. **User test — optional:** current player → Load Data → known leftward action → complete forecast immediately → right-click returns immediately. First rendered battle/return retains mandatory original comparison.
+
+### C2f3 delivered timing proven; retained backend still open — 2026-10-01
+
+[CombatMovieDeliveredTiming.md](CombatMovieDeliveredTiming.md): 18 silent numeric x86/x64 epochs pass seek/restart, segment-relative video/audio cadence, exact PCM totals and EOF/current-stop behavior. Audio ends at 757.5394 ms while graph stop remains 997.0056 ms; current reaches stop around completion around EOF without leaving Running state. Frame delivery and completion wall time vary: neither is a parity constant. Decoder EOF, graph stop/current and host scheduling need distinct owners. No sample-buffer read, image export or audible playback. Metadata/decoder/Engage/cancel/save regressions PASS; player, saves, damage and RNG unchanged. General duration arithmetic and original renderer scheduling remain unproven; `0x236` unsupported.
+
+**Next actionable step:** C2f4 — prove retained movie backend clock/EOF ownership and preparation readiness before lifecycle integration. **Agent test:** measured sample/segment/current/stop contract, replacement/retirement/replay, complete first-frame readiness and forecast/cancel/save/RNG; player proof when applicable. **User test — optional:** current player → Load Data → known leftward action → complete forecast immediately → right-click returns immediately. Avoid Engage; first actual battle/return still requires original comparison.
+
+### C2f4a retained clock candidate; readiness gate fails — 2026-10-01
+
+[CombatMovieRetainedReadiness.md](CombatMovieRetainedReadiness.md): 32 retained silent epochs prove native current>=stop completion, paused stability, seek/restart and stop. DirectShow queries are candidate clock owner, avoiding guessed duration. Instant readiness **FAIL**: prepared first zero-start Run still blocks 30–36 ms, after silent warmup and with/without paused hold; canonical first-frame publication unproven. Own sink/taps are fast; remaining activation path needs attribution. Metadata/sample/decoder regressions PASS; no shipping/player/gameplay/save change. `0x236` stays unsupported and C2f4 stays open.
+
+**Next actionable step:** C2f4b — isolate blocking activation and prove complete canonical first-frame readiness, then connect only proven lifecycle. **Agent test:** activation/onset bounds, frame/lifetime/invalidation/cancellation, native clock/EOF and forecast/cancel/save/RNG; player proof when integrated. **User test — optional:** current player → Load Data → known leftward action → complete forecast immediately → right-click returns immediately. Avoid Engage; first battle/return retains mandatory comparison.
+
+### C2f4b activation attribution/cached target readiness — 2026-10-01
+
+[CombatMovieActivationAndCanonicalFrame.md](CombatMovieActivationAndCanonicalFrame.md): diagnostic per-filter activation isolates DirectSound Run 37–51 ms; other filters fast. Prepared authored 304×304 target reaches Unity GPU/readback in 2.112 ms, byte-exact to the independent copy oracle; three changing frames pass. Preparation 66.945 ms stays outside activation. Helper meta GUID corrected so Unity imports it. Built-player canonical target/forecast/instant RMB/load and numeric regressions PASS; saves/forecast/cancel unchanged. Actual canonical bank, synchronized audio/native clock and retained backend still open; no `0x236` implementation. Target proof is not first battle/cadence parity.
+
+**Next actionable step:** C2f4c — implement/test retained preparation and canonical frame ownership with native clock/audio synchronization before opcode wiring. **Agent test:** invalidation/cancellation/retirement, activation/onset/current/stop, complete composed first frame and forecast/cancel/load/RNG with owned player evidence. **User test — optional:** rebuilt player → Load Data → known leftward action → complete forecast immediately → right-click returns immediately. Avoid Engage; first actual battle/return retains mandatory comparison.
+
+### C2f4c/d foundations and clock/callback contract — 2026-10-02
+
+[Retained preparation/worker](CombatMovieRetainedFramesAndWorker.md) passes immutable 22-frame preparation, source/generation guards, cancellation/budgets and eight worker/cancel runs; Unity first exact cached readback 1.125 ms, forecast/cancel/load unchanged. [Run timeline](CombatMovieRunTimeline.md) proves a concurrent current observer also blocks during Run. Current is already advanced when first timestamp-zero sample renders; changing frames must follow native callbacks rather than select prepared frames solely by current. Physical audible onset, exact native frame pixels, canonical bank and VM lifecycle remain open; no 0x236 implementation. Full C2f4 readiness remains open.
+
+**Next actionable step:** C2f4e — native preroll/render pixels into retained canonical buffers and callback-driven publication with actual graph clock/EOF. **Agent test:** first/changing-frame bytes, source/surface generation, cancellation/retirement, callback order and canonical upload; forecast/cancel/load/RNG when integrated. **User test — optional:** current rebuilt player → Load Data → known leftward action → complete forecast immediately → right-click returns immediately. Avoid Engage; first battle/return retains mandatory comparison.
+
+### C2f4e1 native retained pixels; decoder mismatch — 2026-10-03
+
+[CombatMovieNativePixels.md](CombatMovieNativePixels.md): four x86/x64 processes prove actual RGB24 preroll equals first rendered picture per architecture, changing callback samples retain exact delivered ownership, and native current reaches stop. Eight worker/start/cancel regressions PASS. New blocker: x86/x64 first canonical pictures differ in 9,719 pixels (maximum channel delta 48); FFmpeg matches neither. Exact decoder-stage cause remains open. No shipping/player/VM/damage/RNG change; C2f4 readiness remains open. Earlier GPU tests prove upload of their prepared input, not original MPEG pixel parity.
+
+**Next actionable step:** C2f4e2 — isolate decoder-stage x86/x64/FFmpeg pixel differences and prove selected native first-picture Unity upload. **Agent test:** pinned decoder/type provenance, repeated first/changing-pixel comparisons and byte-exact owned GPU readback, source/surface generation and retirement. Live canonical callback/audio bridge remains a further gate. **User test — optional:** current port → Load Data → known leftward action → complete forecast immediately → right-click returns immediately. Avoid Engage; first playable battle/return retains mandatory original comparison.
+
+### C2f4e2 decoder-stage discrepancy and native-picture upload — 2026-10-03
+
+[CombatMovieDecoderStageAndUpload.md](CombatMovieDecoderStageAndUpload.md): eight RGB24/YUY2 processes prove difference already exists in luma/chroma before RGB. Same MPEG CLSID loads different x86/x64 quartz binary versions; exact algorithm remains open. Actual native x86 callback pictures replay into Unity with byte-exact GPU readback: first 0.966 ms, three changing frames PASS. New exact Unity 6000.5.8f1 player passes forecast/instant RMB/load; checkpoint hashes unchanged. Follow-up forecast work 4.335 ms; first 31.875 ms observation retained and not claimed as a universal frame bound. Research replay remains separate from live publication and original-process pixel parity; no movie opcode/damage/RNG change.
+
+**Next actionable step:** C2f4e3 — live owned x86 worker-to-Unity frame bridge with preroll readiness, source/surface generations, cancellation and retirement. **Agent test:** complete first upload, actual changing callbacks, stale-generation rejection, cancel/retire, native current>=stop and byte-exact owned GPU readback; forecast/cancel/load/save/RNG on integrated build. **User test — optional:** current port → Load Data → known leftward action → complete forecast immediately → right-click returns immediately. Avoid Engage; first playable battle/return retains mandatory original comparison.
+
+### C2f4e3 live x86 bridge and target publication — 2026-10-03
+
+[CombatMovieLiveBridge.md](CombatMovieLiveBridge.md): immutable VFS bytes feed owned hidden x86 worker; retained preroll and actual renderer callbacks reach Unity byte-exactly. Final first copy/readback 1.495 ms, Start submit 0.298 ms. Stale generation rejects; prepared cancellation has zero Run calls; cancellation during blocked Run disables publication immediately and retires asynchronously. Native current>=stop, joined cleanup and rebuilt forecast/instant RMB/load/save PASS. Current player assembly 56F4E4F481B3DB75BE0A8E558EBE578E30620EB89AF308AE5733F4CAB16B6C0F. Research lifetime limits/known-fixture scope, actual canonical bank, generic seek/reuse/lifecycle/current-query precision and audio remain open. No 0x236 wiring or damage/RNG change.
+
+**Next actionable step:** C2f4e4 — recover canonical surface generations and dynamic movie-frame publication/retirement, then compose live research frames through an isolated actual render-state surface before movie opcode wiring. **Agent test:** byte-exact composed first/changing pictures, stale-source/surface rejection, replace/clear/retain/retire and forecast/cancel/load/save/RNG on the exact build. **User test — optional:** current port → Load Data → known leftward action → complete forecast immediately → right-click returns immediately. Avoid Engage; first playable battle/return retains mandatory original comparison.
+
+### C2f4e4 canonical pixels, ownership and clear/retain — 2026-10-03
+
+[CombatMovieCanonicalSurface.md](CombatMovieCanonicalSurface.md): native completion fills transparent black without deleting surface; flag2 retains final picture. Immutable canonical movie payloads and managed source/surface epochs pass 17 ownership cases. Live x86 callbacks compose through isolated actual Sys4RenderState and GPU byte-exactly; frozen present snapshots survive source clear. Cold compositor preparation 29.376 ms is outside activation; prepared first copy/composition/readback 4.235 ms. Exact Unity player B2E4FD883497E83E9F32184027D502A22B0E909EC1F1B424D7F745D77545F605 passes forecast/instant RMB/load. Headless Engage/cancel, 732 sources and save/RNG fixtures unchanged. Actual BTL/VM bank, owner reuse/reload, generic media/lifecycle/query/audio gates remain open; 0x236 unsupported.
+
+**Next actionable step:** C2f4e5 — recover and implement retained movie-owner reuse/reload invalidation separately from canonical allocation, proving prepared/playing/stopped/retired transitions before opcode wiring. **Agent test:** repeated bind keeps owner identity, stale-source epochs reject, canonical pixels/clear/retain and headless/live-player forecast/cancel/load/save/RNG regressions. **User test — optional:** rebuilt port → Load Data → known leftward action → complete forecast immediately → right-click returns immediately. Avoid Engage; first playable battle/return retains mandatory original comparison.
+
+### C2f4e5 owner reuse foundation — 2026-10-03
+
+[CombatMovieOwnerReuse.md](CombatMovieOwnerReuse.md): retained prepared owner reuses identity with fresh source epoch; stale backend start/stop rejected. Twenty-eight ownership assertions and live canonical byte-exact first/changing pictures PASS. First 3.938 ms, forecast 4.384 ms, RMB/load/save/RNG unchanged. Native loader does not automatically tear down; populated-graph reload/failure stays open. Nonloop EOF deletes owner, including flag2 retained-picture case. No movie opcode or battle effect coverage added.
+
+**Next actionable step:** C2f4e6 owner/source/pixel/backend lifecycle coordination and reload/failure review, with native pending-start and nonloop cleanup/delete order. **Agent test:** stale backend events, retained pixels after owner deletion, transparent clear without surface deletion, repeat preparation, instant publication and forecast/cancel/load/save/RNG. **User test — optional:** rebuilt port → Load Data → known leftward action → complete forecast immediately → right-click returns immediately. First playable battle/return retains mandatory comparison.
+
+### C2f4e6 pending start and nonloop EOF — 2026-10-03
+
+[CombatMovieLifecycleCoordination.md](CombatMovieLifecycleCoordination.md): prepared owner/source/pixel/backend coordinator, native unsigned delayed start, immediate invalidation, EOF deletion and retained/transparent pixels are foundation-proved. Forty lifecycle plus 28 ownership assertions and actual isolated canonical player PASS; first picture 4.436 ms, forecast 5.348 ms, RMB/load/save/RNG unchanged. Loop scheduling explicitly gated. Native reload/failure review finds partial mutations and callback/fallback error routing, with handler ignoring loader result; no guessed rollback. Full populated-graph behavior remains open. No movie opcode or battle effects added.
+
+**Next actionable step:** C2f4e7 native repeated-load/failure numeric proof, then remaining controls/audio/preparation/BTL gates. **Agent test:** interface/filter/resource/query/cleanup and stale callbacks, instant publication and current regressions. **User test — optional:** rebuilt port → Load Data → known leftward action → complete forecast immediately → right-click returns immediately. First playable battle/return retains mandatory comparison.
+
+### C2f4e7 graph retention and failure limits — 2026-10-03
+
+[CombatMovieReloadProof.md](CombatMovieReloadProof.md): 16 public-DirectShow numeric cases PASS. Stopped repeated load retains both branches; both actually receive samples. A replacement graph is not proved equivalent for reused native owner. Active AddFilter succeeds; full active source/audio connection is unexecuted, guarded E_ABORT is research-only. Synthetic partial failure demonstrates mutation retention, not native error parity. Static native fallback only logs; installed callback and resource-stage recovery remain open. Bridge + 68 owner/lifecycle cases pass new research binary; Unity/save/RNG untouched. No movie opcode or battle effects added.
+
+**Next actionable step:** C2f4e8 owned-worker query/seek/rate/loop controls with numeric native order and source/publication proof. **Agent test:** fresh query/seek/rate/restart, ownership/cancel/epochs and first-frame readiness, runtime regressions after integration. **User test — optional:** current port → Load Data → known leftward action → forecast immediately → right-click returns immediately. First playable battle/return retains mandatory comparison; active reload/audio/generic readiness/BTL gates remain open.
+
+### C2f4e8 worker control foundation — 2026-10-03
+
+[CombatMovieWorkerControls.md](CombatMovieWorkerControls.md): 68 correlated numeric replies prove fresh worker queries, signed seek/rate conversion, captured-current Stop, EOF loop Stop/Seek0/Run and flags reset to1, stale-generation rejection and joined cleanup. Native rate ignores HRESULT; rejected zero/negative requests preserve actual backend rate. Submission fast, worker work can exceed frame. Seek/loop pixel readiness and fresh synchronous VM query semantics unproved. Existing bridge + 68 lifecycle/owner cases PASS; Unity/save/RNG unchanged; no new movie opcode/effects.
+
+**Next actionable step:** C2f4e9 live bridge controls with separate playback epochs and canonical seek/restart picture proof. **Agent test:** correlated fresh replies, stale pass/source rejection, first-frame timing, controls/cancel/retire plus exact-player regressions. **User test — optional:** current port → Load Data → known leftward action → complete forecast immediately → right-click returns immediately. Full battle/return still requires original comparison; remaining active reload/audio/preparation/BTL gates stay explicit.
+
+
+### C2f4e9 controlled playback picture readiness — 2026-10-03
+
+[CombatMovieBridgePlaybackPasses.md](CombatMovieBridgePlaybackPasses.md): KMB2 research transport separates immutable source generation from playback pass, correlates completed worker replies and rejects stale pass/source frames. Three-pass native oracle and isolated canonical Unity composition PASS; first rendered frames equal prepared pictures. Pending control retirement cancels reply, disables publication and joins with zero Run calls. Prepared seek publication 11.011 ms; cached zero-restart publication 10.550 ms. Backend preparation/restart remains asynchronous (25.551/31.042 ms). Forecast 5.475 ms, instant RMB/load, 40 lifecycle + 28 owner/pixel checks, saves/RNG/damage unchanged.
+
+Prepared reposition7 is not native raw-seek 0x245; known-fixture caching is not generic readiness/loop cadence/audio synchronization. Coordinator loop scheduling, VM wiring, actual BTL placement, raw-seek flushing, active reload/errors and fresh VM query conversion remain gated. No opcode or battle effect coverage added.
+
+**Next actionable step:** C2g movie audio category/configuration and attenuation/gain, followed by muted numeric backend timing. **Agent test:** native arithmetic/selectors, disabled/category/master/overflow cases, stopped-graph volume HRESULTs with silence restored before Pause/Run, plus exact-player regressions after integration. **User test — optional:** Load Data → known leftward action → immediate complete forecast → immediate RMB return. First playable battle/return retains mandatory original comparison.
+
+
+### C2g prepared audio policy and backend limits — 2026-10-03
+
+[CombatMovieAudioPolicy.md](CombatMovieAudioPolicy.md): category0 disables, 1=Music/2=SE/3=Voice/4=Movie; explicit flags select0..3, fallback setting may select4. Music entry enable uses >=0, other enabled categories nonzero. Current owner-volume reads and wrapping signed scale precede logarithmic attenuation, without a clamp. Prepared service retains requested volume and independently models IBasicAudio availability; initial enabled/retained application precedes recomputed volume. Source/retirement guards PASS; VM config propagation and queued backend integration remain open.
+
+40,016 independent attenuation cases/256 signed products/144 selectors and 40,697 managed assertions PASS. Forty stopped backend writes and12 muted epochs PASS; invalid attenuation returns E_INVALIDARG preserving prior backend state. PCM endpoint757.5394 ms differs from graph stop997.0056 ms. Preroll tap delivery is not audible onset. Warm Run30.837..41.955 ms and one cold559.292 ms prevent claiming activation fits a frame; asynchronous preparation remains mandatory.
+
+Exact Unity assembly2756348B592009355FCAB1372E56FD525257E03568946221BEFCA30E4498117C: 10,004 oracle matches, prepared Configure0.404 ms, forecast4.931 ms, RMB one16-ms frame/load/backup PASS. Bridge/68 lifecycle-owner checks/Engage/cancel/saves/RNG unchanged. Negative-log recovery, native runtime enable/master-volume propagation, generic readiness, raw seek, active reload/errors, query conversion and actual BTL remain gates; 0x236 unsupported. No effect or opcode coverage added.
+
+**Next actionable step:** C2g2 runtime audio propagation and guarded worker attenuation/readback. **Agent test:** pending/retained category/update order, failed backend write versus requested state, queued source/cancellation guards and instant submission, exact-player regressions. **User test — optional:** Load Data → known leftward action → immediate complete forecast → immediate RMB return. First playable battle/return retains mandatory original comparison.
+
+
+### C2g2 runtime audio bank foundation and worker readback — 2026-10-03
+
+[CombatMovieAudioWorkerUpdates.md](CombatMovieAudioWorkerUpdates.md): ordered prepared movie-bank enable/category/master propagation now uses explicit pending/retained flag snapshots, correct nonzero runtime enable rule, new supplied category volume and per-owner master/current-volume reads. Worker-only COM reports accepted versus requested attenuation and restores silence; nonzero active experiments reject with research guard. Source/owner/pass publication and monotonic reply serials prevent stale observations; background tasks do not access host dictionaries.
+
+1,587 assertions/1,568 routing combinations,64 native replies, live pipe,32 queued canceled replies/zero Run/join and68 lifecycle-owner cases PASS; old KMB1/KMB2 control regressions PASS. Exact Unity7A936F45D7C9C7BF3F190C7529B038B62478AF8B5C07F5974411332280EFFF9B: Configure1.716 ms, update batch0.674 ms, forecast5.365 ms, RMB16-ms frame/load/backup, saves/RNG/damage unchanged. This is muted stopped experiment, not production gain setter. Live VM dispatch/flag wiring, singleton/ordinary mixer, synchronization, negative CRT, generic readiness/raw seek/reload/errors/query/BTL remain gated;0x236 unsupported.
+
+**Next actionable step:** C2g3 review actual lifecycle flag state and asynchronous Run acknowledgment before native playing/status publication. **Agent test:** pending-clear/Run/retained order, valid Starting flags, stale/cancel handling, ready first-picture timing and exact-player regressions. **User test — optional:** Load Data → known leftward action → immediate complete forecast → immediate RMB return. First playable battle/return retains mandatory original comparison.
+
+
+### C2g3 completed Run acknowledgment — 2026-10-03 (latest)
+
+See Doc/CombatMovieStartAcknowledgment.md. Prepared lifecycle separates submitted Run from completed native Run: pending clears before submit; retained flags/playing/status commit only from completed task on host thread. Negative returned HRESULT still commits native state; transport fault/cancel remains explicit. No invented pre-start retained flags. Starting audio updates queue in order (bounded64), using actual pending/scheduled or completed/retained lifecycle flags; identical owner/bank/source required. Full VM configuration-bank snapshots/dispatch remain gated. Prepared pixels stay immediate; retired/rebound sources reject late completion. Canonical Unity research now uses correlated KMB2 Run replies; KMB1 remains separate transport proof.
+
+43 acknowledgment assertions +40 lifecycle +28 owner/pixel +1,587 propagation assertions PASS. Real muted worker proves completed flags/order, cancellation while Run blocked (0.1288 ms submit), immediate invalidation and joined cleanup. Unity6000.5.8f1 assembly D1A82242C6486769516A0D56E0B178B0421E69CC764F4F6817C51F22A425471E: prepared complete GPU picture4.393 ms, Start submit2.608 ms, forecast5.194 ms/18 texts/zero StepLimit, RMB one16-ms injected frame/load/v2 backup PASS. Host acknowledgment70.175 ms is not instant backend activation or COM-only timing. Existing cold559.292 ms Run outlier remains a gate. All approved frame/forecast/cancel/source/save/fixture hashes and RNG/damage unchanged. Final evidence Tools/Artifacts/CombatC2g3/Verified/CompletedHeadless, Unity/Player, Regression. Failed development test/correction retained and documented. Unknown output/audio still quarantined/muted.
+
+Opcode0x236 remains unsupported; no opcode/effect coverage or ledger regeneration. Generic readiness, production audio/sync, VM audio dispatcher, negative CRT, fresh VM query conversion, raw seek/loop cadence, active reload/native resource/callback errors and actual BTL placement remain gates.
+
+**Next actionable step:** C2h — recover native current/stop query units, integer conversion and authored wait ownership; document/prove fresh completed query consumption without display blocking or invented Starting values. **Agent test:** native conversions/order, stale/canceled replies, lifecycle and exact-player picture/forecast/load/save/RNG regressions. **User test — optional:** rebuilt port → Load Data → known leftward action → complete forecast immediately → RMB returns immediately. First playable battle/return remains mandatory original comparison; no new battle playback/sound yet.
+
+
+### C2h fresh movie query foundation — 2026-10-03 (latest)
+
+See Doc/CombatMovieFreshQueries.md. Native0x23E/23F read current/stop seconds, multiply1000 and CRT-truncate before destination1 write; absent movie yields-1. Prepared Sys4PreparedMovieQueries accepts fresh completed sequential worker replies only, consumes once on host thread and rejects stale owner/source/pixels/pass, outstanding Run/query, missing interface and canceled/faulted transport. Canonical Unity EOF now uses completed KMB2 query; diagnostic phase only prompts request. Full seconds govern EOF; integer equality does not imply completion.
+
+Native CRT initializer0055CC72 stores IsProcessorFeaturePresent(10) at005CE848. SDK identifies feature10 as SSE2; owned probe reports1. Fast-path selection on this host is an inference from initialization code, not original-process observation. Explicit stored-double signed32 finite profile proved; failed-query uninitialized output, exceptional conversion and alternative fallback remain gates. 10059 assertions:10040 oracle conversions +4 unsupported cases, guards/once-only/full-seconds EOF/host feature. Fast53/64 match in10044-case dataset;4895 fast versus extended fallback differences forbid guessed fallback. Numeric-only BTL scan3076 instructions: zero23E, one23F@10D64 after236@10D24. Duration pointer/table and clock callback ownership still need recovery;0x5 is script return, not fabricated wait.
+
+Live muted worker current0.1019886/stop0.9970056→101/997 ms PASS; cancellation0.1106 ms and existing43 acknowledgment/40 lifecycle/28 owner/1587 propagation +KMB1 regressions PASS. Unity6000.5.8f1 assembly89E34DD6B96BBE87CBA8CD5D04B564E2966327256BCFBF685FE221D3BB46E263: prepared GPU4.068 ms, Start submit2.449 ms, completed fresh EOF997/997 using exact0.9970056 seconds; forecast4.975 ms/18 texts/zero StepLimit, RMB one16-ms injected frame/load/v2 backup PASS. Host acknowledgment76.895 ms is not instant backend activation; known cold559.292 ms gate persists. Engage/cancel46 absolute cases/732 hashes, saves/fixtures/RNG/damage unchanged. No image reopened or audio audition; failures and corrections documented, final evidence CombatC2h/Verified/ConversionComplete,QueriesComplete,Bridge,Unity/Player,Regression.
+
+No VM movie query opcode or effect coverage added;0x236 remains unsupported, no ledger regeneration. Generic readiness, production audio/sync/dispatcher, negative CRT, raw seek/loop/active reload/native errors and actual BTL presentation remain gates.
+
+**Next actionable step:** C2h2 — recover BTL stop-time destination/table ownership and clock callback dependencies; document timeline and prove duration writeback/order before VM movie/query wiring. **Agent test:** native pointer/evaluation/clock contracts, numeric authored routes and instant publication, existing exact-player/source/save/RNG regressions. **User test — optional:** rebuilt port → Load Data → known leftward action → immediate complete forecast → immediate RMB return. First playable battle/return remains mandatory original comparison; no new battle playback/sound yet.
+
+
+### C2h2 duration writeback and clock ownership — 2026-10-03 (latest)
+
+See Doc/CombatMovieDurationWriteback.md. Numeric BTL review pins row1, movie slot43, duration destination global0x3B6E5C and separate marker global0x3B6E38. Native0x61/12C/pointer writer and0x23C/D0 clocks recovered; corrected managed0x12C row-before-width evaluation/error priority. Authored helper compares marker+duration, but extends planned timeline with scheduled action time+duration; preserve separate fields/signed overflow. Completed C2h sample0.9970056 seconds→997 ms, marker1→deadline998, planned1100 unchanged. Marker is not proven graph start time.
+
+Fifty isolated assertions PASS: pointer destination/neighbors/RNG, five duration values/fifteen authored branch-return boundary cases, actual72-record D3/D4 registry, fresh fallback elapsed/unsigned clock wrap/zero introduced waits. Explicit synthetic query output injection tests normal VM writer; no live0x23F or continuation through0x236. Native D5 last-index versus manager count/final-record dispatch and actual callback bodies remain open. Do not confuse periodic0xCD with BTL timed branches or0x5 return with a wait.
+
+Final evidence Tools/Artifacts/CombatC2h2/Verified/ValidatedRegression and Unity/Player. Engage/cancel46 absolute cases/732 source hashes, fixture/save/RNG/damage unchanged. Exact Unity6000.5.8f1 assembly55B323CB5FFC00FDD9F4ED146FF34211D060E6C6A22A788BE5E9E98CAEAB42A7: prepared first complete GPU picture4.389 ms, Start submit2.289 ms, completed host acknowledgment74.895 ms; acknowledgment is not instant backend activation. Fresh exact EOF0.9970056 seconds/997 ms, forecast4.421 ms/18 texts/zero StepLimit, RMB one16-ms injected frame, load/v2 backup PASS. Cold559.292-ms Run gate remains; some cursor composition samples16.263/16.344 ms do not prove universal frame budget. Failed missing-caller test retained/corrected; final50 assertions pass. No images reopened or audio auditioned.
+
+No new VM movie opcode/effect coverage or ledger regeneration;0x236 remains unsupported. Generic readiness, production audio/sync/dispatcher, negative CRT, raw seek/loop/active reload/native errors and actual BTL presentation remain gates. Native saves stay deferred; fullscreen/window fit/resolution backlog retained.
+
+**Next actionable step:** C2h3 — review native timed dispatch, on-time/overdue callback bodies, return/clock snapshot ownership and final-record boundaries; document Doc/CombatMovieTimedCallbacks.md before implementation, prove isolated continuation/order and save replay before movie/query wiring. **Agent test:** native dispatch and isolated callback/clock/save boundaries plus existing exact-player/source/save/RNG regression. **User test — optional:** launch Ported Game/Build/KamidoriPort.exe → Load Data → known leftward action; expect complete immediate forecast and immediate right-click return. First playable battle/return still requires original comparison; no new battle playback/sound.
+
+
+### C2h3 timed callback continuation — 2026-10-03 (latest)
+
+See Doc/CombatMovieTimedCallbacks.md. Native004085D0/00405090/004184F0 prove callback saves interrupted IP before jump and returns via per-context stack; managed D5 lacked return frame. Corrected push/return ownership and wrapping32 elapsed/signed timestamp subtraction (0044CA10/x86 SUB). Native next-record equality stays on-time; strict overdue selects alternate target. Full interrupt control/source stack and final-record host ordering remain open.
+
+51 assertions PASS: nested/on-time/overdue returns, unsigned/full-cycle/half-range clock wrap, no-target, D5 last-index boundary, deterministic reconstruction and actual authored BTL terminal return. **C2h2 terminology correction:**0x10768 is plain0x5 return, not media callback; separate helper begins0x1076C. Original operands/timestamps remain correct; prior JSON mediaTarget was mislabeled. C2h2 doc/future metadata corrected. Callback bodies inventoried numerically; full render/effect body not executed.
+
+Final evidence Tools/Artifacts/CombatC2h3/Verified/CompletedFocused,Regression,Unity/Player. Existing46 absolute cases/732 hashes and C2h2 pointer/timeline50 assertions PASS. Unity6000.5.8f1 assembly06270A93E78E4FC0B78B780501635414FFB98D4FD79A1B5358CB93A7EBD2D33F: complete forecast4.571 ms/18 texts/zero StepLimit, unchanged forecast/cancel pixels, one16-ms RMB release, FIELD clock replay/load/v2 backup PASS. QUICKSAVE/backup and actor/target/RNG/draws unchanged. No pictures reopened or audio auditioned.
+
+Numeric fixtures changed intentionally: Engage32BD6D013A3D219703DAF83293B6C6B540F686DC6432DE2EA9DC671A62A2E16A; cancelEAB92D98AEAE482A23BB17E49753FDD0E74E0A0CD44AE25CEE5EB833C24575B5. Controlled old-source reconstruction reproduces previous Engage hash exactly; instrumented current reproduces new hash and588 BUNKIMOVE callbacks.61 differing Engage leaves:47 executed counters-438,8 clocks+411 ms,6 audio RestartCounts+1; all other leaves identical. These corrected replay counters are not native timing proof; earlier BUNKIMOVE timing/native control parity remains open. Full differences/private diagnostic source retained. Save proof is journal reconstruction, not direct timed-manager snapshot serialization/native compatibility. Missing-D3 test reset corrected; final51 PASS.
+
+No movie opcode/effect coverage added or ledger regeneration;0x236 remains unsupported at BTL0x10D24. Generic readiness/activation (cold559.292-ms Run), production audio/sync/config dispatcher, negative CRT, raw seek/loop/active reload/native errors/full timer interruptions and actual BTL presentation remain gates. Native save work remains deferred; fullscreen/window fit/resolution backlog retained.
+
+**Next actionable step:** C2i — review native movie entry-to-query/clock ordering; document Doc/CombatMovieEntryCoordinator.md before implementation, define ready-source/pixel/pending-start/completed-acknowledgment/duration/cancellation integration contract and prove isolated atomic publication/stale/fault/retire order before enabling0x236. **Agent test:** native contracts/isolated entry-query-timed-owner ordering/first-frame publication plus exact-player/source/save/RNG regression. **User test — optional:** launch Ported Game/Build/KamidoriPort.exe → Load Data → known leftward action; expect complete immediate forecast and immediate right-click return. New playable battle entry/return remains mandatory original comparison.
+
+
+### C2i prepared movie entry coordination — 2026-10-03 (latest)
+
+See Doc/CombatMovieEntryCoordinator.md, written before implementation. Sys4PreparedMovieEntry now joins current prepared lifecycle/query owners: explicit ready-picture publication, schedule before query, once-only host duration destination write, eligible delayed start after commit, playing/status/retained flags only on completed Run acknowledgment. Captured owner/source/pixels/lifecycle/task/pass guard prevents stale/replaced replies; legitimate Run pass change preserves acknowledgment polling. Reentrant writes rejected; retirement invalidates immediately and backend joins asynchronously. Writer/transport faults are explicit research errors, not native failed-query/resource recovery or rollback.
+
+67 coordinator +40 lifecycle +28 owner/pixel +43 acknowledgment assertions PASS. Live muted x86 worker17 assertions PASS: fresh0.9970056 seconds→997 ms through actual BTL duration pointer global0x3B6E5C, once, neighbors/RNG unchanged, before Run. Pointer test uses actual0x61 plus explicit synthetic0x55 completed-query assignment; not0x23F implementation or continuation through0x236. Existing Engage/cancel46 absolute cases/732 hashes/C2h2 pointer-timeline50 assertions PASS; C2h3 fixture hashes/save/RNG/damage unchanged. Final evidence Tools/Artifacts/CombatC2i/Verified/CompletedFocused,CompletedBridge,CompletedUnity,Regression.
+
+Exact Unity6000.5.8f1 assembly80E4F1E0BDC2FEAF784D3DB2E3FC359C6B86457149A27AE413DE8A7F9426C790: duration997 ms/one write, query readiness4.368 ms outside activation; complete prepared GPU picture3.927 ms byte-exact, changing buffers exact, Start submit1.080 ms, completed host acknowledgment59.206 ms, exact fresh EOF0.9970056 seconds/997 ms, joined retirement PASS. Forecast4.562 ms/18 populated texts/zero StepLimit, one16-ms RMB release/load/v2 backup and prior pixel/save hashes PASS. Polling-yield counts are not authored/display-frame timing. No images reopened or unknown content/audio auditioned.
+
+Activation remains blocker: first headless process acknowledgment486.8373 ms, later46.4904 ms; earlier cold559.292-ms gate persists. These are host acknowledgment measurements, not COM-only or universal timing proof. Research query is sequential current+stop, not exact single-stop syscall. Canonical probe stages readiness before activation; no new gameplay wait permitted. Only isolated research player uses coordinator. Production graph/resource/operand/audio evaluation, generic readiness placement, active reload/failure, CRT exceptions/fallback, native seek/loop/timer interruption and full BTL/effect/return remain open.0x236/23F still unsupported; no opcode/effect ledger regeneration. Native saves stay deferred; fullscreen/window fit/resolution backlog retained.
+
+**Next actionable step:** C2i2 — recover earliest authored movie resource ownership and native audio/graph initialization/reuse; write Doc/CombatMovieReadinessPlacement.md, define pre-action source/pixel/duration/platform readiness without moving RNG/input/timers, measure cold/warm activation and preserve cancellation/atomic publication before VM wiring. **Agent test:** numeric producer/native initialization evidence, ready-source/order/cancellation cases, muted cold/warm timing and exact-player/source/save/RNG regression. **User test — optional:** launch Ported Game/Build/KamidoriPort.exe → Load Data → known leftward action; expect complete instant forecast and instant right-click return. First playable battle entry/return remains mandatory original comparison.
+
+### C2i2 readiness placement and reuse review — 2026-10-03 (latest)
+
+See Doc/CombatMovieReadinessPlacement.md, planned before implementation. Numeric observer verifies all732 effective source hashes without VM mutation/content decoding: accepted forecast selected movie cell0x3B6E2C is zero; actual BTANINIT@0x1174 writes13419 only after Engage (selector10,row1). RNG2888055511/draws5158 unchanged. Six-cell table initialization and237 distinct base literal candidates plus six mounted literal entries do not establish a complete dynamic catalog or safe pre-action resource selection. Future preparation needs selector dependencies, VFS/source/profile identity and bounded invalidation; never pre-run future VM logic.
+
+Native constructor/initializer/loader/20F exports establish per-owner FilterGraph creation. Three corpus startup20F calls use slot42; battle owner is43. Startup20F immediately Runs after load, not prepare-only. No global graph reuse, cross-owner device readiness or explicit native DirectSound renderer selection proved. Diagnostic command7 Stop/Seek/Pause is not native reload.
+
+Final muted worker proof49 checks PASS: two fresh processes/six activation epochs retain exact first pixels/0.9970056-second stop, old-pass rejection, fresh correlated Run replies and mute; cancellation disables publication/cancels reply/joins without Run. Activation gate FAIL: worker completion89.743–230.748 ms, all six exceed16 ms; host acknowledgment93.638–235.143 ms. Same-graph reuse alone does not meet instant response. Worker metric includes Run plus current/stop/rate queries, not isolated COM Run or audio onset. Fresh process is not OS-cache coldness. Retained failed probes corrected HRESULT S_FALSE acceptance with actual preroll proof and removed a stale asynchronous snapshot counter assertion; final correlated replies own proof.
+
+Evidence Tools/Artifacts/CombatC2i2/Verified/FinalTiming,CompletedOwnership,Unity/Player and Native/NativePreparation. Existing46 absolute cases/732 hashes/pointer-timeline checks PASS. Exact accepted Unity6000.5.8f1 build reused (no shipping changes/new build), assembly80E4F1E0BDC2FEAF784D3DB2E3FC359C6B86457149A27AE413DE8A7F9426C790: forecast4.883 ms/18 populated texts/zero StepLimit, unchanged pixels, one16-ms RMB release and load/journal/v2 backup PASS. C2h3 Engage/cancel fixture hashes and QUICKSAVE/backup/actor/target/RNG unchanged. No AppData access, original execution, images reopened or audio auditioned.
+
+No opcode/effect coverage added or ledger regenerated;0x236/23F remain unsupported. Generic readiness/selection, measured activation delay, production audio/sync/config, native reload/error/seek/loop/timer interruption and full BTL/effect/return remain gates. Native saves stay deferred; fullscreen/window fit/resolution backlog retained.
+
+**Next actionable step:** C2i3 — write Doc/CombatMovieActivationTiming.md before implementation; isolate owned worker Run, post-query, graph-state and first-sample timing, recover relevant native initialization/clock contracts, identify measured activation blocker before production optimization. **Agent test:** exact muted fixture/per-phase correlated replies, zero preparatory Run, stale-pass/cancellation/join and forecast/load/save/RNG regression. **User test — optional:** launch Ported Game/Build/KamidoriPort.exe → Load Data → known leftward action; complete instant forecast and instant right-click return. First playable battle entry/return remains mandatory original comparison.
+
+### C2i3 isolated activation timing — 2026-10-03 (latest)
+
+See Doc/CombatMovieActivationTiming.md, planned before implementation. Research-only worker telemetry separates mute, IMediaControl::Run and completed current/stop/rate queries; KMB2 ABI and shipping source unchanged. Isolated command10 observes nonblocking graph state after completed reply. Two x86 processes/three epochs each prove exact approved first pixels, correlated IDs/passes,0.9970056-second stop, mute, EOF and joined retirement. Six final COM Run calls88.872–234.649 ms; completed post-query totals0.011–0.013 ms; first rendered callback within0.028 ms of Run return, timestamp-55 ticks. Phase-accounting remainder0.002–0.005 ms. Functional proof PASS; all six Run calls exceed16 ms, activationBudgetPassed=false. Submission speed and graph reuse do not solve activation.
+
+Each epoch delivers nine PCM samples, first5.638–11.470 ms before Run; preroll can deliver every sample. Per-epoch first delivery and nullable subsequent delivery are metadata, not audible onset. Native004689C0 calls Run then assigns flags/status without added metadata queries/GetState wait; no native HRESULT recovery policy inferred. Public DirectShow transition/clock contracts documented. Earlier C2f4b already implicated DirectSound via perturbed per-filter diagnostics; internal driver/buffer/clock cause and original timing remain unknown. No graph-clock change, secret preparatory Run, gameplay wait, platform registration or production backend added.
+
+Final evidence Tools/Artifacts/CombatC2i3/Verified/FinalVerifiedPhases,FinalVerifiedBridge,Regression,Unity/Player; native binaries/source/compiler/dependency identities in FinalVerifiedNative. New x86 binary1E6C3BDDC746E61A8C33E495F08DF06B6F7E8D5436089014B894F5BB29B18BC2. Failed probe outputs retained: corrected demand for post-Run audio delivery, bounded reply-queue EOF polling and per-epoch audio indexing. Final EOF requires fresh correlated query; atomic phase used only as polling hint.49 bridge readiness/cancellation checks and existing46 absolute cases/732 source hashes/replay/pointer/timeline proofs PASS; Engage/cancel fixtures unchanged.
+
+Exact accepted Unity6000.5.8f1 player reused (no new shipping build), assembly80E4F1E0BDC2FEAF784D3DB2E3FC359C6B86457149A27AE413DE8A7F9426C790: forecast4.549 ms/18 populated text commands/zero StepLimit, unchanged pixels, one16-ms RMB release, FIELD clock replay/load/v2 backup PASS. QUICKSAVE/backup and actor/target/RNG/draws unchanged. No original execution, AppData access, images reopened or unknown content/audio audition. No opcode/effect coverage added or census regenerated;0x236/23F remain unsupported. Generic readiness/selector selection, measured activation, production audio/sync/config, native reload/error/seek/loop/full timed interruptions and actual BTL/exchange/return remain gates. Native saves deferred; fullscreen/window fit/resolution backlog retained.
+
+**Next actionable step:** C2i4 — document movie-audio sink/clock requirements before implementation; isolated muted alternative-sink experiment tests removing DirectSound activation while preserving source PCM, native duration/query, timestamps and prepared-picture ownership. Compare reference-clock selection, gain and activation/EOF traces before production adoption. **Agent test:** exact approved fixture/bounded phase comparison/PCM metadata/clock/frame/EOF/stale-owner/cancellation plus existing regressions. **User test — optional:** launch Ported Game/Build/KamidoriPort.exe → Load Data → known leftward action; complete instant forecast and instant right-click return. First audible/playable battle entry/return remains mandatory original comparison.
+
+### C2 concluded; C3 ready — 2026-10-03 (latest, supersedes earlier next-step text)
+
+**C2 — Bound one exchange is concluded at the numeric dry-run acceptance gate. C3 — Enter and return from first battle can start.** See `Doc/CombatExchangeDryRun.md` for proof and `Doc/CombatFirstBattleIntegration.md` for the plan written before C3 implementation. Movie/audio work beyond the numeric gate belongs to C3; former C2i4 becomes C3a, with activation delay still explicitly open.
+
+Actual full CALCDMG call input/result matches a disposable execution of the unmodified source across every captured integer cell and RNG state. Original isolated BTL order region matches actual caller locals: sides1,0,1,0,1. Numeric projection reaches its first zero-HP boundary after three ordinary strikes6,1,6: actor1/definition1 HP17, target10/definition761 HP0; random-table cursor0→6 using30,49,79,79,13,38. VM seed2888055511/phase10/draws5158 unchanged. FIELD@0x1BC80 separately commits movement FS17→16. Current action0 adds no ordinary SP/FS cost in these regions. Original signed resource regions clamp HP/SP/FS to0..native maxima. This is pre-outcome state, not final post-battle state: death/revive, rewards/growth/flags/occupancy and playable return remain C3.
+
+Current catalog/effect IDs and eligibility are pinned numerically. Actor known flags4/32/36/40/126; category4 effect126 has eligibility0. Disabling each known flag leaves this current ordinary result unchanged; no general passive completeness claimed. Both units'29 affliction coefficients are zero. Player second-chance hit, enemy one-roll miss, strict critical/hit thresholds, signed damage/healing bounds, random cursor wrap and resource clamps are proven. No full-domain item/skill/effect reconstruction claimed.
+
+Final evidence `Tools/Artifacts/CombatC2j/Verified/CallerObserved`, `ReviewedProducers`, `Verified/ClosedExchange`: 217 assertions and two independent byte-identical fixture runs, SHA-2562CDFCD2F3CA7B14C7237E672DBF9978B79AF7E2944066309890CDADADE9E08C0. Existing46 absolute cases/732 effective-source hashes, Engage/cancel and forecast checkpoint proofs PASS. QUICKSAVE/backup and captured numeric input unchanged. Research regions use explicitly synthetic terminals; no production media instruction is skipped. No shipping code/assembly changed, no new Unity build/player launch claimed; latest unchanged exact6000.5.8f1 player regression is C2i3 (forecast4.549 ms/18 texts/zero StepLimit, one injected16-ms RMB frame/load/backup PASS), assembly80E4F1E0BDC2FEAF784D3DB2E3FC359C6B86457149A27AE413DE8A7F9426C790.
+
+Actual0x236/23F integration remains unsupported; no opcode/effect coverage added or census regenerated. Existing measured COM Run88.872–234.649 ms remains a C3 activation/audio-sync gate. Generic source/selector readiness, production audio/config, seek/loop/reload/failure and full timed interruptions require proof. First playable battle needs authored result/outcome/reward/cleanup/FIELD execution. Native save compatibility and fullscreen/window-fit/resolution backlog stay deferred. Immediate actions/state changes must finish before next displayed frame; preserve original authored waits/animation. No original/AppData/save modification, unknown content viewing or audio audition.
+
+**Next actionable step:** C3a — review and test isolated muted movie-audio sink/clock alternative, preserving native PCM/duration/query/timestamps and exact prepared-picture ownership before production adoption. **Agent test:** bounded activation/PCM/clock/frame/EOF/stale-owner/cancellation proofs plus forecast/RMB/load/save/RNG regression. **User test — optional now:** launch `Ported Game/Build/KamidoriPort.exe` → Load Data → known leftward action → complete instant forecast → right-click, instant FIELD return. **User test — must when C3 playable build is ready:** Engage once, compare attack/results with original, verify correct resources and controllable instant FIELD return; prepare concrete agent-tested build before asking.
+### C3a sink/clock attribution; C3b numeric animation inventory — 2026-10-03 (latest)
+
+User authorizes continued work until C3 concludes and C4 can start. **C3 remains open; C4 cannot start.** See `Doc/CombatAudioSinkExperiment.md` and governing `Doc/CombatFirstBattleIntegration.md`. No new playable battle build or movie opcode coverage is claimed.
+
+Research-only approved MVB010 experiment compares five profiles in owned muted x86 graphs. Active DirectSound retained with explicit SystemClock runs0.4796/1.1063 ms in the full-picture comparison; six retained/reprepare epochs0.0341–0.1771 ms pass this-host16-ms activation gate with fresh correlated replies, exact prepared pixels/duration, mute, EOF and retirement. Default DirectSound runs220.696/91.695 ms in that comparison. Both active profiles preserve nine PCM samples/133632 bytes,44100Hz/stereo/16-bit, SHA-256B92ACB31235BAA3886B88A3DC704E0A6FBC24EA33DF5FAA80BB12A275D9555F1 and exact sample timestamps. No audible-onset claim. Explicit system clock is a candidate implementation choice, not demonstrated original native clock policy.
+
+Important remaining parity gate: default clock delivers/renders18/20 pictures in the full comparison, system clock22. Corresponding timestamped pictures are byte-identical; full cadence differs. Source delivery can drop through quality feedback too. Null sink EOF~769 ms versus active DirectSound/system clock~903 ms, despite equal0.9970056-second stop. Detached stopped DirectSound clock is rejected: fresh apparent EOF with incomplete PCM/one rendered picture. Strict whole-sequence failures are retained; final automation reports content correspondence and OPEN cadence/adoption separately. Never ship silent/discarding sink, detached clock, false EOF or claim this experiment closes production audio parity.
+
+Native00469230/004695B0 exports reread: no explicit SetSyncSource identified in those bodies; original process clock was not observed. Primary Microsoft clock/Null Renderer contracts are linked in the experiment doc. No original execution/AppData access/platform registration/driver changes. All output remains muted-10000; unknown text/images/audio not inspected. New native modes opt-in; existing default graph policy unchanged. Final native x86 executable1B4EE34D915A6CD9B65DE342ED05635F88CFEE393889315F52A7B2D17E9831D6; source/compiler/dependency identities pinned.
+
+C3b independent numeric inventory executes full BTANINIT in disposable banks after each of three C2 calculations. Damage/resource projection/RNG unchanged; first movie13419 matches authentic observed entry. Table candidatesMVB010/021/020/002 plus retaliationMVB040/041 are hashed metadata only, not proof every row plays or generic prefetch placement. Only previously approved MVB010 decoded; other candidate media not viewed/decoded/auditioned. Existing C2 fixture/source/save/assembly identities preserved; no shipping code changed, no new Unity build/player launch. Actual0x236/23F and full BTL outcomes/reward/cleanup/FIELD return remain unimplemented; no census/ledger regeneration. Native save compatibility and display backlog remain deferred.
+
+Evidence: `Tools/Artifacts/CombatC3a/Verified/DeliveryIdentities`, `RetainedSystemClock`, `FinalWithGates`, `ExchangeRegression`; `Tools/Artifacts/CombatC3b/VerifiedAnimation/animation-candidates.json`. Final gate explicitly productionAdoptionPassed=false until original timing/audio contract is established. Prior original screenshot/forecast-value confirmation does not settle attack animation/audio cadence.
+
+**Next actionable step:** obtain/compare original ordinary battle timing/audio, then define C3b production readiness/movie entry/query contract before wiring0x236/23F. **Agent test:** approved PCM/corresponding source/rendered frame identity, clock/timestamps/duration/EOF and completed replies/retirement; C2 ordered calculation/source/save/RNG regression. **User reference — needed now:** short original-game recording of same Wilfred versus Green Putetto Engage→attacks/results→controllable FIELD, sound included; final HP/SP/FS/XP/drops if visible. Workspace's original-behavior rule requires this reference because tested clock changes alter frame delivery. No save modification required. Final playable C3 entry/result/return comparison remains mandatory when an agent-tested build exists; current reference request does not substitute for that acceptance. Optional current port smoke remains Load Data→leftward action→complete instant forecast→RMB instant return.
+### C3 compact battle execution and original reference — 2026-10-03 (latest)
+
+User requests continued work until C3 concludes (latest message says S3; treated as same combat stage). C3 remains OPEN; C4 cannot start. Both supplied original recordings now satisfy the earlier reference request. Animations ON video includes battle/drop/dialogue; OFF video confirms authentic compact VS/result cards rather than skipped combat. Safe review masks dialogue bodies and uses no OCR/audio audition. Source identities and observations: Doc/CombatOriginalVideoReference.md; masked artifacts Tools/Artifacts/CombatC3Reference. Capture FPS is not native clock proof.
+
+Implemented source-backed compact route: CONFIG1 global0x321D bit0 is actual animation preference, default clear=ON; global0x1372DA remains untouched. Research sets preference through authored CONFIG1 setter/store and title preference ownership, journals Skip/Auto OFF, loads unchanged workspace checkpoint. Actual BTL executes three CALCDMG calls, COMMITBTL, ADDEXP, REWARD and ADDITEM. Physical RMB release dismisses REWARD. Numeric item624 quantity1 grants through authored inventory/discovery cells, then reward arrays clear. FIELD publishes scenario4500; bounded scheduler now admits pinned SC4500, its13 independently acknowledged message waits, and common exit0x18FC back to fresh FIELD root. Final controllable FIELD0x5284 has external depth0 and no native context. Final actor HP/SP/FS17/10/17; pre-outcome FS16 is separately restored by authored FIELD progression. Target10 HP0; final target-selection global resets0 and is not a death oracle. Final RNG1677336477/draws6188. No dialogue body is logged or captured.
+
+Full compact headless repeats, atomic forecast comparison, and post-battle disposable save/reload preserve every integer cell and RNG under matching authored configuration. Existing QUICKSAVE/backup unchanged. Source corpus732 hashes and C2 217 assertions repeated PASS. Complete fixture remains708009BFDE71BEDDBE53D3EFC3CB64DF4D8D8EAABA3EB288DE85D9075D6B84EC (SortProof); C2 fixture2CDFCD2F3CA7B14C7237E672DBF9978B79AF7E2944066309890CDADADE9E08C0. Savev2 does not yet persist title configuration itself; fresh-default reload of an animations-OFF checkpoint is not claimed. Real native save compatibility remains deferred.
+
+Shipping scheduling now drains immediate construction through reviewed SC4500 and uses elapsed host-clock catch-up for reached combat/reward helpers. REWARD uses proven manager mouse callbacks. Operational512-continuation safeguard derives from observed427 consecutive500-instruction FIELD slices and is not authored timing. SCJUMP helper is not a story-root boundary; unrelated SC-number roots, AIM/BUNKI retain reviewed frontiers. No partial StepLimit frame is published.
+
+Performance work: direct existing integer/pointer dispatch and immutable shared per-script instruction indices preserve VM state/counters. Script membership frozen; duplicate-offset index still last wins. Integer page candidate rejected after no measured improvement; original dictionaries retained. Opcode profiling identifies0x12F stable pair-key sorting as dominant17–59 ms cost. Equivalent signed key/index fast sort used only for disjoint nonwrapping arrays and unobserved intermediate output writes; original insertion path retained for aliases/wrapping/watched writes/nonpositive count. Fast allocation ceiling65536 is implementation fallback, not game validation. 240 reference comparisons/26823 cells include ties, signed overflow, absent cells, aliases, local/global, wrapping and write probes PASS. All battle pictures/state unchanged.
+
+Header cache retains full existing AGF/BMP validation on first access, keys effective source/range/file length/UTC write time, resolves source priority each lookup; override/restoration/same-size change/missing-source fixtures PASS. No partial AGF decode adopted. Explicit release build entry point retains existing development build entry point. JIT integer-helper inlining changes no method semantics. Latest tested InlineProfile: entry16.733 ms, restored FIELD38.532 ms; strict16-ms gate remains OPEN. FIELD document cache now under verification removes redundant scheduler parsing while preserving fresh root execution/file-change checks. No instant-combat claim yet.
+
+Exact Unity6000.5.8f1 compact player reaches reward/13 acknowledgements/FIELD and disposable save PASS. Entry/result/reward/return game-owned captures remain identical: ABF5512CF9A84B01BA31D81E26F106ADC16C7CA1A2C81876C4D753E95AFC41C3 / E31F553F23E4DAF70E8C8B047C744427F1412117609E4F042D52999A21135F01 / 0389813FC3BC56FE4956CDD80F8AE698513768A58F30AF59712BA8894F8C050A / 89AA4A54A1F766A855E5C359945682DCC9438416B3126B317E81EEB275F899D1. Evidence Tools/Artifacts/CombatC3Compact/Unity and SortProof/CacheSortExchange. Candidate probe has no audio presenter attached, so actual battle audio backend timing is not proved.
+
+Animated route remains OPEN: actual0x236/23F still unsupported; generic readiness/selector/source epochs, production audio/config, native query/current/stop, timed interruption/seek/loop/reload/failure and original animation cadence need integration. Prior isolated SystemClock sink experiment still productionAdoptionPassed=false. New clock concern: StepFrame currently advances presentation animations16 ms on every instruction-budget continuation; such continuations are not elapsed frames. Recover manager clock/update consumers before changing timing. No new opcode/effect coverage or ledger regeneration. Original/AppData/installed saves remain untouched; unknown content/audio not inspected. Fullscreen/window fit/resolution backlog retained.
+
+**Next actionable step:** finish compact first-frame performance and native animation-clock review, then integrate actual prepared animated movie services and complete C3 entry/results/return acceptance. **Agent test:** strict atomic timing, unchanged full fixture/pixels/source/save/RNG, budget-independent native timing, actual animated frame/audio/lifecycle and post-battle checkpoint proof. **User test — optional during work:** launch current port, Load Data, known leftward action, complete forecast, RMB instant return. **User test — must once complete agent-tested C3 build is ready:** Engage once, compare animation/results/drop/dialogue with supplied original reference, verify correct resources and controllable instant FIELD return. No additional reference requested now.
+
+
+## C3 absolute presentation clock and savev3 — 2026-10-03 (latest)
+
+C3/S3 remains OPEN; C4 cannot start. Compact route is fully executed and returns controllable FIELD; full animated route is not yet supported. User authorizes continued work through stage completion, without intermediate confirmation gates.
+
+Savev3 captures initial replay configuration at the INITCONFIG/title-transfer startup boundary, including authored preference cells and audio/bindings/message settings. Fresh unconfigured-session post-battle reload executes every journaled input and matches all integer cells/RNG/owner/wait. Existing v1/v2 readers retained. See CombatCheckpointConfiguration.md. Previous latest-section savev2 configuration gap is superseded; native save compatibility remains deferred.
+
+Native presentation clock now drives layer fades, entity transforms and FIELD special-record channels through existing deterministic unsigned32 timer clock. Native+34 is actual start timestamp, separate from elapsed projection. StepLimit and 1ms logical catch-up no longer inject16ms animation aging. FIELD channels share resettable start; raw delays/durations and unsigned deadline comparisons retained. Native zero/negative duration does not immediately commit a FIELD target. Native descending color uses unsigned weighted endpoints before division. Explicit elapsed mathematical fixture helpers remain separate. See CombatContinuationClock.md and native00479170/00478FB0/00479100 evidence; skip acceleration/atlas and general matrix precision remain unclaimed.
+
+Tools/Artifacts/CombatC3Clock/AbsoluteExchange: C2 217 assertions twice, immutable operands/index, sort, complete header validation cache, startup configuration and focused clock fixtures PASS. AbsoluteFullReplay: full compact repeat identical,732 source hashes, protected saves unchanged, fresh savev3 PASS; full numeric fixture708009BFDE71BEDDBE53D3EFC3CB64DF4D8D8EAABA3EB288DE85D9075D6B84EC unchanged. UnityAbsolute/Compact: complete forecast5.474ms, zero partial StepLimit frames; entry16.971ms, restored FIELD24.888ms. Strict16ms action-work gate remains open. Entry/result/return pictures match budget-only clock build; reward changes with corrected clock (53695FE37AE250EA479841F79EB87E9AE38BF4FB08C54C412391BC7FCD777127). Original OFF EntryOnset samples show map/action transition before compact cards. No blind golden update or exact capture-FPS timing claim.
+
+Accepted optimizations include stable sort/index, frozen concrete operand access, concrete instruction lookup/inlining, VFS complete-header cache and immutable FIELD document cache. Both integer page cache attempts rejected; original dictionaries authoritative. Smaller hot-dispatch wrapper currently under exact-player measurement; do not claim performance closure from headless tests. Movie audio fallback native constructor00471270 supplies set:DependMovieSound=1 (Music) by default; runtime overrides remain open. Prepared movie/audio research remains unadopted; actual0x236/23F not wired.
+
+Workspace movie research permission remains restricted to approved hash-pinned muted MVB010. Pending user question requests permission for additional first-battle candidates MVB021/020/002/040/041; no decoding or viewing these until answer. Original save folders/AppData untouched. QUICKSAVE00E2E487EC7F848852DD70E0958ED84624AED21071D4CA55BE6861EDBDA156C2 and backupD5A05ED74727AA98FCF836672C8299C7A1A70CF9B592903CD7EBB3E0CE81140C retained.
+
+**Next actionable step:** complete remaining action performance and actual animated movie/source/audio/lifecycle integration, then prove C3 entry/outcomes/return. **Agent test:** exact-player load/cancel/compact regression, bounded first-frame timing and actual animated route with fresh checkpoint. **User test — optional during work:** current build, Load Data, forecast and RMB. **User test — must at C3 playable completion:** compare Engage/drop/dialogue/controllable FIELD return against supplied original videos.
+
+
+### C3 clock/atlas verified checkpoint — 2026-10-03
+
+Finite atlas0x239 now uses recovered00485B20/00479170 start/delay/frame-count/columns/flags contract. Before-delay visibility, unsigned frame index, signed atlas row/column, retained final frame versus zero-area final crop and simultaneous fade/atlas shared clock covered. Color202 and atlas239 setters preserve other channel. Cached/full compositor uses effective crop, clones retain projection. AtlasExchange and AtlasFullReplay PASS; complete numeric fixture708009BFDE71BEDDBE53D3EFC3CB64DF4D8D8EAABA3EB288DE85D9075D6B84EC unchanged. First compact route actually executes BTL239 once and FIELD239 three times. Periodic+230 atlas, whole-scene skip acceleration and arbitrary matrix exactness remain separate unclaimed contracts.
+
+Exact Unity6000.5.8f1 assembly52D33ABCDCA769EEE353A2053A06F2447DB8837C8A0A16E495F9C817F39F9E0E: UnityAtlas/Compact reaches result/reward/13 acknowledgements/controllable FIELD and fresh savev3; UnityAtlas/Regression/Player Forecast+Load PASS, forecast4.577ms and RMB one injected16ms frame, load142371 inputs and backup4591. Known forecast/cancel/entry/result/reward/return hashes match preceding absolute-clock build. Protected QUICKSAVE/backup unchanged. Restored FIELD25.32ms, strict16ms gate still open. Smaller hot-dispatch experiment24.401ms versus24.888ms was insufficient; candidate removed, prior dispatcher retained.
+
+C3/S3 remains OPEN; C4 cannot start. See CombatFirstBattleMovieScope.md for exact candidate source identities and pending required research permission. .github/workspace.instructions.md restricts decoder research to approved hash-pinned muted MVB010; do not expand scope without user answer. Additional listed resources are candidate selector rows, not proof all play. Full actual movie opcode/audio/readiness integration and animated route proof remain open; compact-route success does not substitute.
+
+**Next actionable step:** after required movie-scope answer, integrate and validate actual animated battle entry/outcomes/FIELD return while closing remaining frame-budget gate. **Agent test:** compact/save/load/cancel/clock/atlas PASS; actual animated route pending. **User test — optional:** current port → Load Data → known leftward action → forecast → RMB; existing behavior should remain instant. First full animated C3 acceptance test remains pending agent-ready build.
+
+
+### Original-file permission update — 2026-10-03
+
+User authorizes read-only access/decoding of all original game files; original bytes remain immutable. Earlier candidate-movie approval gate superseded. Continue C3 through animated entry/outcomes/FIELD return; no per-file confirmation needed. Actual-source selection/cadence/audio and instant response still require proof. Governing rule: .github/workspace.instructions.md, Original-file permission section.
+
+### C3 actual animated route and savev4 continuation — 2026-10-03
+
+All original-file read/decode permissions granted; originals immutable. C3 remains OPEN and C4 cannot start. Console-only muted integration now executes actual nine236 loads, three calculated strikes, COMMITBTL/ADDEXP/REWARD/ADDITEM and13 SC4500 acknowledgements to controllable FIELD C8@5284. Final RNG1677336477/draws6188 matches compact route. Sources actually reached: MVB010/43/304x304, MVB020 or MVB040/44/368x368 and MVB002/46/304x304; BTL owns delays0/100/250. No actual246/23E/loop/active reload reached. First probe had an early FIELD25 termination error; Route3 fixes probe acceptance. Native238 is existing transition control, not an unsupported movie opcode.
+
+Tools/Artifacts/CombatC3Animated/Route4Journal proves a fresh unconfigured session replays postbattle state through new savev4 typed movie observation journal without native processes/audio. v1/v2/v3 readers retained. Source hashes, completed double queries and Run/EOF observations replay in strict order; original scripts own every result/RNG draw. Midmovie/retained-picture saves reject before output writes until snapshot contracts exist. New backend remains unattached by default pending actual player readiness/audio/cadence/instant publication. Ten opcode order/absent-owner/alias/conversion/RNG tests PASS. See Doc/CombatAnimatedRuntime.md for contracts and explicit prepared-Stop cache scope.
+
+Static BTANINIT/current appearance catalog resolves eight sources at actual forecast without advancing gameplay; participant families are contained in this union. Generic native runtime transport supports immutable sources, persistent gain, drained reply/frame queues and default/SystemClock diagnostics. Default clock retained; SystemClock adoption unproved. Prepared asynchronous pool prototype is under test; it is not yet shipping animated parity. Remaining C3 gates: prepared movie player integration, audio/current BGM owner-volume proof, native callback cadence/reference comparison, complete first-frame action budget, exact rebuilt player entry/result/reward/FIELD captures and postbattle reload, then mandatory user comparison.
+
+### C3 continuation and readable references — 2026-10-04 (latest)
+
+User requests continued C3 work and adds Doc/Readable_BIN_Files to opcode/file research. This folder is now mandatory reference alongside effective VFS/native/OpenMaid evidence; see Doc/ReadableBinReference.md. Eleven combat copies independently hash/parse against conversion manifest. Effective BTL/CALCDMG match ENG_Patched; ADDEXP/REWARD match ENG_Patched/patch; BTANINIT/COMMITBTL/ADDITEM match DATA1. Original BTL/CALCDMG/ADDEXP/REWARD differ. Copied Open Maid semantic labels are hypotheses; no new native opcode/effect coverage claimed.
+
+Actual prepared animated backend now attaches on manual checkpoint Load after asynchronous immutable movie/image/helper preparation. Nine actual movie loads, strikes6/1/6, reward/item624, thirteen independent SC4500 acknowledgements, FIELD C8@5284 and fresh savev4 replay pass; final RNG1677336477/draws6188 unchanged. Authoritative integer/pointer stores and validated VFS path arithmetic reduce display-thread cost while preserving arbitrary addresses, zero presence, context aliasing, enumeration and source override checks. Native worker idle wake avoids needless idle polling; owned KMB3 callback timestamps support timing comparison. Default DirectShow clock retained, SystemClock diagnostic only. Production audio/current BGM owner-volume and generic New Game preparation remain unclosed scope.
+
+Build13 measured complete forecast4.946ms, entry18.840ms and FIELD return20.936ms: strict16ms gate still OPEN. Movie callback comparison exposed 16ms BTL waits incorrectly counted as1ms catch-up ticks and concurrent starts where native00411A40 scans ascending slots with a fixed pass clock through blocking00468AF0. Host budget now subtracts actual virtual elapsed, avoids spending a fractional remainder on another full C8 sleep; ordered asynchronous manager retains slot cursor/clock/eligibility through Run acknowledgment. Eleven focused ordered-pass/clock assertions and C2 217 assertions twice PASS in Tools/Artifacts/CombatC3Animated/ReadableOrderedExchange. Player cadence/remaining host elapsed carry still require measurement; no timing closure inferred from synthetic tests. Source reference audio correlations support authored~100/150ms movie separation, not standalone physical audio parity.
+
+C3 remains OPEN; C4 cannot start. Latest player work is under Tools/Artifacts/CombatC3Animated/Unity. Next actionable step: measure corrected actual callback cadence, close authored host-clock pacing and strict first-frame work budget, then verify production audio/readiness and exact entry/outcomes/FIELD/save regressions before mandatory user comparison. Agent test: ordered manager/readable-reference/C2 repeated fixture PASS; full final cadence/audio/performance acceptance pending. User test optional during work: current port, Load Data, leftward action, instant complete forecast, RMB instant return. User test must once agent-ready C3 build exists: Engage once; compare animations/audio/drop/dialogue with supplied original video and verify correct resources plus controllable instant FIELD return.
+
+### Native movie pass corrections — 2026-10-04 (supersedes earlier timing prototype)
+
+Native00411A40@00411C4A captures unadjusted timeGetTime for movie slot traversal;0044C8C0 stores a wall-clock wait deadline (zero duration becomes1). Prepared backend now obtains this external unsigned movie clock instead of catch-up VM time. Delay start clocks stay fixed through the ordered pass. Earlier callback gaps from ClockDefault13/ClockSystem13 and Ordered/Carry/NativeClock prototypes are failed timing evidence, not parity fixtures. Source/reference FFT correspondence remains bounded metadata evidence, no audio audition.
+
+Artificial StepLimit slices no longer start partial movie setup for the prepared backend. ISys4AuthoredMoviePass and typed savev4 ManagerPolicy observations defer those movie passes; older v4 histories without this observation retain earlier manager calls. Full pass now submits and asynchronously awaits Run in ascending order without waiting for another displayed frame between slots. Only private submission fields change in the continuation; completed owner/playing publication occurs on host thread after whole pass. Root retirement awaits pass before canonical teardown and joined worker cleanup. No incomplete task waits on display, no future VM execution or RNG preparation. Canonical buffers/preroll and isolated pure publication plumbing prepare off display before Load readiness; no preparatory native Run.
+
+Tools/Artifacts/CombatC3Animated/AsyncPassVerifiedExchange: C2 217 assertions twice/byte-identical fixture and protected saves PASS;11 ordered-pass/elapsed-budget assertions,15 opcode/host/continuation assertions,354 journal/legacy-policy/hash/invalid-policy cases plus asynchronous whole-pass host-only publication PASS. Tools/Artifacts/CombatC3Animated/TransportKmb3: six actual immutable sources × default/system graphs PASS, including actual nonempty preroll, gain readback, changing callbacks, stable Stop, EOF, retirement and140 correlated replies. Strict frame budget, production audio/current BGM owner, final corrected player cadence and mandatory user C3 comparison still open; C4 cannot start. Build19 is the next actual-player check, not accepted in advance.
+
+### C3 event transport and timing checkpoint — 2026-10-04
+
+See Doc/CombatC3Timing.md for current evidence, worker identities, clock-domain limits and remaining gates; this supersedes Build19-next-check notes. Event-driven KMB3 transport, whole asynchronous ordered pass, immutable preroll preparation, source-backed observations and joined invalid-source cleanup PASS. Build24 animated default/SystemClock both reach nine movie EOF, reward/tutorial/FIELD and fresh savev4 replay with unchanged RNG, final pixels and protected checkpoints. SystemClock callback gaps approximate authored100/150/100ms; default Run adds32–67ms. Production default not changed; original graph class unobserved. Strict16ms gate OPEN (Build24 FIELD17.624ms; total compositor not included). Build26 checks exact range retirement optimization after54,210 membership/order/boundary assertions and repeated217-case C2 fixture PASS. No C3 completion or new blanket opcode coverage. Include Doc/Readable_BIN_Files in all opcode/file searches; effective VFS/native remain authorities.
+
+### C3 compositor and PCM owner checkpoint — 2026-10-04
+
+C3 OPEN; C4 cannot start. See Doc/CombatC3Timing.md, Doc/CombatBgmMixerOwners.md and Doc/CombatHostWaitRecovery.md for current implementation, experiments removed, measured costs and native evidence. Include Doc/Readable_BIN_Files in every new opcode/file search; current audit independently matches effective combat BIN versions and preserves source hashes. Readable sleep200 label/arity agrees with native census; no blanket opcode/effect coverage upgrade.
+
+Build46 actual animated route: nine movies/EOF, strikes6/1/6, item624, thirteen tutorial acknowledgements, FIELD C8@5284, fresh savev4/all integers/RNG PASS. RNG1677336477/draws6188, final FIELD89AA4A54A1F766A855E5C359945682DCC9438416B3126B317E81EEB275F899D1 and protected QUICKSAVE/backup unchanged. Renderer differential tests cover clipping, negative scales,512 alias cases,65536 additive pairs and four alpha-blend selectors; five FIELD surfaces compare with fresh replay; text bounds omit only transparent pixels. Repeated217-case C2 fixture and40049 integer-store comparisons PASS. Source-backed default PCM Music base getter is proved; physical fade/onset still open.
+
+Composition improved from39–79ms to Build46 entry30.175/result18.231/return26.649ms; VM return16.333ms. Strict16ms gate remains OPEN. Glyph blend-product optimization Build47 is under verification, not accepted in advance. Native C8 distinguishes synchronous short Sleep and scheduled >=10ms wait; high-frame-rate first-tick/input/replay policy remains unresolved. Default DirectShow clock retained; SystemClock remains diagnostic. Generic New Game prepared-backend attachment, complete voice restoration and final production cadence/audio remain open.
+
+Next actionable step: finish measured immediate VM/composition cost, then implement the reviewed authored wait/input/replay contract, verify default audio/readiness and exact animated/compact/cancel/checkpoint cleanup before mandatory user C3 comparison. Agent test: numeric/save/pixel/readable-reference regressions PASS; timing/audio acceptance pending. User test optional during work; must once agent-ready build exists: Load Data, move left, Engage once, compare animation/audio/drop/dialogue with supplied original videos, verify correct resources, instant controllable FIELD return and postbattle reload. Original installations/AppData/reference saves remain untouched.

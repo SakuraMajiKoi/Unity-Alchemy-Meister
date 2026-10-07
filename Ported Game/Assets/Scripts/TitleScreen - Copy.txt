@@ -1,0 +1,2046 @@
+#nullable enable
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using Kamidori.Legacy;
+using Kamidori.Runtime;
+using Kamidori.Scripting;
+using Kamidori.Vfs;
+using UnityEngine;
+
+namespace Kamidori.Title
+{
+
+public sealed class TitleScreen : MonoBehaviour
+{
+    private const float ReferenceWidth = 1280f;
+    private const float ReferenceHeight = 720f;
+    private const int LegacyRenderWidth = 1024;
+    private const int LegacyRenderHeight = 576;
+
+    private static readonly SpriteRegion Logo = new(0, 436, 446, 264);
+    private static readonly ButtonDefinition[] Buttons =
+    {
+        new("Extra Stories", new SpriteRegion(0, 0, 202, 66), new SpriteRegion(342, 0, 282, 66), new Rect(846, 286, 276, 68)),
+        new("New Game", new SpriteRegion(0, 74, 202, 66), new SpriteRegion(342, 74, 282, 66), new Rect(858, 354, 250, 68)),
+        new("Load Data", new SpriteRegion(0, 145, 202, 66), new SpriteRegion(342, 145, 282, 66), new Rect(858, 422, 250, 68)),
+        new("Eushully's Room", new SpriteRegion(36, 216, 264, 66), new SpriteRegion(374, 216, 260, 66), new Rect(815, 490, 330, 70)),
+        new("Configuration", new SpriteRegion(0, 287, 216, 68), new SpriteRegion(342, 287, 282, 68), new Rect(831, 558, 300, 70)),
+        new("Quit", new SpriteRegion(0, 360, 202, 68), new SpriteRegion(342, 360, 282, 68), new Rect(858, 636, 250, 64))
+    };
+
+    private Texture2D? _background;
+    private Texture2D? _sprites;
+    private LegacyGameVfs? _vfs;
+    private GameSession? _session;
+    private string? _loadError;
+    private int _activationCount;
+    private string _lastActivated = "";
+    private bool _vmTerminalLogged;
+    private bool _automatedFrameDriverEnabled;
+    private bool _showVmRenderPreview;
+    private Sys4RenderPreviewResult? _vmRenderPreview;
+    private int _vmRenderRevision = -1;
+
+    public IReadOnlyList<string> ButtonLabels => Buttons.Select(button => button.Label).ToArray();
+    public int ActivationCount => _activationCount;
+    public string LastActivated => _lastActivated;
+    public bool AssetsLoaded => _background != null && _sprites != null;
+    public GameScreen CurrentScreen => _session?.Screen ?? GameScreen.Title;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void Bootstrap()
+    {
+        if (FindFirstObjectByType<TitleScreen>() != null)
+            return;
+        DontDestroyOnLoad(new GameObject("Title Screen", typeof(TitleScreen)));
+    }
+
+    private void Awake()
+    {
+        Application.runInBackground = true;
+        try
+        {
+            _vfs = Legacy.TitleAssetResolver.CreateVfs();
+            _session = new GameSession(_vfs);
+            if (HasArgument("--title-test"))
+                _session.FrameLimit = 60;
+            var backgroundEntry = _vfs.Resolve(Legacy.TitleAssetResolver.BackgroundLogicalId);
+            var spriteEntry = _vfs.Resolve(Legacy.TitleAssetResolver.SpriteSheetLogicalId);
+            _background = Legacy.TitleAssetResolver.LoadBmp(_vfs, Legacy.TitleAssetResolver.BackgroundLogicalId);
+            _sprites = Legacy.TitleAssetResolver.LoadBmp(_vfs, Legacy.TitleAssetResolver.SpriteSheetLogicalId);
+            Debug.Log($"VFS_READY root={_vfs.GameDataRoot} archives={_vfs.ArchiveCount} entries={_vfs.ArchiveEntryCount} unique_ids={_vfs.UniqueArchiveEntryCount}");
+            Debug.Log($"TITLE_ASSETS_LOADED background={_background.width}x{_background.height} source={backgroundEntry.Provenance} sprites={_sprites.width}x{_sprites.height} source={spriteEntry.Provenance}");
+        }
+        catch (Exception exception)
+        {
+            _loadError = exception.Message;
+            Debug.LogException(exception);
+        }
+
+        if (HasArgument("--title-test"))
+            StartCoroutine(RunAutomatedTest());
+    }
+
+    private void Update()
+    {
+        if ((HasArgument("--title-test") && !_automatedFrameDriverEnabled) ||
+            _session?.Screen != GameScreen.PrologueReady ||
+            _session.Prologue?.VmTrace.StopReason != Sys4VmStopReason.Waiting)
+            return;
+
+        var result = _session.Tick(UnitySys4InputAdapter.Capture(LegacyRenderWidth, LegacyRenderHeight));
+        RefreshVmRenderPreviewIfChanged();
+        if (result.Status == GameTickStatus.Terminal && !_vmTerminalLogged)
+        {
+            _vmTerminalLogged = true;
+            Debug.LogError($"VM_FRAME_DRIVER_STOPPED reason={result.Reason} frame={result.Trace.FrameCount}");
+        }
+    }
+
+    private void OnGUI()
+    {
+        GUI.color = Color.white;
+        GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.blackTexture, ScaleMode.StretchToFill);
+        if (!AssetsLoaded)
+        {
+            GUI.Label(new Rect(20, 20, Screen.width - 40, 80), _loadError ?? "Loading title assets...");
+            return;
+        }
+
+        var scale = Mathf.Min(Screen.width / ReferenceWidth, Screen.height / ReferenceHeight);
+        var origin = new Vector2((Screen.width - ReferenceWidth * scale) * 0.5f, (Screen.height - ReferenceHeight * scale) * 0.5f);
+        var stage = new Rect(origin.x, origin.y, ReferenceWidth * scale, ReferenceHeight * scale);
+        GUI.DrawTexture(stage, _background, ScaleMode.StretchToFill, false);
+
+        if (_session?.Screen == GameScreen.PrologueReady)
+        {
+            if (_showVmRenderPreview && _vmRenderPreview != null)
+            {
+                GUI.DrawTexture(stage, _vmRenderPreview.Texture, ScaleMode.StretchToFill, false);
+                DrawVmRenderPreviewControls(scale, origin);
+                return;
+            }
+            DrawPrologueDiagnostic(scale, origin);
+            return;
+        }
+
+        DrawSprite(new Rect(710, 8, 535, 317), Logo, scale, origin);
+        var transparent = GUIStyle.none;
+        foreach (var button in Buttons)
+        {
+            var destination = ScaleRect(button.Destination, scale, origin);
+            var hover = destination.Contains(Event.current.mousePosition);
+            DrawSprite(button.Destination, hover ? button.Selected : button.Normal, scale, origin);
+            if (GUI.Button(destination, GUIContent.none, transparent))
+                Activate(button.Label);
+        }
+    }
+
+    public void Activate(string label)
+    {
+        if (!Buttons.Any(button => button.Label == label))
+            throw new ArgumentOutOfRangeException(nameof(label), label, "Unknown title button.");
+        _activationCount++;
+        _lastActivated = label;
+        Debug.Log($"TITLE_BUTTON_ACTIVATED label={label} count={_activationCount}");
+        if (label == "New Game")
+        {
+            if (_session == null)
+                throw new InvalidOperationException("Game session is unavailable.");
+            var prologue = _session.StartNewGame();
+            _vmTerminalLogged = false;
+            Debug.Log($"PROLOGUE_READY startup={prologue.StartupScript.Provenance} first_scene={prologue.FirstScene.Provenance} decoded={prologue.VmTrace.DecodedInstructionCount} executed={prologue.VmTrace.ExecutedInstructionCount} stop={prologue.VmTrace.StopReason} opcode=0x{prologue.VmTrace.StopOpcode:X} offset=0x{prologue.VmTrace.StopByteOffset:X}");
+        }
+        else if (label == "Quit" && !HasArgument("--title-test"))
+        {
+            Application.Quit(0);
+        }
+    }
+
+    public void ReturnToTitle()
+    {
+        ClearVmRenderPreview();
+        _session?.ReturnToTitle();
+        Debug.Log("RETURNED_TO_TITLE");
+    }
+
+    private void OnDestroy() => ClearVmRenderPreview();
+
+    private void DrawPrologueDiagnostic(float scale, Vector2 origin)
+    {
+        var info = _session?.Prologue;
+        if (info == null)
+            return;
+
+        GUI.color = new Color(0.025f, 0.055f, 0.09f, 0.96f);
+        GUI.Box(ScaleRect(new Rect(180, 92, 920, 536), scale, origin), GUIContent.none);
+        GUI.color = Color.white;
+        var titleStyle = new GUIStyle(GUI.skin.label)
+        {
+            alignment = TextAnchor.MiddleCenter,
+            fontSize = Mathf.Max(20, Mathf.RoundToInt(38 * scale)),
+            fontStyle = FontStyle.Bold,
+            normal = { textColor = new Color(0.45f, 0.95f, 0.9f) }
+        };
+        var bodyStyle = new GUIStyle(GUI.skin.label)
+        {
+            alignment = TextAnchor.UpperLeft,
+            fontSize = Mathf.Max(14, Mathf.RoundToInt(21 * scale)),
+            wordWrap = true,
+            normal = { textColor = Color.white }
+        };
+        GUI.Label(ScaleRect(new Rect(220, 125, 840, 65), scale, origin), "STARTUP SCRIPT INSPECTED", titleStyle);
+        var message =
+            $"GAMESTART.BIN: {info.StartupDocument.Header.Signature.Trim()} / engine {info.StartupDocument.Header.EngineVersion}\n" +
+            $"Decoded: {info.VmTrace.DecodedInstructionCount} | Frames: {info.VmTrace.FrameCount}\n" +
+            $"Active script: {FormatActiveScript(info.VmTrace)} (depth {info.VmTrace.ExternalScriptDepth})\n" +
+            $"Last input action: {FormatActionMask(info.LastDeliveredActionMask)}\n" +
+            $"Executed safely: {info.VmTrace.ExecutedInstructionCount}\n" +
+            $"SetTB state: 0x{info.VmTrace.TbState:X8}\n" +
+            $"Restores: {info.VmTrace.CurrentDataRestoreCount} | Jumps: {info.VmTrace.JumpCount} | Branches: {info.VmTrace.ConditionalBranchCount}\n" +
+            $"Stop: {info.VmTrace.StopReason}\n" +
+            $"Next: {info.NextUnsupported}\n\n" +
+            $"SC0000.BIN header: {info.FirstSceneHeader.Signature.Trim()}";
+        GUI.Label(ScaleRect(new Rect(245, 215, 790, 290), scale, origin), message, bodyStyle);
+        if (GUI.Button(ScaleRect(new Rect(325, 535, 300, 62), scale, origin), "VM render preview"))
+            ShowVmRenderPreview();
+        if (GUI.Button(ScaleRect(new Rect(655, 535, 300, 62), scale, origin), "Back to title"))
+            ReturnToTitle();
+    }
+
+    private void ShowVmRenderPreview()
+    {
+        if (_vfs == null || _session?.Prologue == null)
+            return;
+        ClearVmRenderPreview();
+        _vmRenderPreview = Sys4RenderPreview.Compose(_vfs, _session.Prologue.Vm.RenderState,
+            LegacyRenderWidth, LegacyRenderHeight);
+        _vmRenderRevision = _session.Prologue.Vm.RenderState.Revision;
+        _showVmRenderPreview = true;
+        Debug.Log($"VM_RENDER_PREVIEW sources={string.Join("|", _vmRenderPreview.Sources)} rendered_layers={_vmRenderPreview.RenderedLayerCount} missing_layers={_vmRenderPreview.MissingLayerCount}");
+    }
+
+    private void DrawVmRenderPreviewControls(float scale, Vector2 origin)
+    {
+        GUI.color = new Color(0f, 0f, 0f, 0.8f);
+        GUI.Box(ScaleRect(new Rect(20, 20, 470, 106), scale, origin), GUIContent.none);
+        GUI.color = Color.white;
+        var source = _vmRenderPreview == null ? "none" : string.Join(", ", _vmRenderPreview.Sources);
+        GUI.Label(ScaleRect(new Rect(35, 28, 440, 28), scale, origin), $"VM layers — {source}");
+        var selected = -1;
+        _session?.Prologue?.Vm.TryGetLocalInteger(0x3F7, out selected);
+        GUI.Label(ScaleRect(new Rect(35, 52, 440, 28), scale, origin),
+            $"Authentic selection: {FormatGameSettingSelection(selected)}");
+        if (GUI.Button(ScaleRect(new Rect(35, 84, 180, 28), scale, origin), "Back to diagnostic"))
+        {
+            _showVmRenderPreview = false;
+        }
+    }
+
+    private static string FormatGameSettingSelection(int selected) => selected switch
+    {
+        0 => "Begin Game",
+        1 => "Back",
+        2 => "Default",
+        < 0 => "none",
+        _ => $"control {selected}"
+    };
+
+    private void ClearVmRenderPreview()
+    {
+        _showVmRenderPreview = false;
+        if (_vmRenderPreview != null)
+            Destroy(_vmRenderPreview.Texture);
+        _vmRenderPreview = null;
+        _vmRenderRevision = -1;
+    }
+
+    private void RefreshVmRenderPreviewIfChanged()
+    {
+        if (!_showVmRenderPreview || _vfs == null || _session?.Prologue == null ||
+            _session.Prologue.Vm.RenderState.Revision == _vmRenderRevision)
+            return;
+        var old = _vmRenderPreview;
+        _vmRenderPreview = Sys4RenderPreview.Compose(_vfs, _session.Prologue.Vm.RenderState,
+            LegacyRenderWidth, LegacyRenderHeight);
+        _vmRenderRevision = _session.Prologue.Vm.RenderState.Revision;
+        if (old != null)
+            Destroy(old.Texture);
+    }
+
+    private void DrawSprite(Rect destination, SpriteRegion source, float scale, Vector2 origin)
+    {
+        if (_sprites == null)
+            return;
+        var uv = new Rect(
+            source.X / (float)_sprites.width,
+            (_sprites.height - source.Y - source.Height) / (float)_sprites.height,
+            source.Width / (float)_sprites.width,
+            source.Height / (float)_sprites.height);
+        GUI.DrawTextureWithTexCoords(ScaleRect(destination, scale, origin), _sprites, uv, true);
+    }
+
+    private IEnumerator RunAutomatedTest()
+    {
+        yield return null;
+        yield return new WaitForEndOfFrame();
+
+        var failures = new List<string>();
+        if (!AssetsLoaded)
+            failures.Add(_loadError ?? "Title assets failed to load.");
+        if (_background != null && (_background.width != 1024 || _background.height != 576))
+            failures.Add($"Unexpected background size: {_background.width}x{_background.height}.");
+        if (_sprites != null && (_sprites.width != 720 || _sprites.height != 700))
+            failures.Add($"Unexpected sprite-sheet size: {_sprites.width}x{_sprites.height}.");
+        if (Screen.width != 1280 || Screen.height != 720)
+            failures.Add($"Expected 1280x720 test surface, got {Screen.width}x{Screen.height}.");
+        if (ButtonLabels.Count != 6)
+            failures.Add($"Expected 6 buttons, found {ButtonLabels.Count}.");
+        const string expectedLabels = "Extra Stories|New Game|Load Data|Eushully's Room|Configuration|Quit";
+        if (string.Join("|", ButtonLabels) != expectedLabels)
+            failures.Add($"Button labels/order differ: {string.Join("|", ButtonLabels)}.");
+        foreach (var button in Buttons)
+            Activate(button.Label);
+        if (_activationCount != Buttons.Length)
+            failures.Add($"Expected {Buttons.Length} activations, got {_activationCount}.");
+
+        var prologue = _session?.Prologue;
+        GameTickResult? frameCapResult = null;
+        GameTickResult? inputTickResult = null;
+        GameTickResult? inputReleaseTickResult = null;
+        if (_session?.Screen != GameScreen.PrologueReady || prologue == null)
+            failures.Add("New Game did not reach PrologueReady state.");
+        else
+        {
+            if (prologue.StartupScript.SourceKind != VfsSourceKind.OriginalLoose)
+                failures.Add($"Expected loose translated GAMESTART.BIN, got {prologue.StartupScript.SourceKind}.");
+            if (prologue.FirstScene.SourceKind != VfsSourceKind.OriginalLoose)
+                failures.Add($"Expected translated loose SC0000.BIN, got {prologue.FirstScene.SourceKind}.");
+            var archiveProbe = _vfs?.Resolve("CSC002AAA.AGF");
+            if (archiveProbe?.SourceKind != VfsSourceKind.OriginalArchive)
+                failures.Add($"Expected archive-only CSC002AAA.AGF, got {archiveProbe?.SourceKind}.");
+            else if (archiveProbe.ReadAllBytes().Length != 1238926)
+                failures.Add($"Archive probe length differs: {archiveProbe.Length}.");
+
+            var document = prologue.StartupDocument;
+            var trace = prologue.VmTrace;
+            if (document.Header.Signature != "SYS4433 " || document.Header.EngineVersion != 433)
+                failures.Add($"Unexpected GAMESTART header: '{document.Header.Signature}'/{document.Header.EngineVersion}.");
+            if (document.Instructions.Count != 1284 || document.InstructionDataEnd != 0x7AAC)
+                failures.Add($"Unexpected GAMESTART decode: {document.Instructions.Count} instructions, end 0x{document.InstructionDataEnd:X}.");
+            if (document.DataArrays.Count != 82 || document.DataArrays.Values.Sum(array => array.Values.Count) != 374 ||
+                !document.TryGetDataArray(0x1E9F, out var firstArray) || firstArray.Values.Count != 4 ||
+                firstArray.Values[0] != -1 || firstArray.Values[1] != -1 ||
+                firstArray.Values[2] != 0x17 || firstArray.Values[3] != 1)
+                failures.Add("GAMESTART inline-array inventory differs from pinned footer evidence.");
+            var hasPrologueString = document.TryGetDataString(0x1E9C, out var prologueString);
+            if (document.DataStrings.Count != 1 || !hasPrologueString || prologueString != "Prologue")
+                failures.Add($"GAMESTART XOR/Shift-JIS inline string differs: count={document.DataStrings.Count}, value='{prologueString}'.");
+            if (document.Instructions.Count == 0 || document.Instructions[0].Opcode != 0x1BB ||
+                document.Instructions[0].ByteOffset != 0x3C)
+                failures.Add("GAMESTART first instruction differs from pinned evidence.");
+            if (prologue.FirstSceneHeader.Signature != "SYS4433 " || prologue.FirstSceneHeader.EngineVersion != 433)
+                failures.Add("SC0000 header differs from pinned evidence.");
+            if (prologue.InputDispatcherWordOffset != 0x421)
+                failures.Add($"Unexpected external input dispatcher word offset: 0x{prologue.InputDispatcherWordOffset:X}.");
+            if (trace.StopReason != Sys4VmStopReason.Waiting || trace.StopOpcode != 0xC8 ||
+                trace.StopByteOffset != 0xC34 || trace.ExecutedInstructionCount != 1053 ||
+                trace.FrameCount != 2 || trace.FrameExecutedInstructionCount != 7 ||
+                trace.ResumeByteOffset != 0xC40 ||
+                trace.TbState != 0x80000000 || trace.CurrentDataRestoreCount != 7 ||
+                trace.JumpCount != 136 || trace.ConditionalBranchCount != 138 ||
+                trace.SubroutineCallCount != 6 || trace.ReturnCount != 6 || trace.MaxCallDepth != 2 ||
+                trace.InlineArrayCopyCount != 82 || trace.InlineArrayElementCount != 374 ||
+                trace.TextureCreateCount != 2 || trace.TextureLoadCount != 1 || trace.TextureReleaseCount != 2 ||
+                trace.ActiveTextureCount != 1 || trace.TextureDrawCount != 49 || trace.ActiveLayerCount != 49 ||
+                trace.LayerProperty202Count != 0 || trace.LayerProperty203Count != 38 ||
+                trace.RenderResetCount != 1 || trace.LayerInvalidationCount != 116 ||
+                trace.RenderTargetBindCount != 4 ||
+                trace.RenderTargetBindFailureCount != 0 || trace.RenderTargetClearCount != 2 ||
+                trace.RendererPresentCount != 2 || trace.CurrentRenderTargetId != null ||
+                trace.TextureSweepCount != 1 || trace.TextureSweepVisitCount != 958 ||
+                trace.MessageWindowAlphaReadCount != 1 || trace.BitSetCount != 0 ||
+                trace.BitClearCount != 0 || trace.BitTestCount != 6 || trace.TransitionCount != 1 ||
+                trace.AnimatedTransitionCount != 1 || trace.ImmediateTransitionCount != 0 ||
+                trace.SoundPlayCount != 1 || trace.SoundRestartCount != 0 || trace.SoundStopCount != 0 ||
+                trace.ActiveSoundChannelCount != 1 || trace.IgnoredSoundControlCount != 0 ||
+                trace.MouseButtonQueryCount != 0 || trace.CursorPositionQueryCount != 1 ||
+                trace.CursorPositionSetCount != 0 || trace.InputCallbackRegistrationCount != 11 ||
+                trace.InputDispatchBeginCount != 0 || trace.InputCallbackDispatchCount != 0 ||
+                trace.InputFlushCount != 0 || trace.SleepRequestCount != 2 || trace.ShortSleepCount != 2 ||
+                trace.ScheduledSleepCount != 0 || trace.SuppressedSleepCount != 0 ||
+                trace.TimerCallbackRegistrationCount != 1 || trace.TimerCallbackDispatchCount != 0 ||
+                trace.VirtualTimeMilliseconds != 2)
+                failures.Add($"Unexpected VM stop: {trace.StopReason}, 0x{trace.StopOpcode:X} @ 0x{trace.StopByteOffset:X}, executed={trace.ExecutedInstructionCount}, frameExecuted={trace.FrameExecutedInstructionCount}, jumps={trace.JumpCount}, branches={trace.ConditionalBranchCount}, calls={trace.SubroutineCallCount}, returns={trace.ReturnCount}, mouse={trace.MouseButtonQueryCount}, cursor={trace.CursorPositionQueryCount}, sleeps={trace.SleepRequestCount}, timer={trace.TimerCallbackDispatchCount}, time={trace.VirtualTimeMilliseconds}.");
+            try
+            {
+                TestVmValueOperations(document.Header);
+            }
+            catch (Exception exception)
+            {
+                failures.Add($"VM value-operation test failed: {exception.Message}");
+            }
+            try
+            {
+                TestVmControlFlow(document.Header);
+            }
+            catch (Exception exception)
+            {
+                failures.Add($"VM control-flow test failed: {exception.Message}");
+            }
+            try
+            {
+                TestVmConfigurationAndBits(document.Header);
+            }
+            catch (Exception exception)
+            {
+                failures.Add($"VM configuration/bit test failed: {exception.Message}");
+            }
+            try
+            {
+                TestVmTextRuntime(document.Header);
+            }
+            catch (Exception exception)
+            {
+                failures.Add($"VM text-runtime test failed: {exception.Message}");
+            }
+            try
+            {
+                TestVmExternalScriptCall(document.Header);
+            }
+            catch (Exception exception)
+            {
+                failures.Add($"VM external-script test failed: {exception.Message}");
+            }
+            try
+            {
+                TestVmRenderState(document.Header);
+            }
+            catch (Exception exception)
+            {
+                failures.Add($"VM renderer-state test failed: {exception.Message}");
+            }
+            try
+            {
+                TestVmTransitionState(document.Header);
+            }
+            catch (Exception exception)
+            {
+                failures.Add($"VM transition-state test failed: {exception.Message}");
+            }
+            try
+            {
+                TestVmAudioState(document.Header);
+            }
+            catch (Exception exception)
+            {
+                failures.Add($"VM audio-state test failed: {exception.Message}");
+            }
+            try
+            {
+                TestVmInputState(document.Header);
+            }
+            catch (Exception exception)
+            {
+                failures.Add($"VM input-state test failed: {exception.Message}");
+            }
+            try
+            {
+                TestVmResume(document.Header);
+            }
+            catch (Exception exception)
+            {
+                failures.Add($"VM resume test failed: {exception.Message}");
+            }
+
+            var startupBytes = prologue.StartupScript.ReadAllBytes();
+            var sceneBytes = prologue.FirstScene.ReadAllBytes();
+            if (Sha256(startupBytes) != "CDDF66A807380568AA97549FC329EE978FFE852A0D1D4D079C9B4457619BB0F5")
+                failures.Add("GAMESTART.BIN hash differs from pinned translated script.");
+            if (Sha256(sceneBytes) != "54D6BC4D8CF85E32903808979D16FF851F10E62F06DCB8AB87BC8076A31C1E30")
+                failures.Add("SC0000.BIN hash differs from pinned translated script.");
+            try
+            {
+                TestMalformedScripts(startupBytes);
+            }
+            catch (Exception exception)
+            {
+                failures.Add($"Malformed SYS4 tests failed: {exception.Message}");
+            }
+
+            _automatedFrameDriverEnabled = true;
+            var updateBudget = 120;
+            while (prologue.VmTrace.FrameCount < 60 && updateBudget-- > 0)
+            {
+                yield return null;
+            }
+            _automatedFrameDriverEnabled = false;
+            if (prologue.VmTrace.FrameCount != 60)
+                failures.Add($"Unity Update frame driver stopped at frame {prologue.VmTrace.FrameCount}.");
+            frameCapResult = _session!.Tick(Sys4InputSnapshot.AvailableIdle);
+            trace = prologue.VmTrace;
+            if (trace.StopReason != Sys4VmStopReason.Waiting || trace.FrameCount != 60 ||
+                trace.FrameExecutedInstructionCount != 7 || trace.ExecutedInstructionCount != 1487 ||
+                trace.StopOpcode != 0xC8 || trace.StopByteOffset != 0xC34 || trace.ResumeByteOffset != 0xC40 ||
+                trace.JumpCount != 201 || trace.ConditionalBranchCount != 262 ||
+                trace.InlineArrayCopyCount != 82 || trace.TextureCreateCount != 2 ||
+                trace.InputCallbackRegistrationCount != 11 || trace.TimerCallbackRegistrationCount != 1 ||
+                trace.TimerCallbackDispatchCount != 1 || trace.SleepRequestCount != 60 ||
+                trace.ShortSleepCount != 60 || trace.VirtualTimeMilliseconds != 60)
+                failures.Add($"Unexpected 60-frame VM state: frame={trace.FrameCount}, executed={trace.ExecutedInstructionCount}, stop={trace.StopReason}.");
+            if (frameCapResult.Value.Status != GameTickStatus.FrameLimitReached ||
+                frameCapResult.Value.Trace.FrameCount != 60)
+                failures.Add($"Frame ceiling did not pause deterministically: {frameCapResult.Value.Status}, frame={frameCapResult.Value.Trace.FrameCount}.");
+
+            _session.FrameLimit = 61;
+            inputTickResult = _session.Tick(new Sys4InputSnapshot(true, false, false, false, 640, 360,
+                1u << 4, 1u << 4));
+            trace = prologue.VmTrace;
+            if (inputTickResult.Value.Status != GameTickStatus.Advanced ||
+                trace.StopReason != Sys4VmStopReason.Waiting || trace.FrameCount != 61 ||
+                trace.FrameExecutedInstructionCount != 16 || trace.ExecutedInstructionCount != 1503 ||
+                trace.StopOpcode != 0xC8 || trace.StopByteOffset != 0xC34 || trace.ResumeByteOffset != 0xC40 ||
+                trace.JumpCount != 202 || trace.ConditionalBranchCount != 266 ||
+                trace.SubroutineCallCount != 10 || trace.ReturnCount != 10 ||
+                prologue.LastDeliveredActionMask != 1u << 4 || prologue.HostInputDispatchCount != 1 ||
+                trace.InputDispatchBeginCount != 1 || trace.InputCallbackDispatchCount != 1)
+                failures.Add($"Confirm action did not enter authentic callback: frame={trace.FrameCount}, executed={trace.ExecutedInstructionCount}, stop={trace.StopReason}.");
+
+            _session.FrameLimit = 62;
+            inputReleaseTickResult = _session.Tick(new Sys4InputSnapshot(true, false, false, false, 640, 360));
+            trace = prologue.VmTrace;
+            if (inputReleaseTickResult.Value.Status != GameTickStatus.Advanced ||
+                trace.FrameCount != 62 || trace.FrameExecutedInstructionCount != 7 ||
+                trace.ExecutedInstructionCount != 1510 || trace.JumpCount != 203 ||
+                trace.ConditionalBranchCount != 268 || trace.SubroutineCallCount != 10 ||
+                trace.ReturnCount != 10 || prologue.HostInputDispatchCount != 1 ||
+                trace.InputDispatchBeginCount != 1 || trace.InputCallbackDispatchCount != 1)
+                failures.Add($"Released confirm action repeated or altered idle loop: frame={trace.FrameCount}, executed={trace.ExecutedInstructionCount}.");
+        }
+
+        var snapshotPath = ArgumentValue("--snapshot") ?? Path.Combine(Application.persistentDataPath, "title-screen.png");
+        snapshotPath = Path.GetFullPath(snapshotPath);
+        Directory.CreateDirectory(Path.GetDirectoryName(snapshotPath)!);
+        var nonBlackPixels = WriteDeterministicSnapshot(snapshotPath);
+        if (nonBlackPixels < 800000)
+            failures.Add($"Snapshot contains too little rendered content: {nonBlackPixels} non-black pixels.");
+        var diagnosticSnapshotPath = ArgumentValue("--diagnostic-snapshot") ??
+                                     Path.Combine(Path.GetDirectoryName(snapshotPath)!, "prologue-ready.png");
+        var diagnosticPixels = WriteDiagnosticSnapshot(Path.GetFullPath(diagnosticSnapshotPath), prologue);
+        if (diagnosticPixels < 800000)
+            failures.Add($"Diagnostic snapshot contains too little rendered content: {diagnosticPixels} non-black pixels.");
+
+        var vmRenderSnapshotPath = ArgumentValue("--vm-render-snapshot") ??
+                                   Path.Combine(Path.GetDirectoryName(snapshotPath)!, "vm-render-preview.png");
+        var agfDecodeSnapshotPath = Path.Combine(Path.GetDirectoryName(snapshotPath)!, "so023-decoded.png");
+        var vmRenderPixels = 0;
+        var vmRenderedLayers = 0;
+        var vmMissingLayers = 0;
+        var vmRenderSources = "";
+        var vmRenderHash = "";
+        var agfDecodeHash = "";
+        var selectionSnapshotPath = Path.Combine(Path.GetDirectoryName(snapshotPath)!, "vm-selection-preview.png");
+        var selectionBefore = int.MinValue;
+        var selectionIntermediate = int.MinValue;
+        var selectionAfter = int.MinValue;
+        var selectionHash = "";
+        var selectionProbe = "";
+        GameTickResult? selectionTickResult = null;
+        Sys4RenderPreviewResult? automatedPreview = null;
+        try
+        {
+            if (_vfs == null || prologue == null)
+                throw new InvalidOperationException("VM render state unavailable.");
+            var decodedSource = Legacy.TitleAssetResolver.LoadLegacyImage(_vfs, 0x44F3);
+            WriteSnapshot(Path.GetFullPath(agfDecodeSnapshotPath), decodedSource.GetPixels32(),
+                decodedSource.width, decodedSource.height);
+            agfDecodeHash = Sha256(File.ReadAllBytes(agfDecodeSnapshotPath));
+            if (decodedSource.width != 1024 || decodedSource.height != 1300 ||
+                agfDecodeHash != "27EB755226B58083F0C7745A3CB0268CBBE11068CDA774F94F49A9067B44810B")
+                failures.Add($"Translated SO023 decode golden differs: {decodedSource.width}x{decodedSource.height}, {agfDecodeHash}.");
+            Destroy(decodedSource);
+            automatedPreview = Sys4RenderPreview.Compose(_vfs, prologue.Vm.RenderState,
+                LegacyRenderWidth, LegacyRenderHeight);
+            vmRenderedLayers = automatedPreview.RenderedLayerCount;
+            vmMissingLayers = automatedPreview.MissingLayerCount;
+            vmRenderSources = string.Join("|", automatedPreview.Sources);
+            vmRenderPixels = WriteSnapshot(Path.GetFullPath(vmRenderSnapshotPath),
+                automatedPreview.Texture.GetPixels32(), automatedPreview.Texture.width, automatedPreview.Texture.height);
+            vmRenderHash = Sha256(File.ReadAllBytes(vmRenderSnapshotPath));
+            if (vmRenderSources != "0x44F3:SO023.AGF:OriginalLoose" || vmRenderedLayers != 48 ||
+                vmMissingLayers != 1 || vmRenderPixels != 577675 ||
+                vmRenderHash != "86984112F67A87D48E647EEA3AD246D371DCEB6A020C94C7029B21ED6F1FBEFC")
+                failures.Add($"VM render preview differs: sources={vmRenderSources}, layers={vmRenderedLayers}, pixels={vmRenderPixels}.");
+        }
+        catch (Exception exception)
+        {
+            failures.Add($"VM render preview failed: {exception.Message}");
+        }
+        finally
+        {
+            if (automatedPreview != null)
+                Destroy(automatedPreview.Texture);
+        }
+
+        try
+        {
+            if (_vfs == null)
+                throw new InvalidOperationException("VM selection state unavailable.");
+            var selectionSession = new GameSession(_vfs) { FrameLimit = 101 };
+            var selectionPrologue = selectionSession.StartNewGame();
+            while (selectionPrologue.VmTrace.FrameCount < 60)
+                selectionSession.Tick(Sys4InputSnapshot.AvailableIdle);
+            selectionPrologue.Vm.TryGetLocalInteger(0x3F7, out selectionBefore);
+            _session = selectionSession;
+            ShowVmRenderPreview();
+            selectionSession.Tick(new Sys4InputSnapshot(true, false, false, false, 734, 401));
+            selectionPrologue.Vm.TryGetLocalInteger(0x3F7, out selectionIntermediate);
+            var selectionTickBudget = 50;
+            while (selectionPrologue.VmTrace.FrameCount < 101 &&
+                   selectionPrologue.VmTrace.StopReason == Sys4VmStopReason.Waiting && selectionTickBudget-- > 0)
+                selectionTickResult = selectionSession.Tick(new Sys4InputSnapshot(true, false, false, false, 734, 401));
+            if (selectionTickBudget < 0)
+                throw new InvalidOperationException("VM selection test exceeded its bounded tick budget.");
+            selectionPrologue.Vm.TryGetLocalInteger(0x3F7, out selectionAfter);
+            var probeValues = new List<string>();
+            foreach (var probeIndex in new uint[] { 1, 2, 3, 4, 5, 6, 7, 8, 0x195, 0x196, 0x1F9, 0x1FA, 0x3ED, 0x3EE, 0x3F5 })
+            {
+                selectionPrologue.Vm.TryGetLocalInteger(probeIndex, out var probeValue);
+                probeValues.Add($"{probeIndex:X}={probeValue}");
+            }
+            selectionProbe = string.Join(",", probeValues) +
+                             $",timer={selectionPrologue.VmTrace.TimerCallbackDispatchCount}";
+            RefreshVmRenderPreviewIfChanged();
+            if (_vmRenderPreview == null)
+                throw new InvalidOperationException("Live VM preview disappeared after selection input.");
+            WriteSnapshot(selectionSnapshotPath, _vmRenderPreview.Texture.GetPixels32(),
+                _vmRenderPreview.Texture.width, _vmRenderPreview.Texture.height);
+            selectionHash = Sha256(File.ReadAllBytes(selectionSnapshotPath));
+            if (selectionBefore != -1 || selectionIntermediate != -1 || selectionAfter != 0 ||
+                selectionPrologue.Vm.RenderState.LayerCopyCount != 1 ||
+                selectionPrologue.Vm.RenderState.LayerCopyFailureCount != 0 ||
+                selectionPrologue.Vm.TextState.FontFaceSetCount != 1 ||
+                selectionPrologue.Vm.TextState.FontWeight != 700 ||
+                selectionPrologue.Vm.TextState.SecondaryFontSize != 8 ||
+                selectionPrologue.Vm.TextState.SecondaryFontHeight != -8 ||
+                selectionPrologue.Vm.TextState.SecondaryFontWidth != -4 ||
+                selectionPrologue.Vm.TextState.NativeField564 != 10 ||
+                selectionPrologue.Vm.TextState.NativeField55C != 3 ||
+                selectionPrologue.VmTrace.StopReason != Sys4VmStopReason.UnsupportedOpcode ||
+                selectionPrologue.VmTrace.StopOpcode != 0x7F ||
+                selectionPrologue.VmTrace.StopByteOffset != 0x3C ||
+                selectionPrologue.VmTrace.ActiveScriptId != 0x44F4 ||
+                selectionPrologue.VmTrace.ActiveScriptName != "GSMES.BIN" ||
+                selectionPrologue.VmTrace.ExternalScriptCallCount != 1 ||
+                selectionPrologue.VmTrace.ExternalScriptDepth != 1)
+                failures.Add($"Authentic hover did not select Begin Game: before={selectionBefore}, immediate={selectionIntermediate}, after={selectionAfter}, copies={selectionPrologue.Vm.RenderState.LayerCopyCount}, probe={selectionProbe}.");
+        }
+        catch (Exception exception)
+        {
+            failures.Add($"VM selection interaction failed: {exception.Message}");
+        }
+
+        try
+        {
+            TestVfsPrecedence(Path.Combine(Path.GetDirectoryName(snapshotPath)!, "vfs-precedence"));
+        }
+        catch (Exception exception)
+        {
+            failures.Add($"VFS precedence test failed: {exception.Message}");
+        }
+
+        ReturnToTitle();
+        if (_session?.Screen != GameScreen.Title)
+            failures.Add("Back navigation did not return to title state.");
+
+        var tracePath = Path.Combine(Path.GetDirectoryName(snapshotPath)!, "startup-script.trace.txt");
+        if (prologue != null)
+            WriteStartupTrace(tracePath, prologue);
+
+        var resultPath = ArgumentValue("--test-result") ?? Path.ChangeExtension(snapshotPath, ".result.txt");
+        var resultLines = new List<string>
+        {
+            failures.Count == 0 ? "PASS" : "FAIL",
+            $"assets_loaded={AssetsLoaded}",
+            $"screen={Screen.width}x{Screen.height}",
+            $"buttons={string.Join("|", ButtonLabels)}",
+            $"activation_count={_activationCount}",
+            $"last_activated={_lastActivated}",
+            $"non_black_pixels={nonBlackPixels}",
+            $"vfs_archives={_vfs?.ArchiveCount ?? 0}",
+            $"vfs_entries={_vfs?.ArchiveEntryCount ?? 0}",
+            $"vfs_unique_ids={_vfs?.UniqueArchiveEntryCount ?? 0}",
+            $"startup_source={prologue?.StartupScript.SourceKind}",
+            $"first_scene_source={prologue?.FirstScene.SourceKind}",
+            $"startup_signature={prologue?.StartupDocument.Header.Signature.Trim()}",
+            $"startup_engine_version={prologue?.StartupDocument.Header.EngineVersion}",
+            $"decoded_instructions={prologue?.VmTrace.DecodedInstructionCount}",
+            $"frames={prologue?.VmTrace.FrameCount}",
+            $"frame_driver_status={frameCapResult?.Status}",
+            $"frame_limit={_session?.FrameLimit}",
+            $"input_tick_status={inputTickResult?.Status}",
+            $"input_tick_reason={inputTickResult?.Reason}",
+            $"input_release_status={inputReleaseTickResult?.Status}",
+            $"input_dispatcher_word=0x{prologue?.InputDispatcherWordOffset:X}",
+            $"last_action_mask=0x{prologue?.LastDeliveredActionMask:X}",
+            $"host_input_dispatches={prologue?.HostInputDispatchCount}",
+            $"frame_executed_instructions={prologue?.VmTrace.FrameExecutedInstructionCount}",
+            $"resume_offset=0x{prologue?.VmTrace.ResumeByteOffset:X}",
+            $"executed_instructions={prologue?.VmTrace.ExecutedInstructionCount}",
+            $"stop_reason={prologue?.VmTrace.StopReason}",
+            $"stop_opcode=0x{prologue?.VmTrace.StopOpcode:X}",
+            $"stop_offset=0x{prologue?.VmTrace.StopByteOffset:X}",
+            $"set_tb_state=0x{prologue?.VmTrace.TbState:X8}",
+            $"current_data_restores={prologue?.VmTrace.CurrentDataRestoreCount}",
+            $"jumps_taken={prologue?.VmTrace.JumpCount}",
+            $"conditional_branches={prologue?.VmTrace.ConditionalBranchCount}",
+            $"subroutine_calls={prologue?.VmTrace.SubroutineCallCount}",
+            $"subroutine_returns={prologue?.VmTrace.ReturnCount}",
+            $"max_call_depth={prologue?.VmTrace.MaxCallDepth}",
+            $"inline_array_copies={prologue?.VmTrace.InlineArrayCopyCount}",
+            $"inline_array_elements={prologue?.VmTrace.InlineArrayElementCount}",
+            $"render_begins={prologue?.VmTrace.RenderBeginCount}",
+            $"render_ends={prologue?.VmTrace.RenderEndCount}",
+            $"render_resets={prologue?.VmTrace.RenderResetCount}",
+            $"layer_invalidations={prologue?.VmTrace.LayerInvalidationCount}",
+            $"texture_creates={prologue?.VmTrace.TextureCreateCount}",
+            $"texture_loads={prologue?.VmTrace.TextureLoadCount}",
+            $"texture_releases={prologue?.VmTrace.TextureReleaseCount}",
+            $"texture_draws={prologue?.VmTrace.TextureDrawCount}",
+            $"layer_property_202={prologue?.VmTrace.LayerProperty202Count}",
+            $"layer_property_203={prologue?.VmTrace.LayerProperty203Count}",
+            $"active_textures={prologue?.VmTrace.ActiveTextureCount}",
+            $"active_layers={prologue?.VmTrace.ActiveLayerCount}",
+            $"render_target_binds={prologue?.VmTrace.RenderTargetBindCount}",
+            $"render_target_bind_failures={prologue?.VmTrace.RenderTargetBindFailureCount}",
+            $"render_target_clears={prologue?.VmTrace.RenderTargetClearCount}",
+            $"renderer_presents={prologue?.VmTrace.RendererPresentCount}",
+            $"current_render_target={prologue?.VmTrace.CurrentRenderTargetId?.ToString() ?? "backbuffer"}",
+            $"texture_sweeps={prologue?.VmTrace.TextureSweepCount}",
+            $"texture_sweep_visits={prologue?.VmTrace.TextureSweepVisitCount}",
+            $"message_alpha_reads={prologue?.VmTrace.MessageWindowAlphaReadCount}",
+            $"bit_sets={prologue?.VmTrace.BitSetCount}",
+            $"bit_clears={prologue?.VmTrace.BitClearCount}",
+            $"bit_tests={prologue?.VmTrace.BitTestCount}",
+            $"transitions={prologue?.VmTrace.TransitionCount}",
+            $"animated_transitions={prologue?.VmTrace.AnimatedTransitionCount}",
+            $"immediate_transitions={prologue?.VmTrace.ImmediateTransitionCount}",
+            $"sound_plays={prologue?.VmTrace.SoundPlayCount}",
+            $"sound_restarts={prologue?.VmTrace.SoundRestartCount}",
+            $"sound_stops={prologue?.VmTrace.SoundStopCount}",
+            $"active_sound_channels={prologue?.VmTrace.ActiveSoundChannelCount}",
+            $"ignored_sound_controls={prologue?.VmTrace.IgnoredSoundControlCount}",
+            $"new_game_state=PrologueReady",
+            $"back_state={_session?.Screen}",
+            $"snapshot={snapshotPath}",
+            $"diagnostic_snapshot={Path.GetFullPath(diagnosticSnapshotPath)}",
+            $"vm_render_snapshot={Path.GetFullPath(vmRenderSnapshotPath)}",
+            $"agf_decode_snapshot={Path.GetFullPath(agfDecodeSnapshotPath)}",
+            $"agf_decode_sha256={agfDecodeHash}",
+            $"vm_render_sources={vmRenderSources}",
+            $"vm_rendered_layers={vmRenderedLayers}",
+            $"vm_missing_layers={vmMissingLayers}",
+            $"vm_render_non_black_pixels={vmRenderPixels}",
+            $"vm_render_sha256={vmRenderHash}",
+            $"selection_before={selectionBefore}",
+            $"selection_intermediate={selectionIntermediate}",
+            $"selection_after={selectionAfter}",
+            $"selection_tick_status={selectionTickResult?.Status}",
+            $"selection_stop_reason={selectionTickResult?.Trace.StopReason}",
+            $"selection_stop_opcode=0x{selectionTickResult?.Trace.StopOpcode:X}",
+            $"selection_stop_offset=0x{selectionTickResult?.Trace.StopByteOffset:X}",
+            $"selection_active_script_id=0x{selectionTickResult?.Trace.ActiveScriptId:X}",
+            $"selection_active_script={selectionTickResult?.Trace.ActiveScriptName}",
+            $"selection_external_script_calls={selectionTickResult?.Trace.ExternalScriptCallCount}",
+            $"selection_external_script_depth={selectionTickResult?.Trace.ExternalScriptDepth}",
+            $"selection_snapshot={Path.GetFullPath(selectionSnapshotPath)}",
+            $"selection_sha256={selectionHash}",
+            $"selection_probe={selectionProbe}",
+            $"trace={tracePath}"
+        };
+        resultLines.AddRange(failures.Select(failure => $"failure={failure}"));
+        File.WriteAllLines(resultPath, resultLines);
+        Debug.Log(failures.Count == 0 ? "TITLE_TEST_PASS" : $"TITLE_TEST_FAIL {string.Join("; ", failures)}");
+        Application.Quit(failures.Count == 0 ? 0 : 1);
+    }
+
+    private int WriteDeterministicSnapshot(string path)
+    {
+        if (_background == null || _sprites == null)
+            return 0;
+
+        const int width = (int)ReferenceWidth;
+        const int height = (int)ReferenceHeight;
+        var output = CreateTitlePixels(width, height);
+        return WriteSnapshot(path, output, width, height);
+    }
+
+    private Color32[] CreateTitlePixels(int width, int height)
+    {
+        var output = new Color32[width * height];
+        if (_background == null || _sprites == null)
+            return output;
+        Blit(_background, _background.GetPixels32(), new SpriteRegion(0, 0, _background.width, _background.height),
+            new Rect(0, 0, width, height), output, width, height, false);
+        Blit(_sprites, _sprites.GetPixels32(), Logo, new Rect(710, 8, 535, 317), output, width, height, true);
+        foreach (var button in Buttons)
+            Blit(_sprites, _sprites.GetPixels32(), button.Normal, button.Destination, output, width, height, true);
+        return output;
+    }
+
+    private static int WriteSnapshot(string path, Color32[] output, int width, int height)
+    {
+        var nonBlack = output.Count(pixel => pixel.r != 0 || pixel.g != 0 || pixel.b != 0);
+        var snapshot = new Texture2D(width, height, TextureFormat.RGBA32, false, false);
+        snapshot.SetPixels32(output);
+        snapshot.Apply(false, false);
+        File.WriteAllBytes(path, snapshot.EncodeToPNG());
+        Destroy(snapshot);
+        return nonBlack;
+    }
+
+    private int WriteDiagnosticSnapshot(string path, PrologueReadyInfo? info)
+    {
+        const int width = (int)ReferenceWidth;
+        const int height = (int)ReferenceHeight;
+        var output = CreateTitlePixels(width, height);
+        FillRect(output, width, height, new RectInt(180, 92, 920, 536), new Color32(6, 14, 23, 245));
+        FillRect(output, width, height, new RectInt(210, 122, 860, 74), new Color32(20, 75, 78, 255));
+        FillRect(output, width, height, new RectInt(245, 230, 790, 235), new Color32(18, 32, 48, 255));
+        FillRect(output, width, height, new RectInt(490, 535, 300, 62), new Color32(55, 135, 128, 255));
+        DrawBitmapText(output, width, height, 274, 144, "STARTUP SCRIPT INSPECTED", 4, new Color32(140, 255, 238, 255));
+        DrawBitmapText(output, width, height, 300, 245, "HEADER: SYS4433 ENGINE 433", 3, Color.white);
+        var trace = info?.VmTrace;
+        DrawBitmapText(output, width, height, 300, 290,
+            $"DECODED: 1284  FRAMES: {trace?.FrameCount ?? 0}", 3, Color.white);
+        DrawBitmapText(output, width, height, 300, 335,
+            $"EXECUTED SAFELY: {trace?.ExecutedInstructionCount ?? 0}", 3, Color.white);
+        var stopText = trace?.StopReason == Sys4VmStopReason.Waiting
+            ? "STOP: COOPERATIVE WAIT"
+            : "STOP: UNSUPPORTED OPCODE";
+        var locationPrefix = trace?.StopReason == Sys4VmStopReason.Waiting ? "WAIT" : "NEXT";
+        DrawBitmapText(output, width, height, 300, 380, stopText, 3, new Color32(255, 210, 110, 255));
+        DrawBitmapText(output, width, height, 300, 425,
+            $"{locationPrefix}: OPCODE 0X{trace?.StopOpcode ?? 0:X} AT 0X{trace?.StopByteOffset ?? 0:X}", 3,
+            new Color32(255, 210, 110, 255));
+        DrawBitmapText(output, width, height, 300, 470,
+            $"ACTION: {FormatActionMask(info?.LastDeliveredActionMask ?? 0)}", 3,
+            new Color32(140, 255, 238, 255));
+        DrawBitmapText(output, width, height, 300, 505,
+            $"RESTORES: {trace?.CurrentDataRestoreCount ?? 0} JUMPS: {trace?.JumpCount ?? 0} JCC: {trace?.ConditionalBranchCount ?? 0}",
+            3, new Color32(140, 255, 238, 255));
+        DrawBitmapText(output, width, height, 543, 556, "BACK TO TITLE", 3, Color.white);
+        return WriteSnapshot(path, output, width, height);
+    }
+
+    private static string FormatActionMask(uint mask) => mask switch
+    {
+        0 => "NONE",
+        1u << 0 => "UP (0X1)",
+        1u << 1 => "RIGHT (0X2)",
+        1u << 2 => "DOWN (0X4)",
+        1u << 3 => "LEFT (0X8)",
+        1u << 4 => "CONFIRM (0X10)",
+        1u << 5 => "SPACE ACTION (0X20)",
+        1u << 6 => "BACKSPACE ACTION (0X40)",
+        _ => $"MASK 0X{mask:X}"
+    };
+
+    private static string FormatActiveScript(Sys4VmTrace trace) => trace.ActiveScriptId.HasValue
+        ? $"{trace.ActiveScriptName} (0x{trace.ActiveScriptId.Value:X})"
+        : "GAMESTART.BIN";
+
+    private static void FillRect(Color32[] pixels, int width, int height, RectInt rect, Color32 color)
+    {
+        for (var topY = Mathf.Max(0, rect.y); topY < Mathf.Min(height, rect.yMax); topY++)
+        {
+            var outputY = height - topY - 1;
+            for (var x = Mathf.Max(0, rect.x); x < Mathf.Min(width, rect.xMax); x++)
+            {
+                var index = outputY * width + x;
+                var destination = pixels[index];
+                var alpha = color.a;
+                var inverse = 255 - alpha;
+                pixels[index] = new Color32(
+                    (byte)((color.r * alpha + destination.r * inverse) / 255),
+                    (byte)((color.g * alpha + destination.g * inverse) / 255),
+                    (byte)((color.b * alpha + destination.b * inverse) / 255), 255);
+            }
+        }
+    }
+
+    private static void DrawBitmapText(Color32[] pixels, int width, int height, int x, int topY, string text,
+        int scale, Color32 color)
+    {
+        var cursor = x;
+        foreach (var character in text.ToUpperInvariant())
+        {
+            var rows = Glyph(character);
+            for (var row = 0; row < 7; row++)
+            for (var column = 0; column < 5; column++)
+            {
+                if ((rows[row] & (1 << (4 - column))) == 0)
+                    continue;
+                for (var dy = 0; dy < scale; dy++)
+                for (var dx = 0; dx < scale; dx++)
+                {
+                    var px = cursor + column * scale + dx;
+                    var py = topY + row * scale + dy;
+                    if (px >= 0 && px < width && py >= 0 && py < height)
+                        pixels[(height - py - 1) * width + px] = color;
+                }
+            }
+            cursor += 6 * scale;
+        }
+    }
+
+    private static byte[] Glyph(char character) => character switch
+    {
+        'A' => new byte[] { 14, 17, 17, 31, 17, 17, 17 },
+        'B' => new byte[] { 30, 17, 17, 30, 17, 17, 30 },
+        'C' => new byte[] { 14, 17, 16, 16, 16, 17, 14 },
+        'D' => new byte[] { 30, 17, 17, 17, 17, 17, 30 },
+        'E' => new byte[] { 31, 16, 16, 30, 16, 16, 31 },
+        'F' => new byte[] { 31, 16, 16, 30, 16, 16, 16 },
+        'G' => new byte[] { 14, 17, 16, 23, 17, 17, 14 },
+        'H' => new byte[] { 17, 17, 17, 31, 17, 17, 17 },
+        'I' => new byte[] { 14, 4, 4, 4, 4, 4, 14 },
+        'J' => new byte[] { 1, 1, 1, 1, 17, 17, 14 },
+        'K' => new byte[] { 17, 18, 20, 24, 20, 18, 17 },
+        'L' => new byte[] { 16, 16, 16, 16, 16, 16, 31 },
+        'M' => new byte[] { 17, 27, 21, 21, 17, 17, 17 },
+        'N' => new byte[] { 17, 25, 21, 19, 17, 17, 17 },
+        'O' => new byte[] { 14, 17, 17, 17, 17, 17, 14 },
+        'P' => new byte[] { 30, 17, 17, 30, 16, 16, 16 },
+        'Q' => new byte[] { 14, 17, 17, 17, 21, 18, 13 },
+        'R' => new byte[] { 30, 17, 17, 30, 20, 18, 17 },
+        'S' => new byte[] { 15, 16, 16, 14, 1, 1, 30 },
+        'T' => new byte[] { 31, 4, 4, 4, 4, 4, 4 },
+        'U' => new byte[] { 17, 17, 17, 17, 17, 17, 14 },
+        'V' => new byte[] { 17, 17, 17, 17, 17, 10, 4 },
+        'W' => new byte[] { 17, 17, 17, 21, 21, 21, 10 },
+        'X' => new byte[] { 17, 17, 10, 4, 10, 17, 17 },
+        'Y' => new byte[] { 17, 17, 10, 4, 4, 4, 4 },
+        'Z' => new byte[] { 31, 1, 2, 4, 8, 16, 31 },
+        '0' => new byte[] { 14, 17, 19, 21, 25, 17, 14 },
+        '1' => new byte[] { 4, 12, 4, 4, 4, 4, 14 },
+        '2' => new byte[] { 14, 17, 1, 2, 4, 8, 31 },
+        '3' => new byte[] { 30, 1, 1, 14, 1, 1, 30 },
+        '4' => new byte[] { 2, 6, 10, 18, 31, 2, 2 },
+        '5' => new byte[] { 31, 16, 16, 30, 1, 1, 30 },
+        '6' => new byte[] { 14, 16, 16, 30, 17, 17, 14 },
+        '7' => new byte[] { 31, 1, 2, 4, 8, 8, 8 },
+        '8' => new byte[] { 14, 17, 17, 14, 17, 17, 14 },
+        '9' => new byte[] { 14, 17, 17, 15, 1, 1, 14 },
+        ':' => new byte[] { 0, 4, 4, 0, 4, 4, 0 },
+        '.' => new byte[] { 0, 0, 0, 0, 0, 6, 6 },
+        '-' => new byte[] { 0, 0, 0, 31, 0, 0, 0 },
+        _ => new byte[] { 0, 0, 0, 0, 0, 0, 0 }
+    };
+
+    private static void TestVfsPrecedence(string root)
+    {
+        var data = Path.Combine(root, "data");
+        var mods = Path.Combine(root, "mods");
+        var remaster = Path.Combine(root, "remaster");
+        Directory.CreateDirectory(data);
+        Directory.CreateDirectory(mods);
+        Directory.CreateDirectory(remaster);
+        File.WriteAllText(Path.Combine(data, "PROBE-MOD.BIN"), "original");
+        File.WriteAllText(Path.Combine(remaster, "PROBE-MOD.BIN"), "remaster");
+        File.WriteAllText(Path.Combine(mods, "PROBE-MOD.BIN"), "mod");
+        File.WriteAllText(Path.Combine(data, "PROBE-REMASTER.BIN"), "original");
+        File.WriteAllText(Path.Combine(remaster, "PROBE-REMASTER.BIN"), "remaster");
+        File.WriteAllText(Path.Combine(data, "PROBE-ORIGINAL.BIN"), "original");
+        var probe = new LegacyGameVfs(data, mods, remaster);
+        if (probe.Resolve("PROBE-MOD.BIN").SourceKind != VfsSourceKind.Mod ||
+            probe.Resolve("PROBE-REMASTER.BIN").SourceKind != VfsSourceKind.Remaster ||
+            probe.Resolve("PROBE-ORIGINAL.BIN").SourceKind != VfsSourceKind.OriginalLoose)
+            throw new InvalidOperationException("Expected Mods > Remaster > Original precedence.");
+    }
+
+    private static string Sha256(byte[] bytes)
+    {
+        using var algorithm = SHA256.Create();
+        return BitConverter.ToString(algorithm.ComputeHash(bytes)).Replace("-", "");
+    }
+
+    private static void TestMalformedScripts(byte[] valid)
+    {
+        var badSignature = (byte[])valid.Clone();
+        badSignature[0] = (byte)'X';
+        ExpectFormatFailure(badSignature, "signature");
+
+        var badTable = (byte[])valid.Clone();
+        for (var i = 0x28; i < 0x2C; i++)
+            badTable[i] = 0xFF;
+        ExpectFormatFailure(badTable, "table bounds");
+
+        var badOpcode = (byte[])valid.Clone();
+        for (var i = Sys4Header.Size; i < Sys4Header.Size + 4; i++)
+            badOpcode[i] = 0;
+        ExpectFormatFailure(badOpcode, "zero opcode");
+
+        var parsed = Sys4ScriptParser.Parse(valid);
+        var badArray = (byte[])valid.Clone();
+        var arrayOffset = parsed.DataArrays.Values.First().ByteOffset;
+        for (var i = arrayOffset; i < arrayOffset + 4; i++)
+            badArray[i] = 0xFF;
+        ExpectFormatFailure(badArray, "inline array bounds");
+    }
+
+    private static void ExpectFormatFailure(byte[] bytes, string caseName)
+    {
+        try
+        {
+            Sys4ScriptParser.Parse(bytes);
+        }
+        catch (Sys4FormatException)
+        {
+            return;
+        }
+        throw new InvalidOperationException($"Malformed {caseName} input was accepted.");
+    }
+
+    private static void WriteStartupTrace(string path, PrologueReadyInfo info)
+    {
+        var trace = info.VmTrace;
+        var lines = new List<string>
+        {
+            "script=GAMESTART.BIN",
+            $"signature={info.StartupDocument.Header.Signature.Trim()}",
+            $"engine_version={info.StartupDocument.Header.EngineVersion}",
+            $"instruction_data_end=0x{info.StartupDocument.InstructionDataEnd:X}",
+            $"decoded_instructions={trace.DecodedInstructionCount}",
+            $"frames={trace.FrameCount}",
+            $"frame_executed_instructions={trace.FrameExecutedInstructionCount}",
+            $"resume_offset=0x{trace.ResumeByteOffset:X}",
+            $"executed_instructions={trace.ExecutedInstructionCount}",
+            $"stop_reason={trace.StopReason}",
+            $"stop_opcode=0x{trace.StopOpcode:X}",
+            $"stop_offset=0x{trace.StopByteOffset:X}",
+            $"stop_label={trace.StopLabel}",
+            $"set_tb_state=0x{trace.TbState:X8}",
+            $"current_data_restores={trace.CurrentDataRestoreCount}",
+            $"jumps_taken={trace.JumpCount}",
+            $"conditional_branches={trace.ConditionalBranchCount}",
+            $"subroutine_calls={trace.SubroutineCallCount}",
+            $"subroutine_returns={trace.ReturnCount}",
+            $"max_call_depth={trace.MaxCallDepth}",
+            $"inline_array_copies={trace.InlineArrayCopyCount}",
+            $"inline_array_elements={trace.InlineArrayElementCount}"
+        };
+        lines.Add($"render_begins={trace.RenderBeginCount}");
+        lines.Add($"render_ends={trace.RenderEndCount}");
+        lines.Add($"render_resets={trace.RenderResetCount}");
+        lines.Add($"layer_invalidations={trace.LayerInvalidationCount}");
+        lines.Add($"texture_creates={trace.TextureCreateCount}");
+        lines.Add($"texture_loads={trace.TextureLoadCount}");
+        lines.Add($"texture_releases={trace.TextureReleaseCount}");
+        lines.Add($"texture_draws={trace.TextureDrawCount}");
+        lines.Add($"layer_property_202={trace.LayerProperty202Count}");
+        lines.Add($"layer_property_203={trace.LayerProperty203Count}");
+        lines.Add($"active_textures={trace.ActiveTextureCount}");
+        lines.Add($"active_layers={trace.ActiveLayerCount}");
+        lines.Add($"render_target_binds={trace.RenderTargetBindCount}");
+        lines.Add($"render_target_bind_failures={trace.RenderTargetBindFailureCount}");
+        lines.Add($"render_target_clears={trace.RenderTargetClearCount}");
+        lines.Add($"renderer_presents={trace.RendererPresentCount}");
+        lines.Add($"current_render_target={trace.CurrentRenderTargetId?.ToString() ?? "backbuffer"}");
+        lines.Add($"texture_sweeps={trace.TextureSweepCount}");
+        lines.Add($"texture_sweep_visits={trace.TextureSweepVisitCount}");
+        lines.Add($"message_alpha_reads={trace.MessageWindowAlphaReadCount}");
+        lines.Add($"bit_sets={trace.BitSetCount}");
+        lines.Add($"bit_clears={trace.BitClearCount}");
+        lines.Add($"bit_tests={trace.BitTestCount}");
+        lines.Add($"transitions={trace.TransitionCount}");
+        lines.Add($"animated_transitions={trace.AnimatedTransitionCount}");
+        lines.Add($"immediate_transitions={trace.ImmediateTransitionCount}");
+        lines.Add($"sound_plays={trace.SoundPlayCount}");
+        lines.Add($"sound_restarts={trace.SoundRestartCount}");
+        lines.Add($"sound_stops={trace.SoundStopCount}");
+        lines.Add($"active_sound_channels={trace.ActiveSoundChannelCount}");
+        lines.Add($"ignored_sound_controls={trace.IgnoredSoundControlCount}");
+        lines.Add($"mouse_button_queries={trace.MouseButtonQueryCount}");
+        lines.Add($"cursor_position_queries={trace.CursorPositionQueryCount}");
+        lines.Add($"cursor_position_sets={trace.CursorPositionSetCount}");
+        lines.Add($"input_callback_registrations={trace.InputCallbackRegistrationCount}");
+        lines.Add($"input_dispatch_begins={trace.InputDispatchBeginCount}");
+        lines.Add($"input_callback_dispatches={trace.InputCallbackDispatchCount}");
+        lines.Add($"input_flushes={trace.InputFlushCount}");
+        lines.Add($"sleep_requests={trace.SleepRequestCount}");
+        lines.Add($"short_sleeps={trace.ShortSleepCount}");
+        lines.Add($"scheduled_sleeps={trace.ScheduledSleepCount}");
+        lines.Add($"suppressed_sleeps={trace.SuppressedSleepCount}");
+        lines.Add($"timer_callback_registrations={trace.TimerCallbackRegistrationCount}");
+        lines.Add($"timer_callback_dispatches={trace.TimerCallbackDispatchCount}");
+        lines.Add($"virtual_time_ms={trace.VirtualTimeMilliseconds}");
+        foreach (var texture in info.Vm.RenderState.Textures)
+            lines.Add($"texture id={texture.Id} source=0x{texture.SourceId:X} width={texture.Width} height={texture.Height} kind={texture.Kind} color_key=0x{texture.ColorKey:X8}");
+        foreach (var layer in info.Vm.RenderState.Layers)
+            lines.Add($"layer id={layer.LayerId} texture={layer.TextureId} source={layer.X},{layer.Y},{layer.Width},{layer.Height} destination={layer.OffsetX},{layer.OffsetY} flags=0x{layer.NativeFlags:X} primary=0x{layer.NativeField60Argb:X8} secondary=0x{layer.NativeField64Argb:X8}");
+        foreach (var instruction in info.StartupDocument.Instructions.Take(16))
+            lines.Add($"decode offset=0x{instruction.ByteOffset:X} opcode=0x{instruction.Opcode:X} label={instruction.Label} argc={instruction.Arguments.Count}");
+        File.WriteAllLines(path, lines);
+    }
+
+    private static void TestVmTextRuntime(Sys4Header header)
+    {
+        static Sys4Argument Literal(int value) => new(0, unchecked((uint)value));
+        var dataStrings = new Dictionary<uint, string> { [0x100] = "comment" };
+        var vm = new Sys4Vm();
+        vm.SetGlobalString(7, "MS Gothic");
+        vm.SetLocalString(9, "ABCD");
+        vm.SetLocalStringPointer(3, 9);
+        var trace = vm.Run(new Sys4Script(header, new[]
+        {
+            new Sys4Instruction(0x3C, 0x1A5, "set-font-face", new[] { new Sys4Argument(5, 7) }),
+            new Sys4Instruction(0x48, 0x1A4, "set-text-layout", new[] { Literal(12), Literal(34) }),
+            new Sys4Instruction(0x5C, 0x1A6, "half-byte-length",
+                new[] { new Sys4Argument(9, 0), new Sys4Argument(14, 3) }),
+            new Sys4Instruction(0x70, 0x1A7, "comment", new[] { new Sys4Argument(2, 0x100) }),
+            new Sys4Instruction(0x7C, 0x2BD, "font-weight", new[] { Literal(1) }),
+            new Sys4Instruction(0x88, 0x197, "secondary-font-size", new[] { Literal(9) }),
+            new Sys4Instruction(0x94, 0x8B, "native-field-564", new[] { Literal(10) }),
+            new Sys4Instruction(0xA0, 0x78, "native-field-55c", new[] { Literal(3) }),
+            new Sys4Instruction(0xAC, 0x2, "exit", Array.Empty<Sys4Argument>())
+        }, 0xB0, null, dataStrings));
+        if (trace.StopReason != Sys4VmStopReason.Completed || trace.ExecutedInstructionCount != 9 ||
+            vm.TextState.FontFace != "MS Gothic" || vm.TextState.FontFaceSetCount != 1 ||
+            vm.TextState.LayoutFirst != 12 || vm.TextState.LayoutSecond != 34 ||
+            vm.TextState.LayoutSetCount != 1 || vm.TextState.HalfLengthCount != 1 ||
+            vm.TextState.CommentCount != 1 || vm.TextState.FontWeight != 700 ||
+            vm.TextState.FontWeightSetCount != 1 || vm.TextState.SecondaryFontSize != 9 ||
+            vm.TextState.SecondaryFontHeight != -9 || vm.TextState.SecondaryFontWidth != -4 ||
+            vm.TextState.SecondaryFontSizeSetCount != 1 || vm.TextState.NativeField564 != 10 ||
+            vm.TextState.NativeField564SetCount != 1 || vm.TextState.NativeField55C != 3 ||
+            vm.TextState.NativeField55CSetCount != 1 ||
+            !vm.TryGetLocalInteger(0, out var halfLength) || halfLength != 2)
+            throw new InvalidOperationException("Text runtime or presentation contract differs from native evidence.");
+    }
+
+    private static void TestVmExternalScriptCall(Sys4Header header)
+    {
+        static Sys4Argument Literal(int value) => new(0, unchecked((uint)value));
+        var callee = new Sys4Script(header, new[]
+        {
+            new Sys4Instruction(0x3C, 0x55, "mov", new[] { new Sys4Argument(9, 0), Literal(99) }),
+            new Sys4Instruction(0x50, 0x55, "mov", new[] { new Sys4Argument(3, 7), Literal(12) }),
+            new Sys4Instruction(0x64, 0x5, "ret", Array.Empty<Sys4Argument>())
+        }, 0x68);
+        var caller = new Sys4Script(header, new[]
+        {
+            new Sys4Instruction(0x3C, 0x55, "mov", new[] { new Sys4Argument(9, 0), Literal(41) }),
+            new Sys4Instruction(0x50, 0x3, "call-script", new[] { Literal(0x44F4) }),
+            new Sys4Instruction(0x5C, 0x50, "add",
+                new[] { new Sys4Argument(9, 1), new Sys4Argument(9, 0), Literal(1) }),
+            new Sys4Instruction(0x78, 0x2, "exit", Array.Empty<Sys4Argument>())
+        }, 0x7C);
+        var vm = new Sys4Vm
+        {
+            ExternalScriptResolver = id => id == 0x44F4
+                ? new Sys4ResolvedScript(id, "GSMES.BIN", callee)
+                : throw new InvalidOperationException($"unexpected script ID 0x{id:X}")
+        };
+        var trace = vm.Run(caller);
+        if (trace.StopReason != Sys4VmStopReason.Completed || trace.ExecutedInstructionCount != 7 ||
+            trace.ExternalScriptCallCount != 1 || trace.ExternalScriptReturnCount != 1 ||
+            trace.ExternalScriptDepth != 0 || trace.MaxExternalScriptDepth != 1 ||
+            trace.ActiveScriptId != null || trace.ActiveScriptName != "root" ||
+            !vm.TryGetLocalInteger(0, out var callerLocal) || callerLocal != 41 ||
+            !vm.TryGetLocalInteger(1, out var callerResult) || callerResult != 42 ||
+            !vm.TryGetGlobalInteger(7, out var sharedGlobal) || sharedGlobal != 12)
+            throw new InvalidOperationException("External script context, local isolation, global sharing, or return differs from native evidence.");
+    }
+
+    private static void TestVmConfigurationAndBits(Sys4Header header)
+    {
+        static Sys4Argument Literal(int value) => new(0, unchecked((uint)value));
+        var instructions = new[]
+        {
+            new Sys4Instruction(0x3C, 0x131, "get-message-window-alpha",
+                new[] { new Sys4Argument(9, 0) }),
+            new Sys4Instruction(0x48, 0x135, "bit-set",
+                new[] { new Sys4Argument(9, 0), Literal(3) }),
+            new Sys4Instruction(0x5C, 0x136, "bit-clear",
+                new[] { new Sys4Argument(9, 0), Literal(0) }),
+            new Sys4Instruction(0x70, 0x135, "bit-set",
+                new[] { new Sys4Argument(9, 0), Literal(31) }),
+            new Sys4Instruction(0x84, 0x13F, "bit-test",
+                new[] { new Sys4Argument(9, 1), new Sys4Argument(9, 0), Literal(31) }),
+            new Sys4Instruction(0xA0, 0x13F, "bit-test",
+                new[] { new Sys4Argument(9, 2), new Sys4Argument(9, 0), Literal(30) }),
+            new Sys4Instruction(0xBC, 0x2, "exit", Array.Empty<Sys4Argument>())
+        };
+        var vm = new Sys4Vm { MessageWindowAlpha = 5 };
+        var trace = vm.Run(new Sys4Script(header, instructions, 0xC0));
+        if (trace.StopReason != Sys4VmStopReason.Completed || trace.ExecutedInstructionCount != 7 ||
+            trace.MessageWindowAlphaReadCount != 1 || trace.BitSetCount != 2 || trace.BitClearCount != 1 ||
+            trace.BitTestCount != 2 || !vm.TryGetLocalInteger(0, out var flags) || flags != unchecked((int)0x8000000C) ||
+            !vm.TryGetLocalInteger(1, out var highBit) || highBit != 1 ||
+            !vm.TryGetLocalInteger(2, out var clearBit) || clearBit != 0)
+            throw new InvalidOperationException("MesWinAlpha getter or 32-bit set/clear/test contract differs from native evidence.");
+
+        var defaultVm = new Sys4Vm();
+        var defaultTrace = defaultVm.Run(new Sys4Script(header, new[]
+        {
+            new Sys4Instruction(0x3C, 0x131, "get-message-window-alpha",
+                new[] { new Sys4Argument(3, 7) }),
+            new Sys4Instruction(0x48, 0x2, "exit", Array.Empty<Sys4Argument>())
+        }, 0x4C));
+        if (defaultTrace.StopReason != Sys4VmStopReason.Completed ||
+            !defaultVm.TryGetGlobalInteger(7, out var defaultAlpha) || defaultAlpha != 8)
+            throw new InvalidOperationException("Native MesWinAlpha default differs from pinned value 8.");
+
+        var invalidTrace = new Sys4Vm().Run(new Sys4Script(header, new[]
+        {
+            new Sys4Instruction(0x3C, 0x135, "bit-set",
+                new[] { new Sys4Argument(9, 0), Literal(32) })
+        }, 0x50));
+        if (invalidTrace.StopReason != Sys4VmStopReason.InvalidOperand ||
+            invalidTrace.ExecutedInstructionCount != 0 || invalidTrace.BitSetCount != 0)
+            throw new InvalidOperationException("Out-of-range bit index was accepted or mutated state.");
+    }
+
+    private static void TestVmRenderState(Sys4Header header)
+    {
+        static Sys4Argument Literal(int value) => new(0, unchecked((uint)value));
+
+        var instructions = new[]
+        {
+            new Sys4Instruction(0x3C, 0x1F4, "begin-atomic-update", Array.Empty<Sys4Argument>()),
+            new Sys4Instruction(0x40, 0x1F4, "begin-atomic-update", Array.Empty<Sys4Argument>()),
+            new Sys4Instruction(0x44, 0x1F5, "end-atomic-update", Array.Empty<Sys4Argument>()),
+            new Sys4Instruction(0x48, 0x1F5, "end-atomic-update", Array.Empty<Sys4Argument>()),
+            new Sys4Instruction(0x4C, 0x1F5, "end-atomic-update", Array.Empty<Sys4Argument>()),
+            new Sys4Instruction(0x50, 0x1F6, "reset-render-batch", Array.Empty<Sys4Argument>()),
+            new Sys4Instruction(0x54, 0x1F7, "invalidate-layers", new[] { Literal(10), Literal(3) }),
+            new Sys4Instruction(0x68, 0x1F7, "invalidate-layers", new[] { Literal(20), Literal(0) }),
+            new Sys4Instruction(0x7C, 0x1F8, "create-texture", new[]
+                { Literal(5), Literal(640), Literal(480), Literal(2) }),
+            new Sys4Instruction(0xA0, 0x1F8, "create-texture", new[]
+                { Literal(5), Literal(1024), Literal(576), Literal(3) }),
+            new Sys4Instruction(0xC4, 0x1F9, "load-texture", new[]
+                { Literal(777), Literal(5), Literal(-1) }),
+            new Sys4Instruction(0xE0, 0x1FB, "draw-texture-layer", new[]
+                { Literal(9), Literal(5), Literal(1), Literal(2), Literal(3), Literal(4), Literal(5), Literal(6) }),
+            new Sys4Instruction(0x124, 0x203, "set-layer-primary-property", new[]
+                { Literal(9), Literal(77), Literal(128), Literal(0x123456) }),
+            new Sys4Instruction(0x148, 0x203, "set-layer-primary-property", new[]
+                { Literal(9), Literal(88), Literal(-1), Literal(0xabcdef) }),
+            new Sys4Instruction(0x16C, 0x202, "set-layer-secondary-property", new[]
+                { Literal(9), Literal(11), Literal(22), Literal(33), Literal(0x010203) }),
+            new Sys4Instruction(0x198, 0x202, "set-layer-secondary-property", new[]
+                { Literal(9), Literal(12), Literal(23), Literal(300), Literal(-1) }),
+            new Sys4Instruction(0x1C4, 0x202, "set-layer-secondary-property", new[]
+                { Literal(10), Literal(1), Literal(2), Literal(3), Literal(4) }),
+            new Sys4Instruction(0x1F0, 0x1FA, "release-texture", new[] { Literal(5) }),
+            new Sys4Instruction(0x1FC, 0x2, "exit", Array.Empty<Sys4Argument>())
+        };
+        var vm = new Sys4Vm();
+        var trace = vm.Run(new Sys4Script(header, instructions, 0x200));
+        if (trace.StopReason != Sys4VmStopReason.Completed || trace.ExecutedInstructionCount != 19 ||
+            trace.RenderBeginCount != 2 || trace.RenderEndCount != 3 || vm.RenderState.AtomicUpdateDepth != 0 ||
+            trace.RenderResetCount != 1 || trace.LayerInvalidationCount != 4 ||
+            trace.TextureCreateCount != 2 || trace.TextureLoadCount != 1 ||
+            trace.TextureReleaseCount != 3 || trace.TextureDrawCount != 1 ||
+            trace.ActiveTextureCount != 0 || trace.ActiveLayerCount != 2 ||
+            trace.LayerProperty202Count != 2 || trace.LayerProperty203Count != 2 ||
+            !vm.RenderState.IsLayerInvalidated(9) ||
+            !vm.RenderState.TryGetLayer(9, out var layer) || layer.TextureId != 5 ||
+            layer.X != 1 || layer.Y != 2 || layer.Width != 3 || layer.Height != 4 ||
+            layer.OffsetX != 5 || layer.OffsetY != 6 || layer.NativeFlags != 3 ||
+            layer.NativeField30 != 88 || layer.NativeField34 != 0 || layer.NativeField38 != 12 ||
+            layer.NativeField4C != 23 || layer.NativeField60Argb != 0x80abcdef ||
+            layer.NativeField64Argb != 0xff010203 ||
+            !vm.RenderState.TryGetLayer(10, out var inactiveLayer) || inactiveLayer.NativeFlags != 0 ||
+            inactiveLayer.NativeField64Argb != 0xffffffff)
+            throw new InvalidOperationException("Texture lifecycle, layer placement, or native layer-property state differs from evidence.");
+
+        var targetInstructions = new[]
+        {
+            new Sys4Instruction(0x3C, 0x1F8, "create-texture", new[]
+                { Literal(1), Literal(1024), Literal(576), Literal(2) }),
+            new Sys4Instruction(0x60, 0x20D, "set-render-target", new[] { Literal(1) }),
+            new Sys4Instruction(0x6C, 0x20E, "clear-render-target", Array.Empty<Sys4Argument>()),
+            new Sys4Instruction(0x70, 0x20C, "present-renderer", Array.Empty<Sys4Argument>()),
+            new Sys4Instruction(0x74, 0x20D, "set-render-target", new[] { Literal(2) }),
+            new Sys4Instruction(0x80, 0x20D, "set-render-target", new[] { Literal(1000) }),
+            new Sys4Instruction(0x8C, 0x20E, "clear-render-target", Array.Empty<Sys4Argument>()),
+            new Sys4Instruction(0x90, 0x20C, "present-renderer", Array.Empty<Sys4Argument>()),
+            new Sys4Instruction(0x94, 0x20D, "set-render-target", new[] { Literal(-1) }),
+            new Sys4Instruction(0xA0, 0x2, "exit", Array.Empty<Sys4Argument>())
+        };
+        var targetVm = new Sys4Vm();
+        var targetTrace = targetVm.Run(new Sys4Script(header, targetInstructions, 0xA4));
+        if (targetTrace.StopReason != Sys4VmStopReason.Completed || targetTrace.ExecutedInstructionCount != 10 ||
+            targetTrace.RenderTargetBindCount != 3 || targetTrace.RenderTargetBindFailureCount != 1 ||
+            targetTrace.RenderTargetClearCount != 2 || targetTrace.RendererPresentCount != 2 ||
+            targetTrace.CurrentRenderTargetId != null || !targetVm.RenderState.HasClearedRenderTarget ||
+            targetVm.RenderState.LastClearedRenderTargetId != null)
+            throw new InvalidOperationException("Render-target texture/default selection, missing-texture handling, clear, or present differs from native evidence.");
+
+        var preservationState = new Sys4RenderState();
+        preservationState.CreateTexture(1, 1, 1, 2);
+        if (!preservationState.BindRenderTarget(1) || preservationState.BindRenderTarget(2) ||
+            preservationState.CurrentRenderTargetId != 1)
+            throw new InvalidOperationException("Failed render-target bind changed current target.");
+
+        var sweepInstructions = new[]
+        {
+            new Sys4Instruction(0x3C, 0x1F8, "create-texture", new[]
+                { Literal(41), Literal(1), Literal(1), Literal(2) }),
+            new Sys4Instruction(0x60, 0x1F8, "create-texture", new[]
+                { Literal(42), Literal(1), Literal(1), Literal(2) }),
+            new Sys4Instruction(0x84, 0x1F8, "create-texture", new[]
+                { Literal(999), Literal(1), Literal(1), Literal(2) }),
+            new Sys4Instruction(0xA8, 0x1F8, "create-texture", new[]
+                { Literal(1000), Literal(1), Literal(1), Literal(2) }),
+            new Sys4Instruction(0xCC, 0x23D, "release-transient-textures", Array.Empty<Sys4Argument>()),
+            new Sys4Instruction(0xD0, 0x2, "exit", Array.Empty<Sys4Argument>())
+        };
+        var sweepVm = new Sys4Vm();
+        var sweepTrace = sweepVm.Run(new Sys4Script(header, sweepInstructions, 0xD4));
+        if (sweepTrace.StopReason != Sys4VmStopReason.Completed || sweepTrace.ExecutedInstructionCount != 6 ||
+            sweepTrace.TextureCreateCount != 4 || sweepTrace.TextureReleaseCount != 2 ||
+            sweepTrace.TextureSweepCount != 1 || sweepTrace.TextureSweepVisitCount != 958 ||
+            sweepTrace.ActiveTextureCount != 2 || !sweepVm.RenderState.TryGetTexture(41, out _) ||
+            sweepVm.RenderState.TryGetTexture(42, out _) || sweepVm.RenderState.TryGetTexture(999, out _) ||
+            !sweepVm.RenderState.TryGetTexture(1000, out _))
+            throw new InvalidOperationException("Transient texture sweep boundaries or ownership release differ from native evidence.");
+
+        var invalid = new[]
+        {
+            new Sys4Instruction(0x3C, 0x1F8, "create-texture", new[]
+                { new Sys4Argument(2, 0), Literal(1), Literal(1), Literal(2) })
+        };
+        var invalidTrace = new Sys4Vm().Run(new Sys4Script(header, invalid, 0x60));
+        if (invalidTrace.StopReason != Sys4VmStopReason.InvalidOperand ||
+            invalidTrace.ExecutedInstructionCount != 0 || invalidTrace.TextureCreateCount != 0)
+            throw new InvalidOperationException("Renderer opcode accepted an unsupported operand type or mutated state on failure.");
+    }
+
+    private static void TestVmTransitionState(Sys4Header header)
+    {
+        static Sys4Argument Literal(int value) => new(0, unchecked((uint)value));
+
+        var vm = new Sys4Vm();
+        var trace = vm.Run(new Sys4Script(header, new[]
+        {
+            new Sys4Instruction(0x3C, 0x22, "transition-from-color",
+                new[] { Literal(1), Literal(0) }),
+            new Sys4Instruction(0x50, 0x24, "transition-to-color",
+                new[] { Literal(2), Literal(64) }),
+            new Sys4Instruction(0x64, 0x25, "transition-between-images",
+                new[] { Literal(3), Literal(4), Literal(1024) }),
+            new Sys4Instruction(0x80, 0x2, "exit", Array.Empty<Sys4Argument>())
+        }, 0x84));
+        var request = vm.TransitionState.Current;
+        if (trace.StopReason != Sys4VmStopReason.Completed || trace.ExecutedInstructionCount != 4 ||
+            trace.TransitionCount != 3 || trace.AnimatedTransitionCount != 3 ||
+            trace.ImmediateTransitionCount != 0 || vm.TransitionState.NativeControlFlags != 8 ||
+            vm.TransitionState.Opcode22Count != 1 || vm.TransitionState.Opcode24Count != 1 ||
+            vm.TransitionState.Opcode25Count != 1 || request == null || request.Opcode != 0x25 ||
+            request.SourceId != 3 || request.DestinationId != 4 || request.NativeMode != 4 ||
+            request.RawDuration != 1024 || request.DurationTicks != 64 || request.PixelStep != 1 ||
+            request.Immediate)
+            throw new InvalidOperationException("Animated transition modes, operands, or duration normalization differ from native evidence.");
+
+        var zeroDuration = new Sys4TransitionState();
+        zeroDuration.Begin(0x22, 7, -1, 0);
+        if (zeroDuration.Current == null || zeroDuration.Current.DurationTicks != 1 ||
+            zeroDuration.Current.PixelStep != 16 || zeroDuration.Current.NativeMode != 1)
+            throw new InvalidOperationException("Zero-duration transition normalization differs from native timer behavior.");
+
+        var suppressedVm = new Sys4Vm();
+        suppressedVm.TransitionState.EffectsSuppressed = true;
+        var suppressedTrace = suppressedVm.Run(new Sys4Script(header, new[]
+        {
+            new Sys4Instruction(0x3C, 0x24, "transition-to-color",
+                new[] { Literal(9), Literal(5) }),
+            new Sys4Instruction(0x50, 0x2, "exit", Array.Empty<Sys4Argument>())
+        }, 0x54));
+        var suppressed = suppressedVm.TransitionState.Current;
+        if (suppressedTrace.StopReason != Sys4VmStopReason.Completed ||
+            suppressedTrace.ImmediateTransitionCount != 1 || suppressed == null || !suppressed.Immediate ||
+            suppressed.ImmediateSourceId != -1 || suppressed.ImmediateColor != 0x00ffffff ||
+            suppressedVm.TransitionState.NativeControlFlags != 0)
+            throw new InvalidOperationException("Suppressed transition fallback differs from native white-fill path.");
+    }
+
+    private static void TestVmAudioState(Sys4Header header)
+    {
+        static Sys4Argument Literal(int value) => new(0, unchecked((uint)value));
+
+        var vm = new Sys4Vm();
+        var trace = vm.Run(new Sys4Script(header, new[]
+        {
+            new Sys4Instruction(0x3C, 0xB4, "play-sound-effect", new[] { Literal(100), Literal(2) }),
+            new Sys4Instruction(0x50, 0xB5, "restart-sound-channel", new[] { Literal(2) }),
+            new Sys4Instruction(0x5C, 0xB4, "play-sound-effect", new[] { Literal(200), Literal(2) }),
+            new Sys4Instruction(0x70, 0xB6, "stop-sound-channel", new[] { Literal(2) }),
+            new Sys4Instruction(0x7C, 0xB5, "restart-sound-channel", new[] { Literal(2) }),
+            new Sys4Instruction(0x88, 0xB6, "stop-sound-channel", new[] { Literal(13) }),
+            new Sys4Instruction(0x94, 0x2, "exit", Array.Empty<Sys4Argument>())
+        }, 0x98));
+        if (trace.StopReason != Sys4VmStopReason.Completed || trace.ExecutedInstructionCount != 7 ||
+            trace.SoundPlayCount != 2 || trace.SoundRestartCount != 1 || trace.SoundStopCount != 1 ||
+            trace.ActiveSoundChannelCount != 0 || trace.IgnoredSoundControlCount != 2 ||
+            vm.AudioState.TryGetChannel(2, out _))
+            throw new InvalidOperationException("Sound channel replace, restart, stop, or ignored-control behavior differs from native evidence.");
+
+        var invalidVm = new Sys4Vm();
+        var invalidTrace = invalidVm.Run(new Sys4Script(header, new[]
+        {
+            new Sys4Instruction(0x3C, 0xB4, "play-sound-effect", new[] { Literal(1), Literal(13) })
+        }, 0x50));
+        if (invalidTrace.StopReason != Sys4VmStopReason.InvalidOperand ||
+            invalidTrace.ExecutedInstructionCount != 0 || invalidTrace.SoundPlayCount != 0)
+            throw new InvalidOperationException("Unsafe sound channel was accepted by play operation.");
+    }
+
+    private static void TestVmInputState(Sys4Header header)
+    {
+        static Sys4Argument Literal(int value) => new(0, unchecked((uint)value));
+
+        var vm = new Sys4Vm();
+        vm.InputState.PhysicalLeftButtonDown = true;
+        vm.InputState.SetPosition(320, 240);
+        var trace = vm.Run(new Sys4Script(header, new[]
+        {
+            new Sys4Instruction(0x3C, 0x108, "get-mouse-buttons", new[] { new Sys4Argument(9, 0) }),
+            new Sys4Instruction(0x48, 0x109, "get-cursor-position",
+                new[] { new Sys4Argument(9, 1), new Sys4Argument(3, 2) }),
+            new Sys4Instruction(0x5C, 0x10A, "set-cursor-position", new[] { Literal(640), Literal(480) }),
+            new Sys4Instruction(0x70, 0x109, "get-cursor-position",
+                new[] { new Sys4Argument(9, 3), new Sys4Argument(9, 4) }),
+            new Sys4Instruction(0x84, 0x2, "exit", Array.Empty<Sys4Argument>())
+        }, 0x88));
+        if (trace.StopReason != Sys4VmStopReason.Completed || trace.ExecutedInstructionCount != 5 ||
+            trace.MouseButtonQueryCount != 1 || trace.CursorPositionQueryCount != 2 ||
+            trace.CursorPositionSetCount != 2 || !vm.TryGetLocalInteger(0, out var buttons) || buttons != 1 ||
+            !vm.TryGetLocalInteger(1, out var firstX) || firstX != 320 ||
+            !vm.TryGetGlobalInteger(2, out var firstY) || firstY != 240 ||
+            !vm.TryGetLocalInteger(3, out var secondX) || secondX != 640 ||
+            !vm.TryGetLocalInteger(4, out var secondY) || secondY != 480)
+            throw new InvalidOperationException("Mouse buttons, cursor query, cursor set, or destination writes differ from native evidence.");
+
+        var unavailable = new Sys4Vm();
+        unavailable.InputState.IsAvailable = false;
+        unavailable.InputState.PhysicalLeftButtonDown = true;
+        var unavailableTrace = unavailable.Run(new Sys4Script(header, new[]
+        {
+            new Sys4Instruction(0x3C, 0x108, "get-mouse-buttons", new[] { new Sys4Argument(9, 0) }),
+            new Sys4Instruction(0x48, 0x109, "get-cursor-position",
+                new[] { new Sys4Argument(9, 1), new Sys4Argument(9, 2) }),
+            new Sys4Instruction(0x5C, 0x2, "exit", Array.Empty<Sys4Argument>())
+        }, 0x60));
+        if (unavailableTrace.StopReason != Sys4VmStopReason.Completed ||
+            !unavailable.TryGetLocalInteger(0, out var unavailableButtons) || unavailableButtons != 0 ||
+            !unavailable.TryGetLocalInteger(1, out var unavailableX) || unavailableX != Sys4InputState.UnavailableCoordinate ||
+            !unavailable.TryGetLocalInteger(2, out var unavailableY) || unavailableY != Sys4InputState.UnavailableCoordinate)
+            throw new InvalidOperationException("Unavailable-window input sentinel differs from native evidence.");
+
+        var swapped = new Sys4InputState
+        {
+            PhysicalLeftButtonDown = true,
+            SwapMouseButtons = true
+        };
+        if (swapped.ReadButtonMask() != 2)
+            throw new InvalidOperationException("Swapped physical-button mapping differs from SM_SWAPBUTTON behavior.");
+
+        var hostInput = new Sys4InputState();
+        hostInput.ApplyHostSnapshot(new Sys4InputSnapshot(true, true, false, false, 123, 456, 4, 8));
+        hostInput.ReadPosition(out var hostX, out var hostY);
+        if (hostInput.ReadButtonMask() != 1 || hostX != 123 || hostY != 456 ||
+            hostInput.HeldActionMask != 4 || hostInput.TriggeredActionMask != 8 ||
+            hostInput.PositionSetCount != 0)
+            throw new InvalidOperationException("Host input snapshot did not preserve deterministic input state.");
+
+        var callbackVm = new Sys4Vm();
+        callbackVm.InputState.HeldActionMask = 1u << 2;
+        callbackVm.InputState.TriggeredActionMask = 0xffffffff;
+        var callbackTrace = callbackVm.Run(new Sys4Script(header, new[]
+        {
+            new Sys4Instruction(0x3C, 0xFB, "register-input-callback", new[] { Literal(2), Literal(25) }),
+            new Sys4Instruction(0x50, 0xFF, "begin-input-dispatch", Array.Empty<Sys4Argument>()),
+            new Sys4Instruction(0x54, 0x100, "dispatch-input-callback", Array.Empty<Sys4Argument>()),
+            new Sys4Instruction(0x58, 0x55, "mov", new[] { new Sys4Argument(9, 0), Literal(1) }),
+            new Sys4Instruction(0x6C, 0x101, "flush-input", Array.Empty<Sys4Argument>()),
+            new Sys4Instruction(0x70, 0x2, "exit", Array.Empty<Sys4Argument>()),
+            new Sys4Instruction(0xA0, 0x55, "mov", new[] { new Sys4Argument(9, 1), Literal(7) }),
+            new Sys4Instruction(0xB4, 0x5, "ret", Array.Empty<Sys4Argument>())
+        }, 0xB8));
+        if (callbackTrace.StopReason != Sys4VmStopReason.Completed || callbackTrace.ExecutedInstructionCount != 8 ||
+            callbackTrace.InputCallbackRegistrationCount != 1 || callbackTrace.InputDispatchBeginCount != 1 ||
+            callbackTrace.InputCallbackDispatchCount != 1 || callbackTrace.InputFlushCount != 1 ||
+            callbackTrace.SubroutineCallCount != 1 || callbackTrace.ReturnCount != 1 ||
+            !callbackVm.TryGetLocalInteger(0, out var resumed) || resumed != 1 ||
+            !callbackVm.TryGetLocalInteger(1, out var callbackValue) || callbackValue != 7 ||
+            callbackVm.InputState.TriggeredActionMask != 0)
+            throw new InvalidOperationException("Input callback registration, dispatch, return, or flush differs from native evidence.");
+
+        var invalidCallbackTrace = new Sys4Vm().Run(new Sys4Script(header, new[]
+        {
+            new Sys4Instruction(0x3C, 0xFB, "register-input-callback", new[] { Literal(32), Literal(1) })
+        }, 0x50));
+        if (invalidCallbackTrace.StopReason != Sys4VmStopReason.InvalidOperand ||
+            invalidCallbackTrace.ExecutedInstructionCount != 0 ||
+            invalidCallbackTrace.InputCallbackRegistrationCount != 0)
+            throw new InvalidOperationException("Input callback accepted native-invalid index 32.");
+
+        var shortSleepVm = new Sys4Vm();
+        var shortSleepTrace = shortSleepVm.Run(new Sys4Script(header, new[]
+        {
+            new Sys4Instruction(0x3C, 0xC8, "sleep", new[] { Literal(9) }),
+            new Sys4Instruction(0x48, 0x2, "exit", Array.Empty<Sys4Argument>())
+        }, 0x4C));
+        if (shortSleepTrace.StopReason != Sys4VmStopReason.Waiting || shortSleepTrace.ExecutedInstructionCount != 1 ||
+            shortSleepTrace.StopOpcode != 0xC8 ||
+            shortSleepTrace.SleepRequestCount != 1 || shortSleepTrace.ShortSleepCount != 1 ||
+            shortSleepTrace.ScheduledSleepCount != 0 || shortSleepTrace.VirtualTimeMilliseconds != 9)
+            throw new InvalidOperationException("Short sleep path or cooperative VM boundary differs from native evidence.");
+
+        var scheduledSleepVm = new Sys4Vm();
+        var scheduledSleepTrace = scheduledSleepVm.Run(new Sys4Script(header, new[]
+        {
+            new Sys4Instruction(0x3C, 0xC8, "sleep", new[] { Literal(10) }),
+            new Sys4Instruction(0x48, 0x2, "exit", Array.Empty<Sys4Argument>())
+        }, 0x4C));
+        if (scheduledSleepTrace.StopReason != Sys4VmStopReason.Waiting ||
+            scheduledSleepTrace.ExecutedInstructionCount != 1 || scheduledSleepTrace.StopOpcode != 0xC8 ||
+            scheduledSleepTrace.ScheduledSleepCount != 1 || scheduledSleepTrace.VirtualTimeMilliseconds != 10)
+            throw new InvalidOperationException("Scheduled sleep did not yield VM context at native threshold.");
+
+        var timerVm = new Sys4Vm();
+        timerVm.Start(new Sys4Script(header, new[]
+        {
+            new Sys4Instruction(0x3C, 0xCC, "register-timer-callback", new[] { Literal(0), Literal(25) }),
+            new Sys4Instruction(0x50, 0xCD, "dispatch-timer-callback", Array.Empty<Sys4Argument>()),
+            new Sys4Instruction(0x54, 0xC8, "sleep", new[] { Literal(1) }),
+            new Sys4Instruction(0x60, 0xCD, "dispatch-timer-callback", Array.Empty<Sys4Argument>()),
+            new Sys4Instruction(0x64, 0x55, "mov", new[] { new Sys4Argument(9, 5), Literal(1) }),
+            new Sys4Instruction(0x78, 0xCD, "dispatch-timer-callback", Array.Empty<Sys4Argument>()),
+            new Sys4Instruction(0x7C, 0x2, "exit", Array.Empty<Sys4Argument>()),
+            new Sys4Instruction(0xA0, 0x55, "mov", new[] { new Sys4Argument(9, 6), Literal(9) }),
+            new Sys4Instruction(0xB4, 0x5, "ret", Array.Empty<Sys4Argument>())
+        }, 0xB8));
+        var timerWaitingTrace = timerVm.StepFrame();
+        var timerTrace = timerVm.StepFrame();
+        if (timerWaitingTrace.StopReason != Sys4VmStopReason.Waiting ||
+            timerWaitingTrace.TimerCallbackDispatchCount != 0 ||
+            timerTrace.StopReason != Sys4VmStopReason.Completed || timerTrace.ExecutedInstructionCount != 9 ||
+            timerTrace.TimerCallbackRegistrationCount != 1 || timerTrace.TimerCallbackDispatchCount != 1 ||
+            timerTrace.VirtualTimeMilliseconds != 1 ||
+            timerVm.TimerState.CallbackDuration != 1 || timerTrace.SubroutineCallCount != 1 ||
+            timerTrace.ReturnCount != 1 || !timerVm.TryGetLocalInteger(5, out var timerResumed) || timerResumed != 1 ||
+            !timerVm.TryGetLocalInteger(6, out var timerValue) || timerValue != 9)
+            throw new InvalidOperationException("Sleep split, zero-duration normalization, timer callback, or virtual clock differs from native evidence.");
+
+        var hitVm = new Sys4Vm();
+        hitVm.SetLocalInteger(0, -1);
+        hitVm.SetLocalInteger(1, 0);
+        hitVm.SetLocalInteger(2, 0);
+        hitVm.SetLocalInteger(3, 0);
+        hitVm.SetLocalInteger(4, 0);
+        hitVm.SetLocalInteger(10, 100);
+        hitVm.SetLocalInteger(11, 200);
+        hitVm.SetLocalInteger(12, 300);
+        hitVm.SetLocalInteger(13, 400);
+        hitVm.SetLocalInteger(20, 0);
+        hitVm.SetLocalInteger(30, 0);
+        var hitTrace = hitVm.Run(new Sys4Script(header, new[]
+        {
+            new Sys4Instruction(0x3C, 0x12E, "rectangle-hit-test", new[]
+            {
+                new Sys4Argument(9, 0), new Sys4Argument(9, 1), Literal(150), Literal(350),
+                new Sys4Argument(9, 10), new Sys4Argument(9, 20), new Sys4Argument(9, 30), Literal(1)
+            }),
+            new Sys4Instruction(0x80, 0x2, "exit", Array.Empty<Sys4Argument>())
+        }, 0x84));
+        if (hitTrace.StopReason != Sys4VmStopReason.Completed ||
+            !hitVm.TryGetLocalInteger(0, out var hitIndex) || hitIndex != 0)
+            throw new InvalidOperationException("Rectangle array hit-test differs from native inclusive bounds.");
+
+        var suppressedTimerVm = new Sys4Vm();
+        suppressedTimerVm.TimerState.WaitsSuppressed = true;
+        var suppressedTimerTrace = suppressedTimerVm.Run(new Sys4Script(header, new[]
+        {
+            new Sys4Instruction(0x3C, 0xC8, "sleep", new[] { Literal(100) }),
+            new Sys4Instruction(0x48, 0xCD, "dispatch-timer-callback", Array.Empty<Sys4Argument>()),
+            new Sys4Instruction(0x4C, 0x2, "exit", Array.Empty<Sys4Argument>())
+        }, 0x50));
+        if (suppressedTimerTrace.StopReason != Sys4VmStopReason.Completed ||
+            suppressedTimerTrace.SuppressedSleepCount != 1 || suppressedTimerTrace.SleepRequestCount != 0 ||
+            suppressedTimerTrace.TimerCallbackDispatchCount != 0 || suppressedTimerTrace.VirtualTimeMilliseconds != 0)
+            throw new InvalidOperationException("Suppressed wait or missing timer callback differs from native control path.");
+    }
+
+    private static void TestVmResume(Sys4Header header)
+    {
+        static Sys4Argument Literal(int value) => new(0, unchecked((uint)value));
+
+        var vm = new Sys4Vm();
+        var script = new Sys4Script(header, new[]
+        {
+            new Sys4Instruction(0x3C, 0x55, "mov", new[] { new Sys4Argument(9, 0), Literal(40) }),
+            new Sys4Instruction(0x50, 0x8F, "call", new[] { Literal(25) }),
+            new Sys4Instruction(0x5C, 0x50, "add",
+                new[] { new Sys4Argument(9, 1), new Sys4Argument(9, 0), Literal(1) }),
+            new Sys4Instruction(0x78, 0xC8, "sleep", new[] { Literal(1) }),
+            new Sys4Instruction(0x84, 0x2, "exit", Array.Empty<Sys4Argument>()),
+            new Sys4Instruction(0xA0, 0x55, "mov", new[] { new Sys4Argument(9, 0), Literal(41) }),
+            new Sys4Instruction(0xB4, 0xC8, "sleep", new[] { Literal(1) }),
+            new Sys4Instruction(0xC0, 0x5, "ret", Array.Empty<Sys4Argument>())
+        }, 0xC4);
+        vm.Start(script);
+        var first = vm.StepFrame(20);
+        if (first.StopReason != Sys4VmStopReason.Waiting || first.FrameCount != 1 ||
+            first.FrameExecutedInstructionCount != 4 || first.ExecutedInstructionCount != 4 ||
+            first.ResumeByteOffset != 0xC0 || first.SubroutineCallCount != 1 || first.ReturnCount != 0 ||
+            !vm.TryGetLocalInteger(0, out var firstValue) || firstValue != 41)
+            throw new InvalidOperationException("First resumable frame lost instruction pointer, local state, or call stack.");
+
+        var second = vm.StepFrame(20);
+        if (second.StopReason != Sys4VmStopReason.Waiting || second.FrameCount != 2 ||
+            second.FrameExecutedInstructionCount != 3 || second.ExecutedInstructionCount != 7 ||
+            second.ResumeByteOffset != 0x84 || second.SubroutineCallCount != 1 || second.ReturnCount != 1 ||
+            second.SleepRequestCount != 2 || second.VirtualTimeMilliseconds != 2 ||
+            !vm.TryGetLocalInteger(1, out var resumedValue) || resumedValue != 42)
+            throw new InvalidOperationException("Second resumable frame restarted script or lost stack/local/timer state.");
+    }
+
+    private static void TestVmValueOperations(Sys4Header header)
+    {
+        var instructions = new[]
+        {
+            new Sys4Instruction(0x3C, 0x55, "mov", new[]
+            {
+                new Sys4Argument(9, 0), new Sys4Argument(0, 2)
+            }),
+            new Sys4Instruction(0x50, 0x50, "add", new[]
+            {
+                new Sys4Argument(9, 1), new Sys4Argument(9, 0), new Sys4Argument(0, 3)
+            }),
+            new Sys4Instruction(0x6C, 0x2, "exit", Array.Empty<Sys4Argument>())
+        };
+        var vm = new Sys4Vm();
+        var trace = vm.Run(new Sys4Script(header, instructions, 0x70));
+        var result = 0;
+        if (trace.StopReason != Sys4VmStopReason.Completed || trace.ExecutedInstructionCount != 3 ||
+            !vm.TryGetLocalInteger(1, out result) || result != 5)
+            throw new InvalidOperationException(
+                $"Expected completed 3-step trace and local[1]=5, got {trace.StopReason}/{trace.ExecutedInstructionCount}/{result}.");
+
+        var setTbInstructions = new[]
+        {
+            new Sys4Instruction(0x3C, 0x1BB, "set-tb", new[] { new Sys4Argument(0, 0) }),
+            new Sys4Instruction(0x48, 0x1BB, "set-tb", new[] { new Sys4Argument(0, 1) }),
+            new Sys4Instruction(0x54, 0x2, "exit", Array.Empty<Sys4Argument>())
+        };
+        var setTbVm = new Sys4Vm();
+        var beforeCount = 0;
+        var afterStates = new List<uint>();
+        setTbVm.BeforeInstruction += _ => beforeCount++;
+        setTbVm.AfterInstruction += state => afterStates.Add(state.TbState);
+        var setTbTrace = setTbVm.Run(new Sys4Script(header, setTbInstructions, 0x58));
+        if (setTbTrace.StopReason != Sys4VmStopReason.Completed || setTbTrace.ExecutedInstructionCount != 3 ||
+            setTbTrace.TbState != 0 || beforeCount != 3 || afterStates.Count != 3 ||
+            afterStates[0] != 0x80000000 || afterStates[1] != 0)
+            throw new InvalidOperationException("SetTB state transition or before/after hooks differ from native evidence.");
+
+        var invalidSetTb = new[]
+        {
+            new Sys4Instruction(0x3C, 0x1BB, "set-tb", new[] { new Sys4Argument(0, 2) })
+        };
+        var invalidTrace = new Sys4Vm().Run(new Sys4Script(header, invalidSetTb, 0x48));
+        if (invalidTrace.StopReason != Sys4VmStopReason.InvalidOperand || invalidTrace.ExecutedInstructionCount != 0)
+            throw new InvalidOperationException("SetTB accepted a value outside the native 0/1 contract.");
+
+        var restoreInstructions = new[]
+        {
+            new Sys4Instruction(0x3C, 0x1A3, "restore-current-data-int",
+                new[] { new Sys4Argument(3, 0x42) }),
+            new Sys4Instruction(0x48, 0x1A3, "restore-current-data-int",
+                new[] { new Sys4Argument(3, 0x43) }),
+            new Sys4Instruction(0x54, 0x1A3, "restore-current-data-int",
+                new[] { new Sys4Argument(6, 4) }),
+            new Sys4Instruction(0x60, 0x2, "exit", Array.Empty<Sys4Argument>())
+        };
+        var restoreVm = new Sys4Vm();
+        restoreVm.SetCurrentDataInteger(0x42, 77);
+        restoreVm.SetGlobalIntegerPointer(4, 0x42);
+        var restoreTrace = restoreVm.Run(new Sys4Script(header, restoreInstructions, 0x64));
+        var restored = 0;
+        var missing = -1;
+        if (restoreTrace.StopReason != Sys4VmStopReason.Completed ||
+            restoreTrace.ExecutedInstructionCount != 4 || restoreTrace.CurrentDataRestoreCount != 3 ||
+            !restoreVm.TryGetGlobalInteger(0x42, out restored) || restored != 77 ||
+            !restoreVm.TryGetGlobalInteger(0x43, out missing) || missing != 0)
+            throw new InvalidOperationException("Current-data integer restore differs for hit, miss, or pointer target.");
+
+        var invalidRestore = new[]
+        {
+            new Sys4Instruction(0x3C, 0x1A3, "restore-current-data-int",
+                new[] { new Sys4Argument(0, 0) })
+        };
+        var invalidRestoreTrace = new Sys4Vm().Run(new Sys4Script(header, invalidRestore, 0x48));
+        if (invalidRestoreTrace.StopReason != Sys4VmStopReason.InvalidOperand ||
+            invalidRestoreTrace.ExecutedInstructionCount != 0)
+            throw new InvalidOperationException("Current-data restore accepted unsupported destination type.");
+
+        var pointerInstructions = new[]
+        {
+            new Sys4Instruction(0x3C, 0x55, "mov", new[]
+            {
+                new Sys4Argument(9, 10), new Sys4Argument(0, 2)
+            }),
+            new Sys4Instruction(0x50, 0x55, "mov", new[]
+            {
+                new Sys4Argument(9, 18), new Sys4Argument(0, 33)
+            }),
+            new Sys4Instruction(0x64, 0x61, "index-int-pointer", new[]
+            {
+                new Sys4Argument(12, 0), new Sys4Argument(3, 100), new Sys4Argument(9, 10)
+            }),
+            new Sys4Instruction(0x80, 0x55, "mov", new[]
+            {
+                new Sys4Argument(12, 0), new Sys4Argument(0, 77)
+            }),
+            new Sys4Instruction(0x94, 0x62, "reverse-index-int-pointer", new[]
+            {
+                new Sys4Argument(12, 1), new Sys4Argument(9, 20), new Sys4Argument(0, 2)
+            }),
+            new Sys4Instruction(0xB0, 0x55, "mov", new[]
+            {
+                new Sys4Argument(9, 11), new Sys4Argument(12, 1)
+            }),
+            new Sys4Instruction(0xC4, 0x63, "copy-int-pointer", new[]
+            {
+                new Sys4Argument(6, 2), new Sys4Argument(9, 20)
+            }),
+            new Sys4Instruction(0xD8, 0x55, "mov", new[]
+            {
+                new Sys4Argument(6, 2), new Sys4Argument(0, 55)
+            }),
+            new Sys4Instruction(0xEC, 0x2, "exit", Array.Empty<Sys4Argument>())
+        };
+        var pointerVm = new Sys4Vm();
+        var pointerTrace = pointerVm.Run(new Sys4Script(header, pointerInstructions, 0xF0));
+        if (pointerTrace.StopReason != Sys4VmStopReason.Completed ||
+            pointerTrace.ExecutedInstructionCount != 9 ||
+            !pointerVm.TryGetGlobalInteger(102, out var indexedGlobal) || indexedGlobal != 77 ||
+            !pointerVm.TryGetLocalInteger(11, out var reverseIndexedLocal) || reverseIndexedLocal != 33 ||
+            !pointerVm.TryGetLocalInteger(20, out var copiedPointerWrite) || copiedPointerWrite != 55)
+            throw new InvalidOperationException("Integer pointer index/copy batch differs from native contract.");
+
+        var inlineArrays = new Dictionary<uint, Sys4DataArray>
+        {
+            [0x20] = new Sys4DataArray(0x20, 0xBC, new[] { -1, 7, 0, 22 }),
+            [0x30] = new Sys4DataArray(0x30, 0xFC, Array.Empty<int>())
+        };
+        var inlineArrayInstructions = new[]
+        {
+            new Sys4Instruction(0x3C, 0x64, "copy-local-array", new[]
+            {
+                new Sys4Argument(9, 5), new Sys4Argument(0, 0x20)
+            }),
+            new Sys4Instruction(0x50, 0x64, "copy-local-array", new[]
+            {
+                new Sys4Argument(12, 2), new Sys4Argument(0, 0x20)
+            }),
+            new Sys4Instruction(0x64, 0x64, "copy-local-array", new[]
+            {
+                new Sys4Argument(3, 200), new Sys4Argument(0, 0x30)
+            }),
+            new Sys4Instruction(0x78, 0x2, "exit", Array.Empty<Sys4Argument>())
+        };
+        var inlineArrayVm = new Sys4Vm();
+        inlineArrayVm.SetLocalIntegerPointer(2, 100);
+        var inlineArrayTrace = inlineArrayVm.Run(
+            new Sys4Script(header, inlineArrayInstructions, 0x7C, inlineArrays));
+        if (inlineArrayTrace.StopReason != Sys4VmStopReason.Completed ||
+            inlineArrayTrace.ExecutedInstructionCount != 4 || inlineArrayTrace.InlineArrayCopyCount != 3 ||
+            inlineArrayTrace.InlineArrayElementCount != 8 ||
+            !inlineArrayVm.TryGetLocalInteger(5, out var localFirst) || localFirst != -1 ||
+            !inlineArrayVm.TryGetLocalInteger(8, out var localLast) || localLast != 22 ||
+            !inlineArrayVm.TryGetGlobalInteger(100, out var pointerFirst) || pointerFirst != -1 ||
+            !inlineArrayVm.TryGetGlobalInteger(103, out var pointerLast) || pointerLast != 22)
+            throw new InvalidOperationException("Inline integer-array copy differs from native logical values.");
+
+        var missingInlineArray = new[]
+        {
+            new Sys4Instruction(0x3C, 0x64, "copy-local-array", new[]
+            {
+                new Sys4Argument(9, 0), new Sys4Argument(0, 0x99)
+            })
+        };
+        var missingInlineTrace = new Sys4Vm().Run(new Sys4Script(header, missingInlineArray, 0x50));
+        if (missingInlineTrace.StopReason != Sys4VmStopReason.InvalidOperand ||
+            missingInlineTrace.ExecutedInstructionCount != 0)
+            throw new InvalidOperationException("Missing inline array was not rejected safely.");
+    }
+
+    private static void TestVmControlFlow(Sys4Header header)
+    {
+        var forwardInstructions = new[]
+        {
+            new Sys4Instruction(0x3C, 0x8C, "jmp", new[] { new Sys4Argument(0, 4) }),
+            new Sys4Instruction(0x48, 0x2, "exit", Array.Empty<Sys4Argument>()),
+            new Sys4Instruction(0x4C, 0x55, "mov", new[]
+            {
+                new Sys4Argument(9, 0), new Sys4Argument(0, 7)
+            }),
+            new Sys4Instruction(0x60, 0x2, "exit", Array.Empty<Sys4Argument>())
+        };
+        var forwardVm = new Sys4Vm();
+        var forwardTrace = forwardVm.Run(new Sys4Script(header, forwardInstructions, 0x64));
+        var result = 0;
+        if (forwardTrace.StopReason != Sys4VmStopReason.Completed ||
+            forwardTrace.ExecutedInstructionCount != 3 || forwardTrace.JumpCount != 1 ||
+            !forwardVm.TryGetLocalInteger(0, out result) || result != 7)
+            throw new InvalidOperationException("Forward jump did not skip fallthrough and reach target.");
+
+        var sentinelInstructions = new[]
+        {
+            new Sys4Instruction(0x3C, 0x8C, "jmp", new[] { new Sys4Argument(0, uint.MaxValue) }),
+            new Sys4Instruction(0x48, 0x2, "exit", Array.Empty<Sys4Argument>())
+        };
+        var sentinelTrace = new Sys4Vm().Run(new Sys4Script(header, sentinelInstructions, 0x4C));
+        if (sentinelTrace.StopReason != Sys4VmStopReason.Completed ||
+            sentinelTrace.ExecutedInstructionCount != 2 || sentinelTrace.JumpCount != 0)
+            throw new InvalidOperationException("Jump -1 sentinel did not preserve fallthrough.");
+
+        var missingInstructions = new[]
+        {
+            new Sys4Instruction(0x3C, 0x8C, "jmp", new[] { new Sys4Argument(0, 0x40) })
+        };
+        var missingTrace = new Sys4Vm().Run(new Sys4Script(header, missingInstructions, 0x48));
+        if (missingTrace.StopReason != Sys4VmStopReason.MissingInstruction ||
+            missingTrace.ExecutedInstructionCount != 1 || missingTrace.StopByteOffset != 0x13C)
+            throw new InvalidOperationException("Missing jump target was not reported safely.");
+
+        var loopInstructions = new[]
+        {
+            new Sys4Instruction(0x3C, 0x8C, "jmp", new[] { new Sys4Argument(0, 0) })
+        };
+        var loopTrace = new Sys4Vm().Run(new Sys4Script(header, loopInstructions, 0x48), 5);
+        if (loopTrace.StopReason != Sys4VmStopReason.StepLimit ||
+            loopTrace.ExecutedInstructionCount != 5 || loopTrace.JumpCount != 5 ||
+            loopTrace.StopByteOffset != 0x3C)
+            throw new InvalidOperationException("Backward jump loop did not stop at deterministic step limit.");
+
+        var trueBranchInstructions = new[]
+        {
+            new Sys4Instruction(0x3C, 0x1A3, "restore-current-data-int",
+                new[] { new Sys4Argument(3, 0x42) }),
+            new Sys4Instruction(0x48, 0xA0, "jcc", new[]
+            {
+                new Sys4Argument(12, 2), new Sys4Argument(0, 0xB),
+                new Sys4Argument(0, uint.MaxValue)
+            }),
+            new Sys4Instruction(0x64, 0x2, "exit", Array.Empty<Sys4Argument>()),
+            new Sys4Instruction(0x68, 0x2, "exit", Array.Empty<Sys4Argument>())
+        };
+        var trueBranchVm = new Sys4Vm();
+        trueBranchVm.SetCurrentDataInteger(0x42, 1);
+        trueBranchVm.SetLocalIntegerPointer(2, 0x42);
+        var trueBranchTrace = trueBranchVm.Run(new Sys4Script(header, trueBranchInstructions, 0x6C));
+        if (trueBranchTrace.StopReason != Sys4VmStopReason.Completed ||
+            trueBranchTrace.StopByteOffset != 0x68 || trueBranchTrace.ExecutedInstructionCount != 3 ||
+            trueBranchTrace.JumpCount != 1 || trueBranchTrace.ConditionalBranchCount != 1)
+            throw new InvalidOperationException("True conditional branch or pointer condition selected wrong target.");
+
+        var falseBranchInstructions = new[]
+        {
+            new Sys4Instruction(0x3C, 0xA0, "jcc", new[]
+            {
+                new Sys4Argument(0, 0), new Sys4Argument(0, uint.MaxValue),
+                new Sys4Argument(0, 8)
+            }),
+            new Sys4Instruction(0x58, 0x2, "exit", Array.Empty<Sys4Argument>()),
+            new Sys4Instruction(0x5C, 0x2, "exit", Array.Empty<Sys4Argument>())
+        };
+        var falseBranchTrace = new Sys4Vm().Run(new Sys4Script(header, falseBranchInstructions, 0x60));
+        if (falseBranchTrace.StopReason != Sys4VmStopReason.Completed ||
+            falseBranchTrace.StopByteOffset != 0x5C || falseBranchTrace.ExecutedInstructionCount != 2 ||
+            falseBranchTrace.JumpCount != 1 || falseBranchTrace.ConditionalBranchCount != 1)
+            throw new InvalidOperationException("False conditional branch selected wrong target.");
+
+        var branchSentinelInstructions = new[]
+        {
+            new Sys4Instruction(0x3C, 0xA0, "jcc", new[]
+            {
+                new Sys4Argument(0, 1), new Sys4Argument(0, uint.MaxValue),
+                new Sys4Argument(0, 8)
+            }),
+            new Sys4Instruction(0x58, 0x2, "exit", Array.Empty<Sys4Argument>())
+        };
+        var branchSentinelTrace = new Sys4Vm().Run(new Sys4Script(header, branchSentinelInstructions, 0x5C));
+        if (branchSentinelTrace.StopReason != Sys4VmStopReason.Completed ||
+            branchSentinelTrace.StopByteOffset != 0x58 || branchSentinelTrace.JumpCount != 0 ||
+            branchSentinelTrace.ConditionalBranchCount != 1)
+            throw new InvalidOperationException("Conditional -1 target did not preserve fallthrough.");
+
+        var missingBranchInstructions = new[]
+        {
+            new Sys4Instruction(0x3C, 0xA0, "jcc", new[]
+            {
+                new Sys4Argument(0, 1), new Sys4Argument(0, 0x40),
+                new Sys4Argument(0, uint.MaxValue)
+            })
+        };
+        var missingBranchTrace = new Sys4Vm().Run(new Sys4Script(header, missingBranchInstructions, 0x58));
+        if (missingBranchTrace.StopReason != Sys4VmStopReason.MissingInstruction ||
+            missingBranchTrace.ExecutedInstructionCount != 1 || missingBranchTrace.StopByteOffset != 0x13C)
+            throw new InvalidOperationException("Missing conditional target was not reported safely.");
+
+        var branchLoopInstructions = new[]
+        {
+            new Sys4Instruction(0x3C, 0xA0, "jcc", new[]
+            {
+                new Sys4Argument(0, 1), new Sys4Argument(0, 0),
+                new Sys4Argument(0, uint.MaxValue)
+            })
+        };
+        var branchLoopTrace = new Sys4Vm().Run(new Sys4Script(header, branchLoopInstructions, 0x58), 5);
+        if (branchLoopTrace.StopReason != Sys4VmStopReason.StepLimit ||
+            branchLoopTrace.ExecutedInstructionCount != 5 || branchLoopTrace.JumpCount != 5 ||
+            branchLoopTrace.ConditionalBranchCount != 5)
+            throw new InvalidOperationException("Conditional backward loop bypassed deterministic step limit.");
+
+        var callInstructions = new[]
+        {
+            new Sys4Instruction(0x3C, 0x8F, "call", new[] { new Sys4Argument(0, 9) }),
+            new Sys4Instruction(0x48, 0x55, "mov", new[]
+            {
+                new Sys4Argument(9, 0), new Sys4Argument(0, 9)
+            }),
+            new Sys4Instruction(0x5C, 0x2, "exit", Array.Empty<Sys4Argument>()),
+            new Sys4Instruction(0x60, 0x55, "mov", new[]
+            {
+                new Sys4Argument(9, 0), new Sys4Argument(0, 7)
+            }),
+            new Sys4Instruction(0x74, 0x5, "ret", Array.Empty<Sys4Argument>())
+        };
+        var callVm = new Sys4Vm();
+        var callTrace = callVm.Run(new Sys4Script(header, callInstructions, 0x78));
+        if (callTrace.StopReason != Sys4VmStopReason.Completed ||
+            callTrace.ExecutedInstructionCount != 5 || callTrace.SubroutineCallCount != 1 ||
+            callTrace.ReturnCount != 1 || callTrace.MaxCallDepth != 1 ||
+            !callVm.TryGetLocalInteger(0, out var afterReturn) || afterReturn != 9)
+            throw new InvalidOperationException("Same-script call/return did not resume at saved next instruction.");
+
+        var callSentinelInstructions = new[]
+        {
+            new Sys4Instruction(0x3C, 0x8F, "call", new[] { new Sys4Argument(0, uint.MaxValue) }),
+            new Sys4Instruction(0x48, 0x2, "exit", Array.Empty<Sys4Argument>())
+        };
+        var callSentinelTrace = new Sys4Vm().Run(new Sys4Script(header, callSentinelInstructions, 0x4C));
+        if (callSentinelTrace.StopReason != Sys4VmStopReason.Completed ||
+            callSentinelTrace.ExecutedInstructionCount != 2 || callSentinelTrace.SubroutineCallCount != 0 ||
+            callSentinelTrace.ReturnCount != 0 || callSentinelTrace.MaxCallDepth != 0)
+            throw new InvalidOperationException("Call -1 sentinel changed return stack or fallthrough.");
+
+        var emptyReturn = new[]
+        {
+            new Sys4Instruction(0x3C, 0x5, "ret", Array.Empty<Sys4Argument>())
+        };
+        var emptyReturnTrace = new Sys4Vm().Run(new Sys4Script(header, emptyReturn, 0x40));
+        if (emptyReturnTrace.StopReason != Sys4VmStopReason.InvalidOperand ||
+            emptyReturnTrace.ExecutedInstructionCount != 0)
+            throw new InvalidOperationException("Empty subroutine return stack was not rejected safely.");
+    }
+
+    private static void Blit(Texture2D texture, Color32[] sourcePixels, SpriteRegion source, Rect destination,
+        Color32[] output, int outputWidth, int outputHeight, bool alphaBlend)
+    {
+        var left = Mathf.Max(0, Mathf.FloorToInt(destination.x));
+        var right = Mathf.Min(outputWidth, Mathf.CeilToInt(destination.xMax));
+        var top = Mathf.Max(0, Mathf.FloorToInt(destination.y));
+        var bottom = Mathf.Min(outputHeight, Mathf.CeilToInt(destination.yMax));
+        for (var topY = top; topY < bottom; topY++)
+        {
+            var v = (topY + 0.5f - destination.y) / destination.height;
+            var sourceTopY = Mathf.Clamp(source.Y + Mathf.FloorToInt(v * source.Height), source.Y,
+                source.Y + source.Height - 1);
+            var sourceY = texture.height - sourceTopY - 1;
+            var outputY = outputHeight - topY - 1;
+            for (var x = left; x < right; x++)
+            {
+                var u = (x + 0.5f - destination.x) / destination.width;
+                var sourceX = Mathf.Clamp(source.X + Mathf.FloorToInt(u * source.Width), source.X,
+                    source.X + source.Width - 1);
+                var sourcePixel = sourcePixels[sourceY * texture.width + sourceX];
+                var outputIndex = outputY * outputWidth + x;
+                if (!alphaBlend || sourcePixel.a == 255)
+                {
+                    output[outputIndex] = sourcePixel;
+                }
+                else if (sourcePixel.a != 0)
+                {
+                    var destinationPixel = output[outputIndex];
+                    var alpha = sourcePixel.a;
+                    var inverse = 255 - alpha;
+                    output[outputIndex] = new Color32(
+                        (byte)((sourcePixel.r * alpha + destinationPixel.r * inverse) / 255),
+                        (byte)((sourcePixel.g * alpha + destinationPixel.g * inverse) / 255),
+                        (byte)((sourcePixel.b * alpha + destinationPixel.b * inverse) / 255),
+                        255);
+                }
+            }
+        }
+    }
+
+    private static Rect ScaleRect(Rect rect, float scale, Vector2 origin) =>
+        new(origin.x + rect.x * scale, origin.y + rect.y * scale, rect.width * scale, rect.height * scale);
+
+    private static bool HasArgument(string name) =>
+        Environment.GetCommandLineArgs().Any(argument => string.Equals(argument, name, StringComparison.OrdinalIgnoreCase));
+
+    private static string? ArgumentValue(string name)
+    {
+        var args = Environment.GetCommandLineArgs();
+        for (var i = 0; i + 1 < args.Length; i++)
+            if (string.Equals(args[i], name, StringComparison.OrdinalIgnoreCase))
+                return args[i + 1];
+        return null;
+    }
+
+    private readonly struct SpriteRegion
+    {
+        public readonly int X;
+        public readonly int Y;
+        public readonly int Width;
+        public readonly int Height;
+
+        public SpriteRegion(int x, int y, int width, int height)
+        {
+            X = x;
+            Y = y;
+            Width = width;
+            Height = height;
+        }
+    }
+
+    private readonly struct ButtonDefinition
+    {
+        public readonly string Label;
+        public readonly SpriteRegion Normal;
+        public readonly SpriteRegion Selected;
+        public readonly Rect Destination;
+
+        public ButtonDefinition(string label, SpriteRegion normal, SpriteRegion selected, Rect destination)
+        {
+            Label = label;
+            Normal = normal;
+            Selected = selected;
+            Destination = destination;
+        }
+    }
+}
+}

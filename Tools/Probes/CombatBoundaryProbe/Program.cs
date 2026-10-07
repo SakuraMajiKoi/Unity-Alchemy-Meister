@@ -1,0 +1,595 @@
+using System.Security.Cryptography;
+using System.Text.Json;
+using Kamidori.Legacy;
+using Kamidori.Runtime;
+using Kamidori.Scripting;
+using Kamidori.Vfs;
+
+try
+{
+ProbeProcessSafety.Initialize();
+if(args.Length==3&&args[2]=="--native-source-preparation312"){NativeReachedSourcePreparation.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--native-source-physical313"){NativeReachedSourcePhysicalPreparation.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--native-source-history315"){NativeReachedSourceHistory.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--native-joined-raw326"){NativeReachedSourceHistory.Run(args[0],args[1],true,true,true,true);return;}
+if(args.Length==3&&args[2]=="--native-joined-explicit-target325"){NativeReachedSourceHistory.Run(args[0],args[1],true,true,true);return;}
+if(args.Length==3&&args[2]=="--native-joined-source-text323"){NativeReachedSourceHistory.Run(args[0],args[1],true,true);return;}
+if(args.Length==3&&args[2]=="--native-source-occurrences322"){NativeReachedSourceHistory.Run(args[0],args[1],true);return;}
+if(args.Length==3&&args[2]=="--native-source-sensitivity316"){NativeInitialResourceSensitivity.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--native-startup-facts318"){NativeStartupNumericFacts.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--native-font-history319"){NativeReachedFontPreparation.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--native-text-recipes321"){NativeReachedTextRecipes.Run(args[0],args[1]);return;}
+if(args.Length==2&&args[0] is "--target-device-prepared" or "--target-device-prepared-load")
+{
+    TargetDeviceCreationTests.RunPrepared(args[1],args[0]=="--target-device-prepared-load");return;
+}
+if(args.Length==2&&args[0]=="--target-device-path")
+{
+    TargetDeviceCreationTests.Run(args[1]);return;
+}
+if(args.Length==1&&args[0]=="--probe-failure-test")
+{
+    if((ProbeProcessSafety.CurrentMode&0x8003)!=0x8003)throw new InvalidOperationException("Owned failure mode missing.");
+    Console.WriteLine("Owned error mode=0x8003");
+    throw new InvalidOperationException("Controlled owned probe failure");
+}
+var nativeMovieControls=args.Length==4&&args[2]=="--native-movie-controls";
+var queueProgress=args.Length==4&&args[2]=="--native-queue-progress";
+var queueFallback=args.Length==4&&args[2]=="--prepared-queue-fallback";
+var queueHost=args.Length==4&&args[2] is "--prepared-type0-queue-host" or "--prepared-range-queue-host" or "--prepared-frame-queue-host";
+var queueDevice=args.Length==4&&args[2]=="--target-device-after-oracle";
+var queueFade=args.Length==4&&args[2]=="--prepared-queue-fade";
+var nativeMovieWait=args.Length==4&&args[2]=="--native-movie-wait-runtime";
+var nativeViewSites=args.Length==3&&args[2]=="--native-view-sites";
+var matrixBlend=args.Length==4&&args[2]=="--native-matrix-blend";
+var matrixMath=args.Length==4&&args[2]=="--native-matrix-math";
+var windowInitialization=args.Length==3&&args[2]=="--native-window-initialization";
+var windowGeometry=args.Length==4&&args[2]=="--native-window-geometry";
+var textEllipse=args.Length==4&&args[2]=="--native-text-ellipse";
+var fontSizeTransition=args.Length==4&&args[2]=="--native-font-size-transition";
+var fontLayout=args.Length==4&&args[2]=="--native-font-layout";
+var fontRebuild=args.Length==4&&args[2]=="--native-font-rebuild";
+var decoratedGlyphCache=args.Length==4&&args[2]=="--native-decorated-glyph-cache";
+var directGlyph=args.Length==4&&args[2]=="--native-direct-glyph";
+var directTextAdvance=args.Length==4&&args[2]=="--native-direct-text-advance";
+var fontHistory=args.Length==4&&args[2]=="--native-font-history";
+var completeFontLayout=args.Length==4&&args[2]=="--native-font-complete-layout";
+var fontGlobal=args.Length==4&&args[2]=="--native-font-global";
+var fontAspect=args.Length==4&&args[2]=="--native-font-aspect";
+var fontBootstrap=args.Length==4&&args[2]=="--native-font-bootstrap";
+var fontCatalog=args.Length==4&&args[2]=="--native-font-catalog";
+var fontMetrics=args.Length==4&&args[2]=="--native-font-metrics";
+var numericText=args.Length==4&&args[2]=="--native-numeric-text";
+var nativeFont=args.Length==4&&args[2] is "--native-font-preparation" or "--native-font-gpu";
+var glyphRaster=args.Length==4&&args[2]=="--native-glyph-raster";
+var recordRaster=args.Length==4&&args[2]=="--prepared-record-raster";
+var spritePosition=args.Length==4&&args[2]=="--native-sprite-position";
+var recordRegistry=args.Length==4&&args[2]=="--native-record-registry";
+var spriteConnection=args.Length==4&&args[2]=="--prepared-sprite-connection";
+var spriteVertices=args.Length==4&&args[2]=="--native-sprite-vertices";
+var dividedSource=args.Length==4&&args[2]=="--native-divided-source";
+var spriteBatch=args.Length==4&&args[2]=="--native-sprite-batch";
+var spriteGeometry=args.Length==4&&args[2]=="--native-sprite-geometry";
+var spriteTransform=args.Length==4&&args[2]=="--native-sprite-transform";
+var spriteClip=args.Length==4&&args[2]=="--native-sprite-clip";
+var nativeAmbient=args.Length==4&&args[2]=="--native-record-ambient";
+var ambientPivot=args.Length==4&&args[2]=="--native-ambient-window-pivot";
+var windowPivot=args.Length==4&&args[2]=="--native-window-pivot";
+var nativeViewHost=args.Length==3&&args[2]=="--native-configured-view";
+var nativeViewPrefix=args.Length==3&&args[2]=="--native-view-prefix";
+var nativePrefixInventory=args.Length==3&&args[2]=="--native-prefix-inventory";
+var nativeRecordMatrices=args.Length==3&&args[2]=="--native-record-matrices";
+var nativeRotation=args.Length==3&&args[2] is "--native-rotation-math" or "--native-finite-rotation";
+var nativeRecordLocal=args.Length==4&&args[2]=="--native-record-local-output";
+if (!fontSizeTransition&&!decoratedGlyphCache&&!directGlyph&&!directTextAdvance&&!fontHistory&&!completeFontLayout&&!fontGlobal&&!fontAspect&&!fontBootstrap&&!fontCatalog&&!fontRebuild&&!fontLayout&&!textEllipse&&!fontMetrics&&!numericText&&!nativeFont&&!glyphRaster&&!recordRaster&&!spritePosition&&!recordRegistry&&!spriteConnection&&!spriteVertices&&!dividedSource&&!spriteBatch&&!spriteGeometry&&!spriteTransform&&!spriteClip&&!nativeAmbient&&!ambientPivot&&!nativeRecordLocal&&!nativeRotation&&!nativeRecordMatrices&&!windowInitialization&&!windowGeometry&&!nativeViewPrefix&&!nativePrefixInventory&&!windowPivot&&!queueDevice&&!nativeViewHost&&!matrixMath&&!matrixBlend&&!nativeViewSites&&!nativeMovieWait&&!nativeMovieControls&&!queueProgress&&!queueFallback&&!queueFade&&!queueHost&&(args.Length is < 2 or > 3 || args.Length == 3 && args[2] is not ("--advance" or "--cancel" or "--surface-scan" or "--engage" or "--compact-engage" or "--timed" or "--exchange-review" or "--exchange-fixture" or "--animation-review" or "--movie-plan" or "--animated-engage" or "--movie-catalog" or "--prepared-target-raster" or "--prepared-target-sampling")))
+    throw new ArgumentException("Usage: CombatBoundaryProbe <workspace-root> <artifact-directory> [--advance|--cancel|--surface-scan|--engage|--timed]");
+var advance = args.Length == 3;
+var cancel = args.Length == 3 && args[2] == "--cancel";
+var compactEngage = args.Length == 3 && args[2] == "--compact-engage";
+var animatedEngage = args.Length == 3 && args[2] == "--animated-engage";
+var engage = args.Length == 3 && args[2] is "--engage" or "--compact-engage" or "--animated-engage";
+var root = Path.GetFullPath(args[0]);
+var output = Path.GetFullPath(args[1]);
+if (!output.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+    throw new ArgumentException("Artifacts must stay within workspace.");
+Directory.CreateDirectory(output);
+TitleAssetResolver.WorkspaceRoot = root;
+var vfs = new LegacyGameVfs(Path.Combine(root, "Ported Game", "Original Game"),
+    Path.Combine(root, "Ported Game", "Mods"), Path.Combine(root, "Ported Game", "Remaster"));
+if(queueDevice){TargetDeviceCreationTests.RunAfterOracle(root,args[3]);return;}
+if(windowInitialization){NativeWindowInitializationTests.Run(vfs,output);NativeWindowInitializationTests.Run(vfs,output,Sys4NativeWindowPrecision.Double53);NativeWindowGeometryTests.Run(Path.Combine(root,"Tools/Artifacts/CombatC3Animated/NativeWindowPrecision219/x86"),output,Sys4NativeWindowPrecision.Double53);return;}
+if(nativePrefixInventory){NativePrefixOwnershipInventory.Run(vfs,output);return;}
+if(nativeViewPrefix){NativeConfiguredViewPrefix.Run(vfs,output);return;}
+if(nativeRecordMatrices){NativeImageRgbaTests.Run(vfs,output);NativeConfiguredViewVmTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),output);NativeRecordMatrixTests.Run(output);NativeRecordMatrixReview.Run(vfs,output);return;}
+if(nativeRotation){if(args[2]=="--native-finite-rotation")NativeFiniteRotationTests.Run(Path.Combine(root,"Tools/Artifacts/CombatC3Animated/NativeFiniteRotation244Verified/x86"),output);else NativeRotationMathTests.Run(Path.Combine(root,"Tools/Artifacts/CombatC3Animated/NativeRotationMath223NativeVerified/x86"),output);return;}
+if(nativeRecordLocal){NativeRecordColorAtlasTests.Run(args[3],output);NativeRecordMatrixTests.Run(output);return;}
+if(queueHost){try{PreparedType0QueueHostTests.Run(root,args[3],output,args[2] is "--prepared-range-queue-host" or "--prepared-frame-queue-host",args[2]=="--prepared-frame-queue-host");}
+    catch{TargetDeviceCreationTests.DescribeFailure(output);throw;}return;}
+if(nativeMovieWait){await NativeMovieWaitRuntimeTests.Run(vfs,args[3],output);return;}
+if(nativeViewHost){NativeConfiguredViewTests.Run(output);PreparedConfiguredViewTests.Run(output);PreparedWindowPivotHostTests.Run(output);NativeConfiguredViewPrefixTests.Run(vfs,Path.Combine(root,"Tools/Artifacts/CombatC3Animated/NativeConfiguredView217Native/x86"),output);NativeConfiguredViewVmTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),output);return;}
+if(nativeViewSites){NativeConfiguredViewSites.Run(vfs,output);return;}
+if(queueFade){PreparedQueueFadeTests.Run(args[3],output);return;}
+if(queueFallback){PreparedQueueFallbackTests.Run(args[3],output);return;}
+if(matrixMath){NativeMatrixMathTests.Run(args[3],output);return;}
+if(windowGeometry){NativeWindowGeometryTests.Run(args[3],output);return;}
+if(textEllipse){NativeTextEllipseTests.Run(args[3],output);return;}
+if(fontLayout){NativeFontLayoutTests.Run(args[3],output);return;}
+if(fontRebuild){NativeFontRebuildTests.Run(args[3],output);return;}
+if(decoratedGlyphCache){NativeDecoratedGlyphCacheTests.Run(args[3],output);return;}
+if(directGlyph){NativeDirectGlyphTests.Run(args[3],output);return;}
+if(directTextAdvance){NativeDirectTextAdvanceTests.Run(args[3],output);return;}
+if(fontHistory){NativeFontHistoryTests.Run(args[3],output);return;}
+if(completeFontLayout){NativeFontCompleteLayoutTests.Run(args[3],output);return;}
+if(fontGlobal){NativeFontGlobalTests.Run(args[3],output);return;}
+if(fontAspect){NativeFontAspectTests.Run(args[3],output);return;}
+if(fontBootstrap){NativeFontBootstrapTests.Run(args[3],output);return;}
+if(fontCatalog){NativeFontCatalogTests.Run(args[3],output);return;}
+if(fontMetrics){NativeFontMetricsTests.Run(args[3],output);return;}
+if(numericText){NativeNumericTextTests.Run(args[3],output);return;}
+if(nativeFont){NativeFontPreparationTests.Run(args[3],output,args[2]=="--native-font-gpu");return;}
+if(glyphRaster){NativeGlyphRasterTests.Run(args[3],output);return;}
+if(fontSizeTransition){NativeFontSizeTransitionTests.Run(args[3],output);return;}
+if(recordRaster){PreparedRecordRasterTests.Run(args[3],output);return;}
+if(spritePosition){NativeSpritePositionTests.Run(args[3],output);return;}
+if(recordRegistry){NativeRecordRegistryTests.Run(args[3],output);return;}
+if(spriteConnection){PreparedSpriteConnectionTests.Run(args[3],output);return;}
+if(spriteVertices){NativeSpriteVerticesTests.Run(args[3],output);return;}
+if(dividedSource){NativeDividedSourceTests.Run(args[3],output);return;}
+if(spriteBatch){NativeSpriteBatchTests.Run(args[3],output);NativeSpriteTransformTests.Run(args[3],output);return;}
+if(spriteGeometry){NativeSpriteGeometryTests.Run(args[3],output);return;}
+if(spriteTransform){NativeSpriteTransformTests.Run(args[3],output);return;}
+if(spriteClip){NativeSpriteClipTests.Run(args[3],output);return;}
+if(nativeAmbient){NativeRecordAmbientTests.Run(args[3],output);return;}
+if(ambientPivot){NativeAmbientWindowPivotTests.Run(args[3],output);return;}
+if(windowPivot){NativeWindowPivotTests.Run(args[3],output);return;}
+if(matrixBlend){NativeMatrixBlendTests.Run(args[3],output);return;}
+if(queueProgress){NativeQueueProgressTests.Run(args[3],output);return;}
+if(nativeMovieControls){await NativeMovieControlTransportTests.RunAsync(root,args[3],output);return;}
+if(args.Length==3&&args[2]=="--prepared-target-raster"){PreparedTargetRasterTests.Run(root,output);return;}
+if(args.Length==3&&args[2]=="--prepared-target-sampling"){PreparedTargetSamplingTests.Run(output);return;}
+InstructionIndexTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),output);
+PairKeySortTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),output);
+TextureMetadataCacheTests.Run(output,vfs.GameDataRoot);
+NativeDeadlineTimerTests.Run(output);
+NativeQueueOwnershipTests.Run(output);
+NativeHostFlagOwnerTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),output);
+HostClockJournalTests.Run(output);
+RecordedNativeWaitTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),output);
+RecordedNativeCallbackTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),output);
+CooperativeShortSleepTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),output);
+NativeInputActionCountTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),vfs,output);
+NativeInputCallbackBankTests.Run(output);
+NativeInputCallbackVmTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),output);
+NativeDeviceInputTests.Run(vfs,output);
+NativeJoystickInputTests.Run(output);
+NativeJoystickDeviceTests.Run(output);
+NativeFlaggedInputTests.Run(output);
+NativeHostCallbackVmTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),output);
+NativeInstructionRouteTests.Run(output);
+NativeBgmFadeTests.Run(output);
+NativeBgmFadeManagerTests.Run(output);
+NativeAudioJournalTests.Run(output);
+NativeBgmVmTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),output);
+NativeInputFlushTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),output);
+NativeSkipVmTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),output);
+NativeInputShadowTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),output);
+NativeOwnedWindowInputTests.Run(output);
+NativeMouseRegionTests.Run(output);
+NativeMouseVmTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),output);
+StartupConfigurationTests.Run(output);
+ContinuationClockTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),output);
+NativeGraphicsObjectTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),output);
+NativeGraphicsFiniteManagerTests.Run(output);
+NativeDeviceSceneTests.Run(output);
+NativeSurfaceTransitionQueueTests.Run(output);
+NativeSurfaceCommandVmTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),output);
+NativeType0QueueWorkerTests.Run(output);
+NativeRangeRenderPassTests.Run(output);
+NativeTargetPixelBankTests.Run(output);
+NativeTargetSnapshotTests.Run(output);
+NativeMovieManagerPendingTests.Run(output);
+NativeMovieWaitJournalTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),vfs,output);
+NativeFrameRenderGateTests.Run(output);
+NativeConfiguredViewTests.Run(output);
+PreparedConfiguredViewTests.Run(output);
+PreparedWindowPivotHostTests.Run(output);
+NativeConfiguredViewPrefixTests.Run(vfs,Path.Combine(root,"Tools/Artifacts/CombatC3Animated/NativeConfiguredView217Native/x86"),output);
+NativeWindowInitializationTests.Run(vfs,output);
+NativeWindowInitializationTests.Run(vfs,output,Sys4NativeWindowPrecision.Double53);
+NativeWindowGeometryTests.Run(Path.Combine(root,"Tools/Artifacts/CombatC3Animated/NativeWindowPrecision219/x86"),output,Sys4NativeWindowPrecision.Double53);
+NativeWindowGeometryTests.Run(Path.Combine(root,"Tools/Artifacts/CombatC3Animated/NativeWindowGeometry218Verified/x86"),output);
+NativeWindowPivotTests.Run(Path.Combine(root,"Tools/Artifacts/CombatC3Animated/NativeWindowPivot215Verified/x86"),output);
+NativeConfiguredViewVmTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),output);
+PreparedGraphicsWaitHostTests.Run(vfs,output);
+NativeStaticRangeCaptureTests.Run(Sys4ScriptParser.Parse(vfs.ReadAllBytes("BTL.BIN")),output);
+NativeRangeSourcePixels.Test(output);
+NativeTargetBlendTests.Run(root,output);
+NativeDividedTextureGeometryTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),output);
+NativeGraphicsWaitTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),output);
+NativeMovieGraphicsWaitTests.Run(output);
+await NativeMovieEffectCompletionTests.RunAsync(output);
+MovieOpcodeContractTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),output);
+MovieJournalTests.Run(vfs,output);
+MovieManagerPassTests.Run(output);
+await MovieManagerPassTests.RunAsync(output);
+ReadableReferenceAudit.Run(root,vfs,output);
+IntegerCellTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),output);
+IntegerOperandPathTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),output);
+NativeIntegerKernelTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),output);
+BattleImageReadinessTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),output);
+var readinessSession=new GameSession(vfs){InteractiveMessageWaits=true,TrackNativeInputBanks=true};
+WorkspaceSaveService.LoadQuick(readinessSession,vfs);
+var readinessVm=readinessSession.Prologue!.Vm;
+if(!readinessVm.CanPromoteNativeInputBank||readinessVm.NativeInputCallbacks==null)
+    throw new InvalidOperationException("Restored FIELD input bank shadow is not promotable.");
+var freshReadinessSession=new GameSession(vfs){InteractiveMessageWaits=true};
+var freshReadiness=freshReadinessSession.StartNewGame();
+var readinessMovieCatalog=new Sys4BattleMovieCatalog(Sys4ScriptParser.Parse(vfs.ReadAllBytes("BTANINIT.BIN")));
+File.WriteAllText(Path.Combine(output,"battle-image-readiness-current.json"),JsonSerializer.Serialize(new {
+    nativeInputBankShadow=new{promotable=readinessVm.CanPromoteNativeInputBank,slot=readinessVm.NativeInputSlot,
+        targets=Enumerable.Range(0,33).Select(action=>readinessVm.NativeInputCallbacks!.Target(0,action)).ToArray()},
+    sources=readinessSession.CurrentBattleImageSources(),
+    soundSources=readinessSession.CurrentBattleSoundSources(),
+    bgmTracks=readinessSession.CurrentBattleBgmTracks(),
+    freshNewGameMovies=readinessMovieCatalog.CurrentUnitSources(freshReadiness.Vm).Select(s=>new{s.ResourceId,s.Width,s.Height}).ToArray(),
+    restoredMovies=readinessMovieCatalog.CurrentUnitSources(readinessVm).Select(s=>new{s.ResourceId,s.Width,s.Height}).ToArray(),
+    matching=readinessVm.CaptureGlobalDataSnapshot().Integers.Where(pair=>pair.Value==14180)
+        .Select(pair=>$"0x{pair.Key:X}").ToArray()},new JsonSerializerOptions{WriteIndented=true}));
+RecordedNativeWaitTests.RunSaveGuard(readinessSession,vfs,output);
+NativeSessionSaveTests.Run(vfs,output);
+IntegerSetTests.Run(output);
+if(args.Length==3&&args[2]=="--exchange-review") { ExchangeBoundaryReview.Scan(root,vfs,output);return; }
+if(args.Length==3&&args[2]=="--exchange-fixture") { ExchangeFixtureProof.Run(root,vfs,output);return; }
+if(args.Length==3&&args[2]=="--movie-plan")
+{
+    foreach(var name in new[]{"BTANINIT.BIN","BTL.BIN","CALCDMG.BIN"})
+    {
+        var bytes=vfs.ReadAllBytes(name);var document=Sys4ScriptParser.Parse(bytes);
+        File.WriteAllLines(Path.Combine(output,name+".numeric.tsv"),document.Instructions.Select(i=>
+            $"{i.ByteOffset:X}\t{i.Opcode:X}\t"+string.Join(" ",i.Arguments.Select(a=>$"{a.Type:X}:{a.RawValue:X}"))));
+    }
+    return;
+}
+if(args.Length==3&&args[2]=="--animation-review") { BattleAnimationCatalogReview.Run(root,vfs,output);return; }
+if (args.Length == 3 && args[2] == "--timed")
+{
+    TimedCallbackContractTests.Run(root, vfs, output);
+    return;
+}
+string Hash(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes));
+var savePath = WorkspaceSaveService.QuickSavePath;
+var saveHash = Hash(File.ReadAllBytes(savePath));
+PreferenceContractTests.Run(vfs, output);
+StartupSurfaceTests.Run(vfs, output);
+var syntheticCases = AbsoluteContractTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("SELACT.BIN")));
+SurfaceOwnershipTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("DRAWCHP.BIN")), output);
+CombatMediaContractTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")), output);
+DelayedChannelContractTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")), output);
+MediaCacheContractTests.Run(output);
+
+// Structural graph uses parsed operands only; no data strings/images/audio inspected.
+var pending = new Queue<string>(new[] { "FIELD.BIN", "SELACT.BIN", "BTL.BIN" });
+// BTRTN's indexed local bank starts at local a; locals b..f contain these five
+// authored reaction script IDs. The lookup index/branch still needs route proof.
+foreach (var resource in new[] { 0x44B6, 0x44B7, 0x44B8, 0x44B9, 0x44BA })
+    pending.Enqueue(vfs.ResolveNumeric(resource).LogicalId);
+var visited = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+var manifest = new List<object>();
+var edges = new List<object>();
+var opcodes = new List<object>();
+var corpus = File.ReadLines(Path.Combine(root, "Tools", "Artifacts", "OpcodeCensus", "Corpus", "effective-sys4-scripts.csv"))
+    .Skip(1).Select(line => line.Split(',').Select(field => field.Trim('"')).ToArray()).ToArray();
+var expectedHashes = corpus.ToDictionary(fields => fields[0], fields => fields[3], StringComparer.OrdinalIgnoreCase);
+var mountedIndexes = Enumerable.Range(1, 3).ToDictionary(mount => mount, mount =>
+    Sys4IndexReader.Read(File.ReadAllBytes(Path.Combine(root, "Ported Game", "Original Game", $"APPEND{mount:D2}.AAI"))));
+string ResourceName(uint resource)
+{
+    var mount = (int)(resource >> 24);
+    return mount == 0 ? vfs.ResolveNumeric(unchecked((int)resource)).LogicalId :
+        mountedIndexes[mount].Entries[checked((int)(resource & 0xFFFFFF))].Name;
+}
+var arities = File.ReadLines(Path.Combine(root, "Tools", "Artifacts", "OpcodeCensus", "opcode-ledger.csv"))
+    .Skip(1).Where(line => !string.IsNullOrWhiteSpace(line)).Select(line => line.Split(',')).ToDictionary(fields =>
+        Convert.ToUInt32(fields[0].Trim('"')[2..], 16), fields => int.Parse(fields[3].Trim('"')));
+// Census supplies complete native operand counts. Unlike the runtime parser, this scan
+// can inventory unsupported services, and never decodes data strings or images.
+List<Sys4Instruction> Scan(byte[] bytes)
+{
+    var header = Sys4Header.Parse(bytes);
+    var end = header.Tables.Take(3).Min(table => table.ByteOffset);
+    var result = new List<Sys4Instruction>();
+    for (var offset = Sys4Header.Size; offset < end;)
+    {
+        var start = offset;
+        var opcode = BitConverter.ToUInt32(bytes, offset);
+        offset += 4;
+        if (!arities.TryGetValue(opcode, out var count)) throw new InvalidOperationException($"Census missing {opcode:X}");
+        var operands = new List<Sys4Argument>();
+        for (var index = 0; index < count; index++, offset += 8)
+        {
+            var type = BitConverter.ToUInt32(bytes, offset);
+            var raw = BitConverter.ToUInt32(bytes, offset + 4);
+            operands.Add(new Sys4Argument(type, raw));
+            if (type == 2 || (opcode == 0x64 && index == 1))
+                end = Math.Min(end, checked(Sys4Header.Size + (int)raw * 4));
+        }
+        if (offset > end) throw new InvalidOperationException("Instruction extends beyond code table.");
+        result.Add(new Sys4Instruction(start, opcode, "numeric", operands));
+    }
+    return result;
+}
+// Producer-derived callbacks, including mounted autoruns. This is structural inspection,
+// not execution or a claim that the current runtime supports mounted resource IDs.
+var callbackProducers = new List<object>();
+foreach (var fields in corpus.Where(fields => fields[0].Equals("INIT2.bin", StringComparison.OrdinalIgnoreCase) ||
+                                            fields[0].EndsWith("$AUTORUN.BIN", StringComparison.OrdinalIgnoreCase)))
+    foreach (var instruction in Scan(File.ReadAllBytes(Path.Combine(root, fields[1]))))
+        if (instruction.Opcode == 0x55 && instruction.Arguments[0].Type == 3 &&
+            instruction.Arguments[0].RawValue is >= 0x3D40C0 and < 0x3D4300 && instruction.Arguments[1].Type == 0)
+        {
+            var target = ResourceName(instruction.Arguments[1].RawValue);
+            pending.Enqueue(target);
+            callbackProducers.Add(new { script = fields[0], offset = $"0x{instruction.ByteOffset:X}",
+                cell = $"0x{instruction.Arguments[0].RawValue:X}",
+                resource = $"0x{instruction.Arguments[1].RawValue:X}", target });
+        }
+Write("callback-producers.json", callbackProducers);
+Write("surface-three-producers.json", new[] { "SYSTEM4.BIN", "TITLE.BIN", "INIT.BIN", "INIT2.BIN", "GAMESTART.BIN", "FIELD.BIN", "AIM.BIN", "SELACT.BIN" }
+    .SelectMany(name => Scan(vfs.ReadAllBytes(name)).Where(instruction =>
+        instruction.Opcode is 0x1F8 or 0x1FA && instruction.Arguments[0].RawValue == 3 ||
+        instruction.Opcode is 0x1F9 or 0x1FB && instruction.Arguments[1].RawValue == 3)
+        .Select(instruction => new { name, offset=$"0x{instruction.ByteOffset:X}", opcode=$"0x{instruction.Opcode:X}",
+            operands=instruction.Arguments.Select(argument=>new {argument.Type, raw=$"0x{argument.RawValue:X}"}) })));
+if (args.Length == 3 && args[2] == "--surface-scan") return;
+while (pending.TryDequeue(out var scriptName))
+{
+    if (!visited.Add(scriptName)) continue;
+    var selected = corpus.Single(fields => fields[0].Equals(scriptName, StringComparison.OrdinalIgnoreCase));
+    var mounted = scriptName.StartsWith('$');
+    var bytes = mounted ? File.ReadAllBytes(Path.Combine(root, selected[1])) : vfs.ReadAllBytes(scriptName);
+    if (!expectedHashes.TryGetValue(scriptName, out var expectedHash) || Hash(bytes) != expectedHash)
+        throw new InvalidOperationException($"Effective source differs from census: {scriptName}");
+    var instructions = Scan(bytes);
+    manifest.Add(new { scriptName, sourceKind = selected[2], sourcePath = selected[1],
+        mountedStructuralOnly = mounted, sha256 = Hash(bytes) });
+    foreach (var group in instructions.GroupBy(i => i.Opcode))
+        opcodes.Add(new { scriptName, opcode = $"0x{group.Key:X}", calls = group.Count() });
+    foreach (var instruction in instructions.Where(i => i.Opcode == 3))
+    {
+        var operand = instruction.Arguments.Single();
+        if (operand.Type == 0)
+        {
+            var target = ResourceName(operand.RawValue);
+            edges.Add(new { scriptName, offset = $"0x{instruction.ByteOffset:X}",
+                operandType = operand.Type, operand = $"0x{operand.RawValue:X}", target });
+            pending.Enqueue(target);
+        }
+        else edges.Add(new { scriptName, offset = $"0x{instruction.ByteOffset:X}",
+            operandType = operand.Type, operand = $"0x{operand.RawValue:X}", target = "dynamic-unresolved" });
+    }
+}
+void Write(string name, object value) => File.WriteAllText(Path.Combine(output, name),
+    JsonSerializer.Serialize(value, new JsonSerializerOptions { WriteIndented = true }));
+Write("effective-sources.json", manifest);
+Write("call-graph.json", edges);
+Write("battle-parser-gaps.json", Scan(vfs.ReadAllBytes("BTL.BIN"))
+    .Where(instruction => !Sys4StartupOpcodeCatalog.TryGet(instruction.Opcode, out _))
+    .Select(instruction => new { offset = $"0x{instruction.ByteOffset:X}", opcode = $"0x{instruction.Opcode:X}",
+        operands = instruction.Arguments.Select(argument => new { argument.Type, raw = $"0x{argument.RawValue:X}" }).ToArray() }));
+Write("opcode-coverage.json", opcodes);
+var callbackReferences = new List<object>();
+foreach (var fields in corpus)
+{
+    var bytes = File.ReadAllBytes(Path.Combine(root, fields[1]));
+    if (Hash(bytes) != fields[3]) throw new InvalidOperationException($"Corpus source changed: {fields[0]}");
+    foreach (var instruction in Scan(bytes))
+        foreach (var operand in instruction.Arguments.Select((value, index) => (value, index)))
+            if (operand.value.Type is 3 or 0x8003 && operand.value.RawValue is >= 0x3D41A0 and < 0x3D41C0)
+                callbackReferences.Add(new { script = fields[0], offset = $"0x{instruction.ByteOffset:X}",
+                    opcode = $"0x{instruction.Opcode:X}", operandIndex = operand.index,
+                    cell = $"0x{operand.value.RawValue:X}",
+                    operands = instruction.Arguments.Select(a => new { a.Type, raw = $"0x{a.RawValue:X}" }) });
+}
+Write("callback-bank-direct-references.json", callbackReferences);
+
+string? immediateReference = null;
+object Replay(bool atomic = false)
+{
+    var session = new GameSession(vfs) { InstructionLimitPerFrame = 500, InteractiveMessageWaits = true };
+    if(compactEngage)CompactBattlePreference.Configure(session,vfs,output);
+    WorkspaceSaveService.LoadQuick(session, vfs);
+    var vm = session.Prologue!.Vm;
+    var initial = session.Prologue.VmTrace;
+    var startRng = vm.RandomState;
+    var startRandomCount = vm.RandomModuloCount;
+    var absoluteCalls = 0;
+    vm.AfterInstruction += item => {
+        if (item.Instruction.Opcode != 0x191) return;
+        absoluteCalls++;
+        if (item.Instruction.ByteOffset == 0x3B48 && (!vm.TryGetLocalInteger(0x402, out var value) || value != 9))
+            throw new InvalidOperationException("Authentic forecast absolute result differs.");
+    };
+    var locations = new[] { (355,150), (455,150), (555,150), (655,150), (355,250),
+        (455,250), (555,250), (655,250), (355,350), (455,350) };
+    var transitions = new List<object>();
+    var previousScript = initial.ActiveScriptName;
+    GameTickResult result = default;
+    var endFrame = -1;
+    for (var frame = 0; frame < 1000; frame++)
+    {
+        var (x,y) = locations[frame / 100];
+        // Hold the pointer through immediate construction for comparison.
+        // A host that takes 17 display frames otherwise samples the sweep's
+        // next tile, unlike an atomic host which finishes before that sample.
+        if (frame > 0 && result.Trace.StopReason == Sys4VmStopReason.StepLimit)
+        { x = 455; y = 250; }
+        var mask = frame == 520 ? 1u << 4 : 0u;
+        var input = new Sys4InputSnapshot(true, frame is >= 520 and < 555, false, false, x, y, mask, mask);
+        result = session.Tick(input);
+        bool Boundary(string name) => name is "SELACT.BIN" or "AIM.BIN" or "BUNKI.BIN" ||
+            (name.StartsWith("SC", StringComparison.OrdinalIgnoreCase) && name.EndsWith(".BIN", StringComparison.OrdinalIgnoreCase));
+        if (atomic)
+            ImmediatePresentationWork.Drain(session, new Sys4InputSnapshot(true, false, false, false, x, y),
+                previousScript == "FIELD.BIN" || ForecastHostClock.OwnsClock(previousScript), ref result);
+        else if (previousScript == "FIELD.BIN")
+            for (var drain = 0; drain < 256 && result.Status != GameTickStatus.Terminal &&
+                 result.Trace.StopReason == Sys4VmStopReason.StepLimit && !Boundary(result.Trace.ActiveScriptName); drain++)
+                result = session.Tick(new Sys4InputSnapshot(true, false, false, false, x, y));
+        if (result.Trace.ActiveScriptName != previousScript)
+        {
+            transitions.Add(new { frame, script = result.Trace.ActiveScriptName,
+                offset = $"0x{result.Trace.StopByteOffset:X}", rngState = vm.RandomState,
+                vm.RandomModuloCount, vm.RandomPhase });
+            previousScript = result.Trace.ActiveScriptName;
+        }
+        endFrame = frame;
+        if (atomic && result.Trace.StopReason == Sys4VmStopReason.StepLimit)
+            throw new InvalidOperationException("Atomic scheduler published an instruction slice.");
+        if (result.Status == GameTickStatus.Terminal) break;
+        if (advance && absoluteCalls > 0 && result.Trace.StopReason == Sys4VmStopReason.Waiting) break;
+    }
+    if (!advance && (result.Trace.ActiveScriptName != "SELACT.BIN" || result.Trace.StopOpcode != 0x191 ||
+        result.Trace.StopByteOffset != 0x3B48 || result.Trace.StopReason != Sys4VmStopReason.UnsupportedOpcode)
+       )
+        throw new InvalidOperationException("Saved forecast boundary changed.");
+    if (advance && absoluteCalls == 0) throw new InvalidOperationException("Forecast absolute call not reached.");
+    if (advance && (absoluteCalls != 3 || result.Trace.ActiveScriptName != "SELACT.BIN" ||
+        result.Trace.StopReason != Sys4VmStopReason.Waiting || result.Trace.StopOpcode != 0xC8 ||
+        result.Trace.StopByteOffset != 0x58C || vm.RandomState != startRng || vm.RandomModuloCount != startRandomCount))
+        throw new InvalidOperationException("Reviewed C1a forecast wait or RNG changed.");
+    if (advance)
+    {
+        SurfaceOwnershipTests.RecordForecast(vm, vfs, output);
+        var snapshot = vm.CaptureGlobalDataSnapshot();
+        var comparable = JsonSerializer.Serialize(new {
+            integers = snapshot.Integers.OrderBy(p => p.Key),
+            floats = snapshot.Floats.OrderBy(p => p.Key), strings = snapshot.Strings.OrderBy(p => p.Key),
+            vm.RandomState, vm.RandomModuloCount, vm.RandomPhase, vm.LastRandomValue,
+            vm.TimerState.VirtualTimeMilliseconds, result.Trace.ExecutedInstructionCount,
+            inputs = session.RecordedInputs, layers = vm.RenderState.Layers, texts = vm.RenderState.TextDrawCommands
+        });
+        if (immediateReference == null) immediateReference = comparable;
+        else if (immediateReference != comparable)
+        {
+            File.WriteAllText(Path.Combine(output, "reference-state.json"), immediateReference);
+            File.WriteAllText(Path.Combine(output, "differing-state.json"), comparable);
+            throw new InvalidOperationException("Immediate grouping changed state, RNG, clock, render commands or input journal.");
+        }
+        if (atomic) File.WriteAllText(Path.Combine(output, "atomic-presentation.txt"),
+            $"PASS\nfirst_complete_forecast_frame={endFrame}\npublished_step_limit_frames=0\nstate_rng_clock_render_input_journal=identical\n");
+        var roundtripPath = Path.Combine(WorkspaceSaveService.SaveDirectory, $"COMBATPROBE-{Guid.NewGuid():N}.KPS");
+        try
+        {
+            WorkspaceSaveService.Save(session, vfs, roundtripPath);
+            var restored = new GameSession(vfs) { InstructionLimitPerFrame = 500, InteractiveMessageWaits = true };
+            if(compactEngage)CompactBattlePreference.Configure(restored,vfs,output);
+            WorkspaceSaveService.Load(restored, vfs, roundtripPath);
+            if (restored.Prologue!.VmTrace.ActiveScriptName != result.Trace.ActiveScriptName ||
+                restored.Prologue.VmTrace.StopByteOffset != result.Trace.StopByteOffset ||
+                restored.Prologue.Vm.RandomState != vm.RandomState ||
+                !vm.CaptureGlobalDataSnapshot().Integers.OrderBy(pair => pair.Key)
+                    .SequenceEqual(restored.Prologue.Vm.CaptureGlobalDataSnapshot().Integers.OrderBy(pair => pair.Key)))
+                throw new InvalidOperationException("Forecast save continuation diverged.");
+        }
+        finally { if (File.Exists(roundtripPath)) File.Delete(roundtripPath); }
+    }
+    if (cancel)
+    {
+        ForecastClockTests.Run(session, vfs, output);
+        return ForecastCancelTests.Run(session, vfs, output);
+    }
+    if(args.Length==3&&args[2]=="--movie-catalog")
+        return new Sys4BattleMovieCatalog(Sys4ScriptParser.Parse(vfs.ReadAllBytes("BTANINIT.BIN"))).CurrentUnitSources(vm);
+    if (engage)
+    {
+        if(animatedEngage)
+        {
+            var catalog=new Sys4BattleMovieCatalog(Sys4ScriptParser.Parse(vfs.ReadAllBytes("BTANINIT.BIN")));
+            Write("current-unit-movie-sources.json",catalog.CurrentUnitSources(vm));
+        }
+        if(animatedEngage&&Environment.GetEnvironmentVariable("KAMIDORI_PREPARED_MOVIE_PROOF")=="1")
+        {
+            var prepared=new Sys4PreparedBattleMovieRuntime(vm,vfs,
+                Path.Combine(root,"Tools/Artifacts/CombatC3Animated/Native/x86/movie_graph_probe.exe"),true);
+            try
+            {
+                prepared.PrepareCurrentUnitsAsync().GetAwaiter().GetResult();session.AttachMovieRuntime(prepared);
+                uint? clock=null;
+                void Pace(Sys4VmInstructionEvent item)
+                {
+                    var now=(uint)vm.TimerState.VirtualTimeMilliseconds;
+                    if(clock!=now){Thread.Sleep(16);clock=now;}
+                }
+                vm.BeforeInstruction+=Pace;
+                try
+                {
+                    var preparedResult=EngageBoundaryTrace.Run(session,vfs,initial.ActiveScriptId,output);
+                    Write("prepared-runtime-counts.json",new{prepared.LoadCount,prepared.RunCount,prepared.EofCount,prepared.PublishedFrameCount,session.MovieJournal.Count});
+                    return preparedResult;
+                }
+                finally{vm.BeforeInstruction-=Pace;vm.MovieRuntime=null;}
+            }
+            finally{prepared.RetireAsync().GetAwaiter().GetResult();}
+        }
+        using var movies = animatedEngage ? new AnimatedMovieResearchRuntime(vm, vfs,
+            Path.Combine(root,"Tools/Artifacts/CombatC3Animated/Native/x86/movie_graph_probe.exe"), output) : null;
+        if(movies!=null)session.AttachMovieRuntime(movies);
+        try { return EngageBoundaryTrace.Run(session, vfs, initial.ActiveScriptId, output,compactEngage); }
+        finally { vm.MovieRuntime = null; }
+    }
+    var globals = vm.CaptureGlobalDataSnapshot().Integers.OrderBy(pair => pair.Key)
+        .ToDictionary(pair => $"0x{pair.Key:X}", pair => pair.Value);
+    var locals = new SortedDictionary<string, int>();
+    var script = Sys4ScriptParser.Parse(vfs.ReadAllBytes("SELACT.BIN"));
+    foreach (var index in script.Instructions.SelectMany(i => i.Arguments)
+                 .Where(a => a.Type == 9).Select(a => a.RawValue).Distinct())
+        if (vm.TryGetLocalInteger(index, out var value)) locals[$"0x{index:X}"] = value;
+    var frontier = script.Instructions.Single(i => i.ByteOffset == 0x3B48);
+    return new { saveHash, startScript = initial.ActiveScriptName, startOffset = $"0x{initial.StopByteOffset:X}",
+        startRng, startRandomCount, absoluteCalls, endFrame, endScript = result.Trace.ActiveScriptName,
+        opcode = $"0x{result.Trace.StopOpcode:X}", offset = $"0x{result.Trace.StopByteOffset:X}",
+        stop = result.Trace.StopReason.ToString(), rngState = vm.RandomState, vm.RandomModuloCount, vm.RandomPhase,
+        vm.LastRandomValue, virtualMs = vm.TimerState.VirtualTimeMilliseconds,
+        inputCount = session.RecordedInputs.Count, transitions,
+        operands = frontier.Arguments.Select(a => new { a.Type, raw = $"0x{a.RawValue:X}" }),
+        battleCallbacks = Enumerable.Range(0, 32).Select(index => {
+            vm.TryGetGlobalInteger(0x3D41A0u + (uint)index, out var resource);
+            return new { index, resource, target = resource == 0 ? "zero/no-call" : vfs.ResolveNumeric(resource).LogicalId };
+        }), locals, globals };
+}
+var first = Replay();
+if(animatedEngage)
+{
+    Write("animated-state.json",first);
+    if(Hash(File.ReadAllBytes(savePath))!=saveHash)throw new InvalidOperationException("Save changed.");
+    Console.WriteLine("Animated research trace captured; inspect actual final ownership before acceptance.");
+    return;
+}
+var second = Replay();
+if (JsonSerializer.Serialize(first) != JsonSerializer.Serialize(second))
+    throw new InvalidOperationException("Repeated forecast state diverged.");
+if (advance) Replay(true);
+if (Hash(File.ReadAllBytes(savePath)) != saveHash) throw new InvalidOperationException("Save changed.");
+Write("forecast-state.json", first);
+File.WriteAllLines(Path.Combine(output, "result.txt"), new[] {
+    "PASS", $"synthetic_absolute_cases={syntheticCases}", "repeated_replay=identical",
+    "authored_preferences_and_existing_saves=PASS",
+    $"forecast_save_roundtrip={(advance ? "PASS" : "not-requested")}",
+    $"cancel_interactions_and_save={(cancel ? "PASS" : "not-requested")}",
+    $"engage_numeric_boundary={(engage ? "PASS" : "not-requested")}",
+    $"graph_scripts_with_known_callback={visited.Count}", $"corpus_source_hashes_verified={corpus.Length}",
+    $"save_sha256={saveHash}",
+    $"fixture_sha256={Hash(File.ReadAllBytes(Path.Combine(output, "forecast-state.json")))}" });
+Console.WriteLine(File.ReadAllText(Path.Combine(output, "result.txt")));
+
+}
+catch(Exception error)
+{
+    Console.Error.WriteLine("FAIL: "+error);
+    Environment.ExitCode=1;
+}
+
+
+
+
+

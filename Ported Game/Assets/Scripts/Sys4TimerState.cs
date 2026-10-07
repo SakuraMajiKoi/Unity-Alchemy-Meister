@@ -1,0 +1,192 @@
+#nullable enable
+using System.Runtime.CompilerServices;
+
+namespace Kamidori.Scripting
+{
+
+public sealed class Sys4TimerState
+{
+    private bool _yieldRequested;
+    internal bool HasYieldRequest => _yieldRequested;
+    private ulong _nextCallbackTimeMilliseconds;
+    internal uint NativeCallbackOrigin=>_nativeCallbackOrigin;
+    internal bool NativeClockEnabled{[MethodImpl(MethodImplOptions.AggressiveInlining)]get=>_nativeClock!=null;}
+    internal bool IsNativeClock(ISys4RecordedHostClock clock)=>ReferenceEquals(_nativeClock,clock);
+    internal void AttachNativeClock(ISys4RecordedHostClock clock)
+    {
+        ValidateNativeClockOrigin(clock);
+        _nativeClock=clock;
+        _nativeSleep??=new Sys4NativeDeadlineTimer();
+    }
+    internal void ValidateNativeClockOrigin(ISys4RecordedHostClock clock)
+    {
+        if(clock==null)throw new System.ArgumentNullException(nameof(clock));
+        ValidateNativeClockOrigin(clock.Time);
+    }
+    internal void ValidateNativeClockOrigin(ulong time)
+    {
+        if(time!=VirtualTimeMilliseconds||_yieldRequested||NativeSleepPending||NativeShortSleepPending)
+            throw new System.InvalidOperationException("Native clock activation must preserve an idle VM clock origin.");
+    }
+    private uint Observe(Sys4ClockOperation operation)
+    {
+        var now=_nativeClock!.Observe(operation);
+        VirtualTimeMilliseconds=_nativeClock.Time;
+        return now;
+    }
+    internal void BeginNativeHostPass()
+    {if(_nativeClock!=null)Observe(Sys4ClockOperation.Manager);}
+    internal uint ObserveNativeManager()=>Observe(Sys4ClockOperation.Manager);
+    internal bool PollNativeShortSleep()
+    {
+        if(!NativeShortSleepPending)return true;
+        if(!_nativeClock!.ShortSleepCompleted())return false;
+        NativeShortSleepPending=false;
+        return true;
+    }
+    internal bool PollNativeSleep()
+    {
+        if(!NativeSleepPending)return true;
+        var result=_nativeSleep!.PollCompletion(Observe(Sys4ClockOperation.WaitCompletion),
+            milliseconds=>_nativeClock!.Sleep(Sys4ClockOperation.CompletionTail,(int)milliseconds));
+        if(result<0)return false;
+        NativeSleepPending=false;
+        return true;
+    }
+    internal void RecordSuppressedSleep()=>SuppressedSleepCount++;
+
+    public bool WaitsSuppressed { get; set; }
+    public ulong VirtualTimeMilliseconds { get; private set; }
+    public int SleepRequestCount { get; private set; }
+    public int ShortSleepCount { get; private set; }
+    public int ScheduledSleepCount { get; private set; }
+    public int SuppressedSleepCount { get; private set; }
+    public int CallbackRegistrationCount { get; private set; }
+    public int CallbackDispatchCount { get; private set; }
+    public uint LastSleepDuration { get; private set; }
+    public uint CallbackDuration { get; private set; }
+    public int CallbackTargetWordOffset { get; private set; } = -1;
+    public uint NativeField55DF0 { get; private set; }
+    public uint NativeField55DF4 { get; private set; }
+    public int ClockSampleCount { get; private set; }
+    public int DirectClockReadCount { get; private set; }
+    // Keep legacy hot counters together; allocate deadline state only when the
+    // recorded policy is explicitly attached.
+    private ISys4RecordedHostClock? _nativeClock;
+    private Sys4NativeDeadlineTimer? _nativeSleep;
+    private uint _nativeCallbackOrigin;
+    internal bool NativeSleepPending {get;private set;}
+    internal bool NativeShortSleepPending {get;private set;}
+
+    public void AdvanceHostTime(uint milliseconds)
+    {
+        if(_nativeClock!=null)throw new System.InvalidOperationException("Recorded native clock cannot accept invented elapsed time.");
+        VirtualTimeMilliseconds += milliseconds;
+    }
+
+    // The embedded graphics clock is the same native 55DF0/55DF4 pair.
+    // Journal Time is rebased VM time; Observe returns the native DWORD tick.
+    internal void SampleNativeGraphicsClock(Sys4NativeGraphicsWaitState manager)
+    {
+        if(_nativeClock==null)throw new System.InvalidOperationException("Native graphics sample requires recorded clock.");
+        var now=Observe(Sys4ClockOperation.ClockSample);
+        manager.CaptureManagerClock(now);
+        NativeField55DF4=manager.PreviousClockB570;
+        NativeField55DF0=manager.ClockB56C;
+        ClockSampleCount++;
+    }
+
+    public void SampleClock()
+    {
+        if(_nativeClock!=null)Observe(Sys4ClockOperation.ClockSample);
+        NativeField55DF4 = NativeField55DF0;
+        NativeField55DF0 = unchecked((uint)VirtualTimeMilliseconds);
+        ClockSampleCount++;
+    }
+
+    public int ReadSystemClock()
+    {
+        if(_nativeClock!=null)Observe(Sys4ClockOperation.SystemClock);
+        DirectClockReadCount++;
+        return unchecked((int)VirtualTimeMilliseconds);
+    }
+
+    public void RequestSleep(int duration)
+    {
+        if (WaitsSuppressed)
+        {
+            SuppressedSleepCount++;
+            return;
+        }
+
+        var milliseconds = unchecked((uint)duration);
+        if(_nativeClock!=null&&duration<0)
+            throw new System.ArgumentOutOfRangeException(nameof(duration),"Native DWORD sleep cancellation is not implemented.");
+        LastSleepDuration = milliseconds;
+        SleepRequestCount++;
+        _yieldRequested = true;
+        if (duration < 10)
+            ShortSleepCount++;
+        else
+        {
+            ScheduledSleepCount++;
+        }
+        if(_nativeClock==null)VirtualTimeMilliseconds += milliseconds;
+        else if(duration<10)
+        {
+            _nativeClock.Sleep(Sys4ClockOperation.ShortSleep,duration);
+            NativeShortSleepPending=!_nativeClock.ShortSleepCompleted();
+        }
+        else
+        {
+            _nativeSleep!.Start(Observe(Sys4ClockOperation.SleepOrigin),duration);
+            NativeSleepPending=true;
+        }
+    }
+
+
+    public void RegisterCallback(int duration, int targetWordOffset)
+    {
+        var milliseconds = unchecked((uint)duration);
+        CallbackDuration = milliseconds == 0 ? 1u : milliseconds;
+        CallbackTargetWordOffset = targetWordOffset;
+        if(_nativeClock==null)_nextCallbackTimeMilliseconds = VirtualTimeMilliseconds + CallbackDuration;
+        else _nativeCallbackOrigin=Observe(Sys4ClockOperation.InputTimer);
+        CallbackRegistrationCount++;
+    }
+
+    internal void SetNativeCallbackTarget(int targetWordOffset)=>CallbackTargetWordOffset=targetWordOffset;
+
+    internal bool TryDispatchNativeCallback(bool skip,out int targetWordOffset)
+    {
+        var now=Observe(Sys4ClockOperation.InputTimer);
+        targetWordOffset=CallbackTargetWordOffset;
+        if(unchecked((int)CallbackDuration)>unchecked((int)(now-_nativeCallbackOrigin))&&!skip)return false;
+        // Native CD resets origin even when target is -1. It does not call
+        // completion-tail or periodic timer helpers.
+        _nativeCallbackOrigin=now;
+        if(targetWordOffset==-1)return false;
+        CallbackDispatchCount++;
+        return true;
+    }
+
+    public bool TryDispatchCallback(out int targetWordOffset)
+    {
+        targetWordOffset = CallbackTargetWordOffset;
+        if (targetWordOffset == -1 || VirtualTimeMilliseconds < _nextCallbackTimeMilliseconds)
+            return false;
+        // Native 0xCD resets the timer origin but retains the registered callback.
+        _nextCallbackTimeMilliseconds = VirtualTimeMilliseconds + CallbackDuration;
+        CallbackDispatchCount++;
+        return true;
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public bool TakeYieldRequest()
+    {
+        var requested = _yieldRequested;
+        _yieldRequested = false;
+        return requested;
+    }
+}
+}

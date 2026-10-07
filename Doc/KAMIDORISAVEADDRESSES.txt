@@ -1,0 +1,3373 @@
+SSG for SpoilerAL ver 6.1
+
+[script]
+[title]神採りアルケミーマイスター ver.2.00 Eng
+[distinction]五十音順=か
+[process]Kamidori English.EXE
+[maker]Eushully
+[creator]slash32
+[note]wordwrap
+
+-----------------------> Please see the notes section if you are new to SpoilerAl / getting crashes <------------------
+
+0.9g + Unofficial changes 2:
+
+	-Fixed batch (folter rod wasn't taken in account)
+	
+	Note: If you don't rename the game .exe, you can make this file compatible
+	by changing what is next to process at the top of the file (seems to be
+	either kamidori.exe or Kamidori English.exe)
+
+0.9g + Unofficial changes:
+
+	-Items/Accessories section filled (should be full)
+	-Items/Weapons section added (it is full)
+	-Fixed batch for weapons and items min exp setting
+	-The previous batch now set current weapon xp to 0, to remove graphical glitch
+	
+	Possible TODO list (if somebody read that and got time):
+	-replace the "found flag" lists with checkboxes along the item quantity change
+	-create an alphabetical item list (not hard,just take a REALLY HUGE time and is boring)
+	-Fix others broken/non-working batch features
+	-Fix others fixable bugs
+	-others things...
+	
+	If you use the latest english patch, you may want to rename the .exe of the game back to
+	age.exe
+	A shorter filename without spaces is less likely to cause weird bugs and crashes.
+
+Script Version 0.9g
+Changelog:
+- added Supplement Lambda, Supplement Omega
+- 8 status potions were bugged
+- Chunk Of Ice, Angel Halo were bugged
+- moved Philosopher Stone to magical stones category
+
+- added missing characters (thx Artelac)
+- purple crystal was missing
+- Uya command pointer was bugged
+- added some missing text (e.g Red Giant Skin instead of Red Giant)
+- some more translations
+- moved Silky Powder, Dried Noodles, Golden Rod to misc category
+- moved Fluffy Straw to herbs category
+- untranslated furniture items can be added more than one time
+
+- added max command, turn number and current hp/fs/sp
+
+- added batch status change (temporary for deployed units and permanently for all units). ignore the shown value for each option, it has no meaning
+
+- added reset action toggle for deployed units. you can move / attack multiple times per turn. however you can only take action as often as you have deployed units. e.g. you have 4 units deployed: you get to move or attack a max of 4 times with any unit per turn
+- added weapon level / exp for all units. like the character level option you should not set the weapon level directly, rather set the weapon exp closely to the limit for the next level. levels range from 0 to 6, 0 = worst, 6 = best.
+- Crayanne was missing from the character level selection
+- changed the freeze checkbox-text to freeze ;)
+
+- Sturdy Ivy was bugged (forgot to remove a comment)
+- Anastasia Exp was bugged
+- removed freeze option in batch mode, spoileral might use invalid values and crash/corrupt the game
+- added Hannah, Lily, Leguna, Stone Golem
+- started Weapon/Acc Level/Exp group. A lot of weapons are still missing. Unlike all the other level stuff: you can set the level directly (no need to set the exp closely to the limit for the next level). You will get the stats bonus and the item recipe on max level.
+- started Enemies/Allies Stats group. Again not yet finished. Still have not found a way to distinguish an enemy from an ally: e.g. if there is an ally it might get the pointer address which otherwise points to the 2nd enemy. To use it compare the stats value in-game with the ones in this tool. if they match you might have found the right unit. change the current hp value and see if it got changed in-game too. if not you did not find the right unit. change the value to its former value. anyway take care when using this!
+
+- added AoE charge timer (set the time you can use area attacks again)
+- added X/Y position for units. Change it before moving a character, or you might get some minor graphic glitches. The origin is the upper-left position, it has the coordinates 1,1. X points to the right screen side, Y to the bottom.
+
+- perma stats batch mode was bugged (another forgotten white space...)
+- added changeable limits for perma stats. stats were resetted on level up, when they were higher than their limit (setting a limit to 0 will remove it)
+- added artifact accessories
+- finished Weapon/Acc Level for all maid weapons
+
+- Teleport Stone was bugged
+- added all furniture items (thanks to 5il3nc3r for translating the missing items). need to group them into smaller sub categories tho...
+
+- added 1st map hack option: gain control over the whole map. after setting this, select any character and you gain full map control. however each time you move, you will still lose control over any room which is occupied by enemies and has no friendly unit in it. unchecking this option has no effect, so dont click it, kthxbye.
+
+- added Trapping Quest - Killed Monsters section. lets you set the amount of monsters you have killed (to trigger the events you still need to kill at least one greyhound after setting greyhound kills to e.g. 100)
+
+- added number of kills for each character / batch mode
+
+- finished Weapon/Acc Level/Exp group. also added a batch mode to set each item to its max level.
+
+- finished Weapon/Acc Level/Exp group. also added a batch mode to set each item to its max level.
+
+- hit status was bugged
+
+- all Retel bows exp were bugged
+- added Unit Weapon Mastery Exp Limits group. sets the needed threshold of exp for each level (e.g. to reach weapon level d you needed 3000 exp, while m needed 30000 exp. now you can all set to 1 exp and you can insta level from level e to m)
+- added Weapon/Acc Exp Limits. sets the needed kills to level a weapon / an accessory up. each item has its own batch mode to set a min limit. there is also a batch mode to set all items to a min limit.
+
+Once upon a time this script was based on the work from スレにいる皆様 / item translation by Aroduc. 
+- since then i added a lot of missing items and many new options (see changelog for more new stuff)
+- the game "encrypts" its memory. e.g. a simple memory search for changed values will not let you find your current hp
+- every "other item" is included (divine gems, treasure and of course alchemy). consumables, sales, growth and any other item are pretty much done too. anything else might still be missing...
+- i tried to find categories for the items and sorted them. this app does not like lists with 100+ entries. no fun there
+- obviously i applied the translation to the original script
+
+README ----------------------------------------> Some notes: <------------------------------------------ README
+- changing a characters status in the deployment section gets lost once you exit the map / the character levels up. benefits from items are already included in the stats
+- if you want to alter a characters status permanently use its status option in the permanent changes section. benefits from items are NOT included in these stats
+- do not use the character level option to level a character up. you will not get any bonuses for your stats if you skip some levels. instead set your exp to e.g. 99 and you get a level up after the next attack. rinse and repeat... 
+- you can freeze values if you use the checkbox above the insert / numpad thingy.
+- to level up instantly set exp to 99, freeze that value and attack / get attacked. after the attack is done you will get as many level ups as you like. do not click before you see level + 1 on the status screen or this wont work. after you have gained enough levels unfrezze the value.
+- there are two options you need to check in order to add an item. first it must be known. find the item in the "found flag" list and set it to any value except 0. 1 should do the trick. next find the item in the regular list and set the item number. you might need to enter and exit a map to force the game to check that there is a new item
+- to switch to a decimal system (instead of hexadecimal) click on the lower right button starting with "16" as a caption (it is under the Max button)
+
+- i had a look at spoileral's source code and it sucks balls. there are some funny timing issues which make spoileral crash quite nicely. tldr: let the game and spoileral run on different cpu cores exclusively. make sure that spoileral does run on a different core and you can nearly completely remove the crashes (in your taskmanager select the process register find age.exe and right click. select change affinity. only check one of the checkboxes. do the same for spoileral.exe but choose another cpu checkbox). basically spoileral starves while running on the same core as the game.
+
+[/note]
+
+[involve]AMT
+
+[group]BASE_PR01
+ [subject]Gold/_/Freeze:calc,0x1FA8E4,0x000000,0x98967F,unsigned
+ 
+ [subject]Max Command/_/Freeze:calc,0x1FA8EC,0x000000,0x98967F,unsigned
+ [subject]Turn Number/_/Freeze:calc,0x10A6C,0x000000,0x063,unsigned
+
+ [subject]Trapping Quest - Killed Monsters:dir
+	[subject]Chamyl Dragons/_/_:calc,0x3CC204,0x000000,0x03E7,unsigned
+	[subject]Greyhounds/_/_:calc,0x3CC070,0x000000,0x03E7,unsigned
+	[subject]Gutehounds/_/_:calc,0x3CC07c,0x000000,0x03E7,unsigned
+	[subject]Hellhounds/_/_:calc,0x3CC074,0x000000,0x03E7,unsigned
+	[subject]Segpents/_/_:calc,0x3CC278,0x000000,0x03E7,unsigned
+	[subject]Tainted Saerav/_/_:calc,0x3CC230,0x000000,0x03E7,unsigned
+	[subject]Trolls/_/_:calc,0x3CBCD8,0x000000,0x03E7,unsigned
+	[subject]Werewolves/_/_:calc,0x3CBC10,0x000000,0x03E7,unsigned
+	[subject]Worms/_/_:calc,0x3CC2B4,0x000000,0x03E7,unsigned
+ [back]
+
+ [subject]Unit Status:dir
+  [subject]Deployed Unit Status (not permanent, effects only current map, any ingame status change will reset this):dir
+   [subject]Batch Changes - Effects all deployed units (ignore the shown value):dir
+	[replace]_0x00,AMT->BATCH_STATUS_DEPLOYED
+   [back]
+   [subject]1st Unit:dir
+	[replace]_0x1501C0,AMT->ST_01
+	[replace]_0x151774,AMT->HP_STATUS
+	[replace]_0x14F05C,AMT->RESET_ACTIONS
+   [back]
+   [subject]2nd Unit:dir
+	[replace]_0x1501F8,AMT->ST_01
+	[replace]_0x151780,AMT->HP_STATUS
+	[replace]_0x14F060,AMT->RESET_ACTIONS
+   [back]
+   [subject]3rd Unit:dir
+	[replace]_0x150230,AMT->ST_01
+	[replace]_0x15178C,AMT->HP_STATUS
+	[replace]_0x14F064,AMT->RESET_ACTIONS
+   [back]
+   [subject]4th Unit:dir
+	[replace]_0x150268,AMT->ST_01
+	[replace]_0x151798,AMT->HP_STATUS
+	[replace]_0x14F068,AMT->RESET_ACTIONS
+   [back]
+   [subject]5th Unit:dir
+	[replace]_0x1502A0,AMT->ST_01
+	[replace]_0x1517A4,AMT->HP_STATUS
+	[replace]_0x14F06C,AMT->RESET_ACTIONS
+   [back]
+   [subject]6th Unit:dir
+	[replace]_0x1502D8,AMT->ST_01
+	[replace]_0x1517B0,AMT->HP_STATUS
+	[replace]_0x14F070,AMT->RESET_ACTIONS
+   [back]
+   [subject]7th Unit:dir
+	[replace]_0x150310,AMT->ST_01
+	[replace]_0x1517BC,AMT->HP_STATUS
+	[replace]_0x14F074,AMT->RESET_ACTIONS
+   [back]
+   [subject]8th Unit:dir
+	[replace]_0x150348,AMT->ST_01
+	[replace]_0x1517C8,AMT->HP_STATUS
+	[replace]_0x14F078,AMT->RESET_ACTIONS
+   [back]
+   [subject]9th Unit:dir
+	[replace]_0x150380,AMT->ST_01
+	[replace]_0x1517D4,AMT->HP_STATUS
+	[replace]_0x14F07C,AMT->RESET_ACTIONS
+   [back]
+  [back]
+
+  [subject]Enemy/Ally Unit Status (not yet done - use at your own risk):dir
+	[subject]1st:dir
+		[replace]_0x1503B8,AMT->ST_01
+		[replace]_0x1517E0,AMT->HP_STATUS
+	[back]
+	[subject]2nd:dir
+		[replace]_0x1503f0,AMT->ST_01
+		[replace]_0x1517EC,AMT->HP_STATUS
+	[back]
+	[subject]3rd:dir
+		[replace]_0x150428,AMT->ST_01
+		[replace]_0x1517F8,AMT->HP_STATUS
+	[back]
+	[subject]4th:dir
+		[replace]_0x150460,AMT->ST_01
+		[replace]_0x151804,AMT->HP_STATUS
+	[back]
+	[subject]5th:dir
+		[replace]_0x150498,AMT->ST_01
+		[replace]_0x151810,AMT->HP_STATUS
+	[back]
+	[subject]6th:dir
+		[replace]_0x1504D0,AMT->ST_01
+		[replace]_0x15181C,AMT->HP_STATUS
+	[back]
+	[subject]7th:dir
+		[replace]_0x150508,AMT->ST_01
+		[replace]_0x151828,AMT->HP_STATUS
+	[back]
+	[subject]8th:dir
+		[replace]_0x150540,AMT->ST_01
+		[replace]_0x151834,AMT->HP_STATUS
+	[back]
+	[subject]9th:dir
+		[replace]_0x150578,AMT->ST_01
+		[replace]_0x151840,AMT->HP_STATUS
+	[back]
+	[subject]10th:dir
+		[replace]_0x1505B0,AMT->ST_01
+		[replace]_0x15184c,AMT->HP_STATUS
+	[back]
+	[subject]11th:dir
+		[replace]_0x1505E8,AMT->ST_01
+		[replace]_0x151858,AMT->HP_STATUS
+	[back]
+	[subject]12th:dir
+		[replace]_0x150620,AMT->ST_01
+		[replace]_0x151864,AMT->HP_STATUS
+	[back]
+	[subject]13th:dir
+		[replace]_0x150658,AMT->ST_01
+		[replace]_0x151870,AMT->HP_STATUS
+	[back]
+	[subject]14th:dir
+		[replace]_0x150690,AMT->ST_01
+		[replace]_0x15187c,AMT->HP_STATUS
+	[back]
+	[subject]15th:dir
+		[replace]_0x1506C8,AMT->ST_01
+		[replace]_0x151878,AMT->HP_STATUS
+	[back]
+//	[subject]16th:dir
+//		[replace]_0x150700,AMT->ST_01
+//		[replace]_0x151874,AMT->HP_STATUS
+//	[back]
+  [back]
+
+  [subject]Character Level:dir
+    [replace]_0x190CB8,AMT->ST_02
+  [back]
+
+  [subject]Permament Status Changes:dir
+  [subject]Batch Changes - Effects all units (ignore the shown value):dir
+	[replace]_0x00,AMT->BATCH_STATUS
+   [back]
+  
+  [subject]Wil:dir
+   [subject]Exp/_/Freeze:calc,0x190E48,0,99
+   [subject]Command/_/Freeze:calc,0x195DF8,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F8688,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F8818,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F6D8,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x191C8C,AMT->ST_01p
+   [back]
+  [back]
+
+  [subject]Yuela:dir
+   [subject]Exp/_/Freeze:calc,0x190E4C,0,99
+   [subject]Command/_/Freeze:calc,0x195DFC,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F868c,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F881c,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F6Dc,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x191CC4,AMT->ST_01p
+   [back]
+  [back]
+
+  [subject]Emelita:dir
+   [subject]Exp/_/Freeze:calc,0x190E50,0,99
+   [subject]Command/_/Freeze:calc,0x195E00,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F8690,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F8820,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F6e0,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x191CFC,AMT->ST_01p
+   [back]
+  [back]
+
+  [subject]Seralwi:dir
+   [subject]Exp/_/Freeze:calc,0x190E54,0,99
+   [subject]Command/_/Freeze:calc,0x195E04,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F8694,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F8824,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F6e4,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x191D34,AMT->ST_01p
+   [back]
+  [back]  
+
+  [subject]Suina:dir
+   [subject]Exp/_/Freeze:calc,0x190E74,0,99
+   [subject]Command/_/Freeze:calc,0x195E24,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F86B4,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F8844,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F6e8,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x191EF4,AMT->ST_01p
+   [back]
+  [back]
+
+  [subject]Uya:dir
+   [subject]Exp/_/Freeze:calc,0x190E78,0,99
+   [subject]Command/_/Freeze:calc,0x195E28,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F86B8,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F8848,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F6f8,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x191F2C,AMT->ST_01p
+   [back]
+  [back]
+
+  [subject]Crayl:dir
+   [subject]Exp/_/Freeze:calc,0x190E7C,0,99
+   [subject]Command/_/Freeze:calc,0x195E2C,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F86Bc,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F884c,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F6f0,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x191F64,AMT->ST_01p
+   [back]
+  [back]
+
+  [subject]Melodiana:dir
+   [subject]Exp/_/Freeze:calc,0x190E80,0,99
+   [subject]Command/_/Freeze:calc,0x195E30,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F86c0,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F8850,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F6fc,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x191F9C,AMT->ST_01p
+   [back]
+  [back]
+
+  [subject]Sharty:dir
+   [subject]Exp/_/Freeze:calc,0x190E84,0,99
+   [subject]Command/_/Freeze:calc,0x195E34,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F86c4,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F8854,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F6f4,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x191FD4,AMT->ST_01p
+   [back]
+  [back]
+
+  [subject]Aht:dir
+   [subject]Exp/_/Freeze:calc,0x190ED4,0,99
+   [subject]Command/_/Freeze:calc,0x195E84,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F8714,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F88A4,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F6ec,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x192434,AMT->ST_01p
+   [back]
+  [back]
+  
+  [subject]Crayanne:dir
+   [subject]Exp/_/Freeze:calc,0x190E94,0,99
+   [subject]Command/_/Freeze:calc,0x195E44,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F86D4,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F8864,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F704,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x1920B4,AMT->ST_01p
+   [back]
+  [back]
+
+  [subject]Paraskevas:dir
+   [subject]Exp/_/Freeze:calc,0x190E98,0,99
+   [subject]Command/_/Freeze:calc,0x195E48,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F86D8,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F8868,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F70c,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x1920EC,AMT->ST_01p
+   [back]
+  [back]
+
+  [subject]Kohakuren:dir
+   [subject]Exp/_/Freeze:calc,0x190E9C,0,99
+   [subject]Command/_/Freeze:calc,0x195E4C,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F86Dc,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F886c,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F700,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x192124,AMT->ST_01p
+   [back]
+  [back]
+
+  [subject]Gaptahl:dir
+   [subject]Exp/_/Freeze:calc,0x190EA0,0,99
+   [subject]Command/_/Freeze:calc,0x195E50,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F86e0,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F8870,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F714,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x19215C,AMT->ST_01p
+   [back]
+  [back]
+
+  [subject]Elizasleyn:dir
+   [subject]Exp/_/Freeze:calc,0x190EA4,0,99
+   [subject]Command/_/Freeze:calc,0x195E54,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F86e4,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F8874,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F710,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x192194,AMT->ST_01p
+   [back]
+  [back]
+
+  [subject]Ragsmuena:dir
+   [subject]Exp/_/Freeze:calc,0x190EA8,0,99
+   [subject]Command/_/Freeze:calc,0x195E58,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F86e8,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F8878,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F708,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x1921CC,AMT->ST_01p
+   [back]
+  [back]
+
+  [subject]Roka Luscort:dir
+   [subject]Exp/_/Freeze:calc,0x190EE4,0,99
+   [subject]Command/_/Freeze:calc,0x195E94,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F8724,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F88B4,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F738,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x192514,AMT->ST_01p
+   [back]
+  [back]
+
+  [subject]Lyphia Irina Marshilun:dir
+   [subject]Exp/_/Freeze:calc,0x190EE8,0,99
+   [subject]Command/_/Freeze:calc,0x195E98,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F8728,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F88B8,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F73c,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x19254C,AMT->ST_01p
+   [back]
+  [back]
+
+  [subject]Evelyn:dir
+   [subject]Exp/_/Freeze:calc,0x190EEC,0,99
+   [subject]Command/_/Freeze:calc,0x195E9C,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F872c,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F88Bc,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F740,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x192584,AMT->ST_01p
+   [back]
+  [back]
+  
+  [subject]Hannah:dir
+   [subject]Exp/_/Freeze:calc,0x190EF4,0,99
+   [subject]Command/_/Freeze:calc,0x195EA4,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F8734,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F88C4,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F748,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x1925F4,AMT->ST_01p
+   [back]
+  [back]
+  
+  [subject]Lily:dir
+   [subject]Exp/_/Freeze:calc,0x190EF8,0,99
+   [subject]Command/_/Freeze:calc,0x195EA8,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F8738,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F88C8,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F718,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x19262C,AMT->ST_01p
+   [back]
+  [back]
+  
+  [subject]Leguna:dir
+   [subject]Exp/_/Freeze:calc,0x190EFC,0,99
+   [subject]Command/_/Freeze:calc,0x195EAC,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F873c,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F88Cc,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F71c,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x192664,AMT->ST_01p
+   [back]
+  [back]
+  
+  [subject]Stone Golem:dir
+   [subject]Exp/_/Freeze:calc,0x190F00,0,99
+   [subject]Command/_/Freeze:calc,0x195EB0,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F8740,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F88d0,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F720,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x19269C,AMT->ST_01p
+   [back]
+  [back]
+
+  [subject]Mylan Ploa:dir
+   [subject]Exp/_/Freeze:calc,0x190F0C,0,99
+   [subject]Command/_/Freeze:calc,0x195EBC,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F874C,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F88DC,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F744,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x192744,AMT->ST_01p
+   [back]
+  [back]
+
+  [subject]Phinilly:dir
+   [subject]Exp/_/Freeze:calc,0x190F10,0,99
+   [subject]Command/_/Freeze:calc,0x195EC0,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F8750,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F88e0,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F734,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x19277C,AMT->ST_01p
+   [back]
+  [back]
+
+  [subject]Asmodeus:dir
+   [subject]Exp/_/Freeze:calc,0x190F14,0,99
+   [subject]Command/_/Freeze:calc,0x195EC4,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F8754,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F88e4,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F74c,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x1927B4,AMT->ST_01p
+   [back]
+  [back]
+
+  [subject]Eushully:dir
+   [subject]Exp/_/Freeze:calc,0x190F34,0,99
+   [subject]Command/_/Freeze:calc,0x195EE4,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F8774,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F8904,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F724,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x192974,AMT->ST_01p
+   [back]
+  [back]
+
+  [subject]Black Eushully:dir
+   [subject]Exp/_/Freeze:calc,0x190F38,0,99
+   [subject]Command/_/Freeze:calc,0x195EE8,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F8778,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F8908,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F728,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x1929AC,AMT->ST_01p
+   [back]
+  [back]
+
+  [subject]Anastasia:dir
+   [subject]Exp/_/Freeze:calc,0x190F3C,0,99
+   [subject]Command/_/Freeze:calc,0x195EEC,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F877c,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F890c,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F72c,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x1929E4,AMT->ST_01p
+   [back]
+  [back]
+
+  [subject]Ms. Eukleia:dir
+   [subject]Exp/_/Freeze:calc,0x190F44,0,99
+   [subject]Command/_/Freeze:calc,0x195EF4,0,999
+   [subject]Weapon Mastery Lvl/_/Freeze:calc,0x1F8784,0,6,unsigned
+   [subject]Weapon Mastery Exp/_/Freeze:calc,0x1F8914,0,9999999,unsigned
+   [subject]Kills/_/Freeze:calc,0x18F730,0,999,unsigned
+   [subject]Status:dir
+    [replace]_0x192A54,AMT->ST_01p
+   [back]
+  [back]
+  [back]
+[back]
+
+ [subject]Unit Weapon Mastery Exp Limits:dir
+	[subject]Set all to min level/Enable/_:b_toggle,0x00,AMT->BATCH_WEAPON_SKILL_EXP,offset
+
+	[subject]E/_/_:calc,0xECAD84,1,50000
+	[subject]D/_/_:calc,0xECAD88,1,50000
+	[subject]C/_/_:calc,0xECAD8c,1,50000
+	[subject]B/_/_:calc,0xECAD90,1,50000
+	[subject]A/_/_:calc,0xECAD94,1,50000
+	[subject]S/_/_:calc,0xECAD98,1,50000
+ [back]
+
+ [subject]Weapon/Acc Level/Exp:dir
+	[subject]Set all to max level/Enable/_:b_toggle,0x00,AMT->BATCH_ITEM_LEVEL,offset
+	[subject]Set all to min exp limit/Enable/_:b_toggle,0x00,AMT->BATCH_WEAPON_EXP,offset
+ 
+	[subject]Pinkwing Vacuum:dir
+		[subject]Exp/_/Freeze:calc,0x202320,0,99
+		[subject]Level/_/Freeze:calc,0x204260,0,3
+
+		[replace]0xC7E7B0,AMT->WEAPON_SKILL_EXP_BASE3
+	[back]
+	[subject]Maid Vortex:dir
+		[subject]Exp/_/Freeze:calc,0x202324,0,99
+		[subject]Level/_/Freeze:calc,0x204264,0,3
+
+		[replace]0xC7E7DC,AMT->WEAPON_SKILL_EXP_BASE3
+	[back]
+	[subject]Eushully Vortex:dir
+		[subject]Exp/_/Freeze:calc,0x202328,0,99
+		[subject]Level/_/Freeze:calc,0x204268,0,3
+
+		[replace]0xC7E808,AMT->WEAPON_SKILL_EXP_BASE3
+	[back]
+	[subject]Stia Vortex:dir
+		[subject]Exp/_/Freeze:calc,0x20232c,0,99
+		[subject]Level/_/Freeze:calc,0x20426c,0,3
+
+		[replace]0xC7E834,AMT->WEAPON_SKILL_EXP_BASE3
+	[back]
+	[subject]Infini Spira:dir
+		[subject]Exp/_/Freeze:calc,0x202344,0,99
+		[subject]Level/_/Freeze:calc,0x204284,0,9
+
+		[replace]0xC7E93C,AMT->WEAPON_SKILL_EXP_BASE9
+	[back]
+
+	[subject]Iron Kettle:dir
+		[subject]Exp/_/Freeze:calc,0x202348,0,99
+		[subject]Level/_/Freeze:calc,0x204288,0,3
+
+		[replace]0xC7E968,AMT->WEAPON_SKILL_EXP_BASE3
+	[back]
+	[subject]Maid Kettle:dir
+		[subject]Exp/_/Freeze:calc,0x20234c,0,99
+		[subject]Level/_/Freeze:calc,0x20428c,0,3
+
+		[replace]0xC7E994,AMT->WEAPON_SKILL_EXP_BASE3
+	[back]
+	[subject]Eushully Kettle:dir
+		[subject]Exp/_/Freeze:calc,0x202350,0,99
+		[subject]Level/_/Freeze:calc,0x204290,0,3
+
+		[replace]0xC7E9C0,AMT->WEAPON_SKILL_EXP_BASE3
+	[back]
+	[subject]Jidden Kettle:dir
+		[subject]Exp/_/Freeze:calc,0x202354,0,99
+		[subject]Level/_/Freeze:calc,0x204294,0,3
+
+		[replace]0xC7E9EC,AMT->WEAPON_SKILL_EXP_BASE3
+	[back]
+	[subject]Infini Kettle:dir
+		[subject]Exp/_/Freeze:calc,0x20236C,0,99
+		[subject]Level/_/Freeze:calc,0x2042AC,0,9
+
+		[replace]0xC7EAF4,AMT->WEAPON_SKILL_EXP_BASE9
+	[back]
+
+	[subject]Iron Bucket:dir
+		[subject]Exp/_/Freeze:calc,0x202370,0,99
+		[subject]Level/_/Freeze:calc,0x2042B0,0,3
+
+		[replace]0xC7EB20,AMT->WEAPON_SKILL_EXP_BASE3
+	[back]
+	[subject]Maid Bucket:dir
+		[subject]Exp/_/Freeze:calc,0x202374,0,99
+		[subject]Level/_/Freeze:calc,0x2042B4,0,3
+
+		[replace]0xC7EB4C,AMT->WEAPON_SKILL_EXP_BASE3
+	[back]
+	[subject]Eushully Bucket:dir
+		[subject]Exp/_/Freeze:calc,0x202378,0,99
+		[subject]Level/_/Freeze:calc,0x2042B8,0,3
+
+		[replace]0xC7EB78,AMT->WEAPON_SKILL_EXP_BASE3
+	[back]
+	[subject]Bait Bucket:dir
+		[subject]Exp/_/Freeze:calc,0x20237c,0,99
+		[subject]Level/_/Freeze:calc,0x2042Bc,0,3
+
+		[replace]0xC7EBA4,AMT->WEAPON_SKILL_EXP_BASE3
+	[back]
+	[subject]Infini Bucket:dir
+		[subject]Exp/_/Freeze:calc,0x202394,0,99
+		[subject]Level/_/Freeze:calc,0x2042D4,0,9
+
+		[replace]0xC7ECAC,AMT->WEAPON_SKILL_EXP_BASE9
+	[back]
+
+	[subject]Iron Fan:dir
+		[subject]Exp/_/Freeze:calc,0x202398,0,99
+		[subject]Level/_/Freeze:calc,0x2042D8,0,3
+
+		[replace]0xC7ECD8,AMT->WEAPON_SKILL_EXP_BASE3
+	[back]
+	[subject]Maid Fan:dir
+		[subject]Exp/_/Freeze:calc,0x20239c,0,99
+		[subject]Level/_/Freeze:calc,0x2042Dc,0,3
+
+		[replace]0xC7ED04,AMT->WEAPON_SKILL_EXP_BASE3
+	[back]
+	[subject]Eushully Fan:dir
+		[subject]Exp/_/Freeze:calc,0x2023a0,0,99
+		[subject]Level/_/Freeze:calc,0x2042e0,0,3
+
+		[replace]0xC7ED30,AMT->WEAPON_SKILL_EXP_BASE3
+	[back]
+	[subject]Rail Fan:dir
+		[subject]Exp/_/Freeze:calc,0x2023a4,0,99
+		[subject]Level/_/Freeze:calc,0x2042e4,0,3
+
+		[replace]0xC7ED5C,AMT->WEAPON_SKILL_EXP_BASE3
+	[back]
+	[subject]Infini Fan:dir
+		[subject]Exp/_/Freeze:calc,0x2023BC,0,99
+		[subject]Level/_/Freeze:calc,0x2042FC,0,9
+
+		[replace]0xC7EE64,AMT->WEAPON_SKILL_EXP_BASE9
+	[back]
+
+	[subject]Legendary Hammer:dir
+		[subject]Exp/_/Freeze:calc,0x20172C,0,99
+		[subject]Level/_/Freeze:calc,0x20366C,0,6
+
+		[replace]0xC76434,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+	[subject]Shell Battlehammer:dir
+		[subject]Exp/_/Freeze:calc,0x201730,0,99
+		[subject]Level/_/Freeze:calc,0x203670,0,6
+
+		[replace]0xC76460,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+	[subject]The Annihilator:dir
+		[subject]Exp/_/Freeze:calc,0x201734,0,99
+		[subject]Level/_/Freeze:calc,0x203674,0,6
+
+		[replace]0xC7648c,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+
+	[subject]Eastern Moon:dir
+		[subject]Exp/_/Freeze:calc,0x201A30,0,99
+		[subject]Level/_/Freeze:calc,0x203970,0,3
+
+		[replace]0xC78560,AMT->WEAPON_SKILL_EXP_BASE3
+	[back]
+	[subject]Crescent Moon:dir
+		[subject]Exp/_/Freeze:calc,0x201A34,0,99
+		[subject]Level/_/Freeze:calc,0x203974,0,4
+
+		[replace]0xC7858C,AMT->WEAPON_SKILL_EXP_BASE4
+	[back]
+	[subject]Cutting Moon:dir
+		[subject]Exp/_/Freeze:calc,0x201A38,0,99
+		[subject]Level/_/Freeze:calc,0x203978,0,7
+
+		[replace]0xC785B8,AMT->WEAPON_SKILL_EXP_BASE7
+	[back]
+	[subject]Kitchen Knife:dir
+		[subject]Exp/_/Freeze:calc,0x201A58,0,99
+		[subject]Level/_/Freeze:calc,0x203998,0,6
+
+		[replace]0xC78718,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+	[subject]B.N.H. Knife:dir
+		[subject]Exp/_/Freeze:calc,0x201A5C,0,99
+		[subject]Level/_/Freeze:calc,0x20399c,0,6
+
+		[replace]0xC78744,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+
+	[subject]Bell Staff:dir
+		[subject]Exp/_/Freeze:calc,0x201890,0,99
+		[subject]Level/_/Freeze:calc,0x2037D0,0,3
+
+		[replace]0xC77380,AMT->WEAPON_SKILL_EXP_BASE3
+	[back]
+	[subject]Mages Bell Staff:dir
+		[subject]Exp/_/Freeze:calc,0x201894,0,99
+		[subject]Level/_/Freeze:calc,0x2037D4,0,4
+
+		[replace]0xC773ac,AMT->WEAPON_SKILL_EXP_BASE4
+	[back]
+	[subject]Promise Staff:dir
+		[subject]Exp/_/Freeze:calc,0x201898,0,99
+		[subject]Level/_/Freeze:calc,0x2037D8,0,5
+
+		[replace]0xC773D8,AMT->WEAPON_SKILL_EXP_BASE5
+	[back]
+	[subject]Queens Staff:dir
+		[subject]Exp/_/Freeze:calc,0x20189c,0,99
+		[subject]Level/_/Freeze:calc,0x2037Dc,0,6
+
+		[replace]0xC77404,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+	[subject]Zilterry Staff:dir
+		[subject]Exp/_/Freeze:calc,0x2018D8,0,99
+		[subject]Level/_/Freeze:calc,0x203818,0,6
+
+		[replace]0xC77698,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+	[subject]Seraphic Staff:dir
+		[subject]Exp/_/Freeze:calc,0x2018DC,0,99
+		[subject]Level/_/Freeze:calc,0x20381c,0,6
+
+		[replace]0xC776C4,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+	[subject]Age Rod:dir
+		[subject]Exp/_/Freeze:calc,0x2018e0,0,99
+		[subject]Level/_/Freeze:calc,0x203820,0,6
+
+		[replace]0xC776F0,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+	[subject]Folter Rod:dir
+		[subject]Exp/_/Freeze:calc,0x2018C4,0,99
+		[subject]Level/_/Freeze:calc,0x203804,0,6
+
+		[replace]0xC775BC,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+
+	[subject]Archer Retel:dir
+		[subject]Exp/_/Freeze:calc,0x201BCC,0,99
+		[subject]Level/_/Freeze:calc,0x203B0C,0,3
+
+		[replace]0xC79714,AMT->WEAPON_SKILL_EXP_BASE3
+	[back]
+	[subject]Alsel Retel:dir
+		[subject]Exp/_/Freeze:calc,0x201BD0,0,99
+		[subject]Level/_/Freeze:calc,0x203B10,0,4
+
+		[replace]0xC79740,AMT->WEAPON_SKILL_EXP_BASE4
+	[back]
+	[subject]Tortel Retel:dir
+		[subject]Exp/_/Freeze:calc,0x201BD4,0,99
+		[subject]Level/_/Freeze:calc,0x203B14,0,5
+
+		[replace]0xC7976C,AMT->WEAPON_SKILL_EXP_BASE5
+	[back]
+	[subject]Kinolas Retel:dir
+		[subject]Exp/_/Freeze:calc,0x201BD8,0,99
+		[subject]Level/_/Freeze:calc,0x203B18,0,6
+
+		[replace]0xC79798,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+	[subject]Sylph Parfaite:dir
+		[subject]Exp/_/Freeze:calc,0x201BFC,0,99
+		[subject]Level/_/Freeze:calc,0x203B3C,0,6
+
+		[replace]0xC79924,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+	[subject]Sisters Love:dir
+		[subject]Exp/_/Freeze:calc,0x201c00,0,99
+		[subject]Level/_/Freeze:calc,0x203B40,0,6
+
+		[replace]0xC79950,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+	[subject]Brothers Love:dir
+		[subject]Exp/_/Freeze:calc,0x201c04,0,99
+		[subject]Level/_/Freeze:calc,0x203B44,0,6
+
+		[replace]0xC7997C,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+	[subject]Devils Blue Sky:dir
+		[subject]Exp/_/Freeze:calc,0x201c08,0,99
+		[subject]Level/_/Freeze:calc,0x203B48,0,6
+
+		[replace]0xC799A8,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+
+	[subject]Crystal Ball:dir
+		[subject]Exp/_/Freeze:calc,0x201D28,0,99
+		[subject]Level/_/Freeze:calc,0x203C68,0,6
+
+		[replace]0xC7A608,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+
+	[subject]Brass Knuckles:dir
+		[subject]Exp/_/Freeze:calc,0x2022C0,0,99
+		[subject]Level/_/Freeze:calc,0x204200,0,6
+
+		[replace]0xC7E390,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+
+	[subject]Diamond Fist:dir
+		[subject]Exp/_/Freeze:calc,0x2022AC,0,99
+		[subject]Level/_/Freeze:calc,0x2041EC,0,6
+
+		[replace]0xC7E2B4,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+	[subject]Drill Gloves:dir
+		[subject]Exp/_/Freeze:calc,0x201EFC,0,99
+		[subject]Level/_/Freeze:calc,0x203E3C,0,6
+
+		[replace]0xC7BA24,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+	[subject]Demon Lord Gloves:dir
+		[subject]Exp/_/Freeze:calc,0x201ECC,0,99
+		[subject]Level/_/Freeze:calc,0x203E0C,0,6
+
+		[replace]0xC7B814,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+	[subject]Genesis Gloves:dir
+		[subject]Exp/_/Freeze:calc,0x201EEC,0,99
+		[subject]Level/_/Freeze:calc,0x203E2C,0,6
+
+		[replace]0xC7B974,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+
+	[subject]Gaptahl Fangs:dir
+		[subject]Exp/_/Freeze:calc,0x201F74,0,99
+		[subject]Level/_/Freeze:calc,0x203EB4,0,6
+
+		[replace]0xC7BF4C,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+	[subject]Saerav Fangs:dir
+		[subject]Exp/_/Freeze:calc,0x201F78,0,99
+		[subject]Level/_/Freeze:calc,0x203EB8,0,6
+
+		[replace]0xC7BF78,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+
+	[subject]Stasia Lance:dir
+		[subject]Exp/_/Freeze:calc,0x202120,0,99
+		[subject]Level/_/Freeze:calc,0x204060,0,6
+
+		[replace]0xC7D1B0,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+	[subject]Spirit Lance:dir
+		[subject]Exp/_/Freeze:calc,0x202124,0,99
+		[subject]Level/_/Freeze:calc,0x204064,0,6
+
+		[replace]0xC7D1DC,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+	[subject]Marsterria Lance:dir
+		[subject]Exp/_/Freeze:calc,0x202128,0,99
+		[subject]Level/_/Freeze:calc,0x204068,0,6
+
+		[replace]0xC7D208,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+
+	[subject]Conflagration Pipe:dir
+		[subject]Exp/_/Freeze:calc,0x201DF0,0,99
+		[subject]Level/_/Freeze:calc,0x203D30,0,6
+
+		[replace]0xC7AEA0,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+
+	[subject]Burial Scythe:dir
+		[subject]Exp/_/Freeze:calc,0x2021D4,0,99
+		[subject]Level/_/Freeze:calc,0x204114,0,6
+
+		[replace]0xC7D96C,AMT->WEAPON_SKILL_EXP_BASE6
+	[back]
+
+	[subject]Soldier Ring:dir
+		[subject]Exp/_/Freeze:calc,0x2023E8,0,99
+		[subject]Level/_/Freeze:calc,0x204328,0,1
+
+		[subject]1st Exp Limit/_/_:calc,0xC7F048,1,99
+	[back]
+	[subject]Gladiator Ring:dir
+		[subject]Exp/_/Freeze:calc,0x2023EC,0,99
+		[subject]Level/_/Freeze:calc,0x20432c,0,1
+
+		[subject]1st Exp Limit/_/_:calc,0xC7F074,1,99
+	[back]
+	[subject]Iron Wall Ring:dir
+		[subject]Exp/_/Freeze:calc,0x2023f0,0,99
+		[subject]Level/_/Freeze:calc,0x204330,0,1
+
+		[subject]1st Exp Limit/_/_:calc,0xC7F0a0,1,99
+	[back]
+	[subject]Fortress Ring:dir
+		[subject]Exp/_/Freeze:calc,0x2023f4,0,99
+		[subject]Level/_/Freeze:calc,0x204334,0,1
+
+		[subject]1st Exp Limit/_/_:calc,0xC7F0CC,1,99
+	[back]
+	[subject]Tower Necklace:dir
+		[subject]Exp/_/Freeze:calc,0x2023f8,0,99
+		[subject]Level/_/Freeze:calc,0x204338,0,1
+
+		[subject]1st Exp Limit/_/_:calc,0xC7F0F8,1,99
+	[back]
+	[subject]Heaven Necklace:dir
+		[subject]Exp/_/Freeze:calc,0x2023fc,0,99
+		[subject]Level/_/Freeze:calc,0x20433C,0,1
+
+		[subject]1st Exp Limit/_/_:calc,0xC7F124,1,99
+	[back]
+	[subject]Shield Ring:dir
+		[subject]Exp/_/Freeze:calc,0x202400,0,99
+		[subject]Level/_/Freeze:calc,0x204340,0,1
+
+		[subject]1st Exp Limit/_/_:calc,0xC7F150,1,99
+	[back]
+	[subject]Barrier Ring:dir
+		[subject]Exp/_/Freeze:calc,0x202404,0,99
+		[subject]Level/_/Freeze:calc,0x204344,0,1
+
+		[subject]1st Exp Limit/_/_:calc,0xC7F17C,1,99
+	[back]
+ [back]
+
+ [subject]Items:dir
+ 
+ 	[subject]Consumption, Growth, Sales, Other:dir
+  		[subject]found flag:dir
+    			[replace]0x1FEB58,AMT->LIST_ITEM1
+    		[back]
+    		[replace]0x1FACD8,AMT->LIST_ITEM1
+   	[back]
+   	
+  	[subject]Furniture:dir
+   		[subject]found flag:dir
+			[replace]0x1FEC70,AMT->LIST_ITEM2
+			[replace]0x1FF0D0,AMT->ITEM_LIST_TRANS_FURN
+			[replace]0x1FED88,AMT->ITEM_LIST_FURN3
+		[back]
+		[replace]0x1FADF0,AMT->LIST_ITEM2
+		[replace]0x1FB250,AMT->ITEM_LIST_TRANS_FURN
+		[replace]0x1FAF08,AMT->ITEM_LIST_FURN3
+   	[back]
+   
+   	[subject]Material:dir
+   	
+   		[subject]Divine Gems:dir
+    			[subject]found flag:dir
+     				[replace]0x1FEBF8,AMT->ITEM_LIST_A01
+    			[back]
+    			[replace]0x1FAD78,AMT->ITEM_LIST_A01
+   		[back]
+   		
+   		[subject]Treasure:dir
+    			[subject]found flag:dir
+     				[replace]0x1FF160,AMT->ITEM_LIST_A02
+    			[back]
+    			[replace]0x1FB2E0,AMT->ITEM_LIST_A02
+   		[back]
+   		
+   		[subject]Mineral based:dir
+   		
+    			[subject]Stones:dir
+     				[subject]found flag:dir
+      					[replace]0x1FF0D0,AMT->ITEM_LIST_A03
+     				[back]
+     				[replace]0x1FB250,AMT->ITEM_LIST_A03
+    			[back]
+    			
+    			[subject]Clay:dir
+     				[subject]present flag:dir
+      					[replace]0x1FF0E0,AMT->ITEM_LIST_A04
+     				[back]
+     				[replace]0x1FB260,AMT->ITEM_LIST_A04
+    			[back]
+    			
+    			[subject]Mud, Soil, Sand:dir
+     				[subject]present flag:dir
+      					[replace]0x1FF100,AMT->ITEM_LIST_A06
+     				[back]
+     				[replace]0x1FB280,AMT->ITEM_LIST_A06
+    			[back]
+    			
+    			[subject]Ore, Magic Stones, Steel:dir
+     				[subject]Found flag:dir
+      					[replace]0x1FF5F8,AMT->ITEM_LIST_A07
+     				[back]
+     				[replace]0x1FB778,AMT->ITEM_LIST_A07
+    			[back]
+   		[back]
+   		
+   		[subject]Organic:dir
+   		
+    			[subject]Timber:dir
+     				[subject]Found flag:dir
+      					[replace]0x1FF0F0,AMT->ITEM_LIST_A05
+     				[back]
+				[replace]0x1FB270,AMT->ITEM_LIST_A05
+			[back]
+    		
+			[subject]Herbs, Grass, Plants:dir
+				[subject]Found flag:dir
+					[replace]0x1FF124,AMT->ITEM_LIST_A08
+				[back]
+				[replace]0x1FB2A4,AMT->ITEM_LIST_A08
+			[back]
+    		
+			[subject]Mushroom, Apples, Pumpkin:dir
+				[subject]found flag:dir
+					[replace]0x1FF670,AMT->ITEM_LIST_A09
+				[back]
+				[replace]0x1FB7F0,AMT->ITEM_LIST_A09
+			[back]
+    		
+			[subject]Bones:dir
+				[subject]found flag:dir
+					[replace]0x1FF528,AMT->ITEM_LIST_BONES
+				[back]
+				[replace]0x1FB6A8,AMT->ITEM_LIST_BONES
+			[back]
+    		
+			[subject]Blood:dir
+				[subject]found flag:dir
+					[replace]0x1FF0D0,AMT->ITEM_LIST_BLOOD
+				[back]
+				[replace]0x1FB250,AMT->ITEM_LIST_BLOOD
+			[back]
+
+			[subject]Fur, Skin, Shell, Fin:dir
+				[subject]found flag:dir
+					[replace]0x1FF0D0,AMT->ITEM_LIST_FUR_SKIN_SHELL_FIN
+				[back]
+				[replace]0x1FB250,AMT->ITEM_LIST_FUR_SKIN_SHELL_FIN
+			[back]
+	    	
+			[subject]Feather, Wing:dir
+				[subject]found flag:dir
+		      			[replace]0x1FF0D0,AMT->ITEM_LIST_FEATHER_WING
+		     		[back]
+		     		[replace]0x1FB250,AMT->ITEM_LIST_FEATHER_WING
+		    	[back]
+		    
+			[subject]Claw, Fang:dir
+				[subject]found flag:dir
+					[replace]0x1FF0D0,AMT->ITEM_LIST_CLAW_FANG
+				[back]
+				[replace]0x1FB250,AMT->ITEM_LIST_CLAW_FANG
+			[back]
+	    
+			[subject]Horn, Eye, Stinger, Hair, Tail:dir
+				[subject]found flag:dir
+					[replace]0x1FF0D0,AMT->ITEM_LIST_HORN_EYE_STINGER_HAIR_TAIL
+				[back]
+				[replace]0x1FB250,AMT->ITEM_LIST_HORN_EYE_STINGER_HAIR_TAIL
+			[back]
+
+			[subject]Essence:dir
+				[subject]found flag:dir
+					[replace]0x1FF0D0,AMT->ITEM_LIST_ESSENCE
+				[back]
+				[replace]0x1FB250,AMT->ITEM_LIST_ESSENCE
+			[back] 
+	    	
+   		[back]
+   	
+   		[subject]String, Thread:dir
+    			[subject]found flag:dir
+     				[replace]0x1FF6C0,AMT->ITEM_LIST_A10
+    			[back]
+    			[replace]0x1FB840,AMT->ITEM_LIST_A10
+   		[back]  
+   		
+   		[subject]Liquids:dir
+    			[subject]found flag:dir
+     				[replace]0x1FF0D0,AMT->ITEM_LIST_LIQUID
+    			[back]
+    			[replace]0x1FB250,AMT->ITEM_LIST_LIQUID
+   		[back] 
+   		
+	   	[subject]Fragments, Crystal, Beads:dir
+	    		[subject]found flag:dir
+	     			[replace]0x1FF528,AMT->ITEM_LIST_FRAGMENTS_CRYSTAL_BEADS
+	    		[back]
+	    		[replace]0x1FB6A8,AMT->ITEM_LIST_FRAGMENTS_CRYSTAL_BEADS
+	   	[back]
+	   
+	   	[subject]Misc:dir
+	    		[subject]found flag:dir
+	     			[replace]0x1FF528,AMT->ITEM_LIST_MISC
+	    		[back]
+	    		[replace]0x1FB6A8,AMT->ITEM_LIST_MISC
+	   	[back]
+	   	
+ 	[back]
+ 	
+ 	[subject]Accessories:dir
+		[subject]found flag:dir
+			[replace]0x200550,AMT->ITEM_LIST_ARTIFACTS
+		[back]
+		[replace]0x1FC6D0,AMT->ITEM_LIST_ARTIFACTS
+ 	[back]
+ 	
+	[subject]Weapons:dir
+	
+		[subject]Hammers, Axes:dir
+			[subject]found flag:dir
+				[replace]0x1FF75C,AMT->ITEM_LIST_WEAPONS_01
+			[back]
+			[replace]0x1FB8DC,AMT->ITEM_LIST_WEAPONS_01
+		[back]
+		
+		[subject]Swords, Knives:dir
+			[subject]found flag:dir
+				[replace]0x1FFA7C,AMT->ITEM_LIST_WEAPONS_03
+			[back]
+			[replace]0x1FBBFC,AMT->ITEM_LIST_WEAPONS_03
+		[back]
+		
+		[subject]Staffs, Rods:dir
+			[subject]found flag:dir
+				[replace]0x1FF8EC,AMT->ITEM_LIST_WEAPONS_02
+			[back]
+			[replace]0x1FBA6C,AMT->ITEM_LIST_WEAPONS_02
+		[back]
+		
+		[subject]Bows:dir
+			[subject]found flag:dir
+				[replace]0x1FFC0C,AMT->ITEM_LIST_WEAPONS_04
+			[back]
+			[replace]0x1FBD8C,AMT->ITEM_LIST_WEAPONS_04
+		[back]
+		
+		[subject]Crystals:dir
+			[subject]found flag:dir
+				[replace]0x1FFD9C,AMT->ITEM_LIST_WEAPONS_05
+			[back]
+			[replace]0x1FBF1C,AMT->ITEM_LIST_WEAPONS_05
+		[back]
+		
+		[subject]Claws, Knuckles, Fists:dir
+			[subject]found flag:dir
+				[replace]0x200318,AMT->ITEM_LIST_WEAPONS_11
+			[back]
+			[replace]0x1FC498,AMT->ITEM_LIST_WEAPONS_11
+		[back]
+		
+		[subject]Gloves:dir
+			[subject]found flag:dir
+				[replace]0x1FFF2C,AMT->ITEM_LIST_WEAPONS_07
+			[back]
+			[replace]0x1FC0AC,AMT->ITEM_LIST_WEAPONS_07
+		[back]
+		
+		[subject]Fangs:dir
+			[subject]found flag:dir
+				[replace]0x1FFFF8,AMT->ITEM_LIST_WEAPONS_08
+			[back]
+			[replace]0x1FC178,AMT->ITEM_LIST_WEAPONS_08
+		[back]
+		
+		[subject]Spears:dir
+			[subject]found flag:dir
+				[replace]0x200184,AMT->ITEM_LIST_WEAPONS_09
+			[back]
+			[replace]0x1FC304,AMT->ITEM_LIST_WEAPONS_09
+		[back]
+		
+		[subject]Pipes:dir
+			[subject]found flag:dir
+				[replace]0x1FFE64,AMT->ITEM_LIST_WEAPONS_06
+			[back]
+			[replace]0x1FBFE4,AMT->ITEM_LIST_WEAPONS_06
+		[back]
+		
+		[subject]Scythes:dir
+			[subject]found flag:dir
+				[replace]0x20024C,AMT->ITEM_LIST_WEAPONS_10
+			[back]
+			[replace]0x1FC3CC,AMT->ITEM_LIST_WEAPONS_10
+		[back]
+		
+		[subject]Vacuums,Kettles,Buckets,Fans:dir
+			[subject]found flag:dir
+				[replace]0x20047C,AMT->ITEM_LIST_WEAPONS_EUSHULLY
+			[back]
+			[replace]0x1FC5FC,AMT->ITEM_LIST_WEAPONS_EUSHULLY
+		[back]
+		
+	[back]
+ [root]
+[/group]
+
+[group]ST_01
+     [subject]Hit/_/Freeze:calc,0x00,0,999
+     [subject]Evade/_/Freeze:calc,0x04,0,999
+     [subject]Strength/_/Freeze:calc,0x08,0,999
+     [subject]Constitution/_/Freeze:calc,0x0C,0,999
+     [subject]Intelligence/_/Freeze:calc,0x10,0,999
+     [subject]Resitance/_/Freeze:calc,0x14,0,999
+     [subject]Speed/_/Freeze:calc,0x18,0,999
+     [subject]Luck/_/Freeze:calc,0x1C,0,999
+     [subject]Move/_/Freeze:calc,0x20,0,999
+     [subject]Service/_/Freeze:calc,0x24,0,999
+     [subject]Max HP/_/Freeze:calc,0x28,0,500
+     [subject]Max SP/_/Freeze:calc,0x2C,0,500
+     [subject]Max FS/_/Freeze:calc,0x30,0,500
+     [subject]CP/_/Freeze:calc,0x34,0,999
+[/group]
+
+[group]ST_01p
+	[subject]Hit/_/Freeze:calc,0x00,0,999
+	[subject]Hit (Lvl Up Limit)/_/Freeze:calc,0x15E0,0,999
+	[subject]Evade/_/Freeze:calc,0x04,0,999
+	[subject]Evade (Lvl Up Limit)/_/Freeze:calc,0x15E4,0,999
+	[subject]Strength/_/Freeze:calc,0x08,0,999
+	[subject]Strength (Lvl Up Limit)/_/Freeze:calc,0x15E8,0,999
+	[subject]Constitution/_/Freeze:calc,0x0C,0,999
+	[subject]Constitution (Lvl Up Limit)/_/Freeze:calc,0x15Ec,0,999
+	[subject]Intelligence/_/Freeze:calc,0x10,0,999
+	[subject]Intelligence (Lvl Up Limit)/_/Freeze:calc,0x15f0,0,999
+	[subject]Resitance/_/Freeze:calc,0x14,0,999
+	[subject]Resitance (Lvl Up Limit)/_/Freeze:calc,0x15f4,0,999
+	[subject]Speed/_/Freeze:calc,0x18,0,999
+	[subject]Speed (Lvl Up Limit)/_/Freeze:calc,0x15f8,0,999
+	[subject]Luck/_/Freeze:calc,0x1C,0,999
+	[subject]Luck (Lvl Up Limit)/_/Freeze:calc,0x15fc,0,999
+	[subject]Move/_/Freeze:calc,0x20,0,999
+	[subject]Move (Lvl Up Limit)/_/Freeze:calc,0x1600,0,999
+	[subject]Service/_/Freeze:calc,0x24,0,999
+	[subject]Service (Lvl Up Limit)/_/Freeze:calc,0x1604,0,999
+	[subject]Max HP/_/Freeze:calc,0x28,0,500
+	[subject]Max HP (Lvl Up Limit)/_/Freeze:calc,0x1608,0,500
+	[subject]Max SP/_/Freeze:calc,0x2C,0,500
+	[subject]Max SP (Lvl Up Limit)/_/Freeze:calc,0x160c,0,500
+	[subject]Max FS/_/Freeze:calc,0x30,0,500
+	[subject]Max FS (Lvl Up Limit)/_/Freeze:calc,0x1610,0,500
+	[subject]CP/_/Freeze:calc,0x34,0,999
+	[subject]CP (Lvl Up Limit)/_/Freeze:calc,0x1604,0,999
+[/group]
+
+[group]ST_01b
+	 [subject]Hit/_/_:b_calc,0x00
+	 [subject]Evade/_/_:b_calc,0x04
+	 [subject]Strength/_/_:b_calc,0x08
+	 [subject]Constitution/_/_:b_calc,0x0C
+	 [subject]Intelligence/_/_:b_calc,0x10
+	 [subject]Resitance/_/_:b_calc,0x14
+	 [subject]Speed/_/_:b_calc,0x18
+	 [subject]Luck/_/_:b_calc,0x1C
+	 [subject]Move/_/_:b_calc,0x20
+	 [subject]Service/_/_:b_calc,0x24
+	 [subject]Max HP/_/_:b_calc,0x28
+	 [subject]Max SP/_/_:b_calc,0x2C
+	 [subject]Max FS/_/_:b_calc,0x30
+	 [subject]CP/_/_:b_calc,0x34
+[/group]
+
+[group]ST_01bp
+	[subject]Hit/_/Freeze:calc,0x00
+	[subject]Hit (Lvl Up Limit)/_/Freeze:calc,0x15E0
+	[subject]Evade/_/Freeze:calc,0x04
+	[subject]Evade (Lvl Up Limit)/_/Freeze:calc,0x15E4
+	[subject]Strength/_/Freeze:calc,0x08
+	[subject]Strength (Lvl Up Limit)/_/Freeze:calc,0x15E8
+	[subject]Constitution/_/Freeze:calc,0x0C
+	[subject]Constitution (Lvl Up Limit)/_/Freeze:calc,0x15Ec
+	[subject]Intelligence/_/Freeze:calc,0x10
+	[subject]Intelligence (Lvl Up Limit)/_/Freeze:calc,0x15f0
+	[subject]Resitance/_/Freeze:calc,0x14
+	[subject]Resitance (Lvl Up Limit)/_/Freeze:calc,0x15f4
+	[subject]Speed/_/Freeze:calc,0x18
+	[subject]Speed (Lvl Up Limit)/_/Freeze:calc,0x15f8
+	[subject]Luck/_/Freeze:calc,0x1C
+	[subject]Luck (Lvl Up Limit)/_/Freeze:calc,0x15fc
+	[subject]Move/_/Freeze:calc,0x20
+	[subject]Move (Lvl Up Limit)/_/Freeze:calc,0x1600
+	[subject]Service/_/Freeze:calc,0x24
+	[subject]Service (Lvl Up Limit)/_/Freeze:calc,0x1604
+	[subject]Max HP/_/Freeze:calc,0x28,0,500
+	[subject]Max HP (Lvl Up Limit)/_/Freeze:calc,0x1608
+	[subject]Max SP/_/Freeze:calc,0x2C,0,500
+	[subject]Max SP (Lvl Up Limit)/_/Freeze:calc,0x160c
+	[subject]Max FS/_/Freeze:calc,0x30,0,500
+	[subject]Max FS (Lvl Up Limit)/_/Freeze:calc,0x1610
+	[subject]CP/_/Freeze:calc,0x34
+	[subject]CP (Lvl Up Limit)/_/Freeze:calc,0x1604
+[/group]
+
+[group]BATCH_ITEM_LEVEL
+0x204260,0x204270-$4 0x03=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x204284,$4 0x09=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x204288,0x204298-$4 0x03=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x2042AC,$4 0x09=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x2042B0,0x2042c0-$4 0x03=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x2042D4,$4 0x09=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x2042D8,0x2042e8-$4 0x03=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x2042FC,$4 0x09=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x20366C,0x203678-$4 0x06=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x203970,$4 0x03=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x203974,$4 0x04=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x203978,$4 0x07=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x203998,0x2039a0-$4 0x06=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x2037D0,$4 0x03=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x2037D4,$4 0x04=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x2037D8,$4 0x05=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x2037Dc,$4 0x06=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x203818,0x203824-$4 0x06=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x203804,$4 0x06=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x203B0C,$4 0x03=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x203B10,$4 0x04=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x203B14,$4 0x05=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x203B18,$4 0x06=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x203B3C,0x203B4c-$4 0x06=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x203C68,$4 0x06=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x204200,$4 0x06=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x2041EC,$4 0x06=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x203E3C,$4 0x06=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x203E0C,$4 0x06=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x203E2C,$4 0x06=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x203EB4,0x203EBc-$4 0x06=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x204060,0x20406c-$4 0x06=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x203D30,$4 0x06=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x204114,$4 0x06=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x204328,0x204348-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+[/group]
+
+[group]BATCH_WEAPON_SKILL_EXP
+0xECAD84,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x0bb8=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xECAD88,$4 0x02=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x1770=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xECAD8c,$4 0x03=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x2710=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xECAD90,$4 0x04=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x3a98=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xECAD94,$4 0x05=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x5208=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xECAD98,$4 0x06=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x7530=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+[/group]
+
+[group]WEAPON_SKILL_EXP_BASE3
+[subject]Set to min exp limit/Enable/_:b_toggle,0x00,AMT->BATCH_WEAPON_SKILL_EXP3,offset
+[subject]Exp Limits:dir
+	[replace]0x00,AMT->WEAPON_SKILL_EXP3
+[back]
+[/group]
+
+[group]WEAPON_SKILL_EXP_BASE4
+[subject]Set to min exp limit/Enable/_:b_toggle,0x00,AMT->BATCH_WEAPON_SKILL_EXP4,offset
+[subject]Exp Limits:dir
+	[replace]0x00,AMT->WEAPON_SKILL_EXP4
+[back]
+[/group]
+
+[group]WEAPON_SKILL_EXP_BASE5
+[subject]Set to min exp limit/Enable/_:b_toggle,0x00,AMT->BATCH_WEAPON_SKILL_EXP5,offset
+[subject]Exp Limits:dir
+	[replace]0x00,AMT->WEAPON_SKILL_EXP5
+[back]
+[/group]
+
+[group]WEAPON_SKILL_EXP_BASE6
+[subject]Set to min exp limit/Enable/_:b_toggle,0x00,AMT->BATCH_WEAPON_SKILL_EXP6,offset
+[subject]Exp Limits:dir
+	[replace]0x00,AMT->WEAPON_SKILL_EXP6
+[back]
+[/group]
+
+[group]WEAPON_SKILL_EXP_BASE7
+[subject]Set to min exp limit/Enable/_:b_toggle,0x00,AMT->BATCH_WEAPON_SKILL_EXP7,offset
+[subject]Exp Limits:dir
+	[replace]0x00,AMT->WEAPON_SKILL_EXP7
+[back]
+[/group]
+
+[group]WEAPON_SKILL_EXP_BASE9
+[subject]Set to min exp limit/Enable/_:b_toggle,0x00,AMT->BATCH_WEAPON_SKILL_EXP9,offset
+[subject]Exp Limits:dir
+	[replace]0x00,AMT->WEAPON_SKILL_EXP9
+[back]
+[/group]
+
+[group]WEAPON_SKILL_EXP3
+[subject]1st Exp Limit/_/_:calc,0x00,1,99
+[subject]2nd Exp Limit/_/_:calc,0x04,1,99
+[subject]3rd Exp Limit/_/_:calc,0x08,1,99
+[/group]
+
+[group]WEAPON_SKILL_EXP4
+[replace]0x00,AMT->WEAPON_SKILL_EXP3
+[subject]4th Exp Limit/_/_:calc,0x0c,1,99
+[/group]
+
+[group]WEAPON_SKILL_EXP5
+[replace]0x00,AMT->WEAPON_SKILL_EXP4
+[subject]5th Exp Limit/_/_:calc,0x10,1,99
+[/group]
+
+[group]WEAPON_SKILL_EXP6
+[replace]0x00,AMT->WEAPON_SKILL_EXP5
+[subject]6th Exp Limit/_/_:calc,0x14,1,99
+[/group]
+
+[group]WEAPON_SKILL_EXP7
+[replace]0x00,AMT->WEAPON_SKILL_EXP6
+[subject]7th Exp Limit/_/_:calc,0x18,1,99
+[/group]
+
+[group]WEAPON_SKILL_EXP9
+[replace]0x00,AMT->WEAPON_SKILL_EXP7
+[subject]8th Exp Limit/_/_:calc,0x1c,1,99
+[subject]9th Exp Limit/_/_:calc,0x20,1,99
+[/group]
+
+[group]BATCH_WEAPON_SKILL_EXP3
+0x00,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x06=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x04,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x0c=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x08,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x0f=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+[/group]
+
+[group]BATCH_WEAPON_SKILL_EXP4
+0x00,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x06=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x04,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x0c=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x08,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x0f=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x0c,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x12=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+[/group]
+
+[group]BATCH_WEAPON_SKILL_EXP5
+0x00,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x06=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x04,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x0c=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x08,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x0f=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x0c,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x12=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x10,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x15=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+[/group]
+
+[group]BATCH_WEAPON_SKILL_EXP6
+0x00,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x06=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x04,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x0c=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x08,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x0f=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x0c,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x12=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x10,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x15=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x14,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x18=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+[/group]
+
+[group]BATCH_WEAPON_SKILL_EXP7
+0x00,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x06=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x04,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x0c=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x08,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x0f=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x0c,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x12=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x10,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x15=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x14,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x18=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x18,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x18=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+[/group]
+
+[group]BATCH_WEAPON_SKILL_EXP9
+0x00,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x06=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x04,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x0c=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x08,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x0f=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x0c,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x12=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x10,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x15=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x14,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x18=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x18,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x18=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x1c,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x18=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0x20,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$,$4 0x18=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+[/group]
+
+[group]BATCH_WEAPON_EXP
+
+//Legendary Hammer
+0x20172C,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC76434,0xC76448-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Shell Battlehammer
+0x201730,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC76460,0xC76474-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//The Annihilator
+0x201734,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7648c,0xC764a0-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Bell Staff
+0x201890,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC77380,0xC7738c-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Mages Bell Staff
+0x201894,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC773ac,0xC773b8-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Promise Staff
+0x201898,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC773D8,0xC773E8-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Queens Staff
+0x20189c,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC77404,0xC77418-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Folter Rod
+0x2018C4,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC775BC,0xC775D0-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Seraphic Staff
+0x2018DC,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC776C4,0xC776D8-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Age Rod
+0x2018e0,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC776F0,0xC77704-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Zilterry Staff
+0x2018D8,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC77698,0xC776AC-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Crescent Moon
+0x201A34,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7858C,0xC78598-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Cutting Moon
+0x201A38,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC785B8,0xC785D0-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Eastern Moon
+0x201A30,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC78560,0xC7856C-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//B.N.H. Knife
+0x201A5C,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC78744,0xC78758-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Kitchen Knife
+0x201A58,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC78718,0xC7872C-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Alsel Retel
+0x201BD0,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC79740,0xC7974C-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Tortel Retel
+0x201BD4,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7976C,0xC7977C-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Kinolas Retel
+0x201BD8,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC79798,0xC797AC-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Archer Retel
+0x201BCC,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC79714,0xC7971C-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Sisters Love
+0x201c00,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC79950,0xC79964-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Brothers Love
+0x201c04,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7997C,0xC79990-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Devils Blue Sky
+0x201c08,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC799A8,0xC799BC-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Sylph Parfaite
+0x201BFC,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC79924,0xC79938-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Crystal Ball
+0x201D28,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7A608,0xC7A61C-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Conflagration Pipe
+0x201DF0,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7AEA0,0xC7AEB4-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Demon Lord Gloves
+0x201ECC,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7B814,0xC7B828-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Genesis Gloves
+0x201EEC,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7B974,0xC7B988-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Drill Gloves
+0x201EFC,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7BA24,0xC7BA38-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Gaptahl Fangs
+0x201F74,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7BF4C,0xC7BF60-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Saerav Fangs
+0x201F78,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7BF78,0xC7BF8C-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Spirit Lance
+0x202124,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7D1DC,0xC7D1F0-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Marsterria Lance
+0x202128,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7D208,0xC7D21C-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Stasia Lance
+0x202120,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7D1B0,0xC7D1C4-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Burial Scythe
+0x2021D4,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7D96C,0xC7D980-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Diamond Fist
+0x2022AC,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7E2B4,0xC7E2C8-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Brass Knuckles
+0x2022C0,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7E390,0xC7E3A4-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Maid Vortex
+0x202324,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7E7DC,0xC7E7E4-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Eushully Vortex
+0x202328,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7E808,0xC7E810-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Stia Vortex
+0x20232C,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7E834,0xC7E83C-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Pinkwing Vacuum
+0x202320,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7E7B0,0xC7E7B8-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Infini Spira
+0x202344,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7E93C,0xC7E95C-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Iron Kettle
+0x202348,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7E968,0xC7E970-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Maid Kettle
+0x20234C,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7E994,0xC7E99C-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Eushully Kettle
+0x202350,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7E9C0,0xC7E9C8-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Jidden Kettle
+0x202354,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7E9EC,0xC7E9F4-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Infini Kettle
+0x20236C,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7EAF4,0xC7EB14-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Iron Bucket
+0x202370,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7EB20,0xC7EB28-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Maid Bucket
+0x202374,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7EB4C,0xC7EB54-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Eushully Bucket
+0x202378,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7EB78,0xC7EB80-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Bait Bucket
+0x20237C,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7EBA4,0xC7EBAC-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Infini Bucket
+0x202394,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7ECAC,0xC7ECCC-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Iron Fan
+0x202398,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7ECD8,0xC7ECE0-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Maid Fan
+0x20239C,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7ED04,0xC7ED0C-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Eushully Fan
+0x2023A0,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7ED30,0xC7ED38-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Rail Fan
+0x2023A4,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7ED5C,0xC7ED64-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Infini Fan
+0x2023BC,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7EE64,0xC7EE84-$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Soldier Ring
+0x2023E8,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7F048,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Gladiator Ring
+0x2023EC,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7F074,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Iron Wall Ring
+0x2023F0,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7F0a0,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Fortress Ring
+0x2023F4,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7F0CC,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Tower Necklace
+0x2023F8,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7F0F8,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Heaven Necklace
+0x2023FC,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7F124,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Shield Ring
+0x202400,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7F150,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+//Barrier Ring
+0x202404,$4 0x00=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+0xC7F17C,$4 0x01=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+
+[/group]
+
+[group]BATCH_DEPLOYED_UNITS_A
+	0x1501C0
+	0x1501F8
+	0x150230
+	0x150268
+	0x1502A0
+	0x1502D8
+	0x150310
+	0x150348
+	0x150380
+[/group]
+
+[group]BATCH_DEPLOYED_UNITS_B
+	0x151774
+	0x151780
+	0x15178C
+	0x151798
+	0x1517A4
+	0x1517B0
+	0x1517BC
+	0x1517C8
+	0x1517D4
+[/group]
+
+[group]BATCH_UNITS_STATUS
+	0x191C8C
+	0x191CC4
+	0x191CFC
+	0x191D34
+	0x191EF4
+	0x191F2C
+	0x191F64
+	0x191F9C
+	0x191FD4
+	0x1920B4
+	0x1920EC
+	0x192124
+	0x19215C
+	0x192194
+	0x1921CC
+	0x192434
+	0x192514
+	0x19254C
+	0x192584
+	0x192744
+	0x19277C
+	0x1927B4
+	0x192974
+	0x1929AC
+	0x1929E4
+	0x192A54
+	0x1925F4
+	0x19262C
+	0x192664
+	0x19269C
+[/group]
+
+[group]BATCH_UNITS_EXP
+	0x190E48
+	0x190E4C
+	0x190E50
+	0x190E54
+	0x190E74
+	0x190E78
+	0x190E7C
+	0x190E80
+	0x190E84
+	0x190ED4
+	0x190E94
+	0x190E98
+	0x190E9C
+	0x190EA0
+	0x190EA4
+	0x190EA8
+	0x190EE4
+	0x190EE8
+	0x190EEC
+	0x190F0C
+	0x190F10
+	0x190F14
+	0x190F34
+	0x190F38
+	0x190F3C
+	0x190F44
+	0x190EF4
+	0x190EF8
+	0x190EFC
+	0x190F00
+[/group]
+
+[group]BATCH_RESET_ACTIONS
+0x00, 3,3
+0x04, 3,3
+0x08, 3,3
+0x0c, 3,3
+0x10, 3,3
+0x14, 3,3
+0x18, 3,3
+0x1c, 3,3
+0x20, 3,3
+[/group]
+
+[group]BATCH_AOE_TIMER
+0x00
+0x04
+0x08
+0x0c
+0x10
+0x14
+0x18
+0x1c
+0x20
+[/group]
+
+[group]BATCH_KILLS
+0x18F6D8,0x18F750-$4 0x01f4=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+[/group]
+
+[group]BATCH_STATUS_DEPLOYED
+	[e_with],AMT->BATCH_DEPLOYED_UNITS_A,offset,0,999
+	 [replace]_0x00,AMT->ST_01b
+	[/e_with]
+	[e_with],AMT->BATCH_DEPLOYED_UNITS_B,offset,0,999
+	 [replace]_0x00,AMT->HP_STATUSb
+	[/e_with]
+	[e_with],AMT->BATCH_DEPLOYED_UNITS_C,offset,0,10
+	 [replace]_0x00,AMT->BATCH_AOE_TIMER
+	[/e_with]
+	[subject]AoE charge time/_/_:b_calc,0x18E02c, AMT->BATCH_AOE_TIMER,offset, 0,10,unsigned
+	//[subject]Reset Actions/Enable/Freeze:b_toggle,0x14F05C, AMT->BATCH_RESET_ACTIONS,offset for now useless, fix max actions per turn first
+[/group]
+
+[group]BATCH_STATUS
+	 [subject]Exp/_/_:b_calc,0x00,AMT->BATCH_UNITS_EXP,offset,0,99
+	 [subject]Command/_/_:b_calc,0x4fb0,AMT->BATCH_UNITS_EXP,offset,0,999
+	 [subject]Weapon Mastery Lvl/_/_:b_calc,0x67840,AMT->BATCH_UNITS_EXP,offset,0,6,unsigned
+	 [subject]Weapon Mastery Exp/_/_:b_calc,0x679D0,AMT->BATCH_UNITS_EXP,offset,0,9999999,unsigned
+	 [subject]Set Kills to 500/_/_:b_toggle,0x00,AMT->BATCH_KILLS,offset
+	[e_with],AMT->BATCH_UNITS_STATUS,offset,0,999
+	 [replace]_0x00,AMT->ST_01bp
+	[/e_with]
+[/group]
+
+[group]HP_STATUS
+	[subject]Current HP/_/Freeze:calc,0x00,0x000,0x1F4,unsigned
+	[subject]Current SP/_/Freeze:calc,0x04,0x000,0x1F4,unsigned
+	[subject]Current FS/_/Freeze:calc,0x08,0x000,0x1F4,unsigned
+[/group]
+
+[group]RESET_ACTIONS
+// fix me / tidy up
+	[subject]X pos/_/Freeze:calc,0x34328, 1,100,unsigned
+	[subject]Y pos/_/Freeze:calc,0x343F0, 1,100,unsigned
+	[subject]AoE charge time/_/Freeze:calc,0x3EFD0, 0,10,unsigned
+	[subject]Reset Actions/can take action/Freeze:toggle,0x00,$4 0x03=>tmp;($tmp/0x0100*0x0100/0x80)|($tmp*0x01000000/0x80/0x01000000)|($tmp*0x01000000/0x80*0x0100)=>temp;(($temp^([:[:0x5C9BC8:]+0x0593AC:]))+0)=>temp;($temp/0x010000*0x010000/0x0800)|($temp*0x010000/0x0800/0x010000)|($temp*0x010000/0x0800*0x010000) $$
+[/group]
+
+[group]HP_STATUSb
+	[subject]Current HP/_/_:b_calc,0x00
+	[subject]Current SP/_/_:b_calc,0x04
+	[subject]Current FS/_/_:b_calc,0x08
+[/group]
+
+[group]ST_02
+     [subject]Wil/_/Freeze:calc,0x00,0,999
+     [subject]Yuela/_/Freeze:calc,0x04,0,999
+     [subject]Emelita/_/Freeze:calc,0x08,0,999
+     [subject]Seralwi/_/Freeze:calc,0x0C,0,999
+     [subject]Suina/_/Freeze:calc,0x2C,0,999
+     [subject]Uya/_/Freeze:calc,0x30,0,999
+     [subject]Crayl/_/Freeze:calc,0x34,0,999
+     [subject]Melodina/_/Freeze:calc,0x38,0,999
+     [subject]Sharty/_/Freeze:calc,0x3C,0,999
+     [subject]Aht/_/Freeze:calc,0x8C,0,999
+	 [subject]Crayanne/_/Freeze:calc,0x4c,0,999
+	 [subject]Paraskevas/_/Freeze:calc,0x50,0,999
+     [subject]Kohakuren/_/Freeze:calc,0x54,0,999
+     [subject]Gaptahl/_/Freeze:calc,0x58,0,999
+     [subject]Elizasleyn/_/Freeze:calc,0x5C,0,999
+     [subject]Ragsmuena/_/Freeze:calc,0x60,0,999
+     [subject]Aht/_/Freeze:calc,0x8C,0,999
+     [subject]Roka Luscort/_/Freeze:calc,0x9C,0,999
+     [subject]Lyphia Irina Marshilun/_/Freeze:calc,0xA0,0,999
+     [subject]Evelyn/_/Freeze:calc,0xA4,0,999
+	 
+	 [subject]Hannah/_/Freeze:calc,0xAC,0,999
+	 [subject]Lily/_/Freeze:calc,0xB0,0,999
+	 [subject]Leguna/_/Freeze:calc,0xB4,0,999
+	 [subject]Stone Golem/_/Freeze:calc,0xB8,0,999 
+
+     [subject]Mylan Ploa/_/Freeze:calc,0xC4,0,999
+     [subject]Phinilly/_/Freeze:calc,0xC8,0,999
+     [subject]Asmodeus/_/Freeze:calc,0xCC,0,999
+     [subject]Eushully/_/Freeze:calc,0xEC,0,999
+     [subject]Black Eushully/_/Freeze:calc,0xF0,0,999
+     [subject]Anastasia/_/Freeze:calc,0xF4,0,999
+     [subject]Ms. Eukleia/_/Freeze:calc,0xFC,0,999
+[/group]
+
+[group]LIST_ITEM1
+[subject]azure fruit/_/Freeze:calc,0x00,0,9999
+[subject]green fruit/_/Freeze:calc,0x04,0,9999
+[subject]yellow fruit/_/Freeze:calc,0x08,0,9999
+[subject]small potion/_/Freeze:calc,0x0C,0,9999
+[subject]large potion/_/Freeze:calc,0x10,0,9999
+[subject]small stimulant/_/Freeze:calc,0x14,0,9999
+[subject]large stimulant/_/Freeze:calc,0x18,0,9999
+[subject]small ether/_/Freeze:calc,0x1C,0,9999
+[subject]large ether/_/Freeze:calc,0x20,0,9999
+[subject]breath of elyun/_/Freeze:calc,0x24,0,9999
+[subject]blood of rivival/_/Freeze:calc,0x28,0,9999
+[subject]goddess tears/_/Freeze:calc,0x2C,0,9999
+[subject]unsealing charm/_/Freeze:calc,0x30,0,9999
+[subject]clarity poweder/_/Freeze:calc,0x34,0,9999
+[subject]smelling salts/_/Freeze:calc,0x38,0,9999
+[subject]rousing powder/_/Freeze:calc,0x3C,0,9999
+[subject]antidote/_/Freeze:calc,0x40,0,9999
+[subject]bravery powder/_/Freeze:calc,0x44,0,9999
+[subject]eggplant ramen/_/Freeze:calc,0x48,0,9999
+[subject]plant supplement/_/Freeze:calc,0x554,0,9999
+[subject]twins supplement/_/Freeze:calc,0x558,0,9999
+[subject]Supplement Lambda/_/Freeze:calc,0x55c,0,9999
+[subject]Supplement Omega/_/Freeze:calc,0x560,0,9999
+[subject]Hit Salve/_/Freeze:calc,0x8F0,0,9999
+[subject]Evasion Salve/_/Freeze:calc,0x8F4,0,9999
+[subject]Strength Salve/_/Freeze:calc,0x8F8,0,9999
+[subject]Constitution Salve/_/Freeze:calc,0x8Fc,0,9999
+[subject]Intelligence Salve/_/Freeze:calc,0x900,0,9999
+[subject]Resistance Salve/_/Freeze:calc,0x904,0,9999
+[subject]Speed Salve/_/Freeze:calc,0x908,0,9999
+[subject]Critical Salve/_/Freeze:calc,0x90c,0,9999
+[subject]Egres Stone/_/Freeze:calc,-0x78,0,9999
+[subject]Teleport Stone/_/Freeze:calc,-0x70,0,9999
+[subject]Portal Stone/_/Freeze:calc,-0x50,0,9999
+[subject]Door Stone/_/Freeze:calc,-0x4C,0,9999
+[subject]Jupiter Stone/_/Freeze:calc,0x78,0,9999
+[subject]Diana Stone/_/Freeze:calc,0x7C,0,9999
+[subject]Phoebus Stone/_/Freeze:calc,0x80,0,9999
+[subject]Mars Stone/_/Freeze:calc,0x84,0,9999
+[subject]Vulcan stone/_/Freeze:calc,0x88,0,9999
+[subject]Mercury Stone/_/Freeze:calc,0x8C,0,9999
+[subject]Minerva Stone/_/Freeze:calc,0x90,0,9999
+[subject]Nepture Stone/_/Freeze:calc,0x94,0,9999
+[subject]Venus Stone/_/Freeze:calc,0x98,0,9999
+[subject]Light Pink Dye/_/Freeze:calc,0x500,0,9999
+[subject]Blue Orchid Dye/_/Freeze:calc,0x518,0,9999
+[subject]Lilac Dye/_/Freeze:calc,0x51C,0,9999
+[subject]Mind Dye/_/Freeze:calc,0x520,0,9999
+[subject]crimson stone/_/Freeze:calc,0x52C,0,9999
+[subject]Cobalt Stone/_/Freeze:calc,0x530,0,9999
+[subject]Violet Stone/_/Freeze:calc,0x534,0,9999
+[subject]Beryl Stone/_/Freeze:calc,0x538,0,9999
+[subject]Ebony Stone/_/Freeze:calc,0x53C,0,9999
+[subject]brown cloth/_/Freeze:calc,0x540,0,9999
+[subject]blue cloth/_/Freeze:calc,0x544,0,9999
+[subject]red cloth/_/Freeze:calc,0x548,0,9999
+[subject]green cloth/_/Freeze:calc,0x54C,0,9999
+[subject]fruit spice/_/Freeze:calc,0x504,0,9999
+[subject]alluring perfume/_/Freeze:calc,0x50C,0,9999
+[subject]Plant stimulant/_/Freeze:calc,0x510,0,9999
+[subject]honey barrel/_/Freeze:calc,0x524,0,9999
+[subject]Pumpkin Ornament/_/Freeze:calc,0x528,0,9999
+[subject]Energy Vitamin/_/Freeze:calc,0x4F4,0,9999
+[subject]Dazzling Ball/_/Freeze:calc,0x4F8,0,9999
+[subject]Imp Tail/_/Freeze:calc,0x4FC,0,9999
+[subject]Heartmold Drug/_/Freeze:calc,0x508,0,9999
+[subject]Fever Medicine/_/Freeze:calc,0x514,0,9999
+[subject]Wasting Medicine/_/Freeze:calc,0x550,0,9999
+[subject]Seal Stone/_/Freeze:calc,0x564,0,9999
+[subject]Pick Me Up/_/Freeze:calc,0x568,0,9999
+[subject]Modesty Perfume/_/Freeze:calc,0x56C,0,9999
+[subject]Waste Catalyst/_/Freeze:calc,0x570,0,9999
+[subject]New Fever Drug/_/Freeze:calc,0x574,0,9999
+[subject]Detergent Omega/_/Freeze:calc,0x4E8,0,9999
+[subject]Warm Straw/_/Freeze:calc,0x4EC,0,9999
+[subject]Sword Kit/_/Freeze:calc,0x4F0,0,9999
+[subject]Fabric Toughener I/_/Freeze:calc,0xBE0,0,9999
+[subject]Fabric Bracer II/_/Freeze:calc,0xBE4,0,9999
+[subject]Fabric Fortifier III/_/Freeze:calc,0xBE8,0,9999
+[subject]Fabric Enhancer IV/_/Freeze:calc,0xBEC,0,9999
+[subject]Fabric Wonder V/_/Freeze:calc,0xBF0,0,9999
+[subject]Fabric Miracle VI/_/Freeze:calc,0xBF4,0,9999
+[/group]
+
+[group]LIST_ITEM2
+[subject]Small Bookshelf/_/Freeze:calc,0x00,0,9996
+[subject]Large Bookshelf/_/Freeze:calc,0x04,0,9996
+[subject]Gorgeous Bookshelf/_/Freeze:calc,0x08,0,9996
+[subject]Hard Bed/_/Freeze:calc,0x0C,0,9999
+[subject]Soft Bed/_/Freeze:calc,0x10,0,9999
+[subject]Heavenly Bed/_/Freeze:calc,0x14,0,9999
+[subject]Splendid Bed/_/Freeze:calc,0x60,0,9999
+[subject]Kamidori Poster/_/Freeze:calc,0x18,0,9999
+[subject]Plain Screen/_/Freeze:calc,0x1C,0,9999
+[subject]Designer Screen/_/Freeze:calc,0x20,0,9999
+[subject]Elegant Screen/_/Freeze:calc,0x24,0,9999
+[subject]Cheap Pot/_/Freeze:calc,0x28,0,9999
+[subject]Fancy Vase/_/Freeze:calc,0x2C,0,9999
+[subject]Exquisite Vase/_/Freeze:calc,0x30,0,9999
+[subject]Tiny Wardrobe/_/Freeze:calc,0x34,0,9999
+[subject]Large Wardrobe/_/Freeze:calc,0x38,0,9999
+[subject]Luxurious Wardrobe/_/Freeze:calc,0x3C,0,9999
+[subject]Mat/_/Freeze:calc,0x40,0,9999
+[subject]Tiger Skin/_/Freeze:calc,0x44,0,9999
+[subject]Stuffed Bear/_/Freeze:calc,0x48,0,9999
+[subject]Stuffed Polar Bear/_/Freeze:calc,0x4C,0,9999
+[subject]Ornamental Sword/_/Freeze:calc,0x50,0,9999
+[subject]Azure Dragon/_/Freeze:calc,0x54,0,9999
+[subject]Southern Armor/_/Freeze:calc,0x58,0,9999
+[subject]Northern Armor/_/Freeze:calc,0x5C,0,9999
+[subject]Fluffy Futon/_/Freeze:calc,0x64,0,9999
+[subject]Splendid Futon/_/Freeze:calc,0x110,0,9999
+[subject]Lovers Futon/_/Freeze:calc,0x68,0,9999
+[subject]Double Bed/_/Freeze:calc,0x6C,0,9999
+[subject]Honeymoon Bed/_/Freeze:calc,0x70,0,9999
+[subject]Sultans Bed/_/Freeze:calc,0x74,0,9999
+[subject]Sacred Rope/_/Freeze:calc,0x78,0,9999
+[subject]Fishbowl/_/Freeze:calc,0x7C,0,9999
+[subject]Aquarium/_/Freeze:calc,0x80,0,9999
+[subject]Huge Aquarium/_/Freeze:calc,0x84,0,9999
+[subject]Potted Fern/_/Freeze:calc,0x88,0,9999
+[subject]Potted Pine/_/Freeze:calc,0x8C,0,9999
+[subject]Mysterious Plant/_/Freeze:calc,0x90,0,9999
+[subject]Very Cute Flower/_/Freeze:calc,0x94,0,9999
+[subject]Gorgeous Plant/_/Freeze:calc,0x98,0,9999
+[subject]Potted Corpse/_/Freeze:calc,0x9C,0,9999
+[subject]Broom/_/Freeze:calc,0xA0,0,9999
+[subject]Magic Broom/_/Freeze:calc,0xA4,0,9999
+[subject]Automatic Broom/_/Freeze:calc,0xA8,0,9999
+[subject]Cardboard Box/_/Freeze:calc,0xAC,0,9999
+[subject]Cardboard Boxes/_/Freeze:calc,0xB0,0,9999
+[subject]Cardboard Stack/_/Freeze:calc,0xB4,0,9999
+[subject]Fruit Box/_/Freeze:calc,0xB8,0,9999
+[subject]Fruit Boxes/_/Freeze:calc,0xBC,0,9999
+[subject]Fruit Box Stack/_/Freeze:calc,0xC0,0,9999
+[subject]Weights/_/Freeze:calc,0xC4,0,9999
+[subject]Barbell/_/Freeze:calc,0xC8,0,9999
+[subject]Total Package/_/Freeze:calc,0xCC,0,9999
+[subject]Punching Bag/_/Freeze:calc,0xD0,0,9999
+[subject]Round Table/_/Freeze:calc,0xD4,0,9999
+[subject]Square Table/_/Freeze:calc,0xD8,0,9999
+[subject]Mah Jong Table/_/Freeze:calc,0xDC,0,9999
+[subject]Kotatsu/_/Freeze:calc,0xE0,0,9999
+[subject]Plain Kimono/_/Freeze:calc,0xE4,0,9999
+[subject]Peach Kimono/_/Freeze:calc,0xE8,0,9999
+[subject]Bamboo Kimono/_/Freeze:calc,0xEC,0,9999
+[subject]Emperor Kimono/_/Freeze:calc,0xF0,0,9999
+[subject]Hanging Scroll/_/Freeze:calc,0xF4,0,9999
+[subject]Fancy Scroll/_/Freeze:calc,0xF8,0,9999
+[subject]Impressive Scroll/_/Freeze:calc,0xFC,0,9999
+[subject]Blue Pillow/_/Freeze:calc,0x100,0,9999
+[subject]Pink Pillow/_/Freeze:calc,0x104,0,9999
+[subject]Fiery Pillow/_/Freeze:calc,0x108,0,9999
+[subject]Love Pillow/_/Freeze:calc,0x10C,0,9999
+[subject]Ornate Sword/_/Freeze:calc,0x13C,0,9999
+[subject]Wooden Shelves/_/Freeze:calc,0x140,0,9999
+[subject]Iron Shelves/_/Freeze:calc,0x144,0,9999
+[subject]Extravagant Shelf/_/Freeze:calc,0x148,0,9999
+[subject]Weapon Stand/_/Freeze:calc,0x14C,0,9999
+[subject]Iron weapon Stand/_/Freeze:calc,0x150,0,9999
+[subject]Gold Weapon Stand/_/Freeze:calc,0x154,0,9999
+[subject]Wooden Counter/_/Freeze:calc,0x158,0,9999
+[subject]Iron Counter/_/Freeze:calc,0x15C,0,9999
+[subject]Ornate Counter/_/Freeze:calc,0x160,0,9999
+[subject]Small Safe/_/Freeze:calc,0x164,0,9999
+[subject]Large Safe/_/Freeze:calc,0x168,0,9999
+[subject]The Vault/_/Freeze:calc,0x16C,0,9999
+[subject]Simple Desk/_/Freeze:calc,0x170,0,9999
+[subject]Nice Desk/_/Freeze:calc,0x174,0,9999
+[subject]Lovely Desk/_/Freeze:calc,0x178,0,9999
+[subject]Bargain Box/_/Freeze:calc,0x17C,0,9999
+[subject]Chest/_/Freeze:calc,0x180,0,9999
+[subject]Treasure Chest/_/Freeze:calc,0x184,0,9999
+[subject]Magic Shelf/_/Freeze:calc,0x188,0,9999
+[subject]Private Shelves/_/Freeze:calc,0x18C,0,9999
+[subject]Simple Carpet/_/Freeze:calc,0x190,0,9999
+[subject]Beautiful Carpet/_/Freeze:calc,0x194,0,9999
+[subject]Fabulous Carpet/_/Freeze:calc,0x198,0,9999
+[subject]Lucky/_/Freeze:calc,0x19C,0,9999
+[subject]Eggy/_/Freeze:calc,0x1A0,0,9999
+[subject]Tanuki/_/Freeze:calc,0x1A4,0,9999
+[subject]Decorative Armor/_/Freeze:calc,0x1A8,0,9999
+[subject]Ornamental Armor/_/Freeze:calc,0x1AC,0,9999
+[subject]Replica Armor/_/Freeze:calc,0x1B0,0,9999
+[subject]Soldier Armor/_/Freeze:calc,0x1B4,0,9999
+[subject]God Slayer Statue/_/Freeze:calc,0x1B8,0,9999
+[subject]Warrior Statue/_/Freeze:calc,0x1BC,0,9999
+[subject]Goddess Statue/_/Freeze:calc,0x1C0,0,9999
+[subject]Putetto Shelf/_/Freeze:calc,0x1C4,0,9999
+[subject]Alluring Statue/_/Freeze:calc,0x1C8,0,9999
+[subject]Handsome Statue/_/Freeze:calc,0x1CC,0,9999
+[subject]Wooden Horse/_/Freeze:calc,0x1D0,0,9999
+[subject]Clay Statue/_/Freeze:calc,0x1D4,0,9999
+[subject]Childrens Slide/_/Freeze:calc,0x1D8,0,9999
+[subject]Cannon/_/Freeze:calc,0x1DC,0,9999
+[subject]Ancient Cannon/_/Freeze:calc,0x1E0,0,9999
+[subject]Aquarium/_/Freeze:calc,0x1E4,0,9999
+[subject]Western Aquarium/_/Freeze:calc,0x1E8,0,9999
+[subject]Seal Tank/_/Freeze:calc,0x1EC,0,9999
+[subject]Mermaid Tank/_/Freeze:calc,0x1F0,0,9999
+[subject]Bookshelf/_/Freeze:calc,0x1F4,0,9999
+[subject]Catalogued Shelf/_/Freeze:calc,0x1F8,0,9999
+[subject]Best Sellers Case/_/Freeze:calc,0x1FC,0,9999
+[subject]Honey Pot/_/Freeze:calc,0x200,0,9999
+[subject]Chilled Honey Pot/_/Freeze:calc,0x204,0,9999
+[subject]Vending Machine/_/Freeze:calc,0x208,0,9999
+[subject]Antique Jar/_/Freeze:calc,0x20C,0,9999
+[subject]Heirloom/_/Freeze:calc,0x210,0,9999
+[subject]Djinn Bottle/_/Freeze:calc,0x214,0,9999
+[subject]Wooden Box/_/Freeze:calc,0x218,0,9999
+[subject]Wooden Boxes/_/Freeze:calc,0x21C,0,9999
+[subject]More Wooden Boxes/_/Freeze:calc,0x220,0,9999
+[subject]A Fire Hazard/_/Freeze:calc,0x224,0,9999
+[subject]Weapon Showcase/_/Freeze:calc,0x228,0,9999
+[subject]Shield Showcase/_/Freeze:calc,0x22C,0,9999
+[subject]Cauldron/_/Freeze:calc,0x230,0,9999
+[subject]Workbench/_/Freeze:calc,0x234,0,9999
+[subject]Box/_/Freeze:calc,0x238,0,9999
+[subject]Boxes/_/Freeze:calc,0x2C4,0,9999
+[subject]More Boxes/_/Freeze:calc,0x2C8,0,9999
+[subject]The Mess/_/Freeze:calc,0x2CC,0,9999
+[subject]Blacksmith Tools/_/Freeze:calc,0x378,0,9999
+[subject]Kiln/_/Freeze:calc,0x23C,0,9999
+[subject]Lamp/_/Freeze:calc,0x240,0,9999
+[subject]Anvil/_/Freeze:calc,0x244,0,9999
+[subject]Barrel/_/Freeze:calc,0x248,0,9999
+[subject]Pair of Barrels/_/Freeze:calc,0x370,0,9999
+[subject]Barrel Pile/_/Freeze:calc,0x374,0,9999
+[subject]Animal Pelt/_/Freeze:calc,0x24C,0,9999
+[subject]Black Bear Pelt/_/Freeze:calc,0x250,0,9999
+[subject]Earth Circle/_/Freeze:calc,0x254,0,9999
+[subject]Water Circle/_/Freeze:calc,0x258,0,9999
+[subject]Fire Circle/_/Freeze:calc,0x25C,0,9999
+[subject]Wind Circle/_/Freeze:calc,0x260,0,9999
+[subject]Light Circle/_/Freeze:calc,0x264,0,9999
+[subject]Dark Circle/_/Freeze:calc,0x268,0,9999
+[subject]Sewing Stand/_/Freeze:calc,0x26C,0,9999
+[subject]Automatic Sewer/_/Freeze:calc,0x270,0,9999
+[subject]Loom/_/Freeze:calc,0x274,0,9999
+[subject]Drafting Desk/_/Freeze:calc,0x278,0,9999
+[subject]Architects Desk/_/Freeze:calc,0x27C,0,9999
+[subject]CADD Desk/_/Freeze:calc,0x280,0,9999
+[subject]Firewood Log/_/Freeze:calc,0x284,0,9999
+[subject]Blueprint Frame/_/Freeze:calc,0x288,0,9999
+[subject]Magical Blueprint/_/Freeze:calc,0x28C,0,9999
+[subject]Magical Projector/_/Freeze:calc,0x290,0,9999
+[subject]Fire Buckets/_/Freeze:calc,0x294,0,9999
+[subject]Fire Well/_/Freeze:calc,0x298,0,9999
+[subject]Fire Extinguisher/_/Freeze:calc,0x29C,0,9999
+[subject]Red Cauldron/_/Freeze:calc,0x2A0,0,9999
+[subject]Magic Cauldron/_/Freeze:calc,0x2A4,0,9999
+[subject]Wonder Cauldron/_/Freeze:calc,0x2A8,0,9999
+[subject]Bacteria Cultures/_/Freeze:calc,0x2AC,0,9999
+[subject]Cell Cultures/_/Freeze:calc,0x2B0,0,9999
+[subject]Magic Cultures/_/Freeze:calc,0x2B4,0,9999
+[subject]Study Desk/_/Freeze:calc,0x2B8,0,9999
+[subject]Dissection Desk/_/Freeze:calc,0x2BC,0,9999
+[subject]Operating Table/_/Freeze:calc,0x2C0,0,9999
+[subject]Hot Spring/_/Freeze:calc,0x2D0,0,9999
+[subject]Mysterious Seeds/_/Freeze:calc,0x2D4,0,9999
+[subject]Vegetable Garden/_/Freeze:calc,0x33C,0,9999
+[subject]Beet Garden/_/Freeze:calc,0x340,0,9999
+[subject]Purple Garden/_/Freeze:calc,0x2D8,0,9999
+[subject]Soybean Garden/_/Freeze:calc,0x2DC,0,9999
+[subject]Weedy Garden/_/Freeze:calc,0x2E0,0,9999
+[subject]Earth Kiln/_/Freeze:calc,0x2E4,0,9999
+[subject]Lime Kiln/_/Freeze:calc,0x2E8,0,9999
+[subject]Fountain/_/Freeze:calc,0x2EC,0,9999
+[subject]Wood Shed/_/Freeze:calc,0x2F0,0,9999
+[subject]Iron Shed/_/Freeze:calc,0x2F4,0,9999
+[subject]Rubbermaid Shed/_/Freeze:calc,0x2F8,0,9999
+[subject]Water Wheel/_/Freeze:calc,0x2FC,0,9999
+[subject]Koi Pond/_/Freeze:calc,0x300,0,9999
+[subject]Insect Garden/_/Freeze:calc,0x304,0,9999
+[subject]Wooden Swing/_/Freeze:calc,0x308,0,9999
+[subject]Flower Garden/_/Freeze:calc,0x30C,0,9999
+[subject]Autumn Garden/_/Freeze:calc,0x310,0,9999
+[subject]Outdoor Grill/_/Freeze:calc,0x314,0,9999
+[subject]Food Stall/_/Freeze:calc,0x318,0,9999
+[subject]Ramen Stall/_/Freeze:calc,0x31C,0,9999
+[subject]Wishing Well/_/Freeze:calc,0x320,0,9999
+[subject]Shrine/_/Freeze:calc,0x324,0,9999
+[subject]Stable/_/Freeze:calc,0x328,0,9999
+[subject]Small Tent/_/Freeze:calc,0x32C,0,9999
+[subject]Camping Tent/_/Freeze:calc,0x330,0,9999
+[subject]Animal Pen/_/Freeze:calc,0x334,0,9999
+[subject]Cowshed/_/Freeze:calc,0x338,0,9999
+[subject]Fish Skeleton/_/Freeze:calc,0x38C,0,9999
+[subject]Ammonite Fossil/_/Freeze:calc,0x390,0,9999
+[subject]Dragon Skeleton/_/Freeze:calc,0x394,0,9999
+[subject]Missing Link/_/Freeze:calc,0x398,0,9999
+[subject]Psychic Skeleton/_/Freeze:calc,0x39C,0,9999
+[subject]Big Clay Doll/_/Freeze:calc,0x3A0,0,9999
+[subject]Mysterious Doll/_/Freeze:calc,0x3A4,0,9999
+[subject]Haniwa Statue/_/Freeze:calc,0x3A8,0,9999
+[subject]Cactus Figure/_/Freeze:calc,0x3AC,0,9999
+[subject]Deer Mount/_/Freeze:calc,0x3B0,0,9999
+[subject]Goat Mount/_/Freeze:calc,0x3B4,0,9999
+[subject]Ram Mount/_/Freeze:calc,0x3B8,0,9999
+[subject]Bull Mount/_/Freeze:calc,0x3BC,0,9999
+[/group]
+
+[group]ITEM_LIST_A01
+ [subject]Zeus Gem(HP+5)/_/Freeze:calc,0x00,0,9999
+ [subject]Artemis Gem(SP+5)/_/Freeze:calc,0x04,0,9999
+ [subject]Apollo Gem(FS+5)/_/Freeze:calc,0x08,0,9999
+ [subject]Ares Gem(Strength+2)/_/Freeze:calc,0x0C,0,9999
+ [subject]Hephaestus Gem(Constitution+2)/_/Freeze:calc,0x10,0,9999
+ [subject]Athena Gem(Intelligence+2)/_/Freeze:calc,0x14,0,9999
+ [subject]Poseidon Gem(Resistance+2)/_/Freeze:calc,0x18,0,9999
+ [subject]Hermes Gem(Speed+2)/_/Freeze:calc,0x1C,0,9999
+ [subject]Aphrodite Gem(Luck+2)/_/Freeze:calc,0x20,0,9999
+ [subject]Demeter Gen(Exp+25%)/_/Freeze:calc,0x24,0,9999
+ [subject]Plutus Gem(Service+10)/_/Freeze:calc,0x28,0,9999
+ [subject]Pan Gem(Move+1)/_/Freeze:calc,0x2C,0,9999
+ [subject]Clotho Gem(Skill Rate +2%)/_/Freeze:calc,0x30,0,9999
+ [subject]Lachesis Gem(Skill Rate +3%)/_/Freeze:calc,0x34,0,9999
+ [subject]Athropos Gem(Skill Rate +5%)/_/Freeze:calc,0x38,0,9999
+ [subject]Gorgon Gem(+1 Earth)/_/Freeze:calc,0x3C,0,9999
+ [subject]Siren Gem(+1 Ice)/_/Freeze:calc,0x40,0,9999
+ [subject]Cerberus Gem(+1 Fire)/_/Freeze:calc,0x44,0,9999
+ [subject]Pegasus(+1 Wind)/_/Freeze:calc,0x48,0,9999
+ [subject]Nyx Gem(+1 Dark)/_/Freeze:calc,0x4C,0,9999
+ [subject]Iris Gem(+1 Holy)/_/Freeze:calc,0x50,0,9999
+ [subject]Chronos()/_/Freeze:calc,0x54,0,9999 
+[/group]
+
+
+[group]ITEM_LIST_A02
+ [subject]Golden Egg/_/Freeze:calc,0x00,0,9999
+ [subject]Emerald/_/Freeze:calc,0x04,0,9999
+ [subject]Gold Scale/_/Freeze:calc,0x08,0,9999 
+ [subject]Ruby/_/Freeze:calc,0x34,0,9999
+ [subject]Sapphire/_/Freeze:calc,0x38,0,9999
+ [subject]Topaz/_/Freeze:calc,0x3C,0,9999
+ [subject]gold dust/_/Freeze:calc,0x40,0,9999 
+ [subject]Gold Bar/_/Freeze:calc,0x44,0,9999
+ [subject]Suspicious Mask/_/Freeze:calc,0x48,0,9999
+ [subject]Beatiful Feathers/_/Freeze:calc,0x4C,0,9999
+ [subject]Monster Liver/_/Freeze:calc,0x50,0,9999
+ [subject]tempting honey/_/Freeze:calc,0x54,0,9999
+ [subject]Rainbow Shell/_/Freeze:calc,0x58,0,9999
+ [subject]Alexandrite/_/Freeze:calc,0x5C,0,9999 
+ [subject]bag of gold/_/Freeze:calc,0x45C,0,9999
+ [subject]bag of gems/_/Freeze:calc,0x460,0,9999
+ [subject]Treasure Chest/_/Freeze:calc,0x464,0,9999
+ [subject]Gantzs Treasure/_/Freeze:calc,0x468,0,9999
+[/group]
+
+
+[group]ITEM_LIST_A03
+ [subject]Stone/_/Freeze:calc,0x0,0,9999
+ [subject]Good Stone/_/Freeze:calc,0x4,0,9999
+ [subject]Refined Stone/_/Freeze:calc,0x8,0,9999
+ [subject]Grade A Stone/_/Freeze:calc,0xc,0,9999
+[/group]
+
+
+[group]ITEM_LIST_TRANS_FURN
+[subject]Floating Garden/_/Freeze:calc,0x40,0,9999
+[subject]Ice Crag/_/Freeze:calc,0x44,0,9999 
+[subject]Earth Cage/_/Freeze:calc,0x48,0,9999
+[subject]Lighning Cage/_/Freeze:calc,0x4c,0,9999
+[subject]Water Cage/_/Freeze:calc,0x70,0,9999
+[subject]Fire Cage/_/Freeze:calc,0x74,0,9999
+[subject]Werewolf Cage/_/Freeze:calc,0x84,0,9999
+[subject]Dragon Cage/_/Freeze:calc,0x88,0,9999
+[subject]Jupiter Meteorite/_/Freeze:calc,0x8c,0,9999
+[subject]Moon Meteorite/_/Freeze:calc,0x12c,0,9999
+[subject]Sun Meteorite/_/Freeze:calc,0x130,0,9999
+[subject]Mars Meteorite/_/Freeze:calc,0x134,0,9999
+[subject]Star Meteorite/_/Freeze:calc,0x138,0,9999
+[subject]Heaven Meteorite/_/Freeze:calc,0x13c,0,9999
+[subject]Mercury Meteorite/_/Freeze:calc,0x180,0,9999
+[subject]Hades Meteorite/_/Freeze:calc,0x188,0,9999
+[subject]Venus Meteorite/_/Freeze:calc,0x190,0,9999
+[subject]Solgash Replica/_/Freeze:calc,0x194,0,9999
+[subject]A Certain Railgun/_/Freeze:calc,0x198,0,9999
+[subject]Serving Doll/_/Freeze:calc,0x19c,0,9999
+[subject]Industrial Lathe/_/Freeze:calc,0x1a0,0,9999
+[subject]Megalith Guard/_/Freeze:calc,0x1a4,0,9999
+[subject]Iron Guard/_/Freeze:calc,0x1a8,0,9999
+[subject]Demon Guard/_/Freeze:calc,0x1ac,0,9999
+[subject]Ultimate Guard/_/Freeze:calc,0x1b0,0,9999
+[subject]Alien Specimen/_/Freeze:calc,0x1b4,0,9999
+[subject]Solar generator/_/Freeze:calc,0x1c4,0,9999
+[subject]Portable Toilet/_/Freeze:calc,0x1c8,0,9999
+[subject]Fake Guard/_/Freeze:calc,0x1cc,0,9999
+[subject]Fake Soldier/_/Freeze:calc,0x1d0,0,9999
+[subject]Fake Knight/_/Freeze:calc,0x1d4,0,9999
+[subject]Adding Machine/_/Freeze:calc,0x1d8,0,9999
+[subject]Street Magican/_/Freeze:calc,0x1dc,0,9999
+[subject]Fortune Teller/_/Freeze:calc,0x1f0,0,9999
+[subject]Psychic/_/Freeze:calc,0x1f4,0,9999
+[subject]Puppeteer/_/Freeze:calc,0x224,0,9999
+[subject]Puppet Troub/_/Freeze:calc,0x228,0,9999
+[subject]Himegari Poster/_/Freeze:calc,0x22c,0,9999
+[subject]Battle Goddess Post/_/Freeze:calc,0x244,0,9999
+[subject]Adult Poster/_/Freeze:calc,0x248,0,9999
+[subject]Manly Poster/_/Freeze:calc,0x24c,0,9999
+[subject]Angel Poster/_/Freeze:calc,0x250,0,9999
+[subject]Mirror/_/Freeze:calc,0x254,0,9999
+[subject]Beatiful Mirror/_/Freeze:calc,0x26c,0,9999
+[subject]Magic Mirror/_/Freeze:calc,0x278,0,9999
+[subject]Clerks Bed/_/Freeze:calc,0x27c,0,9999
+[subject]Wonder Kitchen/_/Freeze:calc,0x288,0,9999
+[subject]Sekura Tree/_/Freeze:calc,0x2b4,0,9999
+[subject]Autum Bench/_/Freeze:calc,0x2b8,0,9999
+[subject]Watter Tunnel/_/Freeze:calc,0x2bc,0,9999
+[subject]Dragon Roost/_/Freeze:calc,0x2c0,0,9999
+[subject]Devils Bath/_/Freeze:calc,0x2c4,0,9999
+[subject]Abstract Sculpture/_/Freeze:calc,0x2c8,0,9999
+[subject]Carnivorous Plant/_/Freeze:calc,0x2cc,0,9999
+[subject]Venus Flytrap/_/Freeze:calc,0x2fc,0,9999
+[subject]Audrey III/_/Freeze:calc,0x310,0,9999
+[subject]Tower of Babel/_/Freeze:calc,0x314,0,9999
+[subject]Hibernation Beds/_/Freeze:calc,0x318,0,9999
+[subject]Songbird Cage/_/Freeze:calc,0x31c,0,9999
+[subject]Parrot Cage/_/Freeze:calc,0x320,0,9999
+[subject]Nightingale Cage/_/Freeze:calc,0x32c,0,9999
+[subject]Training Ring/_/Freeze:calc,0x330,0,9999
+[subject]Wrestling Ring/_/Freeze:calc,0x334,0,9999
+[subject]Ojizou-Sama/_/Freeze:calc,0x338,0,9999
+[subject]Bosatsu-Sama/_/Freeze:calc,0x33c,0,9999
+[subject]Fountain of Youth/_/Freeze:calc,0x340,0,9999
+[subject]Daibutsu-Sama/_/Freeze:calc,0x344,0,9999
+[subject]Rabbit Stump/_/Freeze:calc,0x350,0,9999
+[subject]Trap/_/Freeze:calc,0x354,0,9999
+[subject]Spring Trap/_/Freeze:calc,0x358,0,9999
+[subject]Human Trap/_/Freeze:calc,0x35c,0,9999
+[/group]
+
+
+[group]ITEM_LIST_A04
+ [subject]Clay/_/Freeze:calc,0x00,0,9999
+ [subject]good Clay/_/Freeze:calc,0x04,0,9999
+ [subject]refined Clay/_/Freeze:calc,0x08,0,9999
+ [subject]grade a Clay/_/Freeze:calc,0x0C,0,9999
+[/group]
+
+
+[group]ITEM_LIST_A05
+ [subject]wood/_/Freeze:calc,0x00,0,9999
+ [subject]good wood/_/Freeze:calc,0x04,0,9999
+ [subject]refined wood/_/Freeze:calc,0x08,0,9999
+ [subject]grade a wood/_/Freeze:calc,0x0C,0,9999
+ [subject]branch/_/Freeze:calc,0x30,0,9999
+ [subject]quality branch/_/Freeze:calc,0x38,0,9999
+ [subject]Particleboard/_/Freeze:calc,0x40,0,9999
+ [subject]fiberboard/_/Freeze:calc,0x44,0,9999
+ [subject]plywood/_/Freeze:calc,0x48,0,9999
+ [subject]furniture wood/_/Freeze:calc,0x4C,0,9999 
+[/group]
+
+
+[group]ITEM_LIST_A06
+ [subject]Soil/_/Freeze:calc,0x00,0,9999
+ [subject]good soil/_/Freeze:calc,0x04,0,9999
+ [subject]refined soil/_/Freeze:calc,0x08,0,9999
+ [subject]grade a soil/_/Freeze:calc,0x0C,0,9999
+ [subject]fresh mud/_/Freeze:calc,0x88,0,9999
+ [subject]packed mud/_/Freeze:calc,0x8C,0,9999
+ [subject]magic sand/_/Freeze:calc,0x90,0,9999 
+ [subject]Desert Sand/_/Freeze:calc,0x61c,0,9999
+[/group]
+
+
+[group]ITEM_LIST_A07
+ [subject]ore/_/Freeze:calc,0x00,0,9999
+ [subject]Flame stone/_/Freeze:calc,0x24,0,9999
+ [subject]azure stone/_/Freeze:calc,0x28,0,9999
+ [subject]magic stone/_/Freeze:calc,0x04,0,9999
+ [subject]red stone/_/Freeze:calc,0x10,0,9999
+ [subject]blue stone/_/Freeze:calc,0x0C,0,9999
+ [subject]green stone/_/Freeze:calc,0x14,0,9999
+ [subject]purple stone/_/Freeze:calc,0x08,0,9999
+ [subject]white stone/_/Freeze:calc,0x18,0,9999
+ [subject]black stone/_/Freeze:calc,0x1C,0,9999
+ [subject]floating stone/_/Freeze:calc,0x20,0,9999
+ [subject]Pearl stone/_/Freeze:calc,0x30,0,9999
+ [subject]Ramius Stone/_/Freeze:calc,0x34,0,9999
+ [subject]Rien Stone/_/Freeze:calc,0x38,0,9999
+ [subject]Diamond Stone/_/Freeze:calc,0x3C,0,9999
+ [subject]Ice Stone/_/Freeze:calc,0x2C,0,9999
+ [subject]corshino steel/_/Freeze:calc,0x50,0,9999
+ [subject]seton steel/_/Freeze:calc,0x54,0,9999
+ [subject]mithril/_/Freeze:calc,0x58,0,9999
+ [subject]Albuena Steel/_/Freeze:calc,0x5C,0,9999
+ [subject]Pearl Steel/_/Freeze:calc,0x60,0,9999
+ [subject]Reyshia Steel/_/Freeze:calc,0x64,0,9999
+ [subject]Pink Steel/_/Freeze:calc,0x68,0,9999
+ [subject]Black Steel/_/Freeze:calc,0x6C,0,9999
+ [subject]Purple Steel/_/Freeze:calc,0x70,0,9999
+ [subject]Golden Steel/_/Freeze:calc,0x74,0,9999
+ [subject]Electric Rock/_/Freeze:calc,0x120,0,9999 
+ [subject]Gallstones/_/Freeze:calc,-0x4b0,0,9999
+ [subject]Spirit Stones/_/Freeze:calc,-0x4ac,0,9999
+ [subject]Charming Stones/_/Freeze:calc,-0x4a8,0,9999
+ [subject]Philosopher Stone/_/Freeze:calc,0x128,0,9999
+[/group]
+
+
+[group]ITEM_LIST_A08
+ [subject]aromatic herbs/_/Freeze:calc,0x0570,0,9999
+ [subject]green grass/_/Freeze:calc,0x0574,0,9999
+ [subject]water plant/_/Freeze:calc,0x0584,0,9999
+ [subject]white grass/_/Freeze:calc,0x057C,0,9999
+ [subject]withered grass/_/Freeze:calc,0x0578,0,9999
+ [subject]dried grass/_/Freeze:calc,0x0000,0,9999
+ [subject]Fluffy Straw/_/Freeze:calc, 0x258,0,9999
+ [subject]ivy/_/Freeze:calc,0x0008,0,9999
+ [subject]Sturdy Ivy/_/Freeze:calc,0x608,0,9999
+ [subject]evening primrose/_/Freeze:calc,0x0580,0,9999
+ [subject]rainbow grass/_/Freeze:calc,0x0588,0,9999 
+ [subject]Ebony Flower/_/Freeze:calc,0x05B8,0,9999
+ [subject]Darklight Flower/_/Freeze:calc,0x0594,0,9999
+ [subject]Sunflower/_/Freeze:calc,0x0598,0,9999
+ [subject]Dark Grass/_/Freeze:calc,0x604,0,9999
+ [subject]Swan Grass/_/Freeze:calc,0x610,0,9999 
+ [subject]sacred root/_/Freeze:calc,0x058C,0,9999
+ [subject]sacred branch/_/Freeze:calc,0x0590,0,9999
+ [subject]Holy Branch/_/Freeze:calc,0x60c,0,9999 
+ [subject]Suspicious Stem/_/Freeze:calc,0x05BC,0,9999
+[subject]Amazons Herbs/_/Freeze:calc,0x434,0,9999
+[subject]Elven Herbs/_/Freeze:calc,0x438,0,9999
+[subject]Secret Herbs/_/Freeze:calc,0x43c,0,9999
+[subject]Yuichiri Honey/_/Freeze:calc,0x444,0,9999
+[subject]Yuichiri Nectar/_/Freeze:calc,0x448,0,9999
+[/group]
+
+
+[group]ITEM_LIST_A09
+ [subject]red mushroom/_/Freeze:calc,0x04,0,9999
+ [subject]blue mushroom/_/Freeze:calc,0x08,0,9999
+ [subject]purple mushroom/_/Freeze:calc,0x0C,0,9999
+ [subject]rainbow mushroom/_/Freeze:calc,0x10,0,9999
+ [subject]ripe apple/_/Freeze:calc,0x14,0,9999
+ [subject]pumpkin/_/Freeze:calc,0x00,0,9999
+[/group]
+
+
+[group]ITEM_LIST_A10
+ [subject]red string/_/Freeze:calc,0x08,0,9999
+ [subject]blue string/_/Freeze:calc,0x04,0,9999
+ [subject]green string/_/Freeze:calc,0x0C,0,9999
+ [subject]brown string/_/Freeze:calc,0x00,0,9999
+ [subject]white string/_/Freeze:calc,0x10,0,9999
+ [subject]black string/_/Freeze:calc,0x14,0,9999
+ [subject]rainbow thread/_/Freeze:calc,0x18,0,9999
+[/group]
+
+
+[group]ITEM_LIST_MISC
+ [subject]Bronze Coin/_/Freeze:calc,0x1fc,0,9999
+ [subject]Chunk Of Ice/_/Freeze:calc,-0x3bc,0,9999
+ [subject]Purifying Salt/_/Freeze:calc,0xc4,0,9999
+ [subject]Holy Water/_/Freeze:calc,0xc8,0,9999 
+ [subject]Angel Halo/_/Freeze:calc,-0x70,0,9999
+ [subject]Undine tear/_/Freeze:calc,0x48,0,9999
+ [subject]Sacred Charm/_/Freeze:calc,0x1e8,0,9999
+ [subject]Angels Charm/_/Freeze:calc,0x1ec,0,9999
+ [subject]Orange Jelly/_/Freeze:calc,0x4c,0,9999 
+ [subject]Silky Powder/_/Freeze:calc, -0x1b4,0,9999
+ [subject]Dried Noodles/_/Freeze:calc,-0x1b0,0,9999
+ [subject]Golden Rod/_/Freeze:calc,-0x1a8,0,9999
+[/group]
+
+
+[group]ITEM_LIST_BONES
+[subject]Animal Bones/_/Freeze:calc,0x1c0,0,9999
+[subject]Skull/_/Freeze:calc,0x1c4,0,9999
+[subject]Earth Bones/_/Freeze:calc,0x1c8,0,9999
+[subject]Water Bones/_/Freeze:calc,0x1cc,0,9999
+[subject]Fire Bones/_/Freeze:calc,0x1d0,0,9999
+[subject]Electric Bones/_/Freeze:calc,0x1d4,0,9999
+[subject]Holy Bones/_/Freeze:calc,0x1d8,0,9999
+[subject]Dark Bones/_/Freeze:calc,0x1dc,0,9999
+[subject]Divine Bones/_/Freeze:calc,0x1e0,0,9999
+[/group]
+
+[group]ITEM_LIST_LIQUID
+[subject]blue liquid/_/Freeze:calc,0xa0,0,9999
+[subject]Golden Liquid/_/Freeze:calc,0xa4,0,9999
+[subject]Purple Liquid/_/Freeze:calc,0xa8,0,9999
+[subject]Green Liquid/_/Freeze:calc,0xac,0,9999
+[subject]Red Liquid/_/Freeze:calc,0xb0,0,9999
+[subject]Acid/_/Freeze:calc,0xb4,0,9999
+[/group]
+
+
+[group]ITEM_LIST_BLOOD
+[subject]worm blood/_/Freeze:calc,0xf0,0,9999
+[subject]Serpent Blood/_/Freeze:calc,0xf4,0,9999
+[subject]Werewolf Blood/_/Freeze:calc,0xf8,0,9999
+[subject]lizard blood/_/Freeze:calc,0xfc,0,9999
+[subject]lava blood/_/Freeze:calc,0x100,0,9999
+[subject]Harpy Blood/_/Freeze:calc,0x104,0,9999
+[subject]Fox Blood/_/Freeze:calc,0x108,0,9999
+[subject]Snake Blood/_/Freeze:calc,0x10c,0,9999
+[subject]Rym Blood/_/Freeze:calc,0x114,0,9999
+[subject]Chamyl Blood/_/Freeze:calc,0x118,0,9999
+[subject]Dark Dragon Blood/_/Freeze:calc,0x11c,0,9999
+[subject]Mifu Blood/_/Freeze:calc,0x120,0,9999
+[subject]Discolored Blood/_/Freeze:calc,0x128,0,9999
+[/group]
+
+
+[group]ITEM_LIST_FUR_SKIN_SHELL_FIN
+[subject]Waterfowl Skin/_/Freeze:calc,0x140,0,9999
+[subject]Serpent Skin/_/Freeze:calc,0x144,0,9999
+[subject]Lizard skin/_/Freeze:calc,0x148,0,9999
+[subject]Flame Skin/_/Freeze:calc,0x14c,0,9999
+[subject]Electric Skin/_/Freeze:calc,0x150,0,9999
+[subject]Fish Scale/_/Freeze:calc,0x154,0,9999
+[subject]Werewolf Fur/_/Freeze:calc,0x158,0,9999
+[subject]Giant Skin/_/Freeze:calc,0x15c,0,9999
+[subject]Red Giant Skin/_/Freeze:calc,0x160,0,9999
+[subject]Blue Giant Skin/_/Freeze:calc,0x164,0,9999
+[subject]Soft Fur/_/Freeze:calc,0x168,0,9999
+[subject]Fox Fur/_/Freeze:calc,0x16c,0,9999
+[subject]Rym Skin/_/Freeze:calc,0x170,0,9999
+[subject]Chamyl Skin/_/Freeze:calc,0x174,0,9999
+[subject]Rotted Skin/_/Freeze:calc,0x178,0,9999
+[subject]Mifu Skin/_/Freeze:calc,0x17c,0,9999
+[subject]Demon Skin/_/Freeze:calc,0x184,0,9999
+[subject]Rotted Fur/_/Freeze:calc,0x18c,0,9999
+[subject]Insect Shell/_/Freeze:calc,0x1b8,0,9999
+[subject]Gian Husk/_/Freeze:calc,0x1bc,0,9999
+[subject]Bekorito Shell/_/Freeze:calc,0x1c0,0,9999
+[subject]Animal Fin/_/Freeze:calc,0x230,0,9999
+[subject]Mesai Beak/_/Freeze:calc,0x234,0,9999
+[subject]Monster Fin/_/Freeze:calc,0x238,0,9999
+[subject]large fish fin/_/Freeze:calc,0x23c,0,9999
+[subject]Huge Fish Fin/_/Freeze:calc,0x240,0,9999
+[/group]
+
+
+[group]ITEM_LIST_FEATHER_WING
+[subject]Feathers/_/Freeze:calc,0x1e0,0,9999
+[subject]Mesai Feathers/_/Freeze:calc,0x1e4,0,9999
+[subject]Insect Wing/_/Freeze:calc,0x1e8,0,9999
+[subject]Angel Feather/_/Freeze:calc,0x1ec,0,9999
+[subject]Bat Wing/_/Freeze:calc,0x1f8,0,9999
+[subject]Black Bat Wing/_/Freeze:calc,0x1fc,0,9999
+[subject]Mare Wing/_/Freeze:calc,0x200,0,9999
+[subject]Bekorito Wing/_/Freeze:calc,0x204,0,9999
+[subject]Fairy Wing/_/Freeze:calc,0x208,0,9999
+[subject]Stone Wing/_/Freeze:calc,0x20c,0,9999
+[subject]Harpua Feather/_/Freeze:calc,0x210,0,9999
+[subject]Pink Maid Feather/_/Freeze:calc,0x214,0,9999
+[subject]Dark Maid Feather/_/Freeze:calc,0x218,0,9999
+[subject]Purple Maid Wing/_/Freeze:calc,0x21c,0,9999
+[subject]Gold Maid Feather/_/Freeze:calc,0x220,0,9999
+[/group]
+
+
+[group]ITEM_LIST_CLAW_FANG
+[subject]Goble Claw/_/Freeze:calc,0x258,0,9999
+[subject]Werewolf Claw/_/Freeze:calc,0x25c,0,9999
+[subject]Lizard Claw/_/Freeze:calc,0x260,0,9999
+[subject]Fire Claw/_/Freeze:calc,0x264,0,9999
+[subject]Electric Claw/_/Freeze:calc,0x268,0,9999
+[subject]Gian Insect Claw/_/Freeze:calc,0x270,0,9999
+[subject]Demon Claw/_/Freeze:calc,0x274,0,9999
+[subject]Fox Claw/_/Freeze:calc,0x280,0,9999
+[subject]Snake Claw/_/Freeze:calc,0x284,0,9999
+[subject]Rym Claw/_/Freeze:calc,0x28c,0,9999
+[subject]Chamyl Claw/_/Freeze:calc,0x290,0,9999
+[subject]Rotted Claw/_/Freeze:calc,0x294,0,9999
+[subject]Mifu Claw/_/Freeze:calc,0x298,0,9999
+[subject]Huge Talon/_/Freeze:calc,0x29c,0,9999
+[subject]Devine Claw/_/Freeze:calc,0x2a0,0,9999
+[subject]Goble Fang/_/Freeze:calc,0x2d0,0,9999
+[subject]Lizard Fang/_/Freeze:calc,0x2d4,0,9999
+[subject]Fire Fang/_/Freeze:calc,0x2d8,0,9999
+[subject]Electric Fang/_/Freeze:calc,0x2dc,0,9999
+[subject]Serpent Fang/_/Freeze:calc,0x2e0,0,9999
+[subject]Huge Fish Fang/_/Freeze:calc,0x2e4,0,9999
+[subject]Massive Fish Fang/_/Freeze:calc,0x2e8,0,9999
+[subject]Bat Fang/_/Freeze:calc,0x2ec,0,9999
+[subject]Black Bat Fang/_/Freeze:calc,0x2f0,0,9999
+[subject]Fox Fang/_/Freeze:calc,0x2f4,0,9999
+[subject]Snake Fang/_/Freeze:calc,0x2f8,0,9999
+[subject]Rym Fang/_/Freeze:calc,0x300,0,9999
+[subject]Chamyl Fang/_/Freeze:calc,0x304,0,9999
+[subject]Rotted Fang/_/Freeze:calc,0x308,0,9999
+[subject]Mifu Fang/_/Freeze:calc,0x30c,0,9999
+[/group]
+
+
+[group]ITEM_LIST_HORN_EYE_STINGER_HAIR_TAIL
+[subject]Narwhal Horn/_/Freeze:calc,0x324,0,9999
+[subject]Ice Queen Icicle/_/Freeze:calc,0x328,0,9999
+[subject]Giant Fish Eye/_/Freeze:calc,0x348,0,9999
+[subject]Enormous Fish Eye/_/Freeze:calc,0x34c,0,9999
+[subject]Venomous Stinger/_/Freeze:calc,0x370,0,9999
+[subject]Massive Stinger/_/Freeze:calc,0x374,0,9999
+[subject]Mare Tail/_/Freeze:calc,0x398,0,9999
+[subject]Silver Hair/_/Freeze:calc,0x39c,0,9999
+[subject]Bushy Hair/_/Freeze:calc,0x3a0,0,9999
+[/group]
+
+
+[group]ITEM_LIST_ESSENCE
+[subject]Gnome Essence/_/Freeze:calc,0x410,0,9999
+[subject]Undine Essence/_/Freeze:calc,0x414,0,9999
+[subject]Ifrit Essence/_/Freeze:calc,0x418,0,9999
+[subject]Sprite Essence/_/Freeze:calc,0x41c,0,9999
+[subject]Soul Essence/_/Freeze:calc,0x420,0,9999
+[subject]Ghost Essence/_/Freeze:calc,0x424,0,9999
+[subject]Angel Essence/_/Freeze:calc,0x428,0,9999
+[subject]Mare Essence/_/Freeze:calc,0x434,0,9999
+[subject]Demon Essence/_/Freeze:calc,0x438,0,9999
+[subject]Elemental Essence/_/Freeze:calc,0x43c,0,9999
+[/group]
+
+
+[group]ITEM_LIST_FRAGMENTS_CRYSTAL_BEADS
+[subject]Kankuri Fragments/_/Freeze:calc,0x70,0,9999
+[subject]Sand Fragments/_/Freeze:calc,0x74,0,9999
+[subject]Frozen Fragments/_/Freeze:calc,0x78,0,9999
+[subject]Flame Fragments/_/Freeze:calc,0x7c,0,9999
+[subject]Static Fragments/_/Freeze:calc,0x80,0,9999
+[subject]Red Crystal/_/Freeze:calc,0x84,0,9999
+[subject]Blue Crystal/_/Freeze:calc,0x88,0,9999
+[subject]Golden Crystal/_/Freeze:calc,0x8c,0,9999
+[subject]purple crystal/_/Freeze:calc,0x90,0,999
+[subject]Fairy Beads/_/Freeze:calc,0xa8,0,9999
+[subject]Angel beads/_/Freeze:calc,0xac,0,9999
+[subject]Fiend Beads/_/Freeze:calc,0xb8,0,9999
+[subject]Devil Beads/_/Freeze:calc,0xbc,0,9999
+[subject]Dragon Beads/_/Freeze:calc,0xc0,0,9999
+[/group]
+
+[group]ITEM_LIST_ARTIFACTS
+[subject]Soldier Ring/_/Freeze:calc,-0xa8,0,9999
+[subject]Gladiator Ring/_/Freeze:calc,-0xa4,0,9999
+[subject]Iron Wall Ring/_/Freeze:calc,-0xa0,0,9999
+[subject]Fortress Ring/_/Freeze:calc,-0x9c,0,9999
+[subject]Tower Necklace/_/Freeze:calc,-0x98,0,9999
+[subject]Heaven Necklace/_/Freeze:calc,-0x94,0,9999
+[subject]Shield Ring/_/Freeze:calc,-0x90,0,9999
+[subject]Barrier Ring/_/Freeze:calc,-0x8c,0,9999
+[subject]Warrior Proof/_/Freeze:calc,-0x88,0,9999
+[subject]Knight Proof/_/Freeze:calc,-0x84,0,9999
+[subject]Mage Proof/_/Freeze:calc,-0x80,0,9999
+[subject]Sage Proof/_/Freeze:calc,-0x7c,0,9999
+[subject]Tear of Mars/_/Freeze:calc,-0x78,0,9999
+[subject]Maria Heart/_/Freeze:calc,-0x74,0,9999
+[subject]Stynia/_/Freeze:calc,-0x70,0,9999
+[subject]Eushully Tiara/_/Freeze:calc,-0x6c,0,9999
+[subject]Wing Bracelet/_/Freeze:calc,-0x68,0,9999
+[subject]Teleport Bracelet/_/Freeze:calc,-0x60,0,9999
+[subject]Mining Bracelet/_/Freeze:calc,-0x5c,0,9999
+[subject]Fish Bracelet/_/Freeze:calc,-0x58,0,9999
+[subject]Magma Bracelet/_/Freeze:calc,-0x54,0,9999
+[subject]Mole Bracelet/_/Freeze:calc,-0x50,0,9999
+[subject]Swift Anklet/_/Freeze:calc,-0x4c,0,9999
+[subject]Rubber Bracelet/_/Freeze:calc,-0x48,0,9999
+[subject]Hawkeye Bracelet/_/Freeze:calc,0x0c,0,9999
+[subject]Master Key/_/Freeze:calc,-0x44,0,9999
+[subject]Hermit Monocle/_/Freeze:calc,-0x40,0,9999
+[subject]Berserker Charm/_/Freeze:calc,-0x3c,0,9999
+[subject]Reflector/_/Freeze:calc,-0x38,0,9999
+[subject]Dampener Bracelet/_/Freeze:calc,-0x184,0,9999
+[subject]Resistance Bracelet/_/Freeze:calc,-0x180,0,9999
+[subject]Canceller Bracelet/_/Freeze:calc,-0x17c,0,9999
+[subject]Gnome Necklace/_/Freeze:calc,-0x34,0,9999
+[subject]Undine Necklace/_/Freeze:calc,-0x28,0,9999
+[subject]Ifrit Necklace/_/Freeze:calc,-0x1c,0,9999
+[subject]Sprite Necklace/_/Freeze:calc,-0x10,0,9999
+[subject]Angel Necklace/_/Freeze:calc,-0x04,0,9999
+[subject]Demon Necklace/_/Freeze:calc,0x08,0,9999
+[subject]Hero Necklace/_/Freeze:calc,0x14,0,9999
+[subject]Marwen Ring/_/Freeze:calc,0x20,0,9999
+[subject]Marwen Necklace/_/Freeze:calc,0x24,0,9999
+[subject]Sunora/_/Freeze:calc,0x28,0,9999
+[subject]Ful Mill/_/Freeze:calc,0x30,0,9999
+[subject]Full Tears/_/Freeze:calc,0x34,0,9999
+[subject]Grotina/_/Freeze:calc,0x38,0,9999
+[subject]Iron Buckler/_/Freeze:calc,0x40,0,9999
+[subject]Soldier Shield/_/Freeze:calc,0x44,0,9999
+[subject]Knight Shield/_/Freeze:calc,0x48,0,9999
+[subject]Mithril Shield/_/Freeze:calc,0x4c,0,9999
+[subject]Reyshia Shield/_/Freeze:calc,0x50,0,9999
+[subject]Demon Shield/_/Freeze:calc,0x54,0,9999
+[subject]Leather Buckler/_/Freeze:calc,0x58,0,9999
+[subject]Skin Shield/_/Freeze:calc,0x60,0,9999
+[subject]Scale Shield/_/Freeze:calc,0x64,0,9999
+[subject]Carapace Shield/_/Freeze:calc,0x68,0,9999
+[subject]Dragon Shield/_/Freeze:calc,0x6c,0,9999
+[subject]Shell Shield/_/Freeze:calc,0x5c,0,9999
+[subject]Angelwing Shield/_/Freeze:calc,0x70,0,9999
+[subject]Hero Shield/_/Freeze:calc,0x74,0,9999
+[subject]Training Bracelet/_/Freeze:calc,0x78,0,9999
+[subject]Royal Necklace/_/Freeze:calc,0x7c,0,9999
+[subject]Python Bracelet/_/Freeze:calc,0x80,0,9999
+[subject]Pure Anklet/_/Freeze:calc,0x84,0,9999
+[subject]Secret Bracelet/_/Freeze:calc,0x88,0,9999
+[subject]Lucky Bracelet/_/Freeze:calc,0x8c,0,9999
+[subject]Enduring Collar/_/Freeze:calc,0x90,0,9999
+[subject]Revival Bracelet/_/Freeze:calc,0x94,0,9999
+[subject]Refilling Bracelet/_/Freeze:calc,0x98,0,9999
+[subject]Mirror Bracelet/_/Freeze:calc,0x9c,0,9999
+[subject]Time Bracelet/_/Freeze:calc,0xa0,0,9999
+[subject]Charisma Bracelet/_/Freeze:calc,0xa4,0,9999
+[subject]Desperate Bracelet/_/Freeze:calc,0xa8,0,9999
+[subject]Deathless Bracelet/_/Freeze:calc,0xac,0,9999
+[subject]Mountain Necklace/_/Freeze:calc,0xb0,0,9999
+[subject]Blizzard Necklace/_/Freeze:calc,0xb4,0,9999
+[subject]Inferno Necklace/_/Freeze:calc,0xb8,0,9999
+[subject]Typhoon Necklace/_/Freeze:calc,0xbc,0,9999
+[subject]Sanctified Necklace/_/Freeze:calc,0xc0,0,9999
+[subject]Nightmare Necklace/_/Freeze:calc,0xc4,0,9999
+[subject]Deadbeat Ring/_/Freeze:calc,0xc8,0,9999
+[subject]Goddess Sculpture/_/Freeze:calc,-0x30,0,9999
+[subject]Reaper Bane/_/Freeze:calc,-0x260,0,9999
+[subject]Faithful Necklace/_/Freeze:calc,-0x25c,0,9999
+[subject]Bullseye Ring/_/Freeze:calc,-0x258,0,9999
+[subject]Piercing Bracelet/_/Freeze:calc,-0x254,0,9999
+[subject]Desperation Bracelet/_/Freeze:calc,-0x250,0,9999
+[subject]Adventure Set/_/Freeze:calc,0x00,0,9999
+[subject]Eastern Hairpin/_/Freeze:calc,0x04,0,9999
+[subject]Zilterry Insignia/_/Freeze:calc,0x10,0,9999
+[subject]Eleven Ornament/_/Freeze:calc,0x18,0,9999
+[subject]Ice Mana Soul/_/Freeze:calc,0x1c,0,9999
+[subject]Tail Ornament/_/Freeze:calc,0x2c,0,9999
+[subject]Blue Sky Bracers/_/Freeze:calc,0x3c,0,9999
+[subject]Beautiful Jewels/_/Freeze:calc,-0x64,0,9999
+[subject]Twin Leaf Clover Male/_/Freeze:calc,-0x1CC,0,9999
+[subject]Twin Leaf Clover Female/_/Freeze:calc,-0x1C8,0,9999
+[subject]Shell Of Memories/_/Freeze:calc,-0x1C4,0,9999
+[subject]Flame Pouch/_/Freeze:calc,-0x1C0,0,9999
+[subject]Gaptahl Saddle/_/Freeze:calc,-0x1BC,0,9999
+[subject]Liebe Microphone/_/Freeze:calc,-0x1B8,0,9999
+[subject]Jet Black Gem/_/Freeze:calc,-0x1B4,0,9999
+[subject]Training Dumbbell/_/Freeze:calc,-0x1B0,0,9999
+[subject]Magicans Mask/_/Freeze:calc,-0x1ac,0,9999
+[subject]Fairy Wings/_/Freeze:calc,-0x1a8,0,9999
+[subject]Beggiade Veil/_/Freeze:calc,-0x1a4,0,9999
+[subject]White Maid Charm/_/Freeze:calc,-0x1a0,0,9999
+[subject]Black Maid Charm/_/Freeze:calc,-0x19c,0,9999
+[subject]Eggy Bucket/_/Freeze:calc,-0x198,0,9999
+[subject]Wooden Sword/_/Freeze:calc,-0x194,0,9999
+[subject]Marsterria Crest/_/Freeze:calc,-0x190,0,9999
+[subject]Menfil Proof/_/Freeze:calc,-0x18c,0,9999
+[subject]Ring of Control/_/Freeze:calc,-0x188,0,9999
+[subject]Saints Necklace/_/Freeze:calc,-0x2c,0,9999
+[subject]Demon Lord Doll/_/Freeze:calc,-0x24,0,9999
+[subject]Demon Lord Shard/_/Freeze:calc,-0x20,0,9999
+[subject]Red Mantle/_/Freeze:calc,-0x18,0,9999
+[subject]Pompous Mantle/_/Freeze:calc,-0x14,0,9999
+[subject]Animation Stone/_/Freeze:calc,-0x0c,0,9999
+[subject]Almighty Stone/_/Freeze:calc,-0x08,0,9999
+[/group]
+
+[group]ITEM_LIST_WEAPONS_01
+	[subject]Iron Hammer/_/Freeze:calc,0x00,0,9999
+	[subject]Beginner Hammer/_/Freeze:calc,0x04,0,9999
+	[subject]Battle Axe/_/Freeze:calc,0x08,0,9999
+	[subject]Large Hammer/_/Freeze:calc,0x0c,0,9999
+	[subject]Initiate Hammer/_/Freeze:calc,0x14,0,9999
+	[subject]Mithril Hammer/_/Freeze:calc,0x18,0,9999
+	[subject]Earth Axe/_/Freeze:calc,0x1c,0,9999
+//	[subject]?????/_/Freeze:calc,0x20,0,9999
+//	[subject]?????/_/Freeze:calc,0x24,0,9999
+	[subject]Amazoness Axe/_/Freeze:calc,0x28,0,9999
+	[subject]Troll Hammer/_/Freeze:calc,0x2c,0,9999
+	[subject]Soul Maul/_/Freeze:calc,0x30,0,9999
+	[subject]Crimson Seal/_/Freeze:calc,0x50,0,9999
+//	[subject]?????/_/Freeze:calc,0x34,0,9999
+	[subject]Demon Hammer/_/Freeze:calc,0x38,0,9999
+	[subject]Master Hammer/_/Freeze:calc,0x64,0,9999
+	[subject]G. Master Hammer/_/Freeze:calc,0x68,0,9999
+//	[subject]?????/_/Freeze:calc,0x3c,0,9999
+	[subject]Chamyl Hammer/_/Freeze:calc,0x40,0,9999
+	[subject]Reyshia Hammer/_/Freeze:calc,0x58,0,9999
+	[subject]Mifu Hammer/_/Freeze:calc,0x44,0,9999
+	[subject]Baroque Axe/_/Freeze:calc,0x4c,0,9999
+//	[subject]?????/_/Freeze:calc,0x5c,0,9999
+//	[subject]?????/_/Freeze:calc,0x60,0,9999
+	[subject]Zorn Battle Axe/_/Freeze:calc,0x6c,0,9999
+	[subject]Corrupt Axe/_/Freeze:calc,0x54,0,9999
+	[subject]Fairy Hammer/_/Freeze:calc,0x48,0,9999
+	[subject]Goble Axe/_/Freeze:calc,0x10,0,9999
+	[subject]Meister Hammer/_/Freeze:calc,0x74,0,9999
+	[subject]Carbonel Hammer/_/Freeze:calc,0x70,0,9999
+	[subject]Hammer of Gods/_/Freeze:calc,0x78,0,9999
+	[subject]God King Hammer/_/Freeze:calc,0x7c,0,9999
+	[subject]Explosive Hammer/_/Freeze:calc,0x80,0,9999
+	[subject]Frozen Hammer/_/Freeze:calc,0x84,0,9999
+	[subject]Flame Fox Hammer/_/Freeze:calc,0x88,0,9999
+	[subject]Machspeed Hammer/_/Freeze:calc,0x8c,0,9999
+	[subject]Legendary Hammer/_/Freeze:calc,0x90,0,9999
+	[subject]Shell Battlehammer/_/Freeze:calc,0x94,0,9999
+	[subject]The Annihilator/_/Freeze:calc,0x98,0,9999
+	[subject]Deadbeat Hammer/_/Freeze:calc,0x188,0,9999	
+[/group]
+
+[group]ITEM_LIST_WEAPONS_02
+	[subject]Staff/_/Freeze:calc,0x00,0,9999
+	[subject]Staff of Light/_/Freeze:calc,0x04,0,9999
+	[subject]Tiger Bell/_/Freeze:calc,0x08,0,9999
+	[subject]Mithril Staff/_/Freeze:calc,0x0c,0,9999
+	[subject]Magi Staff/_/Freeze:calc,0x10,0,9999
+	[subject]Swanwing Staff/_/Freeze:calc,0x14,0,9999
+	[subject]Fossil Staff/_/Freeze:calc,0x18,0,9999
+	[subject]Slicer Staff/_/Freeze:calc,0x20,0,9999
+	[subject]Sword Cane/_/Freeze:calc,0x28,0,9999
+	[subject]Barrier Staff/_/Freeze:calc,0x24,0,9999
+	[subject]Heirloom Staff/_/Freeze:calc,0x2c,0,9999
+	[subject]Witch Wand/_/Freeze:calc,0x30,0,9999
+	[subject]Halo Staff/_/Freeze:calc,0x34,0,9999
+	[subject]Blue Wing/_/Freeze:calc,0x78,0,9999
+	[subject]Pumpkin Rod/_/Freeze:calc,0x38,0,9999
+	[subject]Flametail/_/Freeze:calc,0x3c,0,9999
+	[subject]Rymscale Staff/_/Freeze:calc,0x40,0,9999
+	[subject]Reyshia Rod/_/Freeze:calc,0x48,0,9999
+	[subject]Mifuscale Staff/_/Freeze:calc,0x44,0,9999
+	[subject]Archmage Staff/_/Freeze:calc,0x58,0,9999
+//	[subject]?????/_/Freeze:calc,0x4c,0,9999
+	[subject]Seal Staff/_/Freeze:calc,0x1c,0,9999
+	[subject]Miracle Rod/_/Freeze:calc,0x50,0,9999
+	[subject]Frozen Staff/_/Freeze:calc,0x5c,0,9999
+	[subject]Karmic Staff/_/Freeze:calc,0x60,0,9999
+	[subject]Magical Stick/_/Freeze:calc,0x54,0,9999
+	[subject]Bell Staff/_/Freeze:calc,0x64,0,9999
+	[subject]Mage Bell Staff/_/Freeze:calc,0x68,0,9999
+	[subject]Promise Staff/_/Freeze:calc,0x6c,0,9999
+	[subject]Queen Staff/_/Freeze:calc,0x70,0,9999
+	[subject]Soulseal Staff/_/Freeze:calc,0x74,0,9999
+	[subject]Priestess Staff/_/Freeze:calc,0x7c,0,9999
+	[subject]Earth Mana Staff/_/Freeze:calc,0x80,0,9999
+	[subject]Ocean Mana Staff/_/Freeze:calc,0x84,0,9999
+	[subject]Volcano Mana Staff/_/Freeze:calc,0x88,0,9999
+	[subject]Sky Mana Staff/_/Freeze:calc,0x8c,0,9999
+	[subject]Temple Staff/_/Freeze:calc,0x90,0,9999
+	[subject]Alaina Staff/_/Freeze:calc,0x94,0,9999
+	[subject]Chamylfang Staff/_/Freeze:calc,0x9c,0,9999
+	[subject]Dragonfire Staff/_/Freeze:calc,0xa0,0,9999
+	[subject]Dragonbreath Staff/_/Freeze:calc,0xa4,0,9999
+	[subject]Dark Dragon Staff/_/Freeze:calc,0xa8,0,9999
+	[subject]Zilterry Staff/_/Freeze:calc,0xac,0,9999
+	[subject]Seraphic Staff/_/Freeze:calc,0xb0,0,9999
+	[subject]Age Rod/_/Freeze:calc,0xb4,0,9999	
+	[subject]Folter Rod/_/Freeze:calc,0x98,0,9999
+//	[subject]?????/_/Freeze:calc,0xb8,0,9999
+//	[subject]?????/_/Freeze:calc,0xbc,0,9999
+	[subject]Deadbeat Rod/_/Freeze:calc,0x18c,0,9999
+[/group]
+
+[group]ITEM_LIST_WEAPONS_03
+	[subject]Sword/_/Freeze:calc,0x00,0,9999
+	[subject]Enchanted Knife/_/Freeze:calc,0x04,0,9999
+	[subject]Suzaku Sword/_/Freeze:calc,0x08,0,9999
+	[subject]Sui Iuris/_/Freeze:calc,0x0c,0,9999
+	[subject]Blue Dragon/_/Freeze:calc,0x10,0,9999
+	[subject]Sea Dragon/_/Freeze:calc,0x14,0,9999
+	[subject]Beast Fang/_/Freeze:calc,0x18,0,9999
+	[subject]Blue Fang/_/Freeze:calc,0x1c,0,9999
+	[subject]Flametongue/_/Freeze:calc,0x20,0,9999
+	[subject]Mithril Sword/_/Freeze:calc,0x24,0,9999
+	[subject]Black Sword/_/Freeze:calc,0x28,0,9999
+//	[subject]?????/_/Freeze:calc,0x2c,0,9999
+//	[subject]?????/_/Freeze:calc,0x30,0,9999
+//	[subject]?????/_/Freeze:calc,0x34,0,9999
+//	[subject]?????/_/Freeze:calc,0x38,0,9999
+	[subject]Angel Blade/_/Freeze:calc,0x3c,0,9999
+	[subject]Naqua Ninja Blade/_/Freeze:calc,0x40,0,9999
+//	[subject]?????/_/Freeze:calc,0x44,0,9999
+//	[subject]?????/_/Freeze:calc,0x48,0,9999
+//	[subject]?????/_/Freeze:calc,0x4c,0,9999
+	[subject]Rym Dragon Sword/_/Freeze:calc,0x50,0,9999
+	[subject]Mifu Dragon Sword/_/Freeze:calc,0x54,0,9999
+	[subject]Reyshia Sword/_/Freeze:calc,0x58,0,9999
+	[subject]Divine Blue Fang/_/Freeze:calc,0x68,0,9999
+	[subject]Disna/_/Freeze:calc,0x6c,0,9999
+	[subject]Toy Knife/_/Freeze:calc,0x88,0,9999
+	[subject]Zaulura/_/Freeze:calc,0x5c,0,9999
+	[subject]Thunder Clap/_/Freeze:calc,0x60,0,9999
+	[subject]Persoa Blade/_/Freeze:calc,0x64,0,9999
+	[subject]Soulking Sword/_/Freeze:calc,0x84,0,9999
+	[subject]Haishel Sword/_/Freeze:calc,0x70,0,9999
+	[subject]Powerless Sword/_/Freeze:calc,0x80,0,9999
+	[subject]Eastern Moon/_/Freeze:calc,0x74,0,9999
+	[subject]Crescent Moon/_/Freeze:calc,0x78,0,9999
+	[subject]Cutting Moon/_/Freeze:calc,0x7c,0,9999
+	[subject]Genbu/_/Freeze:calc,0x8c,0,9999
+	[subject]Seiryuu/_/Freeze:calc,0x90,0,9999
+	[subject]Suzaku/_/Freeze:calc,0x94,0,9999
+	[subject]Byakko/_/Freeze:calc,0x98,0,9999
+	[subject]Kitchen Knife/_/Freeze:calc,0x9c,0,9999
+	[subject]B.N.H. Knife/_/Freeze:calc,0xa0,0,9999
+	[subject]Deadbeat Sword/_/Freeze:calc,0x18c,0,9999
+[/group]
+
+[group]ITEM_LIST_WEAPONS_04
+	[subject]Short Bow/_/Freeze:calc,0x00,0,9999
+	[subject]Wing Bow/_/Freeze:calc,0x04,0,9999
+	[subject]Reinforced Bow/_/Freeze:calc,0x08,0,9999
+	[subject]Rapid Bow/_/Freeze:calc,0x0c,0,9999
+	[subject]Darksun Bow/_/Freeze:calc,0x18,0,9999
+	[subject]Swanwing Bow/_/Freeze:calc,0x20,0,9999
+	[subject]Elven Bow/_/Freeze:calc,0x10,0,9999
+//	[subject]?????/_/Freeze:calc,0x14,0,9999
+	[subject]Sacred Bow/_/Freeze:calc,0x94,0,9999
+	[subject]Anfal/_/Freeze:calc,0x1c,0,9999
+//	[subject]?????/_/Freeze:calc,0x24,0,9999
+	[subject]Mare Bow/_/Freeze:calc,0x28,0,9999
+	[subject]Morph Bow/_/Freeze:calc,0x98,0,9999
+	[subject]Grazam/_/Freeze:calc,0x2c,0,9999
+//	[subject]?????/_/Freeze:calc,0x30,0,9999
+	[subject]Crimson Bow/_/Freeze:calc,0x34,0,9999
+	[subject]Rym Bone Bow/_/Freeze:calc,0x3c,0,9999
+//	[subject]?????/_/Freeze:calc,0x40,0,9999
+	[subject]Reyshia Bow/_/Freeze:calc,0x48,0,9999
+	[subject]Dryad Flatbow/_/Freeze:calc,0x5c,0,9999
+	[subject]Mifu Bone Bow/_/Freeze:calc,0x44,0,9999
+	[subject]Dryad Shortbow/_/Freeze:calc,0x60,0,9999
+	[subject]Herse Parfaite/_/Freeze:calc,0x54,0,9999
+	[subject]Medias/_/Freeze:calc,0x38,0,9999
+	[subject]Angel Bow/_/Freeze:calc,0x4c,0,9999
+	[subject]Fallen Angel Bow/_/Freeze:calc,0x50,0,9999
+//	[subject]?????/_/Freeze:calc,0x58,0,9999
+	[subject]Gnome Bow/_/Freeze:calc,0x64,0,9999
+	[subject]Lightning Bow/_/Freeze:calc,0x68,0,9999
+	[subject]Ev-Yuichiri/_/Freeze:calc,0x6c,0,9999
+//	[subject]?????/_/Freeze:calc,0x70,0,9999
+//	[subject]?????/_/Freeze:calc,0x74,0,9999
+//	[subject]?????/_/Freeze:calc,0x78,0,9999
+	[subject]Lun-Stelina/_/Freeze:calc,0x7c,0,9999
+	[subject]Archer Retel/_/Freeze:calc,0x80,0,9999
+	[subject]Alsel Retel/_/Freeze:calc,0x84,0,9999
+	[subject]Tortel Retel/_/Freeze:calc,0x88,0,9999
+	[subject]Kinolas Retel/_/Freeze:calc,0x8c,0,9999
+	[subject]Zeo/_/Freeze:calc,0x90,0,9999
+	[subject]One Ton Ball/_/Freeze:calc,0x9c,0,9999
+	[subject]Icicle Bow/_/Freeze:calc,0xa0,0,9999
+	[subject]Phoenix Bow/_/Freeze:calc,0xa4,0,9999
+	[subject]Edel Swordbow/_/Freeze:calc,0xa8,0,9999
+	[subject]Ryugna Swordbow/_/Freeze:calc,0xac,0,9999
+	[subject]Sylph Parfaite/_/Freeze:calc,0xb0,0,9999
+	[subject]Sister Love/_/Freeze:calc,0xb4,0,9999
+	[subject]Brother Love/_/Freeze:calc,0xb8,0,9999
+	[subject]Devil Blue Sky/_/Freeze:calc,0xbc,0,9999
+	[subject]Deadbeat Bow/_/Freeze:calc,0x18c,0,9999
+[/group]
+
+[group]ITEM_LIST_WEAPONS_05
+	[subject]Crystal/_/Freeze:calc,0x00,0,9999
+	[subject]Blue Crystal/_/Freeze:calc,0x04,0,9999
+	[subject]Earth Crystal/_/Freeze:calc,0x34,0,9999
+	[subject]Purple Crystal/_/Freeze:calc,0x08,0,9999
+	[subject]Bagre Eyeball/_/Freeze:calc,0x20,0,9999
+	[subject]Prism Crystal/_/Freeze:calc,0x0c,0,9999
+	[subject]Frozen Crystal/_/Freeze:calc,0x10,0,9999
+	[subject]Fire Crystal/_/Freeze:calc,0x14,0,9999
+	[subject]Obsidian Crystal/_/Freeze:calc,0x18,0,9999
+	[subject]Magnetic Crystal/_/Freeze:calc,0x1c,0,9999
+	[subject]Soul Crystal/_/Freeze:calc,0x24,0,9999
+	[subject]Princess Crystal/_/Freeze:calc,0x28,0,9999
+	[subject]Ten Ton Ball/_/Freeze:calc,0x2c,0,9999
+	[subject]Silver Crystal/_/Freeze:calc,0x30,0,9999
+	[subject]Dragon Eye/_/Freeze:calc,0x38,0,9999
+	[subject]Meteorite/_/Freeze:calc,0x3c,0,9999
+	[subject]Kankuri Heart/_/Freeze:calc,0x40,0,9999
+	[subject]Seraph Crystal/_/Freeze:calc,0x44,0,9999
+	[subject]Bowling Ball/_/Freeze:calc,0x48,0,9999
+	[subject]Crystal Ball/_/Freeze:calc,0x4c,0,9999	
+[/group]
+
+[group]ITEM_LIST_WEAPONS_06
+	[subject]Plain Pipe/_/Freeze:calc,0x00,0,9999
+	[subject]Wooden Pipe/_/Freeze:calc,0x04,0,9999
+	[subject]Iron Pipe/_/Freeze:calc,0x08,0,9999
+	[subject]Black Pipe/_/Freeze:calc,0x0c,0,9999
+	[subject]Acrid Pipe/_/Freeze:calc,0x10,0,9999
+	[subject]Chilling Pipe/_/Freeze:calc,0x14,0,9999
+	[subject]Golden Pipe/_/Freeze:calc,0x18,0,9999
+	[subject]Senko Pipe/_/Freeze:calc,0x1c,0,9999
+	[subject]Elegant Pipe/_/Freeze:calc,0x20,0,9999
+	[subject]Silver Pipe/_/Freeze:calc,0x24,0,9999
+	[subject]Reyshia Pipe/_/Freeze:calc,0x28,0,9999
+	[subject]Bewitching Pipe/_/Freeze:calc,0x2c,0,9999
+	[subject]Lucky Pipe/_/Freeze:calc,0x30,0,9999
+	[subject]Azure Sky Pipe/_/Freeze:calc,0x34,0,9999
+	[subject]Devil Pipe/_/Freeze:calc,0x38,0,9999
+	[subject]Goddess Pipe/_/Freeze:calc,0x3c,0,9999
+	[subject]Earth Pipe/_/Freeze:calc,0x40,0,9999
+	[subject]Frozen Pipe/_/Freeze:calc,0x44,0,9999
+	[subject]Inferno Pipe/_/Freeze:calc,0x48,0,9999
+	[subject]Conflagration Pipe/_/Freeze:calc,0x4c,0,9999
+[/group]
+
+[group]ITEM_LIST_WEAPONS_07
+
+	//----Generic gloves----
+	
+	[subject]Regular Gloves/_/Freeze:calc,0x00,0,9999
+	[subject]Cat Gloves/_/Freeze:calc,0x04,0,9999
+	[subject]White Cat Gloves/_/Freeze:calc,0x08,0,9999
+	[subject]Black Cat Gloves/_/Freeze:calc,0x0c,0,9999
+	[subject]Calico Cat Gloves/_/Freeze:calc,0x10,0,9999
+	[subject]Hot Blooded Gloves/_/Freeze:calc,0x20,0,9999
+	[subject]Wolf Gloves/_/Freeze:calc,0x14,0,9999
+	[subject]One-Two Gloves/_/Freeze:calc,0x1c,0,9999
+	[subject]Lion Gloves/_/Freeze:calc,0x18,0,9999
+	[subject]Fox Gloves/_/Freeze:calc,0x24,0,9999
+	[subject]Tiger Gloves/_/Freeze:calc,0x28,0,9999
+	[subject]Demon Gloves/_/Freeze:calc,0x2c,0,9999
+	[subject]Special Gloves/_/Freeze:calc,0x30,0,9999
+	[subject]Cat Maid Gloves/_/Freeze:calc,0x34,0,9999
+	[subject]Miracle Gloves/_/Freeze:calc,0x38,0,9999
+	[subject]Dragon Gloves/_/Freeze:calc,0x3c,0,9999
+	[subject]Rocket Punch/_/Freeze:calc,0x40,0,9999
+	[subject]Warm Stone Gloves/_/Freeze:calc,0x84,0,9999
+	[subject]Icicle Gloves/_/Freeze:calc,0x88,0,9999
+	[subject]Razor Gloves/_/Freeze:calc,0x8c,0,9999
+	[subject]Drill Gloves/_/Freeze:calc,0x90,0,9999
+
+	//----Lily gloves----
+	
+	[subject]Scrappy Gloves/_/Freeze:calc,0x44,0,9999
+	[subject]Rocky Gloves/_/Freeze:calc,0x48,0,9999
+	[subject]Chilly Gloves/_/Freeze:calc,0x4c,0,9999
+	[subject]Toasty Gloves/_/Freeze:calc,0x50,0,9999
+	[subject]Shocky Gloves/_/Freeze:calc,0x54,0,9999
+	[subject]Shiny Gloves/_/Freeze:calc,0x58,0,9999
+	[subject]Gloomy Gloves/_/Freeze:calc,0x5c,0,9999
+	[subject]Demon Lord Gloves/_/Freeze:calc,0x60,0,9999
+	
+	//----Leguna gloves----
+	
+	[subject]Magic Gloves/_/Freeze:calc,0x64,0,9999
+	[subject]Mole Gloves/_/Freeze:calc,0x68,0,9999
+	[subject]Jellyfish Gloves/_/Freeze:calc,0x6c,0,9999
+	[subject]Salamander Gloves/_/Freeze:calc,0x70,0,9999
+	[subject]Electrode Gloves/_/Freeze:calc,0x74,0,9999
+	[subject]Bright Gloves/_/Freeze:calc,0x78,0,9999
+	[subject]Darkflame Gloves/_/Freeze:calc,0x7c,0,9999
+	[subject]Genesis Gloves/_/Freeze:calc,0x80,0,9999
+	
+[/group]
+
+[group]ITEM_LIST_WEAPONS_08
+	[subject]Beast Fangs/_/Freeze:calc,0x00,0,9999
+	[subject]Icy Fangs/_/Freeze:calc,0x04,0,9999
+	[subject]Mithril Fangs/_/Freeze:calc,0x08,0,9999
+	[subject]Devil Fangs/_/Freeze:calc,0x0c,0,9999
+	[subject]Bagre Fangs/_/Freeze:calc,0x10,0,9999
+	[subject]Flamebeast Fangs/_/Freeze:calc,0x20,0,9999
+	[subject]Holy Fang/_/Freeze:calc,0x24,0,9999
+	[subject]Reyshia Fangs/_/Freeze:calc,0x14,0,9999
+//	[subject]?????/_/Freeze:calc,0x18,0,9999
+	[subject]Hilfe Fang/_/Freeze:calc,0x28,0,9999
+	[subject]Thunder Bite/_/Freeze:calc,0x1c,0,9999
+	[subject]Earth Fangs/_/Freeze:calc,0x2c,0,9999
+	[subject]Ice Fangs/_/Freeze:calc,0x30,0,9999
+	[subject]Flame Fangs/_/Freeze:calc,0x34,0,9999
+	[subject]Vampire Fangs/_/Freeze:calc,0x38,0,9999
+	[subject]Gaptahl Fangs/_/Freeze:calc,0x3c,0,9999
+	[subject]Saerav Fangs/_/Freeze:calc,0x40,0,9999
+[/group]
+
+[group]ITEM_LIST_WEAPONS_09
+	[subject]Iron Spear/_/Freeze:calc,0x00,0,9999
+	[subject]Partisan/_/Freeze:calc,0x04,0,9999
+	[subject]Glistening Halberd/_/Freeze:calc,0x08,0,9999
+	[subject]Fire Partisan/_/Freeze:calc,0x0c,0,9999
+	[subject]Dark Partisan/_/Freeze:calc,0x10,0,9999
+	[subject]Shizu Javelin/_/Freeze:calc,0x14,0,9999
+	[subject]Pent Lance/_/Freeze:calc,0x18,0,9999
+	[subject]Judgement Spear/_/Freeze:calc,0x1c,0,9999
+	[subject]Partisan of Light/_/Freeze:calc,0x20,0,9999
+	[subject]Earth Dragon Spear/_/Freeze:calc,0x24,0,9999
+	[subject]Yatagarasu Spear/_/Freeze:calc,0x28,0,9999
+//	[subject]?????/_/Freeze:calc,0x2c,0,9999
+	[subject]Qualfyr/_/Freeze:calc,0x30,0,9999
+	[subject]Demon Soul Spear/_/Freeze:calc,0x34,0,9999
+	[subject]Fairy Spear/_/Freeze:calc,0x4c,0,9999
+	[subject]Auela Spear/_/Freeze:calc,0x38,0,9999
+	[subject]Valkyrie Halberd/_/Freeze:calc,0x3c,0,9999
+	[subject]Persoa Lance/_/Freeze:calc,0x40,0,9999
+	[subject]Knight Lance/_/Freeze:calc,0x44,0,9999
+	[subject]Twin Edge Halberd/_/Freeze:calc,0x48,0,9999
+	[subject]Shovel/_/Freeze:calc,0x50,0,9999
+	[subject]Bamboo Spear/_/Freeze:calc,0x54,0,9999
+	[subject]Clothesline/_/Freeze:calc,0x58,0,9999
+	[subject]Stasia Lance/_/Freeze:calc,0x5c,0,9999
+	[subject]Spirit Lance/_/Freeze:calc,0x60,0,9999
+	[subject]Marsterria Spear/_/Freeze:calc,0x64,0,9999
+[/group]
+
+[group]ITEM_LIST_WEAPONS_10
+	[subject]Reaper Scythe/_/Freeze:calc,0x00,0,9999
+//	[subject]?????/_/Freeze:calc,0x04,0,9999
+//	[subject]?????/_/Freeze:calc,0x08,0,9999
+	[subject]Beast Talon/_/Freeze:calc,0x14,0,9999
+	[subject]Soul Reaver/_/Freeze:calc,0x18,0,9999
+	[subject]Soul Robber/_/Freeze:calc,0x10,0,9999
+	[subject]Undine Scythe/_/Freeze:calc,0x0c,0,9999
+	[subject]Reyshia Scythe/_/Freeze:calc,0x28,0,9999
+//	[subject]?????/_/Freeze:calc,0x1c,0,9999
+	[subject]Guilty Scythe/_/Freeze:calc,0x20,0,9999
+//	[subject]?????/_/Freeze:calc,0x24,0,9999
+	[subject]Gospel Scythe/_/Freeze:calc,0x2c,0,9999
+	[subject]Karmic Scythe/_/Freeze:calc,0x30,0,9999
+	[subject]Rebirth Scythe/_/Freeze:calc,0x34,0,9999
+	[subject]Earth Scythe/_/Freeze:calc,0x38,0,9999
+	[subject]Rain Scythe/_/Freeze:calc,0x3c,0,9999
+	[subject]Hellcage Scythe/_/Freeze:calc,0x40,0,9999
+	[subject]Storm Scythe/_/Freeze:calc,0x44,0,9999
+	[subject]Burial Scythe/_/Freeze:calc,0x48,0,9999
+[/group]
+
+[group]ITEM_LIST_WEAPONS_11
+
+	//----Ordinary Claws----
+	
+	[subject]Rock Claws/_/Freeze:calc,0x00,0,9999
+	[subject]Mystic Beast Claws/_/Freeze:calc,0x04,0,9999
+	[subject]Electric Claws/_/Freeze:calc,0x0c,0,9999
+	[subject]Mithril Claws/_/Freeze:calc,0x08,0,9999
+	[subject]Devil Claws/_/Freeze:calc,0x10,0,9999
+	[subject]Insect Claws/_/Freeze:calc,0x14,0,9999
+	[subject]Icy Claws/_/Freeze:calc,0x18,0,9999
+	[subject]Reyshia Claws/_/Freeze:calc,0x1c,0,9999
+	[subject]Soulfire Claws/_/Freeze:calc,0x2c,0,9999
+	[subject]Watcher Claws/_/Freeze:calc,0x20,0,9999
+	[subject]Dragon Claws/_/Freeze:calc,0x24,0,9999
+	[subject]Thunder Slash/_/Freeze:calc,0x28,0,9999
+	[subject]Iron Reavers/_/Freeze:calc,0x34,0,9999
+	[subject]Auela Claws/_/Freeze:calc,0x30,0,9999
+	[subject]Oyuki Claws/_/Freeze:calc,0x58,0,9999
+	[subject]Magma Knuckle/_/Freeze:calc,0x5c,0,9999
+	[subject]Cygnus Claws/_/Freeze:calc,0x60,0,9999
+	[subject]Black Knuckle/_/Freeze:calc,0x64,0,9999
+	[subject]Brass Knuckles/_/Freeze:calc,0x68,0,9999
+	
+	//----Stone Golem Gauntlets----
+	
+	[subject]Mercury Fist/_/Freeze:calc,0x38,0,9999
+	[subject]Earth-mover Fist/_/Freeze:calc,0x3c,0,9999
+	[subject]Crab Claw/_/Freeze:calc,0x40,0,9999
+	[subject]Flame Fist/_/Freeze:calc,0x44,0,9999
+	[subject]Thunder Fist/_/Freeze:calc,0x48,0,9999
+	[subject]Shining Fist/_/Freeze:calc,0x4c,0,9999
+	[subject]Dark Fist/_/Freeze:calc,0x50,0,9999
+	[subject]Diamond Fist/_/Freeze:calc,0x54,0,9999
+	
+[/group]
+
+[group]ITEM_LIST_WEAPONS_EUSHULLY
+	[subject]Pinkwing Vacuum/_/Freeze:calc,-0x9c,0,9999
+	[subject]Maid Vortex/_/Freeze:calc,-0x98,0,9999
+	[subject]Eushully Vortex/_/Freeze:calc,-0x94,0,9999
+	[subject]Stia Vortex/_/Freeze:calc,-0x90,0,9999
+	[subject]Sand Vacuum/_/Freeze:calc,-0x8c,0,9999
+	[subject]Ice Vacuum/_/Freeze:calc,-0x88,0,9999
+	[subject]Orange Spira/_/Freeze:calc,-0x84,0,9999
+	[subject]Purple Spira/_/Freeze:calc,-0x80,0,9999
+	[subject]Industrial Vacuum/_/Freeze:calc,-0x7c,0,9999
+	[subject]Infini Spira/_/Freeze:calc,-0x78,0,9999
+	[subject]Iron Kettle/_/Freeze:calc,-0x74,0,9999
+	[subject]Maid Kettle/_/Freeze:calc,-0x70,0,9999
+	[subject]Eushully Kettle/_/Freeze:calc,-0x6c,0,9999
+	[subject]Jidden Kettle/_/Freeze:calc,-0x68,0,9999
+	[subject]Muddy Kettle/_/Freeze:calc,-0x64,0,9999
+	[subject]Ice Water Kettle/_/Freeze:calc,-0x60,0,9999
+	[subject]Hot Water Kettle/_/Freeze:calc,-0x5c,0,9999
+	[subject]Stun Gun Kettle/_/Freeze:calc,-0x58,0,9999
+	[subject]Black Putettle/_/Freeze:calc,-0x54,0,9999
+	[subject]Infini Kettle/_/Freeze:calc,-0x50,0,9999
+	[subject]Iron Bucket/_/Freeze:calc,-0x4c,0,9999
+	[subject]Maid Bucket/_/Freeze:calc,-0x48,0,9999
+	[subject]Eushully Bucket/_/Freeze:calc,-0x44,0,9999
+	[subject]Balt Bucket/_/Freeze:calc,-0x40,0,9999
+	[subject]Sand Bucket/_/Freeze:calc,-0x3c,0,9999
+	[subject]Ice Bucket/_/Freeze:calc,-0x38,0,9999
+	[subject]Charcoal Bucket/_/Freeze:calc,-0x34,0,9999
+	[subject]Stun Gun Bucket/_/Freeze:calc,-0x30,0,9999
+	[subject]Dark Gate Bucket/_/Freeze:calc,-0x2c,0,9999
+	[subject]Infini Bucket/_/Freeze:calc,-0x28,0,9999
+	[subject]Iron Fan/_/Freeze:calc,-0x24,0,9999
+	[subject]Maid Fan/_/Freeze:calc,-0x20,0,9999
+	[subject]Eushully Fan/_/Freeze:calc,-0x1c,0,9999
+	[subject]Rail Fan/_/Freeze:calc,-0x18,0,9999
+	[subject]Erde Fan/_/Freeze:calc,-0x14,0,9999
+	[subject]Cold Wind Fan/_/Freeze:calc,-0x10,0,9999
+	[subject]Hot Air Fan/_/Freeze:calc,-0x0c,0,9999
+	[subject]Sparking Fan/_/Freeze:calc,-0x08,0,9999
+	[subject]Black Petal Fan/_/Freeze:calc,-0x04,0,9999
+	[subject]Infini Fan/_/Freeze:calc,0x00,0,9999
+[/group]
+
+[group]ITEM_LIST_FURN3
+[subject]Blue Pond/_/Freeze:calc,0x00,0,9999
+[subject]Yellow Pond/_/Freeze:calc,0x04,0,9999
+[subject]Purple Pond/_/Freeze:calc,0x08,0,9999
+[subject]Green Pond/_/Freeze:calc,0x0c,0,9999
+[subject]Red Pond/_/Freeze:calc,0x10,0,9999
+[subject]Acidic Pond/_/Freeze:calc,0x14,0,9999
+[subject]Red Crystal Cave/_/Freeze:calc,0x18,0,9999
+[subject]Blue Crystal Cave/_/Freeze:calc,0x1c,0,9999
+[subject]Gold Crystal Cave/_/Freeze:calc,0x20,0,9999
+
+[subject]Dark Crystal Cave/_/Freeze:calc,0x22c,0,9999
+[subject]Magic Stone Mine/_/Freeze:calc,0x230,0,9999
+[subject]Purple Stone Mine/_/Freeze:calc,0x234,0,9999
+[subject]Blue Stone Mine/_/Freeze:calc,0x238,0,9999
+[subject]Green Stone Mine/_/Freeze:calc,0x23c,0,9999
+[subject]Black Stone Mine/_/Freeze:calc,0x240,0,9999
+[subject]Fire Stone Mine/_/Freeze:calc,0x244,0,9999
+[subject]Water Stone Mine/_/Freeze:calc,0x248,0,9999
+
+[subject]Cypress Garden/_/Freeze:calc,-0x04,0,9999
+
+[subject]Fruit Grove/_/Freeze:calc,0x24c,0,9999
+[subject]Pumpkin Field/_/Freeze:calc,0x250,0,9999
+[subject]Brown Mulberry/_/Freeze:calc,0x254,0,9999
+
+[subject]Blue Mulberry/_/Freeze:calc,0x264,0,9999
+[subject]Red Mulberry/_/Freeze:calc,0x268,0,9999
+[subject]Green Mulberry/_/Freeze:calc,0x26c,0,9999
+[subject]White Mulberry/_/Freeze:calc,0x270,0,9999
+
+[subject]Black Mulberry/_/Freeze:calc,0x2a8,0,9999
+[subject]Snow Garden/_/Freeze:calc,0x2ac,0,9999
+[subject]Herbal Path/_/Freeze:calc,0x2b0,0,9999
+[subject]Great Eagle Roost/_/Freeze:calc,0x2b4,0,9999
+[/group]
+
+[group]MAP_CONTROL
+0x573370,$4 [:[:[:0x5C9BC8:]+0x57F20:]+0x10a20:]=>tmp;($tmp*0x00000800)|($tmp/0x00200000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp/0x02000000)|($tmp*0x00000080) $$
+_[:[:0x5C9BC8:]+0x57F20:]+0x1423E8,_[:[:0x5C9BC8:]+0x57F20:]+([:0x573370:]*0x6C)+0x1423E8-$4 0x02=>tmp;($tmp/0x00000080)|($tmp*0x02000000)=>tmp;(($tmp^([:[:0x5C9BC8:]+0x593AC:]))+0)=>tmp;($tmp*0x00200000)|($tmp/0x00000800) $$
+[/group]
+[/involve]
+
+ [subject]Map Hacks:dir
+	[subject]Gain Map Control/_/_:b_toggle,0x00,AMT->MAP_CONTROL,offset
+ [back]
+[/size]
+
+
+
+[size]4
+ [io_fep]($Val/0x0100*0x0100/0x80)|($Val*0x01000000/0x80/0x01000000)|($Val*0x01000000/0x80*0x0100)=>temp;(($temp^([:[:0x5C9BC8:]+0x0593AC:]))+0)=>temp;($temp/0x010000*0x010000/0x0800)|($temp*0x010000/0x0800/0x010000)|($temp*0x010000/0x0800*0x010000),($Val*0x010000/0x010000*0x0800)|($Val/0x010000*0x0800*0x010000)|($Val/0x010000*0x0800/0x010000)=>temp;(($temp^([:[:0x5C9BC8:]+0x0593AC:]))+0)=>temp;($temp*0x0100/0x0100*0x80)|($temp/0x01000000*0x80*0x01000000)|($temp/0x01000000*0x80/0x0100)
+  [replace]_[:[:0x5C9BC8:]+0x057F20:],AMT->BASE_PR01
+ [/io_fep]
+[/size]
+
+
+[/script]

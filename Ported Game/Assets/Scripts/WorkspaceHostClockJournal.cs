@@ -1,0 +1,338 @@
+#nullable enable
+using System;
+using System.Collections.Generic;
+using System.IO;
+using Kamidori.Scripting;
+
+namespace Kamidori.Runtime
+{
+// Recorded host observations for the forthcoming native timing policy.
+// Not attached to GameSession or workspace savev4. Legacy replay is untouched.
+internal sealed class WorkspaceHostClockJournal
+{
+    internal enum Purpose : byte { Manager, SleepOrigin, SystemClock, ClockSample, InputTimer, ShortSleep, CompletionTail, WaitCompletion, Rebase, ShortSleepCompletion, HeldInput, ConsumeInput, FlaggedInput, EdgeInput,
+        BgmReadBase, BgmSetBaseAndPhysical, BgmStoreBase, BgmApplyPhysical, BgmStart, BgmStartLoop, BgmPlaying, BgmStop, VoiceEnded,
+        RawMouseHeld, SuppressMouseEvent }
+    private readonly struct Observation
+    {
+        internal readonly int Input;
+        internal readonly Purpose Purpose;
+        internal readonly uint Value;
+        internal readonly uint Repetitions;
+        internal Observation(int input,Purpose purpose,uint value,uint repetitions=1)
+        {Input=input;Purpose=purpose;Value=value;Repetitions=repetitions;}
+    }
+    private const int MaximumObservations=100_000; // Existing workspace journal resource bound, not native timing.
+    private const byte PolicyVersion=1;
+    private readonly List<Observation> observations=new();
+    private readonly int activationInput;
+    private readonly uint hostOrigin;
+    private readonly ulong virtualOrigin;
+    private WorkspaceHostClockJournal(int input,uint host,ulong virtualTime)
+    {activationInput=input;hostOrigin=host;virtualOrigin=virtualTime;}
+    internal int Count=>observations.Count;
+    internal int ActivationInput=>activationInput;
+    internal ulong VirtualOrigin=>virtualOrigin;
+    internal sealed class Clock
+    {
+        private readonly WorkspaceHostClockJournal journal;
+        private readonly Func<uint>? sample;
+        private readonly Action<uint>? sleep;
+        private readonly Func<bool>? shortSleepCompleted;
+        private readonly Action<uint>? sleepTail;
+        private int consumed;
+        private uint consumedRepetitions;
+        private int lastInput;
+        private uint lastHost;
+        internal ulong Time {get;private set;}
+        internal bool IsReplay=>sample==null;
+        internal uint NativeSample=>lastHost;
+        internal ISys4RecordedHostClock Bind(Func<int> inputIndex)=>new BoundClock(this,inputIndex);
+        internal ISys4NativeInputHost BindInput(Func<int> inputIndex,ISys4NativeInputHost? live=null)
+        {
+            if(inputIndex==null)throw new ArgumentNullException(nameof(inputIndex));
+            if(!IsReplay&&live==null)throw new ArgumentNullException(nameof(live));
+            return new BoundInput(this,inputIndex,live);
+        }
+        internal ISys4NativeBgmFadeBackend BindBgm(Func<int> inputIndex,ISys4NativeBgmFadeBackend? live=null)
+        {
+            if(inputIndex==null)throw new ArgumentNullException(nameof(inputIndex));
+            if(!IsReplay&&live==null)throw new ArgumentNullException(nameof(live));
+            return new BoundBgm(this,inputIndex,live);
+        }
+        internal bool VoiceEnded(int input,Func<bool>? live=null)
+        {
+            PrepareAudio(input,1);
+            if(!IsReplay&&live==null)throw new ArgumentNullException(nameof(live));
+            return Next(input,Purpose.VoiceEnded,IsReplay?null:live!()?1u:0u).Value!=0;
+        }
+        // Audio and input share the clock's operation order. Queries retain actual
+        // backend completion; commands replay without touching physical devices.
+        private sealed class BoundBgm : ISys4NativeBgmFadeBackend
+        {
+            private readonly Clock clock;private readonly Func<int> input;
+            private readonly ISys4NativeBgmFadeBackend? live;
+            internal BoundBgm(Clock clock,Func<int> input,ISys4NativeBgmFadeBackend? live)
+            {this.clock=clock;this.input=input;this.live=live;}
+            public int ReadStoredBaseVolume()
+            {
+                var index=input();clock.PrepareAudio(index,1);
+                return unchecked((int)clock.Next(index,Purpose.BgmReadBase,
+                    clock.IsReplay?null:unchecked((uint)live!.ReadStoredBaseVolume())).Value);
+            }
+            public bool IsPlaying()
+            {
+                var index=input();clock.PrepareAudio(index,1);
+                return clock.Next(index,Purpose.BgmPlaying,clock.IsReplay?null:live!.IsPlaying()?1u:0u).Value!=0;
+            }
+            private void Command(Purpose purpose,int value)
+            {
+                var index=input();clock.PrepareAudio(index,1);
+                clock.Next(index,purpose,unchecked((uint)value));
+                if(clock.IsReplay)return;
+                // Fade updates are gameplay work. Avoid a captured delegate on
+                // every physical-gain command while retaining exact ordering.
+                switch(purpose)
+                {
+                    case Purpose.BgmSetBaseAndPhysical:live!.SetBaseAndPhysicalVolume(value);break;
+                    case Purpose.BgmStoreBase:live!.StoreBaseVolume(value);break;
+                    case Purpose.BgmApplyPhysical:live!.ApplyPhysicalVolume(value);break;
+                    case Purpose.BgmStop:live!.Stop();break;
+                    default:throw new InvalidOperationException("Invalid BGM command purpose.");
+                }
+            }
+            public void SetBaseAndPhysicalVolume(int volume)=>Command(Purpose.BgmSetBaseAndPhysical,volume);
+            public void StoreBaseVolume(int volume)=>Command(Purpose.BgmStoreBase,volume);
+            public void ApplyPhysicalVolume(int volume)=>Command(Purpose.BgmApplyPhysical,volume);
+            public void Stop()=>Command(Purpose.BgmStop,0);
+            public void Start(int soundId,int loopMode)
+            {
+                var index=input();clock.PrepareAudio(index,2);
+                clock.Next(index,Purpose.BgmStart,unchecked((uint)soundId));
+                clock.Next(index,Purpose.BgmStartLoop,unchecked((uint)loopMode));
+                if(!clock.IsReplay)live!.Start(soundId,loopMode);
+            }
+        }
+        private void PrepareAudio(int input,int count)
+        {
+            if(input<lastInput)throw new InvalidDataException("Host-clock input order regressed.");
+            ConsumeRebases(input);
+            // Reject before a query or command can have an external effect.
+            if(!IsReplay&&journal.observations.Count>MaximumObservations-count)
+                throw new InvalidOperationException("Host-clock observation limit exceeded.");
+        }
+        private sealed class BoundInput : ISys4NativeDeviceInputHost
+        {
+            private readonly Clock clock;private readonly Func<int> inputIndex;
+            private readonly ISys4NativeInputHost? live;
+            internal BoundInput(Clock clock,Func<int> inputIndex,ISys4NativeInputHost? live)
+            {this.clock=clock;this.inputIndex=inputIndex;this.live=live;}
+            public uint ReadHeldActionMask()=>clock.Input(inputIndex(),Purpose.HeldInput,live);
+            public void ConsumeEdges()=>clock.Input(inputIndex(),Purpose.ConsumeInput,live);
+            public uint ReadFlaggedActionMask()=>clock.Input(inputIndex(),Purpose.FlaggedInput,live);
+            public uint ReadConsumingActionMask()=>clock.Input(inputIndex(),Purpose.EdgeInput,live);
+            public uint ReadRawMouseHeldMask()=>clock.Input(inputIndex(),Purpose.RawMouseHeld,live);
+            public void SuppressNextMouseEvent()=>clock.Input(inputIndex(),Purpose.SuppressMouseEvent,live);
+        }
+        private sealed class BoundClock : ISys4RecordedHostClock
+        {
+            private readonly Clock clock;
+            private readonly Func<int> inputIndex;
+            internal BoundClock(Clock clock,Func<int> inputIndex)
+            {this.clock=clock;this.inputIndex=inputIndex??throw new ArgumentNullException(nameof(inputIndex));}
+            public ulong Time=>clock.Time;
+            public uint Observe(Sys4ClockOperation operation)=>clock.Observe(inputIndex(),(Purpose)operation);
+            public void Sleep(Sys4ClockOperation operation,int milliseconds)=>clock.Sleep(inputIndex(),(Purpose)operation,milliseconds);
+            public bool ShortSleepCompleted()=>clock.CheckShortSleepCompletion(inputIndex());
+        }
+        internal Clock(WorkspaceHostClockJournal journal,Func<uint>? sample,Action<uint>? sleep,Func<bool>? shortSleepCompleted=null,Action<uint>? sleepTail=null)
+        {this.journal=journal;this.sample=sample;this.sleep=sleep;this.shortSleepCompleted=shortSleepCompleted;this.sleepTail=sleepTail??sleep;lastInput=journal.activationInput;
+            lastHost=journal.hostOrigin;Time=journal.virtualOrigin;}
+        private Observation Next(int input,Purpose purpose,uint? value)
+        {
+            if(input<lastInput)throw new InvalidDataException("Host-clock input order regressed.");
+            if(IsReplay)
+            {
+                if(consumed>=journal.observations.Count)throw new InvalidDataException("Host-clock observation missing.");
+                var item=journal.observations[consumed];
+                if(item.Input!=input||item.Purpose!=purpose||value.HasValue&&item.Value!=value.Value)
+                    throw new InvalidDataException("Host-clock operation/order differs.");
+                consumedRepetitions++;
+                if(consumedRepetitions==item.Repetitions){consumed++;consumedRepetitions=0;}
+                lastInput=input;return item;
+            }
+            if(purpose==Purpose.FlaggedInput&&journal.observations.Count!=0)
+            {
+                var previous=journal.observations[journal.observations.Count-1];
+                if(previous.Input==input&&previous.Purpose==purpose&&previous.Value==value&&previous.Repetitions<uint.MaxValue)
+                {
+                    var repeated=new Observation(input,purpose,value!.Value,previous.Repetitions+1);
+                    journal.observations[journal.observations.Count-1]=repeated;lastInput=input;return repeated;
+                }
+            }
+            if(journal.observations.Count>=MaximumObservations)throw new InvalidOperationException("Host-clock observation limit exceeded.");
+            var observation=new Observation(input,purpose,value!.Value);
+            journal.observations.Add(observation);lastInput=input;return observation;
+        }
+        internal uint Observe(int input,Purpose purpose)
+        {
+            if(purpose is Purpose.ShortSleep or Purpose.CompletionTail or Purpose.Rebase or Purpose.ShortSleepCompletion||purpose>Purpose.ShortSleepCompletion)
+                throw new ArgumentException("Sleep requests are not clock samples.",nameof(purpose));
+            if(input<lastInput)throw new InvalidDataException("Host-clock input order regressed.");
+            ConsumeRebases(input);
+            var observation=Next(input,purpose,IsReplay?null:sample!());
+            Time=unchecked(Time+unchecked(observation.Value-lastHost));
+            lastHost=observation.Value;
+            return unchecked((uint)Time);
+        }
+        internal void Sleep(int input,Purpose purpose,int milliseconds)
+        {
+            if(purpose is not (Purpose.ShortSleep or Purpose.CompletionTail))
+                throw new ArgumentException("Clock samples are not sleep requests.",nameof(purpose));
+            if(purpose==Purpose.ShortSleep&&(milliseconds<0||milliseconds>=10)||
+                purpose==Purpose.CompletionTail&&(milliseconds<1||milliseconds>4))
+                throw new ArgumentOutOfRangeException(nameof(milliseconds),"Authored sleep kind/duration is unsupported.");
+            if(input<lastInput)throw new InvalidDataException("Host-clock input order regressed.");
+            ConsumeRebases(input);
+            Next(input,purpose,(uint)milliseconds);
+            if(!IsReplay)(purpose==Purpose.CompletionTail?sleepTail:sleep)!((uint)milliseconds);
+            // Native Sleep does not sample timeGetTime. The next actual sample
+            // supplies elapsed time; never invent exact duration or count twice.
+        }
+        internal void RequireConsumed()
+        {
+            if(!IsReplay||consumed!=journal.observations.Count)
+                throw new InvalidDataException("Host-clock replay has unconsumed observations.");
+        }
+        internal void RequireConsumed(int input)
+        {ConsumeRebases(input);RequireConsumed();}
+        internal bool CheckShortSleepCompletion(int input)
+        {
+            if(input<lastInput)throw new InvalidDataException("Host-clock input order regressed.");
+            ConsumeRebases(input);
+            var observation=Next(input,Purpose.ShortSleepCompletion,
+                IsReplay?null:(shortSleepCompleted?.Invoke()??true)?1u:0u);
+            return observation.Value!=0;
+        }
+        private uint Input(int input,Purpose purpose,ISys4NativeInputHost? live)
+        {
+            if(input<lastInput)throw new InvalidDataException("Host-clock input order regressed.");
+            ConsumeRebases(input);
+            if(IsReplay)return Next(input,purpose,purpose is Purpose.ConsumeInput or Purpose.SuppressMouseEvent?0u:null).Value;
+            // Consuming edges has host effects: reject capacity/order first.
+            if(journal.observations.Count>=MaximumObservations)
+                throw new InvalidOperationException("Host-clock observation limit exceeded.");
+            uint value;
+            if(purpose==Purpose.HeldInput)value=live!.ReadHeldActionMask();
+            else if(purpose==Purpose.FlaggedInput)value=(live as ISys4NativeFlaggedInputHost??
+                throw new InvalidOperationException("Flagged input host is unavailable.")).ReadFlaggedActionMask();
+            else if(purpose==Purpose.EdgeInput)value=(live as ISys4NativeFlaggedInputHost??
+                throw new InvalidOperationException("Consuming input host is unavailable.")).ReadConsumingActionMask();
+            else if(purpose==Purpose.RawMouseHeld)value=(live as ISys4NativeDeviceInputHost??
+                throw new InvalidOperationException("Physical mouse host is unavailable.")).ReadRawMouseHeldMask();
+            else if(purpose==Purpose.SuppressMouseEvent)
+            {
+                (live as ISys4NativeDeviceInputHost??throw new InvalidOperationException("Physical mouse host is unavailable.")).SuppressNextMouseEvent();value=0;
+            }
+            else {live!.ConsumeEdges();value=0;}
+            return Next(input,purpose,value).Value;
+            // Input observations do not sample or age the VM clock. ConsumeInput
+            // records the native discard operation, not a fabricated action mask.
+        }
+        private void ConsumeRebases(int input)
+        {
+            if(!IsReplay)return;
+            while(consumed<journal.observations.Count&&journal.observations[consumed].Purpose==Purpose.Rebase&&
+                journal.observations[consumed].Input<=input)
+            {
+                // A restore can occur after the final operation of the preceding
+                // input. Consume that boundary before the next input's operation;
+                // ordinary observations still require their exact input index.
+                var item=Next(journal.observations[consumed].Input,Purpose.Rebase,null);
+                lastHost=item.Value; // Restored pause time is not gameplay elapsed.
+            }
+        }
+        internal Clock Resume(int input,Func<uint> sample,Action<uint> sleep,Func<bool>? shortSleepCompleted=null,Action<uint>? sleepTail=null)
+        {
+            if(sample==null)throw new ArgumentNullException(nameof(sample));
+            if(sleep==null)throw new ArgumentNullException(nameof(sleep));
+            if(input<lastInput)throw new InvalidDataException("Host-clock input order regressed.");
+            RequireConsumed(input);
+            var resumed=new Clock(journal,sample,sleep,shortSleepCompleted,sleepTail){Time=Time,lastHost=lastHost,lastInput=lastInput};
+            var observation=resumed.Next(input,Purpose.Rebase,sample());
+            resumed.lastHost=observation.Value;
+            return resumed;
+        }
+    }
+    internal static (WorkspaceHostClockJournal Journal,Clock Clock) Record(int input,ulong virtualTime,
+        Func<uint> sample,Action<uint> sleep,Func<bool>? shortSleepCompleted=null,Action<uint>? sleepTail=null)
+    {
+        if(input<0)throw new ArgumentOutOfRangeException(nameof(input));
+        if(sample==null)throw new ArgumentNullException(nameof(sample));
+        if(sleep==null)throw new ArgumentNullException(nameof(sleep));
+        var journal=new WorkspaceHostClockJournal(input,sample(),virtualTime);
+        return (journal,new Clock(journal,sample,sleep,shortSleepCompleted,sleepTail));
+    }
+    internal Clock Replay()=>new(this,null,null);
+    private static void Validate(Observation observation,int previousInput,int inputCount)
+    {
+        if(observation.Input<previousInput||observation.Input>inputCount||observation.Purpose>Purpose.SuppressMouseEvent||
+            observation.Repetitions==0||observation.Purpose!=Purpose.FlaggedInput&&observation.Repetitions!=1||
+            observation.Purpose==Purpose.ConsumeInput&&observation.Value!=0||
+            observation.Purpose==Purpose.ShortSleepCompletion&&observation.Value>1||
+            observation.Purpose is Purpose.BgmPlaying or Purpose.VoiceEnded&&observation.Value>1||
+            observation.Purpose==Purpose.BgmStop&&observation.Value!=0||
+            observation.Purpose==Purpose.RawMouseHeld&&observation.Value>3||
+            observation.Purpose==Purpose.SuppressMouseEvent&&observation.Value!=0||
+            observation.Purpose==Purpose.ShortSleep&&observation.Value>=10||
+            observation.Purpose==Purpose.CompletionTail&&(observation.Value<1||observation.Value>4))
+            throw new InvalidDataException("Host-clock observation is invalid.");
+    }
+    private void ValidateAudioPairs()
+    {
+        for(var index=0;index<observations.Count;index++)
+        {
+            var item=observations[index];
+            if(item.Purpose==Purpose.BgmStart)
+            {
+                if(index+1>=observations.Count||observations[index+1].Purpose!=Purpose.BgmStartLoop||
+                    observations[index+1].Input!=item.Input)
+                    throw new InvalidDataException("BGM start loop observation is missing.");
+                index++;
+            }
+            else if(item.Purpose==Purpose.BgmStartLoop)
+                throw new InvalidDataException("BGM start loop observation has no start.");
+        }
+    }
+    internal void Write(BinaryWriter writer,int inputCount)
+    {
+        if(activationInput<0||activationInput>inputCount||observations.Count>MaximumObservations)
+            throw new InvalidDataException("Host-clock activation/count is invalid.");
+        var previous=activationInput;
+        foreach(var item in observations){Validate(item,previous,inputCount);previous=item.Input;}
+        ValidateAudioPairs();
+        writer.Write(PolicyVersion);writer.Write(activationInput);writer.Write(hostOrigin);
+        writer.Write(virtualOrigin);writer.Write(observations.Count);
+        foreach(var item in observations)
+        {
+            writer.Write(item.Input);writer.Write((byte)item.Purpose);writer.Write(item.Value);
+            if(item.Purpose==Purpose.FlaggedInput)writer.Write(item.Repetitions);
+        }
+    }
+    internal static WorkspaceHostClockJournal Read(BinaryReader reader,int inputCount)
+    {
+        if(reader.ReadByte()!=PolicyVersion)throw new InvalidDataException("Host-clock policy version unsupported.");
+        var input=reader.ReadInt32();var host=reader.ReadUInt32();var virtualTime=reader.ReadUInt64();var count=reader.ReadInt32();
+        if(input<0||input>inputCount||count<0||count>MaximumObservations)
+            throw new InvalidDataException("Host-clock activation/count is invalid.");
+        var journal=new WorkspaceHostClockJournal(input,host,virtualTime);var previous=input;
+        for(var index=0;index<count;index++)
+        {
+            var itemInput=reader.ReadInt32();var purpose=(Purpose)reader.ReadByte();var value=reader.ReadUInt32();
+            var item=new Observation(itemInput,purpose,value,purpose==Purpose.FlaggedInput?reader.ReadUInt32():1);
+            Validate(item,previous,inputCount);previous=item.Input;journal.observations.Add(item);
+        }
+        journal.ValidateAudioPairs();return journal;
+    }
+}
+}

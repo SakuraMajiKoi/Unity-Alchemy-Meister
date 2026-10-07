@@ -1,0 +1,88 @@
+#nullable enable
+using System;
+using System.Collections.Generic;
+
+namespace Kamidori.Scripting
+{
+// Prepared type0-only physical host. No backbuffer/window/reset or live VM
+// activation. Caller supplies recovered record update/draw and captured view.
+internal sealed class Sys4PreparedType0QueueHost : ISys4NativeType0QueueHost,ISys4NativeConfiguredViewOwner,ISys4NativeRawRecordOwner
+{
+    private readonly Sys4PreparedTargetRaster raster;
+    private readonly Sys4NativeQueueInitialization initialization;
+    private readonly Sys4NativeOuterMatrixState matrix;
+    private readonly Action<int,bool> updateRecord;
+    private readonly Dictionary<int,ulong> targets=new Dictionary<int,ulong>();
+    private readonly Dictionary<int,Sys4PreparedTargetRaster.TargetToken> targetTokens=new Dictionary<int,Sys4PreparedTargetRaster.TargetToken>();
+    private readonly Dictionary<int,ulong> resources=new Dictionary<int,ulong>();
+    private readonly Dictionary<int,Sys4PreparedTargetRaster.EffectToken> resourceTokens=new Dictionary<int,Sys4PreparedTargetRaster.EffectToken>();
+    private readonly Dictionary<int,Sys4PreparedQueueFallback> fallback=new Dictionary<int,Sys4PreparedQueueFallback>();
+    private readonly Dictionary<int,Sys4PreparedQueueFade> fade=new Dictionary<int,Sys4PreparedQueueFade>();
+    private int selectedTarget;
+    private readonly Sys4PreparedNativeRenderTargets? nativeTargets;
+    public int SelectedTarget=>nativeTargets==null?selectedTarget:nativeTargets.SelectedSourceId??throw new InvalidOperationException("Canonical queue target was rebound outside its owner.");
+    public Sys4NativeRecordRegistry? NativeRecordRegistry {get;}
+    public int ShaderLevelB614 {get;}
+    public bool HasAlphaShaderB55C=>initialization.AlphaResource!=0;
+    private readonly int fixedViewFirst,fixedViewCount;
+    public Sys4NativeConfiguredViewState? ConfiguredViewState {get;}
+    public int ViewFirst428=>ConfiguredViewState?.First428??fixedViewFirst;
+    public int ViewCount42C=>ConfiguredViewState?.Count42C??fixedViewCount;
+    internal Sys4PreparedType0QueueHost(Sys4PreparedTargetRaster raster,Sys4NativeSurfaceTransitionQueue queue,
+        Sys4NativeQueueInitialization initialization,Sys4NativeOuterMatrixState matrix,
+        IReadOnlyDictionary<int,ulong> targetBindings,IReadOnlyDictionary<int,ulong> resourceBindings,
+        int selected,int level,int viewFirst,int viewCount,Action<int,bool> updateRecord,
+        Sys4NativeConfiguredViewState? configuredView=null,Sys4NativeGraphicsWaitState? owner=null,
+        Sys4NativeRecordRegistry? rawRegistry=null,Sys4PreparedNativeRenderTargets? nativeTargets=null)
+    {
+        if((rawRegistry==null)!=(nativeTargets==null)||rawRegistry!=null&&(owner==null||!rawRegistry.IsOwnedBy(owner)||!nativeTargets!.IsOwnedBySourceAndRaster(rawRegistry.Surfaces,raster)))
+            throw new ArgumentException("Canonical queue targets require same raw registry/manager.");
+        this.nativeTargets=nativeTargets;NativeRecordRegistry=rawRegistry;
+        if((configuredView==null)!=(owner==null)||configuredView!=null&&
+            (!configuredView.IsOwnedBy(owner!)||!queue.IsOwnedBy(owner!)))
+            throw new ArgumentException("Live prepared queue view requires matching view/queue/manager owners.");
+        this.raster=raster;this.initialization=initialization;this.matrix=matrix;this.updateRecord=updateRecord;
+        ShaderLevelB614=level;fixedViewFirst=viewFirst;fixedViewCount=viewCount;ConfiguredViewState=configuredView;
+        foreach(var binding in targetBindings){targets.Add(binding.Key,binding.Value);var token=raster.PreparedTarget(binding.Value);nativeTargets?.RequireCurrentPhysicalTarget(binding.Key,binding.Value,token);targetTokens.Add(binding.Key,token);}
+        foreach(var binding in resourceBindings){resources.Add(binding.Key,binding.Value);resourceTokens.Add(binding.Key,raster.PreparedEffect(binding.Value));}
+        var alpha=initialization.AlphaResource!=0?initialization.AlphaResource:(level<2?200:201);
+        foreach(var binding in targetBindings)
+        {
+            // Callbacks depend on destination lifetime, not command key. A
+            // later223 replacement may select another already prepared target.
+            if(binding.Key==36||binding.Key==37)continue;
+            fallback.Add(binding.Key,new Sys4PreparedQueueFallback(raster,binding.Key,binding.Value,targets[36],targets[37]));
+            if(level>=1)fade.Add(binding.Key,new Sys4PreparedQueueFade(raster,binding.Key,binding.Value,targets[36],targets[37],resources[alpha]));
+        }
+        queue.PrepareKeyTraversal();SelectTarget(selected);
+    }
+    // Effects physically compile before active gameplay; logical native handles
+    // become visible only when queue initialization visits them in native order.
+    internal bool CommitPreparedResource(int resource)
+    {
+        if(!resources.TryGetValue(resource,out var key))return false;
+        raster.RequireEffect(key,resourceTokens[resource]);
+        var expected=resource==200?1:resource==201?2:resource==203?3:0;
+        if(expected==0||resourceTokens[resource].Level!=expected)throw new InvalidOperationException("Prepared resource kind mismatch.");
+        return true;
+    }
+    public void SelectTarget(int id)
+    {var key=targets[id];raster.RequireTarget(key,targetTokens[id]);if(nativeTargets!=null){nativeTargets.RequireCurrentPhysicalTarget(id,key,targetTokens[id]);nativeTargets.SelectCurrent(id);}else{raster.SelectTarget(key);selectedTarget=id;}}
+    public void ClearSelectedTarget()
+    {raster.RequireTarget(targets[SelectedTarget],targetTokens[SelectedTarget]);if(nativeTargets!=null)nativeTargets.ClearSelected();else raster.Clear(targets[SelectedTarget]);}
+    internal void ClearSelectedTargetAndDepth()
+    {if(nativeTargets==null)throw new InvalidOperationException("Native20E requires canonical color/depth target owner.");nativeTargets.ClearSelected();}
+    public int PhysicalBeginScene()=>raster.BeginScene();
+    public int PhysicalEndScene()=>raster.EndScene();
+    public void UpdateRecordAndDraw(int id,bool configuredView)=>updateRecord(id,configuredView);
+    public void SaveAndResetOuterMatrix()=>matrix.SaveAndReset();
+    public void RestoreOuterMatrix()=>matrix.Restore();
+    internal void ValidatePreparedTransitionTarget(int id)
+    {
+        if(!fallback.ContainsKey(id))throw new InvalidOperationException("Transition target was not prepared.");
+        raster.RequireTarget(targets[id],targetTokens[id]);
+    }
+    public void CompositeFallback(Sys4NativeSurfaceTransitionQueue.Command command,uint clock,bool pending)=>fallback[command.Surface10].Composite(command,clock,pending);
+    public void CompositeShader(Sys4NativeSurfaceTransitionQueue.Command command,uint clock,bool pending)=>fade[command.Surface10].Composite(command,clock,pending);
+}
+}

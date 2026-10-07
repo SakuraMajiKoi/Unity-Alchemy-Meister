@@ -1,0 +1,99 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeFontLayoutTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeFontSizeTransitionTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeFontSessionTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeFontSessionTextContext.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeFontRebuildTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeFontCatalogTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeFontBootstrapTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeFontAspectTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeFontGlobalTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeFontCompleteLayoutTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeFontHistoryTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeDirectTextAdvanceTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeDirectGlyphTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeDecoratedGlyphCacheTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeTextEllipseTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeNumericTextTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeFontMetricsTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeFontPreparationTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeGlyphRasterTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/PreparedMutableSourceTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/PreparedCreatedRenderTargetTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/PreparedCreatedTargetOwnerTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/PreparedSelectedTargetSpriteTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/PreparedSelectedTargetVmTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/PreparedNativeTargetBootstrapTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/PreparedNativeBackbufferTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/PreparedWindowPublicationTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/PreparedNativeDeviceParametersTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/PreparedCanonicalQueueTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeImageRgbaTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeFiniteRotationTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/PreparedRecordRasterTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/PreparedNativeDirectTextTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeSpritePositionTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeRecordRegistryTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/PreparedSpriteConnectionTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeSpriteVerticesTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeDividedSourceTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeSpriteBatchTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeSpriteGeometryTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeSpriteTransformTests.cs" />
+    <None Include="../../../Ported Game/Assets/Plugins/x86_64/sys4_sprite_math.dll" Link="sys4_sprite_math.dll" CopyToOutputDirectory="PreserveNewest" Condition="Exists('../../../Ported Game/Assets/Plugins/x86_64/sys4_sprite_math.dll')" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeSpriteClipTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/PreparedSourceLifetimeTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeRecordAmbientTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeAmbientWindowPivotTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeRecordColorAtlasTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeRotationMathTests.cs" />
+    <None Include="../../../Ported Game/Assets/Plugins/x86_64/sys4_rotation_math.dll" Link="sys4_rotation_math.dll" CopyToOutputDirectory="PreserveNewest" Condition="Exists('../../../Ported Game/Assets/Plugins/x86_64/sys4_rotation_math.dll')" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeRecordMatrixTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/PreparedQueueViewTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/PreparedFirstViewPassTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeWindowInitializationTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeWindowGeometryTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeSurfaceCopyTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/PreparedNativeSurfaceCopyTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/PreparedNativeMoviePictureTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/PreparedNativeMovieCallbackTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeMoviePictureStateTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/PreparedNativeMovieLifecycleTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/PreparedNativeMovieRuntimeTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/PreparedNativeMovieVmTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeConfiguredViewPrefixTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/PreparedWindowPivotHostTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeWindowPivotTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/PreparedType0QueueHostTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeSessionSaveTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeMovieWaitRuntimeTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeMatrixBlendTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeMatrixMathTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/PreparedConfiguredViewTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeConfiguredViewVmTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeConfiguredViewVmTests.RawRecords.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeConfiguredViewVmTests.Prefix.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeConfiguredViewVmTests.Commands.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeConfiguredViewTests.cs" />
+    <None Include="../../../Ported Game/Assets/Plugins/x86_64/sys4_target_raster.dll"
+      Link="sys4_target_raster.dll" CopyToOutputDirectory="PreserveNewest"
+      Condition="Exists('../../../Ported Game/Assets/Plugins/x86_64/sys4_target_raster.dll')" />
+    <None Include="../../../Ported Game/Assets/Plugins/x86_64/sys4_integer_kernel.dll"
+      Link="sys4_integer_kernel.dll" CopyToOutputDirectory="PreserveNewest"
+      Condition="Exists('../../../Ported Game/Assets/Plugins/x86_64/sys4_integer_kernel.dll')" />
+    <Reference Include="I18N"><HintPath>../../../Ported Game/Build/KamidoriPort_Data/Managed/I18N.dll</HintPath></Reference>
+    <Reference Include="I18N.CJK"><HintPath>../../../Ported Game/Build/KamidoriPort_Data/Managed/I18N.CJK.dll</HintPath></Reference>
+    <Compile Include="../../../Ported Game/Assets/Scripts/*.cs"
+      Exclude="../../../Ported Game/Assets/Scripts/AgfDecoder.cs;../../../Ported Game/Assets/Scripts/BmpDecoder.cs;../../../Ported Game/Assets/Scripts/Sys4AudioPresenter.cs;../../../Ported Game/Assets/Scripts/Sys4GlyphRasterizer.cs;../../../Ported Game/Assets/Scripts/Sys4RenderPreview.cs;../../../Ported Game/Assets/Scripts/Sys4NativePixelKernels.cs;../../../Ported Game/Assets/Scripts/TitleAssetResolver.cs;../../../Ported Game/Assets/Scripts/TitleScreen.cs;../../../Ported Game/Assets/Scripts/UnitySys4InputAdapter.cs" />
+  </ItemGroup>
+</Project>
+
+
+

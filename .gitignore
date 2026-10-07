@@ -1,0 +1,150 @@
+# Default deny: new file types require an explicit decision below.
+# Ignoring a file does not delete it or provide a backup.
+*
+!*/
+!/.gitignore
+!/AGENTS.md
+!/LICENSE
+!/LICENSE.*
+!/NOTICE
+!/NOTICE.*
+!/*.md
+
+# Workspace instructions, plans and authored documentation.
+!/.github/**/*.md
+!/.github/**/*.yml
+!/.github/**/*.yaml
+!/Doc/**/*.md
+!/Doc/**/*.txt
+!/Doc/**/*.json
+!/Doc/**/*.csv
+!/Doc/**/*.yaml
+!/Doc/**/*.yml
+!/Doc/**/*.mmd
+!/Doc/**/*.puml
+
+# Unity source and authored assets. Preserve GUIDs, scenes, settings and locks.
+# Explicitly allow new original art/audio only after checking provenance.
+!/Ported Game/Assets/**/*.cs
+!/Ported Game/Assets/**/*.asmdef
+!/Ported Game/Assets/**/*.asmref
+!/Ported Game/Assets/**/*.shader
+!/Ported Game/Assets/**/*.shadergraph
+!/Ported Game/Assets/**/*.shadersubgraph
+!/Ported Game/Assets/**/*.hlsl
+!/Ported Game/Assets/**/*.cginc
+!/Ported Game/Assets/**/*.compute
+!/Ported Game/Assets/**/*.uxml
+!/Ported Game/Assets/**/*.uss
+!/Ported Game/Assets/**/*.unity
+!/Ported Game/Assets/**/*.prefab
+!/Ported Game/Assets/**/*.asset
+!/Ported Game/Assets/**/*.mat
+!/Ported Game/Assets/**/*.anim
+!/Ported Game/Assets/**/*.controller
+!/Ported Game/Assets/**/*.overrideController
+!/Ported Game/Assets/**/*.mask
+!/Ported Game/Assets/**/*.playable
+!/Ported Game/Assets/**/*.meta
+!/Ported Game/Assets/**/*.rsp
+!/Ported Game/Assets/**/*.md
+!/Ported Game/Assets/**/*.txt
+!/Ported Game/Assets/**/*.json
+!/Ported Game/Assets/**/*.csv
+!/Ported Game/Packages/manifest.json
+!/Ported Game/Packages/packages-lock.json
+!/Ported Game/ProjectSettings/*.asset
+!/Ported Game/ProjectSettings/*.json
+!/Ported Game/ProjectSettings/ProjectVersion.txt
+
+# Authored research/build/test tools, not downloaded upstream tools.
+!/Tools/README.md
+!/Tools/Automation/**/*.ps1
+!/Tools/Automation/**/*.psm1
+!/Tools/Automation/**/*.psd1
+!/Tools/Automation/**/*.py
+!/Tools/Automation/**/*.java
+!/Tools/Automation/**/*.sh
+!/Tools/Automation/**/*.bat
+!/Tools/Automation/**/*.cmd
+!/Tools/Automation/**/*.md
+!/Tools/Automation/**/*.json
+!/Tools/Automation/**/*.csv
+!/Tools/Native/**/*.c
+!/Tools/Native/**/*.cpp
+!/Tools/Native/**/*.h
+!/Tools/Native/**/*.hpp
+!/Tools/Native/**/*.asm
+!/Tools/Native/**/*.def
+!/Tools/Native/**/*.md
+!/Tools/Native/**/*.txt
+!/Tools/Native/**/*.json
+!/Tools/Native/**/CMakeLists.txt
+!/Tools/Native/**/*.cmake
+!/Tools/Probes/**/*.cs
+!/Tools/Probes/**/*.csproj
+!/Tools/Probes/**/*.props
+!/Tools/Probes/**/*.targets
+!/Tools/Probes/**/*.md
+!/Tools/Probes/**/.gitignore
+!/Tools/LegacyProbe/**/*.cs
+!/Tools/LegacyProbe/**/*.csproj
+!/Tools/LegacyProbe/**/*.props
+!/Tools/LegacyProbe/**/*.targets
+!/Tools/LegacyProbe/**/*.md
+
+# Hard exclusions override every allow rule above, including source extensions.
+# Proprietary originals, copied/disassembled scripts, other games and local saves.
+/Original Translated Game/
+/Original Save Games/
+/Other Games/
+/Ported Game/Original Game/
+/Ported Game/Saves/
+/Doc/Readable_BIN_Files/
+
+# Downloaded third-party tools, SDKs, and copied upstream decoder sources.
+/KamiModTools/
+/OpenMaidEngine/
+/Tools/EushlatorV2/
+/Tools/Eushully-Bin-Editor/
+/Tools/Eushully-Decompiler/
+/Tools/Ghidra/
+/Tools/Unity/
+/Tools/Installers/
+/Tools/Native/MovieDecoder/age_movie.c
+/Tools/Native/MovieDecoder/age_movie.h
+
+# Reproducible outputs, caches and machine-local state.
+/Tools/Artifacts/
+/Ported Game/[Ll]ibrary/
+/Ported Game/[Tt]emp/
+/Ported Game/[Ll]ogs/
+/Ported Game/[Cc]ache/
+/Ported Game/[Oo]bj/
+/Ported Game/[Bb]uild*/
+/Ported Game/[Tt]estArtifacts*/
+/Ported Game/[Uu]serSettings/
+**/bin/
+**/obj/
+**/__pycache__/
+**/.pytest_cache/
+**/.venv/
+**/node_modules/
+**/.vs/
+**/.idea/
+**/.vscode/
+**/.git/
+
+# Binaries stay ignored by default; keep their Unity importer .meta files.
+# Secrets/local configuration must not be admitted by broad text allow rules.
+.env
+.env.*
+*.user
+*.suo
+*.log
+*.tmp
+*.bak
+*.orig
+*~
+Thumbs.db
+.DS_Store

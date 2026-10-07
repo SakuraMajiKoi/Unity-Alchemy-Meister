@@ -1,0 +1,16 @@
+{
+  "provider": "BtbN/FFmpeg-Builds",
+  "release_metadata_date": "2026-09-30",
+  "archive": "ffmpeg-n8.1-latest-win64-lgpl-shared-8.1.zip",
+  "url": "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-lgpl-shared-8.1.zip",
+  "size": 80725304,
+  "sha256": "8d551fa4b4c76058b2795e95b30ade08c6631d3f2ecff58b7d1b751d68a378f9",
+  "version": "n8.1.3-9-g29e619e767-20260930",
+  "ffmpeg_commit": "29e619e767",
+  "license": "LGPL-3.0-or-later shared build; retain packaged license and corresponding-source/build provenance",
+  "note": "URL is mutable. Always require this exact hash. Retain verified local archive; a newer latest archive is not an automatic upgrade.",
+  "reference_adapter": "user-supplied OpenMaidEngine-develop/native/age_movie_ffmpeg",
+  "reference_adapter_abi": 3,
+  "reference_c_sha256": "031e0354db7f80dc62aa91a5aebbd05457fb5dbbec0482a98f5ce1cf62c139c4",
+  "reference_h_sha256": "cbc8356416644d761ba204bbac933476006e66efaeef9531e57025d9fee754bf"
+}

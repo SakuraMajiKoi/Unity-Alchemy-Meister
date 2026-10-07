@@ -1,0 +1,356 @@
+#nullable enable
+using System.Collections.Generic;
+
+namespace Kamidori.Scripting
+{
+
+public sealed class Sys4AudioChannel
+{
+    public int ChannelId { get; }
+    public int SoundId { get; internal set; }
+    public bool IsPlaying { get; internal set; }
+    public int RestartCount { get; internal set; }
+    public int PlaybackRequestSerial { get; internal set; }
+    public int LoopMode { get; internal set; }
+    public bool HasPendingBackendState { get; internal set; }
+
+    internal Sys4AudioChannel(int channelId, int soundId)
+    {
+        ChannelId = channelId;
+        SoundId = soundId;
+        IsPlaying = false; // 0xB4 loads buffer; 0xB5/0xBA/0x2BF starts it.
+    }
+}
+
+// Engine-neutral mirror of native 13-channel sound-effect table. Unity audio consumes events later.
+public sealed class Sys4AudioState
+{
+    public Sys4DelayedChannelState DelayedChannels { get; } = new();
+    private readonly Dictionary<int, Sys4AudioChannel> _channels = new();
+    private readonly int[] _nativeVolumeBanks = new int[5];
+    private readonly int[] _nativeEnableBanks = new int[5];
+    private int _playbackRequestSerial;
+    private Sys4NativeBgmFade? _nativeBgm;
+    private ISys4NativeBgmFadeBackend? _nativeBgmBackend;
+    private Sys4NativeBgmFadeManager? _nativeBgmManager;
+    private System.Func<uint>? _nativeBgmClock;
+    internal Sys4NativeBgmFade? NativeBgm=>_nativeBgm;
+    internal void AttachNativeBgmBackend(ISys4NativeBgmFadeBackend backend,Sys4TransitionState flags,System.Func<uint> clock)
+    {
+        if(_nativeBgm!=null)throw new System.InvalidOperationException("Native BGM backend already attached.");
+        if(clock==null)throw new System.ArgumentNullException(nameof(clock));
+        _nativeBgm=new Sys4NativeBgmFade(backend){DesiredTrack=BgmSoundId,LoopMode=BgmLoopMode};
+        _nativeBgmBackend=backend;
+        _nativeBgmManager=new Sys4NativeBgmFadeManager(_nativeBgm,flags);_nativeBgmClock=clock;
+    }
+    private void MirrorNativeBgm()
+    {
+        BgmSoundId=_nativeBgm!.DesiredTrack;BgmLoopMode=_nativeBgm.LoopMode;
+        BgmFadeProgress=_nativeBgm.Progress;BgmFadeStep=_nativeBgm.Step;
+        LastBgmAppliedVolume=_nativeBgm.LastAppliedPhysicalVolume;
+    }
+    internal void PollNativeBgm(System.Func<bool> voiceEnded,int field72094,int field72098)
+    {
+        if(_nativeBgmManager==null)return;
+        _nativeBgmManager.TryBeginVoiceRestoration(voiceEnded,field72094,field72098,_nativeBgmClock!);
+        _nativeBgmManager.Advance(_nativeBgmClock!);MirrorNativeBgm();
+    }
+
+    public Sys4AudioState()
+    {
+        // SYS4433 Sound0048A620: master+530 and channel gains=10000;
+        // engine00413E50@00414298: SE/voice/movie gains=10000.
+        // Initialized PCM music uses Sound channel11's same default gain.
+        // Reg00471270: sound.Music=0 (PCM enabled), SE/Voice/Movie=1.
+        for(var bank=0;bank<_nativeVolumeBanks.Length;bank++)_nativeVolumeBanks[bank]=10000;
+        for(var bank=2;bank<_nativeEnableBanks.Length;bank++)_nativeEnableBanks[bank]=1;
+    }
+
+    public int PlayCount { get; private set; }
+    public int RestartCount { get; private set; }
+    public int StopCount { get; private set; }
+    public int IgnoredControlCount { get; private set; }
+    public int LoopRestartCount { get; private set; }
+    public int PendingBackendClearCount { get; private set; }
+    public int LastRestartChannel { get; private set; } = -1;
+    public int LastRestartLoopMode { get; private set; } = -1;
+    public bool SoundBackendAvailable { get; set; } = true;
+    public bool SoundControlAvailable { get; set; } = true;
+    public int BgmResetCount { get; private set; }
+    public int BgmFadeCompletionCount { get; private set; }
+    public int BgmPlayRequestCount { get; private set; }
+    public int BgmBackendStartCount { get; private set; }
+    public int BgmReuseCount { get; private set; }
+    public int BgmStopCount { get; private set; }
+    public int BgmVolumeApplyCount { get; private set; }
+    public int BgmSoundId { get; private set; }
+    public int BgmLoopMode { get; private set; }
+    public int BgmFadeProgress { get; private set; }
+    public int BgmFadeStep { get; set; } = 1;
+    public int BgmFadeRequestCount { get; private set; }
+    public int BgmFadeForcedCompletionCount { get; private set; }
+    public int BgmFadeTargetVolume { get; private set; }
+    public int BgmFadeRawDuration { get; private set; }
+    public int BgmFadeDurationTicks { get; private set; }
+    public int LastBgmFadeAdvanceTicks { get; private set; } = -1;
+    public int LastBgmAppliedVolume { get; private set; } = -1;
+    public bool VoiceBackendAvailable { get; set; } = true;
+    public bool VoiceIndexAvailable { get; set; } = true;
+    public bool VoiceFadeBackendAvailable { get; set; } = true;
+    public int VoicePlayRequestCount { get; private set; }
+    public int VoiceBackendStartCount { get; private set; }
+    public int VoiceIgnoredBackendCount { get; private set; }
+    public int VoiceSoundId { get; private set; }
+    public int VoiceLoopMode { get; private set; }
+    public bool SuppressVoicePresentationRequests { get; set; }
+    public bool LastVoiceRequestSuppressed { get; private set; }
+    public int VoiceFadeRequestCount { get; private set; }
+    public int LastVoiceFadeTargetVolume { get; private set; } = -1;
+    public int KeepMusicVolume { get; set; }
+    public int MusicFadeOnVoicePlaying { get; set; } = 1;
+    public int MusicFadeOnVoicePlayingVolume { get; set; } = 50;
+    public int ActiveChannelCount => _channels.Count;
+    public int ChannelPlayingQueryCount { get; private set; }
+    public int VolumeBankWriteCount { get; private set; }
+    public int EnableBankWriteCount { get; private set; }
+
+    public void SeedCurrentBgm(int soundId, int loopMode)
+    {
+        BgmSoundId = soundId;
+        BgmLoopMode = loopMode;
+    }
+
+    public bool TrySetNativeVolumeBank(int bank, int value)
+    {
+        if (unchecked((uint)bank) >= _nativeVolumeBanks.Length)
+            return false;
+        // PCM0046DEA0 routes the normal base setter to Sound channel11.
+        // This deliberately applies physical gain as well; fade-only updates
+        // use the distinct backend ApplyPhysicalVolume operation.
+        if(bank==1&&_nativeBgmBackend!=null)_nativeBgmBackend.SetBaseAndPhysicalVolume(value);
+        _nativeVolumeBanks[bank] = value;
+        VolumeBankWriteCount++;
+        return true;
+    }
+
+    public bool TryGetNativeVolumeBank(int bank, out int value)
+    {
+        if (unchecked((uint)bank) >= _nativeVolumeBanks.Length)
+        {
+            value = 0;
+            return false;
+        }
+        // PCM0046DF00 reads stored Sound+528, never the last ducked gain.
+        // Keep the observation in the attached ordered backend journal.
+        value = bank==1&&_nativeBgmBackend!=null
+            ?_nativeBgmBackend.ReadStoredBaseVolume():_nativeVolumeBanks[bank];
+        return true;
+    }
+
+    public bool TrySetNativeEnableBank(int bank, int value)
+    {
+        if (bank is < 1 or > 4)
+            return false;
+        _nativeEnableBanks[bank] = value;
+        EnableBankWriteCount++;
+        return true;
+    }
+
+    public bool TryGetNativeEnableBank(int bank, out int value)
+    {
+        if (bank is < 1 or > 4)
+        {
+            value = 0;
+            return false;
+        }
+        value = _nativeEnableBanks[bank];
+        return true;
+    }
+
+    public bool Play(int soundId, int channelId)
+    {
+        if (!IsValidChannel(channelId))
+            return false;
+        _channels[channelId] = new Sys4AudioChannel(channelId, soundId)
+        {
+            PlaybackRequestSerial = ++_playbackRequestSerial
+        };
+        PlayCount++;
+        return true;
+    }
+
+    public void Restart(int channelId, int loopMode = 0)
+    {
+        if (!SoundBackendAvailable || !SoundControlAvailable || !IsValidChannel(channelId) ||
+            !_channels.TryGetValue(channelId, out var channel))
+        {
+            IgnoredControlCount++;
+            return;
+        }
+        if (channel.HasPendingBackendState)
+        {
+            channel.HasPendingBackendState = false;
+            PendingBackendClearCount++;
+        }
+        channel.IsPlaying = true;
+        channel.LoopMode = loopMode;
+        channel.PlaybackRequestSerial = ++_playbackRequestSerial;
+        channel.RestartCount++;
+        RestartCount++;
+        if (loopMode != 0)
+            LoopRestartCount++;
+        LastRestartChannel = channelId;
+        LastRestartLoopMode = loopMode;
+    }
+
+    public bool MarkPendingBackendState(int channelId)
+    {
+        if (!_channels.TryGetValue(channelId, out var channel))
+            return false;
+        channel.HasPendingBackendState = true;
+        return true;
+    }
+
+    public void Stop(int channelId)
+    {
+        if (!IsValidChannel(channelId))
+        {
+            IgnoredControlCount++;
+            return;
+        }
+        _channels.Remove(channelId);
+        StopCount++;
+    }
+
+    public bool TryGetChannel(int channelId, out Sys4AudioChannel channel) =>
+        _channels.TryGetValue(channelId, out channel!);
+
+    public bool QueryChannelPlaying(int channelId)
+    {
+        ChannelPlayingQueryCount++;
+        if (!SoundBackendAvailable || !SoundControlAvailable || !IsValidChannel(channelId))
+            return false;
+        return _channels.TryGetValue(channelId, out var channel) && channel.IsPlaying;
+    }
+
+    public void ResetBgm(bool completedPendingFade)
+    {
+        BgmResetCount++;
+        if (completedPendingFade)
+            AdvanceBgmFade(100);
+        if(_nativeBgm!=null){_nativeBgm.Stop();MirrorNativeBgm();}
+    }
+
+    public void AdvanceBgmFade(int ticks)
+    {
+        LastBgmFadeAdvanceTicks = ticks;
+        if(_nativeBgm!=null)
+        {
+            if(!_nativeBgm.Advance(ticks))BgmFadeCompletionCount++;
+            MirrorNativeBgm();return;
+        }
+        BgmFadeProgress = System.Math.Min(100,
+            unchecked(BgmFadeProgress + unchecked((ticks + 1) * BgmFadeStep)));
+        if (BgmFadeProgress >= 100)
+            BgmFadeCompletionCount++;
+    }
+
+    public void StartBgmFade(int targetVolume, int rawDuration, bool effectsSuppressed)
+    {
+        BgmFadeRequestCount++;
+        BgmFadeTargetVolume = targetVolume;
+        BgmFadeRawDuration = rawDuration;
+        BgmFadeProgress = 0;
+        if(_nativeBgmManager!=null)
+        {
+            BgmFadeDurationTicks=effectsSuppressed?rawDuration:rawDuration<1000?rawDuration/10:rawDuration/100;
+            _nativeBgmManager.StartAuthored(targetVolume,rawDuration,_nativeBgmClock!);
+            if(effectsSuppressed){BgmFadeForcedCompletionCount++;LastBgmFadeAdvanceTicks=100;}
+            MirrorNativeBgm();return;
+        }
+        if (effectsSuppressed)
+        {
+            BgmFadeDurationTicks = rawDuration;
+            BgmFadeStep = rawDuration;
+            AdvanceBgmFade(100);
+            BgmFadeForcedCompletionCount++;
+            return;
+        }
+
+        BgmFadeDurationTicks = rawDuration < 1000 ? rawDuration / 10 : rawDuration / 100;
+        BgmFadeStep = rawDuration < 1000 ? 10 : 1;
+    }
+
+    public void PlayBgm(int soundId, int loopMode)
+    {
+        BgmPlayRequestCount++;
+        if(_nativeBgm!=null)
+        {
+            var reused=soundId!=0&&_nativeBgm.DesiredTrack==soundId&&_nativeBgm.LoopMode==loopMode;
+            var stopped=soundId==0&&_nativeBgm.DesiredTrack==0;
+            _nativeBgm.Play(soundId,loopMode);MirrorNativeBgm();
+            if(reused)BgmReuseCount++;else if(stopped)BgmStopCount++;else BgmBackendStartCount++;
+            return;
+        }
+        if (soundId != 0 && BgmSoundId == soundId && BgmLoopMode == loopMode)
+        {
+            BgmReuseCount++;
+            return;
+        }
+
+        BgmLoopMode = loopMode;
+        if (soundId == 0 && BgmSoundId == 0)
+        {
+            BgmStopCount++;
+            return;
+        }
+        if (soundId != 0)
+            BgmSoundId = soundId;
+        BgmBackendStartCount++;
+    }
+
+    public void ApplyVoiceFadeVolumePolicy(int nativeField72094)
+    {
+        if (KeepMusicVolume != 1 || MusicFadeOnVoicePlaying != 1 || nativeField72094 != 0)
+            return;
+        LastBgmAppliedVolume = unchecked(MusicFadeOnVoicePlayingVolume * 100);
+        _nativeBgm?.ApplyPhysicalVolume(LastBgmAppliedVolume);
+        BgmVolumeApplyCount++;
+    }
+
+    public bool TryBeginVoicePlaybackFade(int nativeField72098, uint controlFlags)
+    {
+        if (!VoiceFadeBackendAvailable || MusicFadeOnVoicePlaying == 0 ||
+            (controlFlags & 0x200) != 0 || (nativeField72098 & 1) != 0)
+            return false;
+        var target = unchecked(MusicFadeOnVoicePlayingVolume * 100);
+        if (target == 0)
+            target = 100;
+        LastVoiceFadeTargetVolume = target;
+        VoiceFadeRequestCount++;
+        if(_nativeBgm!=null)
+        {
+            _nativeBgm.Start(target,10);AdvanceBgmFade(100);return true;
+        }
+        StartBgmFade(target, 10, false);
+        AdvanceBgmFade(100);
+        return true;
+    }
+
+    public void PlayVoice(int soundId, int loopMode, bool suppressPresentation = false)
+    {
+        VoicePlayRequestCount++;
+        LastVoiceRequestSuppressed = SuppressVoicePresentationRequests || suppressPresentation;
+        if (!VoiceBackendAvailable)
+        {
+            VoiceIgnoredBackendCount++;
+            return;
+        }
+        VoiceSoundId = soundId;
+        VoiceLoopMode = loopMode;
+        VoiceBackendStartCount++;
+    }
+
+    private static bool IsValidChannel(int channelId) => unchecked((uint)channelId) < 13;
+}
+}

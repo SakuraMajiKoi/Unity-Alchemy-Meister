@@ -1,0 +1,204 @@
+#nullable enable
+using System;
+using System.Collections.Generic;
+namespace Kamidori.Scripting
+{
+// Captured numeric manager/window facts and borrowed prepared matrices.
+// Producers and all matrix storage must belong to the same reached draw pass.
+internal readonly struct Sys4NativeSpriteDrawFacts
+{
+    internal readonly int Outer,Selected,OuterMatrixEnabled,DrawFlags;
+    internal readonly bool PerspectiveTranslation,Expand;
+    internal readonly Sys4NativeWindowGeometry Window;
+    internal readonly uint[] WindowMatrix,OuterScale,OuterRotation,OuterTranslation;
+    internal Sys4NativeSpriteDrawFacts(int outer,int selected,int outerMatrixEnabled,int drawFlags,bool perspective,bool expand,
+        Sys4NativeWindowGeometry window,uint[] windowMatrix,uint[] outerScale,uint[] outerRotation,uint[] outerTranslation)
+    {Outer=outer;Selected=selected;OuterMatrixEnabled=outerMatrixEnabled;DrawFlags=drawFlags;PerspectiveTranslation=perspective;Expand=expand;
+     Window=window;WindowMatrix=windowMatrix;OuterScale=outerScale;OuterRotation=outerRotation;OuterTranslation=outerTranslation;}
+}
+internal sealed class Sys4PreparedRecordRasterHost:ISys4PreparedNativeRecordDrawHost
+{
+    internal sealed class PreparedSourcePayload
+    {
+        internal readonly Sys4PreparedRecordRasterHost Owner;internal readonly ulong Key;
+        internal readonly Sys4PreparedTargetRaster.SourceToken Token;internal readonly Sys4PreparedDividedSource Divided;
+        internal PreparedSourcePayload(Sys4PreparedRecordRasterHost owner,ulong key,Sys4PreparedTargetRaster.SourceToken token,Sys4PreparedDividedSource divided)
+        {Owner=owner;Key=key;Token=token;Divided=divided;}
+    }
+    internal int PreparedPayloadCount {get;private set;}
+    internal void RequireInactivePreparation(Sys4PreparedTargetRaster candidate){if(drawing||manager.ManagerPassActive||!sprite.IsOwnedByRaster(candidate))throw new InvalidOperationException("Physical source preparation requires same inactive raster owner.");}
+    internal bool IsOwnedBySources(Sys4NativeSurfaceGeometryRegistry owner)=>ReferenceEquals(registry.Surfaces,owner);
+    internal Sys4NativeSurfaceGeometryRegistry NativeSources=>registry.Surfaces;
+    internal bool IsPayloadBound(int id,PreparedSourcePayload payload,Sys4NativeSurfaceGeometry geometry)=>
+        sources.TryGetValue(id,out var source)&&ReferenceEquals(source.Geometry,geometry)&&source.Key==payload.Key&&ReferenceEquals(source.Token,payload.Token)&&ReferenceEquals(source.Divided,payload.Divided);
+    internal PreparedSourcePayload PrepareSourcePayload(ulong key,Sys4PreparedTargetRaster.SourceToken token,int division)
+    {
+        if(drawing||manager.ManagerPassActive)throw new InvalidOperationException("Physical payload preparation requires inactive manager.");
+        var payload=new PreparedSourcePayload(this,key,token,sprite.PrepareDividedSource(key,token,division));PreparedPayloadCount++;return payload;
+    }
+    internal void RequirePayload(PreparedSourcePayload payload)
+    {
+        if(payload==null||!ReferenceEquals(payload.Owner,this))throw new InvalidOperationException("Prepared payload belongs to another physical source owner.");
+        sprite.RequireSource(payload.Key,payload.Token);
+    }
+    internal (ulong Key,Sys4PreparedTargetRaster.SourceToken Token) RequireCurrentSourceForRead(int id,Sys4NativeSurfaceGeometry geometry)
+    {
+        if(drawing||manager.ManagerPassActive||!registry.Surfaces.IsCurrent(id,geometry)||!sources.TryGetValue(id,out var source)||!ReferenceEquals(source.Geometry,geometry)||source.Token.Width!=geometry.Width||source.Token.Height!=geometry.Height)
+            throw new InvalidOperationException("Source read requires current same-table inactive physical epoch.");
+        sprite.RequireSource(source.Key,source.Token);return(source.Key,source.Token);
+    }
+    internal void BindSourcePayload(int id,PreparedSourcePayload payload,Sys4NativeSurfaceGeometry geometry)
+    {
+        if(drawing||manager.ManagerPassActive||!registry.Surfaces.IsCurrent(id,geometry))throw new InvalidOperationException("Source bind requires current same-table inactive geometry.");
+        RequirePayload(payload);sources[id]=new Source(payload.Key,payload.Token,geometry.Bounds,payload.Divided){Geometry=geometry};
+    }
+    internal bool RetireSourceBinding(int id,Sys4NativeSurfaceGeometry geometry)
+    {
+        if(drawing||manager.ManagerPassActive)throw new InvalidOperationException("Source retirement cannot cross active draw.");
+        if(!sources.TryGetValue(id,out var source))return false;
+        if(!ReferenceEquals(source.Geometry,geometry))throw new InvalidOperationException("Retirement differs from active physical source epoch.");
+        return sources.Remove(id);
+    }
+    private sealed class Source
+    {
+        internal readonly ulong Key;internal readonly Sys4PreparedTargetRaster.SourceToken Token;
+        internal readonly Sys4NativeSourceRectangle Bounds;internal readonly Sys4PreparedDividedSource Divided;
+        internal Sys4NativeSurfaceGeometry? Geometry;
+        internal Source(ulong key,Sys4PreparedTargetRaster.SourceToken token,Sys4NativeSourceRectangle bounds,Sys4PreparedDividedSource divided)
+        {Key=key;Token=token;Bounds=bounds;Divided=divided;}
+    }
+    internal void PrepareSource(int sourceId,ulong key,Sys4PreparedTargetRaster.SourceToken token,int division,Sys4NativeSurfaceGeometry geometry)
+    {
+        if(geometry==null||!registry.Surfaces.IsCurrent(sourceId,geometry))throw new ArgumentException("Copied source requires current same-table geometry.");
+        PrepareSource(sourceId,key,token,division,geometry.Bounds);sources[sourceId].Geometry=geometry;
+    }
+    private readonly Sys4NativeRecordRegistry registry;
+    private readonly Sys4NativeGraphicsWaitState manager;
+    private readonly Sys4NativeRecordMatrices record;
+    private readonly Sys4PreparedConfiguredViewHost view;
+    private readonly Sys4PreparedSpriteRasterHost sprite;
+    private readonly Func<int,Sys4NativeSpriteDrawFacts> capture;
+    private readonly Sys4PreparedRecordMatrixHost composition;
+    private readonly Dictionary<int,Source> sources=new Dictionary<int,Source>();
+    private readonly uint[] matrix=new uint[16],channel=new uint[16],scratch=new uint[16];
+    private Sys4NativeSpriteDrawFacts facts;
+    private bool drawing,managerCall;
+    private bool queueCall,queueConfiguredView;
+    internal Sys4PreparedRecordRasterHost(Sys4NativeRecordRegistry registry,Sys4NativeGraphicsWaitState manager,
+        Sys4PreparedConfiguredViewHost view,Sys4PreparedSpriteRasterHost sprite,Func<int,Sys4NativeSpriteDrawFacts> capture)
+    {
+        if(registry==null||!registry.IsOwnedBy(manager)||view==null||!view.IsOwnedBy(view.State,manager))throw new ArgumentException("Copied physical draw requires matching record/view/manager owners.");
+        this.registry=registry;this.manager=manager;record=registry.CopiedRecord;this.view=view;
+        this.sprite=sprite??throw new ArgumentNullException(nameof(sprite));this.capture=capture??throw new ArgumentNullException(nameof(capture));
+        var ambient=new Sys4PreparedAmbientWindowPivotHost(record,manager,()=>facts.Outer,()=>facts.Selected,()=>facts.Window);
+        composition=new Sys4PreparedRecordMatrixHost(record,manager,AdjustAnchor,()=>facts.PerspectiveTranslation,ambient,()=>facts.PerspectiveTranslation);
+    }
+    public bool IsOwnedBy(Sys4NativeGraphicsWaitState owner,Sys4NativeRecordMatrices copied)
+        =>ReferenceEquals(manager,owner)&&ReferenceEquals(record,copied);
+    internal void PrepareSource(int id,ulong key,Sys4PreparedTargetRaster.SourceToken token,int division,Sys4NativeSourceRectangle bounds)
+    {
+        if(drawing||manager.ManagerPassActive)throw new InvalidOperationException("Source bindings must be prepared outside active manager work.");
+        if((uint)id>=1000)throw new NotSupportedException("Unproved source table index.");
+        sources[id]=new Source(key,token,bounds,sprite.PrepareDividedSource(key,token,division));
+    }
+    private static float F(uint word)=>BitConverter.Int32BitsToSingle(unchecked((int)word));
+    private Sys4NativeAdjustedPivot AdjustAnchor()=>Sys4NativeWindowPivot.Adjust(F(record.Word(0x18)),F(record.Word(0x1c)),F(record.Word(0x20)),unchecked((int)record.Word(4)),facts.Outer,facts.Selected,facts.Window);
+    private static void Identity(uint[] value){for(var n=0;n<16;n++)value[n]=n%5==0?0x3f800000u:0;}
+    private static void RequireMatrix(uint[] value)
+    {
+        if(value==null||value.Length!=16)throw new ArgumentException("Required captured sixteen-word sprite matrix.");
+        for(var n=0;n<16;n++){var bits=value[n]&0x7fffffff;if(bits>=0x7f800000||bits!=0&&bits<0x800000)throw new NotSupportedException("Captured sprite matrix outside prepared normal domain.");}
+    }
+    private void Append(uint[] value)=>Sys4NativeMatrixMath.MultiplySse(matrix,matrix,value,0,scratch);
+    //89C20 always forwards draw flag0, independently of direct4864E0 callers.
+    internal bool DrawForManager(int id)
+    {
+        if(managerCall)throw new InvalidOperationException("Native manager record callback cannot reenter.");
+        managerCall=true;try{return registry.DrawCopied(id,this);}finally{managerCall=false;}
+    }
+    //4864E0 receives queue's range-derived view flag independently of89C20.
+    internal bool DrawForQueue(int id,bool configuredView)
+    {
+        if(managerCall||queueCall)throw new InvalidOperationException("Native queue record callback cannot reenter.");
+        queueCall=true;queueConfiguredView=configuredView;
+        try{return registry.DrawCopied(id,this);}finally{queueCall=false;}
+    }
+    public bool Draw(int id)
+    {
+        if(drawing||!registry.CopiedDrawActive||!manager.ManagerPassActive)throw new InvalidOperationException("Copied physical draw requires active captured manager without reentry.");
+        drawing=true;
+        try
+        {
+        facts=capture(id);RequireMatrix(facts.WindowMatrix);RequireMatrix(facts.OuterScale);RequireMatrix(facts.OuterRotation);RequireMatrix(facts.OuterTranslation);
+        var sourceId=unchecked((int)record.Word(4));var special=sourceId>=20&&sourceId<30;
+        var drawFlags=managerCall?0:queueCall?(queueConfiguredView?0:1):facts.DrawFlags;
+        var inView=(drawFlags&1)==0&&id>=view.State.First428&&id<unchecked(view.State.First428+view.State.Count42C);
+        if(inView&&facts.Outer==0&&facts.Window.Mode48C==2&&special)throw new NotSupportedException("Native special-source view decomposition remains required.");
+        var blend=unchecked((int)record.Word(0x30));
+        if(blend!=0&&blend!=1)throw new NotSupportedException("Reached native blend branch remains required.");
+        var effectiveBlend=facts.Outer==0&&facts.Selected<0&&facts.Window.Mode48C==1?2:blend;
+            if(!composition.Update(manager.ClockB56C))return false;
+            var enabled=record.Word(0x68)!=0||(record.Word(0)&4)!=0;
+            for(var n=0;n<16;n++)channel[n]=composition.MatrixWord(n);
+            if(inView)
+            {
+                for(var n=0;n<16;n++)scratch[n]=view.MatrixWord(n);
+                // Separate product output avoids aliasing the multiplication scratch.
+                Sys4NativeMatrixMath.MultiplySse(matrix,channel,scratch,0,newScratch);
+                Array.Copy(matrix,channel,16);enabled=true;
+            }
+            //47DAC0 returns false before clipping if the source binding is absent.
+            if(!sources.TryGetValue(sourceId,out var source))return false;
+            if(source.Geometry!=null&&!registry.Surfaces.IsCurrent(sourceId,source.Geometry))throw new InvalidOperationException("Copied source geometry retired/replaced.");
+            sprite.RequireSource(source.Key,source.Token);
+            var window=facts.Window;var ox=window.Flag488!=0?0:window.Offset490;var oy=window.Flag488!=0?0:window.Offset494;
+            var rectangle=new Sys4NativeSourceRectangle(unchecked((int)record.PreparedRectangleWord(0)),unchecked((int)record.PreparedRectangleWord(1)),unchecked((int)record.PreparedRectangleWord(2)),unchecked((int)record.PreparedRectangleWord(3)));
+            var clipped=Sys4NativeSpriteClip.Clip(rectangle,source.Geometry?.Bounds??source.Bounds,F(record.Word(0x24)),F(record.Word(0x28)),F(record.Word(0x2c)),facts.Expand,ox,oy);
+            if(!clipped.Drawable)return true;
+            Identity(matrix);
+            if(facts.OuterMatrixEnabled!=0){Append(facts.OuterScale);Append(facts.OuterRotation);Append(facts.OuterTranslation);}
+            if(enabled)Append(channel);
+            if(facts.Outer==0&&facts.Selected<0&&!special)Append(facts.WindowMatrix);
+            if(facts.Outer==0&&facts.Selected>=0&&special)
+            {
+                Identity(scratch);scratch[0]=unchecked((uint)BitConverter.SingleToInt32Bits(Sys4NativeWindowPivot.DivideInteger24(1,window.Flag488!=0?1:window.Factor4E0)));
+                scratch[5]=unchecked((uint)BitConverter.SingleToInt32Bits(Sys4NativeWindowPivot.DivideInteger24(1,window.Flag488!=0?1:window.Factor4E4)));
+                Sys4NativeMatrixMath.MultiplySse(newScratch,matrix,scratch,0,multiplyScratch);Array.Copy(newScratch,matrix,16);
+            }
+            var position=Sys4NativeSpritePosition.AdjustNoCenter(unchecked((uint)BitConverter.SingleToInt32Bits(clipped.X)),unchecked((uint)BitConverter.SingleToInt32Bits(clipped.Y)),record.Word(0x2c),sourceId,facts.Outer,facts.Selected,window);
+            sprite.SetTransform(matrix);sprite.Begin16(effectiveBlend);
+            source.Divided.Draw(clipped.Rectangle,F(position.X),F(position.Y),F(position.Z),record.PreparedArgb,sprite);
+            sprite.End();return true;
+        }
+        finally{drawing=false;}
+    }
+    private readonly uint[] newScratch=new uint[16],multiplyScratch=new uint[16];
+    //483390 ->481FD0 ->47DAC0 with source38, rectangle(0,0,470,474),
+    //null center, zero position, blend0, whiteFFFFFFFF. Record4864E0 clears
+    //B58C before returning, so direct publication inherits no record/view matrix.
+    internal bool DrawWindowSource38(int width470,int height474)
+    {
+        if(drawing||registry.CopiedDrawActive||!manager.ManagerPassActive)throw new InvalidOperationException("Window direct draw requires active same manager outside copied record.");
+        if(width470<=0||height474<=0)throw new ArgumentOutOfRangeException(nameof(width470));
+        if(!sources.TryGetValue(Sys4NativeTargetBootstrap.WindowTarget,out var source))return false;
+        if(source.Geometry==null||!registry.Surfaces.IsCurrent(Sys4NativeTargetBootstrap.WindowTarget,source.Geometry))throw new InvalidOperationException("Window source38 epoch is not current.");
+        drawing=true;
+        try
+        {
+            facts=capture(Sys4NativeTargetBootstrap.WindowTarget);
+            if(facts.Selected!=-1||facts.Window.Mode48C!=1||facts.PerspectiveTranslation)throw new NotSupportedException("Window publication requires captured backbuffer/mode1 nonperspective draw facts.");
+            RequireMatrix(facts.WindowMatrix);RequireMatrix(facts.OuterScale);RequireMatrix(facts.OuterRotation);RequireMatrix(facts.OuterTranslation);
+            sprite.RequireSource(source.Key,source.Token);
+            var window=facts.Window;var ox=window.Flag488!=0?0:window.Offset490;var oy=window.Flag488!=0?0:window.Offset494;
+            var clipped=Sys4NativeSpriteClip.Clip(new Sys4NativeSourceRectangle(0,0,width470,height474),source.Geometry.Bounds,0,0,0,facts.Expand,ox,oy);
+            if(!clipped.Drawable)return true;
+            Identity(matrix);if(facts.OuterMatrixEnabled!=0){Append(facts.OuterScale);Append(facts.OuterRotation);Append(facts.OuterTranslation);}
+            if(facts.Outer==0)Append(facts.WindowMatrix);
+            var position=Sys4NativeSpritePosition.AdjustNoCenter(unchecked((uint)BitConverter.SingleToInt32Bits(clipped.X)),unchecked((uint)BitConverter.SingleToInt32Bits(clipped.Y)),0,Sys4NativeTargetBootstrap.WindowTarget,facts.Outer,facts.Selected,window);
+            sprite.SetTransform(matrix);sprite.Begin16(facts.Outer==0?2:0);
+            source.Divided.Draw(clipped.Rectangle,F(position.X),F(position.Y),F(position.Z),uint.MaxValue,sprite);sprite.End();return true;
+        }
+        finally{drawing=false;}
+    }
+}
+}

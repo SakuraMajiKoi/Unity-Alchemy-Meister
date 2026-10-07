@@ -1,0 +1,155 @@
+#nullable enable
+using System;
+using System.Collections.Generic;
+namespace Kamidori.Scripting
+{
+// Prepared successful raw-font transitions. No live GDI/encoding/graph growth or startup guesses.
+// Explicit catalog/config/raw roots required. Text delegation and persistence are separate gates.
+internal sealed class Sys4PreparedNativeFontNode
+{
+ internal readonly Sys4PreparedNativeFontLayout Layout;
+ internal readonly Sys4PreparedNativeFontRebuild Gdi;
+ internal readonly Sys4PreparedNativeFontFamilyHistory History;
+ internal readonly Sys4PreparedNativeFontFamilyHistory PrimaryHistory;
+ internal readonly string Face;
+ internal readonly int Size,Weight,Aspect,CatalogIndex,CatalogPitch;
+ internal Sys4PreparedNativeFontNode(Sys4PreparedNativeFontLayout layout,Sys4PreparedNativeFontRebuild gdi,Sys4PreparedNativeFontFamilyHistory history,string face,int size,int weight,int aspect,int index,int pitch,Sys4PreparedNativeFontFamilyHistory? primaryHistory=null)
+ {Layout=layout;Gdi=gdi;History=history;PrimaryHistory=primaryHistory??history;Face=face;Size=size;Weight=weight;Aspect=aspect;CatalogIndex=index;CatalogPitch=pitch;}
+}
+internal readonly struct Sys4NativeFontTransitionKey:IEquatable<Sys4NativeFontTransitionKey>
+{
+ internal readonly int From,Kind,Size,Weight,Aspect;internal readonly string Face;
+ internal Sys4NativeFontTransitionKey(int from,int kind,int size,int weight,int aspect,string face)
+ {From=from;Kind=kind;Size=size;Weight=weight;Aspect=aspect;Face=face;}
+ public bool Equals(Sys4NativeFontTransitionKey other)=>From==other.From&&Kind==other.Kind&&Size==other.Size&&Weight==other.Weight&&Aspect==other.Aspect&&string.Equals(Face,other.Face,StringComparison.Ordinal);
+ public override bool Equals(object? obj)=>obj is Sys4NativeFontTransitionKey other&&Equals(other);
+ public override int GetHashCode()=>unchecked((((((From*31+Kind)*31+Size)*31+Weight)*31+Aspect)*31)+StringComparer.Ordinal.GetHashCode(Face));
+}
+internal sealed class Sys4PreparedNativeFontGraph
+{
+ private readonly List<Sys4PreparedNativeFontNode> nodes=new List<Sys4PreparedNativeFontNode>();
+ private readonly Dictionary<Sys4NativeFontTransitionKey,int> edges=new Dictionary<Sys4NativeFontTransitionKey,int>();
+ private readonly Sys4PreparedNativeFontCatalog catalog;
+ private readonly int sourceB61C,displayAspect;
+ private readonly float scaleX,scaleY;
+ private bool sealedGraph;
+ internal int NativeCallCount {get;private set;}
+ internal int Count=>nodes.Count;
+ internal Sys4PreparedNativeFontNode Node(int index)=>nodes[index];
+ internal Sys4PreparedNativeFontGraph(Sys4PreparedNativeFontNode initial,Sys4PreparedNativeFontCatalog catalog,int sourceB61C,float scaleX,float scaleY,int displayAspect)
+ {if(initial==null||catalog==null)throw new ArgumentNullException();nodes.Add(initial);this.catalog=catalog;this.sourceB61C=sourceB61C;this.scaleX=scaleX;this.scaleY=scaleY;this.displayAspect=displayAspect;}
+ internal int PrepareTransition(int from,int kind,int size,int weight,int aspect,string face)
+ {
+  if(sealedGraph||kind<0||kind>2||(uint)from>=(uint)nodes.Count||size<1||size>4096||(weight!=0&&weight!=700)||(uint)aspect>2)
+   throw new InvalidOperationException("Inactive bounded prepared font graph required.");
+  var previous=nodes[from];var key=new Sys4NativeFontTransitionKey(from,kind,size,weight,aspect,face);if(edges.TryGetValue(key,out var found))return found;
+  if(kind!=1&&size!=previous.Size)throw new ArgumentException("Only163D0 changes requested size.");
+  if(kind!=2&&!string.Equals(previous.Face,face,StringComparison.Ordinal))throw new ArgumentException("Only2C080 changes selected face.");
+  var ansi=Sys4TextEncoding.ShiftJis.GetBytes(face);if(ansi.Length==0||ansi.Length>30||ansi[0]=='@'||Array.IndexOf(ansi,(byte)0)>=0)
+   throw new NotSupportedException("Native empty/vertical/invalid family policy remains unrecovered.");
+  var index=catalog.FindAnsi(ansi,ansi.Length);if(index<0)throw new NotSupportedException("Native absent-family logging/selection policy requires explicit prepared error owner.");
+  var p=previous.Layout.CopyRecord(0);var r=previous.Layout.CopyRecord(1);Put(p,16,weight);var current=new byte[20];for(var b=0;b<20;b++)current[b]=previous.Layout.ReadByte(336+b);
+  Sys4PreparedNativeFontLayout layout;
+  if(kind==1)
+  {
+   var prepared=Sys4PreparedNativeFontSizeTransition.Prepare(p,r,size,sourceB61C,scaleX,scaleY,displayAspect,aspect,weight,index,catalog.Pitch(index),unchecked((uint)previous.Layout.ReadIntReferenceBox()),current);
+   layout=prepared.Layout;NativeCallCount+=prepared.NativeCallCount;
+  }
+  else
+  {
+   if(kind==2)
+   {
+    Put(p,0,-size);Put(r,0,-size);Put(p,4,-(size/2));Put(r,4,-(size/2));
+    Buffer.BlockCopy(ansi,0,p,28,ansi.Length);p[28+ansi.Length]=0;r[28]=(byte)'@';Buffer.BlockCopy(ansi,0,r,29,ansi.Length);r[29+ansi.Length]=0;
+   }
+   layout=Sys4PreparedNativeFontLayout.Prepare(p,r,size,false,sourceB61C,scaleX,scaleY,displayAspect,aspect,weight,index,catalog.Pitch(index));NativeCallCount+=layout.NativeCallCount;
+  }
+  var primaryHistory=kind==2?previous.History.PreparePrimaryAfterRebuild(ansi):previous.History;
+  var history=kind==2?primaryHistory.PrepareRotatedAfterRebuild(ansi):previous.History;
+  var preceding=new byte[4][];for(var n=0;n<4;n++)preceding[n]=previous.Layout.CopyRecord(n);
+  var gdi=Sys4PreparedNativeFontRebuild.Prepare(15,preceding,layout);NativeCallCount+=gdi.NativeCallCount;
+  var next=nodes.Count;nodes.Add(new Sys4PreparedNativeFontNode(layout,gdi,history,face,size,weight,aspect,index,catalog.Pitch(index),primaryHistory));edges.Add(key,next);return next;
+ }
+ internal void PrepareRepeatedRebuild(int at)
+ {
+  if(sealedGraph)throw new InvalidOperationException("Font graph sealed.");var node=nodes[at];
+  //Use a separately proved successful rebuild to establish an exact self edge; no skipped rebuild.
+  var next=PrepareTransition(at,0,node.Size,node.Weight,node.Aspect,node.Face);var candidate=nodes[next];
+  for(var b=0;b<356;b++)if(node.Layout.ReadByte(b)!=candidate.Layout.ReadByte(b))throw new NotSupportedException("Native repeated rebuild changes raw profile; prepare its explicit next state.");
+  for(var b=0;b<444;b++)if(node.Gdi.ReadByte(b)!=candidate.Gdi.ReadByte(b))throw new NotSupportedException("Native repeated rebuild changes GDI ownership metrics; prepare its explicit next state.");
+  edges[new Sys4NativeFontTransitionKey(at,0,node.Size,node.Weight,node.Aspect,node.Face)]=at;
+ }
+ internal void Seal()=>sealedGraph=true;
+ internal bool IsSealed=>sealedGraph;
+ internal bool TryNext(Sys4NativeFontTransitionKey key,out int next)=>edges.TryGetValue(key,out next);
+ private static void Put(byte[] raw,int at,int value){var v=unchecked((uint)value);for(var b=0;b<4;b++)raw[at+b]=(byte)(v>>(8*b));}
+}
+internal sealed class Sys4PreparedNativeFontSession:ISys4PreparedNativeFontSelectionCommands,ISys4PreparedNativeTextCommands
+{
+ private readonly Sys4Vm vm;private readonly Sys4NativeSurfaceGeometryRegistry sources;private readonly Sys4PreparedNativeDirectTextState shared;private readonly Sys4PreparedNativeFontGraph graph;
+ private int style,face,weight,effect,aspect;private bool changing;
+ private readonly Sys4PreparedNativeDirectText?[] textProfiles;
+ private bool textProfilesSealed;
+ internal int CurrentNode {get;private set;}
+ internal int RebuildGeneration {get;private set;}
+ internal Sys4PreparedNativeFontNode Current=>graph.Node(CurrentNode);
+ internal Sys4PreparedNativeFontFamilyHistory CurrentHistory {get;private set;}
+ internal Sys4PreparedNativeFontSession(Sys4Vm vm,Sys4NativeSurfaceGeometryRegistry sources,Sys4PreparedNativeDirectTextState shared,Sys4PreparedNativeFontGraph graph)
+ {
+  if(!sources.SourceSetupAllowed||!shared.IsOwnedBy(vm,sources)||!graph.IsSealed)throw new ArgumentException("Same inactive VM/source/shared state and sealed native graph required.");
+  this.vm=vm;this.sources=sources;this.shared=shared;this.graph=graph;textProfiles=new Sys4PreparedNativeDirectText?[graph.Count*4];
+  if(!LogicalMatches(Current))throw new ArgumentException("Explicit initial native font node must match logical VM state.");CurrentHistory=Current.History;CaptureEpoch();shared.ApplyFontRebuild(Current.Layout);
+ }
+ public bool IsOwnedBy(Sys4Vm owner,Sys4NativeSurfaceGeometryRegistry table)=>ReferenceEquals(owner,vm)&&ReferenceEquals(table,sources);
+ internal bool UsesSharedState(Sys4PreparedNativeDirectTextState state)=>ReferenceEquals(state,shared);
+ internal Sys4PreparedNativeFontNode PreparedNode(int id)=>graph.Node(id);
+ internal bool KnowsTextProfile(int id,int nativeEffect,byte[] raw,int size,int nativeAspect,int nativeWeight,string selectedFace)
+ {
+  if((uint)id>=(uint)graph.Count||(uint)nativeEffect>3)return false;var node=graph.Node(id);
+  if(node.Size!=size||node.Weight!=nativeWeight||node.Aspect!=nativeAspect||!string.Equals(node.Face,selectedFace,StringComparison.Ordinal))return false;
+  for(var b=0;b<60;b++)if(node.Layout.ReadByte(b)!=raw[b])return false;return true;
+ }
+ internal bool IsCurrentTextProfile(int id,int nativeEffect)=>!changing&&EpochCurrent&&id==CurrentNode&&nativeEffect==vm.TextState.NativeField55C;
+ internal void PrepareTextProfile(int id,int nativeEffect,Sys4PreparedNativeDirectText profile)
+ {
+  if(textProfilesSealed||changing||!sources.SourceSetupAllowed||!profile.IsBoundToFontSession(this,id,nativeEffect)||(uint)id>=(uint)graph.Count||(uint)nativeEffect>3)
+   throw new InvalidOperationException("Inactive same native font node/effect/text profile required.");
+  var at=id*4+nativeEffect;if(textProfiles[at]!=null)throw new InvalidOperationException("Prepared native text profile already bound.");textProfiles[at]=profile;
+ }
+ internal void SealTextProfiles(){if(changing||!sources.SourceSetupAllowed)throw new InvalidOperationException("Inactive native text preparation required.");textProfilesSealed=true;}
+ private Sys4PreparedNativeDirectText? CurrentText=>textProfilesSealed&&EpochCurrent&&(uint)vm.TextState.NativeField55C<=3?textProfiles[CurrentNode*4+vm.TextState.NativeField55C]:null;
+ public bool DrawText(int slot,int x,int y,string text)
+ {if(!sources.TryReadTextSource(slot,out var geometry))return false;if(geometry==null||text.Length==0||text[0]=='\0')return true;var producer=CurrentText;return producer!=null&&producer.DrawText(slot,x,y,text);}
+ public bool DrawAnsi(int slot,int x,int y,byte[] text,int length)
+ {if(text==null||(uint)length>(uint)text.Length)return false;if(!sources.TryReadTextSource(slot,out var geometry))return false;if(geometry==null||length==0||text[0]==0)return true;var producer=CurrentText;return producer!=null&&producer.DrawAnsi(slot,x,y,text,length);}
+ public bool FormatNumeric(int value,int width,uint flags,ref int x,byte[] output,out int length)
+ {var producer=CurrentText;if(producer==null){length=0;return false;}return producer.FormatNumeric(value,width,flags,ref x,output,out length);}
+ private bool LogicalMatches(Sys4PreparedNativeFontNode node)=>vm.TextState.FontSize==node.Size&&vm.TextState.FontWeight==node.Weight&&vm.TextState.NativeField313D0==node.Aspect&&string.Equals(vm.TextState.FontFace,node.Face,StringComparison.Ordinal);
+ private void CaptureEpoch(){style=vm.TextState.StyleChangeCount;face=vm.TextState.FontFaceSetCount;weight=vm.TextState.FontWeightSetCount;effect=vm.TextState.NativeField55CSetCount;aspect=vm.TextState.NativeField313D0SetCount;}
+ internal bool EpochCurrent=>style==vm.TextState.StyleChangeCount&&face==vm.TextState.FontFaceSetCount&&weight==vm.TextState.FontWeightSetCount&&effect==vm.TextState.NativeField55CSetCount&&aspect==vm.TextState.NativeField313D0SetCount&&LogicalMatches(Current);
+ private bool ExpectedChange(int kind)
+ {
+  var s=vm.TextState.StyleChangeCount-style;var f=vm.TextState.FontFaceSetCount-face;var w=vm.TextState.FontWeightSetCount-weight;var e=vm.TextState.NativeField55CSetCount-effect;var a=vm.TextState.NativeField313D0SetCount-aspect;
+  if(kind==2)return s==0&&f==0&&w==0&&e==0&&a==0&&LogicalMatches(Current);
+  if(f!=0||s<0||w<0||e<0||a<0||s+w+e+a!=1||!string.Equals(vm.TextState.FontFace,Current.Face,StringComparison.Ordinal))return false;
+  return kind==1?s==1&&w==0&&e==0&&a==0:vm.TextState.FontSize==Current.Size;
+ }
+ private bool Change(int kind,int requested,string selected)
+ {
+  if(changing||!sources.SourceSetupAllowed||!ExpectedChange(kind)||requested!=vm.TextState.FontSize)return false;
+  var key=new Sys4NativeFontTransitionKey(CurrentNode,kind,requested,vm.TextState.FontWeight,vm.TextState.NativeField313D0,selected);
+  if(!graph.TryNext(key,out var next))return false;changing=true;
+  try
+  {
+   var node=graph.Node(next);shared.ApplyFontRebuild(node.Layout);CurrentNode=next;CurrentHistory=node.PrimaryHistory;
+   //Successful prepared2C080 includes raw/GDI rebuild before355AC logical face assignment.
+   if(kind==2)vm.TextState.SetFontFace(selected);
+   CurrentHistory=node.History;RebuildGeneration++;CaptureEpoch();return true;
+  }
+  finally{changing=false;}
+ }
+ public bool SetSizeAndRebuild(int requestedSize)=>Change(1,requestedSize,Current.Face);
+ public bool Rebuild()=>Change(0,vm.TextState.FontSize,Current.Face);
+ public bool SelectFaceAndRebuild(string selected)=>Change(2,vm.TextState.FontSize,selected);
+}
+}

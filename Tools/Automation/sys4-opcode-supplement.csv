@@ -1,0 +1,7 @@
+Opcode,Label,ArgumentCount,NativeHandler,Evidence
+0x24B,derive-field-texture-mask,2,0x00422A90,Tools/Artifacts/OpcodeBatch/native-census-missing/opcode-24B.txt
+0x24C,set-field-texture-color-key,2,0x00422B50,Tools/Artifacts/OpcodeBatch/native-census-missing/opcode-24C.txt
+0x2CA,query-media-position-ms,1,0x0042B660,Tools/Artifacts/OpcodeBatch/native-census-missing/opcode-2CA.txt
+0x2CB,set-native-field-4bd4,1,0x00423420,Tools/Artifacts/OpcodeBatch/native-census-missing/opcode-2CB.txt
+0x2D4,float-fmod,3,0x0042B8A0,Tools/Artifacts/OpcodeBatch/native-census-missing/opcode-2D4.txt
+0x2D6,integer-to-float,2,0x0042B940,Tools/Artifacts/OpcodeBatch/native-census-missing/opcode-2D6.txt

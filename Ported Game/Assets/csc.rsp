@@ -1,0 +1,2 @@
+-r:"../Tools/Unity/6000.3.21f1/Editor/Data/MonoBleedingEdge/lib/mono/4.5/I18N.dll"
+-r:"../Tools/Unity/6000.3.21f1/Editor/Data/MonoBleedingEdge/lib/mono/4.5/I18N.CJK.dll"
