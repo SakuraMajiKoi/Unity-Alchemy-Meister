@@ -193,8 +193,12 @@ internal static class PreparedRecordRasterTests
             PreparedNativeMoviePictureTests.Run(output,pixelVm,cacheRegistry.Surfaces,writer,raster,cacheHost,nativeFillRecord,()=>cacheRange.Execute(1,1,manager.ClockB56C),rgba,referencePixels,sw,sh);
             PreparedNativeMovieCallbackTests.Run(preparationRoot.FullName,output,originalVfs,pixelVm,cacheRegistry.Surfaces,writer,raster,cacheHost,nativeFillRecord,()=>cacheRange.Execute(1,1,manager.ClockB56C),rgba,referencePixels,sw,sh);
             PreparedNativeMovieLifecycleTests.Run(output,pixelVm,cacheRegistry.Surfaces,writer,raster,cacheHost,nativeFillRecord,()=>cacheRange.Execute(1,1,manager.ClockB56C),rgba,referencePixels,sw,sh);
+            NativePcmQuantizationTests.Run(preparationRoot.FullName,output);
             PreparedNativeMovieRuntimeTests.Run(preparationRoot.FullName,output,originalVfs,pixelVm,cacheRegistry.Surfaces,writer,raster,cacheHost,nativeFillRecord,()=>cacheRange.Execute(1,1,manager.ClockB56C),sw,sh);
+            PreparedNativeMovieRuntimeTests.Run(preparationRoot.FullName,output,originalVfs,pixelVm,cacheRegistry.Surfaces,writer,raster,cacheHost,nativeFillRecord,()=>cacheRange.Execute(1,1,manager.ClockB56C),sw,sh,true);
+            PreparedNativeMovieRuntimeTests.Run(preparationRoot.FullName,output,originalVfs,pixelVm,cacheRegistry.Surfaces,writer,raster,cacheHost,nativeFillRecord,()=>cacheRange.Execute(1,1,manager.ClockB56C),sw,sh,true,true);
             PreparedNativeMovieVmTests.Run(preparationRoot.FullName,output,originalVfs,pixelVm,cacheRegistry.Surfaces,writer,raster,cacheHost,nativeFillRecord,sw,sh);
+            NativeAdvTextureClearTests.Run(output,pixelVm,cacheRegistry.Surfaces,writer,raster,cacheHost,nativeFillRecord,()=>cacheRange.Execute(1,1,manager.ClockB56C),rgba,referencePixels,sw,sh);
             foreach(var alpha in new[]{int.MinValue,-1,0,127,255,256,int.MaxValue,1})
             {
                 var uploadsAtFill=raster.SourcePreparationCount;var gridsAtFill=cacheHost.PreparedPayloadCount;var versionAtFill=fillToken.ContentVersion;

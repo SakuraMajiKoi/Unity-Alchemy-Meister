@@ -13,14 +13,18 @@ using Kamidori.Vfs;
 
 internal static class NativeSessionSaveTests
 {
-    private sealed class Host : ISys4NativeGraphicsOwnerHost,ISys4NativeRangeRenderHost,ISys4NativeConfiguredViewOwner,ISys4NativeDeviceInputHost,ISys4NativeBgmFadeBackend
+    private sealed class Host : ISys4NativeGraphicsOwnerHost,ISys4NativeRangeRenderHost,ISys4NativeConfiguredViewOwner,ISys4NativeDeviceInputHost,ISys4NativeDeviceBindingHost,ISys4NativeBgmFadeBackend
     {
         internal uint Physical=1000;
         internal int Samples,InputQueries,AudioCalls,AppliedInputs,Restores,Releases;
         internal readonly List<uint> Sleeps=new();
         public Sys4NativeGraphicsWaitState GraphicsState {get;}
         public Sys4NativeConfiguredViewState ConfiguredViewState {get;}
-        internal Host(Sys4Vm vm){GraphicsState=new(vm.TransitionState);ConfiguredViewState=vm.RecoverStaticNativeViewPrefix(GraphicsState);}
+        internal readonly Sys4NativeDeviceInput Device=new(false,false);
+        internal Host(Sys4Vm vm,bool fresh=false){GraphicsState=new(vm.TransitionState);ConfiguredViewState=fresh?new(GraphicsState):vm.RecoverStaticNativeViewPrefix(GraphicsState);}
+        public bool BindingsAvailable=>Device.BindingsAvailable;
+        public bool TryBindScanCode(int action,int scan,out string error)=>Device.TryBindScanCode(action,scan,out error);
+        public bool TryBindMouse(int action,int index,out string error)=>Device.TryBindMouse(action,index,out error);
         internal uint Sample(){Samples++;var value=Physical;Physical+=16;return value;}
         public bool QueryGraphicsPending()=>GraphicsState.QueryPending();
         public bool QueryMoviesPending()=>false;
@@ -60,6 +64,7 @@ internal static class NativeSessionSaveTests
     }
     internal static void Run(IReadOnlyVfs vfs,string output)
     {
+        RunFreshBindings(vfs,output);
         var checks=0;var hosts=new List<Host>();var foreignRecords=false;
         void Check(bool value,string label){checks++;if(!value)throw new InvalidOperationException("Native session save: "+label);}
         WorkspaceNativePresentationBindings Factory(Sys4Vm vm,bool replay)
@@ -126,6 +131,45 @@ internal static class NativeSessionSaveTests
         var json=JsonSerializer.Serialize(report,new JsonSerializerOptions{WriteIndented=true,IncludeFields=true});
 #endif
         File.WriteAllText(Path.Combine(output,"native-session-save-tests.json"),json);
+    }
+    internal static void RunFreshBindings(IReadOnlyVfs vfs,string output)
+    {
+        var checks=0;
+        void Check(bool ok,string label){checks++;if(!ok)throw new InvalidOperationException("Native stable input bindings355: "+label);}
+        var header=Sys4Header.Parse(vfs.ReadAllBytes("SYSTEM4.BIN"));
+        var instructions=new[]{new Sys4Instruction(60,0x10c,"keyboard",new[]{new Sys4Argument(0,0),new Sys4Argument(0,0x1c)}),new Sys4Instruction(80,0x10b,"mouse",new[]{new Sys4Argument(0,1),new Sys4Argument(0,1)}),new Sys4Instruction(100,2,"return",Array.Empty<Sys4Argument>())};
+        var script=new Sys4Script(header,instructions,104);
+        (Sys4Vm Vm,Host Host,WorkspaceNativePresentationRuntime Runtime) Fresh(WorkspaceHostClockJournal replay=null){
+            var vm=new Sys4Vm();vm.EnableNativeInputBankShadow();vm.StartRootScript(script,"OWNED_BINDING355.BIN");
+            var host=new Host(vm,true);var queue=new Sys4NativeSurfaceTransitionQueue(host.GraphicsState);
+            var range=new Sys4NativeRangeRenderPass(vm.RenderState,new(0,0,0),host.GraphicsState,host);
+            var bindings=new WorkspaceNativePresentationBindings(host,queue,range,_=>throw new InvalidOperationException("No target in binding fixture"),host,host,()=>true,host.Sample,host.Sleeps.Add,()=>true,host.Sleeps.Add,_=>host.AppliedInputs++,()=>{},()=>host.Restores++,()=>host.Releases++);
+            return(vm,host,new WorkspaceNativePresentationRuntime(vm,bindings,()=>0,replay));
+        }
+        var live=Fresh();
+        Check(live.Runtime.BindingsAvailable,"stable live proxy exposes native binding owner");
+        var trace=live.Vm.StepFrame(10);
+        File.WriteAllText(Path.Combine(output,"native-session-bindings355-frontier.txt"),trace.StopReason+"/"+trace.FrameExecutedInstructionCount+"/"+trace.StopOpcode+"/"+trace.StopByteOffset+"/"+trace.StopLabel);
+        Check(trace.StopReason==Sys4VmStopReason.Completed&&trace.FrameExecutedInstructionCount==3,"both native binding instructions complete through session proxy and authored return");
+        Check(live.Host.Device.MouseBinding(1)==1&&live.Host.Device.VirtualKeyBinding(0x0d)==0,"native keyboard/mouse binding reaches same live device owner");
+        var count=live.Runtime.Journal.Count;var rng=live.Vm.RandomState;
+        live.Runtime.ReadHeldActionMask();
+        var replay=Fresh(live.Runtime.Journal);
+        Check(replay.Runtime.BindingsAvailable,"stable replay proxy exposes explicit fresh native binding owner");
+        var replayTrace=replay.Vm.StepFrame(10);
+        Check(replayTrace.StopReason==Sys4VmStopReason.Completed&&replayTrace.FrameExecutedInstructionCount==3,"replayed native bindings complete without physical observation");
+        Check(replay.Host.Device.MouseBinding(1)==1&&replay.Host.Device.VirtualKeyBinding(0x0d)==0&&replay.Host.InputQueries==0&&replay.Host.Samples==0&&replay.Host.AudioCalls==0,"fresh replay mutates only reconstructed bindings; no physical input/clock/audio");
+        replay.Runtime.ReadHeldActionMask();replay.Runtime.RequireConsumed();
+        Check(replay.Host.InputQueries==0&&replay.Vm.RandomState==rng,"replayed held query consumes journal and preserves RNG");
+        Check(!replay.Runtime.TryBindScanCode(0,0x0d,out _)&&replay.Runtime.Journal.Count==live.Runtime.Journal.Count,"unknown native scan remains unsupported without new observations");
+        replay.Runtime.Resume();
+        Check(!replay.Runtime.IsReplay&&replay.Host.Restores==1&&replay.Host.Samples==1&&replay.Runtime.BindingsAvailable,"rebase restores live binding proxy without losing device owner");
+        Check(replay.Runtime.TryBindMouse(2,0,out _)&&replay.Host.Device.MouseBinding(0)==2,"resumed proxy binds same fresh device owner");
+        Check(live.Host.Device.MouseBinding(0)!=2&&live.Runtime.Journal.Count>=count,"replay/resume never mutate original live binding owner");
+        live.Runtime.Dispose();replay.Runtime.Dispose();
+        var rejected=false;try{replay.Runtime.TryBindMouse(0,0,out _);}catch(InvalidOperationException){rejected=true;}
+        Check(rejected&&live.Host.Releases==1&&replay.Host.Releases==1,"retired binding proxy rejects mutation and releases once");
+        File.WriteAllText(Path.Combine(output,"native-session-bindings355-tests.json"),"{\"status\":\"PASS\",\"checks\":"+checks+",\"scope\":\"Fresh owned binding-only VM through stable session proxy; native10B/10C live/replay/resume, separate reconstructed device owner, no replay physical polling/RNG or guessed timestamps. Synthetic clock1000 fixture, no native checkpoint/gameplay acceptance\"}");
     }
     [Serializable] private sealed class Report
     {

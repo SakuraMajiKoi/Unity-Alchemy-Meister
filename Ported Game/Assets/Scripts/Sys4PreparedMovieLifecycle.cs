@@ -123,6 +123,17 @@ public sealed class Sys4PreparedMovieLifecycle
         return SubmitBackendStart(flags,completeOnCaller);
     }
 
+    //004689C0 called directly by20F. Unlike00468AF0 this does not
+    //initialize a delay clock or consume retained pending-start424.
+    //Caller supplies the backend Run operation; no modal VM routing implied.
+    internal bool SubmitNativeDirectStart(int flags)
+    {
+        if(!IsCurrent)return false;
+        if(NativeEffectsPending||Starting)
+            throw new InvalidOperationException("Direct native movie Run requires no outstanding host operation.");
+        return SubmitBackendStart(flags,false);
+    }
+
     private bool SubmitBackendStart(int flags,bool completeOnCaller)
     {
         if(!owner.BackendInterfaceAvailable)return false;

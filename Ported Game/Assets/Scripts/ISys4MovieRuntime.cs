@@ -25,6 +25,12 @@ internal interface ISys4NativeMovieEffectsRuntime : ISys4NativeMovieWaitRuntime
     void BeginNativeEffectCompletion();
 }
 internal interface ISys4RecordedNativeMovieEffectsRuntime : ISys4NativeMovieEffectsRuntime {}
+internal interface ISys4NativeDirectMovieRuntime:ISys4NativeModalMovieBank,ISys4NativeMovieWaitRuntime
+{
+    bool OwnsCanonicalDestination(Sys4Vm vm,Sys4NativeSurfaceGeometryRegistry? sources,int slot);
+    void SubmitNativeDirectStart(int slot,int flags);
+    bool CompleteNativeDirectStart();
+}
 // Native movie interfaces are supplied by host. VM retains operand/control order.
 public interface ISys4MovieRuntime
 {

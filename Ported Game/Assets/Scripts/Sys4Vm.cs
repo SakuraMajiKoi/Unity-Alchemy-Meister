@@ -586,6 +586,8 @@ public sealed partial class Sys4Vm
 
     private sealed class Sys4NativeContext
     {
+        internal bool NativePreloaded;
+        internal int NativeLoadParent57FEC,NativeRestoreFlag59524,NativeFirstHistory71F30,NativeLastHistory71FD0;
         public Sys4ResolvedScript Resolved { get; }
         public IReadOnlyDictionary<int, Sys4Instruction> Instructions { get; }
         public Sys4IntegerReturnStack ReturnStack { get; set; } = new();
@@ -851,6 +853,8 @@ public sealed partial class Sys4Vm
 
     public void StartRootScript(Sys4Script script, string logicalName)
     {
+        if(nativeModalStartPending||nativeModalMovies?.Active==true||(nativeDirectMovies!=null&&(NativeHostFlagsA5198&0x2000)!=0))
+            throw new InvalidOperationException("Root replacement cannot cross native modal movie ownership.");
         if (string.IsNullOrWhiteSpace(logicalName))
             throw new ArgumentException("Root script name is required.", nameof(logicalName));
         _localIntegers = new Sys4IntegerCells();
@@ -920,6 +924,10 @@ public sealed partial class Sys4Vm
         var integerPins=_nativeIntegerPins;
         FrameCount++;
         var frameExecuted = 0;
+        //Native Run/cancellation blocks the outer thread. Poll transport first:
+        //no additional clock/input/audio/movie-manager pass before acknowledgment.
+        if(CompleteNativeModalStart() is {} modalStartWait)return modalStartWait;
+        if(nativeModalMovies?.Active==true&&PollNativeModalMovies(0) is {} modalCancelWait)return modalCancelWait;
         var nativeTimingEnabled=TimerState.NativeClockEnabled;
         var nativeSkipPolicy=_nativeCancelMesSkipOnClick!=null;
         if(nativeTimingEnabled&&BeginRecordedTimingPass() is {} pendingShort)return pendingShort;
@@ -940,6 +948,7 @@ public sealed partial class Sys4Vm
             MovieRuntime?.Update(presentationClock, NativeHostField635D8 == 0 || (NativeHostFlagsA5198 & 0x400u) != 0);
         if(MovieRuntime is ISys4MovieHostWork movieWork&&movieWork.HasPendingHostWork)
             return Trace(_activeScript,frameExecuted,Sys4VmStopReason.Waiting,0,_instructionPointer,"movie-host-work");
+        if(PollNativeModalMovies(frameExecuted) is {} modalWait)return modalWait;
         // The recovered range/frame draw helper owns each reached finite
         // record. A legacy whole-registry update here would start unrelated
         // entrances before their native queue/draw visit, using another clock.
@@ -1088,6 +1097,8 @@ public sealed partial class Sys4Vm
             _instructionPointer = nextOffset;
             AfterInstruction?.Invoke(new Sys4VmInstructionEvent(instruction, _cumulativeExecuted, TbState,
                 CurrentDataRestoreCount, JumpCount, ConditionalBranchCount));
+            if(nativeModalStartPending)
+                return Trace(_activeScript,frameExecuted,Sys4VmStopReason.Waiting,0x20F,instruction.ByteOffset,"native-modal-Run-submitted");
             if(nativeSkipInstruction&&!CompleteNativeSkipMouseInstruction(out var mouseError))
                 return Trace(_activeScript,frameExecuted,Sys4VmStopReason.InvalidOperand,
                     instruction.Opcode,instruction.ByteOffset,mouseError!);
@@ -1265,10 +1276,27 @@ public sealed partial class Sys4Vm
         nextInstructionPointer=null;
         error=null;
         var nativeRecords=_nativeRangeRenderPass?.NativeRecordRegistry;
+        if(instruction.Opcode==6&&nativeScriptLoadGuard!=null)return TryNativePreloadScript(instruction,out error);
+        if(instruction.Opcode==0x25a&&nativeDisplayBackground!=null)return TryNativeDisplayBackground(instruction,out error);
+        if(instruction.Opcode is 0x10b or 0x10c&&_nativeInputHost is ISys4NativeDeviceBindingHost {BindingsAvailable:true})return TryNativeDeviceBinding(instruction,out error);
+        if(nativeAdvLayouts!=null)
+        {
+            if(instruction.Opcode is 0x70 or 0x79 or 0x1c1)return TryNativeAdvLayout(instruction,out error);
+            if(instruction.Opcode==0x71)return TryNativeAdvReset(instruction,out error);
+            if(instruction.Opcode==0x1bb)return TryNativeAdvHistoryFlag(instruction,out error);
+            if(instruction.Opcode==0x2bc)return TryNativeAdvWaitIndicator(instruction,out error);
+            if(instruction.Opcode==0x1b1)return TryNativeAdvIndicatorAnchor(instruction,out error);
+            if(instruction.Opcode is 0x212 or 0x213)return TryNativeAdvRecordRange(instruction,out error);
+            // Do not cross into legacy ADV rendering/history after native layout
+            // activation. Canonical glyph/reset/read-text ownership is still open.
+            if(instruction.Opcode is 0x6e or 0x6f or 0x72)return false;
+        }
         if(nativeRecords!=null&&IsNativeRawRecordCommand(instruction.Opcode))
             return TryNativeRawRecordInstruction(nativeRecords,script,instruction,out error);
         if (instruction.Opcode is 0x236 or 0x23E or 0x23F)
             return TryMovieRuntimeInstruction(instruction, out error);
+        if(instruction.Opcode==0x20F)return TryNativeModalMovieInstruction(instruction,out error);
+        if(instruction.Opcode==0x130)return TryNativeInitialRootRunInstruction(instruction,out error);
         if (instruction.Opcode == 0x9)
         {
             if (instruction.ArgumentCount != 0)
@@ -1276,6 +1304,7 @@ public sealed partial class Sys4Vm
                 error = $"engine reset expects 0 arguments, got {instruction.ArgumentCount}";
                 return false;
             }
+            if(nativeInitialRootRunKnown){error="Native complete engine reset ownership remains unrecovered.";return false;}
             // Native 0x009 performs broad engine/service teardown before ROOM executes
             // its following root 0x002. Managed ROOM state is owned by this VM and is
             // discarded by GameSession.ReturnToTitle after completion, which gives the
@@ -1326,6 +1355,8 @@ public sealed partial class Sys4Vm
             return TryNativeField59390Instruction(instruction, out error);
         if (instruction.Opcode == 0x1CB)
             return TryReadTextSkipConfigurationInstruction(instruction, out error);
+        if (instruction.Opcode == 0x1CA)
+            return TrySetReadTextSkipConfigurationInstruction(instruction, out error);
         if (instruction.Opcode == 0x143)
         {
             if (instruction.ArgumentCount != 0)
@@ -2749,17 +2780,15 @@ public sealed partial class Sys4Vm
             error = $"activate-native-context expects 1 argument, got {instruction.ArgumentCount}";
             return false;
         }
-        if (NativeContextResolver == null)
-        {
-            error = "activate-native-context has no native context resolver";
-            return false;
-        }
+        if(NativeContextResolver==null&&nativeScriptLoadGuard==null)
+        {error="activate-native-context has no native context resolver";return false;}
         if (_activeScript == null || _instructionsByOffset == null)
         {
             error = "activate-native-context requires active script context";
             return false;
         }
 
+        if(nativeScriptLoadGuard!=null)EntryControlState.SetProgress(3);
         var contextId = Read(instruction.Argument(0), out error);
         if (error != null)
             return false;
@@ -2771,6 +2800,8 @@ public sealed partial class Sys4Vm
 
         if (!_nativeContexts.TryGetValue(contextId, out var context))
         {
+            if(nativeScriptLoadGuard!=null){error="Native context has no loaded script (10005)";return false;}
+            if(NativeContextResolver==null){error="activate-native-context has no native context resolver";return false;}
             Sys4ResolvedScript resolved;
             try
             {
@@ -2791,6 +2822,7 @@ public sealed partial class Sys4Vm
         }
 
         var resumeOffset = instruction.ByteOffset + 4 + instruction.ArgumentCount * 8;
+        if(context.NativePreloaded){EntryControlState.SetProgress(3);context.NativeLoadParent57FEC=_nativeInputSlot;context.EntryControlState.SetProgress(0);}
         _externalFrames.Push(new Sys4ExternalFrame(_activeScript, _instructionsByOffset, resumeOffset,
             _returnStack, _localIntegers, _localFloats, _localIntegerPointers, _localStrings, _localStringPointers,
             EntryControlState, _activeScriptId, _activeScriptName, _activeNativeContextId, true,
@@ -3100,6 +3132,20 @@ public sealed partial class Sys4Vm
             return false;
         NativeField59390 = value != 0 ? 1 : 0;
         NativeField59390WriteCount++;
+        return true;
+    }
+
+    private bool TrySetReadTextSkipConfigurationInstruction(Sys4Instruction instruction,out string? error)
+    {
+        error=null;
+        if(instruction.ArgumentCount!=1){error="ReadTextSkip setter expects one argument";return false;}
+        EntryControlState.SetProgress(3);
+        var value=Read(instruction.Argument(0),out error);if(error!=null)return false;
+        //41D990 forwards operand one to the message:ReadTextSkip setter.
+        //Keep this recovery within the reached boolean settings domain;
+        //general setting coercion/persistence remains a separate owner.
+        if(value is not (0 or 1)){error="Native ReadTextSkip nonboolean setting policy requires recovery";return false;}
+        TextState.ReadTextSkipEnabled=value!=0;
         return true;
     }
 
@@ -3565,13 +3611,24 @@ public sealed partial class Sys4Vm
                 error = $"{instruction.Label} expects 1 argument, got {instruction.ArgumentCount}";
                 return false;
             }
+            var canonicalAudio=nativeInitialRootRunKnown&&AudioState.NativeBgm!=null;
+            //Native publishes progress/completes prior fade before operand read.
+            //Keep historical noncanonical checkpoint semantics separate.
+            if(canonicalAudio)
+            {
+                EntryControlState.SetProgress(3);
+                if(TransitionState.ClearNativeControlFlag(0x200))AudioState.AdvanceBgmFade(100);
+            }
             var soundId = Read(instruction.Argument(0), out error);
             if (error != null)
                 return false;
-            EntryControlState.SetProgress(3);
-            if (TransitionState.ClearNativeControlFlag(0x200))
-                AudioState.AdvanceBgmFade(100);
-            AudioState.PlayBgm(soundId, instruction.Opcode is 0xB7 or 0xBF ? 1 : 0);
+            if(!canonicalAudio)
+            {
+                EntryControlState.SetProgress(3);
+                if(TransitionState.ClearNativeControlFlag(0x200))AudioState.AdvanceBgmFade(100);
+            }
+            if(canonicalAudio&&instruction.Opcode==0xB9)AudioState.PlayNativeBgmOnce(soundId);
+            else AudioState.PlayBgm(soundId, instruction.Opcode is 0xB7 or 0xBF ? 1 : 0);
             if (instruction.Opcode == 0xBF)
                 AudioState.ApplyVoiceFadeVolumePolicy(VoiceTextPlaybackState.NativeField72094);
             return true;
@@ -3646,6 +3703,8 @@ public sealed partial class Sys4Vm
         var channel = Read(instruction.Argument(1), out error);
         if (error != null)
             return false;
+        if(TimerState.NativeClockEnabled&&!AudioState.NativeSoundPlayingRecorded)
+        {error="Native sound query requires the shared recorded Sound channel owner.";return false;}
         return TryWrite(instruction.Argument(0), AudioState.QueryChannelPlaying(channel) ? 1 : 0, ref error);
     }
 

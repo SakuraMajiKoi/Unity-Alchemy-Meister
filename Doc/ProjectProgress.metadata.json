@@ -1,0 +1,432 @@
+{
+  "schema": 1,
+  "content_unknown": [
+    "items",
+    "characters",
+    "enemies",
+    "recipes",
+    "alchemy formulas",
+    "shops",
+    "titles",
+    "quests",
+    "events",
+    "scenes",
+    "maps",
+    "skills",
+    "endings"
+  ],
+  "goals": [
+    {
+      "id": "C3.gate1",
+      "milestone": "C3",
+      "meaning": "Authentic startup and ownership",
+      "status": "in progress",
+      "source": "Doc/Plan.md"
+    },
+    {
+      "id": "C3.gate2",
+      "milestone": "C3",
+      "meaning": "Live manager and recorded timing",
+      "status": "in progress",
+      "source": "Doc/Plan.md"
+    },
+    {
+      "id": "C3.gate3",
+      "milestone": "C3",
+      "meaning": "Production activation",
+      "status": "blocked",
+      "source": "Doc/Plan.md"
+    },
+    {
+      "id": "C3.gate4",
+      "milestone": "C3",
+      "meaning": "Fresh native-timing persistence",
+      "status": "blocked",
+      "source": "Doc/Plan.md"
+    },
+    {
+      "id": "C3.gate5",
+      "milestone": "C3",
+      "meaning": "Native rendered/timing comparison",
+      "status": "blocked",
+      "source": "Doc/Plan.md"
+    },
+    {
+      "id": "C3.gate6",
+      "milestone": "C3",
+      "meaning": "Acceptance regression/build and mandatory user comparison",
+      "status": "blocked",
+      "source": "Doc/Plan.md"
+    },
+    {
+      "id": "C4",
+      "milestone": "C4",
+      "meaning": "Next gameplay milestone gated by C3 acceptance",
+      "status": "blocked",
+      "source": "Doc/Plan.md"
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "Cold joined record/control producer",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeJoinedControl331Acceptance.json",
+      "sha256": "1d65f869e5e19f485d3295e596a4872d5da662ebdb78d320ca7e703ddcb3d7b7",
+      "scope": "53 reached control writes; 295 cold raw records, no manager aging.",
+      "stages": {
+        "native": "historical scoped pass",
+        "oracle": "historical scoped pass",
+        "managed": "historical scoped pass",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Authentic manager clocks, startup, live factory, persistence and gameplay comparison."
+    },
+    {
+      "id": "Canonical authored opening/wait",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeStartup356Acceptance.json",
+      "sha256": "b40ac5a65c49701160ace4b5a2595b94500efc56274f2084d54938261c840481",
+      "scope": "Ten synthetic-origin manager samples and authored wait/resume to modal 20F frontier.",
+      "stages": {
+        "native": "historical scoped pass",
+        "oracle": "historical scoped pass",
+        "managed": "historical scoped pass",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Synthetic clock1000 is not native live timing; full boot/window/modal/audio/persistence remain open."
+    },
+    {
+      "id": "Native font catalog/startup selection",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeStartup351Acceptance.json",
+      "sha256": "a9ac963cdcbd1a5b7776e32655ff624f4c5ad59e5d1e8879d0f059e6a8af29ff",
+      "scope": "Ordered ANSI family catalog compared with independent x86 GDI; bounded startup prefix.",
+      "stages": {
+        "native": "historical scoped pass",
+        "oracle": "historical scoped pass",
+        "managed": "historical scoped pass",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Complete native boot/window/catalog and live presentation route remain open."
+    },
+    {
+      "id": "Stable input binding/replay proxy",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeSession355Acceptance.json",
+      "sha256": "f0f75f16ccd8be68210e5e7465bf67053ba8332bb07f0595bf21b68c340cf843",
+      "scope": "Twelve fixture checks for native keyboard/mouse binding forwarding and replay ownership.",
+      "stages": {
+        "native": "historical scoped pass",
+        "managed": "historical scoped pass",
+        "unity": "historical scoped pass",
+        "production": "unknown",
+        "acceptance": "open"
+      },
+      "blockers": "Binding forwarding is not complete live native timing/input/save acceptance; independent native oracle coverage unmeasured."
+    },
+    {
+      "id": "Prepared direct movie backend",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeDirect358Acceptance.json",
+      "sha256": "953ae747aca80a52a1f30be6fcc2d8bff34abc9275c3d043303f5763f86c1b46",
+      "scope": "Direct Run acknowledgment, real muted callbacks, EOF retain/clear and physical frame tests.",
+      "stages": {
+        "native": "historical scoped pass",
+        "managed": "historical scoped pass",
+        "unity": "historical scoped pass",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Independent original-process oracle unmeasured; modal VM routing, LOGO/OP cadence, audio, fresh save and gameplay acceptance open; retained text timing failure cause unproved."
+    },
+    {
+      "id": "Live C3 presentation activation",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeDirect358Acceptance.json",
+      "sha256": "953ae747aca80a52a1f30be6fcc2d8bff34abc9275c3d043303f5763f86c1b46",
+      "scope": "Full fresh-start GameSession/Unity execution path.",
+      "stages": {
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Production presentation factory remains off; authentic complete boot/manager/audio route required."
+    },
+    {
+      "id": "Fresh native-timing checkpoint",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeDirect358Acceptance.json",
+      "sha256": "953ae747aca80a52a1f30be6fcc2d8bff34abc9275c3d043303f5763f86c1b46",
+      "scope": "Recorded live clocks and full producer persistence with save/load/replay equivalence.",
+      "stages": {
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Missing format1 clocks may never be synthesized; fresh workspace checkpoint and native comparison pending."
+    },
+    {
+      "id": "Representative active frame budget",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeDirect358Acceptance.json",
+      "sha256": "953ae747aca80a52a1f30be6fcc2d8bff34abc9275c3d043303f5763f86c1b46",
+      "scope": "Complete active gameplay rendering/composition and immediate action publication at 16.67 ms.",
+      "stages": {
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Scoped backend/font samples are not same-build representative gameplay closure; retained stalls cause unproved."
+    },
+    {
+      "id": "C3 native comparison/user acceptance",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeDirect358Acceptance.json",
+      "sha256": "953ae747aca80a52a1f30be6fcc2d8bff34abc9275c3d043303f5763f86c1b46",
+      "scope": "Authored battle entrance/status/HP sequencing, audio/results/drop/dialogue/FIELD and mandatory user comparison.",
+      "stages": {
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Corrected agent-tested native-timing build and user acceptance not complete; C4 gated."
+    },
+    {
+      "id": "Fresh canonical modal LOGO / shared modal clock",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeModal360Acceptance.json",
+      "sha256": "4770e58876429d57ba11c3b199e517b5f86e7c1ed300a97f4521c5a3fee65f8b",
+      "scope": "Actual effective LOGO20F on explicitly attached fresh canonical research VM; real muted callbacks/EOF and caller barrier; typed zero-duration modal yield. Two managed startup samples; Unity covers shared modal/clock/backend regressions only, not the actual LOGO startup route. Synthetic origin/unit window and muted media are explicit fixture restrictions. No canonical movie replay/picture persistence, native acceptance timestamps/save, complete OP/title boot, audio/cadence, production factory or representative gameplay acceptance. Retained stalls have no proven cause.",
+      "stages": {
+        "native": "historical scoped pass",
+        "oracle": "unknown",
+        "managed": "historical scoped pass",
+        "unity": "shared regressions only",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "OP/title/full boot, live window/clock/audio, canonical producer persistence, fresh checkpoint and same-build native gameplay/user comparison remain open."
+    },
+    {
+      "id": "Authored OP cancellation and root return",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeOpening361Acceptance.json",
+      "sha256": "d286c8deae014f66adf83fd3c7978007c0f7046599284654dd412ed55bb985e2",
+      "scope": "Actual SYSTEM4 LOGO cleanup into OP17713, media17715; fresh source42, owned native left-button edge cancellation, real EOF/cleanup/root return2620. Two managed GPU runs only; synthetic clock/window, muted graphs, cold prepared owners and research budget before INIT. No Unity execution of this complete startup route, native cadence/audio/persistence/factory or gameplay acceptance.",
+      "stages": {
+        "native": "historical scoped pass",
+        "oracle": "unknown",
+        "managed": "historical scoped pass",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "INIT/title/full boot and production producer ownership, native timing/audio, fresh save/replay and C3 gameplay comparison remain open."
+    },
+    {
+      "id": "Canonical INIT / TITLE numeric prefix",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeTitle362Acceptance.json",
+      "sha256": "5541f530d39fa93ef8afbd24b4746985c8d6ff3954b8cc20513cf6239e9dfdfd",
+      "scope": "Actual canonical startup through effective INIT four global assignments/return and eight patched TITLE numeric arrays. Independent explicit global patch plus 36 raw DWORD local values; same global digest in two fresh managed GPU runs. Explicit synthetic clock/window and muted opening movies remain fixtures. Research budget stops before TITLE B4 audio at220; no full title/audio/Unity startup/persistence/factory/gameplay acceptance.",
+      "stages": {
+        "native": "authored numeric evidence",
+        "oracle": "scoped raw values",
+        "managed": "historical scoped pass",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Native audio/shared channel ownership and TITLE drawing/cache/interaction, full boot, fresh timing/save/replay and native C3 gameplay comparison remain open."
+    },
+    {
+      "id": "Shared native Sound / recorded playback query",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeResource374Acceptance.json",
+      "sha256": "ab9e5d9b606bed3cd78117080c84aa0ff717ea8caa5f03d2dc4dc566c8edf8c1",
+      "scope": "B9 forced helper0046A1F0 versus B7/BF reuse00469E90, retained zero-track behavior and canonical progress/fade-before-operand order.79 focused checks, two full managed regressions and full pinned Unity PASS; explicit legacy fixture behavior preserved. Shared recorded Sound query1218 checks also refreshed in each full run. Pure fake-backend contracts; no physical PCM/readiness/audio timing, authentic complete TITLE, producer persistence, production factory or C3 gameplay acceptance. Refreshed in PCM365 full managed twice/full pinned Unity. Refreshed in Music366 full managed twice/full pinned Unity. Refreshed in Sound368 full managed twice/full pinned Unity. Refreshed in Sound369 two full managed/full pinned Unity. Refreshed in PCM370 two final full managed/full pinned Unity. Refreshed in Sound372 two full managed/full pinned Unity; direct-text23.9432ms failed attempt retained. Refreshed in Sound373 two full managed/full pinned Unity; earlier direct-text failure remains retained. Refreshed in Resource374 two full managed/full pinned Unity; earlier direct-text failure remains retained.",
+      "stages": {
+        "native": "historical scoped pass",
+        "oracle": "scoped field/order matrix",
+        "managed": "1218/two full scoped passes",
+        "unity": "1218/full scoped pass",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Physical shared PCM/channel producer/readiness/timing and persistence, title graphics/cache/interaction and C3 acceptance open."
+    },
+    {
+      "id": "Native B9 forced start and fade ordering",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeResource374Acceptance.json",
+      "sha256": "ab9e5d9b606bed3cd78117080c84aa0ff717ea8caa5f03d2dc4dc566c8edf8c1",
+      "scope": "B9 forced helper0046A1F0 versus B7/BF reuse00469E90, retained zero-track behavior and canonical progress/fade-before-operand order.79 focused checks, two full managed regressions and full pinned Unity PASS; explicit legacy fixture behavior preserved. Shared recorded Sound query1218 checks also refreshed in each full run. Pure fake-backend contracts; no physical PCM/readiness/audio timing, authentic complete TITLE, producer persistence, production factory or C3 gameplay acceptance. Refreshed in PCM365 full managed twice/full pinned Unity. Refreshed in Music366 full managed twice/full pinned Unity. Refreshed in Sound368 full managed twice/full pinned Unity. Refreshed in Sound369 two full managed/full pinned Unity. Refreshed in PCM370 two final full managed/full pinned Unity. Refreshed in Sound372 two full managed/full pinned Unity; direct-text23.9432ms failed attempt retained. Refreshed in Sound373 two full managed/full pinned Unity; earlier direct-text failure remains retained. Refreshed in Resource374 two full managed/full pinned Unity; earlier direct-text failure remains retained.",
+      "stages": {
+        "native": "scoped static contract",
+        "oracle": "scoped field/order cases",
+        "managed": "79/two full scoped passes",
+        "unity": "79/full scoped pass",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Physical shared Sound/PCM producer, title/full boot, complete persistence and fresh C3/native gameplay comparison remain open."
+    },
+    {
+      "id": "Native shared PCM adapter and audio startup ownership",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeResource374Acceptance.json",
+      "sha256": "ab9e5d9b606bed3cd78117080c84aa0ff717ea8caa5f03d2dc4dc566c8edf8c1",
+      "scope": "Native PCM0057EA34 shared slot11/table-selection/gain/query adapter:44 focused checks and two full managed/full pinned Unity regressions. B9 79/shared Sound1218 refreshed in all full runs. Static startup distinguishes SE scheduler from Sound bank and captures physical initializer/worker/bindings. Numeric music vectors extracted, not adopted by managed loader. Fake owners; no physical PCM/readiness/audio timing, production installation, producer persistence or C3 acceptance. Refreshed in Music366 full managed twice/full pinned Unity. Refreshed in Sound368 full managed twice/full pinned Unity. Refreshed in Sound369 two full managed/full pinned Unity. Refreshed in PCM370 two final full managed/full pinned Unity. Refreshed in Sound372 two full managed/full pinned Unity; direct-text23.9432ms failed attempt retained. Refreshed in Sound373 two full managed/full pinned Unity; earlier direct-text failure remains retained. Refreshed in Resource374 two full managed/full pinned Unity; earlier direct-text failure remains retained.",
+      "stages": {
+        "native": "scoped static contract",
+        "oracle": "scoped raw assembly/owner cases",
+        "managed": "44/two full scoped passes",
+        "unity": "44/full scoped pass",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Authored music vector loader, shared physical producer/readiness/timing, complete TITLE/boot/persistence and fresh C3 comparison remain open."
+    },
+    {
+      "id": "Authored native music vectors and fresh PCM lookup",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeResource374Acceptance.json",
+      "sha256": "ab9e5d9b606bed3cd78117080c84aa0ff717ea8caa5f03d2dc4dc566c8edf8c1",
+      "scope": "Native index music presence/count/cursor/raw-word reader and immutable fresh PCM table capability.28 focused structural checks, two independent authored 40-word/alias/catalog comparisons, two full managed/full pinned Unity regressions. PCM44/B9 79/shared Sound1218 refreshed. Bounded supported S4IC/80-byte catalog profile only; inherited archive-count1..256 validation is not claimed as native malformed-input behavior. No physical producer/audio timing, canonical table activation, full title, save/factory or C3 acceptance. Refreshed in Sound368 full managed twice/full pinned Unity. Refreshed in Sound369 two full managed/full pinned Unity. Refreshed in PCM370 two final full managed/full pinned Unity. Refreshed in Sound372 two full managed/full pinned Unity; direct-text23.9432ms failed attempt retained. Refreshed in Sound373 two full managed/full pinned Unity; earlier direct-text failure remains retained. Refreshed in Resource374 two full managed/full pinned Unity; earlier direct-text failure remains retained.",
+      "stages": {
+        "native": "scoped static/index contract",
+        "oracle": "independent numeric vector extraction",
+        "managed": "28/full plus two authored passes",
+        "unity": "28/full structural pass",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Shared physical producer/readiness/timing, authentic TITLE/startup ownership, complete persistence and fresh C3 comparison remain open."
+    },
+    {
+      "id": "Owned physical native Sound bootstrap",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeSound367Acceptance.json",
+      "sha256": "065fcffbe0beb1cce2e72885b5e00b2fde535ca7df4a02ce8a662965f1931be4",
+      "scope": "Owned hidden HWND/System32 DirectSound bootstrap: two x86/two x64 samples, native cooperative level/primary and silent secondary buffer flags/format, 53 events and verified worker retirement. Two intentional timeout faults terminate only the helper with exit3 before owner destruction. SDK platform structure sizes; stricter HRESULT checks than native. Empty channel bank; no original code/assets, stream decoder, native cadence, Unity Sound, producer persistence, production or C3 acceptance.",
+      "stages": {
+        "native": "scoped static bootstrap",
+        "oracle": "SDK ABI and native flags/order",
+        "managed": "not exercised",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Streaming decoder/shared bank and notification producers, canonical TITLE/Unity audio, full persistence and C3 acceptance remain open."
+    },
+    {
+      "id": "Native Sound buffer start stop resume sequencing",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeResource374Acceptance.json",
+      "sha256": "ab9e5d9b606bed3cd78117080c84aa0ff717ea8caa5f03d2dc4dc566c8edf8c1",
+      "scope": "Native buffer constructor/start/stop/resume field and call ordering:32 focused checks, two full managed/full pinned Unity regressions. Music28/PCM44/B9 79/Sound1218 refreshed. Explicit fake device/refill; synchronization, physical stream decoder, notification refill, persistence and production remain unimplemented. Retained first full run movie-frame19.3697ms sample; later unrelated passes do not establish cause or gameplay performance closure. C3 remains open. Refreshed in Sound369 two full managed/full pinned Unity. Refreshed in PCM370 two final full managed/full pinned Unity. Refreshed in Sound372 two full managed/full pinned Unity; direct-text23.9432ms failed attempt retained. Refreshed in Sound373 two full managed/full pinned Unity; earlier direct-text failure remains retained. Refreshed in Resource374 two full managed/full pinned Unity; earlier direct-text failure remains retained.",
+      "stages": {
+        "native": "scoped static contract",
+        "oracle": "raw fields and literal call-order cases",
+        "managed": "32/two full scoped passes",
+        "unity": "32/full scoped pass",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Native stream refill/decoder/locking, shared physical bank, TITLE/Unity audio, producer persistence and fresh C3 comparison remain open."
+    },
+    {
+      "id": "Native Sound notification refill EOF drain",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeResource374Acceptance.json",
+      "sha256": "ab9e5d9b606bed3cd78117080c84aa0ff717ea8caa5f03d2dc4dc566c8edf8c1",
+      "scope": "Native contiguous notification refill, EOF tails/leftover/silence/loop/drain and error sequencing, joined with same playback owner:39 focused, two full managed/full pinned Unity PASS. Buffer32/Music28/PCM44/B9 79/Sound1218 refreshed. Explicit fake device/decoder; no codec equivalence, physical notification cadence, bank locking, Unity audio, producer persistence, production or C3 acceptance. Earlier movie timing failures retained with cause unproved. Refreshed in PCM370 two final full managed/full pinned Unity. Refreshed in Sound372 two full managed/full pinned Unity; direct-text23.9432ms failed attempt retained. Refreshed in Sound373 two full managed/full pinned Unity; earlier direct-text failure remains retained. Refreshed in Resource374 two full managed/full pinned Unity; earlier direct-text failure remains retained.",
+      "stages": {
+        "native": "scoped static contract",
+        "oracle": "literal byte/state/order cases",
+        "managed": "39/two full scoped passes",
+        "unity": "39/full scoped pass",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Exact codec PCM/resource/reset, shared physical bank and notification worker, canonical TITLE/Unity audio, persistence and C3 acceptance remain open."
+    },
+    {
+      "id": "Native PCM explicit numeric precision and interleave",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeResource374Acceptance.json",
+      "sha256": "ab9e5d9b606bed3cd78117080c84aa0ff717ea8caa5f03d2dc4dc566c8edf8c1",
+      "scope": "Explicit nearest x8724/53/64 PCM32767 multiplication/truncation/clipping/interleave in proved finite signed32 domain:27 structural checks and540744 comparisons to two repeated90124-sample independent owned machine oracles. Two final full managed/full pinned Unity PASS; Sound1218/B9 79/PCM44/Music28/Buffer32/Refill39 refreshed. Earlier26-check runs predate empty-profile rejection and remain historical. Bare thread007F/027F observation does not establish native decoder context, codec output parity, physical audio/cadence, persistence, production or C3 acceptance. Refreshed in Sound372 two full managed/full pinned Unity; direct-text23.9432ms failed attempt retained. Refreshed in Sound373 two full managed/full pinned Unity; earlier direct-text failure remains retained. Refreshed in Resource374 two full managed/full pinned Unity; earlier direct-text failure remains retained.",
+      "stages": {
+        "native": "scoped assembly/numeric factor",
+        "oracle": "two owned x86 instruction oracles, explicit profiles",
+        "managed": "27/540744 two final full scoped passes",
+        "unity": "27/540744 full scoped pass",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Native codec call/worker FPU and full decoder resource/reset state, shared physical bank/worker, TITLE/Unity audio, persistence and C3 comparison remain open."
+    },
+    {
+      "id": "Owned physical Sound bank notification and retirement mechanism",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeSound371Acceptance.json",
+      "sha256": "b5998f06ea91029b845718406011e86667e2bdd76b6e3fb4fa37e14a07800025",
+      "scope": "Four owned x86/x64 System32 13-channel/52-notification silent ring fixtures; each bank receives all four callbacks, stops and verifies worker exit before destruction. Diagnostic worker replacement and all-quarter zeroing are explicit fixture steps. Static pending570 is seek time, not cancellation; setter and teardown order recovered. No managed/shared bank, native codec/FPU/cadence, Unity audio, persistence, production or C3 acceptance.",
+      "stages": {
+        "native": "scoped static bank/seek/teardown",
+        "oracle": "four owned system API fixtures",
+        "managed": "not exercised",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Shared bank policy, exact codec/resource/FPU/seek/gain owners, canonical TITLE/Unity audio, producer persistence and C3 comparison remain open."
+    },
+    {
+      "id": "Native Sound shared bank wrapper and notification protocol",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeResource374Acceptance.json",
+      "sha256": "ab9e5d9b606bed3cd78117080c84aa0ff717ea8caa5f03d2dc4dc566c8edf8c1",
+      "scope": "Sound constructor/start/stop/resume/query/base-setter and worker routing/gate/counter protocol:51 focused checks, two full managed/full pinned Unity PASS. Existing Sound1218/B9 79/PCM44/Music28/Buffer32/Refill39/quantization27 and540744 comparisons refreshed. First full attempt retained23.9432ms direct-text sample,23.5224ms in composition; later passes do not establish cause or gameplay performance closure. Explicit fake channel/seek/gain owners; no loader/codec/physical Unity audio/persistence/production/C3 acceptance. Refreshed in Sound373 two full managed/full pinned Unity; earlier direct-text failure remains retained. Refreshed in Resource374 two full managed/full pinned Unity; earlier direct-text failure remains retained.",
+      "stages": {
+        "native": "scoped constructor/wrapper/worker assembly",
+        "oracle": "literal fields/call order/index distinctions",
+        "managed": "51/two full scoped passes",
+        "unity": "51/full scoped pass",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Resource replacement/unload and real decoder/seek/gain/thread owners, canonical TITLE/Unity physical audio, full persistence and C3 comparison remain open."
+    },
+    {
+      "id": "Native Sound same-bank buffer gate and unload protocol",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeResource374Acceptance.json",
+      "sha256": "ab9e5d9b606bed3cd78117080c84aa0ff717ea8caa5f03d2dc4dc566c8edf8c1",
+      "scope": "Same Sound bank gate/counter supplied to buffer Start/Stop and Unload:31 focused checks, two full managed/full pinned Unity PASS. Buffer Start/Stop decrement before conditional entry and restore only the negative branch; worker Stop retains minus1 counter history. Prior bank51/audio/pixel/state fixtures refreshed. Earlier23.9432ms direct-text failed sample retained, cause unproved; no gameplay performance closure. Explicit fake physical callbacks; no loader/decoder/audio/persistence/production/C3 acceptance. Refreshed in Resource374 two full managed/full pinned Unity; earlier direct-text failure remains retained.",
+      "stages": {
+        "native": "scoped buffer gate/unload assembly",
+        "oracle": "literal counter/state/call order",
+        "managed": "31/two full scoped passes",
+        "unity": "31/full scoped pass",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Resource replacement/unload and real decoder/seek/gain/thread owners, canonical TITLE/Unity physical audio, full persistence and C3 comparison remain open."
+    },
+    {
+      "id": "Native resource cursor acquire release close and header ownership",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeResource374Acceptance.json",
+      "sha256": "ab9e5d9b606bed3cd78117080c84aa0ff717ea8caa5f03d2dc4dc566c8edf8c1",
+      "scope": "Identified resource cursor acquire/release/close/header4 read-and-rewind protocol: 23 focused checks, two full managed/full pinned Unity PASS. Saved DWORD positions and ignored API status returns preserved; incomplete header rejects after native cursor side effects, adapter exceptions unwind owned gates safely. Prior bank51/gates31/audio/pixel/state fixtures refreshed. Earlier composition timing failure remains retained with cause unproved; no gameplay performance closure. Explicit fake handles; no resource allocation/table/Win32/VFS/decoder/live audio/persistence/production/C3 acceptance.",
+      "stages": {
+        "native": "scoped resource cursor/header assembly",
+        "oracle": "literal raw cursor/call-order/header fixtures",
+        "managed": "23/two full scoped passes",
+        "unity": "23/full scoped pass",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Resource replacement/unload and real decoder/seek/gain/thread owners, canonical TITLE/Unity physical audio, full persistence and C3 comparison remain open."
+    }
+  ],
+  "decisions": "Fresh native-timing save preference is resolved (2026-10-08); no additional decision identified in current baseline. Mandatory original-versus-port C3 comparison remains outstanding until an agent-verified corrected build exists.",
+  "delegation": "Explicit gpt-6-luna focused-context read-only policy review completed in this workflow session. All required policy clauses were confirmed; no native/runtime verification or edits by the subagent. Cost benefit remains unmeasured; future delegation stays conditional. Recheck model availability each session. Focused gpt-6-luna read-only360/363 and native title audio reviews completed; primary verified referenced native exports. Review found sound pair codec gap, corrected and tested; no agent tests/edits or independent physical audio acceptance. Focused read-only gpt-6-luna367-370 reviews: primary verified retirement hazard/empty PCM profile guard and corrected both; no subagent tests or production acceptance.",
+  "test_evidence": [
+    {
+      "path": "Tools/Artifacts/CombatC3Animated/NativeDirect358Unity/native-font-gpu-tests.json",
+      "sha256": "aa6c4a7d589bd04e249d4753ffb09e99e690466d2395e32f450f92b19ee3bdb6",
+      "category": "Unity GPU pixels/performance",
+      "scope": "576 selected-font fixture comparisons; 2359296 pixels. Explicit prepared font profile only, not full native producer/gameplay."
+    },
+    {
+      "path": "Tools/Artifacts/CombatC3Animated/NativeDirect358Unity/native-session-save-tests.json",
+      "sha256": "32dd95e6da8ddf7a2b88b0c35643a9edaccd566a58a2c51625e2a11b8086d44f",
+      "category": "Unity state/input/save/replay",
+      "scope": "203 checks of v5 activation and fresh idle replay; no native-timing C3 checkpoint acceptance or production graphics/audio."
+    },
+    {
+      "path": "Tools/Artifacts/CombatC3Animated/NativeDirect358Unity/native-movie-picture-state-tests.json",
+      "sha256": "ba172277bb381a6d6a9b9922718d9c46f1c1a64e94ec0e4ddcba45ab44bd6ce2",
+      "category": ".NET/runtime contract in Unity",
+      "scope": "4096 renderer/interlock cases; manager/save/factory and original-process pixel parity separate."
+    }
+  ]
+}

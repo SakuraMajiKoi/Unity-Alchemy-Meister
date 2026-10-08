@@ -137,6 +137,7 @@ void initialize(Context& context,const NativeParameters* native=nullptr,int requ
 API int sys4_target_raster_abi(){return 2;}
 API int sys4_target_sprite_vertices_abi(){return 1;}
 API int sys4_target_source_write_abi(){return 1;}
+API int sys4_target_source_zero_rows_abi(){return 1;}
 API int sys4_target_source_copy_abi(){return 1;}
 API int sys4_target_source_rect_copy_abi(){return 1;}
 API int sys4_target_movie_rgb24_copy_abi(){return 1;}
@@ -306,6 +307,16 @@ API HRESULT sys4_target_write_source_rgba(Context* c,std::uint64_t key,int x,int
    auto* line=reinterpret_cast<DWORD*>(static_cast<std::uint8_t*>(source.writeRect.pBits)+(y+row)*source.writeRect.Pitch);
    line[x+column]=(DWORD(p[3])<<24)|(DWORD(p[0])<<16)|(DWORD(p[1])<<8)|p[2];
   }
+ });
+}
+//454A80 clears the entire locked pitch*physicalHeight, including row padding.
+//Caller already owns nativeB610 and the exact private ordinary source epoch.
+API HRESULT sys4_target_zero_source_rows(Context* c,std::uint64_t key,int height){
+ if(!c||height<=0)return E_INVALIDARG;
+ return guarded([&](){auto& source=ordinarySource(c,key);const auto& child=*source.children[0];
+  if(!source.writeLocked||height!=int(child.height)||source.writeRect.Pitch<=0||
+     std::uint64_t(source.writeRect.Pitch)<std::uint64_t(child.width)*4)throw Failure{D3DERR_INVALIDCALL};
+  std::memset(source.writeRect.pBits,0,std::size_t(source.writeRect.Pitch)*height);
  });
 }
 API HRESULT sys4_target_fill_source(Context* c,std::uint64_t key,int x,int y,int width,int height,std::uint32_t rgb,int alpha){

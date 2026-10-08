@@ -13,9 +13,13 @@ internal interface ISys4PreparedNativeSurfaceLock
     int Lock(int slot,Sys4NativeSurfaceGeometry geometry,out int pitch);
     int Unlock(int slot,Sys4NativeSurfaceGeometry geometry);
 }
+internal interface ISys4PreparedNativeSurfaceZeroRows
+{
+    int ZeroRows(int slot,Sys4NativeSurfaceGeometry geometry,int physicalHeight);
+}
 //Required private ordinary content owners. Initial pixels are explicitly
 //captured; native fresh creation and cache copy-on-write remain separate.
-internal sealed class Sys4PreparedNativeSurfaceWriter:ISys4PreparedNativeSurfaceWriter,ISys4PreparedNativeSurfaceLock,ISys4PreparedNativeSurfaceCopier
+internal sealed class Sys4PreparedNativeSurfaceWriter:ISys4PreparedNativeSurfaceWriter,ISys4PreparedNativeSurfaceLock,ISys4PreparedNativeSurfaceCopier,ISys4PreparedNativeSurfaceZeroRows
 {
     private readonly Sys4NativeSurfaceGeometryRegistry sources;
     private readonly Sys4PreparedRecordRasterHost host;
@@ -81,6 +85,11 @@ internal sealed class Sys4PreparedNativeSurfaceWriter:ISys4PreparedNativeSurface
     {
         if(!sources.IsTextureLockOperation(slot,geometry)||!sources.IsTextureWriteActive(slot,geometry))throw new InvalidOperationException("Texture unlock requires nativeB610/current source transaction.");
         var payload=RequireBinding(slot,geometry).Payload;raster.EndSourceWrite(payload.Key,payload.Token);return 0;
+    }
+    public int ZeroRows(int slot,Sys4NativeSurfaceGeometry geometry,int physicalHeight)
+    {
+        if(!sources.IsTextureWriteActive(slot,geometry))throw new InvalidOperationException("Native ADV clear requires nativeB610/current source lock");
+        var payload=RequireBinding(slot,geometry).Payload;raster.ZeroSourceRows(payload.Key,payload.Token,physicalHeight);return 0;
     }
     internal void DrawGlyph(int slot,Sys4NativeSurfaceGeometry geometry,Sys4NativeGlyphPacket packet,byte[] bitmap,uint colorRef)
     {

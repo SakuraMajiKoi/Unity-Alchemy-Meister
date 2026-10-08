@@ -13,8 +13,12 @@ internal sealed class Sys4PreparedNativeFontNode
  internal readonly Sys4PreparedNativeFontFamilyHistory PrimaryHistory;
  internal readonly string Face;
  internal readonly int Size,Weight,Aspect,CatalogIndex,CatalogPitch;
- internal Sys4PreparedNativeFontNode(Sys4PreparedNativeFontLayout layout,Sys4PreparedNativeFontRebuild gdi,Sys4PreparedNativeFontFamilyHistory history,string face,int size,int weight,int aspect,int index,int pitch,Sys4PreparedNativeFontFamilyHistory? primaryHistory=null)
- {Layout=layout;Gdi=gdi;History=history;PrimaryHistory=primaryHistory??history;Face=face;Size=size;Weight=weight;Aspect=aspect;CatalogIndex=index;CatalogPitch=pitch;}
+ private readonly bool[] recordKnown;
+ internal bool[] CopyRecordKnownness()=>(bool[])recordKnown.Clone();
+ internal byte ReadKnownLayoutByte(int offset)=>offset>=240||recordKnown[offset]?Layout.ReadByte(offset):throw new NotSupportedException("Native font record byte has no reached write");
+ internal Sys4PreparedNativeFontNode(Sys4PreparedNativeFontLayout layout,Sys4PreparedNativeFontRebuild gdi,Sys4PreparedNativeFontFamilyHistory history,string face,int size,int weight,int aspect,int index,int pitch,Sys4PreparedNativeFontFamilyHistory? primaryHistory=null,bool[]? recordKnownness=null)
+ {Layout=layout;Gdi=gdi;History=history;PrimaryHistory=primaryHistory??history;Face=face;Size=size;Weight=weight;Aspect=aspect;CatalogIndex=index;CatalogPitch=pitch;
+  if(recordKnownness!=null&&recordKnownness.Length!=240)throw new ArgumentException("Four explicit font record masks required");recordKnown=recordKnownness==null?new bool[240]:(bool[])recordKnownness.Clone();if(recordKnownness==null)Array.Fill(recordKnown,true);}
 }
 internal readonly struct Sys4NativeFontTransitionKey:IEquatable<Sys4NativeFontTransitionKey>
 {
@@ -47,12 +51,15 @@ internal sealed class Sys4PreparedNativeFontGraph
   if(kind!=2&&!string.Equals(previous.Face,face,StringComparison.Ordinal))throw new ArgumentException("Only2C080 changes selected face.");
   var ansi=Sys4TextEncoding.ShiftJis.GetBytes(face);if(ansi.Length==0||ansi.Length>30||ansi[0]=='@'||Array.IndexOf(ansi,(byte)0)>=0)
    throw new NotSupportedException("Native empty/vertical/invalid family policy remains unrecovered.");
-  var index=catalog.FindAnsi(ansi,ansi.Length);if(index<0)throw new NotSupportedException("Native absent-family logging/selection policy requires explicit prepared error owner.");
+  var index=catalog.FindAnsi(ansi,ansi.Length);if(index<0&&kind==2)throw new NotSupportedException("Native absent-family logging/selection policy requires explicit prepared error owner.");
+  //423A50 returns-1 for the reached constructor-empty catalog;52080 has
+  //an explicit index<0 path. Pitch is not read by that branch.
+  var pitch=index<0?0:catalog.Pitch(index);
   var p=previous.Layout.CopyRecord(0);var r=previous.Layout.CopyRecord(1);Put(p,16,weight);var current=new byte[20];for(var b=0;b<20;b++)current[b]=previous.Layout.ReadByte(336+b);
   Sys4PreparedNativeFontLayout layout;
   if(kind==1)
   {
-   var prepared=Sys4PreparedNativeFontSizeTransition.Prepare(p,r,size,sourceB61C,scaleX,scaleY,displayAspect,aspect,weight,index,catalog.Pitch(index),unchecked((uint)previous.Layout.ReadIntReferenceBox()),current);
+   var prepared=Sys4PreparedNativeFontSizeTransition.Prepare(p,r,size,sourceB61C,scaleX,scaleY,displayAspect,aspect,weight,index,pitch,unchecked((uint)previous.Layout.ReadIntReferenceBox()),current);
    layout=prepared.Layout;NativeCallCount+=prepared.NativeCallCount;
   }
   else
@@ -62,13 +69,14 @@ internal sealed class Sys4PreparedNativeFontGraph
     Put(p,0,-size);Put(r,0,-size);Put(p,4,-(size/2));Put(r,4,-(size/2));
     Buffer.BlockCopy(ansi,0,p,28,ansi.Length);p[28+ansi.Length]=0;r[28]=(byte)'@';Buffer.BlockCopy(ansi,0,r,29,ansi.Length);r[29+ansi.Length]=0;
    }
-   layout=Sys4PreparedNativeFontLayout.Prepare(p,r,size,false,sourceB61C,scaleX,scaleY,displayAspect,aspect,weight,index,catalog.Pitch(index));NativeCallCount+=layout.NativeCallCount;
+   layout=Sys4PreparedNativeFontLayout.Prepare(p,r,size,false,sourceB61C,scaleX,scaleY,displayAspect,aspect,weight,index,pitch);NativeCallCount+=layout.NativeCallCount;
   }
   var primaryHistory=kind==2?previous.History.PreparePrimaryAfterRebuild(ansi):previous.History;
   var history=kind==2?primaryHistory.PrepareRotatedAfterRebuild(ansi):previous.History;
   var preceding=new byte[4][];for(var n=0;n<4;n++)preceding[n]=previous.Layout.CopyRecord(n);
   var gdi=Sys4PreparedNativeFontRebuild.Prepare(15,preceding,layout);NativeCallCount+=gdi.NativeCallCount;
-  var next=nodes.Count;nodes.Add(new Sys4PreparedNativeFontNode(layout,gdi,history,face,size,weight,aspect,index,catalog.Pitch(index),primaryHistory));edges.Add(key,next);return next;
+  var known=previous.CopyRecordKnownness();if(kind==2){Array.Fill(known,true,28,ansi.Length+1);Array.Fill(known,true,88,ansi.Length+2);Array.Fill(known,true,208,ansi.Length+1);}
+  var next=nodes.Count;nodes.Add(new Sys4PreparedNativeFontNode(layout,gdi,history,face,size,weight,aspect,index,pitch,primaryHistory,known));edges.Add(key,next);return next;
  }
  internal void PrepareRepeatedRebuild(int at)
  {

@@ -8,11 +8,47 @@ using Kamidori.Runtime;
 
 internal static class PreparedNativeMovieLifecycleTests
 {
+    internal static void RunDirectStart357(string output)
+    {
+        var checks=0;void Check(bool ok,string label){checks++;if(!ok)throw new InvalidOperationException("Native direct movie Run357: "+label);}
+        foreach(var flags in new[]{0,1,2,4,0x20004,int.MinValue}){
+            var renderer=new Sys4RenderState();renderer.CreateTexture(42,4,4,0);
+            var binding=renderer.BindMoviePixelSource(42,"OWNED_DIRECT_RUN_FIXTURE",new string('A',64),17458);
+            var owner=renderer.MovieState.BindPreparedMovie(42,17458,true);var epoch=owner.SourceEpoch;
+            var completion=new TaskCompletionSource<int>(TaskCreationOptions.RunContinuationsAsynchronously);var runs=0;var retired=0;
+            var lifecycle=new Sys4PreparedMovieLifecycle(renderer,owner,binding,()=>{runs++;return completion.Task;},()=>{retired++;return Task.CompletedTask;});
+            Check(lifecycle.Schedule(4,60000),"pre-existing pending schedule prepared");
+            var pendingFlags=owner.NativeScheduledFlags430;var delay=owner.NativeDelay428;
+            Check(lifecycle.SubmitNativeDirectStart(flags)&&runs==1&&lifecycle.Starting,"direct Run submits immediately without delay eligibility");
+            Check(owner.NativePendingStart424&&owner.NativeStart42C==0&&owner.NativeDelay428==delay&&owner.NativeScheduledFlags430==pendingFlags,"direct native Run preserves all pending-start fields");
+            Check(owner.NativeRetainedFlags440==null&&!owner.IsPlaying&&!lifecycle.CompleteStart(),"retained Run/status remains unpublished before asynchronous acknowledgment");
+            var rejected=false;try{lifecycle.SubmitNativeDirectStart(flags);}catch(InvalidOperationException){rejected=true;}
+            Check(rejected&&runs==1,"overlapping owned transport submission rejects without extra Run");
+            //Native ignores Run HRESULT, then assigns flags and playing state.
+            completion.SetResult(unchecked((int)0x80004005));
+            Check(lifecycle.CompleteStart()&&owner.NativeRetainedFlags440==flags&&owner.IsPlaying&&lifecycle.CompletedRunHresult==unchecked((int)0x80004005),"completed failing HRESULT still publishes native post-Run fields");
+            Check(owner.NativePendingStart424&&owner.NativeStart42C==0&&owner.NativeDelay428==delay&&owner.SourceEpoch==epoch,"direct acknowledgment does not consume schedule/clock or change source epoch");
+            lifecycle.Retire(2).GetAwaiter().GetResult();
+            Check(!lifecycle.SubmitNativeDirectStart(flags)&&runs==1&&retired==1,"retired captured owner cannot Run again");
+        }
+        File.WriteAllText(Path.Combine(output,"native-direct-movie-run357-tests.json"),"{\"status\":\"PASS\",\"checks\":"+checks+",\"scope\":\"Native689C0 direct asynchronous Run ownership versus68AF0 delayed start; six flags, untouched424/428/42C/430, no pre-ack publication, ignored HRESULT then440/playing, source epoch/retirement guards. Owned numeric backend only, no modal opcode/audio/movie playback/native timing acceptance\"}");
+    }
     internal static void Run(string output, Sys4Vm vm, Sys4NativeSurfaceGeometryRegistry sources,
         Sys4PreparedNativeSurfaceWriter writer, Sys4PreparedTargetRaster raster,
         Sys4PreparedRecordRasterHost host, Sys4NativeRecordMatrices record, Func<bool> render,
         byte[] frame, byte[] referenceFrame, int restoreWidth, int restoreHeight)
     {
+        RunDirectStart357(output);
+        NativeModalMoviePassTests.Run(output);
+        NativeSoundPlayingQueryTests.Run(output);
+        NativeBgmForcedStartTests.Run(output);
+        NativePcmBgmOwnerTests.Run(output);
+        NativeMusicIndexTests.Run(output);
+        NativeSoundBufferPlaybackTests.Run(output);
+        NativeSoundStreamRefillTests.Run(output);
+        NativeSoundBankProtocolTests.Run(output);
+        NativeSoundBankGateTests.Run(output);
+        NativeResourceCursorTests.Run(output);
         const int width = 17, height = 13, slot = 80;
         var bounds = new Sys4NativeSourceRectangle(2, 1, 15, 12);
         var checks = 0; var pixels = 0; var rendered = 0; var warmSamples = 0;

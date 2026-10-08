@@ -17,6 +17,15 @@ internal static class NativeFontBootstrapTests
             var length=Array.IndexOf(input,(byte)0,at+60,32)-(at+60);var face=new byte[length];Buffer.BlockCopy(input,at+60,face,0,length);
             warm=Sys4PreparedNativeFontBootstrap.Prepare(previous,face);
             for(var b=0;b<272;b++)Check(warm.ReadByte(b)==oracle[4+n*272+b],"every raw/scalar byte incl retained string tails");
+            var constructorKnown=new bool[60];constructorKnown[28]=true;
+            var partial=Sys4PreparedNativeFontBootstrap.Prepare(previous,constructorKnown,face);
+            for(var b=0;b<272;b++)Check(partial.ReadByte(b)==oracle[4+n*272+b],"partial knownness preserves independent native CRT opaque bytes");
+            var different=new byte[60];for(var b=0;b<60;b++)different[b]=(byte)(previous[b]^0xff);
+            var varied=Sys4PreparedNativeFontBootstrap.Prepare(different,constructorKnown,face);
+            for(var b=0;b<272;b++){
+                if(partial.IsByteKnown(b))Check(partial.ReadKnownByte(b)==varied.ReadByte(b),"all known native outputs invariant under adversarial unwritten storage");
+                else {var rejectedUnknown=false;try{partial.ReadKnownByte(b);}catch(NotSupportedException){rejectedUnknown=true;}Check(rejectedUnknown&&partial.ReadByte(b)!=varied.ReadByte(b),"unknown native tail preserved opaquely and rejects known-value query");}
+            }
             for(var f=0;f<8;f++)Check(warm.Scalar(f)==BitConverter.ToInt32(oracle,4+n*272+240+f*4),"native pre-rebuild scalar");
             var before=warm.ReadByte(28);previous[28]^=1;face[0]^=1;Check(warm.ReadByte(28)==before,"snapshot detached from supplied buffers");
             var copy=warm.CopyRecord(0);copy[28]^=1;Check(warm.ReadByte(28)==before,"copy cannot change prepared record");

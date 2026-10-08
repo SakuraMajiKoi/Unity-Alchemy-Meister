@@ -66,6 +66,7 @@ public sealed partial class Sys4Vm
     {
         error=null;var producer=nativeFontCatalogCommands;
         if(producer==null||!producer.IsOwnedBy(this,records.Surfaces))return false;
+        if(instruction.Opcode!=0x2de&&producer is Sys4PreparedNativeFontCatalogCommands catalog&&!catalog.EnumerationPrepared)return false;
         if(nativeFontCatalogCommandActive||nativeFontCommandActive||nativeTextCommandActive)
         {error="Native font catalog command reentry requires separate recovery";return false;}
         var count=instruction.Opcode==0x2dc?1:2;

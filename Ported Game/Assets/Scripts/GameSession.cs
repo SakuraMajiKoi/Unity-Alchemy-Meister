@@ -422,6 +422,7 @@ public sealed class GameSession
     internal Action<Sys4Vm>? PreparedPrologueVmObserver {get;set;}
     internal void ValidateNativeSavePolicy()
     {
+        Prologue!.Vm.AudioState.ValidateNativeSoundSave();
         if(Prologue!.Vm.TimerState.NativeClockEnabled&&_nativePresentation==null)
             throw new InvalidOperationException("Recorded native timing requires a versioned workspace save journal; activation is not integrated.");
         _nativePresentation?.ValidateSave();
@@ -586,27 +587,12 @@ public sealed class GameSession
         });
     }
 
-    // AGE seeds MSVCRT rand from timeGetTime()/100, consumes one nonzero 30-bit
+    // AGE seeds MSVCRT rand from timeGetTime()/100, consumes one nonzero paired
     // value, then reseeds from eight more paired values. This is the recovered
     // constructor at 0x0041415D..0x00414268, not a room-specific approximation.
     public static uint CreateNativeStartupRandomState(uint timeGetTimeMilliseconds)
     {
-        var state = timeGetTimeMilliseconds / 100u;
-        uint Next()
-        {
-            state = unchecked(state * 0x343FDu + 0x269EC3u);
-            return (state >> 16) & 0x7FFFu;
-        }
-
-        uint first;
-        do
-            first = unchecked((Next() << 16) + Next());
-        while (first == 0);
-
-        uint reseed = 0;
-        for (var pair = 0; pair < 8; pair++)
-            reseed = unchecked(reseed + (Next() << 16) + Next());
-        return reseed;
+        return Sys4NativeConstructorRandom.Prepare(timeGetTimeMilliseconds).Reseed;
     }
 
     public EushullyRoomInfo StartEushullyRoom()

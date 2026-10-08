@@ -31,8 +31,10 @@ internal sealed class Sys4PreparedNativeFontCatalogCommands:ISys4PreparedNativeF
         queries.Add(query,catalog.FindAnsi(raw,length));
     }
     public bool IsOwnedBy(Sys4Vm owner,Sys4NativeSurfaceGeometryRegistry table)=>ReferenceEquals(owner,vm)&&ReferenceEquals(table,sources);
+    internal bool EnumerationPrepared=>catalog.EnumerationPrepared;
     public int Count()=>catalog.NativeCount;
     public string Name(int index)=>(uint)index<(uint)names.Length?names[index]:"";
-    public bool Find(string query,out int index)=>queries.TryGetValue(query,out index);
+    public bool Find(string query,out int index)
+    {if(!catalog.EnumerationPrepared){index=-1;return true;}return queries.TryGetValue(query,out index);} //423A50 constructor-empty vector reads no family bytes; prepared adapters retain explicit query provenance.
 }
 }

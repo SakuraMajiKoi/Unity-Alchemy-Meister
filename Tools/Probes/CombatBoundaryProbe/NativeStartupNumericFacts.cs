@@ -10,6 +10,28 @@ using Kamidori.Legacy;
 // are reference evidence, never current installed preferences or defaults.
 internal static class NativeStartupNumericFacts
 {
+    internal static void RunFontConfiguration(string workspace,string destination)
+    {
+        var root=Path.GetFullPath(workspace);var output=Path.GetFullPath(destination);
+        if(!output.StartsWith(root+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)||Directory.Exists(output))throw new ArgumentException("Fresh workspace font configuration evidence required");Directory.CreateDirectory(output);
+        var vfs=new LegacyGameVfs(Path.Combine(root,"Ported Game/Original Game"),Path.Combine(root,"Ported Game/Mods"),Path.Combine(root,"Ported Game/Remaster"));var bytes=vfs.ReadAllBytes("SYS4INI.BIN");
+        var checks=0;void Check(bool ok,string why){checks++;if(!ok)throw new InvalidOperationException("Native font metadata: "+why);}
+        byte[] Blob(params byte[][] strings){using var stream=new MemoryStream();using var writer=new BinaryWriter(stream);writer.Write(1u);writer.Write(new byte[256]);writer.Write(0u);writer.Write(0u);writer.Write((uint)strings.Sum(x=>x.Length+1));writer.Write((uint)(strings.Length/2));foreach(var text in strings){writer.Write(text);writer.Write((byte)0);}return stream.ToArray();}
+        var test=Blob(Encoding.ASCII.GetBytes("Font"),new byte[]{0x82,0x60},Encoding.ASCII.GetBytes("Number"),Encoding.ASCII.GetBytes("-7"));
+        var detached=Sys4IndexReader.ReadStartupValueBlob(test,"font")!;Check(detached.AsSpan().SequenceEqual(new byte[]{0x82,0x60}),"raw CP932 value remains byte-preserving and case-insensitive");detached[0]=0;Check(Sys4IndexReader.ReadStartupValueBlob(test,"Font")![0]==0x82,"metadata result detached from immutable catalog");
+        Check(Sys4IndexReader.ReadStartupIntegerBlob(test,"Number")==-7&&Sys4IndexReader.ReadStartupValueBlob(test,"Absent")==null,"numeric behavior and absent value preserved");
+        var nonnumeric=false;try{Sys4IndexReader.ReadStartupIntegerBlob(test,"Font");}catch(InvalidDataException){nonnumeric=true;}Check(nonnumeric,"raw metadata cannot silently become numeric setting");
+        foreach(var malformed in new[]{test[..^1],test.Concat(new byte[]{1}).ToArray(),Blob(Encoding.ASCII.GetBytes("Font"),new byte[]{1},Encoding.ASCII.GetBytes("fOnT"),new byte[]{2})}){
+            var rejected=false;try{Sys4IndexReader.ReadStartupValueBlob(malformed,"Font");}catch(InvalidDataException){rejected=true;}Check(rejected,"truncated/surplus/duplicate case-insensitive metadata rejects");
+        }
+        var facts=new List<object>();
+        foreach(var key in new[]{"Font","message:Font","UseAntiFont","AntiFontLevel","EnableAntiFont","UseProportionalFont","BlankExtentMode","ScreenMode","AspectMode","DrawMode"}){
+            var value=Sys4IndexReader.ReadStartupValue(bytes,key);string? known=null;
+            if(value!=null)foreach(var family in new[]{"ＭＳ 明朝","ＭＳ ゴシック"})if(value.AsSpan().SequenceEqual(Sys4TextEncoding.ShiftJis.GetBytes(family)))known=family;
+            facts.Add(new{key,present=value!=null,bytes=value?.Length??0,sha256=value==null?null:Convert.ToHexString(SHA256.HashData(value)),knownFamily=known});
+        }
+        File.WriteAllText(Path.Combine(output,"native-font-config341.json"),JsonSerializer.Serialize(new{status="PASS_READONLY_COMPILED_FONT_METADATA",checks,catalogSha256=Convert.ToHexString(SHA256.HashData(bytes)),facts,scope="Exact effective metadata only. No installed or copied preferences adopted; native constructor defaults/typed importer/override order and reached window-scale owner remain separate from startup activation."}));
+    }
     internal static void Run(string workspace,string destination)
     {
         var root=Path.GetFullPath(workspace);var output=Path.GetFullPath(destination);

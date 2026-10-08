@@ -37,6 +37,48 @@ internal sealed class Sys4Index
 
 internal static class Sys4IndexReader
 {
+    //00409D50 -> 0046A4B0: catalog is followed by a presence word and two
+    //count-prefixed native music vectors. The presence word is tested >0;
+    //it is not a native seek length. Never decode unrelated settings here.
+    internal static Sys4NativeIndexMusic ReadNativeMusic(byte[] data)
+    {
+        if(data.Length<16||Encoding.ASCII.GetString(data,0,4)!="S4IC")
+            throw new InvalidDataException("Native music tables require an S4IC catalog.");
+        var triple=FindCompressionTriple(data);
+        return ReadNativeMusicBlob(Lzss.Decompress(data.AsSpan(triple+12,
+            checked((int)ReadU32(data,triple+8))),checked((int)ReadU32(data,triple))));
+    }
+    internal static Sys4NativeIndexMusic ReadNativeMusicBlob(byte[] blob)
+    {
+        int cursor=0;
+        int Word()
+        {
+            if(cursor<0||cursor>blob.Length-4)throw new InvalidDataException("Truncated native music table.");
+            var value=unchecked((int)ReadU32(blob,cursor));cursor+=4;return value;
+        }
+        void Skip(long bytes)
+        {
+            if(bytes<0||bytes>blob.Length-cursor)throw new InvalidDataException("Truncated native music catalog prefix.");
+            cursor+=(int)bytes;
+        }
+        var archives=Word();
+        if(archives<1||archives>256)throw new InvalidDataException("Invalid native music archive count.");
+        Skip(archives*256L);
+        var entries=unchecked((uint)Word());Skip(entries*80L);
+        var start=cursor;var presence=Word();
+        uint[] Vector()
+        {
+            var count=Word();
+            if(count<=0)return Array.Empty<uint>(); // Native signed JLE.
+            if(count>(blob.Length-cursor)/4)throw new InvalidDataException("Truncated native music words.");
+            var values=new uint[count];
+            for(var i=0;i<count;i++)values[i]=unchecked((uint)Word());
+            return values;
+        }
+        var first=Array.Empty<uint>();var pcm=Array.Empty<uint>();
+        if(presence>0){first=Vector();pcm=Vector();}
+        return new Sys4NativeIndexMusic(first,pcm,presence,start,cursor);
+    }
     // Read only one numeric setting from the S4IC trailer. Other values may
     // contain CP932 text and are skipped without decoding or publication.
     internal static int? ReadStartupInteger(byte[] data,string wantedKey)
@@ -49,6 +91,23 @@ internal static class Sys4IndexReader
         return ReadStartupIntegerBlob(blob,wantedKey);
     }
     internal static int? ReadStartupIntegerBlob(byte[] blob,string wantedKey)
+    {
+        var raw=ReadStartupValueBlob(blob,wantedKey);
+        if(raw==null)return null;
+        if(!int.TryParse(Encoding.ASCII.GetString(raw),System.Globalization.NumberStyles.AllowLeadingSign,
+            System.Globalization.CultureInfo.InvariantCulture,out var numeric))
+            throw new InvalidDataException("SYS4 startup setting is not an integer.");
+        return numeric;
+    }
+    //Metadata only; callers keep unrecognized original values internal.
+    internal static byte[]? ReadStartupValue(byte[] data,string wantedKey)
+    {
+        if(data.Length<16||Encoding.ASCII.GetString(data,0,4)!="S4IC")
+            throw new InvalidDataException("Startup settings require an S4IC catalog.");
+        var triple=FindCompressionTriple(data);
+        return ReadStartupValueBlob(Lzss.Decompress(data.AsSpan(triple+12,checked((int)ReadU32(data,triple+8))),checked((int)ReadU32(data,triple))),wantedKey);
+    }
+    internal static byte[]? ReadStartupValueBlob(byte[] blob,string wantedKey)
     {
         int cursor=0;
         uint Word()
@@ -67,7 +126,7 @@ internal static class Sys4IndexReader
         var metadata=Word();Skip(metadata);var stringBytes=Word();var count=Word();
         if(stringBytes!=blob.Length-cursor||count>stringBytes/2)
             throw new InvalidDataException("Invalid SYS4 settings trailer bounds.");
-        int? result=null;
+        byte[]? result=null;
         int ReadEnd()
         {
             var end=Array.IndexOf(blob,(byte)0,cursor);
@@ -80,12 +139,8 @@ internal static class Sys4IndexReader
             end=ReadEnd();
             if(string.Equals(key,wantedKey,StringComparison.OrdinalIgnoreCase))
             {
-                if(result.HasValue)throw new InvalidDataException("Duplicate requested SYS4 startup setting.");
-                var value=Encoding.ASCII.GetString(blob,cursor,end-cursor);
-                if(!int.TryParse(value,System.Globalization.NumberStyles.AllowLeadingSign,
-                    System.Globalization.CultureInfo.InvariantCulture,out var numeric))
-                    throw new InvalidDataException("SYS4 startup setting is not an integer.");
-                result=numeric;
+                if(result!=null)throw new InvalidDataException("Duplicate requested SYS4 startup setting.");
+                result=blob.AsSpan(cursor,end-cursor).ToArray();
             }
             cursor=end+1;
         }
@@ -156,6 +211,20 @@ internal static class Sys4IndexReader
         if (end >= 0)
             bytes = bytes[..end];
         return Encoding.ASCII.GetString(bytes);
+    }
+}
+
+internal sealed class Sys4NativeIndexMusic
+{
+    internal IReadOnlyList<uint> FirstBackendWords { get; }
+    internal IReadOnlyList<uint> PcmBackendWords { get; }
+    internal int PresenceWord { get; }
+    internal int StartOffset { get; }
+    internal int EndOffset { get; }
+    internal Sys4NativeIndexMusic(uint[] first,uint[] pcm,int presence,int start,int end)
+    {
+        FirstBackendWords=Array.AsReadOnly(first);PcmBackendWords=Array.AsReadOnly(pcm);
+        PresenceWord=presence;StartOffset=start;EndOffset=end;
     }
 }
 

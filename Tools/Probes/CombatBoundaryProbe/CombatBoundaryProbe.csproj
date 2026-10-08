@@ -6,6 +6,11 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeInitialRootRunTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeScriptPreloadTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeConstructorCodecTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeDisplayBackgroundTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeAdvTextureClearTests.cs" />
     <Compile Include="../../../Ported Game/Assets/Editor/NativeFontLayoutTests.cs" />
     <Compile Include="../../../Ported Game/Assets/Editor/NativeFontSizeTransitionTests.cs" />
     <Compile Include="../../../Ported Game/Assets/Editor/NativeFontSessionTests.cs" />
@@ -66,6 +71,17 @@
     <Compile Include="../../../Ported Game/Assets/Editor/PreparedNativeMovieCallbackTests.cs" />
     <Compile Include="../../../Ported Game/Assets/Editor/NativeMoviePictureStateTests.cs" />
     <Compile Include="../../../Ported Game/Assets/Editor/PreparedNativeMovieLifecycleTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeModalMoviePassTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeSoundPlayingQueryTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeBgmForcedStartTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativePcmBgmOwnerTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeMusicIndexTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeSoundBufferPlaybackTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeSoundStreamRefillTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeSoundBankProtocolTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeSoundBankGateTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeResourceCursorTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativePcmQuantizationTests.cs" />
     <Compile Include="../../../Ported Game/Assets/Editor/PreparedNativeMovieRuntimeTests.cs" />
     <Compile Include="../../../Ported Game/Assets/Editor/PreparedNativeMovieVmTests.cs" />
     <Compile Include="../../../Ported Game/Assets/Editor/NativeConfiguredViewPrefixTests.cs" />

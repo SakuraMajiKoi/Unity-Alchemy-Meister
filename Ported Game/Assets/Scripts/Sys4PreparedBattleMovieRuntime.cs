@@ -13,7 +13,7 @@ namespace Kamidori.Runtime
 {
 // Native graph and control work stays on owned worker threads. Load consumes
 // already prepared immutable sources; no future gameplay/RNG is executed.
-public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4MovieHostWork, ISys4PreparedMovieSourceIdentity,ISys4AuthoredMoviePass,ISys4NativeMovieEffectsRuntime
+public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4MovieHostWork, ISys4PreparedMovieSourceIdentity,ISys4AuthoredMoviePass,ISys4NativeMovieEffectsRuntime,ISys4NativeDirectMovieRuntime
 {
     private sealed class Prepared
     {
@@ -90,6 +90,13 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
     private readonly Dictionary<int,Playback> playbacks=new();
     private readonly List<Sys4PreparedMovieLifecycle> orderedOwners=new();
     private Task<int>? managerWork;
+    private Playback? directStart;
+    private Task? modalCancellation;
+    internal bool ProfileNativeFrameCosts {get;set;}
+    internal long LastNativeMovieTicks {get;private set;}
+    internal long LastNativeCopyTicks {get;private set;}
+    internal long LastNativePublicationTicks {get;private set;}
+    internal long LastNativePositionTicks {get;private set;}
     private Sys4NativeMovieWaitManagerPass? nativeWaitPass;
     private Func<uint>? nativeManagerClock;
     private uint nativePassClock;
@@ -107,7 +114,7 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
     public int RunCount => legacyRunCount+Volatile.Read(ref nativeRunCount);
     public int EofCount {get;private set;}
     public int PublishedFrameCount {get;private set;}
-    public bool HasPendingHostWork => nativeEffectCursor>=0||nativeWaitPass?.Active==true||managerWork!=null || playbacks.Values.Any(p=>p.Lifecycle.IsCurrent&&(p.Lifecycle.Starting||p.Lifecycle.NativeEffectsPending));
+    public bool HasPendingHostWork => directStart!=null||modalCancellation is {IsCompleted:false}||nativeEffectCursor>=0||nativeWaitPass?.Active==true||managerWork!=null || playbacks.Values.Any(p=>p.Lifecycle.IsCurrent&&(p.Lifecycle.Starting||p.Lifecycle.NativeEffectsPending));
     public bool DeferInstructionContinuation=>true;
     public Sys4PreparedBattleMovieRuntime(Sys4Vm vm,IReadOnlyVfs vfs,string executable,bool muteResearch=false,bool systemClock=false,
         Func<uint>? managerClock=null)
@@ -134,11 +141,61 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
     internal void QueryNativeFrameSignals(out bool newPicture,out bool copyInterlocked)
     {
         if(nativeWaitPass==null)throw new InvalidOperationException("Native movie frame signals are unavailable.");
+        if(directStart!=null)throw new InvalidOperationException("Native frame signals cannot cross direct Run acknowledgment.");
         nativeWaitPass.QueryCachedFrameSignals(out newPicture,out copyInterlocked);
+    }
+    //Internal prepared backend service, not a VM20F/modal implementation.
+    //Native20F marks presence only after direct689C0 has returned.
+    internal bool DirectStartPending=>directStart!=null;
+    void ISys4NativeDirectMovieRuntime.SubmitNativeDirectStart(int slot,int flags)=>SubmitNativeDirectStart(slot,flags);
+    bool ISys4NativeDirectMovieRuntime.CompleteNativeDirectStart()=>CompleteNativeDirectStart();
+    bool ISys4NativeDirectMovieRuntime.OwnsCanonicalDestination(Sys4Vm candidate,Sys4NativeSurfaceGeometryRegistry? table,int slot)=>OwnsCanonicalDestination(candidate,table,slot);
+    internal void SubmitNativeDirectStart(int surfaceId,int flags)
+    {
+        if(retiring||nativeWaitPass==null||canonicalSources==null||HasPendingHostWork)
+            throw new InvalidOperationException("Direct native Run requires inactive prepared canonical movie bank.");
+        if((flags&1)!=0)throw new NotSupportedException("Direct backend loop manager remains unrecovered.");
+        if(!playbacks.TryGetValue(surfaceId,out var playback)||!playback.Lifecycle.IsCurrent)
+            throw new InvalidOperationException("Direct native Run requires current prepared movie owner.");
+        playback.Flags=flags;
+        if(!playback.Lifecycle.SubmitNativeDirectStart(flags))throw new InvalidOperationException("Direct native Run interface unavailable.");
+        directStart=playback;
+    }
+    internal bool CompleteNativeDirectStart()
+    {
+        var playback=directStart??throw new InvalidOperationException("No direct native Run acknowledgment pending.");
+        if(retiring||!playback.Lifecycle.IsCurrent)throw new InvalidOperationException("Direct native Run owner retired.");
+        if(playback.Lifecycle.Starting&&!playback.Lifecycle.CompleteStart())return false;
+        if(playback.Lifecycle.CompletedRunHresult==null)throw new InvalidOperationException("Direct native Run has no completed result.");
+        vm.RenderState.MovieState.MarkNativePresence();directStart=null;return true;
     }
     internal bool OwnsCanonicalDestination(Sys4Vm candidate,Sys4NativeSurfaceGeometryRegistry? table,int slot)=>
         ReferenceEquals(candidate,vm)&&canonicalSources!=null&&ReferenceEquals(canonicalSources,table)&&
         canonicalSources.SourceSetupAllowed&&canonicalSources.TryReadTextSource(slot,out var geometry)&&geometry!=null&&geometry.NativeKind418==0;
+    void ISys4NativeModalMovieBank.ValidateModalBank()
+    {
+        if(retiring||canonicalSources==null||nativeWaitPass==null||HasPendingHostWork)
+            throw new InvalidOperationException("Native modal scan requires completed canonical movie bank.");
+        vm.RenderState.MovieState.ValidatePreparedNativeOwners(orderedOwners);
+    }
+    bool ISys4NativeModalMovieBank.HasModalOwner(int slot)=>vm.RenderState.MovieState.TryGet(slot,out _);
+    Task ISys4NativeModalMovieBank.CancelModalOwner(int slot)
+    {
+        if(retiring||canonicalSources==null||nativeWaitPass==null||HasPendingHostWork||
+            !playbacks.TryGetValue(slot,out var playback)||!playback.Lifecycle.IsCurrent)
+            throw new InvalidOperationException("Native modal cancellation requires current completed movie owner.");
+        //00407BE0: test scheduled430 when424, otherwise retained440.
+        //Only flags&5==4 query fresh StopTime and seek EXACTLY to stop.
+        //No muted volume, stop-minus0.001, pending Run or invented EOF.
+        if(!playback.Lifecycle.QueryNativeGraphicsWaitPending())return Task.CompletedTask;
+        modalCancellation=CancelNativeModal(playback);return modalCancellation;
+    }
+    private async Task CancelNativeModal(Playback playback)
+    {
+        var stop=await playback.NativeStop().ConfigureAwait(false);
+        if(retiring||!playback.Lifecycle.IsCurrent)return;
+        await playback.NativeSeek(stop).ConfigureAwait(false);
+    }
     bool ISys4NativeMovieWaitRuntime.QueryNativeGraphicsWaitPending()
     {
         if(HasPendingHostWork)throw new InvalidOperationException("Native graphics wait cannot cross outstanding movie work.");
@@ -337,6 +394,9 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
     }
     public void Update(uint clock,bool startEligible)
     {
+        if(directStart!=null)throw new InvalidOperationException("Complete direct native Run before manager traversal.");
+        if(modalCancellation is {IsCompleted:false})throw new InvalidOperationException("Complete native modal cancellation before manager traversal.");
+        modalCancellation?.GetAwaiter().GetResult();modalCancellation=null;
         if(nativeWaitPass!=null)
         {
             if(retiring)throw new InvalidOperationException("Native movie manager is retired.");
@@ -346,7 +406,12 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
             // Run acknowledgments. Even a fully retired bank needs its next
             // pass to clear the pre-EOF pending observation.
             if(!nativeWaitPass.Active)nativePassClock=nativeManagerClock!();
-            nativeWaitPass.Advance(orderedOwners,nativePassClock,startEligible,nativeSubmitted,nativePosition);
+            if(ProfileNativeFrameCosts){
+                LastNativeCopyTicks=LastNativePublicationTicks=LastNativePositionTicks=0;
+                var began=System.Diagnostics.Stopwatch.GetTimestamp();
+                try{nativeWaitPass.Advance(orderedOwners,nativePassClock,startEligible,nativeSubmitted,nativePosition);}
+                finally{LastNativeMovieTicks=System.Diagnostics.Stopwatch.GetTimestamp()-began;}
+            }else nativeWaitPass.Advance(orderedOwners,nativePassClock,startEligible,nativeSubmitted,nativePosition);
             return;
         }
         if(LoadCount==EofCount)return;
@@ -396,6 +461,7 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
     void ISys4NativeMovieEffectsRuntime.BeginNativeEffectCompletion()=>BeginNativeEffectCompletion();
     private bool AdvancePlayback(Sys4PreparedMovieLifecycle lifecycle)
     {
+            var began=ProfileNativeFrameCosts?System.Diagnostics.Stopwatch.GetTimestamp():0;
             var playback=playbacks[lifecycle.SurfaceId];
             if(!ReferenceEquals(playback.Lifecycle,lifecycle))throw new InvalidOperationException("Native movie lifecycle slot changed during manager pass.");
             var source=playback.Prepared;
@@ -409,13 +475,20 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
             if(playback.CanonicalPicture==null)PublishLatest(playback);
             var position=source.Bridge.Snapshot(); // Fresh completed worker GetCurrent/GetStop, no host timer.
             if(lifecycle.ObserveNonloopPosition(position.Current,position.Stop))EofCount++;
+            if(ProfileNativeFrameCosts)LastNativePositionTicks+=System.Diagnostics.Stopwatch.GetTimestamp()-began;
             return true;
     }
     private void PublishLatest(Playback playback)
     {
         var source=playback.Prepared;
-        if(source.Bridge.CopyPlaybackPass(source.Key,source.Pass,playback.Pixels,false,out var sequence,out _)&&sequence!=playback.Sequence)
+        var began=ProfileNativeFrameCosts?System.Diagnostics.Stopwatch.GetTimestamp():0;
+        var copied=source.Bridge.CopyPlaybackPass(source.Key,source.Pass,playback.Pixels,false,out var sequence,out _);
+        if(ProfileNativeFrameCosts)LastNativeCopyTicks+=System.Diagnostics.Stopwatch.GetTimestamp()-began;
+        if(copied&&sequence!=playback.Sequence){
+            began=ProfileNativeFrameCosts?System.Diagnostics.Stopwatch.GetTimestamp():0;
             if(playback.Lifecycle.Publish(playback.PublicationKey,playback.Pixels)){playback.Sequence=sequence;PublishedFrameCount++;}
+            if(ProfileNativeFrameCosts)LastNativePublicationTicks+=System.Diagnostics.Stopwatch.GetTimestamp()-began;
+        }
     }
     public Task RetireAsync()
     {
@@ -447,6 +520,8 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
     {
         var errors=new List<Exception>();
         var leases=new List<Task>();
+        if(modalCancellation!=null)
+            try{await modalCancellation.ConfigureAwait(false);}catch(Exception error){errors.Add(error);}
         if(managerWork!=null)
             try{await managerWork.ConfigureAwait(false);}catch(Exception error){errors.Add(error);}
         if(nativeWaitPass!=null)

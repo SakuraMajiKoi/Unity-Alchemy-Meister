@@ -48,6 +48,8 @@ internal static class PreparedNativeMoviePictureTests
   for(var n=0;n<100;n++)Warm();var times=new double[4096];var preparation=raster.SourcePreparationCount;var gridsBefore=host.PreparedPayloadCount;var allocation=GC.GetAllocatedBytesForCurrentThread();
   for(var n=0;n<4096;n++){var start=Stopwatch.GetTimestamp();Warm();times[n]=(Stopwatch.GetTimestamp()-start)*1000.0/Stopwatch.Frequency;}
   allocation=GC.GetAllocatedBytesForCurrentThread()-allocation;Array.Sort(times);
+  if(allocation!=0||raster.SourcePreparationCount!=preparation||host.PreparedPayloadCount!=gridsBefore||times[4095]>16.67)
+   File.WriteAllText(Path.Combine(output,"native-movie-picture-warm-failure.json"),"{\"status\":\"FAIL\",\"samples\":4096,\"allocationBytes\":"+allocation+",\"activeUploadDelta\":"+(raster.SourcePreparationCount-preparation)+",\"activeGridDelta\":"+(host.PreparedPayloadCount-gridsBefore)+",\"frameP95Ms\":"+times[3891].ToString("R",CultureInfo.InvariantCulture)+",\"frameMaxMs\":"+times[4095].ToString("R",CultureInfo.InvariantCulture)+"}");
   Check(allocation==0&&raster.SourcePreparationCount==preparation&&host.PreparedPayloadCount==gridsBefore&&times[4095]<=16.67,"warm304 frame no allocation/preparation/stall");
   var beforeReject=warmToken.ContentVersion;var foreignKey=new Sys4PreparedMovieFrames.Identity("OtherFixture",new string('B',64),1127,80,warmKey.SurfaceGeneration,304,304);Check(!warm.PublishRgb24(foreignKey,warmSample)&&warmToken.ContentVersion==beforeReject,"foreign source identity rejected before mutation");
   vm.BindPreparedCanonicalMovie(sources,80,warmGeometry,9999);Check(!warm.IsCurrent&&!warm.PublishRgb24(warmKey,warmSample)&&warmToken.ContentVersion==beforeReject,"same geometry/new movie epoch invalidates old callback");

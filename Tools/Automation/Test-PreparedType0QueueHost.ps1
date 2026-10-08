@@ -39,7 +39,42 @@ foreach($repeat in 0..1) {
     }
     $sourceLifetime=Get-Content -Raw (Join-Path $destination 'prepared-source-lifetime-tests.json')|ConvertFrom-Json
     if($sourceLifetime.status -ne 'PASS' -or $sourceLifetime.checks -ne 7 -or $sourceLifetime.allocationBytes -ne 0){throw 'Incomplete prepared source lifetime proof'}
+    if($FrameQueue){
+        $directMovie=Get-Content -Raw -LiteralPath (Join-Path $destination 'native-movie-direct358-physical-tests.json')|ConvertFrom-Json
+        if($directMovie.status -ne 'PASS' -or $directMovie.cases -ne 2 -or $directMovie.RunCount -ne 2 -or $directMovie.EofCount -ne 2 -or $directMovie.PublishedFrameCount -lt 4 -or $directMovie.renderedFrames -lt 4 -or $directMovie.activeUploadDelta -ne 0 -or $directMovie.activeGridDelta -ne 0 -or $directMovie.frameMaxMs -gt 16.67){throw 'Incomplete direct native Run/backend/callback/EOF proof'}
+    }
     $report=Get-Content -Raw (Join-Path $destination 'prepared-type0-queue-host.json')|ConvertFrom-Json
+    if($FrameQueue){$advClear=Get-Content -Raw (Join-Path $destination 'native-adv-texture-clear336.json')|ConvertFrom-Json
+        if($advClear.status -ne 'PASS' -or $advClear.pixels -ne 378185 -or $advClear.renderedComparisons -ne 3 -or $advClear.samples -ne 384 -or $advClear.allocationBytes -ne 0 -or $advClear.frameMaxMs -gt 16.67){throw 'Incomplete native ADV locked clear/render proof'}
+    }
+    if($FrameQueue){
+    $modalMovie=Get-Content -Raw -LiteralPath (Join-Path $destination 'native-movie-modal359-physical-tests.json')|ConvertFrom-Json
+    if($modalMovie.status -ne 'PASS' -or $modalMovie.cases -ne 2 -or $modalMovie.RunCount -ne 2 -or $modalMovie.EofCount -ne 2 -or $modalMovie.modalCancellationCases -ne 2 -or $modalMovie.PublishedFrameCount -lt 2 -or $modalMovie.renderedFrames -lt 2 -or $modalMovie.activeUploadDelta -ne 0 -or $modalMovie.activeGridDelta -ne 0 -or $modalMovie.frameMaxMs -gt 16.67){throw 'Incomplete native modal cancellation/backend/EOF proof'}
+    $modalState=Get-Content -Raw -LiteralPath (Join-Path $destination 'native-modal-movie-pass359-tests.json')|ConvertFrom-Json
+    if($modalState.status -ne 'PASS' -or $modalState.checks -ne 41){throw 'Incomplete native modal input/bank state proof'}
+        $modalClock=Get-Content -Raw -LiteralPath (Join-Path $destination 'native-modal-clock360-tests.json')|ConvertFrom-Json
+        $soundQuery=Get-Content -Raw -LiteralPath (Join-Path $destination 'native-sound-playing363-tests.json')|ConvertFrom-Json
+        if($soundQuery.status -ne 'PASS' -or $soundQuery.checks -ne 1218){throw 'Incomplete native Sound shared-owner/query/replay proof'}
+        $forcedBgm=Get-Content -Raw -LiteralPath (Join-Path $destination 'native-bgm-forced364-tests.json')|ConvertFrom-Json
+        if($forcedBgm.status -ne 'PASS' -or $forcedBgm.checks -ne 79){throw 'Incomplete native B9 force/reuse/operand-order proof'}
+        $pcmOwner=Get-Content -LiteralPath (Join-Path $destination 'native-pcm-owner365-tests.json') -Raw|ConvertFrom-Json
+        if($pcmOwner.status -ne 'PASS' -or $pcmOwner.checks -ne 44){throw 'Incomplete native PCM owner/selection/order proof'}
+        $musicIndex=Get-Content -LiteralPath (Join-Path $destination 'native-music-index366-tests.json') -Raw|ConvertFrom-Json
+        if($musicIndex.status -ne 'PASS' -or $musicIndex.checks -ne 28){throw 'Incomplete native authored music vector proof'}
+        $soundBuffer=Get-Content -LiteralPath (Join-Path $destination 'native-sound-buffer368-tests.json') -Raw|ConvertFrom-Json
+        if($soundBuffer.status -ne 'PASS' -or $soundBuffer.checks -ne 32){throw 'Incomplete native Sound buffer start/stop/resume proof'}
+        $soundRefill=Get-Content -LiteralPath (Join-Path $destination 'native-sound-refill369-tests.json') -Raw|ConvertFrom-Json
+        if($soundRefill.status -ne 'PASS' -or $soundRefill.checks -ne 39){throw 'Incomplete native Sound streaming refill proof'}
+        $soundBank=Get-Content -LiteralPath (Join-Path $destination 'native-sound-bank372-tests.json') -Raw|ConvertFrom-Json
+        if($soundBank.status -ne 'PASS' -or $soundBank.checks -ne 51){throw 'Incomplete native Sound bank wrapper/worker proof'}
+        $soundGates=Get-Content -LiteralPath (Join-Path $destination 'native-sound-gates373-tests.json') -Raw|ConvertFrom-Json
+        if($soundGates.status -ne 'PASS' -or $soundGates.checks -ne 31){throw 'Incomplete native Sound same-bank buffer gate/unload proof'}
+        $resourceCursor=Get-Content -LiteralPath (Join-Path $destination 'native-resource-cursor374-tests.json') -Raw|ConvertFrom-Json
+        if($resourceCursor.status -ne 'PASS' -or $resourceCursor.checks -ne 23){throw 'Incomplete native resource cursor acquire/release/close proof'}
+        $pcmQuantization=Get-Content -LiteralPath (Join-Path $destination 'native-pcm-quantization370-tests.json') -Raw|ConvertFrom-Json
+        if($pcmQuantization.status -ne 'PASS' -or $pcmQuantization.checks -ne 27 -or $pcmQuantization.machineConversions -ne 540744){throw 'Incomplete native PCM precision/interleave proof'}
+        if($modalClock.status -ne 'PASS' -or $modalClock.checks -ne 12){throw 'Incomplete typed native modal Sleep0/journal/replay proof'}
+    }
     if($report.framePass -ne [bool]$FrameQueue -or $report.vmPixels -ne $(if($RangeQueue){768}else{0}) -or $report.rangePass -ne [bool]$RangeQueue -or $report.status -ne 'PASS' -or $report.checks -lt 30000 -or $report.levels -ne 3 -or $report.rows -ne 1258 -or $report.repeats -ne 2 -or $report.pixels -ne 1932288 -or $report.allocationBytes -ne 0){throw 'Incomplete fallback comparison'}
 }
 for($n=0;$n -lt $protectedPaths.Count;$n++){if((Get-FileHash -LiteralPath $protectedPaths[$n]).Hash -ne $protectedHashes[$n]){throw 'Protected exchange input/save changed'}}

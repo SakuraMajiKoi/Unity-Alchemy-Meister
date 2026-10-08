@@ -13,6 +13,19 @@ public sealed partial class Sys4Vm
     private bool TryNativeSurfaceGeometryInstruction(Sys4NativeSurfaceGeometryRegistry surfaces,Sys4Instruction instruction,out string? error)
     {
         error=null;
+        if(instruction.Opcode==0x23d)
+        {
+            if(instruction.ArgumentCount!=0){error="Native transient source cleanup expects zero arguments";return false;}
+            EntryControlState.SetProgress(1);
+            //417E90 walks ascending slots42..999. Movie destruction precedes
+            //47B6B0 even when the source's B638 release lock retains its texture.
+            for(var id=42;id<Sys4NativeSurfaceGeometryRegistry.SourceCount;id++)
+            {
+                if(!surfaces.RetireMovieForCommand(id)){error="Native transient movie ownership is not captured";return false;}
+                if(!surfaces.ReleaseForCommand(id)){error="Native transient source destructor ownership is not captured";return false;}
+            }
+            return true;
+        }
         if(instruction.Opcode==0x207)
         {
             if(instruction.ArgumentCount!=8){error="Native source copy expects eight arguments";return false;}

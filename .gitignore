@@ -148,3 +148,6 @@
 *~
 Thumbs.db
 .DS_Store
+
+# Compact evidence history for deterministic cross-session progress reporting.
+!Doc/ProjectProgress.history.jsonl

@@ -133,6 +133,13 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
     }
     internal int BeginSourceWrite(ulong key,SourceToken token)
     {RequireMutable(key,token,false);Check(sys4_target_lock_source(context,key,out var pitch));token.BeginWrite();return pitch;}
+    internal void ZeroSourceRows(ulong key,SourceToken token,int physicalHeight)
+    {
+        RequireMutable(key,token,true);
+        if(physicalHeight!=token.Height||sys4_target_source_zero_rows_abi()!=1)
+            throw new ArgumentException("Native ADV clear requires exact physical height and zero-row ABI");
+        Check(sys4_target_zero_source_rows(context,key,physicalHeight));token.MarkWritten();token.DefineFullContent();
+    }
     private static void RequireWriteRectangle(SourceToken token,int x,int y,int width,int height)
     {
         if(x<0||y<0||width<0||height<0||(long)x+width>token.Width||(long)y+height>token.Height)
@@ -346,6 +353,8 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_prepare_created_source(IntPtr context,ulong key,int width,int height);
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_copy_source(IntPtr context,ulong destination,ulong source);
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_lock_source(IntPtr context,ulong key,out int pitch);
+    [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_source_zero_rows_abi();
+    [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_zero_source_rows(IntPtr context,ulong key,int height);
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_write_source_rgba(IntPtr context,ulong key,int x,int y,int width,int height,[In]byte[] rgba,int length);
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_fill_source(IntPtr context,ulong key,int x,int y,int width,int height,uint rgb,int alpha);
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_unlock_source(IntPtr context,ulong key);

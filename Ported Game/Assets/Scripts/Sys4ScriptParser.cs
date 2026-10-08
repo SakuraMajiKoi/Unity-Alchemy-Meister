@@ -328,11 +328,18 @@ internal static class Sys4StartupOpcodeCatalog
     {
         var argumentCount = opcode switch
         {
+            // Effective SYSTEM4/TITLE framing, independently matched against
+            // native dispatch/catalog and Readable listings in startup324/333.
+            // Parsing these commands does not enable unrecovered VM semantics.
+            0x6 => 2, 0x79 => 3, 0x10B => 2, 0x10C => 2, 0x130 => 1,
+            0x20F => 3, 0x210 => 1, 0x211 => 1,
+            0x1B1 => 1, 0x1B4 => 0, 0x1C1 => 3, 0x212 => 2, 0x213 => 3,
+            0x248 => 1, 0x25A => 1, 0x2BC => 11, 0x2DB => 1,
             0x1 => 0, 0x2 => 0, 0x3 => 1, 0x5 => 0, 0x8 => 1, 0x9 => 0, 0x21 => 2, 0x22 => 2, 0x24 => 2, 0x25 => 3, 0x28 => 4,
             0x50 => 3, 0x51 => 3, 0x52 => 3, 0x53 => 3, 0x54 => 3, 0x55 => 2,
             0x56 => 3, 0x57 => 3, 0x58 => 3, 0x59 => 3, 0x5A => 3, 0x5B => 3, 0x5C => 3,
             0x5D => 3, 0x5E => 3, 0x5F => 3, 0x60 => 2, 0x61 => 3, 0x63 => 2, 0x64 => 2,
-            0x6C => 2, 0x6E => 2, 0x6F => 1, 0x71 => 1, 0x72 => 1, 0x75 => 1,
+            0x6C => 2, 0x6E => 2, 0x6F => 1, 0x70 => 5, 0x71 => 1, 0x72 => 1, 0x75 => 1,
             0x76 => 1, 0x77 => 1, 0x78 => 1, 0x7A => 3, 0x7B => 2, 0x7C => 0,
             0x7F => 1, 0x80 => 1, 0x82 => 5, 0x83 => 3, 0x85 => 0, 0x86 => 1, 0x87 => 0, 0x88 => 1, 0x8B => 1, 0x8C => 1, 0x8F => 1, 0x90 => 7,
             0x93 => 0, 0x94 => 0, 0x97 => 5, 0xA0 => 3, 0xA1 => 0, 0xA2 => 2, 0xA3 => 2, 0xAE => 0,
@@ -383,7 +390,7 @@ internal static class Sys4StartupOpcodeCatalog
         0x5A => "eq", 0x5B => "ne", 0x5C => "lt", 0x5D => "lte", 0x5E => "gr", 0x5F => "gre",
         0x60 => "random-modulo", 0x61 => "index-int-pointer", 0x63 => "copy-int-pointer", 0x64 => "copy-local-array",
         0x6C => "zero-integer-block", 0x6E => "show-text",
-        0x6F => "end-text-line", 0x72 => "wait-for-input", 0x7A => "set-channel-fields",
+        0x6F => "end-text-line", 0x70 => "define-adv-text-layout", 0x72 => "wait-for-input", 0x7A => "set-channel-fields",
         0x80 => "set-interface-mode", 0x87 => "apply-configured-cursor", 0x8C => "jmp", 0x8F => "jmp-alt",
         0xA0 => "jcc", 0xA1 => "reset-named-branches", 0xA2 => "store-named-branch",
         0xA3 => "take-named-branch", 0xD0 => "read-system-clock", 0xD3 => "reset-timed-branches", 0xD4 => "build-timed-branches", 0xD5 => "wait-timed-branches", 0xD6 => "build-spaced-timed-branches", 0x12F => "sort-indices-by-pair-key", 0x192 => "set-string", 0x194 => "string-equals", 0x195 => "string-not-equals", 0x196 => "display-furigana", 0x198 => "configure-pointer-surface", 0x19B => "reset-message-control", 0x1A2 => "store-current-data-int", 0x1A3 => "restore-current-data-int", 0x1A6 => "measure-text-half-bytes",

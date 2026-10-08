@@ -39,7 +39,7 @@ internal sealed class WorkspaceNativePresentationBindings : IDisposable
 
 // Stable proxies keep VM-owned clock/input/BGM instances intact when consumed
 // replay resumes recording. Rebase excludes load pause from gameplay time.
-internal sealed class WorkspaceNativePresentationRuntime : ISys4RecordedHostClock,ISys4NativeDeviceInputHost,ISys4NativeBgmFadeBackend,IDisposable
+internal sealed class WorkspaceNativePresentationRuntime : ISys4RecordedHostClock,ISys4NativeDeviceInputHost,ISys4NativeDeviceBindingHost,ISys4NativeBgmFadeBackend,IDisposable
 {
     internal readonly WorkspaceHostClockJournal Journal;
     private readonly Sys4Vm vm;
@@ -78,7 +78,8 @@ internal sealed class WorkspaceNativePresentationRuntime : ISys4RecordedHostCloc
     private void Bind()
     {
         boundClock=clock.Bind(inputIndex);
-        boundInput=(ISys4NativeDeviceInputHost)clock.BindInput(inputIndex,IsReplay?null:bindings.Input);
+        boundInput=(ISys4NativeDeviceInputHost)clock.BindInput(inputIndex,IsReplay?null:bindings.Input,
+            IsReplay?bindings.Input as ISys4NativeDeviceBindingHost:null);
         boundBgm=clock.BindBgm(inputIndex,IsReplay?null:bindings.Bgm);
     }
     private bool ReadVoiceEnded()=>clock.VoiceEnded(inputIndex(),IsReplay?null:bindings.VoiceEnded);
@@ -103,6 +104,17 @@ internal sealed class WorkspaceNativePresentationRuntime : ISys4RecordedHostCloc
     public void Sleep(Sys4ClockOperation operation,int milliseconds)=>boundClock.Sleep(operation,milliseconds);
     public bool ShortSleepCompleted()=>boundClock.ShortSleepCompleted();
     public uint ReadHeldActionMask()=>boundInput.ReadHeldActionMask();
+    public bool BindingsAvailable=>(boundInput as ISys4NativeDeviceBindingHost)?.BindingsAvailable==true;
+    public bool TryBindScanCode(int action,int scan,out string? error)
+    {
+        RequireLiveOwner();error=null;
+        return boundInput is ISys4NativeDeviceBindingHost owner&&owner.TryBindScanCode(action,scan,out error);
+    }
+    public bool TryBindMouse(int action,int index,out string? error)
+    {
+        RequireLiveOwner();error=null;
+        return boundInput is ISys4NativeDeviceBindingHost owner&&owner.TryBindMouse(action,index,out error);
+    }
     public uint ReadFlaggedActionMask()=>boundInput.ReadFlaggedActionMask();
     public uint ReadConsumingActionMask()=>boundInput.ReadConsumingActionMask();
     public uint ReadRawMouseHeldMask()=>boundInput.ReadRawMouseHeldMask();

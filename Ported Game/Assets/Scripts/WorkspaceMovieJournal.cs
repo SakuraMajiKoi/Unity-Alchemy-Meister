@@ -11,7 +11,7 @@ namespace Kamidori.Runtime
 // Backend observations are replay inputs. Gameplay and RNG remain script-owned.
 public sealed class WorkspaceMovieJournal
 {
-    private enum Kind : byte { Load, Configure, Schedule, Current, Stop, Started, Retired, HostWork, ManagerPolicy, NativeGraphicsWait, NativeMoviePolicy, NativeEffects, NativeMovieAudio }
+    private enum Kind : byte { Load, Configure, Schedule, Current, Stop, Started, Retired, HostWork, ManagerPolicy, NativeGraphicsWait, NativeMoviePolicy, NativeEffects, NativeMovieAudio,DirectSubmit,DirectComplete }
     private sealed class Item
     {
         internal Kind Kind; internal int Surface, A, B; internal long Update;
@@ -25,6 +25,16 @@ public sealed class WorkspaceMovieJournal
     internal ISys4MovieRuntime Record(Sys4Vm vm,IReadOnlyVfs vfs,ISys4MovieRuntime backend,long update=0)
         => new Runtime(this,vm,vfs,backend,false,update);
     internal ISys4MovieRuntime Replay(Sys4Vm vm,IReadOnlyVfs vfs) => new Runtime(this,vm,vfs,null,true,0);
+    internal ISys4MovieRuntime RecordFreshNative(Sys4Vm vm,IReadOnlyVfs vfs,ISys4MovieRuntime backend)
+    {
+        if(items.Count!=0||!vm.TryReadNativeInitialRootRun(out var first)||first!=1||
+            backend is not ISys4NativeDirectMovieRuntime||backend is not ISys4NativeMovieEffectsRuntime {NativeGraphicsWaitEnabled:true})
+            throw new InvalidOperationException("Fresh native movie recording requires untouched root/native backend policy.");
+        if(backend is ISys4AuthoredMoviePass {DeferInstructionContinuation:true})
+            items.Add(new Item{Kind=Kind.ManagerPolicy,A=1});
+        items.Add(new Item{Kind=Kind.NativeMoviePolicy,A=1});
+        return new Runtime(this,vm,vfs,backend,false,0);
+    }
     internal void Write(BinaryWriter writer)
     {
         writer.Write(items.Count);
@@ -44,7 +54,7 @@ public sealed class WorkspaceMovieJournal
         {
             var i=new Item {Kind=(Kind)reader.ReadByte(),Surface=reader.ReadInt32(),A=reader.ReadInt32(),B=reader.ReadInt32(),
                 Update=reader.ReadInt64(),Clock=reader.ReadUInt32(),Seconds=reader.ReadDouble()};
-            if(i.Kind>Kind.NativeMovieAudio||i.Update<0||double.IsNaN(i.Seconds)||double.IsInfinity(i.Seconds))
+            if(i.Kind>Kind.DirectComplete||i.Update<0||double.IsNaN(i.Seconds)||double.IsInfinity(i.Seconds))
                 throw new InvalidDataException("Movie observation invalid.");
             if(i.Kind==Kind.ManagerPolicy&&(i.Surface!=0||i.A is not (0 or 1)||i.B!=0||i.Update!=0||i.Clock!=0||i.Seconds!=0))
                 throw new InvalidDataException("Movie manager policy invalid.");
@@ -56,6 +66,8 @@ public sealed class WorkspaceMovieJournal
                 throw new InvalidDataException("Native movie effects observation invalid.");
             if(i.Kind==Kind.NativeMovieAudio&&(i.B is not (0 or 1)||i.Seconds!=0))
                 throw new InvalidDataException("Native movie audio observation invalid.");
+            if(i.Kind==Kind.DirectSubmit&&(i.B!=0||i.Seconds!=0)||i.Kind==Kind.DirectComplete&&(i.A is not (0 or 1)||i.Seconds!=0))
+                throw new InvalidDataException("Native direct Run observation invalid.");
             if(i.Kind==Kind.Load)
             {
                 var hash=reader.ReadBytes(32);if(hash.Length!=32)throw new EndOfStreamException();
@@ -71,7 +83,7 @@ public sealed class WorkspaceMovieJournal
             throw new InvalidDataException("Movie replay has unconsumed observations.");
     }
     internal static long UpdateOrdinal(ISys4MovieRuntime runtime)=>runtime is Runtime r?r.update:0;
-    private sealed class Runtime : ISys4MovieRuntime, ISys4MovieHostWork,ISys4AuthoredMoviePass,ISys4RecordedNativeMovieEffectsRuntime
+    private sealed class Runtime : ISys4MovieRuntime, ISys4MovieHostWork,ISys4AuthoredMoviePass,ISys4RecordedNativeMovieEffectsRuntime,ISys4NativeDirectMovieRuntime
     {
         internal readonly WorkspaceMovieJournal journal;
         internal int index;internal long update;
@@ -84,6 +96,7 @@ public sealed class WorkspaceMovieJournal
         public bool HasPendingHostWork=>replay?hostWork:backend is ISys4MovieHostWork work&&work.HasPendingHostWork;
         private readonly Dictionary<int,int> flags=new();
         private readonly Dictionary<int,Sys4MovieSurfaceBinding> bindings=new();
+        private int? directSurface;
         internal Runtime(WorkspaceMovieJournal journal,Sys4Vm vm,IReadOnlyVfs vfs,ISys4MovieRuntime? backend,bool replay,long update)
         {
             this.journal=journal;this.vm=vm;this.vfs=vfs;this.backend=backend;this.replay=replay;this.update=update;activated=update!=0;
@@ -104,6 +117,33 @@ public sealed class WorkspaceMovieJournal
             var item=journal.items[index++];
             if(item.Kind!=kind||item.Surface!=surface)throw new InvalidDataException("Movie replay operation/order differs.");
             return item;
+        }
+        private ISys4NativeDirectMovieRuntime DirectBackend()
+        {
+            if(replay)throw new NotSupportedException("Canonical native movie replay requires full producer/source/picture persistence.");
+            return backend as ISys4NativeDirectMovieRuntime??throw new InvalidOperationException("Native direct movie backend is unavailable.");
+        }
+        bool ISys4NativeDirectMovieRuntime.OwnsCanonicalDestination(Sys4Vm candidate,Sys4NativeSurfaceGeometryRegistry? sources,int slot)=>
+            !replay&&ReferenceEquals(candidate,vm)&&DirectBackend().OwnsCanonicalDestination(candidate,sources,slot);
+        void ISys4NativeModalMovieBank.ValidateModalBank()=>DirectBackend().ValidateModalBank();
+        bool ISys4NativeModalMovieBank.HasModalOwner(int slot)=>DirectBackend().HasModalOwner(slot);
+        System.Threading.Tasks.Task ISys4NativeModalMovieBank.CancelModalOwner(int slot)=>DirectBackend().CancelModalOwner(slot);
+        void ISys4NativeDirectMovieRuntime.SubmitNativeDirectStart(int slot,int value)
+        {
+            if(!nativeMoviePolicy||directSurface.HasValue||journal.items.Count>=MaximumObservations)
+                throw new InvalidOperationException("Recorded direct Run requires native idle policy and journal capacity.");
+            DirectBackend().SubmitNativeDirectStart(slot,value);directSurface=slot;
+            Add(new Item{Kind=Kind.DirectSubmit,Surface=slot,A=value,Update=update,Clock=unchecked((uint)vm.TimerState.VirtualTimeMilliseconds)});
+        }
+        bool ISys4NativeDirectMovieRuntime.CompleteNativeDirectStart()
+        {
+            if(!directSurface.HasValue||journal.items.Count>MaximumObservations-2)
+                throw new InvalidOperationException("Recorded direct Run acknowledgment is absent or journal full.");
+            var slot=directSurface.Value;var before=CapturePlaying();
+            var complete=DirectBackend().CompleteNativeDirectStart();
+            var clock=unchecked((uint)vm.TimerState.VirtualTimeMilliseconds);
+            Add(new Item{Kind=Kind.DirectComplete,Surface=slot,A=complete?1:0,Update=update,Clock=clock});
+            RecordPlaying(before,clock);if(complete)directSurface=null;return complete;
         }
         bool ISys4NativeMovieWaitRuntime.QueryNativeGraphicsWaitPending()
         {

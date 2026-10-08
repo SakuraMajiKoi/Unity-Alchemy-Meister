@@ -82,6 +82,34 @@ try{
         if($movieLifecycle.status -ne 'PASS' -or $movieLifecycle.cases -ne 4 -or $movieLifecycle.presenceChecks -ne 17 -or $movieLifecycle.sourcePixels -ne 884 -or $movieLifecycle.renderedComparisons -ne 4 -or $movieLifecycle.samples -ne 4096 -or $movieLifecycle.allocationBytes -ne 0 -or $movieLifecycle.activeUploadDelta -ne 0 -or $movieLifecycle.activeGridDelta -ne 0 -or $movieLifecycle.frameMaxMs -gt 16.67){throw 'Incomplete canonical movie lifecycle/manager/frame proof'}
         $movieRuntime=Get-Content -Raw -LiteralPath (Join-Path $output 'native-movie-runtime-physical-tests.json')|ConvertFrom-Json
         if($movieRuntime.status -ne 'PASS' -or $movieRuntime.cases -ne 2 -or $movieRuntime.RunCount -ne 2 -or $movieRuntime.EofCount -ne 2 -or $movieRuntime.PublishedFrameCount -lt 4 -or $movieRuntime.renderedFrames -lt 4 -or $movieRuntime.activeUploadDelta -ne 0 -or $movieRuntime.activeGridDelta -ne 0 -or $movieRuntime.frameMaxMs -gt 16.67){throw 'Incomplete actual canonical native movie runtime proof'}
+        $directMovie=Get-Content -Raw -LiteralPath (Join-Path $output 'native-movie-direct358-physical-tests.json')|ConvertFrom-Json
+        if($directMovie.status -ne 'PASS' -or $directMovie.cases -ne 2 -or $directMovie.RunCount -ne 2 -or $directMovie.EofCount -ne 2 -or $directMovie.PublishedFrameCount -lt 4 -or $directMovie.renderedFrames -lt 4 -or $directMovie.activeUploadDelta -ne 0 -or $directMovie.activeGridDelta -ne 0 -or $directMovie.frameMaxMs -gt 16.67){throw 'Incomplete direct native Run/backend/callback/EOF proof'}
+        $modalMovie=Get-Content -Raw -LiteralPath (Join-Path $output 'native-movie-modal359-physical-tests.json')|ConvertFrom-Json
+        if($modalMovie.status -ne 'PASS' -or $modalMovie.cases -ne 2 -or $modalMovie.RunCount -ne 2 -or $modalMovie.EofCount -ne 2 -or $modalMovie.modalCancellationCases -ne 2 -or $modalMovie.PublishedFrameCount -lt 2 -or $modalMovie.renderedFrames -lt 2 -or $modalMovie.activeUploadDelta -ne 0 -or $modalMovie.activeGridDelta -ne 0 -or $modalMovie.frameMaxMs -gt 16.67){throw 'Incomplete native modal cancellation/backend/EOF proof'}
+        $modalState=Get-Content -Raw -LiteralPath (Join-Path $output 'native-modal-movie-pass359-tests.json')|ConvertFrom-Json
+        if($modalState.status -ne 'PASS' -or $modalState.checks -ne 41){throw 'Incomplete native modal input/bank state proof'}
+        $modalClock=Get-Content -Raw -LiteralPath (Join-Path $output 'native-modal-clock360-tests.json')|ConvertFrom-Json
+        $soundQuery=Get-Content -Raw -LiteralPath (Join-Path $output 'native-sound-playing363-tests.json')|ConvertFrom-Json
+        if($soundQuery.status -ne 'PASS' -or $soundQuery.checks -ne 1218){throw 'Incomplete native Sound shared-owner/query/replay proof'}
+        $forcedBgm=Get-Content -Raw -LiteralPath (Join-Path $output 'native-bgm-forced364-tests.json')|ConvertFrom-Json
+        if($forcedBgm.status -ne 'PASS' -or $forcedBgm.checks -ne 79){throw 'Incomplete native B9 force/reuse/operand-order proof'}
+        $pcmOwner=Get-Content -LiteralPath (Join-Path $output 'native-pcm-owner365-tests.json') -Raw|ConvertFrom-Json
+        if($pcmOwner.status -ne 'PASS' -or $pcmOwner.checks -ne 44){throw 'Incomplete native PCM owner/selection/order proof'}
+        $musicIndex=Get-Content -LiteralPath (Join-Path $output 'native-music-index366-tests.json') -Raw|ConvertFrom-Json
+        if($musicIndex.status -ne 'PASS' -or $musicIndex.checks -ne 28){throw 'Incomplete native authored music vector proof'}
+        $soundBuffer=Get-Content -LiteralPath (Join-Path $output 'native-sound-buffer368-tests.json') -Raw|ConvertFrom-Json
+        if($soundBuffer.status -ne 'PASS' -or $soundBuffer.checks -ne 32){throw 'Incomplete native Sound buffer start/stop/resume proof'}
+        $soundRefill=Get-Content -LiteralPath (Join-Path $output 'native-sound-refill369-tests.json') -Raw|ConvertFrom-Json
+        if($soundRefill.status -ne 'PASS' -or $soundRefill.checks -ne 39){throw 'Incomplete native Sound streaming refill proof'}
+        $soundBank=Get-Content -LiteralPath (Join-Path $output 'native-sound-bank372-tests.json') -Raw|ConvertFrom-Json
+        if($soundBank.status -ne 'PASS' -or $soundBank.checks -ne 51){throw 'Incomplete native Sound bank wrapper/worker proof'}
+        $soundGates=Get-Content -LiteralPath (Join-Path $output 'native-sound-gates373-tests.json') -Raw|ConvertFrom-Json
+        if($soundGates.status -ne 'PASS' -or $soundGates.checks -ne 31){throw 'Incomplete native Sound same-bank buffer gate/unload proof'}
+        $resourceCursor=Get-Content -LiteralPath (Join-Path $output 'native-resource-cursor374-tests.json') -Raw|ConvertFrom-Json
+        if($resourceCursor.status -ne 'PASS' -or $resourceCursor.checks -ne 23){throw 'Incomplete native resource cursor acquire/release/close proof'}
+        $pcmQuantization=Get-Content -LiteralPath (Join-Path $output 'native-pcm-quantization370-tests.json') -Raw|ConvertFrom-Json
+        if($pcmQuantization.status -ne 'PASS' -or $pcmQuantization.checks -ne 27 -or $pcmQuantization.machineConversions -ne 540744){throw 'Incomplete native PCM precision/interleave proof'}
+        if($modalClock.status -ne 'PASS' -or $modalClock.checks -ne 12){throw 'Incomplete typed native modal Sleep0/journal/replay proof'}
         $movieVm=Get-Content -Raw -LiteralPath (Join-Path $output 'native-movie-vm-physical-tests.json')|ConvertFrom-Json
         if($movieVm.status -ne 'PASS' -or $movieVm.checks -lt 92416 -or $movieVm.sourceDestructors -ne 1){throw 'Incomplete actual canonical movie/source VM owner proof'}
         $movieRecreate=Get-Content -Raw -LiteralPath (Join-Path $output 'native-movie-recreate-physical-tests.json')|ConvertFrom-Json
@@ -139,6 +167,8 @@ try{
             if($angular.status -ne 'PASS' -or $angular.cases -ne 384 -or $angular.effect -ne 3 -or $angular.pixels -ne 1572864 -or $angular.renderedComparisons -ne 384 -or $angular.allocationBytes -ne 0 -or $angular.frameP95Ms -gt 16.67 -or $angular.activeGdiCalls -ne 0 -or $angular.activeUploadDelta -ne 0 -or $angular.activeGridDelta -ne 0){throw 'Incomplete native ordered angular glyph effect proof'}
         }
     if($FrameQueue){$fontMetric=Get-Content -Raw -LiteralPath (Join-Path $output 'native-font-metrics-tests.json')|ConvertFrom-Json
+        $advClear=Get-Content -Raw -LiteralPath (Join-Path $output 'native-adv-texture-clear336.json')|ConvertFrom-Json
+        if($advClear.status -ne 'PASS' -or $advClear.pixels -ne 378185 -or $advClear.renderedComparisons -ne 3 -or $advClear.samples -ne 384 -or $advClear.allocationBytes -ne 0 -or $advClear.frameMaxMs -gt 16.67){throw 'Incomplete Unity native ADV locked clear/render proof'}
         if($fontMetric.status -ne 'PASS' -or $fontMetric.fonts -ne 12 -or $fontMetric.cases -ne 216 -or $fontMetric.metricBytes -ne 6720 -or $fontMetric.allocationBytes -ne 0 -or $fontMetric.activeGdiCalls -ne 0){throw 'Incomplete selected native reference/extent metrics proof'}
     }
     if($FrameQueue){$ellipse=Get-Content -Raw -LiteralPath (Join-Path $output 'native-text-ellipse-tests.json')|ConvertFrom-Json

@@ -17,7 +17,10 @@ internal sealed class Sys4PreparedNativeFontCatalog
     internal int NativeCount=>Count==0?-1:Count;
     internal bool FinalSelectedStock { get; }
     internal int NativeCallCount { get; }
-    private Sys4PreparedNativeFontCatalog(Entry[] entries,bool stock,int calls){this.entries=entries;FinalSelectedStock=stock;NativeCallCount=calls;}
+    internal bool EnumerationPrepared {get;}
+    //588D0 constructs313C0/313C4/313C8 all0. No enumeration yet.
+    internal static Sys4PreparedNativeFontCatalog FreshUnenumerated()=>new Sys4PreparedNativeFontCatalog(Array.Empty<Entry>(),false,0,false);
+    private Sys4PreparedNativeFontCatalog(Entry[] entries,bool stock,int calls,bool enumerated=true){this.entries=entries;FinalSelectedStock=stock;NativeCallCount=calls;EnumerationPrepared=enumerated;}
     internal byte FaceByte(int index,int offset)=>entries[index].Face[offset];
     internal int Pitch(int index)=>entries[index].Pitch;
     internal byte[] CopyFace(int index)=>(byte[])entries[index].Face.Clone();

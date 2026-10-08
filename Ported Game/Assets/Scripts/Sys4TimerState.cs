@@ -37,6 +37,13 @@ public sealed class Sys4TimerState
     internal void BeginNativeHostPass()
     {if(_nativeClock!=null)Observe(Sys4ClockOperation.Manager);}
     internal uint ObserveNativeManager()=>Observe(Sys4ClockOperation.Manager);
+    internal void SleepNativeModalZero()
+    {
+        if(_nativeClock==null||NativeSleepPending||NativeShortSleepPending)
+            throw new System.InvalidOperationException("Native modal yield requires recorded idle clock owner.");
+        _nativeClock.Sleep(Sys4ClockOperation.ModalSleep,0);
+        //Sleep0 yields; it does not observe timeGetTime or advance virtual time.
+    }
     internal bool PollNativeShortSleep()
     {
         if(!NativeShortSleepPending)return true;

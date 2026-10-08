@@ -31,6 +31,20 @@ public sealed class Sys4AudioState
     private readonly int[] _nativeEnableBanks = new int[5];
     private int _playbackRequestSerial;
     private Sys4NativeBgmFade? _nativeBgm;
+    private ISys4NativeSoundPlayingQuery? nativeSoundPlaying;
+    internal bool NativeSoundPlayingAttached=>nativeSoundPlaying!=null;
+    internal bool NativeSoundPlayingRecorded=>nativeSoundPlaying is ISys4RecordedNativeSoundPlayingQuery;
+    internal void AttachNativeSoundPlaying(ISys4NativeSoundPlayingQuery query)
+    {
+        if(query==null||nativeSoundPlaying!=null)
+            throw new System.InvalidOperationException("Native sound query requires a fresh explicit owner.");
+        nativeSoundPlaying=query;
+    }
+    internal void ValidateNativeSoundSave()
+    {
+        if(nativeSoundPlaying!=null)
+            throw new System.NotSupportedException("Native Sound producer/channel persistence is not implemented.");
+    }
     private ISys4NativeBgmFadeBackend? _nativeBgmBackend;
     private Sys4NativeBgmFadeManager? _nativeBgmManager;
     private System.Func<uint>? _nativeBgmClock;
@@ -228,6 +242,7 @@ public sealed class Sys4AudioState
     public bool QueryChannelPlaying(int channelId)
     {
         ChannelPlayingQueryCount++;
+        if(nativeSoundPlaying!=null)return nativeSoundPlaying.Query(channelId)!=0;
         if (!SoundBackendAvailable || !SoundControlAvailable || !IsValidChannel(channelId))
             return false;
         return _channels.TryGetValue(channelId, out var channel) && channel.IsPlaying;
@@ -282,13 +297,20 @@ public sealed class Sys4AudioState
     }
 
     public void PlayBgm(int soundId, int loopMode)
+        =>PlayBgmOwned(soundId,loopMode,false);
+    internal void PlayNativeBgmOnce(int soundId)
+    {
+        if(_nativeBgm==null)throw new System.InvalidOperationException("Native B9 requires explicit BGM owner.");
+        PlayBgmOwned(soundId,0,true);
+    }
+    private void PlayBgmOwned(int soundId,int loopMode,bool force)
     {
         BgmPlayRequestCount++;
         if(_nativeBgm!=null)
         {
-            var reused=soundId!=0&&_nativeBgm.DesiredTrack==soundId&&_nativeBgm.LoopMode==loopMode;
+            var reused=!force&&soundId!=0&&_nativeBgm.DesiredTrack==soundId&&_nativeBgm.LoopMode==loopMode;
             var stopped=soundId==0&&_nativeBgm.DesiredTrack==0;
-            _nativeBgm.Play(soundId,loopMode);MirrorNativeBgm();
+            if(force)_nativeBgm.ForcePlay(soundId,loopMode);else _nativeBgm.Play(soundId,loopMode);MirrorNativeBgm();
             if(reused)BgmReuseCount++;else if(stopped)BgmStopCount++;else BgmBackendStartCount++;
             return;
         }

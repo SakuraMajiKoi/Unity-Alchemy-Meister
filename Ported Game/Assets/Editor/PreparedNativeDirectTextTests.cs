@@ -15,6 +15,7 @@ internal static class PreparedNativeDirectTextTests
   var checks=0;var pixelChecks=0;var rendered=0;var captureAt=4;var row=0;var calls=0;var rng=vm.RandomState;
   var oldDirect=vm.TextState.DirectDrawCount;var oldNumeric=vm.TextState.NumericDrawCount;var oldScene=vm.RenderState.TextDrawCommands.Count;
   var bounds=new Sys4NativeSourceRectangle(3,2,61,62);var seed=new byte[16384];var actual=new byte[16384];var times=new double[128*128];var timeAt=0;
+  var slowProfile=-1;var slowSample=-1;var slowTotalTicks=0L;var slowTextTicks=0L;var slowNumericTicks=0L;var slowComposeTicks=0L;
   void Check(bool yes,string why){checks++;if(!yes)throw new InvalidOperationException("Prepared native direct text: "+why);}
   Sys4Argument L(int value)=>new Sys4Argument(0,unchecked((uint)value));
   void ResetSeed(){for(var p=0;p<4096;p++){seed[p*4]=(byte)(p*29);seed[p*4+1]=(byte)(p*13);seed[p*4+2]=(byte)(p*7);seed[p*4+3]=(byte)(p%4==0?0:p%4==1?1:p%4==2?127:255);}}
@@ -86,11 +87,22 @@ internal static class PreparedNativeDirectTextTests
    var numeric=new byte[32];record.SetDraw(64,0,0,64,64,0,0,0);
    void Warm(){var x=9;if(!producer.DrawText(64,9,9,warmText)||!producer.FormatNumeric(0,2,0x10001,ref x,numeric,out var length)||!producer.DrawAnsi(64,x,9,numeric,length)||!compose())throw new InvalidOperationException("Direct prepared frame failed.");}
    for(var n=0;n<16;n++)Warm();var prepared=raster.SourcePreparationCount;var grids=host.PreparedPayloadCount;var allocated=GC.GetAllocatedBytesForCurrentThread();
-   for(var n=0;n<128;n++){var before=Stopwatch.GetTimestamp();Warm();times[timeAt++]=(Stopwatch.GetTimestamp()-before)*1000.0/Stopwatch.Frequency;}
+   for(var n=0;n<128;n++){
+    var before=Stopwatch.GetTimestamp();var x=9;
+    if(!producer.DrawText(64,9,9,warmText))throw new InvalidOperationException("Direct prepared text failed.");
+    var textDone=Stopwatch.GetTimestamp();
+    if(!producer.FormatNumeric(0,2,0x10001,ref x,numeric,out var length)||!producer.DrawAnsi(64,x,9,numeric,length))throw new InvalidOperationException("Direct prepared numeric failed.");
+    var numericDone=Stopwatch.GetTimestamp();
+    if(!compose())throw new InvalidOperationException("Direct prepared composition failed.");
+    var done=Stopwatch.GetTimestamp();var total=done-before;times[timeAt++]=total*1000.0/Stopwatch.Frequency;
+    if(total>slowTotalTicks){slowTotalTicks=total;slowProfile=profile;slowSample=n;slowTextTicks=textDone-before;slowNumericTicks=numericDone-textDone;slowComposeTicks=done-numericDone;}
+   }
    allocated=GC.GetAllocatedBytesForCurrentThread()-allocated;Check(allocated==0&&prepared==raster.SourcePreparationCount&&grids==host.PreparedPayloadCount,"warm shared text/cache/formatter/source/range has zero allocation/upload/grid work");
    var version=raster.PreparedSource(92).ContentVersion;vm.TextState.SetFontSize(I(60)+1);Check(!producer.DrawText(64,9,9,warmText)&&version==raster.PreparedSource(92).ContentVersion,"changed raw profile gates before write");vm.TextState.SetFontSize(I(60));Check(!producer.DrawText(64,9,9,warmText),"restored value cannot revive stale epoch");
   }
   Array.Sort(times);
+  if(times[times.Length-1]>16.67)
+   File.WriteAllText(Path.Combine(output,"native-direct-text-stall-phases358.json"),"{\"profile\":"+slowProfile+",\"sample\":"+slowSample+",\"stopwatchFrequency\":"+Stopwatch.Frequency+",\"totalTicks\":"+slowTotalTicks+",\"textTicks\":"+slowTextTicks+",\"numericTicks\":"+slowNumericTicks+",\"composeTicks\":"+slowComposeTicks+"}");
   if(captureAt!=capture.Length||row!=2048||rendered!=2048||times[times.Length-1]>16.67)
    File.WriteAllText(Path.Combine(output,"native-direct-text-budget-failure322.json"),"{\"status\":\"FAIL\",\"captureBytes\":"+captureAt+",\"expectedCaptureBytes\":"+capture.Length+",\"rows\":"+row+",\"rendered\":"+rendered+",\"samples\":"+timeAt+",\"frameP95Ms\":"+times[(int)(times.Length*.95)].ToString("R",CultureInfo.InvariantCulture)+",\"frameMaxMs\":"+times[times.Length-1].ToString("R",CultureInfo.InvariantCulture)+",\"sortedFrameMs\":["+string.Join(",",Array.ConvertAll(times,t=>t.ToString("R",CultureInfo.InvariantCulture)))+"]}");
   Check(captureAt==capture.Length&&row==2048&&rendered==2048&&times[times.Length-1]<=16.67,"all native bytes/rendered cases and warm frame budgets covered");

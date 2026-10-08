@@ -31,6 +31,44 @@ internal sealed class Sys4NativeSurfaceGeometryRegistry
     private readonly Action?[] movieRetirement=new Action?[SourceCount],sourceRetirement=new Action?[SourceCount];
     private ISys4PreparedNativeSurfaceCreator? creator;
     private readonly int[] createdFlags=new int[SourceCount];private readonly bool[] createdFlagsKnown=new bool[SourceCount];
+    private readonly uint[] descriptor720=new uint[SourceCount],descriptor724=new uint[SourceCount];
+    private readonly bool[] descriptorMiddleKnown=new bool[SourceCount];
+    private bool freshDescriptorsInitialized;
+    private readonly uint[] descriptorBackup=new uint[SourceCount*5];
+    private readonly bool[] descriptorBackupKnown=new bool[SourceCount*5];
+    private bool descriptorBackupWritten;
+    internal bool FreshDescriptorsInitialized=>freshDescriptorsInitialized;
+    internal void InitializeFreshNativeDescriptors()
+    {
+        //40C2B0 (called by413E50 construction) ->478940; distinct from484DF0.
+        if(!freshPointersInitialized||freshDescriptorsInitialized||!SourceSetupAllowed)
+            throw new InvalidOperationException("Native descriptor reset requires reached pristine engine initialization");
+        for(var id=0;id<SourceCount;id++)if(sources[id]!=null||resourceKnown[id]||createdFlagsKnown[id]||colorKeysKnown[id])
+            throw new InvalidOperationException("Fresh native descriptor reset cannot replace reached writes");
+        for(var id=0;id<SourceCount;id++){
+            resourceIds[id]=-1;colorKeys[id]=descriptor720[id]=descriptor724[id]=0;createdFlags[id]=0;
+            resourceKnown[id]=colorKeysKnown[id]=createdFlagsKnown[id]=descriptorMiddleKnown[id]=true;
+        }
+        freshDescriptorsInitialized=true;
+        CaptureDescriptorBackupForCommand(); //478940 initializes the separate5538 bank too.
+    }
+    internal void CaptureDescriptorBackupForCommand()
+    {CopyDescriptorWords(descriptorBackup,descriptorBackupKnown);descriptorBackupWritten=true;}
+    internal bool TryReadDescriptorBackup(int slot,int word,out uint value)
+    {
+        value=0;if((uint)slot>=SourceCount||(uint)word>=5||!descriptorBackupWritten||!descriptorBackupKnown[slot*5+word])return false;
+        value=descriptorBackup[slot*5+word];return true;
+    }
+    internal void CopyDescriptorWords(uint[] words,bool[] known)
+    {
+        if(words==null||known==null||words.Length!=SourceCount*5||known.Length!=words.Length||!SourceSetupAllowed)
+            throw new InvalidOperationException("Native descriptor snapshot requires exact inactive 20000-byte bank");
+        for(var id=0;id<SourceCount;id++){
+            var at=id*5;words[at]=unchecked((uint)resourceIds[id]);words[at+1]=colorKeys[id];
+            words[at+2]=descriptor720[id];words[at+3]=descriptor724[id];words[at+4]=unchecked((uint)createdFlags[id]);
+            known[at]=resourceKnown[id];known[at+1]=colorKeysKnown[id];known[at+2]=known[at+3]=descriptorMiddleKnown[id];known[at+4]=createdFlagsKnown[id];
+        }
+    }
     private ISys4PreparedNativeSurfaceWriter? writer;
     private ISys4PreparedNativeSurfaceCopier? copier;
     private int lockedSourceB610;private bool lockedSourceKnown;private Sys4NativeSurfaceGeometry? lockedGeometry;
@@ -52,6 +90,11 @@ internal sealed class Sys4NativeSurfaceGeometryRegistry
         textureLockOperation=true;pendingTextureSlot=slot;pendingTextureGeometry=lockedGeometry;
         try{if(owner.Unlock(slot,lockedGeometry)!=0)return false;lockedSourceB610=-1;lockedSourceKnown=true;lockedGeometry=null;return true;}
         finally{textureLockOperation=false;pendingTextureGeometry=null;}
+    }
+    internal bool ZeroTextureRowsForCommand(int slot,int physicalHeight)
+    {
+        if((uint)slot>=SourceCount||lockedGeometry==null||!IsTextureWriteActive(slot,lockedGeometry)||writer is not ISys4PreparedNativeSurfaceZeroRows owner)return false;
+        return owner.ZeroRows(slot,lockedGeometry,physicalHeight)==0;
     }
     internal void PrepareWriter(ISys4PreparedNativeSurfaceWriter backend)
     {

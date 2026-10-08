@@ -70,6 +70,22 @@ try{
         if($movieLifecycle.status -ne 'PASS' -or $movieLifecycle.cases -ne 4 -or $movieLifecycle.presenceChecks -ne 17 -or $movieLifecycle.sourcePixels -ne 884 -or $movieLifecycle.renderedComparisons -ne 4 -or $movieLifecycle.samples -ne 4096 -or $movieLifecycle.allocationBytes -ne 0 -or $movieLifecycle.activeUploadDelta -ne 0 -or $movieLifecycle.activeGridDelta -ne 0 -or $movieLifecycle.frameMaxMs -gt 16.67){throw 'Incomplete canonical movie lifecycle/manager/frame proof'}
         $movieRuntime=Get-Content -Raw -LiteralPath (Join-Path $destination 'native-movie-runtime-physical-tests.json')|ConvertFrom-Json
         if($movieRuntime.status -ne 'PASS' -or $movieRuntime.cases -ne 2 -or $movieRuntime.RunCount -ne 2 -or $movieRuntime.EofCount -ne 2 -or $movieRuntime.PublishedFrameCount -lt 4 -or $movieRuntime.renderedFrames -lt 4 -or $movieRuntime.activeUploadDelta -ne 0 -or $movieRuntime.activeGridDelta -ne 0 -or $movieRuntime.frameMaxMs -gt 16.67){throw 'Incomplete actual canonical native movie runtime proof'}
+        $directMovie=Get-Content -Raw -LiteralPath (Join-Path $destination 'native-movie-direct358-physical-tests.json')|ConvertFrom-Json
+        if($directMovie.status -ne 'PASS' -or $directMovie.cases -ne 2 -or $directMovie.RunCount -ne 2 -or $directMovie.EofCount -ne 2 -or $directMovie.PublishedFrameCount -lt 4 -or $directMovie.renderedFrames -lt 4 -or $directMovie.activeUploadDelta -ne 0 -or $directMovie.activeGridDelta -ne 0 -or $directMovie.frameMaxMs -gt 16.67){throw 'Incomplete direct native Run/backend/callback/EOF proof'}
+        $modalMovie=Get-Content -Raw -LiteralPath (Join-Path $destination 'native-movie-modal359-physical-tests.json')|ConvertFrom-Json
+        if($modalMovie.status -ne 'PASS' -or $modalMovie.cases -ne 2 -or $modalMovie.RunCount -ne 2 -or $modalMovie.EofCount -ne 2 -or $modalMovie.modalCancellationCases -ne 2 -or $modalMovie.PublishedFrameCount -lt 2 -or $modalMovie.renderedFrames -lt 2 -or $modalMovie.activeUploadDelta -ne 0 -or $modalMovie.activeGridDelta -ne 0 -or $modalMovie.frameMaxMs -gt 16.67){throw 'Incomplete native modal cancellation/backend/EOF proof'}
+        $modalState=Get-Content -Raw -LiteralPath (Join-Path $destination 'native-modal-movie-pass359-tests.json')|ConvertFrom-Json
+        if($modalState.status -ne 'PASS' -or $modalState.checks -ne 41){throw 'Incomplete native modal input/bank state proof'}
+        $modalClock=Get-Content -Raw -LiteralPath (Join-Path $destination 'native-modal-clock360-tests.json')|ConvertFrom-Json
+        $soundQuery=Get-Content -Raw -LiteralPath (Join-Path $destination 'native-sound-playing363-tests.json')|ConvertFrom-Json
+        if($soundQuery.status -ne 'PASS' -or $soundQuery.checks -ne 1218){throw 'Incomplete native Sound shared-owner/query/replay proof'}
+        $forcedBgm=Get-Content -Raw -LiteralPath (Join-Path $destination 'native-bgm-forced364-tests.json')|ConvertFrom-Json
+        if($forcedBgm.status -ne 'PASS' -or $forcedBgm.checks -ne 79){throw 'Incomplete native B9 force/reuse/operand-order proof'}
+        $pcmOwner=Get-Content -LiteralPath (Join-Path $destination 'native-pcm-owner365-tests.json') -Raw|ConvertFrom-Json
+        if($pcmOwner.status -ne 'PASS' -or $pcmOwner.checks -ne 44){throw 'Incomplete native PCM owner/selection/order proof'}
+        $musicIndex=Get-Content -LiteralPath (Join-Path $destination 'native-music-index366-tests.json') -Raw|ConvertFrom-Json
+        if($musicIndex.status -ne 'PASS' -or $musicIndex.checks -ne 28){throw 'Incomplete native authored music vector proof'}
+        if($modalClock.status -ne 'PASS' -or $modalClock.checks -ne 12){throw 'Incomplete typed native modal Sleep0/journal/replay proof'}
         $movieVm=Get-Content -Raw -LiteralPath (Join-Path $destination 'native-movie-vm-physical-tests.json')|ConvertFrom-Json
         if($movieVm.status -ne 'PASS' -or $movieVm.checks -lt 92416 -or $movieVm.sourceDestructors -ne 1){throw 'Incomplete actual canonical movie/source VM owner proof'}
         $movieRecreate=Get-Content -Raw -LiteralPath (Join-Path $destination 'native-movie-recreate-physical-tests.json')|ConvertFrom-Json

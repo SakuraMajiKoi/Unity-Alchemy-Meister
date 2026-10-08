@@ -15,12 +15,12 @@ internal sealed class Sys4PreparedNativeDirectTextState
     internal int Native3147C {get;set;}
     internal int Format {get;}
     internal Sys4PreparedNativeDirectTextState(Sys4Vm vm,Sys4NativeSurfaceGeometryRegistry sources,
-        Sys4PreparedNativeDirectGlyph[] packets,byte[] currentReference,int native35598,int native3147C)
+        Sys4PreparedNativeDirectGlyph[] packets,byte[] currentReference,int native35598,int native3147C,int? emptyFormat=null)
     {
-        if(!sources.SourceSetupAllowed||packets==null||packets.Length==0||packets[0]==null||currentReference==null||currentReference.Length!=20)
+        if(!sources.SourceSetupAllowed||packets==null||(packets.Length==0?emptyFormat is not (1 or 5 or 6):packets[0]==null)||currentReference==null||currentReference.Length!=20)
             throw new ArgumentException("Explicit inactive direct font pool/source/reference owner required.");
         this.vm=vm;this.sources=sources;this.packets=(Sys4PreparedNativeDirectGlyph[])packets.Clone();reference=(byte[])currentReference.Clone();
-        Format=packets[0].Glyph.Format;
+        Format=packets.Length==0?emptyFormat!.Value:packets[0].Glyph.Format;
         foreach(var packet in packets)if(packet==null||packet.Glyph.Format!=Format)
             throw new NotSupportedException("Native mixed-format cache/reset ownership remains required.");
         Native35598=native35598;Native3147C=native3147C;

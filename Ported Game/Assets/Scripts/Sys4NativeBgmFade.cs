@@ -21,6 +21,7 @@ internal sealed class Sys4NativeBgmFade
     internal int Step {get;private set;}
     internal int DesiredTrack {get;set;}
     internal int LoopMode {get;set;}
+    internal int Control410 {get;private set;} //00469C00 initializes this field to0.
     internal int LastAppliedPhysicalVolume {get;private set;}
     internal Sys4NativeBgmFade(ISys4NativeBgmFadeBackend backend)
     {this.backend=backend??throw new System.ArgumentNullException(nameof(backend));}
@@ -30,14 +31,20 @@ internal sealed class Sys4NativeBgmFade
     internal void Play(int soundId,int loopMode)
     {
         if(soundId!=0&&soundId==DesiredTrack&&loopMode==LoopMode)return;
+        ForcePlay(soundId,loopMode);
+    }
+    //0046A1F0, used by B9: no same-track reuse check. Fade progress418 and
+    //step41C are preserved; only source/target factors420/424 and410 reset.
+    internal void ForcePlay(int soundId,int loopMode)
+    {
         LoopMode=loopMode;
         if(soundId!=0)DesiredTrack=soundId;
         else if(DesiredTrack==0){Stop();return;}
-        SourceFactor=TargetFactor=10000;
+        SourceFactor=TargetFactor=10000;Control410=0;
         backend.Start(DesiredTrack,LoopMode);
     }
     internal void Stop()
-    {DesiredTrack=0;backend.Stop();}
+    {DesiredTrack=0;Control410=0;backend.Stop();} //00469DC0 clears40C and410 before backend stop.
     internal void ApplyPhysicalVolume(int volume)
     {LastAppliedPhysicalVolume=volume;backend.ApplyPhysicalVolume(volume);}
     private void StartAtZero()

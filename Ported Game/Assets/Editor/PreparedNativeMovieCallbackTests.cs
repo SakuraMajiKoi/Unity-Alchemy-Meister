@@ -164,15 +164,23 @@ internal static class PreparedNativeMovieCallbackTests
                         throw new InvalidOperationException("Native callback warm publication failed");
                 }
                 for (var n = 0; n < 100; n++) Warm();
+                var slowIndex=-1;var slowPublicationMs=0.0;var slowRenderMs=0.0;var slowTotalMs=0.0;
                 var allocated = GC.GetAllocatedBytesForCurrentThread();
                 for (var n = 0; n < timings.Length; n++)
                 {
-                    var began = Stopwatch.GetTimestamp(); Warm();
-                    timings[n] = (Stopwatch.GetTimestamp() - began) * 1000.0 / Stopwatch.Frequency;
+                    var began=Stopwatch.GetTimestamp();if(!picture.PublishRgb24(key,sample))throw new InvalidOperationException("Native callback warm publication failed");
+                    var publicationDone=Stopwatch.GetTimestamp();if(!render())throw new InvalidOperationException("Native callback warm publication failed");var done=Stopwatch.GetTimestamp();
+                    timings[n]=(done-began)*1000.0/Stopwatch.Frequency;
+                    if(timings[n]>slowTotalMs){slowIndex=n;slowTotalMs=timings[n];slowPublicationMs=(publicationDone-began)*1000.0/Stopwatch.Frequency;slowRenderMs=(done-publicationDone)*1000.0/Stopwatch.Frequency;}
                 }
                 allocation += GC.GetAllocatedBytesForCurrentThread() - allocated;
                 Array.Sort(timings);
                 worstFrame = Math.Max(worstFrame, timings[4095]); worstP95 = Math.Max(worstP95, timings[3891]);
+                if(allocation!=0||raster.SourcePreparationCount!=uploads||host.PreparedPayloadCount!=grids||timings[4095]>16.67)
+                {
+                    File.WriteAllText(Path.Combine(output,"native-movie-callback-warm-phases363.json"),"{\"status\":\"FAIL\",\"slowSample\":"+slowIndex+",\"publicationMs\":"+slowPublicationMs.ToString("R",CultureInfo.InvariantCulture)+",\"renderMs\":"+slowRenderMs.ToString("R",CultureInfo.InvariantCulture)+",\"totalMs\":"+slowTotalMs.ToString("R",CultureInfo.InvariantCulture)+",\"scope\":\"Isolated unpaced warmed callback publication/render; strict16.67 unchanged, no gameplay or stall-cause conclusion.\"}");
+                    File.WriteAllText(Path.Combine(output,"native-movie-callback-warm-failure.json"),"{\"status\":\"FAIL\",\"samples\":4096,\"allocationBytes\":"+allocation+",\"activeUploadDelta\":"+(raster.SourcePreparationCount-uploads)+",\"activeGridDelta\":"+(host.PreparedPayloadCount-grids)+",\"frameP95Ms\":"+timings[3891].ToString("R",System.Globalization.CultureInfo.InvariantCulture)+",\"frameMaxMs\":"+timings[4095].ToString("R",System.Globalization.CultureInfo.InvariantCulture)+",\"overBudgetSamples\":"+Array.FindAll(timings,t=>t>16.67).Length+"}");
+                }
                 Check(allocation == 0 && raster.SourcePreparationCount == uploads &&
                     host.PreparedPayloadCount == grids && timings[4095] <= 16.67, "real callback warmed publication/render has no allocation/preparation/stall");
             }

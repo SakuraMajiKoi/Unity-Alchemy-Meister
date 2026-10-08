@@ -5,7 +5,7 @@ namespace Kamidori.Scripting
 {
 // Separate captured levels and native queued edges. Platform sampling and
 // configuration import remain outside this pure owner; no OS input calls.
-internal sealed class Sys4NativeDeviceInput : ISys4NativeDeviceInputHost
+internal sealed partial class Sys4NativeDeviceInput : ISys4NativeDeviceInputHost,ISys4NativeDeviceBindingHost
 {
     private readonly int[] mouseBindings=new int[32];
     private readonly int[] keyboardBindings=new int[256];

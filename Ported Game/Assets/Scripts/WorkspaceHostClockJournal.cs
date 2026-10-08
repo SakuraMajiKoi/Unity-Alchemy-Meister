@@ -12,7 +12,7 @@ internal sealed class WorkspaceHostClockJournal
 {
     internal enum Purpose : byte { Manager, SleepOrigin, SystemClock, ClockSample, InputTimer, ShortSleep, CompletionTail, WaitCompletion, Rebase, ShortSleepCompletion, HeldInput, ConsumeInput, FlaggedInput, EdgeInput,
         BgmReadBase, BgmSetBaseAndPhysical, BgmStoreBase, BgmApplyPhysical, BgmStart, BgmStartLoop, BgmPlaying, BgmStop, VoiceEnded,
-        RawMouseHeld, SuppressMouseEvent }
+        RawMouseHeld, SuppressMouseEvent, ModalSleep, SoundQueryChannel, SoundQueryResult }
     private readonly struct Observation
     {
         internal readonly int Input;
@@ -48,17 +48,37 @@ internal sealed class WorkspaceHostClockJournal
         internal bool IsReplay=>sample==null;
         internal uint NativeSample=>lastHost;
         internal ISys4RecordedHostClock Bind(Func<int> inputIndex)=>new BoundClock(this,inputIndex);
-        internal ISys4NativeInputHost BindInput(Func<int> inputIndex,ISys4NativeInputHost? live=null)
+        internal ISys4NativeInputHost BindInput(Func<int> inputIndex,ISys4NativeInputHost? live=null,ISys4NativeDeviceBindingHost? replayBindings=null)
         {
             if(inputIndex==null)throw new ArgumentNullException(nameof(inputIndex));
             if(!IsReplay&&live==null)throw new ArgumentNullException(nameof(live));
-            return new BoundInput(this,inputIndex,live);
+            if(!IsReplay&&replayBindings!=null&&!ReferenceEquals(replayBindings,live))throw new InvalidOperationException("Recorded input bindings require same live device owner");
+            return new BoundInput(this,inputIndex,live,IsReplay?replayBindings:live as ISys4NativeDeviceBindingHost);
         }
         internal ISys4NativeBgmFadeBackend BindBgm(Func<int> inputIndex,ISys4NativeBgmFadeBackend? live=null)
         {
             if(inputIndex==null)throw new ArgumentNullException(nameof(inputIndex));
             if(!IsReplay&&live==null)throw new ArgumentNullException(nameof(live));
             return new BoundBgm(this,inputIndex,live);
+        }
+        internal ISys4NativeSoundPlayingQuery BindSoundPlaying(Func<int> inputIndex,ISys4NativeSoundPlayingQuery? live=null)
+        {
+            if(inputIndex==null||!IsReplay&&live==null)throw new ArgumentNullException();
+            return new BoundSoundPlaying(this,inputIndex,live);
+        }
+        private sealed class BoundSoundPlaying : ISys4RecordedNativeSoundPlayingQuery
+        {
+            private readonly Clock clock;private readonly Func<int> input;
+            private readonly ISys4NativeSoundPlayingQuery? live;
+            internal BoundSoundPlaying(Clock clock,Func<int> input,ISys4NativeSoundPlayingQuery? live)
+            {this.clock=clock;this.input=input;this.live=live;}
+            public int Query(int channel)
+            {
+                var index=input();clock.PrepareAudio(index,2);
+                clock.Next(index,Purpose.SoundQueryChannel,unchecked((uint)channel));
+                return unchecked((int)clock.Next(index,Purpose.SoundQueryResult,
+                    clock.IsReplay?null:unchecked((uint)live!.Query(channel))).Value);
+            }
         }
         internal bool VoiceEnded(int input,Func<bool>? live=null)
         {
@@ -121,12 +141,16 @@ internal sealed class WorkspaceHostClockJournal
             if(!IsReplay&&journal.observations.Count>MaximumObservations-count)
                 throw new InvalidOperationException("Host-clock observation limit exceeded.");
         }
-        private sealed class BoundInput : ISys4NativeDeviceInputHost
+        private sealed class BoundInput : ISys4NativeDeviceInputHost,ISys4NativeDeviceBindingHost
         {
             private readonly Clock clock;private readonly Func<int> inputIndex;
             private readonly ISys4NativeInputHost? live;
-            internal BoundInput(Clock clock,Func<int> inputIndex,ISys4NativeInputHost? live)
-            {this.clock=clock;this.inputIndex=inputIndex;this.live=live;}
+            private readonly ISys4NativeDeviceBindingHost? bindings;
+            internal BoundInput(Clock clock,Func<int> inputIndex,ISys4NativeInputHost? live,ISys4NativeDeviceBindingHost? bindings)
+            {this.clock=clock;this.inputIndex=inputIndex;this.live=live;this.bindings=bindings;}
+            public bool BindingsAvailable=>bindings?.BindingsAvailable==true;
+            public bool TryBindScanCode(int action,int scan,out string? error){error=null;return bindings!=null&&bindings.TryBindScanCode(action,scan,out error);}
+            public bool TryBindMouse(int action,int index,out string? error){error=null;return bindings!=null&&bindings.TryBindMouse(action,index,out error);}
             public uint ReadHeldActionMask()=>clock.Input(inputIndex(),Purpose.HeldInput,live);
             public void ConsumeEdges()=>clock.Input(inputIndex(),Purpose.ConsumeInput,live);
             public uint ReadFlaggedActionMask()=>clock.Input(inputIndex(),Purpose.FlaggedInput,live);
@@ -187,10 +211,11 @@ internal sealed class WorkspaceHostClockJournal
         }
         internal void Sleep(int input,Purpose purpose,int milliseconds)
         {
-            if(purpose is not (Purpose.ShortSleep or Purpose.CompletionTail))
+            if(purpose is not (Purpose.ShortSleep or Purpose.CompletionTail or Purpose.ModalSleep))
                 throw new ArgumentException("Clock samples are not sleep requests.",nameof(purpose));
             if(purpose==Purpose.ShortSleep&&(milliseconds<0||milliseconds>=10)||
-                purpose==Purpose.CompletionTail&&(milliseconds<1||milliseconds>4))
+                purpose==Purpose.CompletionTail&&(milliseconds<1||milliseconds>4)||
+                purpose==Purpose.ModalSleep&&milliseconds!=0)
                 throw new ArgumentOutOfRangeException(nameof(milliseconds),"Authored sleep kind/duration is unsupported.");
             if(input<lastInput)throw new InvalidDataException("Host-clock input order regressed.");
             ConsumeRebases(input);
@@ -276,14 +301,14 @@ internal sealed class WorkspaceHostClockJournal
     internal Clock Replay()=>new(this,null,null);
     private static void Validate(Observation observation,int previousInput,int inputCount)
     {
-        if(observation.Input<previousInput||observation.Input>inputCount||observation.Purpose>Purpose.SuppressMouseEvent||
+        if(observation.Input<previousInput||observation.Input>inputCount||observation.Purpose>Purpose.SoundQueryResult||
             observation.Repetitions==0||observation.Purpose!=Purpose.FlaggedInput&&observation.Repetitions!=1||
             observation.Purpose==Purpose.ConsumeInput&&observation.Value!=0||
             observation.Purpose==Purpose.ShortSleepCompletion&&observation.Value>1||
             observation.Purpose is Purpose.BgmPlaying or Purpose.VoiceEnded&&observation.Value>1||
             observation.Purpose==Purpose.BgmStop&&observation.Value!=0||
             observation.Purpose==Purpose.RawMouseHeld&&observation.Value>3||
-            observation.Purpose==Purpose.SuppressMouseEvent&&observation.Value!=0||
+            observation.Purpose is Purpose.SuppressMouseEvent or Purpose.ModalSleep&&observation.Value!=0||
             observation.Purpose==Purpose.ShortSleep&&observation.Value>=10||
             observation.Purpose==Purpose.CompletionTail&&(observation.Value<1||observation.Value>4))
             throw new InvalidDataException("Host-clock observation is invalid.");
@@ -302,6 +327,15 @@ internal sealed class WorkspaceHostClockJournal
             }
             else if(item.Purpose==Purpose.BgmStartLoop)
                 throw new InvalidDataException("BGM start loop observation has no start.");
+            else if(item.Purpose==Purpose.SoundQueryChannel)
+            {
+                if(index+1>=observations.Count||observations[index+1].Purpose!=Purpose.SoundQueryResult||
+                    observations[index+1].Input!=item.Input)
+                    throw new InvalidDataException("Sound channel result observation is missing.");
+                index++;
+            }
+            else if(item.Purpose==Purpose.SoundQueryResult)
+                throw new InvalidDataException("Sound channel result observation has no channel.");
         }
     }
     internal void Write(BinaryWriter writer,int inputCount)
