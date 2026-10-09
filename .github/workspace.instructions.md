@@ -1,6 +1,6 @@
 # Kamidori Alchemy Meister — permanent workspace instructions
 
-Reload this file at the start of every session. Keep it focused on permanent policy and acceptance gates.
+Reload this file at session start, after compaction, and when instructed to continue; then recover pending work from retained context and current documentation. Do not anticipate usage exhaustion or generate a separate session-handoff system. Keep this file focused on permanent policy and acceptance gates.
 Changing status belongs in [ProjectProgress](../Doc/ProjectProgress.md), its [metadata](../Doc/ProjectProgress.metadata.json), and [Plan](../Doc/Plan.md); do not append development journals here.
 Historical details and superseded claims remain in [the archived instructions](../Doc/History/WorkspaceInstructions-2026-10-08.md), existing documentation and test artifacts. Historical “current/latest” labels do not establish present acceptance.
 
@@ -75,6 +75,7 @@ Historical details and superseded claims remain in [the archived instructions](.
 - Match BIN SHA-256 to effective VFS before using offsets; ENG_Patched, ALF_ORIGINAL/DATA1 and APPEND can differ. Record identity/confidence in [ReadableBinReference](../Doc/ReadableBinReference.md).
 - OpenMaid names/layouts/revisions/semantics are hypotheses until independently verified for Kamidori. Historical `u004...` labels are not stable native addresses; never change the specification to fit them.
 - Start with inventory and evidence: source/hash/offsets, expected versus actual, confidence, assumptions, unknowns and reproduction command in `Doc/`. Validate at least two samples where practical.
+- Load by question, not directory: start with these instructions/current progress and the relevant plan boundary, then retrieve only the dependency's source/evidence. Do not replay whole graphics/font/audio journals for an unrelated contract; expand retrieval when a dependency or conflicting evidence requires it.
 - Use copies/in-memory readers for parsing, unpacking and fuzzing; never test writers against originals. Recover the needed native contracts with Ghidra first; IDA/Hex-Rays are optional.
 - Batch related handler families: call-site inventory → neighboring native evidence → proven contracts → synthetic family tests → authentic startup to its next honest stop.
 - Maintain the exhaustive opcode ledger and audit provisional handlers/constants every batch; a frontier list or static instruction count is not semantic coverage or a manual milestone count.
@@ -93,7 +94,9 @@ Historical details and superseded claims remain in [the archived instructions](.
 - Reproduce reported UI/timing/input mismatches first with the same state/input in an in-player driver and retain frames/logs. Use manual evidence where faithful injection is impossible.
 - Manual check **optional** only when logic and all visible/input contracts already have stable automated proofs; supply a short novice-readable current-build smoke test. Optional checks never pause autonomous work absent a new mismatch.
 - Record proof levels/reasons in the plan: data/logic → initial runtime state → required manual entry confirmation → interaction batches with focused runtime checks.
-- Run focused checks before full suites. The same unchanged failure may run at most twice; further runs require code/test change or decisive log/state inspection. Never repeat a route hoping focus/timing changes.
+- Tier 1: affected contract/state/edge-case proof for relevant changes. Tier 2: subsystem integration when dependencies cross boundaries; name both sides and affected downstream owners. Tier 3: full applicable regression at integration milestones, substantial shared-owner changes, before a corrected build/final acceptance, or whenever dependencies/coverage are uncertain. Relevant native/Unity/performance/user gates remain mandatory; fewer tests prove only their recorded scope.
+- Record selection rationale/changed contracts, dependency evidence, exact source/build and uncovered checks. An unchanged verified dependency may be reused by pinned identity/scope, never by unrelated pass. Recheck source/test/toolchain/profile changes. Session boundaries alone do not demand full suites; milestones and evidence do. Use the advisory [hygiene toolkit](../Doc/WorkflowHygiene.md), which never runs tests or grants acceptance.
+- The same unchanged failure may run at most twice; further runs require code/test change or decisive log/state inspection. Check the [failure registry](../Doc/WorkflowFailures.json) first; retain original/reproduction evidence, classify occurrence/family/regression separately, and record proven cause only with evidence. Similar symptoms or later passes do not establish common cause, harmlessness or resolution.
 - Scope every result by source/build identity, capability/profile, workload and provenance. Static extraction, synthetic clocks, cold prepared producers, replayed buffers and isolated GPU passes do not establish live native behavior/integration/acceptance.
 - Retain failures, invalidated/stale runs and corrected oracle assumptions. A later unrelated pass cannot hide a regression or establish its cause.
 - Save/load must verify reconstructed outcome before replacing the active session; host/title save/load clicks must not leak into VM confirmation. Preserve legacy readers/fixtures and reject incomplete native-policy adoption before output writes.
@@ -107,6 +110,7 @@ Historical details and superseded claims remain in [the archived instructions](.
 - Supply focused task/scope, applicable rules, pinned evidence identities/paths, expected output and forbidden edits rather than accumulated primary context. Subagents obey all workspace gates/restrictions.
 - Avoid parallel edits to shared runtime ownership/architecture unless explicitly coordinated safely.
 - Findings must include native evidence references, assumptions, unresolved behavior, changes if any and verification results.
+- Every task names a bounded question, completion criterion, read/write ownership and forbidden actions; investigation is read-only unless edits are delegated explicitly. Outcome is verified finding, falsified hypothesis or documented unknown, with counterexamples/conflicting evidence and method/independence limits. Prefer a different validation method where practical; review risky call-order/arithmetic/lifetime/FPU assumptions rather than require generic line-by-line review. The primary may reject incomplete/speculative findings without repairing every proposal.
 - The primary agent owns integration, architectural consistency, regressions and final acceptance. Subagent agreement never replaces independent native verification.
 - Recheck explicit model selection each session. If unsupported, document the limitation; never silently substitute another model or invent support.
 
@@ -121,6 +125,7 @@ Historical details and superseded claims remain in [the archived instructions](.
 - Preserve compact content-addressed snapshots/deltas in [progress history](../Doc/ProjectProgress.history.jsonl); identical evidence adds no snapshot. Keep output inexpensive and readable; do not duplicate the report here.
 - Update mappings only with reviewed supporting evidence; missing/changed pins invalidate affected claims until reviewed. Keep unrelated proof stages distinct.
 - Refresh reporting after evidence changes and follow its documented checks; do not run simultaneous report writers. Reporting does not execute native/runtime tests or close C3.
+- Record lightweight session metrics at useful completed boundaries: measured working/automation/coordination cost, actual allowance consumption when available, pinned newly verified scoped results, reviewed production integrations, failures and subagent use; unavailable values stay null with provenance. No log-line counts, estimated tokens/cost savings or pass-to-integration inference. See [WorkflowHygiene](../Doc/WorkflowHygiene.md); avoid per-call ceremonies and remove mechanisms whose measured overhead exceeds demonstrated benefit.
 
 ## Current milestone policy and authoritative document links
 

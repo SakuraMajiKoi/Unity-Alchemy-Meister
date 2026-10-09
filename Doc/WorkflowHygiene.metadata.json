@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "contracts": {
+    "reporting-tools": {
+      "files": [
+        "Tools/Automation/Update-ProjectProgress.py",
+        "Tools/Automation/Test-ProjectProgress.py",
+        "Doc/ProjectProgress.metadata.json"
+      ],
+      "depends_on": [],
+      "reviewed": true,
+      "shared_owner": false,
+      "evidence": {
+        "path": "Doc/WorkflowHygiene.md",
+        "sha256": "6841dcbb273eaa23105e99ffc3caa83dfbecbb78bff379eac758ead19ecf534c"
+      },
+      "focused": [
+        "progress-contracts"
+      ],
+      "integration": [
+        "hygiene-contracts"
+      ]
+    },
+    "hygiene-tools": {
+      "files": [
+        "Tools/Automation/Workflow-Hygiene.py",
+        "Tools/Automation/Test-WorkflowHygiene.py",
+        "Doc/WorkflowHygiene.metadata.json",
+        "Doc/WorkflowHygiene.md",
+        "Doc/WorkflowFailures.json"
+      ],
+      "depends_on": [
+        "reporting-tools"
+      ],
+      "reviewed": true,
+      "shared_owner": false,
+      "evidence": {
+        "path": "Doc/WorkflowHygiene.md",
+        "sha256": "6841dcbb273eaa23105e99ffc3caa83dfbecbb78bff379eac758ead19ecf534c"
+      },
+      "focused": [
+        "hygiene-contracts"
+      ],
+      "integration": [
+        "progress-contracts"
+      ]
+    }
+  },
+  "checks": {
+    "hygiene-contracts": {
+      "argv": [
+        "python",
+        "Tools/Automation/Test-WorkflowHygiene.py"
+      ],
+      "scope": "Isolated advisor/registry/metrics contracts; no runtime tests"
+    },
+    "progress-contracts": {
+      "argv": [
+        "python",
+        "Tools/Automation/Test-ProjectProgress.py"
+      ],
+      "scope": "Existing deterministic progress contracts; no runtime tests"
+    },
+    "broad-managed-frame": {
+      "argv": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "Tools/Automation/Test-PreparedType0QueueHost.ps1",
+        "-FrameQueue",
+        "-ArtifactDirectory",
+        "<fresh-workspace-artifact-directory>"
+      ],
+      "scope": "Existing broad managed frame/owner entry point; inspect current dependencies/parameters"
+    },
+    "broad-unity-frame": {
+      "argv": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "Tools/Automation/Test-UnityPreparedType0Queue.ps1",
+        "-FrameQueue",
+        "-ArtifactDirectory",
+        "<fresh-workspace-artifact-directory>"
+      ],
+      "scope": "Existing broad Unity owner/render entry point; exact project editor and current oracle prerequisites"
+    },
+    "broad-managed-raster": {
+      "argv": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "Tools/Automation/Test-PreparedRecordRaster.ps1",
+        "-ArtifactDirectory",
+        "<fresh-workspace-artifact-directory>"
+      ],
+      "scope": "Existing native/managed raster entry point; prerequisites/profile still required"
+    }
+  },
+  "full_regression": [
+    "progress-contracts",
+    "hygiene-contracts",
+    "broad-managed-frame",
+    "broad-unity-frame",
+    "broad-managed-raster"
+  ],
+  "acceptance_requirements": [
+    "Review full applicable native oracle/GPU/state/RNG/save/replay/runtime dependencies in current milestone plan; this catalog is not exhaustive.",
+    "Actual corrected-player workload/pixel/input/audio/timing/cleanup/16.67ms gates and mandatory native/user comparison remain; choose current exact scripts/build and fresh artifacts.",
+    "Unknown runtime contracts cannot be downgraded by an isolated pass or this advisor."
+  ]
+}

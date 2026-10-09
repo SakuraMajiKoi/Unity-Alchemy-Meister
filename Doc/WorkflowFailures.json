@@ -1,0 +1,2346 @@
+{
+  "entries": {
+    "023f84e59b4052f6f737115f": {
+      "build": null,
+      "candidate_family": "5eb38d4008d7f373c38579b5",
+      "cause": null,
+      "classification": "generator schema error",
+      "normalized_signature": "missing directCalls in424 audit",
+      "occurrences": {
+        "a0cd969699984362b62409cc": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeTruncation425NumericBuild/result.json",
+            "sha256": "cfa29a509ca7b3a58754590e065b845dec4bce60ab0ac7c8ce737116264b6b7b"
+          },
+          "measurements": {},
+          "raw_signature": "KeyError: 'directCalls'",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native CRT header schema",
+      "test": "NativeTruncation425NumericBuild"
+    },
+    "031d3a873a1eebb078b968a8": {
+      "build": null,
+      "candidate_family": "5041e3ee8325372e5692a014",
+      "cause": null,
+      "classification": "oracle-error",
+      "normalized_signature": "canonical marker store548E3B via EAX computed by LEA548E32 omitted from memory whitelist",
+      "occurrences": {
+        "6c9a914b59f7cc62e064da11": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeBookSetup431MarkerRejected/result.json",
+            "sha256": "34f2d1b729b677629cb9f0c13f0bdedf0af34dd0fc78e2da84c438eef2230421"
+          },
+          "measurements": {},
+          "raw_signature": "AssertionError canonical non-EBP memory whitelist line76; no execution",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-book-static-audit",
+      "test": "Audit-NativeBookSetup431"
+    },
+    "041e651047d51d117e781e5f": {
+      "build": null,
+      "candidate_family": "82be4ceb57b5117fc3cb3ee5",
+      "cause": null,
+      "classification": "performance-budget observation",
+      "normalized_signature": "{\"rendered\":2048,\"rows\":2048,\"samples\":16384,\"status\":\"FAIL\"}",
+      "occurrences": {
+        "db9d3bf9016280eff2e63b36": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSound372Full/repeat-0/native-direct-text-budget-failure322.json",
+            "sha256": "f03101e0498e980d76fcea871a4605bc41263a0aeee9ea12b63d19caf269be56"
+          },
+          "measurements": {
+            "frameMaxMs": 23.9432,
+            "frameP95Ms": 0.3974,
+            "rendered": 2048,
+            "rows": 2048,
+            "samples": 16384,
+            "status": "FAIL"
+          },
+          "raw_signature": "{\"frameMaxMs\":23.9432,\"frameP95Ms\":0.3974,\"rendered\":2048,\"rows\":2048,\"samples\":16384,\"status\":\"FAIL\"}",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/ManagedOgg384Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec378Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec379Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec381Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCrtContext394Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdct391Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOgg377Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOgg380Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOverlap386ClarifiedAcceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeTrig393Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindow389Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindowCoefficients396Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-text",
+      "test": "native-direct-text-budget-failure322.json"
+    },
+    "078686e454a9677056bed196": {
+      "build": null,
+      "candidate_family": "c2e76eb9b53869eba2aa8a5a",
+      "cause": null,
+      "classification": "static source whitespace assertion",
+      "normalized_signature": "block_init exactsubstring omits native-public preserved blankline",
+      "occurrences": {
+        "305991aaa9d174a98e44a894": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeCodecInit429WhitespaceRejected/result.json",
+            "sha256": "7bd28080ef811a751d10f7701bedecfcbf6ddb21a0fd4e0dedfb3598bd7aed3a"
+          },
+          "measurements": {},
+          "raw_signature": "AssertionError public vorbis_block_init substring line276",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "public constructor source contract selection",
+      "test": "NativeCodecInit429Audit"
+    },
+    "0b1d006a62216ec88937cb13": {
+      "build": null,
+      "candidate_family": "4742388fe3dda4dcedc80e3b",
+      "cause": null,
+      "classification": "static auditor omission before native execution",
+      "normalized_signature": "FAIL_STATIC_OPERAND_CLASSIFICATION:005512BF",
+      "occurrences": {
+        "2de2070cf26dbbd6308d885b": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeStrided410StaticRejected/result.json",
+            "sha256": "fcdf31d14bed6f42565389c9909cd939a1e587e7c77f574550d0c819fcb80ade"
+          },
+          "measurements": {},
+          "raw_signature": "Auditor omitted ECX+EAX stack entry-array write. Native stores packed index in first owned alloca using second-array pointer plus saved difference.",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "isolated codec static auditor",
+      "test": "Audit-NativeStrided410.py"
+    },
+    "0d15cf52adf1d3a80630ee4f": {
+      "build": null,
+      "candidate_family": "ab822212405968c8cdca924c",
+      "cause": null,
+      "classification": "performance-budget observation",
+      "normalized_signature": "{\"samples\":4096,\"status\":\"FAIL\"}",
+      "occurrences": {
+        "9daaf950298f7c501b4bfe3d": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeModal360Full/repeat-1/native-movie-callback-warm-failure.json",
+            "sha256": "3c56a76b2ae319b4b9a5f916f6a78b629b022ebcdddf56eb13f14ff1c178fca7"
+          },
+          "measurements": {
+            "frameMaxMs": 16.7757,
+            "frameP95Ms": 0.291,
+            "samples": 4096,
+            "status": "FAIL"
+          },
+          "raw_signature": "{\"frameMaxMs\":16.7757,\"frameP95Ms\":0.291,\"samples\":4096,\"status\":\"FAIL\"}",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeModal360Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-movie",
+      "test": "native-movie-callback-warm-failure.json"
+    },
+    "0ed0aef093f0b8575b1c1ca4": {
+      "build": null,
+      "candidate_family": "faae5c7be803a53c89d7c8e4",
+      "cause": null,
+      "classification": "compiler type failure before execution",
+      "normalized_signature": "void pointer arithmetic in arena payload snapshot",
+      "occurrences": {
+        "ea9616091809d517c793b639": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSynthesis421Build/result.json",
+            "sha256": "022720ba54537fda5f63a58b58fa79483d034563a8ff104b2a681d5fcead4bb1"
+          },
+          "measurements": {},
+          "raw_signature": "C2036/C2665 at codec_synthesis_oracle.cpp:46",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "isolated synthesis oracle compilation",
+      "test": "Build-NativeSynthesis421.ps1"
+    },
+    "1036e0e56f5b918b4033c685": {
+      "build": null,
+      "candidate_family": "caef0fe944d34dd0a11c779f",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:aa4c0740e03e959026afa3c66ed9825ec983c40a4e54416b89ab6a5faec5642a",
+      "occurrences": {
+        "4f2b22c617bcc3b6a3c34e86": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeOpening361First/repeat-0/native-opening361-frame-budget.json",
+            "sha256": "aa4c0740e03e959026afa3c66ed9825ec983c40a4e54416b89ab6a5faec5642a"
+          },
+          "measurements": {
+            "frameMaxMs": 10.1028,
+            "status": "PASS"
+          },
+          "raw_signature": "{\"frameMaxMs\":10.1028,\"status\":\"PASS\"}",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeOpening361Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "native-opening361-frame-budget.json"
+    },
+    "13aaf5b75d138a61983bf29f": {
+      "build": null,
+      "candidate_family": "3e6d1a0ce726603fc342e458",
+      "cause": null,
+      "classification": "oracle-error",
+      "normalized_signature": "Capstone JB versus Ghidra JC at5498A7 alias missing",
+      "occurrences": {
+        "65e295ce7d449a06b4036bd7": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeDecodedBook435AliasRejected/result.json",
+            "sha256": "4f916fcf9f87dc145e28087892faa7c28510e516d31735b3f577c288fe65ba85"
+          },
+          "measurements": {},
+          "raw_signature": "AssertionError ('0x5498a7', 'JB', 'JC'); no native execution",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-book-static-audit",
+      "test": "Audit-NativeDecodedBook435"
+    },
+    "13f2c956d62e86c204829e0b": {
+      "build": null,
+      "candidate_family": "0336b340bc8c02cf88d8c5f0",
+      "cause": null,
+      "classification": "auditor container mismatch before execution",
+      "normalized_signature": "histogram initialized as list",
+      "occurrences": {
+        "e55d2d3a9b21d9379bb63e53": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativePcm422StaticRejected/result.json",
+            "sha256": "6d2a91561b5a9b352356de8003311ec1b77ddccbb79c4897cb0c5f55f1920149"
+          },
+          "measurements": {},
+          "raw_signature": "AttributeError at histogram.get line123",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native PCM static auditor",
+      "test": "Audit-NativePcm422.py"
+    },
+    "14bacf73e868310f2758a33c": {
+      "build": null,
+      "candidate_family": "59de6f2d5477d1447dfccfcc",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:b1061482d806c160bb329114b1ef9e5fa1c1e8f71357780aef0197e85661710e",
+      "occurrences": {
+        "3b04a81188af384da03274c0": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSound367Physical/x86/build.stderr.log",
+            "sha256": "b1061482d806c160bb329114b1ef9e5fa1c1e8f71357780aef0197e85661710e"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:b1061482d806c160bb329114b1ef9e5fa1c1e8f71357780aef0197e85661710e",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeSound367Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "build.stderr.log"
+    },
+    "17beb93d0e1346c02c2ca9f7": {
+      "build": null,
+      "candidate_family": "32e629776c8417e5a0953a39",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:010aa0c47b4657cce34b7f01f0cb896b52079386fecc4422f9aeee463098e19d",
+      "occurrences": {
+        "1a3abd029f5e924415c1069a": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeCodec381CandidateFixedAsm/x86/repeat-0.stderr.log",
+            "sha256": "010aa0c47b4657cce34b7f01f0cb896b52079386fecc4422f9aeee463098e19d"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:010aa0c47b4657cce34b7f01f0cb896b52079386fecc4422f9aeee463098e19d",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/ManagedOgg384Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec381Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCrtContext394Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdct391Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOverlap386ClarifiedAcceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeTrig393Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindow389Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindowCoefficients396Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "repeat-0.stderr.log"
+    },
+    "181a3e27e3f990f8df319c07": {
+      "build": null,
+      "candidate_family": "a89ec69fdcf2103f9f17898f",
+      "cause": null,
+      "classification": "static audit failure before execution",
+      "normalized_signature": "KeyError snapshot vs cookie pinned strided audit schema",
+      "occurrences": {
+        "acd2b480c59a60654c433704": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeResidue416StaticRejected/result.json",
+            "sha256": "4115609e3eddc8accf187e9578b7ce8ae5c1310a1bbdaf168d8984e4af1141a1"
+          },
+          "measurements": {},
+          "raw_signature": "cookie_audit['snapshot']: KeyError: 'snapshot'",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "isolated residue static evidence schema",
+      "test": "Audit-NativeResidue416.py"
+    },
+    "1952cb049f142c39cbc82aba": {
+      "build": null,
+      "candidate_family": "4cca0eda42ec4d20f5ea2a6f",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:3dbcb32b99982b88058a8e7726317c6e7b37702d100f3607e11c8c07e2f1dabf",
+      "occurrences": {
+        "fa7a22a129d6b372bd660743": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeMdctConstruction397StaticRejected/result.json",
+            "sha256": "3dbcb32b99982b88058a8e7726317c6e7b37702d100f3607e11c8c07e2f1dabf"
+          },
+          "measurements": {
+            "status": "FAIL_STATIC_INSTRUCTION_CLASSIFICATION"
+          },
+          "raw_signature": "{\"status\":\"FAIL_STATIC_INSTRUCTION_CLASSIFICATION\"}",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "result.json"
+    },
+    "1b90796394e1ba7a07c57047": {
+      "build": null,
+      "candidate_family": "a75970ef323476a0f00348a3",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:8a572fa91640438922ebfe1aa0bd2df7441511d2da5960ac3dd5ce9a47661d00",
+      "occurrences": {
+        "3cfe00204ffad59542aba998": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/native-title362-build.log",
+            "sha256": "8a572fa91640438922ebfe1aa0bd2df7441511d2da5960ac3dd5ce9a47661d00"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:8a572fa91640438922ebfe1aa0bd2df7441511d2da5960ac3dd5ce9a47661d00",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeTitle362Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "native-title362-build.log"
+    },
+    "1eacc58fb6e8cc696ab1b4a1": {
+      "build": null,
+      "candidate_family": "b2315ee3ebea5d44a7a78da7",
+      "cause": null,
+      "classification": "static audit operand metadata limitation",
+      "normalized_signature": "Capstone FSTP accessREAD mismatches native memorywrite semantics",
+      "occurrences": {
+        "312699fa84d5b2c7cb7a8574": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeCodecInit429FstpRejected/result.json",
+            "sha256": "55b7456438577fbc585b0fa2f0be8d6d90725bf3e10fa5de92d06d4bf2dde43a"
+          },
+          "measurements": {},
+          "raw_signature": "AssertionError ('0x5474e3', 'edi', None, 4, 1, 1)",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native constructor FSTP access classification",
+      "test": "NativeCodecInit429Audit"
+    },
+    "2039e9d04c7af66d4658d464": {
+      "build": null,
+      "candidate_family": "6318142190b475047f710a86",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:e8562c9eb6bdef0a78998d8cd63afa1bc91003921b9c3ec20d03accdd77b509b",
+      "occurrences": {
+        "926793ee0bf4549c6090122d": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSseTrig392PiRejected/result.json",
+            "sha256": "e8562c9eb6bdef0a78998d8cd63afa1bc91003921b9c3ec20d03accdd77b509b"
+          },
+          "measurements": {
+            "status": "FAIL_DOUBLE_PI_ASSUMPTION"
+          },
+          "raw_signature": "{\"status\":\"FAIL_DOUBLE_PI_ASSUMPTION\"}",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeCrtContext394Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeTrig393Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindowCoefficients396Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "result.json"
+    },
+    "20d8320d41c62639a9ebb7c3": {
+      "build": null,
+      "candidate_family": "f8d3dc96d24c20a555b1bfbc",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:e34b411445e14aa5d83fa74ccf5f81cc06c70a779483d2e834a3748d677aeab3",
+      "occurrences": {
+        "1b5bff533fdeafda00333cb1": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeModal360OpeningRecorded/stderr-0.log",
+            "sha256": "e34b411445e14aa5d83fa74ccf5f81cc06c70a779483d2e834a3748d677aeab3"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:e34b411445e14aa5d83fa74ccf5f81cc06c70a779483d2e834a3748d677aeab3",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeModal360Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "stderr-0.log"
+    },
+    "217372d66f5e2e1cbd005244": {
+      "build": null,
+      "candidate_family": "3012d0fb22655148ee7191e7",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:cfa76d9df9310218f550362316c111962b02da438288fd1ab92c1ea71e6c5b4e",
+      "occurrences": {
+        "78a3b42e4346a70cf31bac33": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeStartup351AuthoredQueries/stderr-0.log",
+            "sha256": "cfa76d9df9310218f550362316c111962b02da438288fd1ab92c1ea71e6c5b4e"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:cfa76d9df9310218f550362316c111962b02da438288fd1ab92c1ea71e6c5b4e",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeStartup351Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "stderr-0.log"
+    },
+    "280953d560b937b98307ecf5": {
+      "build": null,
+      "candidate_family": "385c242e11a75d8a73062c4d",
+      "cause": null,
+      "classification": "incomplete effective address whitelist",
+      "normalized_signature": "Missing channel-loop CMP read",
+      "occurrences": {
+        "25e1a860f48673cc5ed30ba1": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativePcm422WhitelistRejected/result.json",
+            "sha256": "eab8e69b2a1781dcaa96e2aa144919f1348d4b6fb3dab05246767b142d4f51f5"
+          },
+          "measurements": {},
+          "raw_signature": "AssertionError at5482BA unclassified memory reference",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native PCM static auditor",
+      "test": "Audit-NativePcm422.py"
+    },
+    "2fc3ea4576644df09e7dc1fd": {
+      "build": null,
+      "candidate_family": "ab822212405968c8cdca924c",
+      "cause": null,
+      "classification": "performance-budget observation",
+      "normalized_signature": "{\"samples\":4096,\"status\":\"FAIL\"}",
+      "occurrences": {
+        "85b516c7958fafd149a7f9bf": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSound363Full/repeat-0/native-movie-callback-warm-failure.json",
+            "sha256": "5091b2c52f084c2884b60d5d764cd69057593bb9d1e6cbe8feb6ad7dc47199b7"
+          },
+          "measurements": {
+            "frameMaxMs": 20.4168,
+            "frameP95Ms": 0.3445,
+            "samples": 4096,
+            "status": "FAIL"
+          },
+          "raw_signature": "{\"frameMaxMs\":20.4168,\"frameP95Ms\":0.3445,\"samples\":4096,\"status\":\"FAIL\"}",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/ManagedOgg384Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec378Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec379Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec381Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCrtContext394Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdct391Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOgg377Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOgg380Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOverlap386ClarifiedAcceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeSound367Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeTrig393Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindow389Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindowCoefficients396Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-movie",
+      "test": "native-movie-callback-warm-failure.json"
+    },
+    "357fc34be317e6db9fda6b92": {
+      "build": "DD7943147511D0007575C03DE031265B9896E298BA9E69D02612863395DF38A5",
+      "candidate_family": "4565c1c498b18e9793350502",
+      "cause": null,
+      "classification": "process launch error",
+      "normalized_signature": "The requested operation requires elevation.",
+      "occurrences": {
+        "589c489d70636b3bd753ceda": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSetupParse452Compared/start-failure.json",
+            "sha256": "20e9bb4d9e2eb694acfaed865637e87cb1141886ee354e1c419571e0d5f73758"
+          },
+          "measurements": {},
+          "raw_signature": "The requested operation requires elevation.",
+          "recorded_build": "DD7943147511D0007575C03DE031265B9896E298BA9E69D02612863395DF38A5",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "owned x86 launch",
+      "test": "Test-NativeSetupParse452"
+    },
+    "3bf82a9c7c4f6a566d7c43f8": {
+      "build": null,
+      "candidate_family": "71d4f8cb857f67351d948c91",
+      "cause": null,
+      "classification": "oracle-error",
+      "normalized_signature": "IMUL548F5C memory source read omitted from architectural classification",
+      "occurrences": {
+        "d864125b0e78dcc927f5e0ef": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeDecodedBook435MultiplyRejected/result.json",
+            "sha256": "0bd45b004ba7fb7abb17e1a87aed638931671329d105788a8b704f33b9dc05e7"
+          },
+          "measurements": {},
+          "raw_signature": "AssertionError ('0x548f5c','IMUL','edx,dword ptr[ebp+0xc]'); no native execution",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-book-static-audit",
+      "test": "Audit-NativeDecodedBook435"
+    },
+    "3fadd8f80b88aa5fc95bae6e": {
+      "build": null,
+      "candidate_family": "7386f4ee39f561edaac660cf",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:50db97259d0ae66773af1a527dfe647a78f74c867ae6e7c138b33d8e19d71800",
+      "occurrences": {
+        "81f0949aa4d09f589f785b60": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeModal360OpeningFirst/stderr-0.log",
+            "sha256": "50db97259d0ae66773af1a527dfe647a78f74c867ae6e7c138b33d8e19d71800"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:50db97259d0ae66773af1a527dfe647a78f74c867ae6e7c138b33d8e19d71800",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeModal360Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "stderr-0.log"
+    },
+    "47288f87530d7dc04f16562e": {
+      "build": null,
+      "candidate_family": "1043cfcf599e2fc23060fb13",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:a539f14bcce25b4a1c8d71e665a0153c3bbac25ba34994698c19212f91a21ccc",
+      "occurrences": {
+        "742ce9e94b26bf80fbbe82e8": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Build/review.json",
+            "sha256": "a539f14bcce25b4a1c8d71e665a0153c3bbac25ba34994698c19212f91a21ccc"
+          },
+          "measurements": {
+            "status": "BUILD_ONLY_REVIEW_REJECTED_NO_EXECUTION"
+          },
+          "raw_signature": "{\"status\":\"BUILD_ONLY_REVIEW_REJECTED_NO_EXECUTION\"}",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "review.json"
+    },
+    "49dee71047570c20279902ba": {
+      "build": null,
+      "candidate_family": "44be6f883b6015b5c63deba3",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:f3fd4c43e2bbf7baab4f3587e7887dd26eeefc7078a0675d5616b5fadb51bc43",
+      "occurrences": {
+        "144711557b2375b44264bc17": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeOverlap386IdentityGuardFailure/result.json",
+            "sha256": "f3fd4c43e2bbf7baab4f3587e7887dd26eeefc7078a0675d5616b5fadb51bc43"
+          },
+          "measurements": {
+            "status": "FAIL_HARNESS_TIMESTAMP_TYPE_COMPARISON"
+          },
+          "raw_signature": "{\"status\":\"FAIL_HARNESS_TIMESTAMP_TYPE_COMPARISON\"}",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeCrtContext394Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdct391Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOverlap386ClarifiedAcceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeTrig393Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindow389Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindowCoefficients396Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "result.json"
+    },
+    "4aacd6db98f0ce728852aa97": {
+      "build": null,
+      "candidate_family": "ac5ba50b80079fe3101454c1",
+      "cause": null,
+      "classification": "build failure before execution",
+      "normalized_signature": "C2589 C2059 std::min/max macro expansion",
+      "occurrences": {
+        "b8381dae0365c411cec395b6": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeArena413Build/result.json",
+            "sha256": "7bacfd1d6140f30992aca5fb9da6bda5ff02879f494e00780dcd858d0e891141"
+          },
+          "measurements": {},
+          "raw_signature": "C2589/C2059 at codec_arena_oracle.cpp lines11,14,16,66,67",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "isolated codec oracle compiler",
+      "test": "Build-NativeArena413.ps1"
+    },
+    "4c6ce3d202c6309cd38eae5e": {
+      "build": null,
+      "candidate_family": "0604ae6dc55f05c154553bee",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:13e0142f6f9f0c01ad54acb85da0cb9519fc344ee10d26ad7d5e5ac419df8ea7",
+      "occurrences": {
+        "e2906c33e4a289ccb4db3b4c": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/ManagedOgg384Signal/repeat-0.stderr.log",
+            "sha256": "13e0142f6f9f0c01ad54acb85da0cb9519fc344ee10d26ad7d5e5ac419df8ea7"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:13e0142f6f9f0c01ad54acb85da0cb9519fc344ee10d26ad7d5e5ac419df8ea7",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/ManagedOgg384Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCrtContext394Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdct391Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOverlap386ClarifiedAcceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeTrig393Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindow389Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindowCoefficients396Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "repeat-0.stderr.log"
+    },
+    "4ccfa36bdfe2167c7c1c47eb": {
+      "build": null,
+      "candidate_family": "77c1b0a6e6527d0346e11c38",
+      "cause": null,
+      "classification": "static-census-rejection",
+      "normalized_signature": "Expected15calls/20branches/87memory census disagrees after207instructions",
+      "occurrences": {
+        "edd02971bd52fd7e59e7b55c": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeResidueLook447CountRejected/result.json",
+            "sha256": "f267c0d468013f57e3d89bad2385ee76e0027a69acef55ffee48463177cd9497"
+          },
+          "measurements": {},
+          "raw_signature": "AssertionError at447audit count gate, no native execution",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-codec-residue-lookup",
+      "test": "NativeResidueLook447StaticAudit"
+    },
+    "4ce7a74589804079d50fea55": {
+      "build": null,
+      "candidate_family": "2590549d98014eb5b188afd4",
+      "cause": null,
+      "classification": "static auditor omission before execution",
+      "normalized_signature": "LEA address arithmetic rejected by data operand classifier",
+      "occurrences": {
+        "5f2c7830ea087488056c96d9": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeArena412StaticRejected/result.json",
+            "sha256": "5080dfe7903346f9ce135a32634d22bfad7cae302145975167f412e6d723d515"
+          },
+          "measurements": {},
+          "raw_signature": "00547505 LEA EBX+EDI",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "isolated codec static auditor",
+      "test": "Audit-NativeArena412.py"
+    },
+    "51b91e23b1abc0d3eac66bd9": {
+      "build": null,
+      "candidate_family": "c241075404bcc782b34936e0",
+      "cause": null,
+      "classification": "performance-budget observation",
+      "normalized_signature": "{\"status\":\"FAIL\"}",
+      "occurrences": {
+        "f4dda8d5dc9c930c73aee04e": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeTitle362Version/repeat-0/native-opening360-frame-budget.json",
+            "sha256": "d4daadf9195c0fc2e72579e2511508e54ee4ec94939f8de8f133b37e0b08aecc"
+          },
+          "measurements": {
+            "frameMaxMs": 28.4861,
+            "status": "FAIL"
+          },
+          "raw_signature": "{\"frameMaxMs\":28.4861,\"status\":\"FAIL\"}",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeTitle362Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "native-opening360-frame-budget.json"
+    },
+    "52b4ff006608427eac1ce16e": {
+      "build": null,
+      "candidate_family": "59abdbd077feeb154d912e81",
+      "cause": null,
+      "classification": "publication schema assertion before writes",
+      "normalized_signature": "Incorrect static audit status expected by publisher",
+      "occurrences": {
+        "cd2274c34ed0febf2bae06a8": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeMapping419PublicationRejected/result.json",
+            "sha256": "0ccca2e2e2ef2793e85ff7180f0969e53ff2185fb8696e321c03fd9485042c18"
+          },
+          "measurements": {},
+          "raw_signature": "AssertionError at audit status validation",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "mapping evidence publication",
+      "test": "Publish-NativeMapping419.py"
+    },
+    "56f3cd8a002709c0520c8135": {
+      "build": "25874C03D12C474BE5E48CE9C76F5DC4B6FA4F76D5874F9643B89D18BDD6CA50",
+      "candidate_family": "87cf7715bc4b87d71e270a3f",
+      "cause": null,
+      "classification": "oracle-guard-rejection",
+      "normalized_signature": "Scalar4-byte numeric snapshot required8-byte alignment",
+      "occurrences": {
+        "4feecdd6f7f9a28ff27aaf90": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeBookPower438Compared/repeat-0.stderr.log",
+            "sha256": "847da02e31797a5f7994a909f4a85725c877d8329f7b00754e6a16b272801a7a"
+          },
+          "measurements": {},
+          "raw_signature": "FAIL: numeric table alignment\n",
+          "recorded_build": "25874C03D12C474BE5E48CE9C76F5DC4B6FA4F76D5874F9643B89D18BDD6CA50",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-codec-owned-numeric-memory",
+      "test": "NativeBookPower438"
+    },
+    "58158273e1c305e4d04172dd": {
+      "build": null,
+      "candidate_family": "e0980b8c9920b40fc03b109f",
+      "cause": null,
+      "classification": "oracle-error",
+      "normalized_signature": "listing regex whitespace crossed RET newline and swallowed next disjoint span entry548DD0",
+      "occurrences": {
+        "e4eca1a488c0415883ab2534": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeBookSetup431ListingRejected/result.json",
+            "sha256": "b4a01fb3e92f577e30b13d45e2ebc5d092f33fb8b93839dd82956bef9d8f16d2"
+          },
+          "measurements": {},
+          "raw_signature": "AssertionError ('0x548dd0', 'mov') line52; no original execution",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-book-static-audit",
+      "test": "Audit-NativeBookSetup431"
+    },
+    "6787a6f378413a4975059597": {
+      "build": null,
+      "candidate_family": "16a7a88842bc3a829239c5c0",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:374b30ae560a6f381e1430bd5499099ff79c7a54eb966da13bc641964285deba",
+      "occurrences": {
+        "e32f78b065c5bdb1244111c4": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeCoefficient394RawFlagRejected/result.json",
+            "sha256": "374b30ae560a6f381e1430bd5499099ff79c7a54eb966da13bc641964285deba"
+          },
+          "measurements": {
+            "status": "FAIL_RAW_FLAG_STORAGE_ASSUMPTION"
+          },
+          "raw_signature": "{\"status\":\"FAIL_RAW_FLAG_STORAGE_ASSUMPTION\"}",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeCrtContext394Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindowCoefficients396Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "result.json"
+    },
+    "6bd783e43b17ff32a601b825": {
+      "build": null,
+      "candidate_family": "080546a5d4483b6eb6a85976",
+      "cause": null,
+      "classification": "static-whitelist-rejection",
+      "normalized_signature": "Missing post cursor read55486E ECX+0",
+      "occurrences": {
+        "32d7c1dbdad57192bfdc6d30": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeFloorLook445CursorRejected/result.json",
+            "sha256": "4301d3d7ec5f8f6b0b9da7828bedece1e25702d8e2571fd3704aef8ec9bb85dd"
+          },
+          "measurements": {},
+          "raw_signature": "AssertionError: ('0x55486e', 'ecx', '', 0, 1, 'MOV')",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-codec-floor-lookup",
+      "test": "NativeFloorLook445StaticAudit"
+    },
+    "719508e25ad4a462a88af741": {
+      "build": null,
+      "candidate_family": "e3507863f55325989ea612d8",
+      "cause": null,
+      "classification": "static audit whitelist error",
+      "normalized_signature": "comment argload548343 omitted wrong548346 entry",
+      "occurrences": {
+        "470004189e36cf8ada74156c": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeCodecInit429Rejected/result.json",
+            "sha256": "1c7aa77a3027f60457714c433675d61e7d15d3850c5c1d8a6ae39e71eac46820"
+          },
+          "measurements": {},
+          "raw_signature": "AssertionError ('0x548343', 'unclassified memory')",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native constructor static whitelist",
+      "test": "NativeCodecInit429Audit"
+    },
+    "757907cf022adcfe7bd4ffd7": {
+      "build": null,
+      "candidate_family": "ce0c2ba7bcd8632f4da6aca0",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:73119797b3a46c60b98c3f50e1676c58b7ce26035f035eed0e957e89bd985c23",
+      "occurrences": {
+        "ce6391f4eb19a8f5308738cb": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeDirect358Full/repeat-1.stderr.log",
+            "sha256": "73119797b3a46c60b98c3f50e1676c58b7ce26035f035eed0e957e89bd985c23"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:73119797b3a46c60b98c3f50e1676c58b7ce26035f035eed0e957e89bd985c23",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeDirect358Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "repeat-1.stderr.log"
+    },
+    "77f074d37783b50db4a8dc05": {
+      "build": null,
+      "candidate_family": "214ea1b86ae202c7ee40c08f",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:dd91948360d2aa7cd0eeb9e115906b6ca464c48ef645f706bdc05a3d4306d28e",
+      "occurrences": {
+        "9a7eb90dc881a1996f34c256": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeTitle362First/stderr-0.log",
+            "sha256": "dd91948360d2aa7cd0eeb9e115906b6ca464c48ef645f706bdc05a3d4306d28e"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:dd91948360d2aa7cd0eeb9e115906b6ca464c48ef645f706bdc05a3d4306d28e",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeTitle362Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "stderr-0.log"
+    },
+    "78b1759c13ce465ff2a3e792": {
+      "build": null,
+      "candidate_family": "adf694b25e5a0c9612909c5c",
+      "cause": null,
+      "classification": "static fragment identity failure before execution",
+      "normalized_signature": "00555CA0 authored function has two spans, not continuous",
+      "occurrences": {
+        "0643d3d033cd2d344652a901": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeFloorInverse414StaticRejected/result.json",
+            "sha256": "05f7c6be7890f1e59b264ddb1bc5d80aebc04dfc792d789caf75c91097c0d67e"
+          },
+          "measurements": {},
+          "raw_signature": "body=[[00555ca0,00555e58] [00555e60,00555f38]]",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "isolated codec static auditor",
+      "test": "Audit-NativeFloorInverse414.py"
+    },
+    "7b6882c047ed536854199e48": {
+      "build": null,
+      "candidate_family": "633e11fb9905edf1fa897790",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:3c00ddc931a8b71aff2c02aca157b642698033e056e38cca29d5151df60f3406",
+      "occurrences": {
+        "88387deff9047e3378327e0b": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeStartup351CatalogFrontier/stderr-0.log",
+            "sha256": "3c00ddc931a8b71aff2c02aca157b642698033e056e38cca29d5151df60f3406"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:3c00ddc931a8b71aff2c02aca157b642698033e056e38cca29d5151df60f3406",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeStartup351Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "stderr-0.log"
+    },
+    "7f3d8c2106f45761c2044911": {
+      "build": null,
+      "candidate_family": "29e9e0cf17c4fbc6e149f871",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:258564380c2182eae254387eeb19c3e3dd92f11cee568827d6d9dd8ca72edb1b",
+      "occurrences": {
+        "61b370e6dee6a932589da9fa": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeOpening361First/stderr-0.log",
+            "sha256": "258564380c2182eae254387eeb19c3e3dd92f11cee568827d6d9dd8ca72edb1b"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:258564380c2182eae254387eeb19c3e3dd92f11cee568827d6d9dd8ca72edb1b",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeOpening361Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "stderr-0.log"
+    },
+    "80b7f898edd17a25ce733e75": {
+      "build": null,
+      "candidate_family": "61ff4360e1153af323a0d47c",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:c6fa7944515924a849c725d615f3135e154a8bfa0d15d30b8b9edb2641d5bf3f",
+      "occurrences": {
+        "6f7a9b06e7049095ed2602b1": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeOverlap385RawAudit/audit-failure.json",
+            "sha256": "c6fa7944515924a849c725d615f3135e154a8bfa0d15d30b8b9edb2641d5bf3f"
+          },
+          "measurements": {
+            "status": "FAIL_STATIC_AUDIT_ASSUMPTION"
+          },
+          "raw_signature": "{\"status\":\"FAIL_STATIC_AUDIT_ASSUMPTION\"}",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeCrtContext394Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdct391Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOverlap386ClarifiedAcceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeTrig393Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindow389Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindowCoefficients396Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "audit-failure.json"
+    },
+    "82d2f17f5aa18c7b309f09ac": {
+      "build": null,
+      "candidate_family": "b1e674823b58fbe4cbedabf2",
+      "cause": null,
+      "classification": "static audit failure before execution",
+      "normalized_signature": "Whitelist omitted SUB005528BE local stack cursor",
+      "occurrences": {
+        "8a73ef45914bcf879a59b5b7": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeMapping418StaticRejected/result.json",
+            "sha256": "e38aebddc94a4e93a870394007817cf989cf193feaf71c32ac60f0084ff12b55"
+          },
+          "measurements": {},
+          "raw_signature": "assert mnemonic in write whitelist: SUB [ebp-0x10],4",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "isolated mapping static memory-write audit",
+      "test": "Audit-NativeMapping418.py"
+    },
+    "836ca4c7aac5b46bb325a373": {
+      "build": null,
+      "candidate_family": "a28be96c555996254dedb702",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:040726f979be456bda56d5a7385cb5064e32ac7a699bc6c44c121bea4998b20a",
+      "occurrences": {
+        "4cb3adfcc39b6f675caae73f": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSound372Full/repeat-0/native-direct-text-stall-phases358.json",
+            "sha256": "040726f979be456bda56d5a7385cb5064e32ac7a699bc6c44c121bea4998b20a"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:040726f979be456bda56d5a7385cb5064e32ac7a699bc6c44c121bea4998b20a",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/ManagedOgg384Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec378Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec379Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec381Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCrtContext394Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdct391Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOgg377Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOgg380Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOverlap386ClarifiedAcceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeTrig393Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindow389Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindowCoefficients396Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-text",
+      "test": "native-direct-text-stall-phases358.json"
+    },
+    "84ac3323be3203e27c2ebe7d": {
+      "build": null,
+      "candidate_family": "66adf9a3a801371facc0e574",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:ca2ea0643c53dcc0e252587305406d852dc32ec67ef7491f8e106d3e9b4cfc04",
+      "occurrences": {
+        "f67b0bfb7fed817baf7a8889": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSound368Full/repeat-1.stderr.log",
+            "sha256": "ca2ea0643c53dcc0e252587305406d852dc32ec67ef7491f8e106d3e9b4cfc04"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:ca2ea0643c53dcc0e252587305406d852dc32ec67ef7491f8e106d3e9b4cfc04",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/ManagedOgg384Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec378Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec379Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec381Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCrtContext394Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdct391Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOgg377Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOgg380Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOverlap386ClarifiedAcceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeTrig393Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindow389Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindowCoefficients396Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "repeat-1.stderr.log"
+    },
+    "89efa72238882ef3499f48ea": {
+      "build": null,
+      "candidate_family": "42787258eb49bfcac67a3589",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:2b7366d8902fb185da8a5ecefd1faf36445a13df7f3d21952d6033c076bd4f9f",
+      "occurrences": {
+        "7bf4cfc6b024f5229f1b6b5c": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeOverlap386Build/x86/build.stdout.log",
+            "sha256": "2b7366d8902fb185da8a5ecefd1faf36445a13df7f3d21952d6033c076bd4f9f"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:2b7366d8902fb185da8a5ecefd1faf36445a13df7f3d21952d6033c076bd4f9f",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeCrtContext394Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdct391Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOverlap386ClarifiedAcceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeTrig393Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindow389Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindowCoefficients396Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "build.stdout.log"
+    },
+    "8aae4b0314337d6a065d1c22": {
+      "build": null,
+      "candidate_family": "facab1573b16c5e1b001ccab",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:aec204003c19657045ee88500a26a986abc905afa35456a32d15eb2adbc6ef18",
+      "occurrences": {
+        "1474665e28ff5d882864cf72": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeOgg376Full/repeat-1/native-direct-text-stall-phases358.json",
+            "sha256": "aec204003c19657045ee88500a26a986abc905afa35456a32d15eb2adbc6ef18"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:aec204003c19657045ee88500a26a986abc905afa35456a32d15eb2adbc6ef18",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/ManagedOgg384Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec378Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec379Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec381Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCrtContext394Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdct391Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOgg377Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOgg380Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOverlap386ClarifiedAcceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeTrig393Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindow389Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindowCoefficients396Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-text",
+      "test": "native-direct-text-stall-phases358.json"
+    },
+    "8b743fb90d950c337a4c4fa2": {
+      "build": null,
+      "candidate_family": "6f79568e82be8d56fc162a58",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:77e81bb4f26b97061af395ad15ba1d6c98cba4ca271b4c8544ab85b0504843d1",
+      "occurrences": {
+        "c074e470adb80a0607611679": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeCodec381Candidate/x86/build.stdout.log",
+            "sha256": "77e81bb4f26b97061af395ad15ba1d6c98cba4ca271b4c8544ab85b0504843d1"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:77e81bb4f26b97061af395ad15ba1d6c98cba4ca271b4c8544ab85b0504843d1",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/ManagedOgg384Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec381Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCrtContext394Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdct391Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOverlap386ClarifiedAcceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeTrig393Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindow389Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindowCoefficients396Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "build.stdout.log"
+    },
+    "8dc5eff714534772e70eec9f": {
+      "build": null,
+      "candidate_family": "e22b9e9d8c602d990501638e",
+      "cause": null,
+      "classification": "build identity failure before execution",
+      "normalized_signature": "Invalid single backslash regex for source path normalization",
+      "occurrences": {
+        "1178921b09e9a5d7eebb74c7": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeMapping419Build/result.json",
+            "sha256": "896fb94705a9184db03b965b9a25c1f0885a260441cff8315ff86e6d39739f9b"
+          },
+          "measurements": {},
+          "raw_signature": "The regular expression pattern \\ is not valid.",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "isolated mapping build identity publication",
+      "test": "Build-NativeMapping419.ps1"
+    },
+    "8f9742171d98412e1df7e9c4": {
+      "build": null,
+      "candidate_family": "4c6cacba14c5118887160e70",
+      "cause": null,
+      "classification": "invalidated-static-audit",
+      "normalized_signature": "Masked index increments include endpoint256/512; six numeric table snapshots underbounded",
+      "occurrences": {
+        "7f4215bae95670c0a46365d8": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeBookPower437Audit/audit.json",
+            "sha256": "14965e1f25bdecfbc3395a3c868b215e797cec0beb20f14a466839c6e2b56493"
+          },
+          "measurements": {},
+          "raw_signature": "First audit claimed PASS with extents1024/2048/1024/2048/2048/4096; required1032/2064/1032/2064/2056/4112. No native execution.",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-codec-power-tables",
+      "test": "NativeBookPower437StaticAudit"
+    },
+    "914c2bb34d6f58d27306ce88": {
+      "build": null,
+      "candidate_family": "211547303616383393207b6a",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:696f1e974d6e0d93cc788f1998ac8604d2370a155970ae28e1cbd53fa44257df",
+      "occurrences": {
+        "397f3f954f25097cc530d369": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/native-sound363-build.log",
+            "sha256": "696f1e974d6e0d93cc788f1998ac8604d2370a155970ae28e1cbd53fa44257df"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:696f1e974d6e0d93cc788f1998ac8604d2370a155970ae28e1cbd53fa44257df",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/ManagedOgg384Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec378Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec379Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec381Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCrtContext394Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdct391Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOgg377Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOgg380Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOverlap386ClarifiedAcceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeSound367Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeTrig393Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindow389Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindowCoefficients396Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "native-sound363-build.log"
+    },
+    "9249646c060efdf29abf9ecf": {
+      "build": null,
+      "candidate_family": "05f0cb2460149f3dae2d0301",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:53f7365028d20761811e4a96859a783dc5cde3d88cdc5549ba247f0c86d3a464",
+      "occurrences": {
+        "52e87716d663209249f4cc73": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeMdct391Build/x86/build.stdout.log",
+            "sha256": "53f7365028d20761811e4a96859a783dc5cde3d88cdc5549ba247f0c86d3a464"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:53f7365028d20761811e4a96859a783dc5cde3d88cdc5549ba247f0c86d3a464",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeCrtContext394Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdct391Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeTrig393Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindowCoefficients396Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "build.stdout.log"
+    },
+    "97cc037320e1b35abf3cd220": {
+      "build": null,
+      "candidate_family": "cff2a49f3fac425537cbfcdb",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:a93c7b0a5364626fdbffba7de0ed3b2abb1b51628c28fd108bbb680c2cec7344",
+      "occurrences": {
+        "64a72ddde6a8ce4850bfb9b9": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeModal360OpeningRange/stderr-0.log",
+            "sha256": "a93c7b0a5364626fdbffba7de0ed3b2abb1b51628c28fd108bbb680c2cec7344"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:a93c7b0a5364626fdbffba7de0ed3b2abb1b51628c28fd108bbb680c2cec7344",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeModal360Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "stderr-0.log"
+    },
+    "a0cf2d81a1a590b6b57031f1": {
+      "build": null,
+      "candidate_family": "1f7fce5c9cdbebaac54ac533",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:7838f50e31fc70cc5acc0b41d9d59373ef2432ad89ba682fac694e01bde3744f",
+      "occurrences": {
+        "fc55751a6cdf21e697af31e4": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeOgg376Full/repeat-1.stderr.log",
+            "sha256": "7838f50e31fc70cc5acc0b41d9d59373ef2432ad89ba682fac694e01bde3744f"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:7838f50e31fc70cc5acc0b41d9d59373ef2432ad89ba682fac694e01bde3744f",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/ManagedOgg384Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec378Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec379Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec381Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCrtContext394Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdct391Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOgg377Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOgg380Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOverlap386ClarifiedAcceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeTrig393Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindow389Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindowCoefficients396Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "repeat-1.stderr.log"
+    },
+    "a18eb7cf406961d6b8389510": {
+      "build": null,
+      "candidate_family": "c7b2afc2199d4d99f5ba189b",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:8149631c407af27690380d54467c02e3a7a6b4e33c0d5ba7f69541ff07e99057",
+      "occurrences": {
+        "2af4b1dae10fe5b9cbcad9ff": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSound367CompilerQuotes/x86/build.stdout.log",
+            "sha256": "8149631c407af27690380d54467c02e3a7a6b4e33c0d5ba7f69541ff07e99057"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:8149631c407af27690380d54467c02e3a7a6b4e33c0d5ba7f69541ff07e99057",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeSound367Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "build.stdout.log"
+    },
+    "a1e6e9d7c19a986ea7524d3b": {
+      "build": null,
+      "candidate_family": "c241075404bcc782b34936e0",
+      "cause": null,
+      "classification": "performance-budget observation",
+      "normalized_signature": "{\"status\":\"FAIL\"}",
+      "occurrences": {
+        "2f5ad5e6843883bbec809449": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeModal360OpeningIdentity/repeat-0/native-opening360-frame-budget.json",
+            "sha256": "41b4e39cf6f9854a215fc27def091a09efd2ee03f9aea4d595694475c7e8b54c"
+          },
+          "measurements": {
+            "frameMaxMs": 22.7149,
+            "status": "FAIL"
+          },
+          "raw_signature": "{\"frameMaxMs\":22.7149,\"status\":\"FAIL\"}",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeModal360Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "native-opening360-frame-budget.json"
+    },
+    "ac35884cf75c754058eee6fb": {
+      "build": null,
+      "candidate_family": "ac5ba50b80079fe3101454c1",
+      "cause": null,
+      "classification": "build failure before execution",
+      "normalized_signature": "C2589 C2059 std::min/max macro expansion",
+      "occurrences": {
+        "3a0efe8d784c8b3ee87932d8": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeArena413ReviewedBuild/result.json",
+            "sha256": "879132ec06549bc6494a868a8f3b957365f5c3a4243ce465f34c83087377a0b9"
+          },
+          "measurements": {},
+          "raw_signature": "After NOMINMAX, public os.h defines min/max at lines62/66; compiler C2589/C2059 retained",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "isolated codec oracle compiler",
+      "test": "Build-NativeArena413.ps1"
+    },
+    "add406117f32d10151d388dc": {
+      "build": null,
+      "candidate_family": "6d195fe32033350af8e1d73c",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:c387af035fe5b3c6bb258d6838193cbed9b3b80b418847661cc1f2eb81d6a354",
+      "occurrences": {
+        "579e2b57a30728e24621081d": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeCodec381CandidateFrameDiagnosis/x86/repeat-0.stderr.log",
+            "sha256": "c387af035fe5b3c6bb258d6838193cbed9b3b80b418847661cc1f2eb81d6a354"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:c387af035fe5b3c6bb258d6838193cbed9b3b80b418847661cc1f2eb81d6a354",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/ManagedOgg384Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec381Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCrtContext394Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdct391Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOverlap386ClarifiedAcceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeTrig393Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindow389Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindowCoefficients396Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "repeat-0.stderr.log"
+    },
+    "af824724219184feced87a1e": {
+      "build": null,
+      "candidate_family": "7c6caa92fcaa2553b079e959",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:46e4afdd96559dae460805f1b407b13c365f852d99f590a1bb633863e9330e61",
+      "occurrences": {
+        "b888063ec527525622ff245c": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeModal360OpeningPresent/stderr-0.log",
+            "sha256": "46e4afdd96559dae460805f1b407b13c365f852d99f590a1bb633863e9330e61"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:46e4afdd96559dae460805f1b407b13c365f852d99f590a1bb633863e9330e61",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeModal360Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "stderr-0.log"
+    },
+    "b28d79d4d0411865a4222250": {
+      "build": null,
+      "candidate_family": "3012d0fb22655148ee7191e7",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:cfa76d9df9310218f550362316c111962b02da438288fd1ab92c1ea71e6c5b4e",
+      "occurrences": {
+        "eb565eae72500262a5f00840": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeStartup351AuthoredBold/stderr-0.log",
+            "sha256": "cfa76d9df9310218f550362316c111962b02da438288fd1ab92c1ea71e6c5b4e"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:cfa76d9df9310218f550362316c111962b02da438288fd1ab92c1ea71e6c5b4e",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeStartup351Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "stderr-0.log"
+    },
+    "b6e69ed53cfdb6e4cda9029c": {
+      "build": null,
+      "candidate_family": "69e4bef9be391086a2a53453",
+      "cause": null,
+      "classification": "build dependency selection error",
+      "normalized_signature": "historical370 unrelated runtime source pin mismatch before compiler",
+      "occurrences": {
+        "262c7abcc581598be1533b2a": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeTruncation425Build/result.json",
+            "sha256": "e5daf65d24cdf9dc12ab8e214cddc7024f828ca919b8d4927afcfcdf8149b4d6"
+          },
+          "measurements": {},
+          "raw_signature": "PCM numeric370 sources changed or missing: Ported Game/Assets/Editor/PreparedNativeMovieLifecycleTests.cs",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native CRT oracle dependency verification",
+      "test": "NativeTruncation425Build"
+    },
+    "bce2849d6d9ea7cbf0c81a99": {
+      "build": null,
+      "candidate_family": "8b2b652e447425e79b1c8cf4",
+      "cause": null,
+      "classification": "oracle-error",
+      "normalized_signature": "zero index register decoded as None; whitelist expected empty string",
+      "occurrences": {
+        "5615a163c69b4d2c67367eea": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeBookSetup431Rejected/result.json",
+            "sha256": "7c38165150323d8f07ad9eca14d648d2facf81076b501b672699f9ab07e1a254"
+          },
+          "measurements": {},
+          "raw_signature": "AssertionError memory base/index whitelist line73; no original execution",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-book-static-audit",
+      "test": "Audit-NativeBookSetup431"
+    },
+    "bf25ec00675a66c93414ad3f": {
+      "build": null,
+      "candidate_family": "6f03fa1d6fd84e7992ba721c",
+      "cause": null,
+      "classification": "static auditor omission before native execution",
+      "normalized_signature": "FAIL_STATIC_MNEMONIC_CLASSIFICATION:00556EB6",
+      "occurrences": {
+        "c8b6a10955bd39be0bc6335c": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeStrided410PrefixRejected/result.json",
+            "sha256": "296f670cb87913ec9134186ebfa57d2bc50f91fb94584a14178a12ad509b4881"
+          },
+          "measurements": {},
+          "raw_signature": "Capstone reports REPZ RET for F3C3, Ghidra reports RET. Exact prefixed instruction now checked explicitly.",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "isolated codec static auditor",
+      "test": "Audit-NativeStrided410.py"
+    },
+    "c33feee5f7e3cbc76f30a1ad": {
+      "build": "NativeSetupParse452Build",
+      "candidate_family": "8b6c3f3370366199974992cc",
+      "cause": null,
+      "classification": "build/compiler error",
+      "normalized_signature": "Owned integer-stream build failed: NativeSetupParse452Build/x86/build",
+      "occurrences": {
+        "16cd95314beca4e6d6aa8db8": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSetupParse452Build/x86/build.stdout.log",
+            "sha256": "a082f7a37a1577e5214619473455cedf839c6dd62e11cc1e112e4d15919551d0"
+          },
+          "measurements": {},
+          "raw_signature": "Owned integer-stream build failed: NativeSetupParse452Build/x86/build",
+          "recorded_build": "NativeSetupParse452Build",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "owned setup-parser x86 compilation",
+      "test": "Build-NativeSetupParse452"
+    },
+    "c4b5771de498a5f531b4d70a": {
+      "build": null,
+      "candidate_family": "82be4ceb57b5117fc3cb3ee5",
+      "cause": null,
+      "classification": "performance-budget observation",
+      "normalized_signature": "{\"rendered\":2048,\"rows\":2048,\"samples\":16384,\"status\":\"FAIL\"}",
+      "occurrences": {
+        "1edef346c3ec478c2c872f3d": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeDirect358Full/repeat-1/native-direct-text-budget-failure322.json",
+            "sha256": "8a80fdb5138f2a972aa712fc60157525c8983c5497106e453da4f0ee80d16418"
+          },
+          "measurements": {
+            "frameMaxMs": 23.447,
+            "frameP95Ms": 0.562,
+            "rendered": 2048,
+            "rows": 2048,
+            "samples": 16384,
+            "status": "FAIL"
+          },
+          "raw_signature": "{\"frameMaxMs\":23.447,\"frameP95Ms\":0.562,\"rendered\":2048,\"rows\":2048,\"samples\":16384,\"status\":\"FAIL\"}",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeDirect358Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-text",
+      "test": "native-direct-text-budget-failure322.json"
+    },
+    "c5934a12dd57cd8d15ece2d0": {
+      "build": "035697C0407849CF54FA8B4532732193258A43BA0ADA16385FD7BE0D34E6BA5A",
+      "candidate_family": "556346d7006c56cd96b8c679",
+      "cause": null,
+      "classification": "launch-error",
+      "normalized_signature": "Win32 process creation requires elevation before owned native probe launch",
+      "occurrences": {
+        "11912c059db8f85aa71fe65e": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeBookSetup432Compared/result.json",
+            "sha256": "7f8db93df5f344d87fe4fe5a2dacb62042cb5ac3652e604738a10aebf3422cd9"
+          },
+          "measurements": {},
+          "raw_signature": "The requested operation requires elevation. No native execution.",
+          "recorded_build": "035697C0407849CF54FA8B4532732193258A43BA0ADA16385FD7BE0D34E6BA5A",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "owned-native-probe-launch",
+      "test": "Test-NativeBookSetup432"
+    },
+    "c84cd375d0935b5c44b2dbdb": {
+      "build": "DADFA53FAB5065440E9001C6623EDBF8D56222B9BC2B9B6C21394473D12B9280",
+      "candidate_family": "cfea8d3a316d748258b6e55d",
+      "cause": null,
+      "classification": "emitted length assertion mismatch",
+      "normalized_signature": "Whole emitted frames differ from final granule",
+      "occurrences": {
+        "5f7d935bed640ff45383f817": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeStream423Compared/result.json",
+            "sha256": "85d78e877dbec3c4492d5cc49a6f0542a9caf376ece9ceb3fccf498e73831e45"
+          },
+          "measurements": {},
+          "raw_signature": "FAIL: complete stream output equals actual final granule",
+          "recorded_build": "DADFA53FAB5065440E9001C6623EDBF8D56222B9BC2B9B6C21394473D12B9280",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "whole owned stream PCM acceptance oracle",
+      "test": "Test-NativeStream423.ps1"
+    },
+    "c8911e8107b286ee3816c14f": {
+      "build": null,
+      "candidate_family": "53e91582d5786b72c63cc5ff",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:464ce0758dfa5114e1acb07967d4a1b49f665b8964f2d72c38689aa0112e7a2a",
+      "occurrences": {
+        "92736748981aee6c07efea24": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeCodec378References/failure.json",
+            "sha256": "464ce0758dfa5114e1acb07967d4a1b49f665b8964f2d72c38689aa0112e7a2a"
+          },
+          "measurements": {
+            "status": "FAIL_SOURCE_FETCH"
+          },
+          "raw_signature": "{\"status\":\"FAIL_SOURCE_FETCH\"}",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/ManagedOgg384Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec378Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec379Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec381Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCrtContext394Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdct391Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOgg380Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOverlap386ClarifiedAcceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeTrig393Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindow389Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindowCoefficients396Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "failure.json"
+    },
+    "d0d736dea48e701817cd6c9c": {
+      "build": null,
+      "candidate_family": "3772e5f84905ec2a3f0e980f",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:826e6925675c705919cd49b4f87495cb7998cb451b5a3f225cb2f675bacb0ad4",
+      "occurrences": {
+        "cb22892522fe7c7643c72b49": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeWindow388Rejected/result.json",
+            "sha256": "826e6925675c705919cd49b4f87495cb7998cb451b5a3f225cb2f675bacb0ad4"
+          },
+          "measurements": {
+            "status": "FAIL_UNASSESSED_STRING_WRITE"
+          },
+          "raw_signature": "{\"status\":\"FAIL_UNASSESSED_STRING_WRITE\"}",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeCrtContext394Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdct391Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeTrig393Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindow389Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindowCoefficients396Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "result.json"
+    },
+    "d4c95997c88966d84210b382": {
+      "build": null,
+      "candidate_family": "ac7293517f9622d302f2feb9",
+      "cause": null,
+      "classification": "build failure before execution",
+      "normalized_signature": "C1075 truncated selected public ripcord definition",
+      "occurrences": {
+        "81778bd398de9ed5de487825": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeFloorInverse415Build/result.json",
+            "sha256": "95221d349772f03f8d148bc8a493d1923241f36a157e73e89f5157908810da33"
+          },
+          "measurements": {},
+          "raw_signature": "floor_inverse415_arena_selected.h(51): fatal error C1075",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "isolated floor1 oracle generator",
+      "test": "Build-NativeFloorInverse415.ps1"
+    },
+    "d829c9e1a7accb7452b5f245": {
+      "build": null,
+      "candidate_family": "82be4ceb57b5117fc3cb3ee5",
+      "cause": null,
+      "classification": "performance-budget observation",
+      "normalized_signature": "{\"rendered\":2048,\"rows\":2048,\"samples\":16384,\"status\":\"FAIL\"}",
+      "occurrences": {
+        "d597ec9175865a0738546ac7": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeOgg376Full/repeat-1/native-direct-text-budget-failure322.json",
+            "sha256": "3d79335c4559377f98ef2b4c25224d25ffd6a7c98dbcb98a4e89a89be4999531"
+          },
+          "measurements": {
+            "frameMaxMs": 16.9593,
+            "frameP95Ms": 0.654,
+            "rendered": 2048,
+            "rows": 2048,
+            "samples": 16384,
+            "status": "FAIL"
+          },
+          "raw_signature": "{\"frameMaxMs\":16.9593,\"frameP95Ms\":0.654,\"rendered\":2048,\"rows\":2048,\"samples\":16384,\"status\":\"FAIL\"}",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/ManagedOgg384Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec378Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec379Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec381Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCrtContext394Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdct391Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOgg377Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOgg380Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOverlap386ClarifiedAcceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeTrig393Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindow389Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindowCoefficients396Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-text",
+      "test": "native-direct-text-budget-failure322.json"
+    },
+    "df05b2eb715c15049748fab8": {
+      "build": null,
+      "candidate_family": "22989cbae65447868d0c17ce",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:78ca7b1041b9b4dbc317ba231a8f3ed9d125e82354e00de2f81e618922598dbb",
+      "occurrences": {
+        "82e0944027ad48b9c97d3c02": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeMdct390Rejected/result.json",
+            "sha256": "78ca7b1041b9b4dbc317ba231a8f3ed9d125e82354e00de2f81e618922598dbb"
+          },
+          "measurements": {
+            "status": "FAIL_ORIGINAL_CONSTANT_SECTION_ASSUMPTION"
+          },
+          "raw_signature": "{\"status\":\"FAIL_ORIGINAL_CONSTANT_SECTION_ASSUMPTION\"}",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeCrtContext394Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdct391Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeTrig393Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindowCoefficients396Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "result.json"
+    },
+    "df1284134842f7ca986d7b9c": {
+      "build": null,
+      "candidate_family": "2903fff79b25c0e7f814ae3e",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:6a59c28414302d92cd3cedb35e942a6f4645e57f708710302ee063be94a5595b",
+      "occurrences": {
+        "f717a34d76af225f1ddc16a8": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSound368Full/repeat-1/native-movie-runtime-frame-max.log",
+            "sha256": "6a59c28414302d92cd3cedb35e942a6f4645e57f708710302ee063be94a5595b"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:6a59c28414302d92cd3cedb35e942a6f4645e57f708710302ee063be94a5595b",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/ManagedOgg384Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec378Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec379Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCodec381Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeCrtContext394Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdct391Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOgg377Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOgg380Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeOverlap386ClarifiedAcceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeTrig393Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindow389Acceptance.json",
+            "Tools/Artifacts/CombatC3Animated/NativeWindowCoefficients396Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "native-movie-runtime-frame-max.log"
+    },
+    "e0008008019e15f3b2e827af": {
+      "build": null,
+      "candidate_family": "aea1f3de4664ecf2dcd01473",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:4d1bd611d8e2abbc3e7c65d42fe1e05e470b3531e1a42f5edeb35af1005fafa5",
+      "occurrences": {
+        "84548b6f227c89af1f1b4a43": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeStartup351CatalogInputs/failure.txt",
+            "sha256": "4d1bd611d8e2abbc3e7c65d42fe1e05e470b3531e1a42f5edeb35af1005fafa5"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:4d1bd611d8e2abbc3e7c65d42fe1e05e470b3531e1a42f5edeb35af1005fafa5",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeStartup351Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "failure.txt"
+    },
+    "e0172192dba93ad752757edf": {
+      "build": null,
+      "candidate_family": "83a7141fc656ac250236dbe4",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:f0bcb17e5da603b58d6b44e1008101a10e2b6de68dab395ccf0020db3311273b",
+      "occurrences": {
+        "8711e3744a51efeb270ece59": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Compared/result.json",
+            "sha256": "f0bcb17e5da603b58d6b44e1008101a10e2b6de68dab395ccf0020db3311273b"
+          },
+          "measurements": {
+            "status": "FAIL_OWNED_MDCT_EXCEPTION"
+          },
+          "raw_signature": "{\"status\":\"FAIL_OWNED_MDCT_EXCEPTION\"}",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeMdctCoefficients398Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "result.json"
+    },
+    "e1b20d7d277ec789aa574eda": {
+      "build": null,
+      "candidate_family": "c35566f98af8df75679c48e5",
+      "cause": null,
+      "classification": "compiler-error",
+      "normalized_signature": "Public1.0 C-only backends.h class field and misc.h min macro conflict in C++ fixture",
+      "occurrences": {
+        "b57bfd9731882042a53cf371": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeFloorLook446Build/x86/build.stdout.log",
+            "sha256": "7595a633730909bf4848c5dd7a8835eb6f4f9a1423f9a3294b4bcc840fef73dc"
+          },
+          "measurements": {},
+          "raw_signature": "C2332 class missing tagname; C2589 std::min token conflict; no successful build or execution",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-codec-public-abi-build",
+      "test": "NativeFloorLook446Build"
+    },
+    "e75c7943221da191b4dd195a": {
+      "build": null,
+      "candidate_family": "ee681457a0c9d6bcb0b1c5d6",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "occurrences": {
+        "deacb9a1ac2b83677b46b05e": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSound367CompilerQuotes/x86/build.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeSound367Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "build.stderr.log"
+    },
+    "e94b34975ece46b74febf09c": {
+      "build": null,
+      "candidate_family": "1091b818630121aefd02110b",
+      "cause": null,
+      "classification": "unclassified retained evidence",
+      "normalized_signature": "opaque:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "occurrences": {
+        "e1894c5ba45f26d3d47ecba6": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSound367Physical/x86/build.stdout.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "measurements": {},
+          "raw_signature": "opaque:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeSound367Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "build.stdout.log"
+    },
+    "ef5a0c7a671c18f72055f81b": {
+      "build": null,
+      "candidate_family": "e7c2936a6a2ecab1dd55501c",
+      "cause": null,
+      "classification": "invalid launch while delegated source in progress",
+      "normalized_signature": "In-progress source parse error",
+      "occurrences": {
+        "c417a506417c871938fcffd3": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativePcm422InProgressRejected/result.json",
+            "sha256": "cdcc0634a349bd9b3342f307eb521a7f2bc317b719fbb914820b19436aec9580"
+          },
+          "measurements": {},
+          "raw_signature": "IndentationError at line151 after unfinished line150",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native PCM static audit orchestration",
+      "test": "Audit-NativePcm422.py"
+    },
+    "f5a220e504a4424febbf890a": {
+      "build": null,
+      "candidate_family": "ba3471cae07b17de801f11e4",
+      "cause": null,
+      "classification": "compiler error",
+      "normalized_signature": "C2443 inlineasm sp identifier resolves16bit register",
+      "occurrences": {
+        "8ecadb2780a196349b6e20b2": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativePcmOwner427Build/result.json",
+            "sha256": "f964dadcde6f2d4e8706d9898de0ded514c00abebb28afd592a383e12a992cab"
+          },
+          "measurements": {},
+          "raw_signature": "codec_pcm_owner_oracle.cpp(26): C2443 operands different size",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native PCM owner oracle build",
+      "test": "NativePcmOwner427Build"
+    },
+    "f918700df493dee7dd1c7b96": {
+      "build": null,
+      "candidate_family": "c241075404bcc782b34936e0",
+      "cause": null,
+      "classification": "performance-budget observation",
+      "normalized_signature": "{\"status\":\"FAIL\"}",
+      "occurrences": {
+        "f4ef4ba2a4722a144be2009c": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeModal360OpeningMeasured/repeat-0/native-opening360-frame-budget.json",
+            "sha256": "3ca05577a160424b2abd4ce3322637e7cd0bfcd9115a87e43356d078b6b8109c"
+          },
+          "measurements": {
+            "frameMaxMs": 18.4347,
+            "status": "FAIL"
+          },
+          "raw_signature": "{\"frameMaxMs\":18.4347,\"status\":\"FAIL\"}",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeModal360Acceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "unclassified",
+      "test": "native-opening360-frame-budget.json"
+    },
+    "ffa5906022f64b001d6d0f31": {
+      "build": null,
+      "candidate_family": "53ecbb434e49df75d7cbbf89",
+      "cause": null,
+      "classification": "source encoding error",
+      "normalized_signature": "locale-encoded arrow makes Python source invalid UTF8",
+      "occurrences": {
+        "f3f4b5e9ed89015404b3db92": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeIntegerStream428PublicationRejected/result.json",
+            "sha256": "799828d7f9f920858ef8989401266f4af65fb6527c98124101399a43746a1f49"
+          },
+          "measurements": {},
+          "raw_signature": "SyntaxError Non-UTF-8 code starting byte81 line57",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "scoped evidence publisher",
+      "test": "NativeIntegerStream428Publication"
+    }
+  },
+  "evidence_health": {
+    "0643d3d033cd2d344652a901": "pinned",
+    "1178921b09e9a5d7eebb74c7": "pinned",
+    "11912c059db8f85aa71fe65e": "pinned",
+    "144711557b2375b44264bc17": "pinned",
+    "1474665e28ff5d882864cf72": "pinned",
+    "16cd95314beca4e6d6aa8db8": "pinned",
+    "1a3abd029f5e924415c1069a": "pinned",
+    "1b5bff533fdeafda00333cb1": "pinned",
+    "1edef346c3ec478c2c872f3d": "pinned",
+    "25e1a860f48673cc5ed30ba1": "pinned",
+    "262c7abcc581598be1533b2a": "pinned",
+    "2af4b1dae10fe5b9cbcad9ff": "pinned",
+    "2de2070cf26dbbd6308d885b": "pinned",
+    "2f5ad5e6843883bbec809449": "pinned",
+    "305991aaa9d174a98e44a894": "pinned",
+    "312699fa84d5b2c7cb7a8574": "pinned",
+    "32d7c1dbdad57192bfdc6d30": "pinned",
+    "397f3f954f25097cc530d369": "pinned",
+    "3a0efe8d784c8b3ee87932d8": "pinned",
+    "3b04a81188af384da03274c0": "pinned",
+    "3cfe00204ffad59542aba998": "pinned",
+    "470004189e36cf8ada74156c": "pinned",
+    "4cb3adfcc39b6f675caae73f": "pinned",
+    "4f2b22c617bcc3b6a3c34e86": "pinned",
+    "4feecdd6f7f9a28ff27aaf90": "pinned",
+    "52e87716d663209249f4cc73": "pinned",
+    "5615a163c69b4d2c67367eea": "pinned",
+    "579e2b57a30728e24621081d": "pinned",
+    "589c489d70636b3bd753ceda": "pinned",
+    "5f2c7830ea087488056c96d9": "pinned",
+    "5f7d935bed640ff45383f817": "pinned",
+    "61b370e6dee6a932589da9fa": "pinned",
+    "64a72ddde6a8ce4850bfb9b9": "pinned",
+    "65e295ce7d449a06b4036bd7": "pinned",
+    "6c9a914b59f7cc62e064da11": "pinned",
+    "6f7a9b06e7049095ed2602b1": "pinned",
+    "742ce9e94b26bf80fbbe82e8": "pinned",
+    "78a3b42e4346a70cf31bac33": "pinned",
+    "7bf4cfc6b024f5229f1b6b5c": "pinned",
+    "7f4215bae95670c0a46365d8": "pinned",
+    "81778bd398de9ed5de487825": "pinned",
+    "81f0949aa4d09f589f785b60": "pinned",
+    "82e0944027ad48b9c97d3c02": "pinned",
+    "84548b6f227c89af1f1b4a43": "pinned",
+    "85b516c7958fafd149a7f9bf": "pinned",
+    "8711e3744a51efeb270ece59": "pinned",
+    "88387deff9047e3378327e0b": "pinned",
+    "8a73ef45914bcf879a59b5b7": "pinned",
+    "8ecadb2780a196349b6e20b2": "pinned",
+    "926793ee0bf4549c6090122d": "pinned",
+    "92736748981aee6c07efea24": "pinned",
+    "9a7eb90dc881a1996f34c256": "pinned",
+    "9daaf950298f7c501b4bfe3d": "pinned",
+    "a0cd969699984362b62409cc": "pinned",
+    "acd2b480c59a60654c433704": "pinned",
+    "b57bfd9731882042a53cf371": "pinned",
+    "b8381dae0365c411cec395b6": "pinned",
+    "b888063ec527525622ff245c": "pinned",
+    "c074e470adb80a0607611679": "pinned",
+    "c417a506417c871938fcffd3": "pinned",
+    "c8b6a10955bd39be0bc6335c": "pinned",
+    "cb22892522fe7c7643c72b49": "pinned",
+    "cd2274c34ed0febf2bae06a8": "pinned",
+    "ce6391f4eb19a8f5308738cb": "pinned",
+    "d597ec9175865a0738546ac7": "pinned",
+    "d864125b0e78dcc927f5e0ef": "pinned",
+    "db9d3bf9016280eff2e63b36": "pinned",
+    "deacb9a1ac2b83677b46b05e": "pinned",
+    "e1894c5ba45f26d3d47ecba6": "pinned",
+    "e2906c33e4a289ccb4db3b4c": "pinned",
+    "e32f78b065c5bdb1244111c4": "pinned",
+    "e4eca1a488c0415883ab2534": "pinned",
+    "e55d2d3a9b21d9379bb63e53": "pinned",
+    "ea9616091809d517c793b639": "pinned",
+    "eb565eae72500262a5f00840": "pinned",
+    "edd02971bd52fd7e59e7b55c": "pinned",
+    "f3f4b5e9ed89015404b3db92": "pinned",
+    "f4dda8d5dc9c930c73aee04e": "pinned",
+    "f4ef4ba2a4722a144be2009c": "pinned",
+    "f67b0bfb7fed817baf7a8889": "pinned",
+    "f717a34d76af225f1ddc16a8": "pinned",
+    "fa7a22a129d6b372bd660743": "pinned",
+    "fc55751a6cdf21e697af31e4": "pinned"
+  },
+  "occurrence_owners": {
+    "0643d3d033cd2d344652a901": "78b1759c13ce465ff2a3e792",
+    "1178921b09e9a5d7eebb74c7": "8dc5eff714534772e70eec9f",
+    "11912c059db8f85aa71fe65e": "c5934a12dd57cd8d15ece2d0",
+    "144711557b2375b44264bc17": "49dee71047570c20279902ba",
+    "1474665e28ff5d882864cf72": "8aae4b0314337d6a065d1c22",
+    "16cd95314beca4e6d6aa8db8": "c33feee5f7e3cbc76f30a1ad",
+    "1a3abd029f5e924415c1069a": "17beb93d0e1346c02c2ca9f7",
+    "1b5bff533fdeafda00333cb1": "20d8320d41c62639a9ebb7c3",
+    "1edef346c3ec478c2c872f3d": "c4b5771de498a5f531b4d70a",
+    "25e1a860f48673cc5ed30ba1": "280953d560b937b98307ecf5",
+    "262c7abcc581598be1533b2a": "b6e69ed53cfdb6e4cda9029c",
+    "2af4b1dae10fe5b9cbcad9ff": "a18eb7cf406961d6b8389510",
+    "2de2070cf26dbbd6308d885b": "0b1d006a62216ec88937cb13",
+    "2f5ad5e6843883bbec809449": "a1e6e9d7c19a986ea7524d3b",
+    "305991aaa9d174a98e44a894": "078686e454a9677056bed196",
+    "312699fa84d5b2c7cb7a8574": "1eacc58fb6e8cc696ab1b4a1",
+    "32d7c1dbdad57192bfdc6d30": "6bd783e43b17ff32a601b825",
+    "397f3f954f25097cc530d369": "914c2bb34d6f58d27306ce88",
+    "3a0efe8d784c8b3ee87932d8": "ac35884cf75c754058eee6fb",
+    "3b04a81188af384da03274c0": "14bacf73e868310f2758a33c",
+    "3cfe00204ffad59542aba998": "1b90796394e1ba7a07c57047",
+    "470004189e36cf8ada74156c": "719508e25ad4a462a88af741",
+    "4cb3adfcc39b6f675caae73f": "836ca4c7aac5b46bb325a373",
+    "4f2b22c617bcc3b6a3c34e86": "1036e0e56f5b918b4033c685",
+    "4feecdd6f7f9a28ff27aaf90": "56f3cd8a002709c0520c8135",
+    "52e87716d663209249f4cc73": "9249646c060efdf29abf9ecf",
+    "5615a163c69b4d2c67367eea": "bce2849d6d9ea7cbf0c81a99",
+    "579e2b57a30728e24621081d": "add406117f32d10151d388dc",
+    "589c489d70636b3bd753ceda": "357fc34be317e6db9fda6b92",
+    "5f2c7830ea087488056c96d9": "4ce7a74589804079d50fea55",
+    "5f7d935bed640ff45383f817": "c84cd375d0935b5c44b2dbdb",
+    "61b370e6dee6a932589da9fa": "7f3d8c2106f45761c2044911",
+    "64a72ddde6a8ce4850bfb9b9": "97cc037320e1b35abf3cd220",
+    "65e295ce7d449a06b4036bd7": "13aaf5b75d138a61983bf29f",
+    "6c9a914b59f7cc62e064da11": "031d3a873a1eebb078b968a8",
+    "6f7a9b06e7049095ed2602b1": "80b7f898edd17a25ce733e75",
+    "742ce9e94b26bf80fbbe82e8": "47288f87530d7dc04f16562e",
+    "78a3b42e4346a70cf31bac33": "217372d66f5e2e1cbd005244",
+    "7bf4cfc6b024f5229f1b6b5c": "89efa72238882ef3499f48ea",
+    "7f4215bae95670c0a46365d8": "8f9742171d98412e1df7e9c4",
+    "81778bd398de9ed5de487825": "d4c95997c88966d84210b382",
+    "81f0949aa4d09f589f785b60": "3fadd8f80b88aa5fc95bae6e",
+    "82e0944027ad48b9c97d3c02": "df05b2eb715c15049748fab8",
+    "84548b6f227c89af1f1b4a43": "e0008008019e15f3b2e827af",
+    "85b516c7958fafd149a7f9bf": "2fc3ea4576644df09e7dc1fd",
+    "8711e3744a51efeb270ece59": "e0172192dba93ad752757edf",
+    "88387deff9047e3378327e0b": "7b6882c047ed536854199e48",
+    "8a73ef45914bcf879a59b5b7": "82d2f17f5aa18c7b309f09ac",
+    "8ecadb2780a196349b6e20b2": "f5a220e504a4424febbf890a",
+    "926793ee0bf4549c6090122d": "2039e9d04c7af66d4658d464",
+    "92736748981aee6c07efea24": "c8911e8107b286ee3816c14f",
+    "9a7eb90dc881a1996f34c256": "77f074d37783b50db4a8dc05",
+    "9daaf950298f7c501b4bfe3d": "0d15cf52adf1d3a80630ee4f",
+    "a0cd969699984362b62409cc": "023f84e59b4052f6f737115f",
+    "acd2b480c59a60654c433704": "181a3e27e3f990f8df319c07",
+    "b57bfd9731882042a53cf371": "e1b20d7d277ec789aa574eda",
+    "b8381dae0365c411cec395b6": "4aacd6db98f0ce728852aa97",
+    "b888063ec527525622ff245c": "af824724219184feced87a1e",
+    "c074e470adb80a0607611679": "8b743fb90d950c337a4c4fa2",
+    "c417a506417c871938fcffd3": "ef5a0c7a671c18f72055f81b",
+    "c8b6a10955bd39be0bc6335c": "bf25ec00675a66c93414ad3f",
+    "cb22892522fe7c7643c72b49": "d0d736dea48e701817cd6c9c",
+    "cd2274c34ed0febf2bae06a8": "52b4ff006608427eac1ce16e",
+    "ce6391f4eb19a8f5308738cb": "757907cf022adcfe7bd4ffd7",
+    "d597ec9175865a0738546ac7": "d829c9e1a7accb7452b5f245",
+    "d864125b0e78dcc927f5e0ef": "3bf82a9c7c4f6a566d7c43f8",
+    "db9d3bf9016280eff2e63b36": "041e651047d51d117e781e5f",
+    "deacb9a1ac2b83677b46b05e": "e75c7943221da191b4dd195a",
+    "e1894c5ba45f26d3d47ecba6": "e94b34975ece46b74febf09c",
+    "e2906c33e4a289ccb4db3b4c": "4c6ce3d202c6309cd38eae5e",
+    "e32f78b065c5bdb1244111c4": "6787a6f378413a4975059597",
+    "e4eca1a488c0415883ab2534": "58158273e1c305e4d04172dd",
+    "e55d2d3a9b21d9379bb63e53": "13f2c956d62e86c204829e0b",
+    "ea9616091809d517c793b639": "0ed0aef093f0b8575b1c1ca4",
+    "eb565eae72500262a5f00840": "b28d79d4d0411865a4222250",
+    "edd02971bd52fd7e59e7b55c": "4ccfa36bdfe2167c7c1c47eb",
+    "f3f4b5e9ed89015404b3db92": "ffa5906022f64b001d6d0f31",
+    "f4dda8d5dc9c930c73aee04e": "51b91e23b1abc0d3eac66bd9",
+    "f4ef4ba2a4722a144be2009c": "f918700df493dee7dd1c7b96",
+    "f67b0bfb7fed817baf7a8889": "84ac3323be3203e27c2ebe7d",
+    "f717a34d76af225f1ddc16a8": "df1284134842f7ca986d7b9c",
+    "fa7a22a129d6b372bd660743": "1952cb049f142c39cbc82aba",
+    "fc55751a6cdf21e697af31e4": "a0cf2d81a1a590b6b57031f1"
+  },
+  "schema": 1
+}
