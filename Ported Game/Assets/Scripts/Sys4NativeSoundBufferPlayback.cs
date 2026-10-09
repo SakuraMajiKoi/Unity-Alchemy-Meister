@@ -17,7 +17,8 @@ internal interface ISys4NativeSoundBufferPlayback
 }
 
 //0048B400 constructor,0048B500 Stop and0048BD20 Start. Explicitly excludes
-// bank locking, buffer construction, stream refill, decoding and persistence.
+// buffer construction, stream refill, decoding and persistence. An explicit
+// same-bank gate supplies0048B500/BD20 synchronization; absent gate is isolated.
 internal sealed class Sys4NativeSoundBufferPlayback
 {
     internal const int BufferLost = unchecked((int)0x88780096);

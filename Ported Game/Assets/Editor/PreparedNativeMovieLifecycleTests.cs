@@ -49,6 +49,9 @@ internal static class PreparedNativeMovieLifecycleTests
         NativeSoundBankProtocolTests.Run(output);
         NativeSoundBankGateTests.Run(output);
         NativeResourceCursorTests.Run(output);
+        NativeSoundBankLoadTests.Run(output);
+        NativeOggInitializationTests.Run(output);
+        NativeOggDecodeTests.Run(output);
         const int width = 17, height = 13, slot = 80;
         var bounds = new Sys4NativeSourceRectangle(2, 1, 15, 12);
         var checks = 0; var pixels = 0; var rendered = 0; var warmSamples = 0;

@@ -1,0 +1,15 @@
+LIBRARY ogg_codec_candidate382
+EXPORTS
+kc_precision
+kc_signal_fixture
+kc_signal_reference
+kc_signal_states
+kc_create
+kc_owners
+kc_flags
+kc_release
+kc_call
+kc_input
+kc_pcm_channel
+kc_fixture
+kc_word

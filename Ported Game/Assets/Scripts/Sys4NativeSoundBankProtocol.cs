@@ -35,8 +35,8 @@ internal interface ISys4NativeSoundLoadFactory
     void ReportDecoderFailure();
 }
 
-// Captured Sound constructor and wrapper/worker protocol. This is not the
-// resource loader, physical gain conversion, device bootstrap or persistence.
+// Captured Sound constructor and wrapper/worker/load protocol. Factory owns
+// real resource allocation, decoding, gain, device bootstrap and persistence.
 // The caller owns native thread affinity; wrappers do not add locks absent
 // from0048AAE0/AB80/AC50/ABF0. Worker callbacks own each reentrant gate.
 internal sealed class Sys4NativeSoundBankProtocol : ISys4NativeSoundPlayingQuery

@@ -8,6 +8,8 @@ using Kamidori.Vfs;
 try
 {
 ProbeProcessSafety.Initialize();
+if(args.Length==4&&args[3]=="--candidate-ogg382"){CandidateOggCodecTests382.Run(args[1],args[2]);return;}
+if(args.Length==4&&args[3]=="--candidate-signal384"){CandidateOggCodecTests382.Run(args[1],args[2]);CandidateOggCodecTests382.RunSignal384(args[1],args[2]);return;}
 if(args.Length==3&&args[2]=="--native-startup-modal360"){NativeJoinedRawBinding.TestAdvStartup(args[0],args[1],true,true,true,true,true,true,true,true,true,true,true,true,true,true);return;}
 if(args.Length==3&&args[2]=="--native-startup-op361"){NativeJoinedRawBinding.TestAdvStartup(args[0],args[1],true,true,true,true,true,true,true,true,true,true,true,true,true,true,true);return;}
 if(args.Length==3&&args[2]=="--native-startup-title362"){NativeJoinedRawBinding.TestAdvStartup(args[0],args[1],true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true);return;}
@@ -21,6 +23,9 @@ if(args.Length==3&&args[2]=="--native-sound-refill369"){NativeSoundStreamRefillT
 if(args.Length==3&&args[2]=="--native-sound-bank372"){NativeSoundBankProtocolTests.Run(args[1]);return;}
 if(args.Length==3&&args[2]=="--native-sound-gates373"){NativeSoundBankGateTests.Run(args[1]);return;}
 if(args.Length==3&&args[2]=="--native-resource-cursor374"){NativeResourceCursorTests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--native-sound-load375"){NativeSoundBankLoadTests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--native-ogg-decode377"){NativeOggDecodeTests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--native-ogg-init376"){NativeOggInitializationTests.Run(args[1]);return;}
 if(args.Length==3&&args[2]=="--native-pcm-quantization370"){NativePcmQuantizationTests.Run(args[0],args[1]);return;}
 if(args.Length==3&&args[2]=="--native-direct-movie-run357"){Directory.CreateDirectory(args[1]);PreparedNativeMovieLifecycleTests.RunDirectStart357(args[1]);return;}
 if(args.Length==3&&args[2]=="--native-session-bindings355"){Directory.CreateDirectory(args[1]);NativeSessionSaveTests.RunFreshBindings(new LegacyGameVfs(Path.Combine(args[0],"Ported Game/Original Game"),Path.Combine(args[0],"Ported Game/Mods"),Path.Combine(args[0],"Ported Game/Remaster")),args[1]);return;}

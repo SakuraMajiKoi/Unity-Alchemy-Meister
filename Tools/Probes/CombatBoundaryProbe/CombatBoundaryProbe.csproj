@@ -81,6 +81,10 @@
     <Compile Include="../../../Ported Game/Assets/Editor/NativeSoundBankProtocolTests.cs" />
     <Compile Include="../../../Ported Game/Assets/Editor/NativeSoundBankGateTests.cs" />
     <Compile Include="../../../Ported Game/Assets/Editor/NativeResourceCursorTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeSoundBankLoadTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeOggInitializationTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeOggDecodeTests.cs" />
+    <Compile Include="../../../Ported Game/Assets/Scripts/Sys4NativeOggDecode.cs" />
     <Compile Include="../../../Ported Game/Assets/Editor/NativePcmQuantizationTests.cs" />
     <Compile Include="../../../Ported Game/Assets/Editor/PreparedNativeMovieRuntimeTests.cs" />
     <Compile Include="../../../Ported Game/Assets/Editor/PreparedNativeMovieVmTests.cs" />

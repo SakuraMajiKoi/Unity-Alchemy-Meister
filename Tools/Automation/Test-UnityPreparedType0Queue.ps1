@@ -107,6 +107,12 @@ try{
         if($soundGates.status -ne 'PASS' -or $soundGates.checks -ne 31){throw 'Incomplete native Sound same-bank buffer gate/unload proof'}
         $resourceCursor=Get-Content -LiteralPath (Join-Path $output 'native-resource-cursor374-tests.json') -Raw|ConvertFrom-Json
         if($resourceCursor.status -ne 'PASS' -or $resourceCursor.checks -ne 23){throw 'Incomplete native resource cursor acquire/release/close proof'}
+        $soundLoad=Get-Content -LiteralPath (Join-Path $output 'native-sound-load375-tests.json') -Raw|ConvertFrom-Json
+        if($soundLoad.status -ne 'PASS' -or $soundLoad.checks -ne 27){throw 'Incomplete native Sound resource replacement/load protocol proof'}
+        $oggInit=Get-Content -LiteralPath (Join-Path $output 'native-ogg-init376-tests.json') -Raw|ConvertFrom-Json
+        if($oggInit.status -ne 'PASS' -or $oggInit.checks -ne 36){throw 'Incomplete native Ogg initialization/resource/reset proof'}
+        $oggDecode=Get-Content -LiteralPath (Join-Path $output 'native-ogg-decode377-tests.json') -Raw|ConvertFrom-Json
+        if($oggDecode.status -ne 'PASS' -or $oggDecode.checks -ne 30){throw 'Incomplete native Ogg decode/EOF/PCM protocol proof'}
         $pcmQuantization=Get-Content -LiteralPath (Join-Path $output 'native-pcm-quantization370-tests.json') -Raw|ConvertFrom-Json
         if($pcmQuantization.status -ne 'PASS' -or $pcmQuantization.checks -ne 27 -or $pcmQuantization.machineConversions -ne 540744){throw 'Incomplete native PCM precision/interleave proof'}
         if($modalClock.status -ne 'PASS' -or $modalClock.checks -ne 12){throw 'Incomplete typed native modal Sleep0/journal/replay proof'}
