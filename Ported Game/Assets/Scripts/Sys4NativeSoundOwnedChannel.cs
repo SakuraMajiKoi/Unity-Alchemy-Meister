@@ -63,14 +63,18 @@ internal sealed class Sys4NativeSoundOwnedChannel : ISys4NativeSoundLoadChannel
         // contract is implemented, reject before changing any existing owner.
         if (playback != null || device.BufferPresent || device.NotificationPresent)
             throw new NotSupportedException("Only fresh Sound channel preparation is implemented.");
-        var format = rawFormat as Sys4NativeOggPcmFormat
-            ?? throw new NotSupportedException("Sound format provenance is not implemented.");
+        // 48BB00 reads format+8 (average bytes/sec) and +0xE (bits) from the
+        // decoder's format: Ogg-built PCM or a WavePCM raw fmt chunk.
+        uint average; int bits;
+        if (rawFormat is Sys4NativeOggPcmFormat ogg) { average = ogg.AverageBytesPerSecond; bits = ogg.Bits; }
+        else if (rawFormat is Sys4NativeRawWaveFormat wave) { average = wave.AverageBytesPerSecond; bits = wave.Bits; }
+        else throw new NotSupportedException("Sound format provenance is not implemented.");
         var ownedDecoder = decoder ?? throw new NotSupportedException("Sound decoder is absent.");
-        int bytes = unchecked((int)((format.AverageBytesPerSecond & 0x3fffffffu) << 1));
+        int bytes = unchecked((int)((average & 0x3fffffffu) << 1));
         playback = new Sys4NativeSoundBufferPlayback(device, bytes, gate);
-        stream = new Sys4NativeSoundStreamRefill(device, ownedDecoder, playback, format.Bits);
+        stream = new Sys4NativeSoundStreamRefill(device, ownedDecoder, playback, bits);
         device.BindRefill(stream.Refill);
-        return device.Prepare(format, bytes);
+        return device.Prepare(rawFormat, bytes);
     }
 
     public int Start(int mode) { RequireLive(); return Playback.Start(mode); }

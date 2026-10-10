@@ -26,7 +26,7 @@ internal static class Sys4DirectSoundCom
     [UnmanagedFunctionPointer(CallingConvention.StdCall)] internal delegate int Lock(IntPtr self, uint offset, uint bytes, out IntPtr first, out uint firstBytes, out IntPtr second, out uint secondBytes, uint flags);
     [UnmanagedFunctionPointer(CallingConvention.StdCall)] internal delegate int Play(IntPtr self, uint reserved, uint priority, uint flags);
     [UnmanagedFunctionPointer(CallingConvention.StdCall)] internal delegate int Position(IntPtr self, uint position);
-    [UnmanagedFunctionPointer(CallingConvention.StdCall)] internal delegate int Format(IntPtr self, ref WaveFormat format);
+    [UnmanagedFunctionPointer(CallingConvention.StdCall)] internal delegate int Format(IntPtr self, IntPtr format);
     [UnmanagedFunctionPointer(CallingConvention.StdCall)] internal delegate int Unary(IntPtr self);
     [UnmanagedFunctionPointer(CallingConvention.StdCall)] internal delegate int Volume(IntPtr self, int volume);
     [UnmanagedFunctionPointer(CallingConvention.StdCall)] internal delegate int ReadVolume(IntPtr self, out int volume);
@@ -51,6 +51,25 @@ internal static class Sys4DirectSoundCom
         if (owner == IntPtr.Zero) return;
         var value = owner; owner = IntPtr.Zero;
         Slot<Release>(value, SlotRelease)(value);
+    }
+    // Native passes the decoder's format pointer: raw fmt bytes for WavePCM. PCM
+    // DirectSound ignores cbSize; the zero tail stands in for unspecified heap bytes.
+    internal static byte[] Bytes(object format)
+    {
+        if (format is Sys4NativeRawWaveFormat wave)
+        {
+            var bytes = new byte[Math.Max(wave.Bytes.Length, 18)];
+            Buffer.BlockCopy(wave.Bytes, 0, bytes, 0, wave.Bytes.Length);
+            return bytes;
+        }
+        if (format is Sys4NativeOggPcmFormat ogg)
+        {
+            var value = From(ogg); var bytes = new byte[Marshal.SizeOf(typeof(WaveFormat))];
+            var pinned = GCHandle.Alloc(bytes, GCHandleType.Pinned);
+            try { Marshal.StructureToPtr(value, pinned.AddrOfPinnedObject(), false); } finally { pinned.Free(); }
+            return bytes;
+        }
+        throw new NotSupportedException("Sound format provenance is not implemented.");
     }
     internal static WaveFormat From(Sys4NativeOggPcmFormat format) => new WaveFormat
     {
@@ -83,6 +102,10 @@ internal sealed class Sys4NativeDirectSoundBank : IDisposable
     private readonly Sys4NativeDirectSoundChannel?[] devices = new Sys4NativeDirectSoundChannel?[Sys4NativeSoundBankProtocol.ChannelCount];
     // Live main-thread x87 precision at 0048ACD0; supplied by the canonical owner, never defaulted.
     internal Sys4NativePcmPrecision? MainThreadPrecision { get; set; }
+    // Diagnostic automation profile only: every secondary is held at DSBVOLUME_MIN;
+    // native attenuation requests are recorded per channel, never altered.
+    internal bool DiagnosticMute { get; set; }
+    internal Action<int, int>? ObserveAttenuation;
     private bool retired;
     internal int Field420 { get; private set; } // 0048A7B0 stores its fourth argument; meaning unassessed.
     internal Exception? WorkerFailure { get; private set; }
@@ -92,6 +115,7 @@ internal sealed class Sys4NativeDirectSoundBank : IDisposable
     internal IntPtr Primary40C => primary;
     internal IntPtr Silence410 => silence;
     internal bool WorkerAlive => worker != null && worker.IsAlive;
+    internal bool IsWorkerThread => worker != null && Thread.CurrentThread == worker;
     internal ThreadPriority? WorkerPriority => worker?.Priority;
     internal int CreatedEvents { get { int n = 0; foreach (var e in events) if (e != IntPtr.Zero) n++; return n; } }
 
@@ -181,9 +205,9 @@ internal sealed class Sys4NativeDirectSoundBank : IDisposable
     internal int SetPrimaryFormat(object format)
     {
         RequireLive();
-        var known = format as Sys4NativeOggPcmFormat ?? throw new NotSupportedException("Sound format provenance is not implemented.");
-        var wave = Sys4DirectSoundCom.From(known);
-        return Sys4DirectSoundCom.Slot<Sys4DirectSoundCom.Format>(primary, Sys4DirectSoundCom.SlotFormat)(primary, ref wave);
+        var pinned = GCHandle.Alloc(Sys4DirectSoundCom.Bytes(format), GCHandleType.Pinned);
+        try { return Sys4DirectSoundCom.Slot<Sys4DirectSoundCom.Format>(primary, Sys4DirectSoundCom.SlotFormat)(primary, pinned.AddrOfPinnedObject()); }
+        finally { pinned.Free(); }
     }
 
     // 0048AF80 passes &events[4*channel] into 0048B400.
@@ -229,6 +253,8 @@ internal sealed class Sys4NativeDirectSoundBank : IDisposable
     public void Dispose()
     {
         if (retired) return;
+        // Devices whose native setup never created a buffer/notification own no COM state.
+        foreach (var owner in devices) owner?.RetireUnprepared();
         if (Volatile.Read(ref liveChannels) != 0) throw new InvalidOperationException("Unload Sound channels before bank retirement.");
         if (worker != null)
         {
@@ -274,11 +300,9 @@ internal sealed class Sys4NativeDirectSoundChannel : ISys4NativeSoundChannelDevi
     public int Prepare(object format, int bufferBytes)
     {
         RequireLive();
-        var known = format as Sys4NativeOggPcmFormat ?? throw new NotSupportedException("Sound format provenance is not implemented.");
         if (bufferBytes <= 0) throw new NotSupportedException("Uncaptured Sound ring size.");
         var device = bank.Device408;
-        var wave = Sys4DirectSoundCom.From(known);
-        var pinned = GCHandle.Alloc(wave, GCHandleType.Pinned);
+        var pinned = GCHandle.Alloc(Sys4DirectSoundCom.Bytes(format), GCHandleType.Pinned);
         int result;
         try
         {
@@ -287,6 +311,7 @@ internal sealed class Sys4NativeDirectSoundChannel : ISys4NativeSoundChannelDevi
         }
         finally { pinned.Free(); }
         if (result != 0) { diagnostic("Sound:" + channel + ":CreateSoundBuffer:" + result.ToString("X8")); return 0; }
+        if (bank.DiagnosticMute && PhysicalVolume(-10000) != 0) throw new NotSupportedException("Diagnostic mute could not be established.");
         var iid = Sys4DirectSoundCom.NotifyIid;
         result = Sys4DirectSoundCom.Slot<Sys4DirectSoundCom.Query>(buffer, Sys4DirectSoundCom.SlotQuery)(buffer, ref iid, out notify);
         if (result != 0) { diagnostic("Sound:" + channel + ":QueryInterface:" + result.ToString("X8")); return 0; }
@@ -307,7 +332,14 @@ internal sealed class Sys4NativeDirectSoundChannel : ISys4NativeSoundChannelDevi
     public int RestoreBuffer() => Sys4DirectSoundCom.Slot<Sys4DirectSoundCom.Unary>(buffer, Sys4DirectSoundCom.SlotRestore)(buffer);
     public int Restore() => RestoreBuffer();
     public void ReportFailure(int result) => diagnostic("Sound:" + channel + ":" + result.ToString("X8"));
-    internal int SetVolume(int attenuation) => Sys4DirectSoundCom.Slot<Sys4DirectSoundCom.Volume>(buffer, Sys4DirectSoundCom.SlotVolume)(buffer, attenuation);
+    internal int SetVolume(int attenuation)
+    {
+        bank.ObserveAttenuation?.Invoke(channel, attenuation);
+        if (!bank.DiagnosticMute) return PhysicalVolume(attenuation);
+        // DirectSound range contract (physically verified in491) decides the result; physical level stays muted.
+        return attenuation < -10000 || attenuation > 0 ? unchecked((int)0x80070057) : PhysicalVolume(-10000);
+    }
+    private int PhysicalVolume(int attenuation) => Sys4DirectSoundCom.Slot<Sys4DirectSoundCom.Volume>(buffer, Sys4DirectSoundCom.SlotVolume)(buffer, attenuation);
     internal int DiagnosticVolume(out int attenuation) => Sys4DirectSoundCom.Slot<Sys4DirectSoundCom.ReadVolume>(buffer, Sys4DirectSoundCom.SlotReadVolume)(buffer, out attenuation);
 
     public int Lock(int offset, int count, out Sys4NativeSoundBufferLock regions)

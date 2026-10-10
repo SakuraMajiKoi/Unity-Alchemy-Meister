@@ -40,9 +40,18 @@ public sealed class Sys4AudioState
             throw new System.InvalidOperationException("Native sound query requires a fresh explicit owner.");
         nativeSoundPlaying=query;
     }
+    private ISys4NativeSeOwner? nativeSe;
+    internal bool NativeSeAttached=>nativeSe!=null;
+    // Canonical native SE owner (engine+1401C). Mirror counts remain engine-neutral.
+    internal void AttachNativeSe(ISys4NativeSeOwner owner)
+    {
+        if(owner==null||nativeSe!=null)
+            throw new System.InvalidOperationException("Native SE requires a fresh explicit owner.");
+        nativeSe=owner;
+    }
     internal void ValidateNativeSoundSave()
     {
-        if(nativeSoundPlaying!=null)
+        if(nativeSoundPlaying!=null||nativeSe!=null)
             throw new System.NotSupportedException("Native Sound producer/channel persistence is not implemented.");
     }
     private ISys4NativeBgmFadeBackend? _nativeBgmBackend;
@@ -185,6 +194,7 @@ public sealed class Sys4AudioState
     {
         if (!IsValidChannel(channelId))
             return false;
+        nativeSe?.Load(channelId, soundId); //0041E250→0048A0E0.
         _channels[channelId] = new Sys4AudioChannel(channelId, soundId)
         {
             PlaybackRequestSerial = ++_playbackRequestSerial
@@ -195,6 +205,7 @@ public sealed class Sys4AudioState
 
     public void Restart(int channelId, int loopMode = 0)
     {
+        if(nativeSe!=null){nativeSe.Start(channelId,loopMode);return;} //0041E290→0048A1A0.
         if (!SoundBackendAvailable || !SoundControlAvailable || !IsValidChannel(channelId) ||
             !_channels.TryGetValue(channelId, out var channel))
         {
@@ -227,6 +238,7 @@ public sealed class Sys4AudioState
 
     public void Stop(int channelId)
     {
+        if(nativeSe!=null){nativeSe.Stop(channelId);_channels.Remove(channelId);StopCount++;return;} //0041E2D0→0048A1D0.
         if (!IsValidChannel(channelId))
         {
             IgnoredControlCount++;

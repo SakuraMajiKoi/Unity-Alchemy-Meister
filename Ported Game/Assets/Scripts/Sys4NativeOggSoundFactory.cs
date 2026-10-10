@@ -12,12 +12,35 @@ internal sealed class Sys4NativeOggSoundFactory : ISys4NativeSoundLoadFactory
     {
         private readonly Sys4NativeOggInitialization owner;
         private readonly ISys4NativeOggDecodeCodec codec;
-        internal Decoder(Sys4NativeOggInitialization owner, ISys4NativeOggDecodeCodec codec) { this.owner = owner; this.codec = codec; }
-        public object? Initialize(Sys4NativeResourceCursor resource) => owner.Initialize(resource);
-        public int DecodeNext() => owner.DecodeNext();
+        private readonly Sys4NativeDirectSoundBank bank;
+        private readonly int constructed;
+        private int current;
+        internal Decoder(Sys4NativeOggInitialization owner, ISys4NativeOggDecodeCodec codec, Sys4NativeDirectSoundBank bank)
+        {
+            this.owner = owner; this.codec = codec; this.bank = bank;
+            current = constructed = codec.ReadKnownPrecision() == Sys4NativePcmPrecision.Single24 ? 24 : 53;
+        }
+        // Native x87 control state is per thread: the 0048A570 worker runs at
+        // CW027F (actual476/370), main-thread prefill/initialization at the
+        // main context, else the codec's explicitly constructed context.
+        private void Context()
+        {
+            int bits = bank.IsWorkerThread ? 53 : bank.MainThreadPrecision switch
+            {
+                null => constructed,
+                Sys4NativePcmPrecision.Single24 => 24,
+                Sys4NativePcmPrecision.Double53 => 53,
+                _ => throw new NotSupportedException("Unproven main-thread x87 context.")
+            };
+            if (bits == current) return;
+            var precision = codec as ISys4NativeOggPrecisionOwner ?? throw new NotSupportedException("Codec owner cannot select its x87 context.");
+            precision.SetOwnedPrecision(bits); current = bits;
+        }
+        public object? Initialize(Sys4NativeResourceCursor resource) { Context(); return owner.Initialize(resource); }
+        public int DecodeNext() { Context(); return owner.DecodeNext(); }
         public int ReadLength() => owner.ReadLength();
         public byte[] ReadData() => owner.ReadData();
-        public void Rewind() => ((ISys4NativeSoundStreamDecoder)owner).Rewind();
+        public void Rewind() { Context(); ((ISys4NativeSoundStreamDecoder)owner).Rewind(); }
         // Native deleting destructor (46DD20) retires codec state;the owned
         // transport then proves logical retirement of the worker owner.
         public void Destroy() { owner.Destroy(); (codec as IDisposable)?.Dispose(); }
@@ -49,11 +72,12 @@ internal sealed class Sys4NativeOggSoundFactory : ISys4NativeSoundLoadFactory
 
     public ISys4NativeSoundLoadDecoder? CreateDecoder(uint signature)
     {
-        if (signature != 0x5367674fu) throw new NotSupportedException("RIFF/AOGG Sound decoder families are not implemented.");
         var device = pending ?? throw new NotSupportedException("Sound decoder without its channel device.");
+        if (signature == 0x46464952u) { var wave = new Sys4NativeWavePcm(diagnostic); device.Decoder = wave; return wave; } //004901F0.
+        if (signature != 0x5367674fu) throw new NotSupportedException("AOGG Sound decoder family is not implemented.");
         var length = ResourceLength ?? throw new NotSupportedException("Sound resource length provenance is absent.");
         var transport = codec();
-        var decoder = new Decoder(new Sys4NativeOggInitialization(transport, length), transport);
+        var decoder = new Decoder(new Sys4NativeOggInitialization(transport, length), transport, bank);
         device.Decoder = decoder;
         return decoder;
     }

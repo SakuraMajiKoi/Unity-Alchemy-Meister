@@ -810,6 +810,28 @@
       "subsystem": "Managed physical Sound490 regression harness",
       "test": "PhysicalSound490Tier2After491"
     },
+    "348e93f61f46e411ce812943": {
+      "build": null,
+      "candidate_family": "50d85bb8e79444c9aafd4dc1",
+      "cause": null,
+      "classification": "unclassified retained failure",
+      "normalized_signature": "authentic startup SE is RIFF but factory supported only OggS",
+      "occurrences": {
+        "07ca8b27501712485f571dea": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSe495Dev1/failure.txt",
+            "sha256": "da1c195df7654b85cb448c3a7a1c03b767bf296618a168b86fd11ffaa3deef33"
+          },
+          "measurements": {},
+          "raw_signature": "NotSupportedException: RIFF/AOGG Sound decoder families are not implemented.",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "Native SE495",
+      "test": "NativeSe495Dev1"
+    },
     "357fc34be317e6db9fda6b92": {
       "build": "DD7943147511D0007575C03DE031265B9896E298BA9E69D02612863395DF38A5",
       "candidate_family": "4565c1c498b18e9793350502",
@@ -1483,6 +1505,28 @@
       "resolution": "unresolved",
       "subsystem": "raw constructor vtable operand audit",
       "test": "NativeSoundRing479"
+    },
+    "6ddecc860d2a21d4297bea0f": {
+      "build": null,
+      "candidate_family": "cb6395290e8fdf1d2c88ecb9",
+      "cause": null,
+      "classification": "unclassified retained failure",
+      "normalized_signature": "winmm memory-file oracle setup could not descend",
+      "occurrences": {
+        "d4722c855927dab3c8312317": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSe496Dev1/failure.txt",
+            "sha256": "e1cd5bf1d21472bffe21a667876174ae8fc366dd08d5778f917e0f9e62afec86"
+          },
+          "measurements": {},
+          "raw_signature": "Exception: memory RIFF (mmioDescend 265)",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "Native WavePCM496 oracle",
+      "test": "NativeSe496Dev1"
     },
     "702506b09ef6483b96172ecc": {
       "build": "NativeStreamSetup466NamedBuild",
@@ -2742,6 +2786,28 @@
       "subsystem": "native owned physical D3D device",
       "test": "NativeAudioContexts476"
     },
+    "bfe29589fc8c1f4dfaf3941a": {
+      "build": null,
+      "candidate_family": "86761a6e88ea1f253ba6da27",
+      "cause": null,
+      "classification": "unclassified retained failure",
+      "normalized_signature": "MMIOINFO marshalled with natural alignment instead of pshpack1",
+      "occurrences": {
+        "3dc716f80f093af6074e3da1": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSe496Dev2/failure.txt",
+            "sha256": "44dfab24f103799ba40a050fdb0689f8f6b232228dd861238779b4f91ae1ace1"
+          },
+          "measurements": {},
+          "raw_signature": "Exception: WavePCM format SE020.WAV",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "Native WavePCM496 runtime",
+      "test": "NativeSe496Dev2"
+    },
     "c0b2f47a5258fb347101c0ea": {
       "build": "NativeSoundRing480Compared",
       "candidate_family": "4a8c8e8174a752b17b074785",
@@ -3542,6 +3608,7 @@
     "01049e7b3793191ad72fad7e": "pinned",
     "0643d3d033cd2d344652a901": "pinned",
     "078fa27940cd81df751eccde": "pinned",
+    "07ca8b27501712485f571dea": "pinned",
     "0995c867bdf7fc9f108c579b": "pinned",
     "0be3b83622744cbebe0db210": "pinned",
     "0f0f32a729193212aba5f4f8": "pinned",
@@ -3581,6 +3648,7 @@
     "3b04a81188af384da03274c0": "pinned",
     "3c150f461a833963eec7e542": "pinned",
     "3cfe00204ffad59542aba998": "pinned",
+    "3dc716f80f093af6074e3da1": "pinned",
     "4301232de509de9cb54062ac": "pinned",
     "470004189e36cf8ada74156c": "pinned",
     "4822935ff953edeeac883b88": "pinned",
@@ -3658,6 +3726,7 @@
     "cd2274c34ed0febf2bae06a8": "pinned",
     "ce6391f4eb19a8f5308738cb": "pinned",
     "d02a0b2e261d742f25b68e0a": "pinned",
+    "d4722c855927dab3c8312317": "pinned",
     "d597ec9175865a0738546ac7": "pinned",
     "d6d12a74d4e4fc5c8fd6b2ee": "pinned",
     "d864125b0e78dcc927f5e0ef": "pinned",
@@ -3689,6 +3758,7 @@
     "01049e7b3793191ad72fad7e": "11bd54cf944b9ba461712a72",
     "0643d3d033cd2d344652a901": "78b1759c13ce465ff2a3e792",
     "078fa27940cd81df751eccde": "d75e4682f3615913cde0cb49",
+    "07ca8b27501712485f571dea": "348e93f61f46e411ce812943",
     "0995c867bdf7fc9f108c579b": "2de3dd562e842dab0e164dd7",
     "0be3b83622744cbebe0db210": "3db3ee0cb79fa7f89a0224e7",
     "0f0f32a729193212aba5f4f8": "051ff2172ac85e08b72950ef",
@@ -3728,6 +3798,7 @@
     "3b04a81188af384da03274c0": "14bacf73e868310f2758a33c",
     "3c150f461a833963eec7e542": "72f99b0903c4a7405f4a6277",
     "3cfe00204ffad59542aba998": "1b90796394e1ba7a07c57047",
+    "3dc716f80f093af6074e3da1": "bfe29589fc8c1f4dfaf3941a",
     "4301232de509de9cb54062ac": "310d6ffede39a0922d9fce01",
     "470004189e36cf8ada74156c": "719508e25ad4a462a88af741",
     "4822935ff953edeeac883b88": "90c1d8f1d50eac99cdcac3da",
@@ -3805,6 +3876,7 @@
     "cd2274c34ed0febf2bae06a8": "52b4ff006608427eac1ce16e",
     "ce6391f4eb19a8f5308738cb": "757907cf022adcfe7bd4ffd7",
     "d02a0b2e261d742f25b68e0a": "b2c9db5f7d3cbef5edd82cbf",
+    "d4722c855927dab3c8312317": "6ddecc860d2a21d4297bea0f",
     "d597ec9175865a0738546ac7": "d829c9e1a7accb7452b5f245",
     "d6d12a74d4e4fc5c8fd6b2ee": "fb43e5c64d752ceb82bb010d",
     "d864125b0e78dcc927f5e0ef": "3bf82a9c7c4f6a566d7c43f8",

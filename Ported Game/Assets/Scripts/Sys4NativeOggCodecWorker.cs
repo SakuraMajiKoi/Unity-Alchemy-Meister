@@ -13,7 +13,10 @@ namespace Kamidori.Scripting
 // x86 codec bridge, served by the owned native x86 worker489. Codec pointers stay
 // in the worker; resource reads, cursor, decode protocol and S16 conversion stay
 // managed. Synchronous per-call RPC is not an audio-refill scheduling policy.
-internal sealed class Sys4NativeOggCodecWorker : ISys4NativeOggDecodeCodec, IDisposable
+// Explicit per-call x87 context selection for the owned codec state.
+internal interface ISys4NativeOggPrecisionOwner { void SetOwnedPrecision(int bits); }
+
+internal sealed class Sys4NativeOggCodecWorker : ISys4NativeOggDecodeCodec, ISys4NativeOggPrecisionOwner, IDisposable
 {
     // Owned transport IDs and bounds; not SYS4 opcodes or native timing constants.
     private const int Magic = 0x474F4747, Version = 1, Maximum = 1024 * 1024, SafetyTimeoutMs = 30000;
@@ -160,7 +163,7 @@ internal sealed class Sys4NativeOggCodecWorker : ISys4NativeOggDecodeCodec, IDis
     internal int WriteOwnedSignal(string path) => Invoke(34, payload: Payload(w => w.Write(path)));
     internal int WriteSignalReference(string source, string output, int initial, int decode) => Invoke(35, payload: Payload(w => { w.Write(source); w.Write(output); w.Write(initial); w.Write(decode); }));
     internal int SignalStateCount => Invoke(36);
-    internal void SetOwnedPrecision(int bits)
+    public void SetOwnedPrecision(int bits)
     {
         lock (gate) RequireAlive();
         if (bits != 24 && bits != 53) throw new NotSupportedException("Explicit24/53 precision required.");
