@@ -1,11 +1,18 @@
 // Private synthetic owner/resource proof; no original imports or installed saves.
 #include "ogg469_helpers.h"
 #include "owner_audit470.h"
+#include <type_traits>
 static unsigned cookie470=0;
 [[noreturn]] static void trap470(){fputs("FAIL: excluded native owner/resource path\n",stderr);fflush(stderr);TerminateProcess(GetCurrentProcess(),3);__assume(0);}
 static void __fastcall cookieCheck470(unsigned value){if(value!=cookie470)trap470();}
 static EXCEPTION_DISPOSITION __cdecl handler470(EXCEPTION_RECORD*,void*,CONTEXT*,void*){trap470();}
-static unsigned fs470(){unsigned value;__asm{mov eax,fs:[0] mov value,eax}return value;}
+static unsigned fs470(){unsigned value;
+    __asm {
+        mov eax,fs:[0]
+        mov value,eax
+    }
+    return value;
+}
 static unsigned get470(const void*p,size_t at){unsigned v;memcpy(&v,(const char*)p+at,4);return v;}
 static void put470(void*p,size_t at,unsigned v){memcpy((char*)p+at,&v,4);}
 struct Cursor470{unsigned current=0;bool open=true;};

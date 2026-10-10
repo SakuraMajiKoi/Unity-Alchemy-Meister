@@ -88,6 +88,27 @@ class ProgressContracts(unittest.TestCase):
         progress.run(self.root)
         self.assertEqual(self.state()['matrix'][0]['stages']['native'], 'stale/invalid evidence')
 
+    def test_array_trace_payload_does_not_promote_acceptance(self):
+        self.write('evidence/result.json', json.dumps([dict(action=0, status=1, state=[0, 1]), 42]))
+        self.artifact['reports'] = [self.ref('evidence/result.json')]
+        self.write('evidence/manifest.json', json.dumps(self.artifact))
+        self.meta['boundaries'][0]['sha256'] = self.ref('evidence/manifest.json')['sha256']
+        self.save_meta()
+        progress.run(self.root)
+        self.assertEqual(self.state()['matrix'][0]['stages']['acceptance'], 'open')
+        self.assertEqual(self.state()['matrix'][0]['stages']['production'], 'not integrated')
+        self.assertTrue(progress.run(self.root, True))
+
+    def test_array_explicit_failure_is_retained(self):
+        self.write('evidence/result.json', json.dumps([dict(status='PASS'), dict(status='FAIL_SCOPED')]))
+        self.artifact['reports'] = [self.ref('evidence/result.json')]
+        self.write('evidence/manifest.json', json.dumps(self.artifact))
+        self.meta['boundaries'][0]['sha256'] = self.ref('evidence/manifest.json')['sha256']
+        self.save_meta()
+        progress.run(self.root)
+        self.assertTrue(any('recorded regression' in x for x in self.state()['failure_history']))
+        self.assertEqual(self.state()['matrix'][0]['stages']['native'], 'stale/invalid evidence')
+
     def test_regression_persists_after_unrelated_pass_and_manifest_replacement(self):
         self.write('evidence/result.json', json.dumps(dict(status='FAIL', checks=1)))
         self.artifact['reports'] = [self.ref('evidence/result.json')]

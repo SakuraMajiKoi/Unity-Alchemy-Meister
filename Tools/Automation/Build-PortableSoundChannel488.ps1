@@ -1,0 +1,18 @@
+param([string]$Output='Tools/Artifacts/CombatC3Animated/ManagedSoundChannel488Portable')
+$ErrorActionPreference='Stop';$root=(Get-Location).Path;$outputPath=[IO.Path]::GetFullPath((Join-Path $root $Output));$allowed=[IO.Path]::GetFullPath((Join-Path $root 'Tools/Artifacts'))+[IO.Path]::DirectorySeparatorChar
+if(-not $outputPath.StartsWith($allowed,[StringComparison]::OrdinalIgnoreCase)-or(Test-Path -LiteralPath $outputPath)){throw 'Fresh portable build required'}
+$prior=Get-Content -LiteralPath 'Tools/Artifacts/CombatC3Animated/ManagedSoundChannel488Compared/identity.json' -Raw|ConvertFrom-Json
+$sources=@($prior.sources|Where-Object{$_.path.StartsWith('Ported Game/Assets/Scripts/')});if($sources.Count-ne10){throw 'Incomplete portable source closure'}
+foreach($pin in $sources+$prior.protected){if((Get-FileHash -LiteralPath (Join-Path $root $pin.path)).Hash-ne$pin.sha256){throw "Changed identity:$($pin.path)"}}
+New-Item -ItemType Directory -Path $outputPath|Out-Null
+$items=($sources|ForEach-Object{'<Compile Include="'+[Security.SecurityElement]::Escape((Join-Path $root $_.path))+'" />'})-join''
+$project='<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>netstandard2.1</TargetFramework><EnableDefaultCompileItems>false</EnableDefaultCompileItems><Nullable>enable</Nullable><LangVersion>latest</LangVersion></PropertyGroup><ItemGroup>'+$items+'</ItemGroup></Project>'
+$projectPath=Join-Path $outputPath 'Portable.csproj';[IO.File]::WriteAllText($projectPath,$project)
+$info=[Diagnostics.ProcessStartInfo]::new('dotnet.exe');$info.UseShellExecute=$false;$info.CreateNoWindow=$true;$info.WindowStyle='Hidden';$info.RedirectStandardOutput=$true;$info.RedirectStandardError=$true
+foreach($argument in @('build',$projectPath,'--configuration','Release','--output',(Join-Path $outputPath 'Library'),'--ignore-failed-sources')){$info.ArgumentList.Add($argument)}
+$process=[Diagnostics.Process]::Start($info);$stdout=$process.StandardOutput.ReadToEndAsync();$stderr=$process.StandardError.ReadToEndAsync();$watch=[Diagnostics.Stopwatch]::StartNew();$timedOut=-not$process.WaitForExit(180000);if($timedOut){$process.Kill($true);$process.WaitForExit()};$watch.Stop()
+[IO.File]::WriteAllText((Join-Path $outputPath 'build.stdout.log'),$stdout.GetAwaiter().GetResult());[IO.File]::WriteAllText((Join-Path $outputPath 'build.stderr.log'),$stderr.GetAwaiter().GetResult());@{exitCode=$process.ExitCode;timedOut=$timedOut;seconds=$watch.Elapsed.TotalSeconds}|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $outputPath 'process.json');if($timedOut-or$process.ExitCode-ne0){throw 'Portable channel build failed'};$process.Dispose()
+foreach($pin in $sources+$prior.protected){if((Get-FileHash -LiteralPath (Join-Path $root $pin.path)).Hash-ne$pin.sha256){throw "Changed identity:$($pin.path)"}}
+$binary=Join-Path $outputPath 'Library/Portable.dll';if(-not(Test-Path -LiteralPath $binary)){throw 'No fresh portable output'}
+@{status='PASS_SCOPED_NETSTANDARD21_SOUND_CHANNEL_BUILD';scope='Ten pure C# channel dependencies build for netstandard2.1;not Unity execution,physical audio,persistence or canonical integration.';sources=$sources;protected=$prior.protected;binary=@{path=$Output.Replace('\','/')+'/Library/Portable.dll';sha256=(Get-FileHash -LiteralPath $binary).Hash;writtenUtc=(Get-Item -LiteralPath $binary).LastWriteTimeUtc.ToString('o')};runner=@{path='Tools/Automation/Build-PortableSoundChannel488.ps1';sha256=(Get-FileHash -LiteralPath $PSCommandPath).Hash}}|ConvertTo-Json -Depth 8|Set-Content -LiteralPath (Join-Path $outputPath 'identity.json')
+'PASS pure C# owned-channel closure builds netstandard2.1;Unity acceptance separate.'

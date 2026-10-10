@@ -231,6 +231,50 @@
       "subsystem": "unclassified",
       "test": "native-opening361-frame-budget.json"
     },
+    "114a95a43ee869aa67213b61": {
+      "build": "NativeOggInitialization471MacroBuild",
+      "candidate_family": "c291e4adcb6303f16f9b2784",
+      "cause": null,
+      "classification": "callback construction-phase assertion",
+      "normalized_signature": "shared ordered MDCT sizes on repeated owner initialization",
+      "occurrences": {
+        "348ea4780235fa382e393557": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeOggInitialization471Compared/repeat-0.stderr.log",
+            "sha256": "c377c7547351f1c88e6b4356d7232ed71fb357fe36f1e1f26ff37cfb45fc8f01"
+          },
+          "measurements": {},
+          "raw_signature": "FAIL callback: shared ordered MDCT sizes\nOwned fixture exit4; no original process.",
+          "recorded_build": "NativeOggInitialization471MacroBuild",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-callback-oracle",
+      "test": "NativeOggInitialization471Compared"
+    },
+    "11bd54cf944b9ba461712a72": {
+      "build": null,
+      "candidate_family": "002e68617c3344890b0c0df3",
+      "cause": null,
+      "classification": "uncaptured expected global operand set",
+      "normalized_signature": "NativeSoundRing global operand set differs from six expected addresses",
+      "occurrences": {
+        "01049e7b3793191ad72fad7e": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSoundRing479GlobalsRejected/failure.txt",
+            "sha256": "7e2ec8c825c813bc40a34fb5bf9e1d2f547813d54e9099e9ab140919f1133d97"
+          },
+          "measurements": {},
+          "raw_signature": "AssertionError: native ring global operand set differs from expected six addresses; exact operand list not yet printed.\n",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "raw Ghidra global operand audit",
+      "test": "NativeSoundRing479"
+    },
     "13aaf5b75d138a61983bf29f": {
       "build": null,
       "candidate_family": "3e6d1a0ce726603fc342e458",
@@ -320,6 +364,28 @@
       "resolution": "unresolved",
       "subsystem": "native mapping memory/cursor audit",
       "test": "Audit-NativeMappingParse455"
+    },
+    "16188014188b2c3c1f19c7e4": {
+      "build": null,
+      "candidate_family": "0647af69d816e4c507fc6d0e",
+      "cause": null,
+      "classification": "equivalent mnemonic alias rejected",
+      "normalized_signature": "Capstone SETE versus Ghidra SETZ at48BD5B",
+      "occurrences": {
+        "148f5342ad55cd76851ce121": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSoundRing479Rejected/failure.txt",
+            "sha256": "3629458f5e2e7c12f0166d63e00e7ea1a8c97418a089266ee1adc6953e8f3a30"
+          },
+          "measurements": {},
+          "raw_signature": "AssertionError: ('0x48bd5b', 'sete', 'SETZ')\n",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "raw Ghidra mnemonic audit",
+      "test": "NativeSoundRing479"
     },
     "17beb93d0e1346c02c2ca9f7": {
       "build": null,
@@ -570,6 +636,28 @@
       "subsystem": "unclassified",
       "test": "stderr-0.log"
     },
+    "23c8d548e376a9e07dd85425": {
+      "build": null,
+      "candidate_family": "23b192dd6cd25011da7f0185",
+      "cause": null,
+      "classification": "unclassified retained Unity process failure",
+      "normalized_signature": "owned Unity batch process exit nonzero",
+      "occurrences": {
+        "c1dda3cd41a75ecd1719c139": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/ManagedSoundChannel488Unity/unity.log",
+            "sha256": "1a9e6543b34a6dbca6720adf40ac1962eaf2b9de9cd3d239ccccad3acd187c7d"
+          },
+          "measurements": {},
+          "raw_signature": "Owned Unity channel proof failed;retained log",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "Unity channel host portability",
+      "test": "ManagedSoundChannel488Unity"
+    },
     "280953d560b937b98307ecf5": {
       "build": null,
       "candidate_family": "385c242e11a75d8a73062c4d",
@@ -613,6 +701,50 @@
       "resolution": "unresolved",
       "subsystem": "native-codec-transform-composition",
       "test": "NativeAllocatedTransforms463Build"
+    },
+    "2d8bf4c68d0698594a177b13": {
+      "build": null,
+      "candidate_family": "ac09c90f6b57ce907dffeaa3",
+      "cause": null,
+      "classification": "comma-separated external -File array",
+      "normalized_signature": "Addresses validation rejects combined literal",
+      "occurrences": {
+        "6f1562624a1656c7cb6778e5": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeBufferRetirement483InvocationFailure/failure.txt",
+            "sha256": "820f2955863c482139b8a4ff98bb0460fc97214551d9ccad65434d33e30b63d5"
+          },
+          "measurements": {},
+          "raw_signature": "Export-NativeTargetBootstrap306.ps1: Cannot validate argument on parameter Addresses. Argument 0048c0d0,0048c040,0048bb00 does not match ^[0-9a-fA-F]{8}$. pwsh -File passed comma-separated addresses as one literal. Exit1; parameter binding before script body; no export ran.\n",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "PowerShell argument binding",
+      "test": "NativeBufferRetirement483Export"
+    },
+    "2de3dd562e842dab0e164dd7": {
+      "build": "NativeOggPreamble470Build",
+      "candidate_family": "26db5d2347ae7ce1e7554e9e",
+      "cause": null,
+      "classification": "changed historical unrelated source pin",
+      "normalized_signature": "broad376/377 acceptance source validation rejects changed movie lifecycle test",
+      "occurrences": {
+        "0995c867bdf7fc9f108c579b": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeOggPreamble470Build/failure.txt",
+            "sha256": "df3a1eaebedf25df3040afa7d6a68b98448b1e66cf3c0d671b4dab0f386f2ea0"
+          },
+          "measurements": {},
+          "raw_signature": "AssertionError: Ported Game/Assets/Editor/PreparedNativeMovieLifecycleTests.cs\nNumeric metadata generation failed before compilation/execution.\n",
+          "recorded_build": "NativeOggPreamble470Build",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "dependency-selection",
+      "test": "NativeOggPreamble470Build"
     },
     "2fc3ea4576644df09e7dc1fd": {
       "build": null,
@@ -745,6 +877,28 @@
       "resolution": "unresolved",
       "subsystem": "unclassified",
       "test": "stderr-0.log"
+    },
+    "4111cb3ff02afad512823cd5": {
+      "build": null,
+      "candidate_family": "8598ebbc72cb222000f51212",
+      "cause": null,
+      "classification": "unclassified retained compiler failure",
+      "normalized_signature": "owned lifetime compiler exit1",
+      "occurrences": {
+        "28460a464dc7b8d85480c82f": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSoundLifetime484Build/x86/build.stdout.log",
+            "sha256": "46d5bf5bbf058170462d2427d44887edaeb04e082b86f73a3b14499ec8e625b2"
+          },
+          "measurements": {},
+          "raw_signature": "Owned build failed; compiler output retained",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native setup deleting lifetime build",
+      "test": "NativeSoundLifetime484Build"
     },
     "42d00b900ad895e53ef8d094": {
       "build": "NativeOgg469Build",
@@ -967,6 +1121,28 @@
       "subsystem": "isolated codec static auditor",
       "test": "Audit-NativeArena412.py"
     },
+    "4eef6fc4409eb82504c77098": {
+      "build": "7179E0476E37785EDD4687E909C9113183A59942EC9A892A48E439A50FFE5230",
+      "candidate_family": "48749633b67c35e5d3656613",
+      "cause": null,
+      "classification": "unclassified retained runtime failure",
+      "normalized_signature": "owned native joined process failed",
+      "occurrences": {
+        "7e896c3d1583ff8c03ab4578": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeJoinedRing482QualifiedCompared/repeat-0/native-process482.json",
+            "sha256": "d80c30ed81b5be7de64128ea82fabca314fc6332d1f1ae55aa8f001f3f7f8608"
+          },
+          "measurements": {},
+          "raw_signature": "{\"exitCode\":3,\"timedOut\":false,\"seconds\":0.2034615}",
+          "recorded_build": "7179E0476E37785EDD4687E909C9113183A59942EC9A892A48E439A50FFE5230",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "joined native ring codec worker",
+      "test": "NativeJoinedRing482QualifiedCompared"
+    },
     "51b91e23b1abc0d3eac66bd9": {
       "build": null,
       "candidate_family": "c241075404bcc782b34936e0",
@@ -1082,6 +1258,28 @@
       "subsystem": "native-book-static-audit",
       "test": "Audit-NativeBookSetup431"
     },
+    "5aef45b03d76c702c1cacd21": {
+      "build": null,
+      "candidate_family": "9d7d463c91a055f62c32328a",
+      "cause": null,
+      "classification": "unclassified retained build failure",
+      "normalized_signature": "owned managed build exit1",
+      "occurrences": {
+        "5cb884f44b4f154f9809316a": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeJoinedRing482Compared/managed-build.process.json",
+            "sha256": "d0d8aff6e1601b56b71ec981f813a2799c8713bc6fde7f06d5157b6979e6948f"
+          },
+          "measurements": {},
+          "raw_signature": "{\n  \"seconds\": 2.2983908,\n  \"exitCode\": 1,\n  \"timedOut\": 0\n}\n",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "managed comparison build",
+      "test": "NativeJoinedRing482Compared"
+    },
     "5b0c1e65824332d51d9cf1af": {
       "build": null,
       "candidate_family": "a281ea57eef208c0a428f5de",
@@ -1103,6 +1301,28 @@
       "resolution": "unresolved",
       "subsystem": "codec-shared-decoder-export",
       "test": "Export-NativeTargetBootstrap306"
+    },
+    "5b6cc090e1e5bc44aec4e4cb": {
+      "build": "3D8FB32B42CE7F01EAB8895E5D5609B27270057988F3D56E4494546ABB0F50C6",
+      "candidate_family": "ee82e9e5356127d18f11707c",
+      "cause": null,
+      "classification": "unclassified retained physical helper failure",
+      "normalized_signature": "owned physical native process exit1",
+      "occurrences": {
+        "f51b67882c545643e28af41f": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativePhysicalSound485Compared/repeat-0.process.json",
+            "sha256": "3523c685ab541d06318c5acac4bf6fe6e5d447b0238a3f9fcd3019cf03b9f1a3"
+          },
+          "measurements": {},
+          "raw_signature": "{\n  \"timedOut\": false,\n  \"exitCode\": 1,\n  \"binary\": {\n    \"path\": \"Tools/Artifacts/CombatC3Animated/NativePhysicalSound485Build/x86/codec_physical_sound485.exe\",\n    \"sha256\": \"3D8FB32B42CE7F01EAB8895E5D5609B27270057988F3D56E4494546ABB0F50C6\",\n    \"writtenUtc\": \"2026-10-10T13:05:43.0838179Z\"\n  },\n  \"seconds\": 0.5039011\n}\n",
+          "recorded_build": "3D8FB32B42CE7F01EAB8895E5D5609B27270057988F3D56E4494546ABB0F50C6",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native physical Sound",
+      "test": "NativePhysicalSound485Compared"
     },
     "6787a6f378413a4975059597": {
       "build": null,
@@ -1153,6 +1373,28 @@
       "resolution": "unresolved",
       "subsystem": "native-codec-floor-lookup",
       "test": "NativeFloorLook445StaticAudit"
+    },
+    "6ca9c5b3da29344c856effdf": {
+      "build": null,
+      "candidate_family": "63089e060be4b8c9848c9a2a",
+      "cause": null,
+      "classification": "expected vtable instruction marker mismatch",
+      "normalized_signature": "Three constructor vtable literals not found at assumed instruction marker4034C0",
+      "occurrences": {
+        "9164a27937a2f0272ac453ce": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSoundRing479VtableRejected/failure.txt",
+            "sha256": "1bc34856651eba92b0691fe01db85d82930609cd9ba4e0ac266c80e29e43f3c9"
+          },
+          "measurements": {},
+          "raw_signature": "AssertionError: expected three constructor vtable instruction markers4034C0/48C0A5/48B46C do not match recovered literal list.\n",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "raw constructor vtable operand audit",
+      "test": "NativeSoundRing479"
     },
     "702506b09ef6483b96172ecc": {
       "build": "NativeStreamSetup466NamedBuild",
@@ -1316,6 +1558,28 @@
       "subsystem": "unclassified",
       "test": "stderr-0.log"
     },
+    "8027e14fb2c535632e070ec7": {
+      "build": "ManagedOggWorker474ContractsCompared",
+      "candidate_family": "cdc666d6ab4fe98e5b3709cb",
+      "cause": null,
+      "classification": "reserved PowerShell variable",
+      "normalized_signature": "Cannot overwrite variable Host because it is read-only or constant",
+      "occurrences": {
+        "5a78c750a62532c34d0f4939": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/ManagedOggWorker474ContractsCompared/failed-runner.ps1",
+            "sha256": "4cb073798546908fd18ede9bb9cf9434a63bc4f27e03ab71c85f07ff96bfd315"
+          },
+          "measurements": {},
+          "raw_signature": "Cannot overwrite variable Host because it is read-only or constant.",
+          "recorded_build": "ManagedOggWorker474ContractsCompared",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "isolated runner",
+      "test": "ManagedOggWorker474"
+    },
     "80b7f898edd17a25ce733e75": {
       "build": null,
       "candidate_family": "61ff4360e1153af323a0d47c",
@@ -1347,6 +1611,50 @@
       "resolution": "unresolved",
       "subsystem": "unclassified",
       "test": "audit-failure.json"
+    },
+    "82620b8b9c8dc32060ce366f": {
+      "build": "NativeAudioContexts476Compared",
+      "candidate_family": "050dda2eb3a49c7900462733",
+      "cause": null,
+      "classification": "cmd argument quoting rejection",
+      "normalized_signature": "vcvarsall.bat command escaped with literal backslash quotes",
+      "occurrences": {
+        "eeccff3d306381218b4a2d26": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeAudioContexts476Compared/build.stderr.txt",
+            "sha256": "b382347d9c7c7fb2ca906d18a393867bd56421d6a0c091f456912276edb396bb"
+          },
+          "measurements": {},
+          "raw_signature": "Der Befehl \"\\\"C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Auxiliary\\Build\\vcvarsall.bat\\\"\" ist entweder falsch geschrieben oder\nkonnte nicht gefunden werden.\n",
+          "recorded_build": "NativeAudioContexts476Compared",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "Windows compiler launcher",
+      "test": "NativeAudioContexts476"
+    },
+    "82856034c4fe461dba1daea9": {
+      "build": "E999C61523E98E0CA8A6BF72EC9A4E2AF575C122424093F856F4CE4BB029B8E7",
+      "candidate_family": "f2640f5c81472c6c8d7376a5",
+      "cause": null,
+      "classification": "unclassified retained runtime failure",
+      "normalized_signature": "owned lifetime runtime failed",
+      "occurrences": {
+        "6ee53c3ac97ce32cd1204be2": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSoundLifetime484Compared/repeat-0/native-process484.json",
+            "sha256": "74f33b10fa68a93e0df3fb1adef26b4af1d3015d633a297b1740bc3f50be074a"
+          },
+          "measurements": {},
+          "raw_signature": "{\"exitCode\":3,\"timedOut\":false,\"seconds\":0.1706266}",
+          "recorded_build": "E999C61523E98E0CA8A6BF72EC9A4E2AF575C122424093F856F4CE4BB029B8E7",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native setup deleting lifetime",
+      "test": "NativeSoundLifetime484Compared"
     },
     "82d2f17f5aa18c7b309f09ac": {
       "build": null,
@@ -1441,6 +1749,28 @@
       "resolution": "unresolved",
       "subsystem": "unclassified",
       "test": "repeat-1.stderr.log"
+    },
+    "85bb43cd417de83bfa73eedc": {
+      "build": "NativeOggDecode472Build",
+      "candidate_family": "d29be9354fde7bd0317a5fa7",
+      "cause": null,
+      "classification": "composed numeric metadata name collision",
+      "normalized_signature": "C2371 CookieSnapshot conflicts with existing BookSpan metadata; C2039 address fallout",
+      "occurrences": {
+        "7f735cfba2ca36a8c961f4a4": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeOggDecode472Build/x86/build.stdout.log",
+            "sha256": "75370b8ea90fa4b3dec7a4e9aec89de0547af90c1a41fb5554248b8b089feca0"
+          },
+          "measurements": {},
+          "raw_signature": "owner_audit427.h(57) C2371 CookieSnapshot; integer_owner468_helpers.h(125),(126) C2039 address; no binary launched",
+          "recorded_build": "NativeOggDecode472Build",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-build",
+      "test": "NativeOggDecode472Build"
     },
     "89efa72238882ef3499f48ea": {
       "build": null,
@@ -1540,6 +1870,28 @@
       "subsystem": "unclassified",
       "test": "build.stdout.log"
     },
+    "8d1942349942cb6b7f336824": {
+      "build": "058C4D37D7E441283BDD313140A04F13A9DE93C266B20CC91314F99FB352E939",
+      "candidate_family": "3a8e8fdbe5740559fe38b6cf",
+      "cause": null,
+      "classification": "unclassified retained decode diagnostic failure",
+      "normalized_signature": "owned joined decode diagnostic failed",
+      "occurrences": {
+        "dc60b6a1b6b054cf7269db69": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeJoinedRing482DecodeDiagnosticCompared/repeat-0/native-process482.json",
+            "sha256": "2e2b23d8b8338332b2e1d5ccf33698e84c1c10cafb08593ac5f8fe35d2090437"
+          },
+          "measurements": {},
+          "raw_signature": "{\"exitCode\":4,\"timedOut\":false,\"seconds\":0.2090971}",
+          "recorded_build": "058C4D37D7E441283BDD313140A04F13A9DE93C266B20CC91314F99FB352E939",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "joined native ring codec worker",
+      "test": "NativeJoinedRing482DecodeDiagnosticCompared"
+    },
     "8dc5eff714534772e70eec9f": {
       "build": null,
       "candidate_family": "e22b9e9d8c602d990501638e",
@@ -1583,6 +1935,28 @@
       "resolution": "unresolved",
       "subsystem": "native-codec-power-tables",
       "test": "NativeBookPower437StaticAudit"
+    },
+    "90c1d8f1d50eac99cdcac3da": {
+      "build": null,
+      "candidate_family": "b8c5abaa3f0e0e2f1d9785a3",
+      "cause": null,
+      "classification": "retained identity failure",
+      "normalized_signature": "stale full375 editor dependency",
+      "occurrences": {
+        "4822935ff953edeeac883b88": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/ManagedSoundLoad487Compared/dependency-failure.txt",
+            "sha256": "dec8dc40dcb2a269a55b2ac68f8fb96e2cbee384d9eefb2fdbd88339176d44b7"
+          },
+          "measurements": {},
+          "raw_signature": "Changed identity:Ported Game/Assets/Editor/PreparedNativeMovieLifecycleTests.cs",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "managed sound load dependency preflight",
+      "test": "ManagedSoundLoad487Compared"
     },
     "914c2bb34d6f58d27306ce88": {
       "build": null,
@@ -1673,6 +2047,28 @@
       "subsystem": "unclassified",
       "test": "stderr-0.log"
     },
+    "9f8f287afd636ddf425536a6": {
+      "build": "4C55C9E114D3CAC72ACD255AA7E6BDF5528D9BD9340FB8D80C9BE3ECA8347775",
+      "candidate_family": "d670a7fbff246be80240b066",
+      "cause": null,
+      "classification": "unclassified retained diagnostic runtime failure",
+      "normalized_signature": "owned joined diagnostic process failed",
+      "occurrences": {
+        "99392c874707572867b7709a": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeJoinedRing482DiagnosticCompared/repeat-0/native-process482.json",
+            "sha256": "16a977e90a07d5c44e33d0b372ba1a94a2d7c4bc873e71f2b0e7ccc949d5e0da"
+          },
+          "measurements": {},
+          "raw_signature": "{\"exitCode\":3,\"timedOut\":false,\"seconds\":0.2024761}",
+          "recorded_build": "4C55C9E114D3CAC72ACD255AA7E6BDF5528D9BD9340FB8D80C9BE3ECA8347775",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "joined native ring codec worker",
+      "test": "NativeJoinedRing482DiagnosticCompared"
+    },
     "a0cf2d81a1a590b6b57031f1": {
       "build": null,
       "candidate_family": "1f7fce5c9cdbebaac54ac533",
@@ -1760,6 +2156,28 @@
       "subsystem": "unclassified",
       "test": "native-opening360-frame-budget.json"
     },
+    "a260c2c6b40e30f7a75ccf2d": {
+      "build": "NativeSoundRing480QualifiedCompared",
+      "candidate_family": "cc3f747a526223765db9ebd5",
+      "cause": null,
+      "classification": "out of memory before native oracle launch",
+      "normalized_signature": "OutOfMemoryException Array dimensions exceeded supported range during managed fixture",
+      "occurrences": {
+        "81017530e188b0031075438a": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSoundRing480QualifiedCompared/repeat-0.stderr.txt",
+            "sha256": "649c914e85e20ad057d9e4219d3895e5a3018b8e3c1807a8e8750a5cfd9a738e"
+          },
+          "measurements": {},
+          "raw_signature": "OutOfMemoryException:Array dimensions exceeded supported range.\n",
+          "recorded_build": "NativeSoundRing480QualifiedCompared",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "managed ring reference fixture",
+      "test": "NativeSoundRing480"
+    },
     "a749f02232b45a987f46a909": {
       "build": "E69499EF7E918CCA26478B27CB48677B008B386A37F1FC2D510AB462612E3350",
       "candidate_family": "c319ef9f412ca11635d1f4fd",
@@ -1803,6 +2221,28 @@
       "resolution": "unresolved",
       "subsystem": "codec-shared-init",
       "test": "Audit-NativeSharedInit461"
+    },
+    "a8f0d771e19d2ebe7ac66d91": {
+      "build": "NativeOggInitialization471Build",
+      "candidate_family": "74d8d5177672728c9013efc7",
+      "cause": null,
+      "classification": "C++ preprocessing compilation rejection",
+      "normalized_signature": "C2589 C2059 on std min calls in composed Ogg codec headers",
+      "occurrences": {
+        "2a34f4e43cd2b7dfcc45509c": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeOggInitialization471Build/x86/build.stdout.log",
+            "sha256": "526dca58efe1ecd61f58c19deb5341a832652b9920eadebfc4b5ad4930463602"
+          },
+          "measurements": {},
+          "raw_signature": "error C2589 / C2059: ogg471_helpers.h(13), codec_ogg_initialization_oracle471.cpp(50),(93); no binary launched",
+          "recorded_build": "NativeOggInitialization471Build",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-build",
+      "test": "NativeOggInitialization471Build"
     },
     "aa353e4e0503dc39b2cb6f24": {
       "build": "NativeStreamSetup466DiagnosticBuild",
@@ -1879,6 +2319,28 @@
       "resolution": "unresolved",
       "subsystem": "unclassified",
       "test": "repeat-0.stderr.log"
+    },
+    "af66c775bca09255c249222e": {
+      "build": "NativeAudioContexts476HresultCompared",
+      "candidate_family": "53e622338f7015f19a998e8f",
+      "cause": null,
+      "classification": "physical D3D HRESULT failure",
+      "normalized_signature": "CreateDevice HRESULT8876086A native HAL software context fixture",
+      "occurrences": {
+        "9a9b2ae562536d1c4332520a": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeAudioContexts476HresultCompared/repeat-0.stderr.txt",
+            "sha256": "bc673d95d9df90d98c115c862677c561b9f4bc53b88b2beabcb157c7087943eb"
+          },
+          "measurements": {},
+          "raw_signature": "CreateDevice HRESULT=8876086A initialCW=007F afterCW=007F\nFAIL:native CreateDevice HAL/software physical capability\n",
+          "recorded_build": "NativeAudioContexts476HresultCompared",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native owned physical D3D device",
+      "test": "NativeAudioContexts476"
     },
     "af824724219184feced87a1e": {
       "build": null,
@@ -1972,6 +2434,28 @@
       "subsystem": "codec-setup-header",
       "test": "Build-NativeSetupHeader460"
     },
+    "b2fe37da9e24cd9a61cfb7f4": {
+      "build": null,
+      "candidate_family": "cdff02c674d2370ddd248da8",
+      "cause": null,
+      "classification": "list trace payload treated as status object",
+      "normalized_signature": "Evidence.artifact result.get AttributeError list JSON payload",
+      "occurrences": {
+        "721f4d47e49b3fd39c38db51": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/ProjectProgress480ArrayFailure/failure.txt",
+            "sha256": "d5322f2c2d445771aacc969605df74ecdb8ccdd6a59e85feb11ddf4364fe7535"
+          },
+          "measurements": {},
+          "raw_signature": "Update-ProjectProgress.py generation and --check both fail at artifact line65: AttributeError: 'list' object has no attribute 'get'. NativeSoundRing480 reports include native/managed JSON row-array payloads.\n",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "evidence JSON report shape",
+      "test": "Update-ProjectProgress"
+    },
     "b53aa8ec771cd6719dbe7e41": {
       "build": "NativeStreamSetup466Build",
       "candidate_family": "2286d647d4948f5873a9ea19",
@@ -2016,6 +2500,50 @@
       "subsystem": "native CRT oracle dependency verification",
       "test": "NativeTruncation425Build"
     },
+    "b87d305362683321637bdf7e": {
+      "build": null,
+      "candidate_family": "4e1340727e99d775904a57e6",
+      "cause": null,
+      "classification": "indexed LEA arithmetic classified global;SEH expected count mismatch",
+      "normalized_signature": "LEA EAX*4+4 counted global4;two constructor FS trios count6",
+      "occurrences": {
+        "10183440e003c01b5d57f397": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSoundRing479OperandRejected/failure.txt",
+            "sha256": "91168605bd9201854e091f8e70371e9b5cb158c4044ebfd452b5196f63dfbb07"
+          },
+          "measurements": {},
+          "raw_signature": "AssertionError: {'globals': ['0x4', '0x574078', '0x57407c', '0x5740b0', '0x5740b4', '0x574320', '0x5c6750'], 'seh': 6}\n",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "raw Ghidra global operand audit",
+      "test": "NativeSoundRing479"
+    },
+    "b9b321ab3301d6941fc72eed": {
+      "build": null,
+      "candidate_family": "b8d67a1b7a4a5a9b8c971846",
+      "cause": null,
+      "classification": "unclassified retained compiler failure",
+      "normalized_signature": "owned managed bank ring build exit1",
+      "occurrences": {
+        "6b00d0831c1cf2c0deb99e02": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/ManagedSoundRing486Compared/managed-build.stdout.log",
+            "sha256": "1441c0b8a637af0b48e4deafb6add8f303bb7395d12fe6757db32044ba6aebbc"
+          },
+          "measurements": {},
+          "raw_signature": "Managed build failed;compiler output retained",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "managed genuine bank/ring build",
+      "test": "ManagedSoundRing486Compared"
+    },
     "bce2849d6d9ea7cbf0c81a99": {
       "build": null,
       "candidate_family": "8b2b652e447425e79b1c8cf4",
@@ -2059,6 +2587,50 @@
       "resolution": "unresolved",
       "subsystem": "isolated codec static auditor",
       "test": "Audit-NativeStrided410.py"
+    },
+    "bfc9729fb4feeb2c4478947e": {
+      "build": "NativeAudioContexts476BracedCompared",
+      "candidate_family": "27664b6c14f26b0d4cedb8e5",
+      "cause": null,
+      "classification": "physical capability failure HRESULT unreported",
+      "normalized_signature": "native CreateDevice HAL/software physical capability failed",
+      "occurrences": {
+        "b5e93e4b9395a290125b0d6b": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeAudioContexts476BracedCompared/repeat-0.stderr.txt",
+            "sha256": "403beeca800351597f886810435f918e92c87da95e436c7bfd4f9a4e0580b7ba"
+          },
+          "measurements": {},
+          "raw_signature": "FAIL:native CreateDevice HAL/software physical capability\n",
+          "recorded_build": "NativeAudioContexts476BracedCompared",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native owned physical D3D device",
+      "test": "NativeAudioContexts476"
+    },
+    "c0b2f47a5258fb347101c0ea": {
+      "build": "NativeSoundRing480Compared",
+      "candidate_family": "4a8c8e8174a752b17b074785",
+      "cause": null,
+      "classification": "C++ overloaded function address ambiguity",
+      "normalized_signature": "C2440 overloaded-function cannot cast to void pointer in vtable assembly",
+      "occurrences": {
+        "6a6989f33a7c4cc1b8aa9631": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSoundRing480Compared/native-build.stdout.txt",
+            "sha256": "5530361a7a8fa86725a17b95df6fd20ceabcb18bc94dedc58fd2a037b51c9035"
+          },
+          "measurements": {},
+          "raw_signature": "native_sound_ring480.cpp(66): C2440 overloaded-function cannot convert to void pointer",
+          "recorded_build": "NativeSoundRing480Compared",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "owned scripted decoder vtable",
+      "test": "NativeSoundRing480"
     },
     "c33feee5f7e3cbc76f30a1ad": {
       "build": "NativeSetupParse452Build",
@@ -2193,6 +2765,28 @@
       "resolution": "unresolved",
       "subsystem": "unclassified",
       "test": "failure.json"
+    },
+    "cdda43495fff2146d916d3c0": {
+      "build": "NativeOggDecode472MetadataBuild",
+      "candidate_family": "962b9b88c9a7c28da552304e",
+      "cause": null,
+      "classification": "complete stream hash comparison rejection",
+      "normalized_signature": "actual owner passes callback/state/output model but float/S16 accepted baseline comparison rejects",
+      "occurrences": {
+        "e8381c18562a14bd3dd628fa": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeOggDecode472Compared/repeat-0.stdout.log",
+            "sha256": "c6514e9761aa3d1609b6b416ae21b1bf5aab97d4605bff418a3573ed85e73b75"
+          },
+          "measurements": {},
+          "raw_signature": "Genuine complete native owner changed accepted float/S16 baseline; native reports PASS_SCOPED_NATIVE_OGG_DECODE_ORACLE,32streams,2160packets,336896frames,1198080S16bytes",
+          "recorded_build": "NativeOggDecode472MetadataBuild",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "whole-codec-baseline",
+      "test": "NativeOggDecode472Compared"
     },
     "d0d736dea48e701817cd6c9c": {
       "build": null,
@@ -2472,6 +3066,28 @@
       "subsystem": "evidence-publication",
       "test": "NativeAllocatedTransforms463PublicationTemplate"
     },
+    "e513988753553547dd6e2d48": {
+      "build": "NativeAudioContexts476QuotedCompared",
+      "candidate_family": "d95015d06b9d13a73a2da17e",
+      "cause": null,
+      "classification": "C++ inline assembly syntax",
+      "normalized_signature": "C2267 C2601 C1075 unbraced single-line inline asm consumes function terminator",
+      "occurrences": {
+        "77d0deb9f8b6d0b5f3dadfa7": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeAudioContexts476QuotedCompared/build.stdout.txt",
+            "sha256": "b62364df1bf029a6945918ea794be81edc7fff96f4ef6fa9ffc3168b0d09cebb"
+          },
+          "measurements": {},
+          "raw_signature": "native_audio_contexts476.cpp(17): C2267/C2601;line16 unmatched brace",
+          "recorded_build": "NativeAudioContexts476QuotedCompared",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "x86 control-word helper",
+      "test": "NativeAudioContexts476"
+    },
     "e75c7943221da191b4dd195a": {
       "build": null,
       "candidate_family": "ee681457a0c9d6bcb0b1c5d6",
@@ -2519,6 +3135,28 @@
       "resolution": "unresolved",
       "subsystem": "unclassified",
       "test": "build.stdout.log"
+    },
+    "ed20ecafb9125ac38d0fe37d": {
+      "build": "NativeSoundRing480BoundedCompared",
+      "candidate_family": "311f436e7139245eddf432a8",
+      "cause": null,
+      "classification": "bounded no-progress loop in scripted reference",
+      "normalized_signature": "Loop1 sole status0 positive10 chunk after exact leftover consumption repeats EOF rewind at count0",
+      "occurrences": {
+        "22ed038a9521f30da42b70f8": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSoundRing480BoundedCompared/repeat-0.stderr.txt",
+            "sha256": "adf1093a5e5387d4336d1a1aca6a514178f421a21c52d19d67918ce4cc5f06c2"
+          },
+          "measurements": {},
+          "raw_signature": "Bounded fixture decoder exceeded10000 calls;next=0/1;case3 bits8 loop1 variant0 action2 refill1",
+          "recorded_build": "NativeSoundRing480BoundedCompared",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "scripted EOF loop producer capability",
+      "test": "NativeSoundRing480"
     },
     "ef5a0c7a671c18f72055f81b": {
       "build": null,
@@ -2591,6 +3229,28 @@
       "subsystem": "unclassified",
       "test": "native-opening360-frame-budget.json"
     },
+    "fb43e5c64d752ceb82bb010d": {
+      "build": "3C9D48337A8737B719B509516C65862EE96C034B82E609CB80305E038E2794F1",
+      "candidate_family": "62d54ccd01949199a3837122",
+      "cause": null,
+      "classification": "unclassified retained trap diagnostic",
+      "normalized_signature": "owned lifetime diagnostic failed",
+      "occurrences": {
+        "d6d12a74d4e4fc5c8fd6b2ee": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSoundLifetime484DiagnosticCompared/repeat-0/native-process484.json",
+            "sha256": "835ffd39f847686c7a4146badfb50b03d6fc948f57eff8b31503ce2255f1b2d9"
+          },
+          "measurements": {},
+          "raw_signature": "{\"exitCode\":3,\"timedOut\":false,\"seconds\":0.1712547}",
+          "recorded_build": "3C9D48337A8737B719B509516C65862EE96C034B82E609CB80305E038E2794F1",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native setup deleting lifetime",
+      "test": "NativeSoundLifetime484DiagnosticCompared"
+    },
     "fcc0c1ea72e7998684144a2e": {
       "build": "NativeGenuineStream467GranuleBuild",
       "candidate_family": "5731dc1b0188b0240a1d7045",
@@ -2612,6 +3272,50 @@
       "resolution": "unresolved",
       "subsystem": "evidence-publication",
       "test": "NativeGenuineStream467PublicationRejected"
+    },
+    "fe66c82af95ccee7aed84375": {
+      "build": "NativeOggPreamble470ScopedBuild",
+      "candidate_family": "b022caea86c27be2f82b9711",
+      "cause": null,
+      "classification": "incorrect source extraction boundary",
+      "normalized_signature": "provenance removal matched inserted declaration and deleted process loop",
+      "occurrences": {
+        "3adc56eee7ea5ce6a3bb5601": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeOggPreamble470RunnerRejected/failure.txt",
+            "sha256": "be6c6d4cb0e8527b49fcea4680fb144d7b4d4c13b65666e391b210e9826f5e36"
+          },
+          "measurements": {},
+          "raw_signature": "Cannot index into a null array.\nGenerated runner skipped process loop: removal matched newly inserted empty provenance declaration. No native process launched.\n",
+          "recorded_build": "NativeOggPreamble470ScopedBuild",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "runner-generation",
+      "test": "NativeOggPreamble470RunnerRejected"
+    },
+    "fec7fcebf082127c996c964d": {
+      "build": "ManagedOggWorker474Compared",
+      "candidate_family": "345adcc30386e571d0f6a3fe",
+      "cause": null,
+      "classification": "compile contract duplication",
+      "normalized_signature": "CS0101 CS0111 duplicate codec interfaces generated and linked",
+      "occurrences": {
+        "a9cf5a8ed5fea1ebc3fadf4c": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/ManagedOggWorker474Compared/Worker-build.stdout.txt",
+            "sha256": "48a0aef7d4352e4373001c1bfb1141f523385d2a0fe5059f36c8e81c7f4933aa"
+          },
+          "measurements": {},
+          "raw_signature": "ISys4NativeOggInitializationCodec and ISys4NativeOggDecodeCodec included twice",
+          "recorded_build": "ManagedOggWorker474Compared",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "isolated host worker contracts",
+      "test": "ManagedOggWorker474"
     },
     "ffa5906022f64b001d6d0f31": {
       "build": null,
@@ -2637,22 +3341,29 @@
     }
   },
   "evidence_health": {
+    "01049e7b3793191ad72fad7e": "pinned",
     "0643d3d033cd2d344652a901": "pinned",
     "078fa27940cd81df751eccde": "pinned",
+    "0995c867bdf7fc9f108c579b": "pinned",
     "0f0f32a729193212aba5f4f8": "pinned",
+    "10183440e003c01b5d57f397": "pinned",
     "1178921b09e9a5d7eebb74c7": "pinned",
     "11912c059db8f85aa71fe65e": "pinned",
     "144711557b2375b44264bc17": "pinned",
     "1474665e28ff5d882864cf72": "pinned",
+    "148f5342ad55cd76851ce121": "pinned",
     "165e17d812a5c4f0fd52d9a3": "pinned",
     "16cd95314beca4e6d6aa8db8": "pinned",
     "1a3abd029f5e924415c1069a": "pinned",
     "1b5bff533fdeafda00333cb1": "pinned",
     "1b62651894e7ce7dfffdfe80": "pinned",
     "1edef346c3ec478c2c872f3d": "pinned",
+    "22ed038a9521f30da42b70f8": "pinned",
     "25e1a860f48673cc5ed30ba1": "pinned",
     "262c7abcc581598be1533b2a": "pinned",
     "278640f04669bd8972eddec9": "pinned",
+    "28460a464dc7b8d85480c82f": "pinned",
+    "2a34f4e43cd2b7dfcc45509c": "pinned",
     "2af4b1dae10fe5b9cbcad9ff": "pinned",
     "2de2070cf26dbbd6308d885b": "pinned",
     "2e2ca302a34e8ed741200d53": "pinned",
@@ -2661,11 +3372,14 @@
     "312699fa84d5b2c7cb7a8574": "pinned",
     "32d7c1dbdad57192bfdc6d30": "pinned",
     "331f125df608d047ce432de8": "pinned",
+    "348ea4780235fa382e393557": "pinned",
     "397f3f954f25097cc530d369": "pinned",
     "3a0efe8d784c8b3ee87932d8": "pinned",
+    "3adc56eee7ea5ce6a3bb5601": "pinned",
     "3b04a81188af384da03274c0": "pinned",
     "3cfe00204ffad59542aba998": "pinned",
     "470004189e36cf8ada74156c": "pinned",
+    "4822935ff953edeeac883b88": "pinned",
     "4cb3adfcc39b6f675caae73f": "pinned",
     "4f2b22c617bcc3b6a3c34e86": "pinned",
     "4feecdd6f7f9a28ff27aaf90": "pinned",
@@ -2673,22 +3387,33 @@
     "5615a163c69b4d2c67367eea": "pinned",
     "579e2b57a30728e24621081d": "pinned",
     "589c489d70636b3bd753ceda": "pinned",
+    "5a78c750a62532c34d0f4939": "pinned",
+    "5cb884f44b4f154f9809316a": "pinned",
     "5f2a00d3a59a34a7b391ad12": "pinned",
     "5f2c7830ea087488056c96d9": "pinned",
     "5f7d935bed640ff45383f817": "pinned",
     "61b370e6dee6a932589da9fa": "pinned",
     "64a72ddde6a8ce4850bfb9b9": "pinned",
     "65e295ce7d449a06b4036bd7": "pinned",
+    "6a6989f33a7c4cc1b8aa9631": "pinned",
+    "6b00d0831c1cf2c0deb99e02": "pinned",
     "6c9a914b59f7cc62e064da11": "pinned",
+    "6ee53c3ac97ce32cd1204be2": "pinned",
+    "6f1562624a1656c7cb6778e5": "pinned",
     "6f7a9b06e7049095ed2602b1": "pinned",
+    "721f4d47e49b3fd39c38db51": "pinned",
     "742ce9e94b26bf80fbbe82e8": "pinned",
     "77539daad8ff3b8f449c5a22": "pinned",
+    "77d0deb9f8b6d0b5f3dadfa7": "pinned",
     "7834dc49afa772417b4938b3": "pinned",
     "78a3b42e4346a70cf31bac33": "pinned",
     "7bf4cfc6b024f5229f1b6b5c": "pinned",
     "7e343c2a4d181916fb086142": "pinned",
+    "7e896c3d1583ff8c03ab4578": "pinned",
     "7f4215bae95670c0a46365d8": "pinned",
+    "7f735cfba2ca36a8c961f4a4": "pinned",
     "80cc1bfb055c26805b3e014e": "pinned",
+    "81017530e188b0031075438a": "pinned",
     "81778bd398de9ed5de487825": "pinned",
     "81f0949aa4d09f589f785b60": "pinned",
     "82e0944027ad48b9c97d3c02": "pinned",
@@ -2698,20 +3423,26 @@
     "88387deff9047e3378327e0b": "pinned",
     "8a73ef45914bcf879a59b5b7": "pinned",
     "8ecadb2780a196349b6e20b2": "pinned",
+    "9164a27937a2f0272ac453ce": "pinned",
     "923a8ff35edf0c78629fe86e": "pinned",
     "926793ee0bf4549c6090122d": "pinned",
     "92736748981aee6c07efea24": "pinned",
+    "99392c874707572867b7709a": "pinned",
     "9a7eb90dc881a1996f34c256": "pinned",
+    "9a9b2ae562536d1c4332520a": "pinned",
     "9daaf950298f7c501b4bfe3d": "pinned",
     "a04e7b1279fdfbef0c33b367": "pinned",
     "a0cd969699984362b62409cc": "pinned",
     "a8aced8e18354ebbee325007": "pinned",
+    "a9cf5a8ed5fea1ebc3fadf4c": "pinned",
     "acd2b480c59a60654c433704": "pinned",
     "b1483d0f0cdad895081007d2": "pinned",
     "b57bfd9731882042a53cf371": "pinned",
+    "b5e93e4b9395a290125b0d6b": "pinned",
     "b8381dae0365c411cec395b6": "pinned",
     "b888063ec527525622ff245c": "pinned",
     "c074e470adb80a0607611679": "pinned",
+    "c1dda3cd41a75ecd1719c139": "pinned",
     "c417a506417c871938fcffd3": "pinned",
     "c8b6a10955bd39be0bc6335c": "pinned",
     "c93886a2ca2b280e5f14eed9": "pinned",
@@ -2721,44 +3452,56 @@
     "ce6391f4eb19a8f5308738cb": "pinned",
     "d02a0b2e261d742f25b68e0a": "pinned",
     "d597ec9175865a0738546ac7": "pinned",
+    "d6d12a74d4e4fc5c8fd6b2ee": "pinned",
     "d864125b0e78dcc927f5e0ef": "pinned",
     "db9d3bf9016280eff2e63b36": "pinned",
+    "dc60b6a1b6b054cf7269db69": "pinned",
     "deacb9a1ac2b83677b46b05e": "pinned",
     "e1894c5ba45f26d3d47ecba6": "pinned",
     "e2906c33e4a289ccb4db3b4c": "pinned",
     "e32f78b065c5bdb1244111c4": "pinned",
     "e4eca1a488c0415883ab2534": "pinned",
     "e55d2d3a9b21d9379bb63e53": "pinned",
+    "e8381c18562a14bd3dd628fa": "pinned",
     "ea9616091809d517c793b639": "pinned",
     "eaf9c5035c57432f45e8b22a": "pinned",
     "eb565eae72500262a5f00840": "pinned",
     "edd02971bd52fd7e59e7b55c": "pinned",
+    "eeccff3d306381218b4a2d26": "pinned",
     "f2e08e2e95eaa098a2acce90": "pinned",
     "f3f4b5e9ed89015404b3db92": "pinned",
     "f4dda8d5dc9c930c73aee04e": "pinned",
     "f4ef4ba2a4722a144be2009c": "pinned",
+    "f51b67882c545643e28af41f": "pinned",
     "f67b0bfb7fed817baf7a8889": "pinned",
     "f717a34d76af225f1ddc16a8": "pinned",
     "fa7a22a129d6b372bd660743": "pinned",
     "fc55751a6cdf21e697af31e4": "pinned"
   },
   "occurrence_owners": {
+    "01049e7b3793191ad72fad7e": "11bd54cf944b9ba461712a72",
     "0643d3d033cd2d344652a901": "78b1759c13ce465ff2a3e792",
     "078fa27940cd81df751eccde": "d75e4682f3615913cde0cb49",
+    "0995c867bdf7fc9f108c579b": "2de3dd562e842dab0e164dd7",
     "0f0f32a729193212aba5f4f8": "051ff2172ac85e08b72950ef",
+    "10183440e003c01b5d57f397": "b87d305362683321637bdf7e",
     "1178921b09e9a5d7eebb74c7": "8dc5eff714534772e70eec9f",
     "11912c059db8f85aa71fe65e": "c5934a12dd57cd8d15ece2d0",
     "144711557b2375b44264bc17": "49dee71047570c20279902ba",
     "1474665e28ff5d882864cf72": "8aae4b0314337d6a065d1c22",
+    "148f5342ad55cd76851ce121": "16188014188b2c3c1f19c7e4",
     "165e17d812a5c4f0fd52d9a3": "b53aa8ec771cd6719dbe7e41",
     "16cd95314beca4e6d6aa8db8": "c33feee5f7e3cbc76f30a1ad",
     "1a3abd029f5e924415c1069a": "17beb93d0e1346c02c2ca9f7",
     "1b5bff533fdeafda00333cb1": "20d8320d41c62639a9ebb7c3",
     "1b62651894e7ce7dfffdfe80": "5b0c1e65824332d51d9cf1af",
     "1edef346c3ec478c2c872f3d": "c4b5771de498a5f531b4d70a",
+    "22ed038a9521f30da42b70f8": "ed20ecafb9125ac38d0fe37d",
     "25e1a860f48673cc5ed30ba1": "280953d560b937b98307ecf5",
     "262c7abcc581598be1533b2a": "b6e69ed53cfdb6e4cda9029c",
     "278640f04669bd8972eddec9": "4bd3bad1964364d5b39ef666",
+    "28460a464dc7b8d85480c82f": "4111cb3ff02afad512823cd5",
+    "2a34f4e43cd2b7dfcc45509c": "a8f0d771e19d2ebe7ac66d91",
     "2af4b1dae10fe5b9cbcad9ff": "a18eb7cf406961d6b8389510",
     "2de2070cf26dbbd6308d885b": "0b1d006a62216ec88937cb13",
     "2e2ca302a34e8ed741200d53": "3c4bd4cfd8c3dd9fc3ed5542",
@@ -2767,11 +3510,14 @@
     "312699fa84d5b2c7cb7a8574": "1eacc58fb6e8cc696ab1b4a1",
     "32d7c1dbdad57192bfdc6d30": "6bd783e43b17ff32a601b825",
     "331f125df608d047ce432de8": "702506b09ef6483b96172ecc",
+    "348ea4780235fa382e393557": "114a95a43ee869aa67213b61",
     "397f3f954f25097cc530d369": "914c2bb34d6f58d27306ce88",
     "3a0efe8d784c8b3ee87932d8": "ac35884cf75c754058eee6fb",
+    "3adc56eee7ea5ce6a3bb5601": "fe66c82af95ccee7aed84375",
     "3b04a81188af384da03274c0": "14bacf73e868310f2758a33c",
     "3cfe00204ffad59542aba998": "1b90796394e1ba7a07c57047",
     "470004189e36cf8ada74156c": "719508e25ad4a462a88af741",
+    "4822935ff953edeeac883b88": "90c1d8f1d50eac99cdcac3da",
     "4cb3adfcc39b6f675caae73f": "836ca4c7aac5b46bb325a373",
     "4f2b22c617bcc3b6a3c34e86": "1036e0e56f5b918b4033c685",
     "4feecdd6f7f9a28ff27aaf90": "56f3cd8a002709c0520c8135",
@@ -2779,22 +3525,33 @@
     "5615a163c69b4d2c67367eea": "bce2849d6d9ea7cbf0c81a99",
     "579e2b57a30728e24621081d": "add406117f32d10151d388dc",
     "589c489d70636b3bd753ceda": "357fc34be317e6db9fda6b92",
+    "5a78c750a62532c34d0f4939": "8027e14fb2c535632e070ec7",
+    "5cb884f44b4f154f9809316a": "5aef45b03d76c702c1cacd21",
     "5f2a00d3a59a34a7b391ad12": "a749f02232b45a987f46a909",
     "5f2c7830ea087488056c96d9": "4ce7a74589804079d50fea55",
     "5f7d935bed640ff45383f817": "c84cd375d0935b5c44b2dbdb",
     "61b370e6dee6a932589da9fa": "7f3d8c2106f45761c2044911",
     "64a72ddde6a8ce4850bfb9b9": "97cc037320e1b35abf3cd220",
     "65e295ce7d449a06b4036bd7": "13aaf5b75d138a61983bf29f",
+    "6a6989f33a7c4cc1b8aa9631": "c0b2f47a5258fb347101c0ea",
+    "6b00d0831c1cf2c0deb99e02": "b9b321ab3301d6941fc72eed",
     "6c9a914b59f7cc62e064da11": "031d3a873a1eebb078b968a8",
+    "6ee53c3ac97ce32cd1204be2": "82856034c4fe461dba1daea9",
+    "6f1562624a1656c7cb6778e5": "2d8bf4c68d0698594a177b13",
     "6f7a9b06e7049095ed2602b1": "80b7f898edd17a25ce733e75",
+    "721f4d47e49b3fd39c38db51": "b2fe37da9e24cd9a61cfb7f4",
     "742ce9e94b26bf80fbbe82e8": "47288f87530d7dc04f16562e",
     "77539daad8ff3b8f449c5a22": "b23da86216988587076222fd",
+    "77d0deb9f8b6d0b5f3dadfa7": "e513988753553547dd6e2d48",
     "7834dc49afa772417b4938b3": "553bf1d0d3f532aa898a4a1d",
     "78a3b42e4346a70cf31bac33": "217372d66f5e2e1cbd005244",
     "7bf4cfc6b024f5229f1b6b5c": "89efa72238882ef3499f48ea",
     "7e343c2a4d181916fb086142": "1b819194dafb895f2cbd27b4",
+    "7e896c3d1583ff8c03ab4578": "4eef6fc4409eb82504c77098",
     "7f4215bae95670c0a46365d8": "8f9742171d98412e1df7e9c4",
+    "7f735cfba2ca36a8c961f4a4": "85bb43cd417de83bfa73eedc",
     "80cc1bfb055c26805b3e014e": "42d00b900ad895e53ef8d094",
+    "81017530e188b0031075438a": "a260c2c6b40e30f7a75ccf2d",
     "81778bd398de9ed5de487825": "d4c95997c88966d84210b382",
     "81f0949aa4d09f589f785b60": "3fadd8f80b88aa5fc95bae6e",
     "82e0944027ad48b9c97d3c02": "df05b2eb715c15049748fab8",
@@ -2804,20 +3561,26 @@
     "88387deff9047e3378327e0b": "7b6882c047ed536854199e48",
     "8a73ef45914bcf879a59b5b7": "82d2f17f5aa18c7b309f09ac",
     "8ecadb2780a196349b6e20b2": "f5a220e504a4424febbf890a",
+    "9164a27937a2f0272ac453ce": "6ca9c5b3da29344c856effdf",
     "923a8ff35edf0c78629fe86e": "a7e2e0ddb7e90e62c2fec1fc",
     "926793ee0bf4549c6090122d": "2039e9d04c7af66d4658d464",
     "92736748981aee6c07efea24": "c8911e8107b286ee3816c14f",
+    "99392c874707572867b7709a": "9f8f287afd636ddf425536a6",
     "9a7eb90dc881a1996f34c256": "77f074d37783b50db4a8dc05",
+    "9a9b2ae562536d1c4332520a": "af66c775bca09255c249222e",
     "9daaf950298f7c501b4bfe3d": "0d15cf52adf1d3a80630ee4f",
     "a04e7b1279fdfbef0c33b367": "aa353e4e0503dc39b2cb6f24",
     "a0cd969699984362b62409cc": "023f84e59b4052f6f737115f",
     "a8aced8e18354ebbee325007": "29642bde55d64fb6d68994a3",
+    "a9cf5a8ed5fea1ebc3fadf4c": "fec7fcebf082127c996c964d",
     "acd2b480c59a60654c433704": "181a3e27e3f990f8df319c07",
     "b1483d0f0cdad895081007d2": "e4e7197b97adecc71664b263",
     "b57bfd9731882042a53cf371": "e1b20d7d277ec789aa574eda",
+    "b5e93e4b9395a290125b0d6b": "bfc9729fb4feeb2c4478947e",
     "b8381dae0365c411cec395b6": "4aacd6db98f0ce728852aa97",
     "b888063ec527525622ff245c": "af824724219184feced87a1e",
     "c074e470adb80a0607611679": "8b743fb90d950c337a4c4fa2",
+    "c1dda3cd41a75ecd1719c139": "23c8d548e376a9e07dd85425",
     "c417a506417c871938fcffd3": "ef5a0c7a671c18f72055f81b",
     "c8b6a10955bd39be0bc6335c": "bf25ec00675a66c93414ad3f",
     "c93886a2ca2b280e5f14eed9": "4489f1ec837b21105b76efc2",
@@ -2827,22 +3590,27 @@
     "ce6391f4eb19a8f5308738cb": "757907cf022adcfe7bd4ffd7",
     "d02a0b2e261d742f25b68e0a": "b2c9db5f7d3cbef5edd82cbf",
     "d597ec9175865a0738546ac7": "d829c9e1a7accb7452b5f245",
+    "d6d12a74d4e4fc5c8fd6b2ee": "fb43e5c64d752ceb82bb010d",
     "d864125b0e78dcc927f5e0ef": "3bf82a9c7c4f6a566d7c43f8",
     "db9d3bf9016280eff2e63b36": "041e651047d51d117e781e5f",
+    "dc60b6a1b6b054cf7269db69": "8d1942349942cb6b7f336824",
     "deacb9a1ac2b83677b46b05e": "e75c7943221da191b4dd195a",
     "e1894c5ba45f26d3d47ecba6": "e94b34975ece46b74febf09c",
     "e2906c33e4a289ccb4db3b4c": "4c6ce3d202c6309cd38eae5e",
     "e32f78b065c5bdb1244111c4": "6787a6f378413a4975059597",
     "e4eca1a488c0415883ab2534": "58158273e1c305e4d04172dd",
     "e55d2d3a9b21d9379bb63e53": "13f2c956d62e86c204829e0b",
+    "e8381c18562a14bd3dd628fa": "cdda43495fff2146d916d3c0",
     "ea9616091809d517c793b639": "0ed0aef093f0b8575b1c1ca4",
     "eaf9c5035c57432f45e8b22a": "1dfa262c38fdcb1167445258",
     "eb565eae72500262a5f00840": "b28d79d4d0411865a4222250",
     "edd02971bd52fd7e59e7b55c": "4ccfa36bdfe2167c7c1c47eb",
+    "eeccff3d306381218b4a2d26": "82620b8b9c8dc32060ce366f",
     "f2e08e2e95eaa098a2acce90": "fcc0c1ea72e7998684144a2e",
     "f3f4b5e9ed89015404b3db92": "ffa5906022f64b001d6d0f31",
     "f4dda8d5dc9c930c73aee04e": "51b91e23b1abc0d3eac66bd9",
     "f4ef4ba2a4722a144be2009c": "f918700df493dee7dd1c7b96",
+    "f51b67882c545643e28af41f": "5b6cc090e1e5bc44aec4e4cb",
     "f67b0bfb7fed817baf7a8889": "84ac3323be3203e27c2ebe7d",
     "f717a34d76af225f1ddc16a8": "df1284134842f7ca986d7b9c",
     "fa7a22a129d6b372bd660743": "1952cb049f142c39cbc82aba",

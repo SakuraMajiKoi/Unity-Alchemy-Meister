@@ -7,7 +7,10 @@ out=(r/p.parse_args().output_directory).resolve()
 assert out.is_relative_to(r/'Tools/Artifacts') and not out.exists()
 def verify(q):
     assert hashlib.sha256((r/q['path']).read_bytes()).hexdigest().upper()==q['sha256'].upper(),q['path']
-for name in ('NativeOgg469Acceptance.json','NativeOgg376Acceptance.json','NativeOgg377Acceptance.json'):
+# Only469 is an executable dependency. Historical376/377 managed suites are
+# context, not prerequisites for this raw owner/resource oracle. Its derived
+# census pins the actual native exports independently below.
+for name in ('NativeOgg469Acceptance.json',):
     m=json.loads((a/name).read_text(encoding='utf-8-sig'))
     assert m['status'].startswith('PASS')
     for key in ('sources','static','reports','regressions','dependencies'):

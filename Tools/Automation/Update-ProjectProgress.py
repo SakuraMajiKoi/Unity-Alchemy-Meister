@@ -62,8 +62,12 @@ class Evidence:
                 # Inspect structured results, never logs or protected content.
                 if group in ('reports', 'regressions') and data and ref['path'].endswith('.json'):
                     result = json.loads(data.decode('utf-8-sig'))
-                    status = str(result.get('status', 'unknown'))
-                    if status.upper().startswith(('FAIL', 'ERROR', 'REGRESSION')):
+                    # Raw trace arrays carry payload, not a manifest-level
+                    # acceptance status. Still retain explicit failed row
+                    # statuses; never infer PASS from an array or scalar.
+                    results = result if isinstance(result, list) else [result]
+                    if any(isinstance(row, dict) and str(row.get('status', 'unknown')).upper().startswith(
+                            ('FAIL', 'ERROR', 'REGRESSION')) for row in results):
                         issues.append('recorded regression ' + ref['path'])
         return obj, sorted(set(issues)), sorted(set(failures))
 

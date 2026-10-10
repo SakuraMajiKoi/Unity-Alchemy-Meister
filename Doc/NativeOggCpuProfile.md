@@ -1,0 +1,11 @@
+# Native Ogg observed SSE2 / initial CRT policy477
+
+`NativeMathPolicy477References` Ghidra query and independent `NativeMathPolicy477Audit.json` raw PE/Capstone audit identify CRT policy005CC960 in zero-filled virtual section tail. Initial0 has PE-loader provenance;no raw-file value fabricated. All **17 direct references** are CMP reads against0. Complete executable-section literal search finds exactly those17 operands,no direct setter/address-taking literal. Dynamic aliases,external writes and actual canonical live policy remain unproved;this evidence does not authorize blindly adopting0 during save restoration.
+
+New complete native owner oracle uses actual host `IsProcessorFeaturePresent(PF_XMMI64_INSTRUCTIONS_AVAILABLE)` raw BOOL1 for native book/residue math feature input,explicit initial-policy0 and conversion routes0/1. All initialization/decode24/53 and reconstruction-at-decode rewind contexts retain actual native constructor/header/DSP/block/page/packet/arena/PCM/EOF/cleanup/resource ownership proven472/473.
+
+`NativeOggCpu477Build` / `NativeOggCpu477Compared` passes twice on same fresh x86 binary: **32cases/64streams,2688books,4320packets,8448preflights,673792frames,4256publications,2396160S16bytes,224reads,37056retired records and367557856compared bytes per run**. All64 complete float and S16 hashes equal native473 feature0 profile and the independent public codec under these fixtures. Header/graph transcript remains `64A73C145AF8F3787FB2E3968D9051E89EA8576A9B3592E6E05A322C6F5CAEAE`. No477 failure. The feature1 result extends arithmetic capability;it is not evidence that all flags/profiles can be normalized or discarded.
+
+Read-only original image/numeric reference handling,no original executable process or AppData access. Private audited code only,owned resource memory/critical sections,empty diagnostics,no audio audition. Shipping/protected checkpoints unchanged;factory off. No producer persistence,Unity/live audio/canonical startup or active gameplay16.67ms acceptance. **C3 OPEN;C4 gated.**
+
+Next: join actual native event worker476 with genuine decoder/current-context rewind under the demonstrated CPU profile;then canonical startup ownership and physical Sound/persistence/live Unity gates.

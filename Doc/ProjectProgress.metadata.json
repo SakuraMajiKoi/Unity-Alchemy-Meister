@@ -1260,6 +1260,276 @@
         "acceptance": "open"
       },
       "blockers": "Actual resource/Ogg owner/genuine codec composition/live context/audio/portable integration/persistence/Unity/C3 open."
+    },
+    {
+      "id": "Native Ogg owner preamble resource cursor rewind destructor",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeOggPreamble470Acceptance.json",
+      "sha256": "1b10492a16fe1ed7918be6a65208d96bbb572b50ef5e05e639b0ab66c22ff3d1",
+      "scope": "Actual native constructor unknown-byte write footprint, uninitialized cleanup guard, resource acquire/release/close with real owned Windows critical sections and bounded synthetic memory cursor, rewind current-vtable ABI spy, destructor sync buffer retirement and FS restoration. Valid acquired resources only; populated codec/native initialization, exception paths, original resource files/live audio, managed/Unity/production/C3 excluded.",
+      "stages": {
+        "native": "4709functions/299instructions/26direct/11indirect; raw PE/Ghidra ABI and write census",
+        "oracle": "8cases/20acquires/20releases/8rewinds/8retirements/240128bytes twice; actual constructor/resource/destructor and labelled initializer spy",
+        "managed": "not exercised",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Actual native initialization/populated codec cleanup/live resource/audio/portable integration/persistence/Unity/C3 open."
+    },
+    {
+      "id": "Native Ogg actual resource header shared graph block initialization",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeOggInitialization471Acceptance.json",
+      "sha256": "87df7ad6f7a2bd3426da6619cfd0fedaa2831ba02495074351c86d53a69c9df2",
+      "scope": "Actual native owner constructor/resource acquire/header refill/Ogg pages/packets/native header/shared DSP/embedded block/PCM16 format/readiness/rewind/populated cleanup/destructor versus independent public1.0 on owned384 fixtures nearest24,53. Original imports/SEH/diagnostic text excluded; bounded synthetic memory cursor with real owned Windows critical sections. No audio packet decode/live context/audio/portable managed/persistence/Unity/production/C3 acceptance.",
+      "stages": {
+        "native": "47110functions/616instructions/53direct/25indirect; raw PE/Ghidra initialization ABI and write census",
+        "oracle": "8cases/16initializations/672books/40reads/9264retirements/3706840bytes twice; actual resource/page/header/shared DSP/embedded block/format/readiness/rewind/populated destruction",
+        "managed": "not exercised",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Actual owner packet decode/arena/PCM/refill/EOF/live context/audio/portable integration/persistence/Unity/C3 open."
+    },
+    {
+      "id": "Native Ogg complete actual owner page packet codec integer EOF rewind",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeOggDecode472Acceptance.json",
+      "sha256": "c0f6614203ed70a5bd55ee13d80760adccb3744e2c2231bacf85684e5d3efb23",
+      "scope": "Actual native constructor/header/shared embedded DSP/block/page/packet/persistent arena/synthesis/overlap/previous-frame consume/S16/refill/EOF/rewind/destructor on owned384 fixtures nearest24,53 and conversion flags0,1. Independent public page/packet/float/PCM and two integer conversion routes. Synthetic memory resource with owned real critical sections; empty opaque diagnostics. No live context/audio/portable managed/persistence/Unity/production/C3 acceptance.",
+      "stages": {
+        "native": "47211functions/825instructions/70direct/29indirect; full owner/resource raw PE/Ghidra audit",
+        "oracle": "16cases/32streams/2160packets/336896frames/1198080S16bytes/183778928compared bytes twice; actual page/packet/arena/codec/integer/refill/EOF/rewind; all467/468 hashes match",
+        "managed": "not exercised",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Live init/worker/rewind CPU/FPU/math context,portable managed codec,physical audio/canonical source,persistence/Unity/C3 open."
+    },
+    {
+      "id": "Native Ogg complete owner mixed initial decode worker-rewind contexts",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeOggContexts473Acceptance.json",
+      "sha256": "314ec3509b4e8d090abb34781fa563ba00bddea13705b715585badc455bc3358",
+      "scope": "Actual native constructor/header/shared embedded DSP/block/page/packet/persistent arena/synthesis/overlap/previous-frame consume/S16/refill/EOF/rewind/destructor on owned384 fixtures initial24,53/decode24,53 and conversion flags0,1; second epoch reconstructs at decode precision as an explicit worker-rewind fixture, not observed live worker context. Independent public page/packet/float/PCM and two integer conversion routes. Synthetic memory resource with owned real critical sections; empty opaque diagnostics. No live context/audio/portable managed/persistence/Unity/production/C3 acceptance.",
+      "stages": {
+        "native": "Inherited47211function/825instruction/70direct/29indirect owner/resource audit; explicit initialization/decode context sequence",
+        "oracle": "32cases/64streams/4320packets/673792frames/2396160S16bytes/367557856compared bytes twice; all initial/decode24,53/rewind context combinations match native/public plus managed384 mixed hashes",
+        "managed": "not exercised",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Live init/worker/rewind CPU/FPU/math context,portable managed codec,physical audio/canonical source,persistence/Unity/C3 open."
+    },
+    {
+      "id": "Managed64 public x86 Ogg codec isolated transport",
+      "manifest": "Tools/Artifacts/CombatC3Animated/ManagedOggWorker474Acceptance.json",
+      "sha256": "7d0e2e55fa595451645e47305f1c94585855fc18b31c369d8ea33ebc7d3ed1cd",
+      "scope": "90 lifecycle,34 stereo and2 worker safety checks twice on same64-bit host/x86 public codec worker. Managed init/decode/resource remains in host; codec pointers remain in worker. Explicit fixture contexts,not live worker/physical audio/persistence/Unity/gameplay timing/production/C3.",
+      "stages": {
+        "native": "Reused pinned native473 explicit initialization/decode mixed-context whole-owner hashes",
+        "oracle": "Reused pinned public384 source/DLL and native473 arithmetic contexts",
+        "managed": "Fresh64-bit host/x86 public codec;90 lifecycle,34 stereo,2 transport checks twice on same build",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Tools-only synchronous transport; live FPU/math/startup/Sound ownership,producer persistence,Unity/audio/gameplay performance/C3 remain open."
+    },
+    {
+      "id": "Managed64 Ogg complete initial decode reconstruction context matrix",
+      "manifest": "Tools/Artifacts/CombatC3Animated/ManagedOggContexts475Acceptance.json",
+      "sha256": "05e8d38ee4fe03f71d76ce07ee4c22531e2fd025105c119523ba1122b09d7f01",
+      "scope": "16cases/32streams/336896frames/1198080S16bytes twice. Actual native473 whole float and S16 hashes at all managed initial/decode24,53 and reconstruction-at-decode rewind contexts,plus post-EOF poll/retirement. Explicit owned fixtures only;no live FPU/audio/persistence/Unity/gameplay performance/production/C3.",
+      "stages": {
+        "native": "Reused native473 whole float/S16 owner context matrix",
+        "oracle": "All32 float and32 S16 streams equal native473 by explicit tuple",
+        "managed": "Fresh64-bit host/x86 public worker;16cases/32streams/4448checks/336896frames/1198080S16bytes twice",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Explicit fixture contexts;live CPU/FPU/math/startup/worker/Sound ownership,full producer persistence,Unity/gameplay timing/C3 open."
+    },
+    {
+      "id": "Actual native D3D device and audio event worker FPU contexts",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeAudioContexts476Acceptance.json",
+      "sha256": "cbfd8a56621180023af9f5701077f723c286de5e85a92eea581d6dcc1bfd2bc4",
+      "scope": "Same exact freshly built476 native leaves now run in host scope after sandbox HRESULT8876086A. Native CreateDevice with hidden HAL/software D3D;actual native event worker/real gates/thread and refill context spy. No actual codec/refill/audio/full native bootstrap/Unity/production/C3.",
+      "stages": {
+        "native": "Raw/Ghidra95instruction two-leaf audit;actual private native device/worker execute with typed owned APIs",
+        "oracle": "Real hidden D3D HAL/software CW53\u219224;actual worker53 callbacks from both creators24/53,104callbacks/run twice;creator/counter/event/retirement checks",
+        "managed": "not exercised",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Refill context spy,not native codec/physical audio/full startup/math globals;canonical producer/persistence/Unity/C3 open."
+    },
+    {
+      "id": "Native Ogg complete owner observed SSE2 initial CRT policy capability",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeOggCpu477Acceptance.json",
+      "sha256": "a5d93943e3dc6ba23e5c498493d3861413d9741e35dda94d139eb820b464c635",
+      "scope": "Actual native constructor/header/shared embedded DSP/block/page/packet/persistent arena/synthesis/overlap/previous-frame consume/S16/refill/EOF/rewind/destructor on owned384 fixtures initial24,53/decode24,53 and conversion flags0,1; second epoch reconstructs at decode precision as an explicit worker-rewind fixture, not observed live worker context. Observed host raw SSE2 flag1;explicit CRT runtime policy0 from PE initial storage,not captured live policy. Independent public page/packet/float/PCM and two integer conversion routes. Synthetic memory resource with owned real critical sections; empty opaque diagnostics. No live context/audio/portable managed/persistence/Unity/production/C3 acceptance.",
+      "stages": {
+        "native": "Inherited actual whole native owner audit;PE-origin CRT policy0 with17direct/raw executable CMP reads,observed host feature1",
+        "oracle": "32cases/64streams/4320packets/673792frames/2396160S16bytes/367557856compared bytes twice;all float/S16 hashes equal native473/public",
+        "managed": "not exercised",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Live canonical math policy/worker/physical audio/producer persistence/Unity/C3 remain open."
+    },
+    {
+      "id": "Genuine native Ogg complete decoding and rewind on actual native worker",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeOggWorker478Acceptance.json",
+      "sha256": "617dfb316ce8974add1b9b0140b0194b5d94d19fda262d2fcd07e11c80cda1ed",
+      "scope": "Actual native constructor/header/shared embedded DSP/block/page/packet/persistent arena/synthesis/overlap/previous-frame consume/S16/refill/EOF/rewind/destructor on owned384 fixtures main initialization24,53 and conversion flags0,1; actual native event worker observes unforced53 decoding and second-epoch rewind reconstructs on that same actual worker53. Whole-stream task boundary replaces refill,not physical Sound cadence/bootstrap. Observed host raw SSE2 flag1;explicit CRT runtime policy0 from PE initial storage,not captured live policy. Independent public page/packet/float/PCM and two integer conversion routes. Synthetic memory resource with owned real critical sections; empty opaque diagnostics. No live context/audio/portable managed/persistence/Unity/production/C3 acceptance.",
+      "stages": {
+        "native": "Actual audited event worker476 joined to complete native Ogg owner477;current-vtable rewind on unforced worker53",
+        "oracle": "16cases/32streams/2160packets/336896frames/1198080S16bytes/183778928compared bytes twice;all float/S16 hashes equal477/public,real worker counter/stop/retirement",
+        "managed": "not exercised",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Whole-stream task,not actual ring refill/Sound cadence/bootstrap;live policy,physical audio,producer persistence,Unity/C3 remain open."
+    },
+    {
+      "id": "Native Sound buffer constructor stop start and ring refill complete static family",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeSoundRing479StaticAcceptance.json",
+      "sha256": "a47028901648cfae6e7fd4d892afc4159e85c76db60820cb94d149f2900d4c83",
+      "scope": "Complete raw/Ghidra six-function Sound buffer base/constructor/stop/start/ring-refill audit. External CRT copy/set/cookie,diagnostic and virtual buffer/decoder contracts still require owned execution;no native/managed/Unity/production acceptance.",
+      "stages": {
+        "native": "Static raw/Ghidra six-function707instruction/38direct/36indirect/50branch audit only",
+        "oracle": "not exercised",
+        "managed": "not exercised",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Actual constructor/start/Stop/ring/virtual buffer/decoder/counter/error/lost-buffer/lifetime execution;genuine codec/worker/physical Sound/canonical bootstrap/persistence/Unity/C3 open."
+    },
+    {
+      "id": "Actual native Sound ring constructor stop start refill versus managed services",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeSoundRing480Acceptance.json",
+      "sha256": "887b013c33d4f4d40a171de03642ab3052e755198ca021b7075f400e58c0fcb6",
+      "scope": "12healthy owned16-byte ring cases,204actions/1428field comparisons twice on same binaries. Actual native base/constructor/Stop/Start/refill versus unchanged C# gate/playback/refill. Scripted decoder,typed owned buffer,8/16bit/loop/EOF/drain/restart/resume/seek/retained counter. No actual Ogg/worker/physical audio/error/loss paths/persistence/Unity/production/C3.",
+      "stages": {
+        "native": "Actual audited six-function native constructor/Stop/Start/refill;typed owned buffers/decoder/Windows gates/counters",
+        "oracle": "12cases/204actions/1428field byte-state-call-order comparisons twice;separate same-binary negative scripted EOF no-progress proof twice",
+        "managed": "Existing gate/playback/refill sources unchanged,fresh isolated comparison versus actual native family",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Healthy owned16-byte/scripted ring only;genuine codec/worker/physical buffer setup/error/loss paths/canonical bootstrap/full knownness/persistence/Unity/C3 remain open."
+    },
+    {
+      "id": "Genuine native Ogg current data length decode rewind vtable on actual native worker",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeOggVtable481Acceptance.json",
+      "sha256": "1c5cb14e0bad20cb08eac68d6895bc94302aa7ee427db3143c36c4c58cd899c2",
+      "scope": "Actual native constructor/header/shared embedded DSP/block/page/packet/persistent arena/synthesis/overlap/previous-frame consume/S16/refill/EOF/rewind/destructor on owned384 fixtures main initialization24,53 and conversion flags0,1; actual native event worker observes unforced53 decoding and second-epoch rewind reconstructs on that same actual worker53. Native decode/data/length/rewind execute through actual current private Ogg vtable;whole-stream task replaces ring refill,not physical Sound cadence/bootstrap. Observed host raw SSE2 flag1;explicit CRT runtime policy0 from PE initial storage,not captured live policy. Independent public page/packet/float/PCM and two integer conversion routes. Synthetic memory resource with owned real critical sections; empty opaque diagnostics. No live context/audio/portable managed/persistence/Unity/production/C3 acceptance.",
+      "stages": {
+        "native": "Actual audited worker476/genuine owner477 with actual data/length/decode/rewind vtable;13functions/829instructions,unforced worker53",
+        "oracle": "16cases/32streams/2160packets/336896frames/1198080S16bytes/183778928compared bytes twice;all float/S16 hashes equal477/public,real worker counter/stop/retirement",
+        "managed": "not exercised",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Whole-stream task,not actual ring refill/Sound cadence/bootstrap;live policy,physical audio,producer persistence,Unity/C3 remain open."
+    },
+    {
+      "id": "Actual native ring prefill refill and genuine Ogg on actual event worker",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeJoinedRing482Acceptance.json",
+      "sha256": "ac9ac6da32a4740a3c378a58076a46da6360f4100302b993455223c8be3a8331",
+      "scope": "Actual native constructor/initial prefill/real event-worker native refill/current-context genuine Ogg decode/EOF/rewind versus public codec and independent integer conversion. Existing C# ring/gate/playback replay only genuine observed publication bytes; exact ring/known state/callback order. Owned65536-byte memory buffer, explicit main24/53,unforced worker53,feature1/PE-initial policy0. No physical Sound cadence/native buffer allocation/deleting destructor,canonical bootstrap,persistence,Unity,production,C3.",
+      "stages": {
+        "native": "Audited native479 ring and481 genuine Ogg with476 actual event-worker direct refill;explicit main24/53,unforced worker53",
+        "oracle": "32cases/232actions/184notifications/4664PCM publications/3490816S16bytes/361703312compared bytes twice;owned buffer and actual resource/codec retirement",
+        "managed": "928field comparisons twice;unchanged C# ring/gate/playback replay of genuine observed publications only",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Physical Sound buffer/notifications/cadence/deleting-destructor ownership,canonical bootstrap/live math policy,portable live managed worker,persistence,Unity/C3 remain open."
+    },
+    {
+      "id": "Actual native buffer setup notification ownership and deleting lifetime",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeSoundLifetime484Acceptance.json",
+      "sha256": "2b82bcdd53a4973effed12e31af18ce74a844185e026b1e58cc00e6d82fea27c",
+      "scope": "Actual native constructor/initial prefill/real event-worker native refill/current-context genuine Ogg decode/EOF/rewind versus public codec and independent integer conversion. Existing C# ring/gate/playback replay only genuine observed publication bytes; exact ring/known state/callback order. Native-created two-second176400/352800-byte owned memory buffers with actual buffer/codec deleting destructors, explicit main24/53,unforced worker53,feature1/PE-initial policy0. No physical Sound device/cadence,canonical bootstrap,persistence,Unity,production,C3.",
+      "stages": {
+        "native": "Raw/Ghidra13functions/997instructions/57direct/45indirect/59branches;native setup and buffer/Ogg deleting destructor ownership",
+        "oracle": "32cases/96actions/48actual notifications/4845568S16bytes/232retired epochs/552958368native-public compared bytes twice;typed memory COM and exact logical root frees",
+        "managed": "384field comparisons twice;unchanged C# ring/gate/playback replay only",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Physical DirectSound/notification cadence,exceptional unwind/lost-buffer,canonical startup/live policy,portable live managed worker,persistence,Unity/C3 remain open."
+    },
+    {
+      "id": "Actual native Sound ring and genuine Ogg on physical System32 notifications",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativePhysicalSound485Acceptance.json",
+      "sha256": "2ce7a0482a86285f13a3e1200455e3f33154dbbcab1e9a38f088d40a196bfb1f",
+      "scope": "Eight explicit main24/53/PCM flag0,1/loop0,1 cases twice on exact native binary. Actual native setup/refill/EOF/rewind/deleting destruction on owned System32 physical DirectSound device/real notification worker,generated mono silence88200 frames only. Actual QPC/cursor/counter/context records,public sample/integer comparisons and settled all-zero buffer. Whole ring prezero is labelled diagnostic preparation. Typed worker observation forwards native refill;default worker priority/owned minimal device fixture,not canonical full bootstrap/live policy,managed integration,persistence,Unity,gameplay performance,C3.",
+      "stages": {
+        "native": "Native setup/refill/current-context genuine decode/EOF/rewind/deleting destruction from484 and actual48A570 worker",
+        "oracle": "8cases/40actual physical notifications/1947136S16bytes/49562384compared bytes twice;real System32 COM and actual QPC/cursors,owned long silence",
+        "managed": "not exercised;frozen484 protocol replay remains separate",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Diagnostic whole-ring zero/minimal device/default worker priority;canonical Sound/live policy,portable managed ownership,persistence,Unity/active performance/C3 remain open."
+    },
+    {
+      "id": "Live managed genuine Ogg resource ring playback and bank",
+      "manifest": "Tools/Artifacts/CombatC3Animated/ManagedSoundRing486Acceptance.json",
+      "sha256": "c24cd3b37b368c4e2b30318d9ebe8ee0b5288736cb46554655528ea0fb028972",
+      "scope": "Unchanged shared C# resource/Ogg/quantizer/ring/playback/bank services with genuine public x86 codec worker,explicit main24/53 and owned managed notification-thread53 requests. Each native484 publication/full ring/state/callback matches across32cases. Native conversion flag0/1 are oracle routes;managed exact quantization has no hardware-route selection. Owned memory buffers/synthetic notifications;not native physical cadence,portable Unity binding,canonical Sound,persistence,production,C3.",
+      "stages": {
+        "native": "Pinned actual484 genuine setup/worker/refill/lifetime observations",
+        "oracle": "32cases/7544decode calls/4845568S16bytes;every publication/full ring/state/callback exact twice",
+        "managed": "Live unchanged C# resource/Ogg/quantizer/ring/playback/bank with genuine public x86 codec worker",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Tools worker/memory buffer/synthetic notifications;canonical load/device/gain ownership,portable Unity transport,physical managed timing,persistence and active gameplay/C3 remain open."
+    },
+    {
+      "id": "Genuine managed Sound load replacement format gain and retirement",
+      "manifest": "Tools/Artifacts/CombatC3Animated/ManagedSoundLoad487Acceptance.json",
+      "sha256": "ba6093926ea1b644caf3775a2c3d0751265d75eaf6f2c185d929a7a2b6b8000b",
+      "scope": "Genuine managed Ogg channel creation/load/format/gain/replacement/unload using unchanged375 protocol and486 services;32 actual484 ring traces exact before replacement. Explicit memory buffer/primary format/gain callbacks and reusable owned public codec transport;not native load execution,physical cadence,portable Unity binding,canonical Sound,persistence,production,C3.",
+      "stages": {
+        "native": "Pinned375 load/unload assembly;actual484 refill observations",
+        "oracle": "32 actual484 ring traces plus scoped375 load contract;not actual native load execution",
+        "managed": "Genuine codec/resource/channel load,replacement,first-primary format,gain order and close-once retirement;16033checks twice",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Fixture primary/gain/memory buffer/synthetic events;portable physical channel/codec owners,13-channel factory,RIFF/AOGG,persistence,canonical Unity and active gameplay gates remain open."
+    },
+    {
+      "id": "Portable C# genuine Sound channel preparation and retirement",
+      "manifest": "Tools/Artifacts/CombatC3Animated/ManagedSoundChannel488Acceptance.json",
+      "sha256": "4521112ded3f448ca05bda743df46231f958e2f409d6e7edd6700d0cd869bef0",
+      "scope": "Portable runtime owned-channel service with genuine Ogg/load/replacement/unload. All32 actual484 ring traces exact;native destructor Stop/buffer/notify/decoder order checked twice per case. Explicit healthy memory device callbacks/tools codec transport,not physical/device-error/reprepare/RIFF/AOGG/persistence/Unity/production/C3.",
+      "stages": {
+        "native": "Pinned actual484 setup/refill/lifetime and375 load contract",
+        "oracle": "32actual484 ring traces;native retirement callback order twice per case",
+        "managed": "New portable C# channel,genuine codec/load/replacement/unload16033checks twice;ten-file netstandard2.1 compile",
+        "unity": "blocked:editor exit198/no valid license before compilation or probe execution",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Refresh Unity6000.5.8f1 license;physical device/notification and codec transport,13-channel/bootstrap/persistence/canonical GameSession/rendered gameplay gates remain open."
     }
   ],
   "decisions": "Fresh native-timing save preference is resolved (2026-10-08); no additional decision identified in current baseline. Mandatory original-versus-port C3 comparison remains outstanding until an agent-verified corrected build exists.",

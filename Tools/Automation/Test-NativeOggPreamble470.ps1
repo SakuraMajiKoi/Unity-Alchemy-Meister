@@ -1,0 +1,40 @@
+param([Parameter(Mandatory=$true)][string]$PreparedDirectory,
+      [Parameter(Mandatory=$true)][string]$ArtifactDirectory)
+$ErrorActionPreference='Stop'
+$root=(Get-Location).Path
+$artifactRoot=[IO.Path]::GetFullPath((Join-Path $root 'Tools/Artifacts'))+[IO.Path]::DirectorySeparatorChar
+$prepared=[IO.Path]::GetFullPath((Join-Path $root $PreparedDirectory))
+$output=[IO.Path]::GetFullPath((Join-Path $root $ArtifactDirectory))
+if(-not $prepared.StartsWith($artifactRoot,[StringComparison]::OrdinalIgnoreCase)-or -not $output.StartsWith($artifactRoot,[StringComparison]::OrdinalIgnoreCase)-or(Test-Path -LiteralPath $output)){throw 'Fresh owned Tools/Artifacts evidence required'}
+$build=Get-Content -LiteralPath (Join-Path $prepared 'identity.json') -Raw|ConvertFrom-Json
+if($build.status -ne 'BUILD_ONLY_NO_ORIGINAL_EXECUTION'){throw 'Successful exact build required'}
+$binary=Join-Path $root $build.binary.path
+if((Get-FileHash -LiteralPath $binary).Hash -ne $build.binary.sha256-or(Get-Item -LiteralPath $binary).LastWriteTimeUtc.Ticks -ne ([DateTime]$build.binary.writtenUtc).ToUniversalTime().Ticks){throw 'Exact binary changed'}
+$pins=@($build.publicSources)+@($build.sourcePins)+@($build.generatedIncludes)+@($build.responseFiles)+@($build.audits)+@($build.acceptances)+@($build.protected)
+foreach($ref in $pins){if((Get-FileHash -LiteralPath (Join-Path $root $ref.path)).Hash -ne $ref.sha256){throw "Changed reviewed dependency: $($ref.path)"}}
+$fixtures=@();$provenance=@()
+New-Item -ItemType Directory -Path $output|Out-Null
+$reports=@()
+for($repeat=0;$repeat -lt 2;$repeat++){
+    $info=[Diagnostics.ProcessStartInfo]::new($binary);$info.UseShellExecute=$false;$info.CreateNoWindow=$true
+    $info.WorkingDirectory=$root;$info.RedirectStandardOutput=$true;$info.RedirectStandardError=$true
+    $info.ArgumentList.Add((Join-Path $root 'Original Translated Game/age.exe'))
+    foreach($ref in $fixtures){$info.ArgumentList.Add((Join-Path $root $ref.path))}
+    $process=[Diagnostics.Process]::Start($info);$stdout=$process.StandardOutput.ReadToEndAsync();$stderr=$process.StandardError.ReadToEndAsync()
+    $timer=[Diagnostics.Stopwatch]::StartNew()
+    $timedOut=-not $process.WaitForExit(60000)
+    if($timedOut){$process.Kill($true);$process.WaitForExit()}
+    $timer.Stop()
+    [IO.File]::WriteAllText((Join-Path $output "repeat-$repeat.stdout.log"),$stdout.Result)
+    [IO.File]::WriteAllText((Join-Path $output "repeat-$repeat.stderr.log"),$stderr.Result)
+    [ordered]@{exitCode=$process.ExitCode;timedOut=$timedOut;seconds=$timer.Elapsed.TotalSeconds;binary=$build.binary}|ConvertTo-Json -Depth 4|Set-Content (Join-Path $output "repeat-$repeat.process.json")
+    if($timedOut){throw 'Only owned whole float PCM process timed out; output retained'}
+    if($process.ExitCode -ne 0){throw "Owned whole float PCM failed: repeat-$repeat exit$($process.ExitCode)"}
+    $result=$stdout.Result|ConvertFrom-Json
+    if($result.status -ne 'PASS_SCOPED_NATIVE_OGG_PREAMBLE_ORACLE'-or$result.cases -ne 8-or$result.acquires -ne 20-or$result.releases -ne 20-or$result.rewinds -ne 8-or$result.retirements -ne 8-or$result.comparedBytes -le 0){throw 'Incomplete genuine whole stream oracle'}
+    [IO.File]::WriteAllText((Join-Path $output "repeat-$repeat.json"),$stdout.Result);$reports+=@{result=$result;seconds=$timer.Elapsed.TotalSeconds}
+}
+if(($reports[0].result|ConvertTo-Json -Compress) -ne ($reports[1].result|ConvertTo-Json -Compress)){throw 'Nondeterministic oracle report'}
+foreach($ref in $pins+$fixtures+@($build.binary)){if((Get-FileHash -LiteralPath (Join-Path $root $ref.path)).Hash -ne $ref.sha256){throw 'Evidence identity changed during test'}}
+[ordered]@{status='PASS_SCOPED_NATIVE_OGG_PREAMBLE_ORACLE';reports=$reports;binary=$build.binary;build=@{path=(Join-Path $prepared 'identity.json').Substring($root.Length+1);sha256=(Get-FileHash -LiteralPath (Join-Path $prepared 'identity.json')).Hash};runner=@{path='Tools/Automation/Test-NativeOggPreamble470.ps1';sha256=(Get-FileHash -LiteralPath 'Tools/Automation/Test-NativeOggPreamble470.ps1').Hash};fixtures=$fixtures;provenance=$provenance;protected=$build.protected;scope=$reports[0].result.scope}|ConvertTo-Json -Depth 10|Set-Content -LiteralPath (Join-Path $output 'identity.json')
+'PASS: native owned-fixture Ogg page/packet/lifetime family twice; owned encoded fixtures and protected files unchanged.'

@@ -1,0 +1,17 @@
+param([string]$Output='Tools/Artifacts/CombatC3Animated/ManagedSoundChannel488Unity')
+$ErrorActionPreference='Stop';$root=(Get-Location).Path;$outputPath=[IO.Path]::GetFullPath((Join-Path $root $Output));$allowed=[IO.Path]::GetFullPath((Join-Path $root 'Tools/Artifacts'))+[IO.Path]::DirectorySeparatorChar
+if(-not $outputPath.StartsWith($allowed,[StringComparison]::OrdinalIgnoreCase)-or(Test-Path -LiteralPath $outputPath)){throw 'Fresh owned Unity evidence required'}
+$version=Get-Content -LiteralPath 'Ported Game/ProjectSettings/ProjectVersion.txt' -Raw;if($version-notmatch 'm_EditorVersion: 6000.5.8f1'){throw 'Pinned editor version changed'}
+$editor='C:/Program Files/Unity/Hub/Editor/6000.5.8f1/Editor/Unity.exe';if(-not(Test-Path -LiteralPath $editor)){throw 'Pinned editor unavailable'}
+$prior=Get-Content -LiteralPath 'Tools/Artifacts/CombatC3Animated/ManagedSoundChannel488Compared/identity.json' -Raw|ConvertFrom-Json
+foreach($pin in $prior.sources+$prior.protected){if((Get-FileHash -LiteralPath (Join-Path $root $pin.path)).Hash-ne$pin.sha256){throw "Changed pin:$($pin.path)"}}
+New-Item -ItemType Directory -Path $outputPath|Out-Null
+$info=[Diagnostics.ProcessStartInfo]::new($editor);$info.UseShellExecute=$false;$info.CreateNoWindow=$true;$info.WindowStyle='Hidden'
+foreach($argument in @('-batchmode','-quit','-projectPath',(Join-Path $root 'Ported Game'),'-executeMethod','Kamidori.Editor.NativeSoundOwnedChannelProbe.Run','-ownedSoundArtifacts',$outputPath,'-logFile',(Join-Path $outputPath 'unity.log'))){$info.ArgumentList.Add($argument)}
+$watch=[Diagnostics.Stopwatch]::StartNew();$process=[Diagnostics.Process]::Start($info);$timedOut=-not$process.WaitForExit(180000);if($timedOut){$process.Kill($true);$process.WaitForExit()};$watch.Stop()
+@{exitCode=$process.ExitCode;timedOut=$timedOut;seconds=$watch.Elapsed.TotalSeconds}|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $outputPath 'process.json');if($timedOut-or$process.ExitCode-ne0){throw 'Owned Unity channel proof failed;retained log'};$process.Dispose()
+$report=Get-Content -LiteralPath (Join-Path $outputPath 'unity-channel488.json') -Raw|ConvertFrom-Json
+if($report.status-ne'PASS_SCOPED_UNITY_OWNED_SOUND_CHANNEL'-or$report.cases-ne2-or$report.checks-ne16-or$report.editorVersion-ne'6000.5.8f1'){throw 'Incomplete Unity owned-channel proof'}
+foreach($pin in $prior.sources+$prior.protected){if((Get-FileHash -LiteralPath (Join-Path $root $pin.path)).Hash-ne$pin.sha256){throw "Changed pin:$($pin.path)"}}
+@{status=$report.status;scope=$report.scope;sources=$prior.sources;protected=$prior.protected;editorVersion=$report.editorVersion;report=@{path=$Output.Replace('\','/')+'/unity-channel488.json';sha256=(Get-FileHash -LiteralPath (Join-Path $outputPath 'unity-channel488.json')).Hash};probe=@{path='Ported Game/Assets/Editor/NativeSoundOwnedChannelProbe.cs';sha256=(Get-FileHash -LiteralPath 'Ported Game/Assets/Editor/NativeSoundOwnedChannelProbe.cs').Hash};runner=@{path='Tools/Automation/Test-UnitySoundChannel488.ps1';sha256=(Get-FileHash -LiteralPath $PSCommandPath).Hash};assembly=@{path='Ported Game/Library/ScriptAssemblies/Assembly-CSharp.dll';sha256=(Get-FileHash -LiteralPath 'Ported Game/Library/ScriptAssemblies/Assembly-CSharp.dll').Hash}}|ConvertTo-Json -Depth 8|Set-Content -LiteralPath (Join-Path $outputPath 'identity.json')
+'PASS Unity host portable owned-channel setup/retirement;no canonical activation.'
