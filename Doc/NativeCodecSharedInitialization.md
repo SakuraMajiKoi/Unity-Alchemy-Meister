@@ -1,0 +1,13 @@
+# Native shared decoder initialization — 461 static boundary
+
+Native `547630` and synthesis wrapper `547C10` are identified by frozen378/429 exports and public381 source. Primary raw-PE/Capstone versus Ghidra audit: **328 instructions, 26 direct calls, two indirect callbacks, 18 branches**. Evidence: `Tools/Artifacts/CombatC3Animated/NativeSharedInit461TypedAudit/audit.json`. Static instruction/operand census only; no runtime, public-output equivalence, allocation-lifetime acceptance or production integration.
+
+`547630` receives `vorbis_info*` at stack argument1, encode flag at argument2, and destination DSP in **EBX**. ESI loads `info.codec_setup`, not a DSP field. Wrapper `547C10` receives destination and info as ordinary stack arguments, binds EBX, calls shared initialization with encode flag0, writes five −1 state fields at18/38/3C/40/44, and returns0 regardless root EAX. A plain cdecl two-argument call to the shared root is invalid.
+
+Decode branch initializes112-byte DSP and184-byte backend, two transform pointer tables/MDCT records, windows, full decoded books, PCM storage and floor/residue lookups. Each decoded static book is destroyed and its setup slot nulled. Floor/residue registry callbacks use descriptor+8; no mapping lookup is called here. Encoding enters separate FFT/encode-book/psy paths; that branch remains unsupported.
+
+Native allocates `pcmret` with malloc(channels×4) and never initializes its entries before return. Preserve unknown contents until the actual PCM-output owner writes them; calloc, guessed zeroes or undefined-byte comparison cannot establish native fidelity. PCM channel buffers are calloc'd. Setup, decoded books, backend, transform/window, lookup, PCM and return-pointer owners need separate construction/retirement and persistence proof. Original live FPU/feature/runtime context remains unobserved.
+
+Two static declaration-check failures retained: `NativeSharedInit461DeclarationRejected` and `NativeSharedInit461TypeRejected`. Corrected checks normalize pointer declaration spacing and require native public declaration `long centerW`, rather than the draft's `int`. Both are ILP32 four-byte fields; no runtime result was produced by either failed audit. Draft call-total error corrected before first run through independent Ghidra-listing counting.
+
+Reproduce: `python Tools/Automation/Audit-NativeSharedInit461.py --output <fresh Tools/Artifacts JSON>`. Next: complete460 native setup graph, then shared decode construction with existing native MDCT/window/book/floor/residue leaves and authentic teardown. No original process/import/media, AppData access, Unity/shipping change or C3 closure. Factory remains off; C4 gated.

@@ -136,8 +136,8 @@ int wmain(int argc, wchar_t** argv) {
                                     require(memcmp(parsedNative, parsedPublic, 1812) == 0 &&
                                             memcmp(parsedNative, fixture.expected.data(), 1812) == 0,
                                             "complete native parsed info matches public and independent packed fields");
-                                    const std::string nativeInfoHash = sha256(parsedNative, 1812);
-                                    const std::string publicInfoHash = sha256(parsedPublic, 1812);
+                                    const std::string nativeInfoHash = sha256(static_cast<const unsigned char*>(parsedNative), 1812);
+                                    const std::string publicInfoHash = sha256(static_cast<const unsigned char*>(parsedPublic), 1812);
                                     transcript.insert(transcript.end(), static_cast<unsigned char*>(parsedNative),
                                                       static_cast<unsigned char*>(parsedNative) + 1812);
                                     comparedBytes += 1812 * 2;
@@ -271,8 +271,8 @@ int wmain(int argc, wchar_t** argv) {
                                     for (size_t i = 1; i < allocations.size(); ++i)
                                         require(allocations[i]->freed, "lookup-owned allocation retired exactly once");
                                     owned_public_residue_free448(publicLookResult);
-                                    require(sha256(parsedNative, 1812) == nativeInfoHash &&
-                                            sha256(parsedPublic, 1812) == publicInfoHash,
+                                    require(sha256(static_cast<const unsigned char*>(parsedNative), 1812) == nativeInfoHash &&
+                                            sha256(static_cast<const unsigned char*>(parsedPublic), 1812) == publicInfoHash,
                                             "both parsed info objects unchanged through lookup lifetime");
 
                                     allocations[0]->page->protect(PAGE_READWRITE);

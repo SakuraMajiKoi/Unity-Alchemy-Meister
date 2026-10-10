@@ -1065,6 +1065,201 @@
         "acceptance": "open"
       },
       "blockers": "Full native header/setup/decoder lifetime/live context/audio/persistence/Unity/C3 open."
+    },
+    {
+      "id": "Native parsed residue lookup ownership composition",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeParsedLookup453Acceptance.json",
+      "sha256": "fcba8e1311bf00860b99e4fb08787ca86135f86102269519f0751718ad644417",
+      "scope": "Actual native residue header parser feeds actual native residue look/free using its retained read-only parsed info. Compared against public1.0 parser and lookup plus independently packed fields and integer radix/stage model. 16 explicit precision/math/conversion/runtime profiles; numeric 16-book fixture only. Full parsed codebooks/setup, invalid headers, truncated/EOF headers, live DSP/audio, Unity, production and C3 remain unsupported.",
+      "stages": {
+        "native": "frozen452 native parse/free then448 residue/446 floor lookup/free",
+        "oracle": "2560cases/60068352bytes twice; 16profiles/1505344radix rows/106176stage slots; independent packed/radix/bookbit models",
+        "managed": "not exercised",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Full native header/setup/decoder lifetime/live context/audio/persistence/Unity/C3 open."
+    },
+    {
+      "id": "Native parsed floor1 lookup ownership composition",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeParsedLookup456Acceptance.json",
+      "sha256": "ad45f9804f3c0a73ccca9176c431446c5f17bd67386f34597c2246cd51546830",
+      "scope": "Actual native floor1 parsed header through lookup/comparator and both separate retirements; complete native/public parsed bytes/cursor and independent packed data, readonly parsed graph survives lookup free. Independent sort/reverse/neighbors/count/quant and allocator/guards/FPU nearest24,53. Typed unique qsort; native CRT sort/full setup/shared DSP/live registry/audio/Unity/production/C3 excluded.",
+      "stages": {
+        "native": "frozen452 native parse/free then448 residue/446 floor lookup/free",
+        "oracle": "1152cases/3022848bytes twice; nearest24,53/full public lookup plus independent packed/sort/neighbors/quant models",
+        "managed": "not exercised",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Full native header/setup/decoder lifetime/live context/audio/persistence/Unity/C3 open."
+    },
+    {
+      "id": "Native mapping setup parsing and retirement oracle",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeMappingParse458ReviewedAcceptance.json",
+      "sha256": "2b03ea67c66bf46476aaa28e0b1da2c18d20543ac7dfb14b541ab2ee2dc20410",
+      "scope": "Actual native mapping parser/free/native bitreader/channel-bitwidth; complete3208-byte public object/cursor and independent packed coupling/mux/submap model. Owned channel1..256/submaps1,2,16/steps0,1,8,256; controlled invalid fields and every byte prefix of valid fixtures. Exact redundant initial zero/retirement/guards/source/FPU nearest24,53. EOF-derived success not valid downstream state; malformed wider domains/allocator failure/full header/shared DSP/live context/audio/Unity/production/C3 excluded.",
+      "stages": {
+        "native": "complete455 mapping185instruction audit; frozen404 reader/exact native channel-width",
+        "oracle": "38164cases/294valid/1268invalid/13550EOF-success/23052EOF-null/88823104bytes twice; full public record/cursor and independent packed model;nearest24,53",
+        "managed": "not exercised",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Full native header/setup/decoder lifetime/live context/audio/persistence/Unity/C3 open."
+    },
+    {
+      "id": "Native whole setup-header construction and cleanup",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeSetupHeader460Acceptance.json",
+      "sha256": "12397a13e2a6696c292452407769ad9333ae281afa52518e572a5f116a8d1376",
+      "scope": "Full native setup payload and init/cleanup; independently packed graphs cover modes/maps/floors/residues counts 1 and 2, three staticbook maptypes, and residue types 0/1/2. Five controlled header failures: time type1, mode window1, mode transform1, out-of-range mapping, framing0. Separate floor0 unpack-NULL cleanup leaf protocol check; no valid non-NULL floor0 parse. x87 precision24/53, normalized setup state, nested objects/cursors, allocator sizes, exact allocator/zero/free order, immutable inputs and guards. Whole outer header dispatcher/shared DSP/full floor0/allocator failure/unsafe malformed EOF/live context/audio/persistence/Unity/production/C3 excluded. Full DSP, live audio, production, Unity and C3 excluded.",
+      "stages": {
+        "native": "459 setup/cleanup373 instructions; actual430/442/452/458 leaves and460 floor0 nullable destructor",
+        "oracle": "24cases/12valid/10invalid/2injectedNULL/314736bytes twice; full public and independent packed/allocation/retirement models",
+        "managed": "not exercised",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Native outer headers/shared DSP/teardown/live context/audio/persistence/Unity/C3 open."
+    },
+    {
+      "id": "Native shared decoder construction static census",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeSharedInit461StaticAcceptance.json",
+      "sha256": "5cb45fb4f6badfbaf2a7801cc7e10dd6a848e9e82b1372f2ff95b98f40b49ff8",
+      "scope": "Native547630/wrapper547C10 raw-PE/Ghidra/public declaration census only; no runtime, independent output oracle or shared construction/retirement acceptance",
+      "stages": {
+        "native": "328 instructions/26 direct+2 indirect calls/18 branches; raw PE versus frozen378/429 and pinned public declarations",
+        "oracle": "not exercised",
+        "managed": "not exercised",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Native outer headers/shared DSP/teardown/live context/audio/persistence/Unity/C3 open."
+    },
+    {
+      "id": "Native decoder retirement leaves and empty DSP ownership",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeDecoderClear462Acceptance.json",
+      "sha256": "f681a9dd63084e150f707b03d95513f7f688c4499eef489d8a198273e7a2ea79",
+      "scope": "Native nullable MDCT/FFT clear, non-NULL bitwriter context clear, bitrate vectors/count0,1,3 and empty DSP/backend cleanup; full public bytes plus independent zero/allocation-index/free order/idempotence/guards/nearest24,53. Prepared owned fixtures only; encoding allocation provenance, genuine shared decoder construction/full DSP graph and floor/residue teardown, live audio, persistence, Unity, production and C3 excluded.",
+      "stages": {
+        "native": "462366instructions/42direct+2indirect/48branches; native MDCT/FFT/bitwriter/bitrate/DSP clear",
+        "oracle": "1056cases/214560bytes twice; full public and independent zero/retirement/NULL/idempotence models nearest24,53",
+        "managed": "not exercised",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Actual shared DSP construction/populated retirement/full headers/live context/audio/persistence/Unity/C3 open."
+    },
+    {
+      "id": "Native parsed setup and allocated transform ownership",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeAllocatedTransforms463Acceptance.json",
+      "sha256": "805cbbc245a541d299093333addfacc1159449fc8f5927e6520cfe8785f61e5c",
+      "scope": "Actual native setup parsing feeds labelled identification sizes256/2048 into native allocating MDCT/window constructors and native MDCT/setup retirement; channels1/2/3, residue0/1/2, object counts1/2, nearest24/53. Entire coefficient/permutation arrays, scalar and zero records, allocation kind/order/count/width, exact free order, guards and immutable input. Shared547630/547C10, decoded-book/floor-residue/PCM/backend construction, original live FPU flags, outer identification/dispatcher, audio/persistence/Unity/production/C3 excluded.",
+      "stages": {
+        "native": "Frozen native460setup/398MDCT/396window/462clear fragments with newly owned allocating callbacks",
+        "oracle": "36cases/2275920bytes twice; full coefficient/permutation bytes and independent scalar/allocation/free models nearest24,53",
+        "managed": "not exercised",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Actual shared DSP construction/populated retirement/full headers/live context/audio/persistence/Unity/C3 open."
+    },
+    {
+      "id": "Native genuine shared decoder construction and populated retirement",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeSharedDecoder464Acceptance.json",
+      "sha256": "976a7d6734c35790da9bd7b763bb1a9fef63e347a5c92e26a263d36e485b0737",
+      "scope": "Actual native parsed setup, shared547630/wrapper547C10 with allocating MDCT/windows, decoded books, floor1/residue0-2 looks, PCM/backend and populated DSP/setup retirement; labelled channels1-3, sizes256/2048, counts1/2, nearest24/53/math0-policy0-conversion1. Full normalized owned records/arrays and independent allocation/free/scalar/binding models; pcmret contents retain fixture allocator poison and are not compared to undefined public bytes. Outer identification/dispatcher, floor0/encoding/allocator failure/real streams/live FPU-context/audio/persistence/Unity/production/C3 excluded.",
+      "stages": {
+        "native": "Frozen461shared root/wrapper plus460setup/398MDCT/396window/440books/446floor/448residue/462clear; inert registry descriptor look/free identities",
+        "oracle": "36cases/2994552bytes twice; complete graph/public bytes and independent allocation/free/scalar/binding models nearest24,53",
+        "managed": "not exercised",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Outer identification/comment/header dispatch and real-stream composition/live context/audio/persistence/Unity/C3 open."
+    },
+    {
+      "id": "Native outer headers through shared decoder and populated retirement",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeOuterHeader465ReviewedAcceptance.json",
+      "sha256": "4324d6336708167630155280211048b2d7b4193c4efdc6d1dc0aff89c78554e4",
+      "scope": "Native info/comment initialization, real1/3/5 outer dispatcher/identification/comment/setup headers feed actual shared decode/MDCT/window/books/floor1/residue/PCM/backend and populated retirement; synthetic numeric comments, bounded valid/controlled invalid/identification-comment EOF, channels1-3/counts1-2/sizes256-2048/nearest24-53 explicit profile. Full native/public owner bytes and independent fields/allocation/free model; pcmret remains uninitialized. Malformed setup EOF/tags, huge comment lengths/allocator failures/negative readstring/NULL comment clear/repeated successful comments/already-decoded books/floor0/encoding/real streams/live context/audio/persistence/Unity/production/C3 excluded.",
+      "stages": {
+        "native": "465382instructions/38calls/34branches; actual dispatcher/info/comment/bytecopy/reader init with frozen464 complete graph",
+        "oracle": "232cases/36valid/32controlledInvalid/164prefixes/5757288bytes twice; full public bytes and independent fields/allocation/free models nearest24,53",
+        "managed": "not exercised",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Genuine real-stream composition/live context/audio/persistence/Unity/C3 open."
+    },
+    {
+      "id": "Native encoded stream headers and genuine shared graph",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeStreamSetup466Acceptance.json",
+      "sha256": "14c1439d12b85543823dafe696680b9ee02d07680edda8f5456c58b3658fbb96",
+      "scope": "Pinned owned384 mono silence/stereo signal encoded Ogg headers construct native info/comment/setup/shared MDCT/window/variable decoded books/floor1/residue/PCM/backend; complete arrays/normalized records and independent sort/allocation/binding/radix/free models, nearest24/53/math0-policy0-conversion1. Public Ogg demux and independent header safety preflight only; no public graph transplant. Audio packets not decoded here; zero-used/floor0/encoding/allocator failures/live context/audio/persistence/Unity/production/C3 excluded.",
+      "stages": {
+        "native": "Frozen465dispatcher/header ABI and464 complete shared construction/retirement; bounded variable books and typed inline allocation ownership",
+        "oracle": "8encoded fixture/profile cases/336decoded books/2577208bytes twice; complete graph bytes and independent allocation/sort/binding/radix/free models nearest24,53",
+        "managed": "not exercised",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Genuine audio packet synthesis/overlap/PCM/live context/audio/persistence/Unity/C3 open."
+    },
+    {
+      "id": "Native genuine encoded stream and persistent decoder block",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeGenuineStream467Acceptance.json",
+      "sha256": "09befac0fb09e56f60b90bcf9ffccc7ad8b7ca1269cf4e12ddff8f4c4f59ee0b",
+      "scope": "Genuine owned384 encoded headers construct actual native shared DSP/book/look/transform/window owners; actual native block init, persistent native packet arena, synthesis/mapping/inverse/overlap/PCM and complete cleanup versus independent public codec at nearest24/53. Full current block/channel PCM, pointer topology and allocation events/lifetimes compared; inaccessible retired and untyped historical scratch bytes excluded. Public Ogg demux is fixture preparation only. No native page/live resource/audio owner, integer output, portable managed integration, persistence, Unity, production or C3 acceptance.",
+      "stages": {
+        "native": "46770-instruction block lifecycle census with frozen465headers/464graph/421synthesis/386overlap/422PCM",
+        "oracle": "8streams/336book constructions/540packets/84224frames/47747064bytes twice; native/public full PCM and historical423 hashes, actual persistent arena and cleanup nearest24,53",
+        "managed": "not exercised",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Native page/resource/integer decode/live audio/portable integration/persistence/Unity/C3 open."
+    },
+    {
+      "id": "Native genuine decoder and prepared integer publication",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeGenuineInteger468Acceptance.json",
+      "sha256": "8c961dfbf97565308dd88bd8217c6411f8b48d4ad34447f6c20d4d06d827139d",
+      "scope": "Genuine owned384 encoded headers construct actual native shared DSP/book/look/transform/window owners; actual native block init, persistent native packet arena, synthesis/mapping/inverse/overlap/PCM and complete cleanup versus independent public codec at nearest24/53. Full current block/channel PCM, pointer topology and allocation events/lifetimes compared; inaccessible retired and untyped historical scratch bytes excluded. Public Ogg demux is fixture preparation only. Genuine decoded PCM feeds prepared native integer publication owner at explicit flag0/1; complete S16 and owner bytes compared to public samples and independent conversion model. No native page/live resource/audio owner or portable managed integration, persistence, Unity, production or C3 acceptance.",
+      "stages": {
+        "native": "Frozen467genuine decoder plus427native PCM publication/truncation/read/retrieval",
+        "oracle": "16streams/1080packets/168448frames/1064publications/599040S16bytes/124167984comparison bytes twice; historical428hashes unchanged, nearest24,53/raw flags0,1",
+        "managed": "not exercised",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Actual native page/resource/Ogg owner initialization/live context/audio/portable integration/persistence/Unity/C3 open."
+    },
+    {
+      "id": "Native Ogg sync stream page packet allocation lifecycle",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeOgg469Acceptance.json",
+      "sha256": "b9d172315f41482dcab133d3915435cac10a474dbe26d6d0cf15a1ea8d873bb3",
+      "scope": "Actual native sync/stream initialization/allocation/reserve/commit/page/CRC/lacing/packet metadata and cleanup versus independent public1.0 on four owned384 fixtures at4096 and labelled257 chunks. Defined buffer prefixes/current full state, original encoded bytes and allocation lifetime checked. No resource/Ogg owner/native codec/audio/FPU/persistence/Unity/production/C3 integration.",
+      "stages": {
+        "native": "46922functions/861instructions/34calls/67branches; independent CRC polynomial and native/public ABI",
+        "oracle": "8cases/40pages/564packets/182reads/34retirements/4016352bytes twice; actual native constructors/page/packet/lifetime versus public1.0",
+        "managed": "not exercised",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Actual resource/Ogg owner/genuine codec composition/live context/audio/portable integration/persistence/Unity/C3 open."
     }
   ],
   "decisions": "Fresh native-timing save preference is resolved (2026-10-08); no additional decision identified in current baseline. Mandatory original-versus-port C3 comparison remains outstanding until an agent-verified corrected build exists.",

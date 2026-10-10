@@ -87,6 +87,28 @@
       "subsystem": "native-text",
       "test": "native-direct-text-budget-failure322.json"
     },
+    "051ff2172ac85e08b72950ef": {
+      "build": "NativeGenuineInteger468Build",
+      "candidate_family": "3083e6e7699a34800e06e326",
+      "cause": null,
+      "classification": "compile",
+      "normalized_signature": "C2668 require namespace ambiguity",
+      "occurrences": {
+        "0f0f32a729193212aba5f4f8": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeGenuineInteger468Build/x86/build.stdout.log",
+            "sha256": "7eb2f2bad02b3cfc876f222139f7de0fed1d4c7a6350258b975f162a1447fe53"
+          },
+          "measurements": {},
+          "raw_signature": "error C2668 require ambiguous overloaded call",
+          "recorded_build": "NativeGenuineInteger468Build",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-codec-genuine-integer",
+      "test": "NativeGenuineInteger468Build"
+    },
     "078686e454a9677056bed196": {
       "build": null,
       "candidate_family": "c2e76eb9b53869eba2aa8a5a",
@@ -277,6 +299,28 @@
       "subsystem": "unclassified",
       "test": "build.stderr.log"
     },
+    "14e9fd7600d4e56c94e43ca9": {
+      "build": null,
+      "candidate_family": "d8a5a47dfabb5d5db0d11227",
+      "cause": null,
+      "classification": "static oracle semantic classification error",
+      "normalized_signature": "551B00 channel mux cursor mislabeled as submap cursor",
+      "occurrences": {
+        "ca5d7a185b5e7b8aaa4c4466": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeMappingParse455CursorReview/result.json",
+            "sha256": "815605af842cfc385738232e125ecbdcad4f7fa1b4a75bfa689cb77695db48ad"
+          },
+          "measurements": {},
+          "raw_signature": "551B00 EDI is channel mux cursor with channels<=256, not submap cursor<=16; 551B13 ECX is vi.channels; 551B5E ECX is setup.residues. Native output matches public but static labels/bounds need correction.",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native mapping memory/cursor audit",
+      "test": "Audit-NativeMappingParse455"
+    },
     "17beb93d0e1346c02c2ca9f7": {
       "build": null,
       "candidate_family": "32e629776c8417e5a0953a39",
@@ -357,6 +401,30 @@
       "subsystem": "unclassified",
       "test": "result.json"
     },
+    "1b819194dafb895f2cbd27b4": {
+      "build": null,
+      "candidate_family": "cdb7ae20bb5283da79ebf665",
+      "cause": null,
+      "classification": "publication-scope error",
+      "normalized_signature": "mapping-limitations-copied-floor-domain",
+      "occurrences": {
+        "7e343c2a4d181916fb086142": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeMappingParse458ScopeRejected/result.json",
+            "sha256": "05eec11249893ef4d195a02d011c21de1739f7f7ce4b5b1a06c60f8a69699f15"
+          },
+          "measurements": {},
+          "raw_signature": "Original mapping458 limitations copied a floor-parser limitation. Runtime scope and executed output unchanged.",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/CombatC3Animated/NativeMappingParse458ReviewedAcceptance.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "codec-mapping-scope",
+      "test": "NativeMappingParse458Publication"
+    },
     "1b90796394e1ba7a07c57047": {
       "build": null,
       "candidate_family": "a75970ef323476a0f00348a3",
@@ -380,6 +448,28 @@
       "resolution": "unresolved",
       "subsystem": "unclassified",
       "test": "native-title362-build.log"
+    },
+    "1dfa262c38fdcb1167445258": {
+      "build": "NativeParsedResidueLook453Build",
+      "candidate_family": "cc1900ce54695d719e2f19cf",
+      "cause": null,
+      "classification": "build/compiler error",
+      "normalized_signature": "Owned integer-stream build failed: NativeParsedResidueLook453Build/x86/build",
+      "occurrences": {
+        "eaf9c5035c57432f45e8b22a": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeParsedResidueLook453Build/x86/build.stdout.log",
+            "sha256": "02bb3fda7c532f60c136d76730e903be7aa896cda46287238c8be5de0ba4025b"
+          },
+          "measurements": {},
+          "raw_signature": "Owned integer-stream build failed: NativeParsedResidueLook453Build/x86/build",
+          "recorded_build": "NativeParsedResidueLook453Build",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native parsed residue lookup composition",
+      "test": "Build-NativeParsedResidueLook453"
     },
     "1eacc58fb6e8cc696ab1b4a1": {
       "build": null,
@@ -502,6 +592,28 @@
       "subsystem": "native PCM static auditor",
       "test": "Audit-NativePcm422.py"
     },
+    "29642bde55d64fb6d68994a3": {
+      "build": "NativeAllocatedTransforms463Build",
+      "candidate_family": "ca74f8f6eccbc966458678ab",
+      "cause": null,
+      "classification": "build",
+      "normalized_signature": "C1083 missing trig_audit393.h",
+      "occurrences": {
+        "a8aced8e18354ebbee325007": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeAllocatedTransforms463Build/x86/build.stdout.log",
+            "sha256": "7ba494daeb10e19867b55745c5e15d7dad8ecc9c5b76accb66e6c1ad4387971d"
+          },
+          "measurements": {},
+          "raw_signature": "fatal error C1083: trig_audit393.h: No such file or directory",
+          "recorded_build": "NativeAllocatedTransforms463Build",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-codec-transform-composition",
+      "test": "NativeAllocatedTransforms463Build"
+    },
     "2fc3ea4576644df09e7dc1fd": {
       "build": null,
       "candidate_family": "ab822212405968c8cdca924c",
@@ -588,6 +700,28 @@
       "subsystem": "native-book-static-audit",
       "test": "Audit-NativeDecodedBook435"
     },
+    "3c4bd4cfd8c3dd9fc3ed5542": {
+      "build": "NativeAllocatedTransforms463MetadataBuild",
+      "candidate_family": "23f67a9f7298885fe0fa9f84",
+      "cause": null,
+      "classification": "build",
+      "normalized_signature": "C2065 OriginalHash undeclared",
+      "occurrences": {
+        "2e2ca302a34e8ed741200d53": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeAllocatedTransforms463MetadataBuild/x86/build.stdout.log",
+            "sha256": "0cd2b2b6e652e3393bb98b644869732e1310e21022da0335c42b6b196f7856b3"
+          },
+          "measurements": {},
+          "raw_signature": "error C2065: OriginalHash undeclared in copied trig/MDCT/window helpers",
+          "recorded_build": "NativeAllocatedTransforms463MetadataBuild",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-codec-transform-composition",
+      "test": "NativeAllocatedTransforms463MetadataBuild"
+    },
     "3fadd8f80b88aa5fc95bae6e": {
       "build": null,
       "candidate_family": "7386f4ee39f561edaac660cf",
@@ -611,6 +745,50 @@
       "resolution": "unresolved",
       "subsystem": "unclassified",
       "test": "stderr-0.log"
+    },
+    "42d00b900ad895e53ef8d094": {
+      "build": "NativeOgg469Build",
+      "candidate_family": "e7e253dcb001bbc39e96c634",
+      "cause": null,
+      "classification": "manifest shape",
+      "normalized_signature": "singleton generatedIncludes object instead of array",
+      "occurrences": {
+        "80cc1bfb055c26805b3e014e": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeOgg469PublicationRejected/result.txt",
+            "sha256": "865fb3a4259853ecf44dd36798ac4469ec10c93afd50745536a414901fb43d75"
+          },
+          "measurements": {},
+          "raw_signature": "TypeError: can only concatenate list (not dict) to list; singleton generatedIncludes serialized as object. No acceptance/plan/metadata writes.",
+          "recorded_build": "NativeOgg469Build",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "evidence-publication",
+      "test": "NativeOgg469PublicationRejected"
+    },
+    "4489f1ec837b21105b76efc2": {
+      "build": "none",
+      "candidate_family": "f79ab4f4b31b6533df98a44d",
+      "cause": null,
+      "classification": "static-audit",
+      "normalized_signature": "outer header global operand assertion empty register name",
+      "occurrences": {
+        "c93886a2ca2b280e5f14eed9": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeOuterHeader465GlobalRejected/result.json",
+            "sha256": "f1a8cd7cbd5ecb3810b9119023f447198da5a2d3748097c2e0c46761017c0c37"
+          },
+          "measurements": {},
+          "raw_signature": "AssertionError globals_ cookie MOV expected index empty string",
+          "recorded_build": "none",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-codec-outer-headers",
+      "test": "NativeOuterHeader465Audit"
     },
     "47288f87530d7dc04f16562e": {
       "build": null,
@@ -691,6 +869,28 @@
       "resolution": "unresolved",
       "subsystem": "isolated codec oracle compiler",
       "test": "Build-NativeArena413.ps1"
+    },
+    "4bd3bad1964364d5b39ef666": {
+      "build": "NativeAllocatedTransforms463IdentityBuild",
+      "candidate_family": "66615044ae7c229fa2c49a78",
+      "cause": null,
+      "classification": "link",
+      "normalized_signature": "LNK2019 mdct_init and mdct_clear C++ linkage",
+      "occurrences": {
+        "278640f04669bd8972eddec9": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeAllocatedTransforms463IdentityBuild/x86/build.stdout.log",
+            "sha256": "d4f43a43181d848d4bb99bf817a18c2458437a3a9abde4454b9f78596a408238"
+          },
+          "measurements": {},
+          "raw_signature": "LNK2019 mdct_init/mdct_clear; LNK1120 2 unresolved externals",
+          "recorded_build": "NativeAllocatedTransforms463IdentityBuild",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-codec-transform-composition",
+      "test": "NativeAllocatedTransforms463IdentityBuild"
     },
     "4c6ce3d202c6309cd38eae5e": {
       "build": null,
@@ -816,6 +1016,28 @@
       "subsystem": "mapping evidence publication",
       "test": "Publish-NativeMapping419.py"
     },
+    "553bf1d0d3f532aa898a4a1d": {
+      "build": "70FBADC6E837DD89EC900C5CBFA0CC82C9498FB01267260EAA5CFC8AF59C5D03",
+      "candidate_family": "23e2b7bdcde672b5b5ea5986",
+      "cause": null,
+      "classification": "native build failure",
+      "normalized_signature": "msvc-compilation-failure",
+      "occurrences": {
+        "7834dc49afa772417b4938b3": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSetupHeader460Build/x86/build.stdout.log",
+            "sha256": "c27f30ef5ccdf87e9e92fa855a80c7bce85d20fb92f5981fe8361f79ea3c63fe"
+          },
+          "measurements": {},
+          "raw_signature": "MSVC x86 compilation failed; retained build stdout/stderr",
+          "recorded_build": "70FBADC6E837DD89EC900C5CBFA0CC82C9498FB01267260EAA5CFC8AF59C5D03",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "codec-setup-header",
+      "test": "Build-NativeSetupHeader460"
+    },
     "56f3cd8a002709c0520c8135": {
       "build": "25874C03D12C474BE5E48CE9C76F5DC4B6FA4F76D5874F9643B89D18BDD6CA50",
       "candidate_family": "87cf7715bc4b87d71e270a3f",
@@ -859,6 +1081,28 @@
       "resolution": "unresolved",
       "subsystem": "native-book-static-audit",
       "test": "Audit-NativeBookSetup431"
+    },
+    "5b0c1e65824332d51d9cf1af": {
+      "build": null,
+      "candidate_family": "a281ea57eef208c0a428f5de",
+      "cause": null,
+      "classification": "PowerShell argument binding",
+      "normalized_signature": "pwsh-file-array-passed-as-single-string",
+      "occurrences": {
+        "1b62651894e7ce7dfffdfe80": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSharedDecoder462ArgumentRejected/result.json",
+            "sha256": "9bf12c9b2c7450d9fb3e5173a65bfb3e3866c8602c98db1a3e396810983836db"
+          },
+          "measurements": {},
+          "raw_signature": "Addresses argument passed as comma-containing single string to pwsh -File; rejected by eight-hex-character validation before script body.",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "codec-shared-decoder-export",
+      "test": "Export-NativeTargetBootstrap306"
     },
     "6787a6f378413a4975059597": {
       "build": null,
@@ -909,6 +1153,28 @@
       "resolution": "unresolved",
       "subsystem": "native-codec-floor-lookup",
       "test": "NativeFloorLook445StaticAudit"
+    },
+    "702506b09ef6483b96172ecc": {
+      "build": "NativeStreamSetup466NamedBuild",
+      "candidate_family": "0f6bc3fb75c446a6edaec415",
+      "cause": null,
+      "classification": "preflight",
+      "normalized_signature": "variable book fixture bounds",
+      "occurrences": {
+        "331f125df608d047ce432de8": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeStreamSetup466NamedCompared/repeat-0.stderr.log",
+            "sha256": "7aa182822b7e369d4a39fb94630fc96c1b7800e44eb4836b493ae55c56d5a840"
+          },
+          "measurements": {},
+          "raw_signature": "FAIL: variable book fixture bounds",
+          "recorded_build": "NativeStreamSetup466NamedBuild",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-codec-stream-preflight",
+      "test": "NativeStreamSetup466NamedCompared"
     },
     "719508e25ad4a462a88af741": {
       "build": null,
@@ -1494,6 +1760,72 @@
       "subsystem": "unclassified",
       "test": "native-opening360-frame-budget.json"
     },
+    "a749f02232b45a987f46a909": {
+      "build": "E69499EF7E918CCA26478B27CB48677B008B386A37F1FC2D510AB462612E3350",
+      "candidate_family": "c319ef9f412ca11635d1f4fd",
+      "cause": null,
+      "classification": "owned native fixture failure",
+      "normalized_signature": "native-header-oracle-exit1",
+      "occurrences": {
+        "5f2a00d3a59a34a7b391ad12": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSetupHeader460Compared/repeat-0.stderr.log",
+            "sha256": "44c1cd5e1af97e062862a712373eac286871d7f6a71fff5dfb74b0850ed68711"
+          },
+          "measurements": {},
+          "raw_signature": "repeat-0 exited1; retained exactbinary/process/stdout/stderr",
+          "recorded_build": "E69499EF7E918CCA26478B27CB48677B008B386A37F1FC2D510AB462612E3350",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "codec-setup-header",
+      "test": "Test-NativeSetupHeader460"
+    },
+    "a7e2e0ddb7e90e62c2fec1fc": {
+      "build": "50B8950709BF2C818008FC76D3FD26C69ADCB98D79521DB5ED916310B52DCE8C",
+      "candidate_family": "c052c6d63bf9538c30dafe5b",
+      "cause": null,
+      "classification": "static public declaration check",
+      "normalized_signature": "public-dsp-centerW-long-not-int",
+      "occurrences": {
+        "923a8ff35edf0c78629fe86e": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSharedInit461TypeRejected/result.json",
+            "sha256": "9e5c28484dd194878da82d48251ae55f857dc59f2ad52b7049e6e1f175f8143d"
+          },
+          "measurements": {},
+          "raw_signature": "Public DSP centerW is long; auditor expected int at line131.",
+          "recorded_build": "50B8950709BF2C818008FC76D3FD26C69ADCB98D79521DB5ED916310B52DCE8C",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "codec-shared-init",
+      "test": "Audit-NativeSharedInit461"
+    },
+    "aa353e4e0503dc39b2cb6f24": {
+      "build": "NativeStreamSetup466DiagnosticBuild",
+      "candidate_family": "fb63dd8b4db741b45e86b27a",
+      "cause": null,
+      "classification": "preflight",
+      "normalized_signature": "variable book fixture bounds",
+      "occurrences": {
+        "a04e7b1279fdfbef0c33b367": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeStreamSetup466DiagnosticCompared/repeat-0.stderr.log",
+            "sha256": "38419454386527288e95a3f1207b3899c8d2ad26e5e9ccef8540cc3bd7bbc1ff"
+          },
+          "measurements": {},
+          "raw_signature": "book preflight index=28 entries=6561 dim=8 map=1\nFAIL: variable book fixture bounds",
+          "recorded_build": "NativeStreamSetup466DiagnosticBuild",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-codec-stream-preflight",
+      "test": "NativeStreamSetup466DiagnosticCompared"
+    },
     "ac35884cf75c754058eee6fb": {
       "build": null,
       "candidate_family": "ac5ba50b80079fe3101454c1",
@@ -1572,6 +1904,28 @@
       "subsystem": "unclassified",
       "test": "stderr-0.log"
     },
+    "b23da86216988587076222fd": {
+      "build": "141BDE98A35A8A96F91ECFBC4E8BE1CA22851AF9B67D286F7662632C5913A295",
+      "candidate_family": "0f440d10fc455029a58a3e45",
+      "cause": null,
+      "classification": "static public declaration check",
+      "normalized_signature": "public-dsp-declaration-substring-assertion",
+      "occurrences": {
+        "77539daad8ff3b8f449c5a22": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSharedInit461DeclarationRejected/result.json",
+            "sha256": "451e8b095160ba926e8309a1062e2e24fb8cdf588155ad8397b39886f7de34ac"
+          },
+          "measurements": {},
+          "raw_signature": "AssertionError at public DSP field declaration substring checks (line131)",
+          "recorded_build": "141BDE98A35A8A96F91ECFBC4E8BE1CA22851AF9B67D286F7662632C5913A295",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "codec-shared-init",
+      "test": "Audit-NativeSharedInit461"
+    },
     "b28d79d4d0411865a4222250": {
       "build": null,
       "candidate_family": "3012d0fb22655148ee7191e7",
@@ -1595,6 +1949,50 @@
       "resolution": "unresolved",
       "subsystem": "unclassified",
       "test": "stderr-0.log"
+    },
+    "b2c9db5f7d3cbef5edd82cbf": {
+      "build": "681390B0B576C09197C2124C554B05DFB289CED377E69F176819380414B3B4E7",
+      "candidate_family": "394db20af86a07001d47c9e8",
+      "cause": null,
+      "classification": "native build failure",
+      "normalized_signature": "msvc-compilation-or-link-failure-after-class-alias",
+      "occurrences": {
+        "d02a0b2e261d742f25b68e0a": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeSetupHeader460CppBuild/x86/build.stdout.log",
+            "sha256": "c27f30ef5ccdf87e9e92fa855a80c7bce85d20fb92f5981fe8361f79ea3c63fe"
+          },
+          "measurements": {},
+          "raw_signature": "MSVC x86 build failed after public class token alias; retained logs",
+          "recorded_build": "681390B0B576C09197C2124C554B05DFB289CED377E69F176819380414B3B4E7",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "codec-setup-header",
+      "test": "Build-NativeSetupHeader460"
+    },
+    "b53aa8ec771cd6719dbe7e41": {
+      "build": "NativeStreamSetup466Build",
+      "candidate_family": "2286d647d4948f5873a9ea19",
+      "cause": null,
+      "classification": "launch",
+      "normalized_signature": "Process.Start requires elevation setup-named owned binary",
+      "occurrences": {
+        "165e17d812a5c4f0fd52d9a3": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeStreamSetup466Compared/launch-failure.json",
+            "sha256": "cde354157f3bd5f7521cb86fb20a702b71d7dd31e5cfb66801b659114c681b44"
+          },
+          "measurements": {},
+          "raw_signature": "Win32Exception requested operation requires elevation",
+          "recorded_build": "NativeStreamSetup466Build",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "owned-native-probe-launch",
+      "test": "NativeStreamSetup466Compared"
     },
     "b6e69ed53cfdb6e4cda9029c": {
       "build": null,
@@ -1849,6 +2247,28 @@
       "subsystem": "isolated floor1 oracle generator",
       "test": "Build-NativeFloorInverse415.ps1"
     },
+    "d75e4682f3615913cde0cb49": {
+      "build": "NativeGenuineStream467Build",
+      "candidate_family": "5aa00e0faf03ab506b412969",
+      "cause": null,
+      "classification": "oracle assertion",
+      "normalized_signature": "actual EOS granule and emitted frame equality",
+      "occurrences": {
+        "078fa27940cd81df751eccde": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeGenuineStream467Compared/repeat-0.stderr.log",
+            "sha256": "8a1fd7c8a233fc27f0362b0c890a62a420bd9248def7f8c038457a915ddb2f84"
+          },
+          "measurements": {},
+          "raw_signature": "FAIL: actual EOS granule and emitted frame equality",
+          "recorded_build": "NativeGenuineStream467Build",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-codec-genuine-stream",
+      "test": "NativeGenuineStream467Compared"
+    },
     "d829c9e1a7accb7452b5f245": {
       "build": null,
       "candidate_family": "82be4ceb57b5117fc3cb3ee5",
@@ -2030,6 +2450,28 @@
       "subsystem": "native-codec-public-abi-build",
       "test": "NativeFloorLook446Build"
     },
+    "e4e7197b97adecc71664b263": {
+      "build": "none",
+      "candidate_family": "5cb039c9d4d9d5a383539764",
+      "cause": null,
+      "classification": "automation",
+      "normalized_signature": "publisher template read_text implicit cp932 UnicodeDecodeError",
+      "occurrences": {
+        "b1483d0f0cdad895081007d2": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeAllocatedTransforms463PublicationRejected/result.json",
+            "sha256": "8db7bcadf1f327443b1d8c9f3ec40f38f7649714486c5cb3a1855115ea4ce308"
+          },
+          "measurements": {},
+          "raw_signature": "UnicodeDecodeError: cp932 codec cannot decode byte 0x92 in position 3388",
+          "recorded_build": "none",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "evidence-publication",
+      "test": "NativeAllocatedTransforms463PublicationTemplate"
+    },
     "e75c7943221da191b4dd195a": {
       "build": null,
       "candidate_family": "ee681457a0c9d6bcb0b1c5d6",
@@ -2149,6 +2591,28 @@
       "subsystem": "unclassified",
       "test": "native-opening360-frame-budget.json"
     },
+    "fcc0c1ea72e7998684144a2e": {
+      "build": "NativeGenuineStream467GranuleBuild",
+      "candidate_family": "5731dc1b0188b0240a1d7045",
+      "cause": null,
+      "classification": "stale dependency pin",
+      "normalized_signature": "initial423 source pin changed",
+      "occurrences": {
+        "f2e08e2e95eaa098a2acce90": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeGenuineStream467PublicationRejected/result.txt",
+            "sha256": "ff2d2c73f1f8fe0f79e0af8105bbffecef98ac547f71e5d62528ce954fd3398e"
+          },
+          "measurements": {},
+          "raw_signature": "Publication rejected stale initial423 source pin: Tools/Native/CodecOverlapOracle/codec_stream_oracle.cpp. No manifest/report writes.",
+          "recorded_build": "NativeGenuineStream467GranuleBuild",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "evidence-publication",
+      "test": "NativeGenuineStream467PublicationRejected"
+    },
     "ffa5906022f64b001d6d0f31": {
       "build": null,
       "candidate_family": "53ecbb434e49df75d7cbbf89",
@@ -2174,22 +2638,29 @@
   },
   "evidence_health": {
     "0643d3d033cd2d344652a901": "pinned",
+    "078fa27940cd81df751eccde": "pinned",
+    "0f0f32a729193212aba5f4f8": "pinned",
     "1178921b09e9a5d7eebb74c7": "pinned",
     "11912c059db8f85aa71fe65e": "pinned",
     "144711557b2375b44264bc17": "pinned",
     "1474665e28ff5d882864cf72": "pinned",
+    "165e17d812a5c4f0fd52d9a3": "pinned",
     "16cd95314beca4e6d6aa8db8": "pinned",
     "1a3abd029f5e924415c1069a": "pinned",
     "1b5bff533fdeafda00333cb1": "pinned",
+    "1b62651894e7ce7dfffdfe80": "pinned",
     "1edef346c3ec478c2c872f3d": "pinned",
     "25e1a860f48673cc5ed30ba1": "pinned",
     "262c7abcc581598be1533b2a": "pinned",
+    "278640f04669bd8972eddec9": "pinned",
     "2af4b1dae10fe5b9cbcad9ff": "pinned",
     "2de2070cf26dbbd6308d885b": "pinned",
+    "2e2ca302a34e8ed741200d53": "pinned",
     "2f5ad5e6843883bbec809449": "pinned",
     "305991aaa9d174a98e44a894": "pinned",
     "312699fa84d5b2c7cb7a8574": "pinned",
     "32d7c1dbdad57192bfdc6d30": "pinned",
+    "331f125df608d047ce432de8": "pinned",
     "397f3f954f25097cc530d369": "pinned",
     "3a0efe8d784c8b3ee87932d8": "pinned",
     "3b04a81188af384da03274c0": "pinned",
@@ -2202,6 +2673,7 @@
     "5615a163c69b4d2c67367eea": "pinned",
     "579e2b57a30728e24621081d": "pinned",
     "589c489d70636b3bd753ceda": "pinned",
+    "5f2a00d3a59a34a7b391ad12": "pinned",
     "5f2c7830ea087488056c96d9": "pinned",
     "5f7d935bed640ff45383f817": "pinned",
     "61b370e6dee6a932589da9fa": "pinned",
@@ -2210,9 +2682,13 @@
     "6c9a914b59f7cc62e064da11": "pinned",
     "6f7a9b06e7049095ed2602b1": "pinned",
     "742ce9e94b26bf80fbbe82e8": "pinned",
+    "77539daad8ff3b8f449c5a22": "pinned",
+    "7834dc49afa772417b4938b3": "pinned",
     "78a3b42e4346a70cf31bac33": "pinned",
     "7bf4cfc6b024f5229f1b6b5c": "pinned",
+    "7e343c2a4d181916fb086142": "pinned",
     "7f4215bae95670c0a46365d8": "pinned",
+    "80cc1bfb055c26805b3e014e": "pinned",
     "81778bd398de9ed5de487825": "pinned",
     "81f0949aa4d09f589f785b60": "pinned",
     "82e0944027ad48b9c97d3c02": "pinned",
@@ -2222,21 +2698,28 @@
     "88387deff9047e3378327e0b": "pinned",
     "8a73ef45914bcf879a59b5b7": "pinned",
     "8ecadb2780a196349b6e20b2": "pinned",
+    "923a8ff35edf0c78629fe86e": "pinned",
     "926793ee0bf4549c6090122d": "pinned",
     "92736748981aee6c07efea24": "pinned",
     "9a7eb90dc881a1996f34c256": "pinned",
     "9daaf950298f7c501b4bfe3d": "pinned",
+    "a04e7b1279fdfbef0c33b367": "pinned",
     "a0cd969699984362b62409cc": "pinned",
+    "a8aced8e18354ebbee325007": "pinned",
     "acd2b480c59a60654c433704": "pinned",
+    "b1483d0f0cdad895081007d2": "pinned",
     "b57bfd9731882042a53cf371": "pinned",
     "b8381dae0365c411cec395b6": "pinned",
     "b888063ec527525622ff245c": "pinned",
     "c074e470adb80a0607611679": "pinned",
     "c417a506417c871938fcffd3": "pinned",
     "c8b6a10955bd39be0bc6335c": "pinned",
+    "c93886a2ca2b280e5f14eed9": "pinned",
+    "ca5d7a185b5e7b8aaa4c4466": "pinned",
     "cb22892522fe7c7643c72b49": "pinned",
     "cd2274c34ed0febf2bae06a8": "pinned",
     "ce6391f4eb19a8f5308738cb": "pinned",
+    "d02a0b2e261d742f25b68e0a": "pinned",
     "d597ec9175865a0738546ac7": "pinned",
     "d864125b0e78dcc927f5e0ef": "pinned",
     "db9d3bf9016280eff2e63b36": "pinned",
@@ -2247,8 +2730,10 @@
     "e4eca1a488c0415883ab2534": "pinned",
     "e55d2d3a9b21d9379bb63e53": "pinned",
     "ea9616091809d517c793b639": "pinned",
+    "eaf9c5035c57432f45e8b22a": "pinned",
     "eb565eae72500262a5f00840": "pinned",
     "edd02971bd52fd7e59e7b55c": "pinned",
+    "f2e08e2e95eaa098a2acce90": "pinned",
     "f3f4b5e9ed89015404b3db92": "pinned",
     "f4dda8d5dc9c930c73aee04e": "pinned",
     "f4ef4ba2a4722a144be2009c": "pinned",
@@ -2259,22 +2744,29 @@
   },
   "occurrence_owners": {
     "0643d3d033cd2d344652a901": "78b1759c13ce465ff2a3e792",
+    "078fa27940cd81df751eccde": "d75e4682f3615913cde0cb49",
+    "0f0f32a729193212aba5f4f8": "051ff2172ac85e08b72950ef",
     "1178921b09e9a5d7eebb74c7": "8dc5eff714534772e70eec9f",
     "11912c059db8f85aa71fe65e": "c5934a12dd57cd8d15ece2d0",
     "144711557b2375b44264bc17": "49dee71047570c20279902ba",
     "1474665e28ff5d882864cf72": "8aae4b0314337d6a065d1c22",
+    "165e17d812a5c4f0fd52d9a3": "b53aa8ec771cd6719dbe7e41",
     "16cd95314beca4e6d6aa8db8": "c33feee5f7e3cbc76f30a1ad",
     "1a3abd029f5e924415c1069a": "17beb93d0e1346c02c2ca9f7",
     "1b5bff533fdeafda00333cb1": "20d8320d41c62639a9ebb7c3",
+    "1b62651894e7ce7dfffdfe80": "5b0c1e65824332d51d9cf1af",
     "1edef346c3ec478c2c872f3d": "c4b5771de498a5f531b4d70a",
     "25e1a860f48673cc5ed30ba1": "280953d560b937b98307ecf5",
     "262c7abcc581598be1533b2a": "b6e69ed53cfdb6e4cda9029c",
+    "278640f04669bd8972eddec9": "4bd3bad1964364d5b39ef666",
     "2af4b1dae10fe5b9cbcad9ff": "a18eb7cf406961d6b8389510",
     "2de2070cf26dbbd6308d885b": "0b1d006a62216ec88937cb13",
+    "2e2ca302a34e8ed741200d53": "3c4bd4cfd8c3dd9fc3ed5542",
     "2f5ad5e6843883bbec809449": "a1e6e9d7c19a986ea7524d3b",
     "305991aaa9d174a98e44a894": "078686e454a9677056bed196",
     "312699fa84d5b2c7cb7a8574": "1eacc58fb6e8cc696ab1b4a1",
     "32d7c1dbdad57192bfdc6d30": "6bd783e43b17ff32a601b825",
+    "331f125df608d047ce432de8": "702506b09ef6483b96172ecc",
     "397f3f954f25097cc530d369": "914c2bb34d6f58d27306ce88",
     "3a0efe8d784c8b3ee87932d8": "ac35884cf75c754058eee6fb",
     "3b04a81188af384da03274c0": "14bacf73e868310f2758a33c",
@@ -2287,6 +2779,7 @@
     "5615a163c69b4d2c67367eea": "bce2849d6d9ea7cbf0c81a99",
     "579e2b57a30728e24621081d": "add406117f32d10151d388dc",
     "589c489d70636b3bd753ceda": "357fc34be317e6db9fda6b92",
+    "5f2a00d3a59a34a7b391ad12": "a749f02232b45a987f46a909",
     "5f2c7830ea087488056c96d9": "4ce7a74589804079d50fea55",
     "5f7d935bed640ff45383f817": "c84cd375d0935b5c44b2dbdb",
     "61b370e6dee6a932589da9fa": "7f3d8c2106f45761c2044911",
@@ -2295,9 +2788,13 @@
     "6c9a914b59f7cc62e064da11": "031d3a873a1eebb078b968a8",
     "6f7a9b06e7049095ed2602b1": "80b7f898edd17a25ce733e75",
     "742ce9e94b26bf80fbbe82e8": "47288f87530d7dc04f16562e",
+    "77539daad8ff3b8f449c5a22": "b23da86216988587076222fd",
+    "7834dc49afa772417b4938b3": "553bf1d0d3f532aa898a4a1d",
     "78a3b42e4346a70cf31bac33": "217372d66f5e2e1cbd005244",
     "7bf4cfc6b024f5229f1b6b5c": "89efa72238882ef3499f48ea",
+    "7e343c2a4d181916fb086142": "1b819194dafb895f2cbd27b4",
     "7f4215bae95670c0a46365d8": "8f9742171d98412e1df7e9c4",
+    "80cc1bfb055c26805b3e014e": "42d00b900ad895e53ef8d094",
     "81778bd398de9ed5de487825": "d4c95997c88966d84210b382",
     "81f0949aa4d09f589f785b60": "3fadd8f80b88aa5fc95bae6e",
     "82e0944027ad48b9c97d3c02": "df05b2eb715c15049748fab8",
@@ -2307,21 +2804,28 @@
     "88387deff9047e3378327e0b": "7b6882c047ed536854199e48",
     "8a73ef45914bcf879a59b5b7": "82d2f17f5aa18c7b309f09ac",
     "8ecadb2780a196349b6e20b2": "f5a220e504a4424febbf890a",
+    "923a8ff35edf0c78629fe86e": "a7e2e0ddb7e90e62c2fec1fc",
     "926793ee0bf4549c6090122d": "2039e9d04c7af66d4658d464",
     "92736748981aee6c07efea24": "c8911e8107b286ee3816c14f",
     "9a7eb90dc881a1996f34c256": "77f074d37783b50db4a8dc05",
     "9daaf950298f7c501b4bfe3d": "0d15cf52adf1d3a80630ee4f",
+    "a04e7b1279fdfbef0c33b367": "aa353e4e0503dc39b2cb6f24",
     "a0cd969699984362b62409cc": "023f84e59b4052f6f737115f",
+    "a8aced8e18354ebbee325007": "29642bde55d64fb6d68994a3",
     "acd2b480c59a60654c433704": "181a3e27e3f990f8df319c07",
+    "b1483d0f0cdad895081007d2": "e4e7197b97adecc71664b263",
     "b57bfd9731882042a53cf371": "e1b20d7d277ec789aa574eda",
     "b8381dae0365c411cec395b6": "4aacd6db98f0ce728852aa97",
     "b888063ec527525622ff245c": "af824724219184feced87a1e",
     "c074e470adb80a0607611679": "8b743fb90d950c337a4c4fa2",
     "c417a506417c871938fcffd3": "ef5a0c7a671c18f72055f81b",
     "c8b6a10955bd39be0bc6335c": "bf25ec00675a66c93414ad3f",
+    "c93886a2ca2b280e5f14eed9": "4489f1ec837b21105b76efc2",
+    "ca5d7a185b5e7b8aaa4c4466": "14e9fd7600d4e56c94e43ca9",
     "cb22892522fe7c7643c72b49": "d0d736dea48e701817cd6c9c",
     "cd2274c34ed0febf2bae06a8": "52b4ff006608427eac1ce16e",
     "ce6391f4eb19a8f5308738cb": "757907cf022adcfe7bd4ffd7",
+    "d02a0b2e261d742f25b68e0a": "b2c9db5f7d3cbef5edd82cbf",
     "d597ec9175865a0738546ac7": "d829c9e1a7accb7452b5f245",
     "d864125b0e78dcc927f5e0ef": "3bf82a9c7c4f6a566d7c43f8",
     "db9d3bf9016280eff2e63b36": "041e651047d51d117e781e5f",
@@ -2332,8 +2836,10 @@
     "e4eca1a488c0415883ab2534": "58158273e1c305e4d04172dd",
     "e55d2d3a9b21d9379bb63e53": "13f2c956d62e86c204829e0b",
     "ea9616091809d517c793b639": "0ed0aef093f0b8575b1c1ca4",
+    "eaf9c5035c57432f45e8b22a": "1dfa262c38fdcb1167445258",
     "eb565eae72500262a5f00840": "b28d79d4d0411865a4222250",
     "edd02971bd52fd7e59e7b55c": "4ccfa36bdfe2167c7c1c47eb",
+    "f2e08e2e95eaa098a2acce90": "fcc0c1ea72e7998684144a2e",
     "f3f4b5e9ed89015404b3db92": "ffa5906022f64b001d6d0f31",
     "f4dda8d5dc9c930c73aee04e": "51b91e23b1abc0d3eac66bd9",
     "f4ef4ba2a4722a144be2009c": "f918700df493dee7dd1c7b96",

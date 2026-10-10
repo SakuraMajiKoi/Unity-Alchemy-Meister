@@ -15,18 +15,18 @@ SHA = "977923A70F4170A5BB5847CEF2A1F05EF1E79B45699C1204AF29243BE6EE84F4"
 FUNCTIONS = [
     (0x5519C0, "NativeCodecLook444", 159, [(0x5519C0, 0x551B8B)]),
     (0x551840, "NativeCodecLook444", 16, [(0x551840, 0x551863)]),
-    (0x542C0, "NativeCodecInit429", 10, [(0x542C0, 0x542D5)]),
+    (0x5542C0, "NativeCodecInit429", 10, [(0x5542C0, 0x5542D5)]),
 ]
 CALLS = {
-    0x5519D0: 0x55CA45, 0x5519E8: 0x56A50, 0x5519F3: 0x56EA10,
+    0x5519D0: 0x55CA45, 0x5519E8: 0x556A50, 0x5519F3: 0x56EA10,
     0x551A02: 0x56EA10, 0x551A18: 0x56EA10, 0x551A2B: 0x56EA10,
-    0x551A58: 0x542C0, 0x551A5F: 0x56EA10, 0x551A75: 0x542C0,
+    0x551A58: 0x5542C0, 0x551A5F: 0x56EA10, 0x551A75: 0x5542C0,
     0x551A7C: 0x56EA10, 0x551ACD: 0x56EA10, 0x551AF8: 0x56EA10,
     0x551B33: 0x56EA10, 0x551B3B: 0x56EA10, 0x551B51: 0x56EA10,
     0x551B7B: 0x551840, 0x551853: 0x556A50, 0x551859: 0x55B5EB,
 }
 ALIASES = {"JE": "JZ", "JNE": "JNZ", "SAL": "SHL"}
-ALLOWED = set("ADD CALL CMP DEC INC JA JAE JB JE JG JGE JL JLE JMP JNE JNZ JZ LEA MOV NOP OR POP PUSH RET SUB TEST XOR".split())
+ALLOWED = set("ADD CALL CMP DEC INC JA JAE JB JE JG JGE JL JLE JMP JNE JNZ JZ LEA MOV NOP OR AND SHR JS POP PUSH RET SUB TEST XOR".split())
 
 
 def sha(blob):
@@ -80,18 +80,20 @@ def memory_semantics(entry, ins, operand, oi):
     assert not m.segment and operand.size in (1, 2, 4, 8)
     op = ins.mnemonic.upper()
     if direction == "address-only":
-        kind, bounds = "effective-address arithmetic", "address construction only; not dereferenced here"
+        wanted={0x551A49:("ebx","",1,0x888),0x551AF2:("ebx","",1,4),0x551B24:("ebx","",1,0x444),0x551B2A:("ebx","",1,0),0x5542C9:("esp","",1,0)}
+        assert ins.address in wanted and (base,index,scale,disp)==wanted[ins.address]
+        kind, bounds = "exact mapping cursor or stack self-address", "address construction only"
     elif base == "ebp":
-        assert not index and scale == 1 and (disp in (8, 12, -4, -8, -12) or disp >= 0x10)
+        assert not index and scale == 1 and disp in (8,12,-4,-8,-12)
         kind, bounds = "cdecl argument or fixed local", "args [EBP+8/+0xC], locals within 0xC-byte frame"
     elif entry == 0x5519C0 and base == "eax":
         assert not index and disp in (4, 0x1C) and scale == 1
         kind = "borrowed vorbis_info channels or codec_setup pointer"
         bounds = "caller provides initialized info; setup pointer is at info+0x1C"
     elif entry == 0x5519C0 and base == "edx":
-        assert not index and disp in (0x10, 0x14) and scale == 1
-        kind = "codec_setup floor/residue count"
-        bounds = "indices from parsed submaps are checked against these counts"
+        assert not index and scale == 1 and (ins.address,disp) in {(0x551A72,4),(0x551AA4,4),(0x551B49,16)}
+        kind = "vorbis_info channels" if disp==4 else "codec_setup floor count"
+        bounds = "borrowed vi32 field4" if disp==4 else "borrowed initialized setup3704 field16"
     elif entry == 0x5519C0 and base == "ebx":
         assert not index and scale == 1 and disp in (0, 4, 0x484, 0x888)
         kinds = {0: "mapping submap count", 4: "channel mux list entry",
@@ -99,12 +101,13 @@ def memory_semantics(entry, ins, operand, oi):
         kind, bounds = kinds[disp], "zeroed 0xC88-byte mapping allocation; field-specific count/index checks"
     elif entry == 0x5519C0 and base == "edi":
         assert not index and scale == 1 and disp in (0, -0x40)
-        kind = "mapping floor/residue submap entry"
-        bounds = "cursor traverses submaps <=16; floor index at mapping+0x404, residue index at +0x444"
+        assert (ins.address,disp) in {(0x551B00,0),(0x551B46,-64),(0x551B5C,0)}
+        kind = "channel mux cursor write" if ins.address==0x551B00 else "floor/residue submap cursor write"
+        bounds = "channels<=256, mapping+4+i*4" if ins.address==0x551B00 else "submaps<=16, floor404/residue444+i*4"
     elif entry == 0x5519C0 and base == "ecx":
-        assert not index and scale == 1 and disp in (-0x400, 0)
-        kind = "coupling magnitude or angle index"
-        bounds = "cursor starts at mapping+0x888; magnitude uses -0x400; max 256 steps"
+        assert not index and scale == 1 and (ins.address,disp) in {(0x551A6C,-0x400),(0x551A87,0),(0x551B13,4),(0x551B5E,20)}
+        kind = {0x551A6C:"coupling magnitude cursor",0x551A87:"coupling angle cursor",0x551B13:"borrowed vi.channels",0x551B5E:"borrowed setup.residues"}[ins.address]
+        bounds = "coupling rows<=256 at488/888" if ins.address in {0x551A6C,0x551A87} else "borrowed initialized vi32/setup3704 scalar"
     elif entry == 0x551840 and base == "esi":
         assert not index and scale == 1 and disp == 8
         kind, bounds = "mapping free-info argument/null test", "nonnull branch precedes zero/free"
@@ -180,7 +183,7 @@ def main():
     listings = {
         0x5519C0: ART / "NativeCodecLook444/function-005519C0.txt",
         0x551840: ART / "NativeCodecLook444/function-00551840.txt",
-        0x542C0: ART / "NativeCodecInit429/function-005542C0.txt",
+        0x5542C0: ART / "NativeCodecInit429/function-005542C0.txt",
     }
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
     decoder.detail = True
@@ -251,14 +254,14 @@ def main():
         for i, bundle in enumerate(words):
             bsec, boff = locate(bundle, 8)
             unpack = struct.unpack_from("<I", image, boff + 4)[0]
-            expected = ({0: 0x56150, 1: 0x54480} if table == 0x5BFDD0 else
+            expected = ({0: 0x556150, 1: 0x554480} if table == 0x5BFDD0 else
                         {0: 0x552B80, 1: 0x552B80, 2: 0x552B80} if table == 0x5BFDD8 else
-                        {0: 0x519C0})[i]
+                        {0: 0x5519C0})[i]
             assert unpack == expected
             registry.append({"tableAddress": table, "index": i, "tableRawOffset": off + i * 4,
                              "bundleAddress": bundle, "bundleRawOffset": boff,
                              "unpackSlotOffset": 4, "unpackTarget": unpack,
-                             "section": sec["name"], "executableTarget": bool(bsec["flags"] & 0x20000000)})
+                             "section": sec["name"], "executableTarget": bool(locate(unpack,1)[0]["flags"] & 0x20000000),"bundleWritable":bool(bsec["flags"] & 0x80000000),"liveRegistryKnown":False})
 
     public = ART / "NativeCodec381Sources"
     pubid_path = public / "identity.json"
@@ -311,16 +314,18 @@ def main():
                 "mux": "if submaps>1, one 4-bit mux index per channel, each <submaps",
                 "submapPayload": "each submap reads ignored 8-bit time selector, floor8 < setup floors, residue8 < setup residues",
                 "eop": "mapping parser has no local EOP; setup header parser reads and requires one final bit equal 1",
-                "failure": "bad field or EOF path calls 00551840; this zeroes 0xC88 bytes then frees the mapping object and returns null"},
-            "ilog": {"target": 0x542C0, "abi": "ECX input, EAX result; frozen exact listing", "semantics": "returns ceil(log2(v)) for v>0 and 0 for v=0"},
+                "failure": "detected bad field calls00551840, zeros0xC88 then frees/returns null; EOF is not universally rejected"},
+            "ilog": {"target": 0x5542C0, "abi": "ECX input, EAX result; frozen exact listing", "semantics": "returns ceil(log2(v)) for v>0 and 0 for v=0"},
             "ownership": "mapping parser returns owned 0xC88 object; caller stores pointer in codec setup; mapping free-info is 00551840"},
         "publicComparison": {"source": "licensed public1.0 mapping0.c/backends.h", "result": "same field order, limits, coupling index checks, reserved bits and submap references; this is a comparison, not native identity proof"},
         "safety": {"safeDomain": "channels 1..255; setup floors/residues 1..64; zeroed owned packet/read state; submaps<=16; coupling steps<=256; each referenced floor/residue index in range; reserved bits zero; callback succeeds; final setup EOP=1",
-                   "eof": "read helper can yield -1; parser validates coupling/mux/floor/residue fields, then zero-frees mapping and returns null; ignored time selector is not checked for EOF in this function",
+                   "eof": "read helper -1 may produce zero submaps/coupling count; reserved checks only >0, mux/floor/residue only signed >=counts. Some safe prefixes return EOF-derived records; ignored time also unchecked. Downstream valid-domain checks must remain separate, general malformed EOF excluded",
                    "unresolved": ["live channel/setup context is caller-owned and must be initialized", "no runtime or source execution performed", "exact read-helper EOF advancement belongs to the independently frozen bitreader proof"]},
         "evidence": evidence,
         "execution": "none; static raw PE bytes, Capstone decode, pinned Ghidra listings and pinned public source only"
     }
+    assert len(branches)==23 and len(memories)==50 and all(b["target"] in address_map for b in branches)
+    output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print("PASS: static mapping parse/free-info audit; no native execution")
 
