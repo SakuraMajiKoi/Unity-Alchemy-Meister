@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/Original Translated Game/**)",
+      "Edit(/Original Save Games/**)",
+      "Edit(/Ported Game/Original Game/**)",
+      "Edit(/Doc/Readable_BIN_Files/**)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean:*)",
+      "Bash(git checkout -- :*)",
+      "Bash(git push --force:*)",
+      "PowerShell(git reset --hard:*)",
+      "PowerShell(git clean:*)",
+      "PowerShell(git checkout -- :*)",
+      "PowerShell(git push --force:*)"
+    ]
+  }
+}

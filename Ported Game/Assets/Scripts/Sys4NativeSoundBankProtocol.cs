@@ -50,6 +50,10 @@ internal sealed class Sys4NativeSoundBankProtocol : ISys4NativeSoundPlayingQuery
     private readonly Action<int, int> reportUnavailable;
     private readonly Func<int, int, int> applyVolume;
     internal int Disabled538 { get; set; }
+    // 0048A620 constructor-known: master530=10000, per-channel53C=0. Writers unassessed.
+    internal int Master530 { get; } = 10000;
+    private readonly int[] gainBypass53C = new int[ChannelCount];
+    internal int ReadGainBypass(int channel) { RequireCaptured(channel); return gainBypass53C[channel]; }
     internal bool Control408Present { get; set; }
     internal int PrimaryFormatSet414 { get; private set; } //0048A620: zero.
 
@@ -86,6 +90,7 @@ internal sealed class Sys4NativeSoundBankProtocol : ISys4NativeSoundPlayingQuery
     internal void AdoptKnownPendingSeek(int channel, int milliseconds)
     { RequireCaptured(channel); pendingSeek[channel] = milliseconds; }
     internal int ReadPendingSeek(int channel) { RequireCaptured(channel); return pendingSeek[channel]; }
+    internal ISys4NativeSoundBankChannel? ReadKnownChannel(int channel) { RequireCaptured(channel); return channels[channel]; }
     internal int ReadCounter(int channel) { RequireCaptured(channel); return gates[channel].Counter; }
     internal Sys4NativeSoundBankGate ReadGate(int channel) { RequireCaptured(channel); return gates[channel]; }
     internal int ReadBaseVolume(int channel) { RequireCaptured(channel); return baseVolumes[channel]; }

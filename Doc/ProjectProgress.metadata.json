@@ -1530,6 +1530,81 @@
         "acceptance": "open"
       },
       "blockers": "Refresh Unity6000.5.8f1 license;physical device/notification and codec transport,13-channel/bootstrap/persistence/canonical GameSession/rendered gameplay gates remain open."
+    },
+    {
+      "id": "Unity host owned Sound channel setup and retirement",
+      "manifest": "Tools/Artifacts/CombatC3Animated/ManagedSoundChannel488UnityAcceptance.json",
+      "sha256": "0447caf939e78efd4c364c5a0656b219fba56fc9b5f9eab500013f4ca4fa20ee",
+      "scope": "Unity host pure channel setup/native destructor ownership only;synthetic EOF decoder/memory device,no rendered/physical audio/canonical factory/persistence/gameplay acceptance.",
+      "stages": {
+        "native": "Inherited pinned actual484 setup/lifetime via488",
+        "oracle": "Inherited488 native retirement order;probe-local checks",
+        "managed": "Inherited488 portable channel16033checks twice",
+        "unity": "2cases/16checks scoped editor-host pass after license refresh;prior exit198 retained",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Physical device/notification and portable codec transport,13-channel bootstrap,persistence,canonical GameSession and rendered gameplay gates remain open."
+    },
+    {
+      "id": "Portable owned native x86 Ogg codec transport",
+      "manifest": "Tools/Artifacts/CombatC3Animated/OggCodecWorker489Acceptance.json",
+      "sha256": "3b57cf995f0d208bdd2c8036d0b310ba2aa58e4facaaef86550a973cc762e2eb",
+      "scope": "Owned native x86 worker489 serves protocol v1 for pinned public codec DLL;accepted474/475/488 reports byte-identical twice through portable client;Unity editor Mono production-mode 16 cases/32 S16 streams versus native473,2290 checks. Not physical audio,refill scheduling,player deployment,canonical Sound,persistence,gameplay timing,production or C3.",
+      "stages": {
+        "native": "Inherited pinned public codec/native473 contexts and actual484 ring traces",
+        "oracle": "Accepted474/475/488 reports byte-identical twice",
+        "managed": "Portable client with native worker;.NET8 hosts twice",
+        "unity": "2290checks editor Mono production-mode 16cases/32 S16 streams",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Physical DirectSound owner/worker,player deployment,canonical Sound bootstrap,persistence and rendered gameplay gates remain open."
+    },
+    {
+      "id": "Managed physical DirectSound Sound owner",
+      "manifest": "Tools/Artifacts/CombatC3Animated/PhysicalSound490Acceptance.json",
+      "sha256": "b528913be38d04aeb005463e1e0fcd395e3f246028b46651553759aa38da6891",
+      "scope": "Managed0048A710/0048A7B0 bootstrap,0048A570 worker,0048BB00 physical channel with codec489 on owned silence:4 cases/20 actual DirectSound notifications twice on .NET8 and once in Unity editor Mono;sequences,gate counters(incl. drain-stop -1),ring hash and mask equal native485. Diagnostic prezero,gain fixture,owned window,owned retirement order. Not audible audio,canonical startup,persistence,player deployment,gameplay timing,production or C3.",
+      "stages": {
+        "native": "Pinned0048A710/A7B0/A570/BB00/AF80 exports;IID0059DF70 raw recheck",
+        "oracle": "Actual native485 physical rows:sequence,counters,ring,mask",
+        "managed": "4cases/20 physical notifications twice,deterministic equal",
+        "unity": "87checks editor Mono 4cases/20 notifications",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Gain mapping,canonical window/startup,Sound producer persistence,player deployment and rendered/audible gameplay gates remain open."
+    },
+    {
+      "id": "Native Sound physical gain",
+      "manifest": "Tools/Artifacts/CombatC3Animated/SoundGain491Acceptance.json",
+      "sha256": "66790fdba3372994b0c0d1a3f3590dcefe85ca59619e143586de140b1298ad75",
+      "scope": "Exact0048ACD0/0048BA50 attenuation from pinned age.exe constants and CRT SSE2 policy:unique PC24 and PC53 tables for v=0..100000(36 context differences),managed emulation exact;200002 values twice on .NET8 and under Unity Mono;real DirectSound SetVolume/GetVolume incl. DSERR_INVALIDPARAM below -10000. Tier2 reruns of490 and489 pass after shared-owner change. Live main-thread precision caller-supplied;no canonical boot,persistence,audible or gameplay acceptance.",
+      "stages": {
+        "native": "Pinned0048B2F0/ACD0/BA50/A620 exports;raw m64 constants;CRT SSE2 initializer0055E2EA",
+        "oracle": "Exact rational proof:unique PC24/PC53 SSE2 tables v=0..100000",
+        "managed": "200002 values twice;real DirectSound SetVolume readback",
+        "unity": "Unity Mono 200002 values plus physical readback",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Live main-thread precision binding,canonical boot,persistence and audible gameplay gates remain open."
+    },
+    {
+      "id": "Canonical Sound boot and preferences",
+      "manifest": "Tools/Artifacts/CombatC3Animated/SoundBoot492Acceptance.json",
+      "sha256": "fe0772c89e6be871e0f483e6abe54abb20a76e9aa5c260963d5648555cd71c06",
+      "scope": "00471270 Sound defaults(all1),00472530 present-stored overrides and 00406980 branches on real System32 DirectSound twice:sound0 suppression,UseDirectSound!=1 no device,cooperative1/0/2 bootstrap with field420=UseDirectSoundEmuration,NULL-window bootstrap failure order prompt/flag24/optional sound:Sound=0 then suppression. Destroyed HWND is accepted by DirectSound on this host. Library-load failure not reproducible. No canonical engine boot/GameSession,Unity,persistence or audible content.",
+      "stages": {
+        "native": "Pinned00406980/00415A20 exports;raw00471270 defaults",
+        "oracle": "Branch order from native pushes/flow",
+        "managed": "18checks twice on real DirectSound",
+        "unity": "not exercised",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Canonical engine boot,live precision binding,Unity/player activation,persistence and audible gates remain open."
     }
   ],
   "decisions": "Fresh native-timing save preference is resolved (2026-10-08); no additional decision identified in current baseline. Mandatory original-versus-port C3 comparison remains outstanding until an agent-verified corrected build exists.",
