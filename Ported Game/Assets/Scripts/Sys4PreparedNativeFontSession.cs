@@ -89,6 +89,9 @@ internal sealed class Sys4PreparedNativeFontGraph
  }
  internal void Seal()=>sealedGraph=true;
  internal bool IsSealed=>sealedGraph;
+ internal int SourceB61C=>sourceB61C;
+ internal float ScaleX=>scaleX;
+ internal float ScaleY=>scaleY;
  internal bool TryNext(Sys4NativeFontTransitionKey key,out int next)=>edges.TryGetValue(key,out next);
  private static void Put(byte[] raw,int at,int value){var v=unchecked((uint)value);for(var b=0;b<4;b++)raw[at+b]=(byte)(v>>(8*b));}
 }
@@ -110,6 +113,17 @@ internal sealed class Sys4PreparedNativeFontSession:ISys4PreparedNativeFontSelec
  }
  public bool IsOwnedBy(Sys4Vm owner,Sys4NativeSurfaceGeometryRegistry table)=>ReferenceEquals(owner,vm)&&ReferenceEquals(table,sources);
  internal bool UsesSharedState(Sys4PreparedNativeDirectTextState state)=>ReferenceEquals(state,shared);
+ internal Sys4PreparedNativeDirectTextState Shared=>shared;
+ internal Sys4PreparedNativeFontGraph Graph=>graph;
+ internal bool IsCurrentNode(int id)=>!changing&&EpochCurrent&&id==CurrentNode;
+ internal bool RebuildSameNode()
+ {
+  //45B710 per single-byte glyph:SelectObject(43C) then52320 on unchanged logical state.
+  //Only a proven self edge (PrepareRepeatedRebuild) may stand for that rebuild.
+  if(changing||!sources.SourceSetupAllowed||!EpochCurrent)return false;var node=Current;
+  if(!graph.TryNext(new Sys4NativeFontTransitionKey(CurrentNode,0,node.Size,node.Weight,node.Aspect,node.Face),out var next)||next!=CurrentNode)return false;
+  shared.ApplyFontRebuild(node.Layout);RebuildGeneration++;return true;
+ }
  internal Sys4PreparedNativeFontNode PreparedNode(int id)=>graph.Node(id);
  internal bool KnowsTextProfile(int id,int nativeEffect,byte[] raw,int size,int nativeAspect,int nativeWeight,string selectedFace)
  {

@@ -5,7 +5,7 @@ namespace Kamidori.Scripting
 {
 //464960/464830 layout construction;58C10/44EE10 startup;453CD0 and44F650.
 //Numeric layout/history plus bounded pristine native reset ownership.
-//Glyph emission, populated read-text queue and non-D3D/error policies remain open.
+//Glyph/history records are produced by Sys4NativeAdvText; read-text queue and non-D3D/error policies remain open.
 internal sealed class Sys4NativeAdvLayouts
 {
     internal sealed class Layout
@@ -23,17 +23,71 @@ internal sealed class Sys4NativeAdvLayouts
         internal uint Word(int offset)
         {if(offset<0||offset>=0xe0||(offset&3)!=0||!known[offset/4])throw new NotSupportedException("Unwritten native ADV layout field remains unknown");return words[offset/4];}
         internal void Set(int offset,int value){words[offset/4]=unchecked((uint)value);known[offset/4]=true;}
+        //Layout+2C vector of five-word glyph records {flag,x,y,right,bottom};
+        //the last record is the pen. Layout+D0 retained 0x30-byte line records.
+        private readonly List<int[]> glyphs=new List<int[]>();
+        private readonly List<RetainedLine> retained=new List<RetainedLine>();
+        private string? face; //Layout+8C;464960 constructor value unrecovered.
+        internal int GlyphCount=>glyphs.Count;
+        internal int GlyphWord(int index,int word)=>glyphs[index][word];
+        internal int[] Glyph(int index)=>glyphs[index];
+        internal int RetainedCount=>retained.Count;
+        internal RetainedLine Retained(int index)=>retained[index];
+        internal string Face=>face??throw new NotSupportedException("Native ADV layout face has no reached write");
         internal void BeginEmptyResetRecord()
         {
-            //454A80 snapshots deferred cursor/overflow bounds into five-word record.
+            //454A80 clears the glyph vector, then pushes deferred cursor/overflow bounds.
             resetRecord[0]=0;resetRecord[1]=Word(0x1c);resetRecord[2]=Word(0x20);resetRecord[3]=Word(0x24);resetRecord[4]=Word(0x28);ResetRecordWritten=true;
+            glyphs.Clear();glyphs.Add(new[]{0,unchecked((int)resetRecord[1]),unchecked((int)resetRecord[2]),unchecked((int)resetRecord[3]),unchecked((int)resetRecord[4])});
         }
+        internal void PushGlyph(int flag,int x,int y,int right,int bottom)=>glyphs.Add(new[]{flag,x,y,right,bottom}); //453800.
         internal void ResetEmptyGlyphState()
         {
-            //4544E0 clears the constructor-empty text/glyph state. No glyph
-            //emission is admitted through this bounded startup owner yet.
+            //4544E0 clears retained D0 records, empties face8C and zeroes the style snapshot.
+            retained.Clear();face="";
             foreach(var offset in new[]{0xac,0xb0,0xa8,0xb8,0xbc,0xb4,0xc0,0xc4,0xc8,0xcc,0x88})Set(offset,0);
         }
+        internal void Snapshot(string selectedFace,int size,int effect,uint c550,uint c558,uint c554,int weight,int x568,int y56C)
+        {
+            //452EF0 copies the face unconditionally and stores the style words.
+            face=selectedFace;
+            Set(0xac,unchecked((int)c554));Set(0xb0,unchecked((int)c558));Set(0xa8,unchecked((int)c550));Set(0xb8,size);
+            Set(0xbc,weight);Set(0xb4,effect);Set(0xc0,x568);Set(0xc4,y56C);
+        }
+        internal void AddRetained(uint flags,int left,int top,int right,int bottom,int size,int effect,string text,uint c550,uint c558,uint c554,string selectedFace,int weight,int x568,int y56C)
+        {
+            //454E90 pushes through 454C50, then updates the snapshot unless flag4.
+            retained.Add(new RetainedLine(flags,left,top,right,bottom,text));
+            if((flags&4)==0)
+            {
+                if(selectedFace.Length!=0)face=selectedFace;
+                Set(0xac,unchecked((int)c554));Set(0xb0,unchecked((int)c558));Set(0xa8,unchecked((int)c550));Set(0xb8,size);
+                Set(0xbc,weight);Set(0xb4,effect);Set(0xc0,x568);Set(0xc4,y56C);
+            }
+            else{Set(0xc8,size);Set(0xcc,weight);}
+        }
+    }
+    internal sealed class RetainedLine
+    {
+        internal readonly uint Flags;internal readonly int Left,Top,Right,Bottom;internal readonly string Text;
+        internal RetainedLine(uint flags,int left,int top,int right,int bottom,string text){Flags=flags;Left=left;Top=top;Right=right;Bottom=bottom;Text=text;}
+    }
+    //Engine D24 0x48-byte text-history records (457A10 through 454E00).
+    internal sealed class TextHistoryRecord
+    {
+        internal readonly int Slot,Left,Top,Right,Bottom,Effect55C,Size313D4;internal readonly uint Flags,Color550,Color554,Color558;internal readonly string Text;
+        internal TextHistoryRecord(int slot,uint flags,int left,int top,int right,int bottom,uint c550,uint c554,uint c558,int effect,int size,string text)
+        {Slot=slot;Flags=flags;Left=left;Top=top;Right=right;Bottom=bottom;Color550=c550;Color554=c554;Color558=c558;Effect55C=effect;Size313D4=size;Text=text;}
+    }
+    private readonly List<TextHistoryRecord> textHistory=new List<TextHistoryRecord>();
+    internal int TextHistoryCount=>textHistory.Count;
+    internal TextHistoryRecord TextHistoryAt(int index)=>textHistory[index];
+    internal void AddTextHistory(int slot,uint flags,int left,int top,int right,int bottom,int size,int effect,uint c550,uint c554,uint c558,string text)
+    {
+        //457A10 indexes D44 by the caller's already-resolved slot without bounds policy.
+        if((uint)slot>=10)throw new NotSupportedException("Native text history slot outside reached domain");
+        if(groupStart[slot]){flags|=1;groupStart[slot]=false;}
+        textHistory.Add(new TextHistoryRecord(slot,flags,left,top,right,bottom,c550,c554,c558,effect,size,text));
     }
     internal readonly Sys4NativeSurfaceGeometryRegistry Sources;
     private readonly Layout[] layouts=new Layout[10]; //44EE10 ten0xE0 allocations.
@@ -84,7 +138,7 @@ internal sealed class Sys4NativeAdvLayouts
             finally{if(!Sources.EndTextureWriteForCommand(slot+20))throw new InvalidOperationException("Native ADV clear failed to release texture lock");}
         }
         records.EraseRangeForCommand(unchecked((int)layout.Word(0x68)),unchecked((int)layout.Word(0x6c)));
-        if((historyFlags5939C&0x80000000u)==0){history.Add((slot,0));groupStart[slot]=true;historyCursor=historySelection=history.Count-1;cursorKnown=true;}
+        if((historyFlags5939C&0x80000000u)==0){history.Add((slot,textHistory.Count));groupStart[slot]=true;historyCursor=historySelection=history.Count-1;cursorKnown=true;}
         layout.ResetEmptyGlyphState(); //4544E0 runs after clear/erase/history.
         LastBlockWordOffset=unchecked((int)wordOffset);
         Array.Copy(legacyDescriptors,legacyBackup,300);Sources.CaptureDescriptorBackupForCommand();
@@ -119,9 +173,8 @@ internal sealed class Sys4NativeAdvLayouts
         if(!Sources.CreateForCommand(slot+20,width,height,0))
             throw new NotSupportedException("Native ADV creation requires prepared canonical physical owner");
         //41C5C0 passes flags0, unlike the other revision's conditional history.
-        //Retained record vector is empty during this startup scope. Glyph/history
-        //record emission is blocked until its canonical owner is recovered.
-        history.Add((slot,0));groupStart[slot]=true;
+        //D34 entries index the engine D24 text-history count at push time.
+        history.Add((slot,textHistory.Count));groupStart[slot]=true;
         historyCursor=historySelection=history.Count-1;cursorKnown=true;
     }
     internal void SetDeferredCursor(int slot,int x,int y)
@@ -132,6 +185,14 @@ internal sealed class Sys4NativeAdvLayouts
 public sealed partial class Sys4Vm
 {
     private Sys4NativeAdvLayouts? nativeAdvLayouts;
+    //405300 (construction) and 40E380 (context clear) write record word5800C=-1;
+    //41C620 writes the active record's word offset. Records are stride0x78
+    //indexed by 57FA0 (the native input/context slot).
+    private readonly int[] nativeContextBlockWord5800C=ClearedContextBlockWords();
+    private static int[] ClearedContextBlockWords(){var words=new int[Sys4NativeInputCallbacks.ContextCount];Array.Fill(words,-1);return words;}
+    internal int NativeContextBlockWord5800C(int slot)=>nativeContextBlockWord5800C[slot];
+    private void DisposeNativeContextRecord(int slot)
+    {_nativeInputCallbacks!.DisposeContext(slot);nativeContextBlockWord5800C[slot]=-1;}
     internal void AttachNativeAdvLayouts(Sys4NativeAdvLayouts owner)
     {
         if(nativeAdvLayouts!=null||owner==null||!OwnsNativeSourceTable(owner.Sources))
@@ -153,10 +214,13 @@ public sealed partial class Sys4Vm
         error=null;
         if(instruction.ArgumentCount!=1){error="Native ADV reset operand count differs";return false;}
         //No native timing/read-state inference from legacy BeginBlock snapshots.
-        if(!nativeAdvLayouts!.FreshBlockOwnership||TextState.ReadTextSkipEnabled||
-            _externalFrames.Count!=0||_activeNativeContextId.HasValue||NativeHostCallbackActive)return false;
+        //Host callbacks (57FA0 retained/37 sentinel paths) keep their own owner.
+        if(!nativeAdvLayouts!.FreshBlockOwnership||TextState.ReadTextSkipEnabled||NativeHostCallbackActive||
+            _nativeInputCallbacks==null||_nativeInputShadowInvalid||(uint)_nativeInputSlot>=Sys4NativeInputCallbacks.ContextCount)return false;
         EntryControlState.SetProgress(3);var slot=Read(instruction.Argument(0),out error);if(error!=null)return false;
         nativeAdvLayouts.ResetPristineBlock(slot,instruction.WordOffset,TbState,_nativeRangeRenderPass!.NativeRecordRegistry!);
+        //41C620:(57FB8-57FB4)>>2 of the active record;57FB8 addresses the opcode word.
+        nativeContextBlockWord5800C[_nativeInputSlot]=unchecked((int)instruction.WordOffset);
         //41C620 disabled-message:ReadTextSkip branch only writes7207C when set.
         if(TextState.NativeField7207C!=0)TextState.SetNativeField7207C(0);
         return true;

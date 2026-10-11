@@ -425,6 +425,8 @@ Evidence: `Tools/Artifacts/OpcodeBatch/native-gsmes-tooltip/`, including handler
 
 Confidence: high for operands, message-speed field, string resolution, line lifecycle, external-context return, translated result, and authentic resume point.
 
+Progress503 (2026-10-11): the immediate path now runs on the canonical owner `Sys4NativeAdvText` (glyph vector, retained rect, reveal records, same-node rebuilds, edge-radius ellipse). `0x8B` (`0x0041D390`) writes `+0x14E9C`. Timed/ReadTextSkip/wrap/DBCS paths fail closed. Contracts and evidence: [NativeAdvText](NativeAdvText.md).
+
 ## Opcodes `0x238`, `0x24E`, and `0x21C`: Begin Game transition control
 
 - `0x238(value)` resets native field `+0x55E04` to zero and writes `value` to `+0x55E08`.

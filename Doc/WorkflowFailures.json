@@ -746,6 +746,31 @@
       "subsystem": "Unity channel host portability",
       "test": "ManagedSoundChannel488Unity"
     },
+    "260ec3d7582d6c70a96ca6cd": {
+      "build": "Unity 6000.5.8f1 batch, workspace sources at 2026-10-11 503 (ADV text owner); probe dll 10:02:44",
+      "candidate_family": "821cd112adf76aa38b4685ad",
+      "cause": null,
+      "classification": "performance-budget-or-allocation",
+      "normalized_signature": "warm native copy/range combined check failed once (allocation/preparation/payload/max<=16.67ms not separated in message); immediate rerun with diagnostic message PASS",
+      "occurrences": {
+        "8cf8422432258491e93d2512": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/UnityQueueHost503Frame/unity.log",
+            "sha256": "0f20e3369df982a72561521205fab69cba6af53ed77f58273966f2b469187bb7"
+          },
+          "measurements": {
+            "allocation": null,
+            "maxMs": null
+          },
+          "raw_signature": "InvalidOperationException: Physical native copy: warm native copy/range no allocation/preparation/stall",
+          "recorded_build": "Unity 6000.5.8f1 batch, workspace sources at 2026-10-11 503 (ADV text owner); probe dll 10:02:44",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "prepared-native-surface-copy-warm",
+      "test": "Test-UnityPreparedType0Queue.ps1 -FrameQueue (PreparedNativeSurfaceCopyTests warm 4096-frame copy/range)"
+    },
     "280953d560b937b98307ecf5": {
       "build": null,
       "candidate_family": "385c242e11a75d8a73062c4d",
@@ -1120,6 +1145,32 @@
       "subsystem": "native setup deleting lifetime build",
       "test": "NativeSoundLifetime484Build"
     },
+    "42aa89b79e312bec9e379285": {
+      "build": "CombatBoundaryProbe Debug 2026-10-11T08:21:54 (budget breakdown instrumentation)",
+      "candidate_family": "564c0ed95700c90c19ca2927",
+      "cause": "Per-pass breakdown in Tools/Artifacts/CombatC3Animated/NativeStart501BudgetDiag3/repeat-1/native-title364-frame-budget.json: probe-owned evidence readback raster.Read(1) in the present callback took up to 15.48ms; VM+compose+native present max 2.39ms. Applies to this occurrence only; 50d4f750f246445fe5a4712f lacked a breakdown and its cause remains unproven.",
+      "classification": "performance-budget",
+      "normalized_signature": "TITLE idle measured pass exceeded 16.67ms; per-pass breakdown attributes the excess to the probe-owned evidence readback raster.Read(1) inside the present callback",
+      "occurrences": {
+        "1ade9c34ddcab9dfa7992e88": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeStart501BudgetDiag3/repeat-1/native-title364-frame-budget.json",
+            "sha256": "755927ef97c754316534163e53f26d9a545db4121d1d8e22c99308cb7eb95afa"
+          },
+          "measurements": {
+            "evidenceReadMaxMs": 15.4821,
+            "frameMaxMs": 17.8726,
+            "maxMsExcludingEvidenceRead": 2.3905
+          },
+          "raw_signature": "InvalidOperationException Native ADV startup: TITLE idle processing meets frame budget",
+          "recorded_build": "CombatBoundaryProbe Debug 2026-10-11T08:21:54 (budget breakdown instrumentation)",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "title-idle-frame-budget",
+      "test": "Test-NativeStart501.ps1 repeat-1 (TITLE idle 24-pass processing budget)"
+    },
     "42d00b900ad895e53ef8d094": {
       "build": "NativeOgg469Build",
       "candidate_family": "e7e253dcb001bbc39e96c634",
@@ -1362,6 +1413,28 @@
       "resolution": "unresolved",
       "subsystem": "joined native ring codec worker",
       "test": "NativeJoinedRing482QualifiedCompared"
+    },
+    "50d4f750f246445fe5a4712f": {
+      "build": "CombatBoundaryProbe Debug 2026-10-11T08:16:54",
+      "candidate_family": "1cd8a113dbedc713da88fd93",
+      "cause": null,
+      "classification": "performance-budget",
+      "normalized_signature": "TITLE idle port processing per pass (excluding authored sleep1) exceeded 16.67ms in repeat-1; repeat-0 same binary 16.6096ms; value not retained because the check threw before the budget json write",
+      "occurrences": {
+        "9b255cda99721392a6cbd9d9": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeStart501Final/stderr-1.log",
+            "sha256": "0e84d23fc1d2bad9c01bc07e9b29dd2dc0034d59fecd559a65b1e6e5a4af5e14"
+          },
+          "measurements": {},
+          "raw_signature": "InvalidOperationException Native ADV startup: TITLE idle processing meets frame budget",
+          "recorded_build": "CombatBoundaryProbe Debug 2026-10-11T08:16:54",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "title-idle-frame-budget",
+      "test": "Test-NativeStart501.ps1 repeat-1 (TITLE idle 24-pass processing budget)"
     },
     "51b91e23b1abc0d3eac66bd9": {
       "build": null,
@@ -1631,6 +1704,28 @@
       "resolution": "unresolved",
       "subsystem": "Managed physical Sound490 test oracle",
       "test": "PhysicalSound490Dev3"
+    },
+    "6601bce6bf039307e571d62b": {
+      "build": "CombatBoundaryProbe Debug 2026-10-11T08:14:05",
+      "candidate_family": "d424aaf683a68b642038b0e7",
+      "cause": null,
+      "classification": "oracle-assumption",
+      "normalized_signature": "Probe asserted NativeHostCallbackActive at GAMESTART hover 0x71;the 50ms mouse timer callback does not set the VM host-callback flag (set only by the 3098 host callback path);assertion corrected to recorded guard facts",
+      "occurrences": {
+        "b24301252028371e6ce310e1": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeStart501/stderr-0.log",
+            "sha256": "c385e38477f28d9275d885e7c6ed9b8dd53ab22ebc9609f140c749be2a312e9d"
+          },
+          "measurements": {},
+          "raw_signature": "InvalidOperationException Native ADV startup: 0x71 reached inside the native mouse callback context",
+          "recorded_build": "CombatBoundaryProbe Debug 2026-10-11T08:14:05",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "canonical-input-callbacks",
+      "test": "Test-NativeStart501.ps1 (GAMESTART Start hover frontier 501)"
     },
     "663b0d8836e2cf80d5f60fe2": {
       "build": null,
@@ -2500,6 +2595,34 @@
       "resolution": "unresolved",
       "subsystem": "unclassified",
       "test": "repeat-1.stderr.log"
+    },
+    "a11928f45a9d984ad7ca41ed": {
+      "build": "CombatBoundaryProbe Debug 2026-10-11T08:37:21 (per-context 5800C)",
+      "candidate_family": "31ce6ea1fe5f641f609464db",
+      "cause": null,
+      "classification": "performance-budget",
+      "normalized_signature": "TITLE idle single-pass spike after excluding evidence readback: pass12 manager frame 21.62ms incl 7.17ms readback; other 23 passes under 3ms",
+      "occurrences": {
+        "564dc532f9e549afbe3c21ff": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeAdv502Dev1/run/native-title364-frame-budget.json",
+            "sha256": "6907c08190b1dfb4383a209f7d665771b41e4f6667c3d8f0bdc91aae364bca9e"
+          },
+          "measurements": {
+            "evidenceReadMs": 7.17,
+            "frameMaxMs": 18.4746,
+            "managerMs": 21.62,
+            "pass": 12,
+            "vmMs": 4.02
+          },
+          "raw_signature": "InvalidOperationException Native ADV startup: TITLE idle processing meets frame budget",
+          "recorded_build": "CombatBoundaryProbe Debug 2026-10-11T08:37:21 (per-context 5800C)",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "title-idle-frame-budget",
+      "test": "CombatBoundaryProbe --native-startup-title364 single dev run (TITLE idle 24-pass processing budget)"
     },
     "a18eb7cf406961d6b8389510": {
       "build": null,
@@ -3664,6 +3787,35 @@
       "subsystem": "unclassified",
       "test": "build.stdout.log"
     },
+    "ed09e84b3c5f68432b4a9403": {
+      "build": "CombatBoundaryProbe Debug 2026-10-11T09:52:22 (ADV text owner + dispatch-table closure)",
+      "candidate_family": "f4e2d0298403d1506948aaeb",
+      "cause": null,
+      "classification": "performance-budget",
+      "normalized_signature": "LOGO modal single-pass spike: pass123 23.29ms (vm 22.0ms incl movie publish 14.8ms, yield 4.8ms), no GC; other 282 passes within budget",
+      "occurrences": {
+        "82c34888b2e0a3183b486608": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeText503Dev7/native-opening360-frame-budget.json",
+            "sha256": "a3f86e0dfd75240512f5d1894351676bab9b9a8c9f8ddbb6da52d8a6a9f9874d"
+          },
+          "measurements": {
+            "frameMaxMs": 23.2922,
+            "gc": 0,
+            "pass": 123,
+            "publishMs": 14.8023,
+            "renderMs": 1.2906,
+            "vmMs": 22.0016
+          },
+          "raw_signature": "InvalidOperationException Native ADV startup: actual scoped LOGO modal host/render calls meet strict frame budget",
+          "recorded_build": "CombatBoundaryProbe Debug 2026-10-11T09:52:22 (ADV text owner + dispatch-table closure)",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "logo-modal-frame-budget",
+      "test": "CombatBoundaryProbe --native-startup-title364 single dev run (LOGO modal movie frame budget)"
+    },
     "ed20ecafb9125ac38d0fe37d": {
       "build": "NativeSoundRing480BoundedCompared",
       "candidate_family": "311f436e7139245eddf432a8",
@@ -3886,6 +4038,7 @@
     "165e17d812a5c4f0fd52d9a3": "pinned",
     "16cd95314beca4e6d6aa8db8": "pinned",
     "1a3abd029f5e924415c1069a": "pinned",
+    "1ade9c34ddcab9dfa7992e88": "pinned",
     "1b5bff533fdeafda00333cb1": "pinned",
     "1b62651894e7ce7dfffdfe80": "pinned",
     "1e7e6c2fbe7911874ee592a3": "pinned",
@@ -3923,6 +4076,7 @@
     "4feecdd6f7f9a28ff27aaf90": "pinned",
     "52e87716d663209249f4cc73": "pinned",
     "5615a163c69b4d2c67367eea": "pinned",
+    "564dc532f9e549afbe3c21ff": "pinned",
     "579e2b57a30728e24621081d": "pinned",
     "589c489d70636b3bd753ceda": "pinned",
     "5a78c750a62532c34d0f4939": "pinned",
@@ -3958,6 +4112,7 @@
     "81017530e188b0031075438a": "pinned",
     "81778bd398de9ed5de487825": "pinned",
     "81f0949aa4d09f589f785b60": "pinned",
+    "82c34888b2e0a3183b486608": "pinned",
     "82e0944027ad48b9c97d3c02": "pinned",
     "83eb9bbbeca452797b8df6aa": "pinned",
     "84548b6f227c89af1f1b4a43": "pinned",
@@ -3966,6 +4121,7 @@
     "8774863d7fdaad1b48fa6216": "pinned",
     "88387deff9047e3378327e0b": "pinned",
     "8a73ef45914bcf879a59b5b7": "pinned",
+    "8cf8422432258491e93d2512": "pinned",
     "8ecadb2780a196349b6e20b2": "pinned",
     "9164a27937a2f0272ac453ce": "pinned",
     "923a8ff35edf0c78629fe86e": "pinned",
@@ -3974,6 +4130,7 @@
     "99392c874707572867b7709a": "pinned",
     "9a7eb90dc881a1996f34c256": "pinned",
     "9a9b2ae562536d1c4332520a": "pinned",
+    "9b255cda99721392a6cbd9d9": "pinned",
     "9daaf950298f7c501b4bfe3d": "pinned",
     "a04e7b1279fdfbef0c33b367": "pinned",
     "a0cd969699984362b62409cc": "pinned",
@@ -3982,6 +4139,7 @@
     "acd2b480c59a60654c433704": "pinned",
     "b1483d0f0cdad895081007d2": "pinned",
     "b1c7d67b1d511ba88d1f3609": "pinned",
+    "b24301252028371e6ce310e1": "pinned",
     "b57bfd9731882042a53cf371": "pinned",
     "b5e93e4b9395a290125b0d6b": "pinned",
     "b8381dae0365c411cec395b6": "pinned",
@@ -4048,6 +4206,7 @@
     "165e17d812a5c4f0fd52d9a3": "b53aa8ec771cd6719dbe7e41",
     "16cd95314beca4e6d6aa8db8": "c33feee5f7e3cbc76f30a1ad",
     "1a3abd029f5e924415c1069a": "17beb93d0e1346c02c2ca9f7",
+    "1ade9c34ddcab9dfa7992e88": "42aa89b79e312bec9e379285",
     "1b5bff533fdeafda00333cb1": "20d8320d41c62639a9ebb7c3",
     "1b62651894e7ce7dfffdfe80": "5b0c1e65824332d51d9cf1af",
     "1e7e6c2fbe7911874ee592a3": "a797f03119ae3677c660bee0",
@@ -4085,6 +4244,7 @@
     "4feecdd6f7f9a28ff27aaf90": "56f3cd8a002709c0520c8135",
     "52e87716d663209249f4cc73": "9249646c060efdf29abf9ecf",
     "5615a163c69b4d2c67367eea": "bce2849d6d9ea7cbf0c81a99",
+    "564dc532f9e549afbe3c21ff": "a11928f45a9d984ad7ca41ed",
     "579e2b57a30728e24621081d": "add406117f32d10151d388dc",
     "589c489d70636b3bd753ceda": "357fc34be317e6db9fda6b92",
     "5a78c750a62532c34d0f4939": "8027e14fb2c535632e070ec7",
@@ -4120,6 +4280,7 @@
     "81017530e188b0031075438a": "a260c2c6b40e30f7a75ccf2d",
     "81778bd398de9ed5de487825": "d4c95997c88966d84210b382",
     "81f0949aa4d09f589f785b60": "3fadd8f80b88aa5fc95bae6e",
+    "82c34888b2e0a3183b486608": "ed09e84b3c5f68432b4a9403",
     "82e0944027ad48b9c97d3c02": "df05b2eb715c15049748fab8",
     "83eb9bbbeca452797b8df6aa": "d7b82d8617726ecb13451430",
     "84548b6f227c89af1f1b4a43": "e0008008019e15f3b2e827af",
@@ -4128,6 +4289,7 @@
     "8774863d7fdaad1b48fa6216": "298219f83ea420bad28481e8",
     "88387deff9047e3378327e0b": "7b6882c047ed536854199e48",
     "8a73ef45914bcf879a59b5b7": "82d2f17f5aa18c7b309f09ac",
+    "8cf8422432258491e93d2512": "260ec3d7582d6c70a96ca6cd",
     "8ecadb2780a196349b6e20b2": "f5a220e504a4424febbf890a",
     "9164a27937a2f0272ac453ce": "6ca9c5b3da29344c856effdf",
     "923a8ff35edf0c78629fe86e": "a7e2e0ddb7e90e62c2fec1fc",
@@ -4136,6 +4298,7 @@
     "99392c874707572867b7709a": "9f8f287afd636ddf425536a6",
     "9a7eb90dc881a1996f34c256": "77f074d37783b50db4a8dc05",
     "9a9b2ae562536d1c4332520a": "af66c775bca09255c249222e",
+    "9b255cda99721392a6cbd9d9": "50d4f750f246445fe5a4712f",
     "9daaf950298f7c501b4bfe3d": "0d15cf52adf1d3a80630ee4f",
     "a04e7b1279fdfbef0c33b367": "aa353e4e0503dc39b2cb6f24",
     "a0cd969699984362b62409cc": "023f84e59b4052f6f737115f",
@@ -4144,6 +4307,7 @@
     "acd2b480c59a60654c433704": "181a3e27e3f990f8df319c07",
     "b1483d0f0cdad895081007d2": "e4e7197b97adecc71664b263",
     "b1c7d67b1d511ba88d1f3609": "31b6149c95226bd7fb479ca6",
+    "b24301252028371e6ce310e1": "6601bce6bf039307e571d62b",
     "b57bfd9731882042a53cf371": "e1b20d7d277ec789aa574eda",
     "b5e93e4b9395a290125b0d6b": "bfc9729fb4feeb2c4478947e",
     "b8381dae0365c411cec395b6": "4aacd6db98f0ce728852aa97",

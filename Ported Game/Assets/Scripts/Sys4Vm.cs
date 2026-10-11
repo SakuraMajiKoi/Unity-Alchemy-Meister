@@ -368,6 +368,7 @@ public sealed partial class Sys4Vm
     }
     private Sys4NativeTargetTransition? _nativeTargetTransition;
     private int _nativeTargetTransitionByteOffset;
+    private uint _nativeTargetTransitionOpcode=0x25;
     internal Sys4NativeTargetTransition? NativeTargetTransition=>_nativeTargetTransition;
     internal void AttachNativeTargetTransition(Sys4NativeTargetTransition transition)
     {
@@ -881,7 +882,7 @@ public sealed partial class Sys4Vm
     {
         _nativeHostCallbacks?.Clear();NativeHostCallbackActive=false;
         if(_nativeInputCallbacks!=null)
-        {_nativeInputSlot=0;_nativeInputCallbacks.DisposeContext(0);}
+        {_nativeInputSlot=0;DisposeNativeContextRecord(0);}
         _movieInstructionContinuation=false;
         _activeScript = script;
         _instructionsByOffset = IndexInstructions(script);
@@ -1140,8 +1141,8 @@ public sealed partial class Sys4Vm
             }
             // 0041AE80 leaves flag8 set; 004198D0 routing (mask 0x045005D8) blocks the
             // next instruction until the 00411A40 pump clears it.
-            if(_nativeTargetTransition!=null&&instruction.Opcode==0x25&&(NativeHostFlagsA5198&8)!=0)
-                return Trace(_activeScript,frameExecuted,Sys4VmStopReason.Waiting,0x25,
+            if(_nativeTargetTransition!=null&&instruction.Opcode is 0x22 or 0x24 or 0x25&&(NativeHostFlagsA5198&8)!=0)
+                return Trace(_activeScript,frameExecuted,Sys4VmStopReason.Waiting,instruction.Opcode,
                     instruction.ByteOffset,"native-transition-requested");
             if (instruction.Opcode == 0x72 && InteractiveMessageWaits &&
                 TextState.MessageAcknowledgementPending)
@@ -1194,8 +1195,8 @@ public sealed partial class Sys4Vm
         // Earlier 00411A40 branches (message 0x100000, caret 0x40000000,
         // direct movie 0x2000) are not modelled alongside an active transition.
         if((NativeHostFlagsA5198&0x40100000u)!=0||NativeHostField635D8==0&&(NativeHostFlagsA5198&0x2000)!=0)
-            return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,0x25,_nativeTargetTransitionByteOffset,
-                "Native0x25 pump with preceding 00411A40 manager branch is not modelled.");
+            return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,_nativeTargetTransitionOpcode,_nativeTargetTransitionByteOffset,
+                "Native transition pump with preceding 00411A40 manager branch is not modelled.");
         var transition=_nativeTargetTransition!;
         var ticks=TimerState.PollNativeDeadline(transition.Timer);
         if(_nativeGraphicsWaitHost!.ReadEffectSkipOnClick()!=0)
@@ -1209,13 +1210,13 @@ public sealed partial class Sys4Vm
         {
             try{completed=!transition.Advance(ticks);}
             catch(NotSupportedException e)
-            {return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,0x25,_nativeTargetTransitionByteOffset,e.Message);}
+            {return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,_nativeTargetTransitionOpcode,_nativeTargetTransitionByteOffset,e.Message);}
             if(completed)TransitionState.ClearNativeControlFlag(8);
         }
         TimerState.SleepNativeModalZero();
         return completed
-            ?Trace(_activeScript!,0,Sys4VmStopReason.StepLimit,0x25,_nativeTargetTransitionByteOffset,"native-transition-completed")
-            :Trace(_activeScript!,0,Sys4VmStopReason.Waiting,0x25,_nativeTargetTransitionByteOffset,"native-transition-pending");
+            ?Trace(_activeScript!,0,Sys4VmStopReason.StepLimit,_nativeTargetTransitionOpcode,_nativeTargetTransitionByteOffset,"native-transition-completed")
+            :Trace(_activeScript!,0,Sys4VmStopReason.Waiting,_nativeTargetTransitionOpcode,_nativeTargetTransitionByteOffset,"native-transition-pending");
     }
     // 0041AE80: progress7; skip bit draws 0043A3D0(destination,0); otherwise
     // set flag8, start 0044C8C0, 0043A780 case4, then the 004050F0 input flush.
@@ -1245,8 +1246,40 @@ public sealed partial class Sys4Vm
             if(error!=null)return false;
             var source=Read(instruction.Argument(0),out error);
             if(error!=null)return false;
-            _nativeTargetTransitionByteOffset=instruction.ByteOffset;
+            _nativeTargetTransitionByteOffset=instruction.ByteOffset;_nativeTargetTransitionOpcode=0x25;
             transition.Start(source,destination,duration,TimerState.ObserveNativeDeadlineOrigin());
+        }
+        catch(NotSupportedException e){error=e.Message;return false;}
+        FlushNativeInput();
+        return true;
+    }
+    // 0041AB80 (0x22, mode1 black) / 0041AD80 (0x24, mode3 white): progress5;
+    // the skip bit draws 0043A3D0(-1,rgb) without reading operands; otherwise
+    // set flag8, start 0044C8C0, 0043A780(image,-1,mode,step,0), then the
+    // 004661C0/00465C00 input flush. 004198D0 order is duration (x3), image.
+    private bool TryNativeTargetFade(Sys4Instruction instruction,out string? error)
+    {
+        error=null;
+        var transition=_nativeTargetTransition;
+        if(transition==null)
+        {error=$"Native 0x{instruction.Opcode:X2} fade (0043A780 case1/3) requires the attached canonical transition owner.";return false;}
+        if(instruction.ArgumentCount!=2)
+        {error=$"native 0x{instruction.Opcode:X2} expects 2 arguments, got {instruction.ArgumentCount}";return false;}
+        EntryControlState.SetProgress(5);
+        try
+        {
+            if((NativeHostFlagsA5198&0x08000000u)!=0)
+            {
+                transition.DrawSkipped(-1);
+                return true;
+            }
+            TransitionState.SetNativeControlFlag(8);
+            var duration=Read(instruction.Argument(1),out error);
+            if(error!=null)return false;
+            var image=Read(instruction.Argument(0),out error);
+            if(error!=null)return false;
+            _nativeTargetTransitionByteOffset=instruction.ByteOffset;_nativeTargetTransitionOpcode=instruction.Opcode;
+            transition.StartFade(image,instruction.Opcode==0x22?1:3,duration,TimerState.ObserveNativeDeadlineOrigin());
         }
         catch(NotSupportedException e){error=e.Message;return false;}
         FlushNativeInput();
@@ -1372,8 +1405,9 @@ public sealed partial class Sys4Vm
             if(instruction.Opcode==0x2bc)return TryNativeAdvWaitIndicator(instruction,out error);
             if(instruction.Opcode==0x1b1)return TryNativeAdvIndicatorAnchor(instruction,out error);
             if(instruction.Opcode is 0x212 or 0x213)return TryNativeAdvRecordRange(instruction,out error);
+            if(nativeAdvText!=null&&instruction.Opcode is 0x6e or 0x6f or 0x7f or 0x1b5 or 0x8b)return TryNativeAdvTextInstruction(script,instruction,out error);
             // Do not cross into legacy ADV rendering/history after native layout
-            // activation. Canonical glyph/reset/read-text ownership is still open.
+            // activation. Without the canonical text owner (and for 0x72) fail closed.
             if(instruction.Opcode is 0x6e or 0x6f or 0x72)return false;
         }
         if(nativeRecords!=null&&IsNativeRawRecordCommand(instruction.Opcode))
@@ -1457,6 +1491,13 @@ public sealed partial class Sys4Vm
         // canonical presentation uses the recovered transition owner, never the legacy path.
         if (instruction.Opcode == 0x25 && _nativeRangeRenderPass != null)
             return TryNativeTargetTransition(instruction, out error);
+        if (instruction.Opcode is 0x22 or 0x24 && _nativeRangeRenderPass != null)
+            return TryNativeTargetFade(instruction, out error);
+        if (instruction.Opcode is 0x21 or 0x28 && _nativeRangeRenderPass != null)
+        {
+            error = $"Canonical native 0x{instruction.Opcode:X2} transition is not recovered; the legacy transition path is not canonical.";
+            return false;
+        }
         if (instruction.Opcode is 0x21 or 0x22 or 0x24 or 0x25 or 0x28)
             return TryTransitionInstruction(instruction, out error);
         if (instruction.Opcode is 0x21C or 0x238 or 0x24E)
@@ -2834,7 +2875,7 @@ public sealed partial class Sys4Vm
         if(_nativeInputCallbacks!=null)
         {
             _nativeInputSlot++;
-            if(_nativeInputSlot<Sys4NativeInputCallbacks.ContextCount)_nativeInputCallbacks.DisposeContext(_nativeInputSlot);
+            if(_nativeInputSlot<Sys4NativeInputCallbacks.ContextCount)DisposeNativeContextRecord(_nativeInputSlot);
             else _nativeInputShadowInvalid=true;
         }
         _activeScript = resolved.Script;
@@ -2979,7 +3020,7 @@ public sealed partial class Sys4Vm
             // 00418360 disposes the returning slot only when parent+1==current.
             if(!caller.IsNativeHostCallback&&caller.NativeInputSlot+1==_nativeInputSlot&&
                 _nativeInputSlot<Sys4NativeInputCallbacks.ContextCount)
-                _nativeInputCallbacks.DisposeContext(_nativeInputSlot);
+                DisposeNativeContextRecord(_nativeInputSlot);
             _nativeInputSlot=caller.NativeInputSlot;
         }
         _activeScript = caller.Script;
@@ -3059,7 +3100,7 @@ public sealed partial class Sys4Vm
         _nativeInputSlot=retained!=null?-resourceId:37;
         if(retained==null)
         {
-            _nativeInputCallbacks!.DisposeContext(37);_nativeContexts.Remove(37);
+            DisposeNativeContextRecord(37);_nativeContexts.Remove(37);
             _returnStack=new Sys4IntegerReturnStack();_localIntegers=new Sys4IntegerCells();
             _localFloats=new Dictionary<uint,float>();_localIntegerPointers=new Sys4IntegerPointers();
             _localStrings=new Dictionary<uint,string>();_localStringPointers=new Dictionary<uint,Sys4StringAddress>();

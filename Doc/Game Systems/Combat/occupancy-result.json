@@ -1,0 +1,1975 @@
+{
+  "source_sha256": "411509db71b5a8234fd6bdde29a3e43fb13f37e53d4fb46d1c26c80174550cdc",
+  "scope": "three numeric CALCOCC loops; explicit zero local input; no later expansion/rendering/native execution",
+  "checked_instructions": 51,
+  "cases": 50,
+  "results": [
+    {
+      "object_category": 0,
+      "object_bit": 0,
+      "participant_categories": [],
+      "cell2_mask": 0,
+      "steps": 732
+    },
+    {
+      "object_category": 0,
+      "object_bit": 0,
+      "participant_categories": [
+        0
+      ],
+      "cell2_mask": 1,
+      "steps": 741
+    },
+    {
+      "object_category": 0,
+      "object_bit": 0,
+      "participant_categories": [
+        1
+      ],
+      "cell2_mask": 2,
+      "steps": 741
+    },
+    {
+      "object_category": 0,
+      "object_bit": 0,
+      "participant_categories": [
+        2
+      ],
+      "cell2_mask": 4,
+      "steps": 741
+    },
+    {
+      "object_category": 0,
+      "object_bit": 0,
+      "participant_categories": [
+        1,
+        2
+      ],
+      "cell2_mask": 6,
+      "steps": 750
+    },
+    {
+      "object_category": 0,
+      "object_bit": 0,
+      "participant_categories": [
+        4,
+        4
+      ],
+      "cell2_mask": 16,
+      "steps": 750
+    },
+    {
+      "object_category": 0,
+      "object_bit": 0,
+      "participant_categories": [
+        5
+      ],
+      "cell2_mask": 32,
+      "steps": 741
+    },
+    {
+      "object_category": 0,
+      "object_bit": 0,
+      "participant_categories": [
+        31
+      ],
+      "cell2_mask": -2147483648,
+      "steps": 741
+    },
+    {
+      "object_category": 1,
+      "object_bit": 1,
+      "participant_categories": [],
+      "cell2_mask": 2,
+      "steps": 741
+    },
+    {
+      "object_category": 1,
+      "object_bit": 1,
+      "participant_categories": [
+        0
+      ],
+      "cell2_mask": 3,
+      "steps": 750
+    },
+    {
+      "object_category": 1,
+      "object_bit": 1,
+      "participant_categories": [
+        1
+      ],
+      "cell2_mask": 2,
+      "steps": 750
+    },
+    {
+      "object_category": 1,
+      "object_bit": 1,
+      "participant_categories": [
+        2
+      ],
+      "cell2_mask": 6,
+      "steps": 750
+    },
+    {
+      "object_category": 1,
+      "object_bit": 1,
+      "participant_categories": [
+        1,
+        2
+      ],
+      "cell2_mask": 6,
+      "steps": 759
+    },
+    {
+      "object_category": 1,
+      "object_bit": 1,
+      "participant_categories": [
+        4,
+        4
+      ],
+      "cell2_mask": 18,
+      "steps": 759
+    },
+    {
+      "object_category": 1,
+      "object_bit": 1,
+      "participant_categories": [
+        5
+      ],
+      "cell2_mask": 34,
+      "steps": 750
+    },
+    {
+      "object_category": 1,
+      "object_bit": 1,
+      "participant_categories": [
+        31
+      ],
+      "cell2_mask": -2147483646,
+      "steps": 750
+    },
+    {
+      "object_category": 2,
+      "object_bit": 2,
+      "participant_categories": [],
+      "cell2_mask": 4,
+      "steps": 741
+    },
+    {
+      "object_category": 2,
+      "object_bit": 2,
+      "participant_categories": [
+        0
+      ],
+      "cell2_mask": 5,
+      "steps": 750
+    },
+    {
+      "object_category": 2,
+      "object_bit": 2,
+      "participant_categories": [
+        1
+      ],
+      "cell2_mask": 6,
+      "steps": 750
+    },
+    {
+      "object_category": 2,
+      "object_bit": 2,
+      "participant_categories": [
+        2
+      ],
+      "cell2_mask": 4,
+      "steps": 750
+    },
+    {
+      "object_category": 2,
+      "object_bit": 2,
+      "participant_categories": [
+        1,
+        2
+      ],
+      "cell2_mask": 6,
+      "steps": 759
+    },
+    {
+      "object_category": 2,
+      "object_bit": 2,
+      "participant_categories": [
+        4,
+        4
+      ],
+      "cell2_mask": 20,
+      "steps": 759
+    },
+    {
+      "object_category": 2,
+      "object_bit": 2,
+      "participant_categories": [
+        5
+      ],
+      "cell2_mask": 36,
+      "steps": 750
+    },
+    {
+      "object_category": 2,
+      "object_bit": 2,
+      "participant_categories": [
+        31
+      ],
+      "cell2_mask": -2147483644,
+      "steps": 750
+    },
+    {
+      "object_category": 3,
+      "object_bit": 3,
+      "participant_categories": [],
+      "cell2_mask": 8,
+      "steps": 741
+    },
+    {
+      "object_category": 3,
+      "object_bit": 3,
+      "participant_categories": [
+        0
+      ],
+      "cell2_mask": 9,
+      "steps": 750
+    },
+    {
+      "object_category": 3,
+      "object_bit": 3,
+      "participant_categories": [
+        1
+      ],
+      "cell2_mask": 10,
+      "steps": 750
+    },
+    {
+      "object_category": 3,
+      "object_bit": 3,
+      "participant_categories": [
+        2
+      ],
+      "cell2_mask": 12,
+      "steps": 750
+    },
+    {
+      "object_category": 3,
+      "object_bit": 3,
+      "participant_categories": [
+        1,
+        2
+      ],
+      "cell2_mask": 14,
+      "steps": 759
+    },
+    {
+      "object_category": 3,
+      "object_bit": 3,
+      "participant_categories": [
+        4,
+        4
+      ],
+      "cell2_mask": 24,
+      "steps": 759
+    },
+    {
+      "object_category": 3,
+      "object_bit": 3,
+      "participant_categories": [
+        5
+      ],
+      "cell2_mask": 40,
+      "steps": 750
+    },
+    {
+      "object_category": 3,
+      "object_bit": 3,
+      "participant_categories": [
+        31
+      ],
+      "cell2_mask": -2147483640,
+      "steps": 750
+    },
+    {
+      "object_category": 4,
+      "object_bit": 4,
+      "participant_categories": [],
+      "cell2_mask": 16,
+      "steps": 741
+    },
+    {
+      "object_category": 4,
+      "object_bit": 4,
+      "participant_categories": [
+        0
+      ],
+      "cell2_mask": 17,
+      "steps": 750
+    },
+    {
+      "object_category": 4,
+      "object_bit": 4,
+      "participant_categories": [
+        1
+      ],
+      "cell2_mask": 18,
+      "steps": 750
+    },
+    {
+      "object_category": 4,
+      "object_bit": 4,
+      "participant_categories": [
+        2
+      ],
+      "cell2_mask": 20,
+      "steps": 750
+    },
+    {
+      "object_category": 4,
+      "object_bit": 4,
+      "participant_categories": [
+        1,
+        2
+      ],
+      "cell2_mask": 22,
+      "steps": 759
+    },
+    {
+      "object_category": 4,
+      "object_bit": 4,
+      "participant_categories": [
+        4,
+        4
+      ],
+      "cell2_mask": 16,
+      "steps": 759
+    },
+    {
+      "object_category": 4,
+      "object_bit": 4,
+      "participant_categories": [
+        5
+      ],
+      "cell2_mask": 48,
+      "steps": 750
+    },
+    {
+      "object_category": 4,
+      "object_bit": 4,
+      "participant_categories": [
+        31
+      ],
+      "cell2_mask": -2147483632,
+      "steps": 750
+    },
+    {
+      "object_category": 5,
+      "object_bit": 5,
+      "participant_categories": [],
+      "cell2_mask": 0,
+      "steps": 732
+    },
+    {
+      "object_category": 5,
+      "object_bit": 5,
+      "participant_categories": [
+        0
+      ],
+      "cell2_mask": 1,
+      "steps": 741
+    },
+    {
+      "object_category": 5,
+      "object_bit": 5,
+      "participant_categories": [
+        1
+      ],
+      "cell2_mask": 2,
+      "steps": 741
+    },
+    {
+      "object_category": 5,
+      "object_bit": 5,
+      "participant_categories": [
+        2
+      ],
+      "cell2_mask": 4,
+      "steps": 741
+    },
+    {
+      "object_category": 5,
+      "object_bit": 5,
+      "participant_categories": [
+        1,
+        2
+      ],
+      "cell2_mask": 6,
+      "steps": 750
+    },
+    {
+      "object_category": 5,
+      "object_bit": 5,
+      "participant_categories": [
+        4,
+        4
+      ],
+      "cell2_mask": 16,
+      "steps": 750
+    },
+    {
+      "object_category": 5,
+      "object_bit": 5,
+      "participant_categories": [
+        5
+      ],
+      "cell2_mask": 32,
+      "steps": 741
+    },
+    {
+      "object_category": 5,
+      "object_bit": 5,
+      "participant_categories": [
+        31
+      ],
+      "cell2_mask": -2147483648,
+      "steps": 741
+    },
+    {
+      "object_category": 1,
+      "object_bit": 5,
+      "participant_categories": [],
+      "cell2_mask": 0,
+      "steps": 741
+    },
+    {
+      "object_category": 1,
+      "object_bit": 31,
+      "participant_categories": [],
+      "cell2_mask": 0,
+      "steps": 741
+    }
+  ],
+  "native_dependency": "977923a70f4170a5bb5847cef2a1f05ef1e79b45699c1204af29243be6ee84f4",
+  "extended": {
+    "stop_word": "0x2f9",
+    "checked_instructions": 118,
+    "cases": 72,
+    "results": [
+      {
+        "object_category": 0,
+        "object_bit": 0,
+        "participant_categories": [],
+        "cell2_mask": 0,
+        "steps": 1147,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 9,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 0,
+        "object_bit": 0,
+        "participant_categories": [
+          0
+        ],
+        "cell2_mask": 1,
+        "steps": 1165,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 1,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 0,
+        "object_bit": 0,
+        "participant_categories": [
+          1
+        ],
+        "cell2_mask": 2,
+        "steps": 1206,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 2,
+        "row_markers": {
+          "0": 2,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 0,
+        "object_bit": 0,
+        "participant_categories": [
+          2
+        ],
+        "cell2_mask": 4,
+        "steps": 1204,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 4,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 0,
+        "object_bit": 0,
+        "participant_categories": [
+          1,
+          2
+        ],
+        "cell2_mask": 6,
+        "steps": 1183,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 4,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 0,
+        "object_bit": 0,
+        "participant_categories": [
+          2,
+          1
+        ],
+        "cell2_mask": 6,
+        "steps": 1183,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 2,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 0,
+        "object_bit": 0,
+        "participant_categories": [
+          4,
+          4
+        ],
+        "cell2_mask": 16,
+        "steps": 1222,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 16,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 0,
+        "object_bit": 0,
+        "participant_categories": [
+          5
+        ],
+        "cell2_mask": 32,
+        "steps": 1165,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 32,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 0,
+        "object_bit": 0,
+        "participant_categories": [
+          31
+        ],
+        "cell2_mask": -2147483648,
+        "steps": 1165,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": -2147483648,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [],
+        "cell2_mask": 2,
+        "steps": 1197,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 2,
+        "row_markers": {
+          "0": 2,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [
+          0
+        ],
+        "cell2_mask": 3,
+        "steps": 1174,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 1,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [
+          1
+        ],
+        "cell2_mask": 2,
+        "steps": 1215,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 2,
+        "row_markers": {
+          "0": 2,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [
+          2
+        ],
+        "cell2_mask": 6,
+        "steps": 1174,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 4,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [
+          1,
+          2
+        ],
+        "cell2_mask": 6,
+        "steps": 1192,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 4,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [
+          2,
+          1
+        ],
+        "cell2_mask": 6,
+        "steps": 1192,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 2,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [
+          4,
+          4
+        ],
+        "cell2_mask": 18,
+        "steps": 1192,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 16,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [
+          5
+        ],
+        "cell2_mask": 34,
+        "steps": 1174,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 32,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [
+          31
+        ],
+        "cell2_mask": -2147483646,
+        "steps": 1174,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": -2147483648,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 2,
+        "object_bit": 2,
+        "participant_categories": [],
+        "cell2_mask": 4,
+        "steps": 1195,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 4,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 2,
+        "object_bit": 2,
+        "participant_categories": [
+          0
+        ],
+        "cell2_mask": 5,
+        "steps": 1174,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 1,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 2,
+        "object_bit": 2,
+        "participant_categories": [
+          1
+        ],
+        "cell2_mask": 6,
+        "steps": 1174,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 2,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 2,
+        "object_bit": 2,
+        "participant_categories": [
+          2
+        ],
+        "cell2_mask": 4,
+        "steps": 1213,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 4,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 2,
+        "object_bit": 2,
+        "participant_categories": [
+          1,
+          2
+        ],
+        "cell2_mask": 6,
+        "steps": 1192,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 4,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 2,
+        "object_bit": 2,
+        "participant_categories": [
+          2,
+          1
+        ],
+        "cell2_mask": 6,
+        "steps": 1192,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 2,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 2,
+        "object_bit": 2,
+        "participant_categories": [
+          4,
+          4
+        ],
+        "cell2_mask": 20,
+        "steps": 1192,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 16,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 2,
+        "object_bit": 2,
+        "participant_categories": [
+          5
+        ],
+        "cell2_mask": 36,
+        "steps": 1174,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 32,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 2,
+        "object_bit": 2,
+        "participant_categories": [
+          31
+        ],
+        "cell2_mask": -2147483644,
+        "steps": 1174,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": -2147483648,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 3,
+        "object_bit": 3,
+        "participant_categories": [],
+        "cell2_mask": 8,
+        "steps": 1195,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 8,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 3,
+        "object_bit": 3,
+        "participant_categories": [
+          0
+        ],
+        "cell2_mask": 9,
+        "steps": 1174,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 1,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 3,
+        "object_bit": 3,
+        "participant_categories": [
+          1
+        ],
+        "cell2_mask": 10,
+        "steps": 1174,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 2,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 3,
+        "object_bit": 3,
+        "participant_categories": [
+          2
+        ],
+        "cell2_mask": 12,
+        "steps": 1174,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 4,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 3,
+        "object_bit": 3,
+        "participant_categories": [
+          1,
+          2
+        ],
+        "cell2_mask": 14,
+        "steps": 1192,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 4,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 3,
+        "object_bit": 3,
+        "participant_categories": [
+          2,
+          1
+        ],
+        "cell2_mask": 14,
+        "steps": 1192,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 2,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 3,
+        "object_bit": 3,
+        "participant_categories": [
+          4,
+          4
+        ],
+        "cell2_mask": 24,
+        "steps": 1192,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 16,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 3,
+        "object_bit": 3,
+        "participant_categories": [
+          5
+        ],
+        "cell2_mask": 40,
+        "steps": 1174,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 32,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 3,
+        "object_bit": 3,
+        "participant_categories": [
+          31
+        ],
+        "cell2_mask": -2147483640,
+        "steps": 1174,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": -2147483648,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 4,
+        "object_bit": 4,
+        "participant_categories": [],
+        "cell2_mask": 16,
+        "steps": 1195,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 16,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 4,
+        "object_bit": 4,
+        "participant_categories": [
+          0
+        ],
+        "cell2_mask": 17,
+        "steps": 1174,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 1,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 4,
+        "object_bit": 4,
+        "participant_categories": [
+          1
+        ],
+        "cell2_mask": 18,
+        "steps": 1174,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 2,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 4,
+        "object_bit": 4,
+        "participant_categories": [
+          2
+        ],
+        "cell2_mask": 20,
+        "steps": 1174,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 4,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 4,
+        "object_bit": 4,
+        "participant_categories": [
+          1,
+          2
+        ],
+        "cell2_mask": 22,
+        "steps": 1192,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 4,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 4,
+        "object_bit": 4,
+        "participant_categories": [
+          2,
+          1
+        ],
+        "cell2_mask": 22,
+        "steps": 1192,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 2,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 4,
+        "object_bit": 4,
+        "participant_categories": [
+          4,
+          4
+        ],
+        "cell2_mask": 16,
+        "steps": 1231,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 16,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 4,
+        "object_bit": 4,
+        "participant_categories": [
+          5
+        ],
+        "cell2_mask": 48,
+        "steps": 1174,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 32,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 4,
+        "object_bit": 4,
+        "participant_categories": [
+          31
+        ],
+        "cell2_mask": -2147483632,
+        "steps": 1174,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": -2147483648,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 5,
+        "object_bit": 5,
+        "participant_categories": [],
+        "cell2_mask": 0,
+        "steps": 1147,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 9,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 5,
+        "object_bit": 5,
+        "participant_categories": [
+          0
+        ],
+        "cell2_mask": 1,
+        "steps": 1165,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 1,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 5,
+        "object_bit": 5,
+        "participant_categories": [
+          1
+        ],
+        "cell2_mask": 2,
+        "steps": 1206,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 2,
+        "row_markers": {
+          "0": 2,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 5,
+        "object_bit": 5,
+        "participant_categories": [
+          2
+        ],
+        "cell2_mask": 4,
+        "steps": 1204,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 4,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 5,
+        "object_bit": 5,
+        "participant_categories": [
+          1,
+          2
+        ],
+        "cell2_mask": 6,
+        "steps": 1183,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 4,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 5,
+        "object_bit": 5,
+        "participant_categories": [
+          2,
+          1
+        ],
+        "cell2_mask": 6,
+        "steps": 1183,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 2,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 5,
+        "object_bit": 5,
+        "participant_categories": [
+          4,
+          4
+        ],
+        "cell2_mask": 16,
+        "steps": 1222,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 16,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 5,
+        "object_bit": 5,
+        "participant_categories": [
+          5
+        ],
+        "cell2_mask": 32,
+        "steps": 1165,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": 32,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 5,
+        "object_bit": 5,
+        "participant_categories": [
+          31
+        ],
+        "cell2_mask": -2147483648,
+        "steps": 1165,
+        "rectangle": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "grid_point_mask": -2147483648,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [],
+        "cell2_mask": 2,
+        "steps": 1270,
+        "rectangle": [
+          0,
+          0,
+          3,
+          2
+        ],
+        "grid_point_mask": 2,
+        "row_markers": {
+          "0": 2,
+          "1": 2,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [],
+        "cell2_mask": 2,
+        "steps": 1194,
+        "rectangle": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "grid_point_mask": 9,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [],
+        "cell2_mask": 2,
+        "steps": 1164,
+        "rectangle": [
+          1,
+          0,
+          2,
+          0
+        ],
+        "grid_point_mask": 9,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [],
+        "cell2_mask": 2,
+        "steps": 1179,
+        "rectangle": [
+          1,
+          0,
+          -1,
+          1
+        ],
+        "grid_point_mask": 9,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [],
+        "cell2_mask": 2,
+        "steps": 1164,
+        "rectangle": [
+          1,
+          0,
+          1,
+          -1
+        ],
+        "grid_point_mask": 9,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [],
+        "cell2_mask": 2,
+        "steps": 1255,
+        "rectangle": [
+          0,
+          0,
+          6,
+          1
+        ],
+        "grid_point_mask": 2,
+        "row_markers": {
+          "0": 34,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [
+          1
+        ],
+        "cell2_mask": 2,
+        "steps": 1288,
+        "rectangle": [
+          0,
+          0,
+          3,
+          2
+        ],
+        "grid_point_mask": 2,
+        "row_markers": {
+          "0": 2,
+          "1": 2,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [
+          1
+        ],
+        "cell2_mask": 2,
+        "steps": 1212,
+        "rectangle": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "grid_point_mask": 2,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [
+          1
+        ],
+        "cell2_mask": 2,
+        "steps": 1182,
+        "rectangle": [
+          1,
+          0,
+          2,
+          0
+        ],
+        "grid_point_mask": 2,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [
+          1
+        ],
+        "cell2_mask": 2,
+        "steps": 1197,
+        "rectangle": [
+          1,
+          0,
+          -1,
+          1
+        ],
+        "grid_point_mask": 2,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [
+          1
+        ],
+        "cell2_mask": 2,
+        "steps": 1182,
+        "rectangle": [
+          1,
+          0,
+          1,
+          -1
+        ],
+        "grid_point_mask": 2,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [
+          1
+        ],
+        "cell2_mask": 2,
+        "steps": 1273,
+        "rectangle": [
+          0,
+          0,
+          6,
+          1
+        ],
+        "grid_point_mask": 2,
+        "row_markers": {
+          "0": 34,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [
+          1,
+          2
+        ],
+        "cell2_mask": 6,
+        "steps": 1192,
+        "rectangle": [
+          0,
+          0,
+          3,
+          2
+        ],
+        "grid_point_mask": 4,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [
+          1,
+          2
+        ],
+        "cell2_mask": 6,
+        "steps": 1192,
+        "rectangle": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "grid_point_mask": 4,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [
+          1,
+          2
+        ],
+        "cell2_mask": 6,
+        "steps": 1192,
+        "rectangle": [
+          1,
+          0,
+          2,
+          0
+        ],
+        "grid_point_mask": 4,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [
+          1,
+          2
+        ],
+        "cell2_mask": 6,
+        "steps": 1192,
+        "rectangle": [
+          1,
+          0,
+          -1,
+          1
+        ],
+        "grid_point_mask": 4,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [
+          1,
+          2
+        ],
+        "cell2_mask": 6,
+        "steps": 1192,
+        "rectangle": [
+          1,
+          0,
+          1,
+          -1
+        ],
+        "grid_point_mask": 4,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      },
+      {
+        "object_category": 1,
+        "object_bit": 1,
+        "participant_categories": [
+          1,
+          2
+        ],
+        "cell2_mask": 6,
+        "steps": 1192,
+        "rectangle": [
+          0,
+          0,
+          6,
+          1
+        ],
+        "grid_point_mask": 4,
+        "row_markers": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      }
+    ],
+    "scope": "synthetic ordinary/empty/negative-extent footprints; exact-mask rectangle gate, row marker and ordered participant point replacement only; no overflow extents"
+  }
+}

@@ -1,0 +1,1 @@
+{"result": "PASS", "cases": 50, "instructions": 51, "extended_cases": 72, "extended_instructions": 118, "artifact": "Doc\\Game Systems\\Combat\\occupancy-result.json"}

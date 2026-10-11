@@ -1,0 +1,35 @@
+calcarm_bytes: bccb6660a0a604d8cf8506a10d76f549436508df0321aa054053ce78a91da072 [PIN MATCH] bytes=3948
+calcarm_disassembly: 24aa2666c227e47c6aa95bf019dd488a64671eb337b69eb74b1fb970f82ba896 [PIN MATCH] bytes=18854
+itinit_patch_bytes: 745d2561eaf1f1bce77b03cf3b210d999c1910bb16c0be50016106ce78a344af [PIN MATCH] bytes=297032
+effective_itinit_bytes: 745d2561eaf1f1bce77b03cf3b210d999c1910bb16c0be50016106ce78a344af [PIN MATCH] bytes=297032
+database_index: 82100fdf9f69e1466272c395121db4ab43c61d49e329d5038c47bc08c78ea8ae [PIN MATCH] bytes=26065938
+native_dispatch: 8e5436946900b21e6562091f2fe8434d23a3f6af4d965ec216205d0031c8e68a [PIN MATCH] bytes=15987
+native_12c_export: e9b42b1e8212f2f3975dd8d0c9a74b39e4d6d394c01f0a1fbd61ff526fa866aa [PIN MATCH] bytes=1627
+native_063_export: 4ea5f5ab183382e8a6f716842b145cf00003dc678eb62e541a2e0c9488432259 [PIN MATCH] bytes=929
+native_063_resolver: 730e20771ed6e787ff16a99f13a1bc72cff4429b4a902b9030db8c2918a5217b [PIN MATCH] bytes=21655
+native_pointer_setter: 256a838726ef6464d8c6cbbdb7ba0fa17dc7490b882485d3ed9fb450adc14dc5 [PIN MATCH] bytes=3568
+effective_sys4_index: 0f061f10505631b10da734b090f6f424247fd95c96c4121ad823c837b7cbc652 [PIN MATCH] bytes=375969
+calcrevise_disassembly: 32f566c82efd30500b292a941c8b2d5c020a347ccf12d72badf389b99969813e [PIN MATCH] bytes=40791
+info3_disassembly: 03dc131af72ef254468d6b0ad3c7ff666d9c0f857442998f0b8099eb04bbdb4e [PIN MATCH] bytes=176294
+calcbtparam_disassembly: a41a85ea6d794c0bf07d638b7b49db67210b43aa40451b169d57659d9d26123e [PIN MATCH] bytes=48682
+vfs_probe_source: 7b7cddbfcffe4ded05ac31dab900f0abfd09114c7b853e00295597832480b411 [PIN MATCH] bytes=6996
+readonly_vfs_source: 73841e69d2bf3c70d7cb1296486b815db04a49c40f813635e258ddf2812e2a70 [PIN MATCH] bytes=9759
+index_reader_source: b033f6df000ae14fa1357cca081ca815e7230d78833df665e77394ee2315de36 [PIN MATCH] bytes=11590
+effective VFS 0x4452: logical_id=CALCARM.BIN | provenance=OriginalArchive: D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Original Translated Game\DATA1.ALF @ 0x4F2FD7BC | length=3948 | sha256=BCCB6660A0A604D8CF8506A10D76F549436508DF0321AA054053CE78A91DA072 | header=53595334343333200F00000001000000010000000700000001000000010000001C00000000000000CB03000001000000CB03000000000000CC0300002C010000 | dimensions=unsupported
+effective VFS 0x450A: logical_id=ITINIT.BIN | provenance=OriginalLoose: D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Original Translated Game\patch\ITINIT.BIN | length=297032 | sha256=745D2561EAF1F1BCE77B03CF3B210D999C1910BB16C0BE50016106CE78A344AF | header=53595334343333200100000001000000010000000100000001000000010000001C00000000000000032201000000000003220100000000000322010092010000 | dimensions=unsupported
+effective VFS 0x343D: logical_id=CALCREVISE.BIN | provenance=OriginalLoose: D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Original Translated Game\CALCREVISE.BIN | length=8856 | sha256=E8DDEE4B02EE021AB4D69813DD3AACC239A7472509B5B892511BBC9B2067F662 | header=5359533434333320FB03000001000000010000000900000001000000010000001C00000000000000960800000100000096080000000000009708000061000000 | dimensions=unsupported
+effective VFS 0x44FA: logical_id=INFO3.BIN | provenance=OriginalLoose: D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Original Translated Game\patch\INFO3.BIN | length=37020 | sha256=3B5E1175ED376DA324D2A0E9080CD9831F549F6EC2CFE99A241E8043518D6BC5 | header=53595334343333207E5A000001000000020000000700000001000000030000001C00000002000000EC23000003000000EE23000027000000F123000055000000 | dimensions=unsupported
+effective VFS 0x3431: logical_id=CALCBTPARAM.BIN | provenance=OriginalLoose: D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Original Translated Game\CALCBTPARAM.BIN | length=10564 | sha256=74AAD214966F3F929E0F7AFE5A1FE88C8597F9221D0683F52A7FD43777582D70 | header=53595334343333201900000001000000010000000B00000001000000010000001C00000000000000410A000001000000410A000000000000420A00006C000000 | dimensions=unsupported
+CALCARM site present: @0x00000000 [byte 0x0000003C] lookup-array-2d: True
+CALCARM site present: global-int[0x003054C8]: True
+CALCARM site present: @0x00000027 [byte 0x000000D8] u0041A510: True
+CALCARM site present: @0x00000299 [byte 0x00000AA0] lookup-array-2d: True
+native 0x12C address evaluation: width(op4), row(op3) multiply, column(op5) add: True
+CALCREVISE entry predicate, branch copy widths/directions, and native 0x63 address binding sites verified
+CALCBTPARAM exact 14-wide read/add sites verified: columns 1,2,6,0,7
+CALCREVISE and INFO3 distinct 14-wide consumers: True
+item 112: GInt[0x3054C8+112*14+column] = {1: 5, 3: -1, 5: -1, 6: 1, 8: 1, 10: 5, 12: 3} (raw source instructions verified)
+item 113: GInt[0x3054C8+113*14+column] = {0: -5, 1: -10, 2: 3, 6: -2, 11: 3} (raw source instructions verified)
+native dispatch row 0x12C->00429c80: True
+native dispatch row 0x1B0->00427de0: True
+native dispatch row 0x61->004277a0: True

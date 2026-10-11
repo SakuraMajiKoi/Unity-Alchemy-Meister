@@ -1,0 +1,204 @@
+{
+  "scope": "numeric SYS4433 opcode 0x55 literal writes only; no string-pool decoding or execution",
+  "instruction_count": 18022,
+  "sources": {
+    "effective_patch_EBINIT": {
+      "path": "Ported Game/Original Game/patch/EBINIT.BIN",
+      "sha256": "B1B935F22F5090650FDAB320788645143184FC1F2B0C8814DE629539D71C0528",
+      "length": 400156
+    },
+    "readable_patch_EBINIT": {
+      "path": "Doc/Readable_BIN_Files/ENG_Patched/patch/EBINIT.bin",
+      "sha256": "B1B935F22F5090650FDAB320788645143184FC1F2B0C8814DE629539D71C0528",
+      "length": 400156
+    }
+  },
+  "table": {
+    "base": 2878332,
+    "stride": 14,
+    "row_semantics": "definition ID as documented by EBINIT/SETEN analysis"
+  },
+  "rows": {
+    "1": [
+      10,
+      null,
+      9,
+      6,
+      5,
+      5,
+      7,
+      8,
+      3,
+      24,
+      18,
+      10,
+      19,
+      10
+    ],
+    "761": [
+      null,
+      null,
+      8,
+      3,
+      null,
+      1,
+      2,
+      1,
+      1,
+      null,
+      12,
+      null,
+      15,
+      null
+    ]
+  },
+  "writes": [
+    {
+      "body_word": 75,
+      "file_byte": 360,
+      "definition_id": 1,
+      "column": 10,
+      "literal": 18
+    },
+    {
+      "body_word": 85,
+      "file_byte": 400,
+      "definition_id": 1,
+      "column": 11,
+      "literal": 10
+    },
+    {
+      "body_word": 95,
+      "file_byte": 440,
+      "definition_id": 1,
+      "column": 12,
+      "literal": 19
+    },
+    {
+      "body_word": 105,
+      "file_byte": 480,
+      "definition_id": 1,
+      "column": 0,
+      "literal": 10
+    },
+    {
+      "body_word": 120,
+      "file_byte": 540,
+      "definition_id": 1,
+      "column": 2,
+      "literal": 9
+    },
+    {
+      "body_word": 135,
+      "file_byte": 600,
+      "definition_id": 1,
+      "column": 3,
+      "literal": 6
+    },
+    {
+      "body_word": 150,
+      "file_byte": 660,
+      "definition_id": 1,
+      "column": 4,
+      "literal": 5
+    },
+    {
+      "body_word": 165,
+      "file_byte": 720,
+      "definition_id": 1,
+      "column": 5,
+      "literal": 5
+    },
+    {
+      "body_word": 180,
+      "file_byte": 780,
+      "definition_id": 1,
+      "column": 6,
+      "literal": 7
+    },
+    {
+      "body_word": 195,
+      "file_byte": 840,
+      "definition_id": 1,
+      "column": 7,
+      "literal": 8
+    },
+    {
+      "body_word": 210,
+      "file_byte": 900,
+      "definition_id": 1,
+      "column": 8,
+      "literal": 3
+    },
+    {
+      "body_word": 220,
+      "file_byte": 940,
+      "definition_id": 1,
+      "column": 9,
+      "literal": 24
+    },
+    {
+      "body_word": 225,
+      "file_byte": 960,
+      "definition_id": 1,
+      "column": 13,
+      "literal": 10
+    },
+    {
+      "body_word": 56281,
+      "file_byte": 225184,
+      "definition_id": 761,
+      "column": 10,
+      "literal": 12
+    },
+    {
+      "body_word": 56291,
+      "file_byte": 225224,
+      "definition_id": 761,
+      "column": 12,
+      "literal": 15
+    },
+    {
+      "body_word": 56301,
+      "file_byte": 225264,
+      "definition_id": 761,
+      "column": 2,
+      "literal": 8
+    },
+    {
+      "body_word": 56311,
+      "file_byte": 225304,
+      "definition_id": 761,
+      "column": 3,
+      "literal": 3
+    },
+    {
+      "body_word": 56321,
+      "file_byte": 225344,
+      "definition_id": 761,
+      "column": 5,
+      "literal": 1
+    },
+    {
+      "body_word": 56331,
+      "file_byte": 225384,
+      "definition_id": 761,
+      "column": 6,
+      "literal": 2
+    },
+    {
+      "body_word": 56341,
+      "file_byte": 225424,
+      "definition_id": 761,
+      "column": 7,
+      "literal": 1
+    },
+    {
+      "body_word": 56351,
+      "file_byte": 225464,
+      "definition_id": 761,
+      "column": 8,
+      "literal": 1
+    }
+  ]
+}

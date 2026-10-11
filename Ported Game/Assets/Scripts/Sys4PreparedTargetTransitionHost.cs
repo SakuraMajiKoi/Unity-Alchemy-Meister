@@ -3,8 +3,9 @@ using System;
 
 namespace Kamidori.Scripting
 {
-// Prepared device owners for the native case4 transition: the same scene
-// nesting, outer matrix, present and record raster used by the range pass.
+// Prepared device owners for the native case1/3/4 transitions: the same scene
+// nesting, outer matrix, present, record raster and source table (0047D980
+// create, 0047F960 fill, 0047B6B0 release) used by the range pass and VM.
 internal sealed class Sys4PreparedTargetTransitionHost : ISys4NativeTargetTransitionHost
 {
     private readonly Sys4PreparedRangeRenderHost range;
@@ -33,5 +34,8 @@ internal sealed class Sys4PreparedTargetTransitionHost : ISys4NativeTargetTransi
     public void Present()=>range.PresentBackbuffer();
     public void ReportSizeMismatch(int source,int sourceWidth,int sourceHeight,int destination,int destinationWidth,int destinationHeight)
         =>report($"transition size mismatch source{source}({sourceWidth}x{sourceHeight}) destination{destination}({destinationWidth}x{destinationHeight})");
+    public bool CreateTarget(int id,int width,int height)=>raster.NativeSources.CreateForCommand(id,width,height,0);
+    public bool FillTarget(int id,Sys4NativeSourceRectangle rectangle,uint rgb,int alpha)=>raster.NativeSources.FillForCommand(id,rectangle,rgb,alpha);
+    public bool ReleaseTarget(int id)=>raster.NativeSources.ReleaseForCommand(id);
 }
 }

@@ -18,14 +18,23 @@ internal sealed class Sys4PreparedNativeDirectGlyph
     internal int CatalogPitch {get;}
     internal uint ReferenceBox {get;}
     internal int NativeCallCount {get;}
-    private Sys4PreparedNativeDirectGlyph(byte[] raw,byte[] primary,Sys4PreparedNativeFont.Glyph glyph,bool calibrated,bool writesReference,int calls,uint character,int requestedSize,int aspect,int flag,int index,int pitch,uint box)
-    {selectedAndReference=raw;baseRecord=(byte[])primary.Clone();Glyph=glyph;Calibrated=calibrated;WritesCurrentReference=writesReference;NativeCallCount=calls;Character=character;RequestedSize=requestedSize;Aspect=aspect;Native31478=flag;CatalogIndex=index;CatalogPitch=pitch;ReferenceBox=box;}
-    internal bool MatchesBase(byte[] raw,int size,int aspect,int flag)=>RequestedSize==size&&Aspect==aspect&&Native31478==flag&&baseRecord.AsSpan().SequenceEqual(raw);
+    internal int LocalSize {get;}
+    //tmAscent of the selected (possibly calibrated) GDI font;45B710 reads it after51B70 selection.
+    internal int Ascent {get;}
+    private Sys4PreparedNativeDirectGlyph(byte[] raw,byte[] primary,Sys4PreparedNativeFont.Glyph glyph,bool calibrated,bool writesReference,int calls,uint character,int requestedSize,int aspect,int flag,int index,int pitch,uint box,int localSize,int ascent)
+    {selectedAndReference=raw;baseRecord=(byte[])primary.Clone();Glyph=glyph;Calibrated=calibrated;WritesCurrentReference=writesReference;NativeCallCount=calls;Character=character;RequestedSize=requestedSize;Aspect=aspect;Native31478=flag;CatalogIndex=index;CatalogPitch=pitch;ReferenceBox=box;LocalSize=localSize;Ascent=ascent;}
+    internal bool MatchesBase(byte[] raw,int size,int aspect,int flag)=>LocalSize==RequestedSize&&RequestedSize==size&&Aspect==aspect&&Native31478==flag&&baseRecord.AsSpan().SequenceEqual(raw);
+    internal bool MatchesLocal(byte[] raw,int localSize,int size,int aspect,int flag,int index,int pitch,uint box)=>
+        LocalSize==localSize&&RequestedSize==size&&Aspect==aspect&&Native31478==flag&&baseRecord.AsSpan().SequenceEqual(raw)&&CatalogIndex==index&&CatalogPitch==pitch&&ReferenceBox==box;
     internal bool MatchesQuery(byte[] raw,int size,int aspect,int flag,int index,int pitch,uint box)=>MatchesBase(raw,size,aspect,flag)&&CatalogIndex==index&&CatalogPitch==pitch&&ReferenceBox==box;
     internal byte ReadByte(int offset)=>selectedAndReference[offset];
     internal byte[] CopySelectedRecord(){var raw=new byte[60];Buffer.BlockCopy(selectedAndReference,0,raw,0,60);return raw;}
     internal byte[] CopyCurrentReference(){var raw=new byte[20];Buffer.BlockCopy(selectedAndReference,60,raw,0,20);return raw;}
     internal static Sys4PreparedNativeDirectGlyph Prepare(byte[] primary,int requestedSize,int aspect,int weight,
+        int catalogIndex,int catalogPitch,uint referenceBox,int native31478,uint character,int format,byte[] currentReference)
+        =>Prepare(primary,requestedSize,requestedSize,aspect,weight,catalogIndex,catalogPitch,referenceBox,native31478,character,format,currentReference);
+    //51B70 local size: requested313D4 when35598=0, -35590 (scaled height) when35598=1.
+    internal static Sys4PreparedNativeDirectGlyph Prepare(byte[] primary,int localSize,int requestedSize,int aspect,int weight,
         int catalogIndex,int catalogPitch,uint referenceBox,int native31478,uint character,int format,byte[] currentReference)
     {
         if(primary==null||primary.Length!=60||currentReference==null||currentReference.Length!=20)
@@ -36,8 +45,8 @@ internal sealed class Sys4PreparedNativeDirectGlyph
         var calibrated=native31478==0&&aspect!=0&&character<256;
         if(calibrated)
         {
-            //51B70 local size313D4 for direct35598=0, no optional output GM.
-            var prepared=Sys4PreparedNativeFontAspect.Prepare(selected,requestedSize,requestedSize,aspect,character,
+            //51B70 explicit local size, no optional output GM.
+            var prepared=Sys4PreparedNativeFontAspect.Prepare(selected,localSize,requestedSize,aspect,character,
                 weight,catalogIndex,catalogPitch,referenceBox,false,new byte[20],reference);
             selected=prepared.CopyRecord();calls+=prepared.NativeCallCount;
             writesReference=aspect==2&&prepared.ReadByte(328)==3;
@@ -45,7 +54,7 @@ internal sealed class Sys4PreparedNativeDirectGlyph
         }
         var font=Sys4PreparedNativeFont.Prepare(selected,new[]{character},new[]{format});calls+=font.NativeCallCount;
         var output=new byte[80];Buffer.BlockCopy(selected,0,output,0,60);Buffer.BlockCopy(reference,0,output,60,20);
-        return new Sys4PreparedNativeDirectGlyph(output,primary,font.GetGlyph(character,format),calibrated,writesReference,calls,character,requestedSize,aspect,native31478,catalogIndex,catalogPitch,referenceBox);
+        return new Sys4PreparedNativeDirectGlyph(output,primary,font.GetGlyph(character,format),calibrated,writesReference,calls,character,requestedSize,aspect,native31478,catalogIndex,catalogPitch,referenceBox,localSize,font.Ascent);
     }
 }
 }

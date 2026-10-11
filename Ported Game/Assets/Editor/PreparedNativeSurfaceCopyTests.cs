@@ -55,7 +55,7 @@ internal static class PreparedNativeSurfaceCopyTests
   for(var n=0;n<100;n++)Warm();var times=new double[4096];var preparation=raster.SourcePreparationCount;var payloads=host.PreparedPayloadCount;var allocation=GC.GetAllocatedBytesForCurrentThread();
   for(var n=0;n<times.Length;n++){var start=Stopwatch.GetTimestamp();Warm();times[n]=(Stopwatch.GetTimestamp()-start)*1000.0/Stopwatch.Frequency;}
   allocation=GC.GetAllocatedBytesForCurrentThread()-allocation;Array.Sort(times);
-  Check(allocation==0&&raster.SourcePreparationCount==preparation&&host.PreparedPayloadCount==payloads&&times[times.Length-1]<=16.67,"warm native copy/range no allocation/preparation/stall");
+  Check(allocation==0&&raster.SourcePreparationCount==preparation&&host.PreparedPayloadCount==payloads&&times[times.Length-1]<=16.67,$"warm native copy/range no allocation/preparation/stall (allocation={allocation},preparation={raster.SourcePreparationCount-preparation},payloads={host.PreparedPayloadCount-payloads},maxMs={times[times.Length-1]:F3},p99Ms={times[times.Length*99/100]:F3})");
   var stale=sources.CaptureForSetup(71,width,height,bounds);stale.InitializeCreated(width,height,0);stale.SetBounds(bounds);var rejected=false;
   try{sources.CopyForCommand(70,71,warmSource,warmDestination);}catch(InvalidOperationException){rejected=true;}Check(rejected,"stale physical binding rejects before pixel mutation");
   record.SetDraw(64,0,0,width,height,0,0,0);

@@ -1710,6 +1710,51 @@
         "acceptance": "open"
       },
       "blockers": "GAMESTART input loop/menu,GameSession and first battle not reached;TITLE manager frames not yet gated;persistence,voice manager and audible user acceptance open."
+    },
+    {
+      "id": "Canonical native 0x22/0x24 fade owners and GAMESTART Start hover to native 0x71 frontier",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeStart501Acceptance.json",
+      "sha256": "203a72cf8ee53bf5070af39682c70a33aa92d78f3f0010741ac3cd5b2799b36b",
+      "scope": "Managed net8 canonical startup VM (native Sound slice under diagnostic mute):canonical native 0x22/0x24 (0041AB80/0041AD80 mode1/3:flag8,0044C8C0 interval/step,0043A780 cases1/3 opaque source frame then source0x20 create 00481FB0->0047D980 and 0047F960 fill black/white,0043B180 blend and 0047B6B0 release,inline flush) on the shared device/raster owners,synthetic only (1092 transcription checks);canonical 0x21/0x28 fail closed instead of legacy. Authentic GAMESTART Start path authors 0x1F8(1,1024,576,2) then 0x24(1,80)@0x67AC. In-player Sys4InputSnapshot hover at the authored item0 centre (734,401) makes the 50ms mouse callback 0x12E hit-test select item0 (3F5=0) and enter hover routine word0x187D,which executes 0x1F7(200,1) then reaches native 0x71(1)@0x6244 inside the nested GAMESTART call-script (external depth2,no host-callback frame,fresh blocks,ReadTextSkip off);the canonical 0x71 owner models only the root-context pristine reset so the VM fails closed. TITLE idle budget now excludes the probe-owned evidence readback (timed separately):max 1.72ms. BGM ch11 playing,RNG unchanged,no diagnostics;twice byte-identical;--advance and Unity Tier2 FrameQueue PASS.",
+      "stages": {
+        "native": "0041AB80/0041AD80,0043A780 cases1/3,0043B180 cases1/3,0047D980/0047F960/0047B6B0 statically transcribed;0041C620 0x71 root path only",
+        "oracle": "Synthetic per-frame blend against black/white fill;authentic hit arrays recomputed independently for the hover point",
+        "managed": "1092 synthetic checks;GAMESTART hover twice byte-identical;--advance regression PASS",
+        "unity": "Tier2 FrameQueue compile and queue-host suites PASS",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Nested-context native 0x71 (57FA0 per-context records,ReadTextSkip) and GSMES text opcodes 0x6E/0x6F/0x72 unrecovered;authentic 0x24 fade,GameSession and first battle not reached;persistence,voice manager and audible user acceptance open."
+    },
+    {
+      "id": "Native per-context 5800C/0x71 reset and GAMESTART hover to GSMES native 0x6E frontier",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeHover502Acceptance.json",
+      "sha256": "3aad38b4e60400b29067ceb60e670b744ca7adb96ce841105c9d18d2327821b6",
+      "scope": "Managed net8 canonical startup VM (native Sound slice under diagnostic mute):native per-context script record field 5800C (VM+57FA0 stride0x78;initializer 00405300 and clear 0040E380 set -1;0041C620 0x71 writes the code-relative word offset of its instruction) now owned per context slot and cleared on every context dispose;the canonical 0x71 owner runs in nested non-callback contexts (fresh blocks,ReadTextSkip off). In-player Sys4InputSnapshot hover at authored GAMESTART item0 (734,401) selects item0 (3F5=0),executes hover routine 0x187D:0x1F7 then native 0x71@0x6244 in context slot2 (5800C=6274,block reset10),authored font ops (size22/weight700/aspect1 through the sealed prepared font graph,5 rebuilds),call-script GSMES (external depth3) to native 0x6E@GSMES:0x898,which fails closed (show-text glyph/read-text owner unrecovered). TITLE idle budget max <=1.87ms excluding probe readback. BGM ch11 playing,RNG unchanged,no diagnostics;twice byte-identical;--advance and Unity Tier2 FrameQueue PASS.",
+      "stages": {
+        "native": "00405300/0040E380/0041C620/0041C410/00416F10 5800C references statically exported;0041C620 non-ReadTextSkip path",
+        "oracle": "Expected context words recomputed from the authored instruction offset;hover trace tail fixed from authored GAMESTART/GSMES bytes",
+        "managed": "GAMESTART hover twice byte-identical;--advance regression PASS",
+        "unity": "Tier2 FrameQueue compile and queue-host suites PASS",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "GSMES native 0x6E/0x6F/0x72 text ownership unrecovered;ReadTextSkip 0x71 branch;authentic 0x24 fade,GameSession and first battle not reached;persistence,voice manager and audible user acceptance open."
+    },
+    {
+      "id": "Canonical native ADV text owner and GAMESTART Start 0x24 fade route to SYSTEM4 0x75 frontier",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeText503Acceptance.json",
+      "sha256": "3f119e23c4f6fa7f32abcf1ea7612abae8d06bb5e55d3d20cb79fdb343ca48d8",
+      "scope": "Managed net8 canonical startup VM (native Sound slice under diagnostic mute):canonical ADV text owner Sys4NativeAdvText on the same VM/font session/record registry/layout/raster owners runs GSMES native 0x7F/0x1B5/0x6E/0x6F/0x1B5 on the immediate path (45C1F0/45B710/460250/450AC0/45B0A0):41-glyph vector from (63,28) advance 11 bottom 51,retained rect (63,28,514,51),41 reveal SetDraw records and same-node rebuilds on the prepared bold size22 aspect1 node,edge radius from CHECKCONFIG-authored FD49A {0,1}. In-player Sys4InputSnapshot hover/press/release of GAMESTART Start reaches the authored 0x24(1,80) mode3 white fade (79 frames within 1 of an independent blend),image17839,0x21C waits,UNITECH/CCINIT through the 3D4260 call-script table,target1 re-create/capture and GAMESTART exit to SYSTEM4 0x75(22)@0x125C,which fails closed (selected font rebuild unprepared). 14 fail-closed synthetics. RNG unchanged,no diagnostics;twice byte-identical;--advance and Unity Tier2 FrameQueue PASS.",
+      "stages": {
+        "native": "0x6E/0x6F/0x7F/0x1B5/0x8B handlers and 45C1F0/45B710/460250/450AC0/45B0A0 immediate path statically exported;CHECKCONFIG FD49A literals",
+        "oracle": "Glyph vector/retained rect recomputed from metrics;fade alphas compared with an independent white blend;authored trace order from GAMESTART/GSMES/SYSTEM4 bytes",
+        "managed": "GAMESTART Start route twice byte-identical;14 fail-closed synthetics;--advance regression PASS",
+        "unity": "Tier2 FrameQueue compile and queue-host suites PASS",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "SYSTEM4 ADV-loop font/setting owners from 0x125C (0x75/0x76/0x77/set-font/0x2BD/0x197/0x8B/0x78/0x1A4) unprepared;timed/ReadTextSkip/wrap/DBCS text;prologue,GameSession and first battle not reached;persistence,voice manager and audible user acceptance open."
     }
   ],
   "decisions": "Fresh native-timing save preference is resolved (2026-10-08); no additional decision identified in current baseline. Mandatory original-versus-port C3 comparison remains outstanding until an agent-verified corrected build exists.",

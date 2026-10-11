@@ -20,6 +20,10 @@ internal static class NativeTargetTransitionTests
         public void EndDevice()=>Calls.Add("end");
         public void Present()=>Calls.Add("present");
         public void ReportSizeMismatch(int s,int sw,int sh,int d,int dw,int dh)=>Calls.Add($"mismatch{s}:{sw}x{sh}/{d}:{dw}x{dh}");
+        internal bool CreateResult=true,FillResult=true,ReleaseResult=true;
+        public bool CreateTarget(int id,int w,int h){Calls.Add($"create{id}:{w}x{h}");return CreateResult;}
+        public bool FillTarget(int id,Sys4NativeSourceRectangle r,uint rgb,int alpha){Calls.Add($"fill{id}:{r.Left},{r.Top},{r.Right},{r.Bottom}:{rgb:X6}/{alpha:X2}");return FillResult;}
+        public bool ReleaseTarget(int id){Calls.Add("release"+id);return ReleaseResult;}
     }
 
     internal static void Run(string output)
@@ -72,13 +76,53 @@ internal static class NativeTargetTransitionTests
         var threw=false;try{skip.DrawSkipped(-1);}catch(NotSupportedException){threw=true;}Check(threw,"skip to window target0x20 fails closed");
         threw=false;try{new Sys4NativeTargetTransition(host,1024,576).Advance(0);}catch(InvalidOperationException){threw=true;}Check(threw,"advance without case4 setup fails closed");
 
+        // 0043A780 cases1/3 (0x22 black / 0x24 white): opaque source frame, then
+        // create source0x20 at 2018/201C and fill it; 0043B180 blends 0x20 and
+        // releases it (0047B6B0) after the opaque completion frame.
+        foreach(var (mode,rgb) in new[]{(1,"000000"),(3,"FFFFFF")})
+        {
+            host.Calls.Clear();host.Sizes[5]=(1024,576);
+            var fade=new Sys4NativeTargetTransition(host,1024,576);fade.StartFade(5,mode,80,0);
+            Check(fade.Timer.Duration==5&&fade.Step2028==1&&fade.Alpha1FB8==1&&fade.Mode1FBC==mode&&fade.Source1FC0==5&&fade.Destination1FC4==-1&&fade.FrameCount==1,$"mode{mode} setup state (duration80 -> interval5 step1)");
+            Check(string.Join("|",host.Calls)==$"size5|begin|save|draw5:0,0,1024,576@0,0:FFFFFFFF|restore|end|present|create32:1024x576|fill32:0,0,1024,576:{rgb}/FF","mode"+mode+" 0043A780 order:source dims,opaque source frame,create0x20,fill");
+            var drawn=new List<int>();
+            for(var n=0;n<512;n++)
+            {
+                host.Calls.Clear();var before=fade.Alpha1FB8;var pending=fade.Advance(0);var a=Math.Min(before,0xFF);drawn.Add(a);
+                Check(host.Calls.Take(7).SequenceEqual(new[]{"begin","save","draw5:0,0,1024,576@0,0:FFFFFFFF",$"draw32:0,0,1024,576@0,0:{(uint)(a<<24)|0xFFFFFFu:X8}","restore","end","present"}),$"mode{mode} frame blends source0x20");
+                if(!pending)
+                {
+                    Check(host.Calls.Skip(7).SequenceEqual(new[]{"begin","save","draw32:0,0,1024,576@0,0:FFFFFFFF","restore","end","present","release32"}),$"mode{mode} completion draws 0x20 opaque then releases it");
+                    break;
+                }
+                Check(host.Calls.Count==7,$"mode{mode} pending frame has no completion/release");
+            }
+            Check(drawn.SequenceEqual(Enumerable.Range(1,255).Append(255))&&fade.Alpha1FB8==0x101&&fade.FrameCount==258,$"mode{mode} step1 alphas 1..255,255 then completion");
+        }
+        host.Calls.Clear();var small=new Sys4NativeTargetTransition(host,1024,576);host.Sizes[6]=(640,800);small.StartFade(6,3,30,0);
+        Check(host.Calls.Contains("create32:640x576")&&host.Calls.Contains("fill32:0,0,640,576:FFFFFF/FF")&&small.Step2028==16,"fade target dims are min(region,source)");
+        foreach(var which in new[]{"create","fill"})
+        {
+            var h=new Host{CreateResult=which!="create",FillResult=which!="fill"};h.Sizes[5]=(4,4);
+            threw=false;try{new Sys4NativeTargetTransition(h,4,4).StartFade(5,3,30,0);}catch(NotSupportedException){threw=true;}
+            Check(threw&&h.Calls.Contains("present"),$"{which} failure after the source present fails closed (native logging path)");
+        }
+        {
+            var h=new Host{ReleaseResult=false};h.Sizes[5]=(4,4);var f=new Sys4NativeTargetTransition(h,4,4);f.StartFade(5,1,30,0);
+            threw=false;try{f.Advance(100);}catch(NotSupportedException){threw=true;}
+            Check(threw&&h.Calls[^1]=="release32","uncaptured 0x20 release ownership fails closed");
+        }
+        threw=false;try{new Sys4NativeTargetTransition(host,4,4).StartFade(5,2,30,0);}catch(ArgumentOutOfRangeException){threw=true;}Check(threw,"fade modes other than1/3 rejected");
+
         foreach(var (device,outer,selected) in new[]{(0,1,-1),(1,0,-1),(1,1,2)})
         {
             var h=new Host{Device9D738=device,OuterCompositeB61C=outer,SelectedTargetB548=selected};h.Sizes[1]=(4,4);h.Sizes[2]=(4,4);
             threw=false;try{new Sys4NativeTargetTransition(h,4,4).Start(1,2,30,0);}catch(NotSupportedException){threw=true;}
             Check(threw&&h.Calls.Count==0,$"unmodelled device {device}/{outer}/{selected} fails closed before any native call");
+            threw=false;try{new Sys4NativeTargetTransition(h,4,4).StartFade(1,3,30,0);}catch(NotSupportedException){threw=true;}
+            Check(threw&&h.Calls.Count==0,$"unmodelled device {device}/{outer}/{selected} fade fails closed before any native call");
         }
         File.WriteAllText(Path.Combine(output,"native-target-transition-tests.json"),JsonSerializer.Serialize(new{status="PASS",checks,
-            scope="Synthetic transcription of 0041AE80 interval/step, 0043A780 case4 setup, 0043B180 alpha frames/clamp/wrap, 0043A3D0 skip and fail-closed device branches; no physical device or pixel claim"},new JsonSerializerOptions{WriteIndented=true}));
+            scope="Synthetic transcription of 0041AE80/0041AB80/0041AD80 interval/step, 0043A780 case1/3/4 setup (source0x20 create/fill), 0043B180 alpha frames/clamp/wrap and 0x20 release, 0043A3D0 skip and fail-closed device/failure branches; no physical device or pixel claim"},new JsonSerializerOptions{WriteIndented=true}));
     }
 }

@@ -1,0 +1,18 @@
+pin bytes: 6eaba497f5f9a29967a12c422729d9204fe14de27f394b2ce8ce21280f956989 [MATCH]
+pin readable: fd16d60bb4beffcea562ecaa95bfb822e1169a95a5ece081caff483c7b5d8936 [MATCH]
+pin damage_bytes: d47f30b8afa9ddf5382b73d0dc790a29e7379c8b632336c20c7880460a0f78a9 [MATCH]
+pin damage: 81800583c7edeabbe66c99dd9929cea5330948ca31e4591a038bc9b7e848256d [MATCH]
+pin records: 82100fdf9f69e1466272c395121db4ab43c61d49e329d5038c47bc08c78ea8ae [MATCH]
+pin columns: c75c858fc87204421e37f8ea9fbb53869932905d22de7b08b0c897b58fb77ef5 [MATCH]
+pin scripts: 694881f0dfa47cd6fe91fe5924eda4e0a6d884fd712e460452d7fecdd11784f3 [MATCH]
+pin tables: 715a962992b8c791a975572c37c966d36f748f73b1dac1661d2992a81bdac511 [MATCH]
+pin dispatch: 8e5436946900b21e6562091f2fe8434d23a3f6af4d965ec216205d0031c8e68a [MATCH]
+pin probe: 209ac833ee326fff7f731a0b1c0c02f980637b2531adc25f2e677bb7fd3c721b [MATCH]
+pin probe_source: 7b7cddbfcffe4ded05ac31dab900f0abfd09114c7b853e00295597832480b411 [MATCH]
+effective VFS 0x450B: original loose patch winner and hash match
+effective VFS 0x3435: original loose CALCDMG winner and hash match
+native dispatch 0x61 -> 004277a0 verified
+CALCDMG exact action-type lookup and category 6/10 arithmetic-mode branches verified
+raw numeric row ID 421: category=6, fields={0: -5, 4: 3, 6: -2}
+raw numeric row ID 723: category=10, fields={0: 20, 4: 10}
+Samples independently decode effective SKINIT BIN numeric initializer operands

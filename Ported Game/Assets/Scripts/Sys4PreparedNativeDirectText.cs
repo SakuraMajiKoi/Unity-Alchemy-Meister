@@ -8,7 +8,7 @@ internal sealed class Sys4PreparedNativeDirectTextState
 {
     private readonly Sys4Vm vm;
     private readonly Sys4NativeSurfaceGeometryRegistry sources;
-    private readonly Sys4PreparedNativeDirectGlyph[] packets;
+    private readonly List<Sys4PreparedNativeDirectGlyph> packets;
     private readonly byte[] reference;
     internal readonly Sys4NativeDecoratedGlyphCache Cache=new Sys4NativeDecoratedGlyphCache();
     internal int Native35598 {get;set;}
@@ -19,7 +19,7 @@ internal sealed class Sys4PreparedNativeDirectTextState
     {
         if(!sources.SourceSetupAllowed||packets==null||(packets.Length==0?emptyFormat is not (1 or 5 or 6):packets[0]==null)||currentReference==null||currentReference.Length!=20)
             throw new ArgumentException("Explicit inactive direct font pool/source/reference owner required.");
-        this.vm=vm;this.sources=sources;this.packets=(Sys4PreparedNativeDirectGlyph[])packets.Clone();reference=(byte[])currentReference.Clone();
+        this.vm=vm;this.sources=sources;this.packets=new List<Sys4PreparedNativeDirectGlyph>(packets);reference=(byte[])currentReference.Clone();
         Format=packets.Length==0?emptyFormat!.Value:packets[0].Glyph.Format;
         foreach(var packet in packets)if(packet==null||packet.Glyph.Format!=Format)
             throw new NotSupportedException("Native mixed-format cache/reset ownership remains required.");
@@ -27,7 +27,13 @@ internal sealed class Sys4PreparedNativeDirectTextState
     }
     internal bool IsOwnedBy(Sys4Vm owner,Sys4NativeSurfaceGeometryRegistry table)=>ReferenceEquals(owner,vm)&&ReferenceEquals(table,sources);
     internal Sys4PreparedNativeDirectGlyph Packet(int id)=>packets[id-1];
-    internal int PacketCount=>packets.Length;
+    internal int PacketCount=>packets.Count;
+    internal int AddPreparedPacket(Sys4PreparedNativeDirectGlyph packet)
+    {
+        //Setup-only append; existing IDs and decorated residency are unchanged.
+        if(!sources.SourceSetupAllowed||packet==null||packet.Glyph.Format!=Format)throw new InvalidOperationException("Inactive same-format prepared glyph packet required.");
+        packets.Add(packet);return packets.Count;
+    }
     internal byte ReferenceByte(int offset)=>reference[offset];
     internal void ApplyCalibration(Sys4PreparedNativeDirectGlyph packet)
     {

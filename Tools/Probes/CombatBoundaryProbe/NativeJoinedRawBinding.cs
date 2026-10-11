@@ -155,7 +155,7 @@ internal sealed class NativeJoinedRawBinding
   var range=new Sys4NativeRangeRenderPass(vm.RenderState,registry,new Sys4NativeDeviceSceneState(0,0,0),manager,rangeHost);var queue=new Sys4NativeSurfaceTransitionQueue(manager);var wait=new Sys4PreparedGraphicsWaitHost(vm,manager,range,()=>0);
   // Explicit simulated native startup clock, never compatibility timestamps.
   if(resumeOpening)vm.TimerState.AdvanceHostTime(1000);
-  var ownedClock=1000u;var lastModalSleepTicks=0L;var titleShortSleeps=false;var titleShortSleepCount=0;var titleSleepTicks=0L;var (startupJournal,journal)=WorkspaceHostClockJournal.Record(0,vm.TimerState.VirtualTimeMilliseconds,()=>ownedClock,duration=>{if(titleShortSleeps&&duration is >0 and <10){titleShortSleepCount++;var sleptAt=Stopwatch.GetTimestamp();Thread.Sleep((int)duration);titleSleepTicks+=Stopwatch.GetTimestamp()-sleptAt;return;}if(!playOpening||duration!=0)throw new InvalidOperationException("Unexpected startup fixture sleep");var sleepBegan=Stopwatch.GetTimestamp();Thread.Sleep(0);lastModalSleepTicks=Stopwatch.GetTimestamp()-sleepBegan;});
+  var ownedClock=1000u;var presentReadTicks=0L;var presentTicks=0L;var lastModalSleepTicks=0L;var titleShortSleeps=false;var titleShortSleepCount=0;var titleSleepTicks=0L;var (startupJournal,journal)=WorkspaceHostClockJournal.Record(0,vm.TimerState.VirtualTimeMilliseconds,()=>ownedClock,duration=>{if(titleShortSleeps&&duration is >0 and <10){titleShortSleepCount++;var sleptAt=Stopwatch.GetTimestamp();Thread.Sleep((int)duration);titleSleepTicks+=Stopwatch.GetTimestamp()-sleptAt;return;}if(!playOpening||duration!=0)throw new InvalidOperationException("Unexpected startup fixture sleep");var sleepBegan=Stopwatch.GetTimestamp();Thread.Sleep(0);lastModalSleepTicks=Stopwatch.GetTimestamp()-sleepBegan;});
   Sys4NativeDeviceInput? deviceBindings=prepareDeviceBindings?new Sys4NativeDeviceInput(false,false):null;
   if(!resumeOpening)vm.AttachRecordedNativePresentation(journal.Bind(()=>0),(ISys4NativeFlaggedInputHost)journal.BindInput(()=>0,deviceBindings is null?new Input():deviceBindings),journal.BindBgm(()=>0,new Bgm()),()=>true,wait,queue,_=>{},range);
   Sys4NativeDeviceParameters? openingParameters=null;
@@ -197,7 +197,7 @@ internal sealed class NativeJoinedRawBinding
    var targetHost=new Sys4PreparedType0QueueHost(raster,queue,initialization,matrix,targetMap,new Dictionary<int,ulong>(),-1,0,0,0,(id,configured)=>host.DrawForQueue(id,configured),state,manager,registry,openingTargets);
    var device=new Sys4NativeDeviceSceneState(0,0,0);
    var worker=new Sys4NativeType0QueueWorker(vm.RenderState,registry,queue,device,manager,targetHost);
-   var preparedRangeHost=new Sys4PreparedRangeRenderHost(targetHost,worker,queue,initialization,manager,1,0,0,registry,host,()=>throw new InvalidOperationException("Unprepared opening overlay"),()=>throw new InvalidOperationException("Unprepared window38 publication"),()=>{if(captureOpeningFrames)raster.Read(1,openingPresentedPixels);if(raster.PresentDeviceBackbuffer()<0)throw new InvalidOperationException("Owned opening Present failed");},view);
+   var preparedRangeHost=new Sys4PreparedRangeRenderHost(targetHost,worker,queue,initialization,manager,1,0,0,registry,host,()=>throw new InvalidOperationException("Unprepared opening overlay"),()=>throw new InvalidOperationException("Unprepared window38 publication"),()=>{var t0=Stopwatch.GetTimestamp();if(captureOpeningFrames)raster.Read(1,openingPresentedPixels);var t1=Stopwatch.GetTimestamp();if(raster.PresentDeviceBackbuffer()<0)throw new InvalidOperationException("Owned opening Present failed");presentReadTicks+=t1-t0;presentTicks+=Stopwatch.GetTimestamp()-t1;},view);
    openingRange=new Sys4NativeRangeRenderPass(vm.RenderState,registry,device,manager,preparedRangeHost);
    openingTransition=new Sys4NativeTargetTransition(new Sys4PreparedTargetTransitionHost(openingRange,preparedRangeHost,device,host,1,transitionReports.Add),1024,576);
   }
@@ -263,6 +263,19 @@ internal sealed class NativeJoinedRawBinding
      var gsImage=gameStart.Instructions.Single(i=>i.ByteOffset==0x4C10);var gsKey=gameStart.Instructions.Last(i=>i.ByteOffset<gsImage.ByteOffset);
      Check(gsImage.Opcode==0x1f9&&gsImage.Argument(0).RawValue==17651&&gsImage.Argument(1).RawValue==43&&gsImage.Argument(2).Type==9&&gsImage.Argument(2).RawValue==0x408&&gsKey.Opcode==0x51&&gsKey.Arguments.Select(a=>a.RawValue).SequenceEqual(new uint[]{0x408,0,1}),"GAMESTART authors local408=-1 before image17651");
      var gsPrepared=preparation.Prepare(17651,packedKey,false,key++);imageFacts.Add(new{resource=17651,slot=43u,packedKey,gsPrepared.Width,gsPrepared.Height,gsPrepared.SourceSha256,pixelSha256=Convert.ToHexString(SHA256.HashData(gsPrepared.Pixels))});
+     // GAMESTART Start path (word0x19BC,byte0x672C):authored kind2 target1 re-creation before native0x24(1,80)@0x67AC,whose 0043A780 case3 creates scratch
+     // source0x20 at min(region,target1)=1024x576 kind0 (00481FB0->0047D980).
+     var gsStartCreate=gameStart.Instructions.Where(i=>i.ByteOffset>=0x672C&&i.ByteOffset<0x67AC&&i.Opcode==0x1f8).ToArray();var gsFade=gameStart.Instructions.Single(i=>i.ByteOffset==0x67AC);
+     Check(gsStartCreate.Length==1&&gsStartCreate[0].Arguments.All(a=>a.Type==0)&&gsStartCreate[0].Arguments.Select(a=>a.RawValue).SequenceEqual(new uint[]{1,1024,576,2})&&gsFade.Opcode==0x24&&gsFade.Arguments.All(a=>a.Type==0)&&gsFade.Arguments.Select(a=>a.RawValue).SequenceEqual(new uint[]{1,80}),"GAMESTART Start path authors target1 re-creation then 0x24(1,80)");
+     {var targetKey=key++;gameStartTargetKeys.Add(targetKey);creator.PrepareOccurrence32(1,1024,576,2,targetKey,openingProfile!.Value.OpaqueCapability464);var targetToken=raster.PreparedTarget(targetKey);raster.SelectNativeTarget(targetKey,targetToken);sprite.PrepareSelectedDestinationForSetup(targetKey,targetToken);openingTargets!.SelectCurrent(-1);}
+     creator.PrepareOccurrence32(Sys4NativeTargetTransition.FadeTarget,1024,576,0,key++,false);
+     // GAMESTART prologue hand-off after UNITECH:authored kind2 target1 re-creation at 0x6AE0 before the 0x20D/0x20E/0x20C capture and exit.
+     {var c=gameStart.Instructions.Single(i=>i.ByteOffset==0x6AE0);Check(c.Opcode==0x1f8&&c.Arguments.All(a=>a.Type==0)&&c.Arguments.Select(a=>a.RawValue).SequenceEqual(new uint[]{1,1024,576,2}),"GAMESTART authors target1 re-creation at 0x6AE0");
+      var targetKey=key++;gameStartTargetKeys.Add(targetKey);creator.PrepareOccurrence32(1,1024,576,2,targetKey,openingProfile!.Value.OpaqueCapability464);var targetToken=raster.PreparedTarget(targetKey);raster.SelectNativeTarget(targetKey,targetToken);sprite.PrepareSelectedDestinationForSetup(targetKey,targetToken);openingTargets!.SelectCurrent(-1);}
+     // GAMESTART Start path after the 0x24 fade:authored local408=-1 then image17839 slot42 (0x1F9@0x6864).
+     var gsNotice=gameStart.Instructions.Single(i=>i.ByteOffset==0x6864);var gsNoticeKey=gameStart.Instructions.Last(i=>i.ByteOffset<gsNotice.ByteOffset);
+     Check(gsNotice.Opcode==0x1f9&&gsNotice.Argument(0).RawValue==17839&&gsNotice.Argument(1).RawValue==42&&gsNotice.Argument(2).Type==9&&gsNotice.Argument(2).RawValue==0x408&&gsNoticeKey.Opcode==0x51&&gsNoticeKey.Arguments.Select(a=>a.RawValue).SequenceEqual(new uint[]{0x408,0,1}),"GAMESTART authors local408=-1 before image17839");
+     var gsNoticePrepared=preparation.Prepare(17839,packedKey,false,key++);imageFacts.Add(new{resource=17839,slot=42u,packedKey,gsNoticePrepared.Width,gsNoticePrepared.Height,gsNoticePrepared.SourceSha256,pixelSha256=Convert.ToHexString(SHA256.HashData(gsNoticePrepared.Pixels))});
     }
    }
   }
@@ -276,6 +289,7 @@ internal sealed class NativeJoinedRawBinding
    backgroundBackend.PrepareOccurrence(key++);backgroundBackend.PrepareOccurrence(key++);
    background=new Sys4NativeDisplayBackground(sources,0,0,backgroundBackend);vm.AttachNativeDisplayBackground(sources,background);
   }
+  var gsSizedNodes=new List<int>();Sys4NativeAdvText? advText=null;var advPrepared=new List<object>();
   Sys4PreparedNativeFontSession? startupFont=null;Sys4PreparedNativeFontCatalog? startupCatalog=null;Sys4PreparedNativeFontGraph? startupGraph=null;
   if(prepareStartupFont){
    var startupScripts=new Dictionary<int,Sys4ResolvedScript>();
@@ -309,7 +323,13 @@ internal sealed class NativeJoinedRawBinding
     if(followOp)vm.ExternalScriptResolver(opScriptResource);
     if(followTitle){vm.ExternalScriptResolver(initResource);vm.ExternalScriptResolver(titleResource);}
     // TITLE item0 call-script17738 (GAMESTART.BIN):cold immutable preparation of its literal call closure;dynamic targets stay unprepared.
-    if(prepareTitleImages){pending.Enqueue(17738);while(pending.Count!=0){var scriptResource=pending.Dequeue();if(!seen.Add(scriptResource))continue;foreach(var call in vm.ExternalScriptResolver(scriptResource).Script.Instructions.Where(i=>i.Opcode==3&&i.ArgumentCount==1&&i.Argument(0).Type==0))pending.Enqueue(unchecked((int)call.Argument(0).RawValue));}}
+    // CALCCC 0x1A4 call-script local-ptr1 dispatches the authored global table 3D4260..3D427F (32 entries;INIT2 writes 3D4260=17699 CCINIT);
+    // its literal table writes in prepared scripts join the cold closure. Entries outside the effective VFS stay unprepared (fail closed).
+    if(prepareTitleImages){pending.Enqueue(17738);while(pending.Count!=0){
+     while(pending.Count!=0){var scriptResource=pending.Dequeue();if(!seen.Add(scriptResource))continue;
+      foreach(var call in vm.ExternalScriptResolver(scriptResource).Script.Instructions.Where(i=>i.Opcode==3&&i.ArgumentCount==1&&i.Argument(0).Type==0))pending.Enqueue(unchecked((int)call.Argument(0).RawValue));}
+     foreach(var table in startupScripts.Values.ToArray().SelectMany(r=>r.Script.Instructions).Where(i=>i.Opcode==0x55&&i.ArgumentCount==2&&i.Argument(0).Type==3&&i.Argument(0).RawValue is >=0x3D4260 and <0x3D4280&&i.Argument(1).Type==0))
+      if(!seen.Contains(unchecked((int)table.Argument(1).RawValue)))pending.Enqueue(unchecked((int)table.Argument(1).RawValue));}}
     vm.ExternalScriptResolver=id=>startupScripts.TryGetValue(id,out var cached)?cached:throw new NotSupportedException("INIT2 reached an unprepared external script resource "+id);
    }
    var font=Sys4IndexReader.ReadStartupValue(settings,"Font")!;Check(font!=null&&font.AsSpan().SequenceEqual(Sys4TextEncoding.ShiftJis.GetBytes("ＭＳ 明朝")),"effective compiled Font override; no copied preferences");
@@ -361,6 +381,8 @@ internal sealed class NativeJoinedRawBinding
      foreach(var preparedFace in authoredFontFaces.Append(initial.Face).Distinct()){
       var ansiFace=Sys4TextEncoding.ShiftJis.GetBytes(preparedFace);if(catalog.FindAnsi(ansiFace,ansiFace.Length)<0)continue;
       var familyNode=graph.PrepareTransition(weightNode,2,22,0,1,preparedFace);var boldNode=graph.PrepareTransition(familyNode,0,22,700,1,preparedFace);var boldFollow=graph.PrepareTransition(boldNode,0,22,700,1,preparedFace);graph.PrepareRepeatedRebuild(boldFollow);
+      // GAMESTART hover word0x187D:0x75(22) re-selects size22 on the reached bold node, then 0x76/0x77 colour rebuilds.
+      var gsSized=graph.PrepareTransition(boldFollow,1,22,700,1,preparedFace);graph.PrepareRepeatedRebuild(gsSized);gsSizedNodes.Add(gsSized);
      }
     }
    }
@@ -370,6 +392,22 @@ internal sealed class NativeJoinedRawBinding
    startupFont=new Sys4PreparedNativeFontSession(vm,sources,shared,graph);vm.PrepareNativeFontCommands(startupFont);
   }
   if(resetBlocks){owner.InitializeFreshBlockOwnership();registry.EnsureForCommand(0);registry.EnsureForCommand(1);vm.TextState.SetNativeField7207C(1);}
+  if(startupFont!=null&&gsSizedNodes.Count>0){
+   // Canonical ADV text owner (0x6E/0x6F/0x7F/0x1B5/0x8B). 58C10 sets 564=6 at engine init. Glyph packets for every GSMES 0x6E literal are prepared
+   // cold at each reached bold size22 node;text outside the calibrated single-byte domain is recorded and stays fail-closed at draw time.
+   vm.TextState.SetNativeField564(6);
+   advText=new Sys4NativeAdvText(vm,owner,writer,startupFont,registry,Sys4NativeMessageConfig.ResolveFirstRun(settings),new Sys4NativeWindowGeometry(1,0,0,0,1,1));vm.AttachNativeAdvText(advText);
+   var gsmesBytes=vfs.ReadAllBytes("GSMES.BIN");Check(Convert.ToHexString(SHA256.HashData(gsmesBytes)).StartsWith("26A949E8"),"effective patch GSMES identity");var gsmes=Sys4ScriptParser.Parse(gsmesBytes);
+   foreach(var show in gsmes.Instructions.Where(i=>i.Opcode==0x6e&&i.ArgumentCount==2&&i.Argument(1).Type==2)){
+    if(!gsmes.TryGetDataString(show.Argument(1).RawValue,out var literal))continue;
+    foreach(var gsNode in gsSizedNodes){string? why=null;try{advText.PrepareText(gsNode,literal);}catch(NotSupportedException e){why=e.Message;}advPrepared.Add(new{offset=show.ByteOffset,node=gsNode,length=literal.Length,why});}
+   }
+   // GAMESTART 0x1A4(global FD49A,FD49A)@0x7A94 reads the edge radius authored by CHECKCONFIG mov FD49A literals (1 with colour545454/effect3, or 0);unwritten globals read 0.
+   var checkConfig=Sys4ScriptParser.Parse(vfs.ReadAllBytes("CHECKCONFIG.BIN"));
+   var edges=checkConfig.Instructions.Where(i=>i.Opcode==0x55&&i.ArgumentCount==2&&i.Argument(0).Type==3&&i.Argument(0).RawValue==0xFD49A&&i.Argument(1).Type==0).Select(i=>unchecked((int)i.Argument(1).RawValue)).Append(0).Distinct().Order().ToArray();
+   Check(edges.SequenceEqual(new[]{0,1}),"CHECKCONFIG authors edge radii 0/1");foreach(var edge in edges)advText.PrepareEllipse(Sys4PreparedNativeTextEllipse.Prepare(edge,edge,Sys4NativeWindowPrecision.Single24));
+   advText.Seal();
+  }
   var rejected=false;try{new Sys4Vm().AttachNativeAdvLayouts(owner);}catch(InvalidOperationException){rejected=true;}Check(rejected,"foreign VM rejects layout owner");
   Sys4GlobalDataSnapshot? beforeInit2=null,afterInit2=null;var init2Returned=false;
   var reached=new List<object>();vm.BeforeInstruction+=item=>{
@@ -597,12 +635,13 @@ internal sealed class NativeJoinedRawBinding
                 for(var n=0;n<1000;n++){frontier=vm.StepFrame(1);Check(frontier.StopReason==Sys4VmStopReason.StepLimit&&frontier.FrameExecutedInstructionCount==1,"post-wait TITLE single steps");path.Add(frontier.ResumeByteOffset);if(frontier.ResumeByteOffset==1052)break;}
                 Check(path.Count==34&&path[0]==328&&path[33]==1052&&titleScript.Instructions.Single(i=>i.ByteOffset==1052).Opcode==0xc8&&startupSound.Se.ReadIdentity(2)==0x3443&&startupSound.Protocol.ReadKnownChannel(2)!=null,"label_44 loads SE0x3443 ch2, registers callbacks and reaches authored idle sleep(1)");
                 // Idle TITLE: real native short sleeps (production worker semantics) and explicit synthetic16ms manager frames.
-                var idle=new List<object>();titleShortSleeps=true;var dispatchBefore=vm.TimerState.CallbackDispatchCount;string? idleHash=null;var callbackPasses=new List<int>();var titleMax=0.0;var titleSleepMax=0.0;
+                var idle=new List<object>();titleShortSleeps=true;var dispatchBefore=vm.TimerState.CallbackDispatchCount;string? idleHash=null;var callbackPasses=new List<int>();var titleMax=0.0;var titleSleepMax=0.0;var titleEvidenceMax=0.0;var titlePass=new List<object>();
                 for(var pass=0;pass<24;pass++){
-                 var began=Stopwatch.GetTimestamp();var sleptBefore=titleSleepTicks;var dispatched=vm.TimerState.CallbackDispatchCount;var step=vm.StepFrame(250000);var callback=vm.TimerState.CallbackDispatchCount-dispatched;
-                 ownedClock+=16;var drawClock=vm.TimerState.ObserveNativeManager();manager.CaptureManagerClock(drawClock);Check(openingRange!.ExecuteFrame(drawClock),"TITLE idle manager frame");openingTargets!.SelectCurrent(-1);
-                 // Budget is port processing; the authored sleep(1) is a native wait (Windows timer granularity) timed separately.
-                 var slept=(titleSleepTicks-sleptBefore)*1000.0/Stopwatch.Frequency;var ms=(Stopwatch.GetTimestamp()-began)*1000.0/Stopwatch.Frequency-slept;titleMax=Math.Max(titleMax,ms);titleSleepMax=Math.Max(titleSleepMax,slept);
+                 var began=Stopwatch.GetTimestamp();var sleptBefore=titleSleepTicks;var readBefore=presentReadTicks;var presentBefore=presentTicks;var dispatched=vm.TimerState.CallbackDispatchCount;var step=vm.StepFrame(250000);var callback=vm.TimerState.CallbackDispatchCount-dispatched;var stepped=Stopwatch.GetTimestamp();
+                 ownedClock+=16;var drawClock=vm.TimerState.ObserveNativeManager();manager.CaptureManagerClock(drawClock);Check(openingRange!.ExecuteFrame(drawClock),"TITLE idle manager frame");openingTargets!.SelectCurrent(-1);var managed=Stopwatch.GetTimestamp();
+                 // Budget is port processing; the authored sleep(1) is a native wait (Windows timer granularity) and the probe-owned
+                 // evidence readback raster.Read(1) in the present callback is instrumentation;both are timed separately.
+                 var slept=(titleSleepTicks-sleptBefore)*1000.0/Stopwatch.Frequency;var evidenceRead=(presentReadTicks-readBefore)*1000.0/Stopwatch.Frequency;var ms=(Stopwatch.GetTimestamp()-began)*1000.0/Stopwatch.Frequency-slept-evidenceRead;titleMax=Math.Max(titleMax,ms);titleEvidenceMax=Math.Max(titleEvidenceMax,evidenceRead);titleSleepMax=Math.Max(titleSleepMax,slept);titlePass.Add(new{pass,ms,slept,vmMs=(stepped-began)*1000.0/Stopwatch.Frequency-slept,managerMs=(managed-stepped)*1000.0/Stopwatch.Frequency,evidenceReadMs=(presentReadTicks-readBefore)*1000.0/Stopwatch.Frequency,presentMs=(presentTicks-presentBefore)*1000.0/Stopwatch.Frequency,gen0=GC.CollectionCount(0),gen2=GC.CollectionCount(2)});
                  Check(step.StopReason==Sys4VmStopReason.StepLimit&&step.StopOpcode==0xc8&&step.StopByteOffset==1052&&step.ResumeByteOffset==1064&&step.StopLabel=="native-short-sleep-completed"&&titleShortSleepCount==pass+1,"every idle pass ends at authored sleep(1) after one real native short sleep");
                  Check(callback is 0 or 1&&(pass==0?step.FrameExecutedInstructionCount==1:callback==0?step.FrameExecutedInstructionCount==14:step.FrameExecutedInstructionCount>14),"idle poll is exactly the authored14-instruction loop unless the 50ms callback dispatches");
                  if(callback==1)callbackPasses.Add(pass);
@@ -614,9 +653,8 @@ internal sealed class NativeJoinedRawBinding
                 }
                 captureOpeningFrames=false;titleShortSleeps=false;
                 Check(callbackPasses.Count>=4&&callbackPasses.Zip(callbackPasses.Skip(1),(x,y)=>y-x).All(d=>d==4),"50ms authored callback dispatches every fourth synthetic16ms pass");
-                Check(startupSound.Diagnostics.Count==0,"TITLE idle no Sound diagnostics");Check(startupSound.Attenuations.Select(x=>(x.Channel,x.Attenuation)).SequenceEqual(new[]{(1,0),(11,0),(2,0)}),"base attenuation requests only");Check(startupSound.Protocol.Query(11)==1,"BGM channel11 keeps playing");Check(vm.RandomState==rng,"RNG unchanged");Check(titleMax<=16.67,"TITLE idle processing meets frame budget");
+                Check(startupSound.Diagnostics.Count==0,"TITLE idle no Sound diagnostics");Check(startupSound.Attenuations.Select(x=>(x.Channel,x.Attenuation)).SequenceEqual(new[]{(1,0),(11,0),(2,0)}),"base attenuation requests only");Check(startupSound.Protocol.Query(11)==1,"BGM channel11 keeps playing");Check(vm.RandomState==rng,"RNG unchanged");File.WriteAllText(Path.Combine(output,"native-title364-frame-budget.json"),JsonSerializer.Serialize(new{status=titleMax<=16.67?"PASS":"FAIL",frameMaxMs=titleMax,sleepMaxMs=titleSleepMax,passes=24,perPass=titlePass,evidenceReadMaxMs=titleEvidenceMax,measure="port processing per idle pass excluding the authored real sleep(1) and the probe-owned evidence readback of target1"}));Check(titleMax<=16.67,"TITLE idle processing meets frame budget");
                 File.WriteAllText(Path.Combine(output,"native-title364-menu.json"),JsonSerializer.Serialize(new{status="PASS_SCOPED_TITLE_MENU_IDLE",waitOffset=9936,fadeSamples=titleSamples,image17747PixelSha256=titleImage17747,postWaitSteps=path.Count,idleOffset=1052,idle,callbackPasses,shortSleeps=titleShortSleepCount,callbacks=vm.TimerState.CallbackDispatchCount-dispatchBefore,attenuations=startupSound.Attenuations.Select(x=>new[]{x.Channel,x.Attenuation}).ToArray(),diagnostics=startupSound.Diagnostics.ToArray(),images=imageFacts.Count,rngUnchanged=vm.RandomState==rng}));
-                File.WriteAllText(Path.Combine(output,"native-title364-frame-budget.json"),JsonSerializer.Serialize(new{status=titleMax<=16.67?"PASS":"FAIL",frameMaxMs=titleMax,sleepMaxMs=titleSleepMax,passes=24,measure="port processing per idle pass excluding the authored real sleep(1)"}));
                 // Authored New Game selection through the in-player device snapshot (never global input).
                 // Point: centre of item0 from the authored hit arrays (local24 insets,local0C rects,local00/06 offsets) under the 0x12E geometry.
                 int L(uint i)=>vm.TryGetLocalInteger(i,out var v)?v:throw new InvalidOperationException("TITLE local"+i.ToString("X")+" unset");
@@ -700,6 +738,138 @@ var deviationMax=new int[4];var idleLoop=true;var idleCallbacks=new List<int>();
                 File.WriteAllText(Path.Combine(output,"native-gamestart500-transition.json"),JsonSerializer.Serialize(new{status="PASS_SCOPED_GAMESTART_TRANSITION_TO_IDLE",drawnAlphas,deviationMax,idleCallbacks,transitionFrames,continuation,gated,view9D73C=vm.SceneControlState.NativeField9D73C,contError,contTrace,reports=transitionReports.ToArray(),finalPresented,target2Sha,diagnostics=startupSound.Diagnostics.ToArray(),rngUnchanged=vm.RandomState==rng}));
                 titleShortSleeps=false;captureOpeningFrames=false;
                 File.WriteAllText(Path.Combine(output,"native-title499-selection.json"),JsonSerializer.Serialize(new{status="PASS_SCOPED_TITLE_NEW_GAME_TO_GAMESTART_0x25_SETUP",selectX,selectY,hitArrays,selection,releaseStop=release.StopReason.ToString(),releaseLabel=release.StopLabel,release.StopOpcode,release.StopByteOffset,release.FrameExecutedInstructionCount,gsOps,target1Sha,target2Sha,presentedSha,titleIdleSha=idleHash,se1=startupSound.Se.ReadIdentity(1),se2=startupSound.Se.ReadIdentity(2),bgm11=startupSound.Protocol.Query(11),attenuations=startupSound.Attenuations.Select(x=>new[]{x.Channel,x.Attenuation}).ToArray(),releaseAttenuations,diagnostics=startupSound.Diagnostics.ToArray(),rngUnchanged=vm.RandomState==rng}));
+                // GAMESTART menu (label_424 mouse_callback(50,label_304)):authored 0x12E hit arrays local1..4 insets,local5 rects,local195/1F9 offsets,count local0;
+                // item0=Start (B4(17648,1),B5(1),local3F4=1),never ROOM/protected entries. Input only through Sys4InputSnapshot.
+                int Z(uint i)=>vm.TryGetLocalInteger(i,out var v)?v:0;
+                var gsUnsetInsets=Enumerable.Range(1,4).Where(i=>!vm.TryGetLocalInteger((uint)i,out _)).ToArray();
+                var gsCount=L(0);Check(gsCount==37,"GAMESTART authors37 menu hit items");
+                int[] gIns={Z(1),Z(2),Z(3),Z(4)};int GR(int i)=>L((uint)(5+i));int GX(int i)=>L((uint)(0x195+i));int GY(int i)=>L((uint)(0x1F9+i));
+                int gsX=GX(0)+((GR(0)-gIns[1])+(GR(1)-gIns[0]))/2,gsY=GY(0)+((GR(2)-gIns[3])+(GR(3)-gIns[2]))/2;
+                bool GInside(int i)=>gsX-GX(i)>=GR(4*i)-gIns[1]&&gsX-GX(i)<=GR(4*i+1)-gIns[0]&&gsY-GY(i)>=GR(4*i+2)-gIns[3]&&gsY-GY(i)<=GR(4*i+3)-gIns[2];
+                Check(GInside(0)&&!Enumerable.Range(1,gsCount-1).Any(GInside),"GAMESTART point lies only inside authored item0 (Start)");
+                var gsHit=new{insets=gIns,unsetInsets=gsUnsetInsets,rects=Enumerable.Range(0,4*gsCount).Select(GR).ToArray(),xoff=Enumerable.Range(0,gsCount).Select(GX).ToArray(),yoff=Enumerable.Range(0,gsCount).Select(GY).ToArray()};
+                var gsSelection=new List<object>();string? gsError=null;var gsLastDepth=-1;Sys4VmTrace? fadeRequest=null;var gsTrace=new List<int[]>();object? reset71=null;object? advAt6F=null;bool callbackAt71=false;int[]? hoverAt71=null;Action<Sys4VmInstructionEvent> traceGs=e=>{gsTrace.Add(new[]{(int)e.Instruction.ByteOffset,(int)e.Instruction.Opcode});if(e.Instruction.Opcode==0x6f&&advAt6F==null&&advText!=null){var l1=owner.Require(1);advAt6F=new{glyphs=Enumerable.Range(0,l1.GlyphCount).Select(k=>l1.Glyph(k).ToArray()).ToArray(),retained=Enumerable.Range(0,l1.RetainedCount).Select(k=>{var r=l1.Retained(k);return new{r.Flags,r.Left,r.Top,r.Right,r.Bottom,textLength=r.Text.Length};}).ToArray(),l1C=l1.Word(0x1c),l20=l1.Word(0x20),l0C=l1.Word(0xc),l10=l1.Word(0x10),l68=l1.Word(0x68),l84=l1.Word(0x84),advText.RevealedRecords,advText.SameNodeRebuilds,font=startupFont!.CurrentNode,size=vm.TextState.FontSize,effect=vm.TextState.NativeField55C,vm.TextState.PrimaryColorBgr,vm.TextState.SecondaryColorBgr,vm.TextState.LayoutFirst,vm.TextState.LayoutSecond,flags=vm.TbState};}if(e.Instruction.Opcode==0x71&&reset71==null){callbackAt71=vm.NativeHostCallbackActive;reset71=new{owner.FreshBlockOwnership,vm.TextState.ReadTextSkipEnabled,vm.NativeHostCallbackActive,owner.BlockResetCount};hoverAt71=new[]{Z(0x3F5),Z(0x3ED),Z(0x3EE),Z(0x3F4),Z(0x3F3)};}};
+                Sys4VmTrace GsPass(string phase){
+                 var d=vm.TimerState.CallbackDispatchCount;var step=vm.StepFrame(250000);gsLastDepth=step.ExternalScriptDepth;
+                 if(phase!="continuation")gsSelection.Add(new{phase,step.ExternalScriptDepth,step.FrameExecutedInstructionCount,callback=vm.TimerState.CallbackDispatchCount-d,stop=step.StopReason.ToString(),step.StopOpcode,step.StopByteOffset,step.ResumeByteOffset,step.StopLabel,step.ActiveScriptName,l3F1=Z(0x3F1),l3F2=Z(0x3F2),l3F4=Z(0x3F4),l3F5=Z(0x3F5),l3F7=Z(0x3F7),progress=vm.EntryControlState.Progress});
+                 if(step.StopReason is not (Sys4VmStopReason.Waiting or Sys4VmStopReason.StepLimit))throw new InvalidOperationException("GAMESTART stop "+step.StopReason+"@"+step.ActiveScriptName+":"+step.StopByteOffset.ToString("X")+":"+step.StopLabel);
+                 GatedFrame("GAMESTART selection manager frame");return step;}
+                Sys4VmTrace GsUntilCallback(string phase){for(var n=0;n<8;n++){var d=vm.TimerState.CallbackDispatchCount;var s=GsPass(phase);if(vm.TimerState.CallbackDispatchCount!=d)return s;}throw new InvalidOperationException("GAMESTART callback not dispatched:"+phase);}
+                var fadeDetail=new List<object>();var fadeFrames=new List<object>();var fadeAlphas=new List<int>();var fadeDeviation=new int[4];var gsCont=new List<object>();byte[]? fadeSource=null;string? fadeSourceSha=null;var fade=vm.NativeTargetTransition!;
+                var seBefore=startupSound.Attenuations.Count;bool hoverOk=false,pressOk=false,releaseOk=false;int[]? target20During=null;
+                var gsFontBefore=new{startupFont!.CurrentNode,startupFont.RebuildGeneration};
+                titleShortSleeps=true;captureOpeningFrames=true; //Present readback for the Start fade oracle;GAMESTART idle sleep(1)@0xC34 after the hover routine returns (same real native short sleep host).
+                vm.BeforeInstruction+=traceGs;
+                try{
+                 vm.InputState.ApplyHostSnapshot(new Sys4InputSnapshot(true,false,false,false,gsX,gsY));
+                 GsUntilCallback("hover");hoverOk=Z(0x3F5)==0&&Z(0x3ED)==gsX&&Z(0x3EE)==gsY&&Z(0x3F4)==0;
+                 vm.InputState.ApplyHostSnapshot(new Sys4InputSnapshot(true,true,false,false,gsX,gsY));
+                 GsUntilCallback("press");pressOk=(Z(0x3F2)&1)==1&&Z(0x3F4)==0;
+                 vm.InputState.ApplyHostSnapshot(new Sys4InputSnapshot(true,false,false,false,gsX,gsY));
+                 for(var n=0;n<16&&fadeRequest==null;n++){var s=GsPass("release");if(s.StopLabel=="native-transition-requested")fadeRequest=s;}
+                 releaseOk=fadeRequest!=null&&Z(0x3F4)==1&&Z(0x3F7)==0;
+                 if(fadeRequest!=null){
+                  fadeSource=new byte[1024*576*4];raster.Read(gameStartTargetKeys[2],fadeSource);fadeSourceSha=Convert.ToHexString(SHA256.HashData(fadeSource));
+                  target20During=sources.TryReadMetrics(Sys4NativeTargetTransition.FadeTarget,out var fw,out var fh)?new[]{fw,fh}:null;
+                  for(var n=0;n<400&&(vm.NativeHostFlagsA5198&8)!=0;n++){
+                   var framesBefore=fade.FrameCount;var step=vm.StepFrame(250000);
+                   int? drawnAlpha=null;
+                   if(fade.FrameCount==framesBefore+1&&(vm.NativeHostFlagsA5198&8)!=0){
+                    var a=Math.Min(fade.Alpha1FB8-fade.Step2028,0xFF);drawnAlpha=a;fadeAlphas.Add(a);
+                    // Independent oracle:source target1 opaque,then the 0047F960 white (FFFFFFFF) scratch source at alpha a.
+                    var frameDev=new int[4];var worst=-1;for(var b=0;b<openingPresentedPixels.Length;b++){var ideal=(fadeSource[b]*(255.0-a)+255.0*a)/255.0;var dv=(int)Math.Ceiling(Math.Abs(openingPresentedPixels[b]-ideal)-1e-9);if(dv>frameDev[b&3]){frameDev[b&3]=dv;if((b&3)==0)worst=b;}if(dv>fadeDeviation[b&3])fadeDeviation[b&3]=dv;}
+                    fadeDetail.Add(new{a,frameDev,worst,src=worst<0?null:fadeSource.Skip(worst&~3).Take(4).ToArray(),got=worst<0?null:openingPresentedPixels.Skip(worst&~3).Take(4).ToArray(),p0=openingPresentedPixels.Take(4).ToArray(),s0=fadeSource.Take(4).ToArray()});
+                   }
+                   fadeFrames.Add(new{n,drawnAlpha,stop=step.StopReason.ToString(),step.StopOpcode,step.StopByteOffset,step.StopLabel,alpha=fade.Alpha1FB8,frames=fade.FrameCount,lateness=fade.Timer.Lateness,presented=Convert.ToHexString(SHA256.HashData(openingPresentedPixels))});
+                   if(step.StopReason is not (Sys4VmStopReason.Waiting or Sys4VmStopReason.StepLimit))throw new InvalidOperationException("fade pass stop "+step.StopReason+":"+step.StopLabel);
+                   GatedFrame("GAMESTART fade manager frame");}
+                  var whiteSha=Convert.ToHexString(SHA256.HashData(Enumerable.Repeat((byte)0xFF,1024*576*4).ToArray()));
+                  gsCont.Add(new{phase="fade-complete",flags=vm.NativeHostFlagsA5198,presented=Convert.ToHexString(SHA256.HashData(openingPresentedPixels)),whiteSha,target20After=sources.TryReadMetrics(Sys4NativeTargetTransition.FadeTarget,out var aw,out var ah)?new[]{aw,ah}:null});
+                  string? lastStop=null;for(var n=0;n<2000;n++){var s=GsPass("continuation");var stopKey=s.StopReason+":"+s.StopLabel+":"+s.ActiveScriptName+":"+s.StopByteOffset.ToString("X");if(stopKey!=lastStop){gsCont.Add(new{n,stop=s.StopReason.ToString(),s.StopOpcode,s.StopByteOffset,s.StopLabel,s.ActiveScriptName,s.ExternalScriptDepth,s.FrameExecutedInstructionCount});lastStop=stopKey;}}
+                 }
+                }catch(Exception e){gsError=e.GetType().Name+":"+e.Message;}
+                vm.BeforeInstruction-=traceGs;
+                titleShortSleeps=false;captureOpeningFrames=false;
+                // Honest frontier:the authored hover routine word0x187D (reached from the mouse callback after 0x12E selects item0) opens ADV text block1 with
+                // native 0x71 (0041C620) inside the nested GAMESTART call-script (57FA0 slot2) and writes that record's 5800C;0x75(22)/0x76/0x77 rebuild the
+                // prepared bold size22 font,0x8F calls 0x1E0A (0x77/0x78/0x1A4),then call-script GSMES (slot3) reaches native text output 0x6E,whose canonical
+                // glyph/read-text owner is unrecovered,so the VM fails closed.
+                // GAMESTART locals captured at 0x71 (the GSMES child context owns its own locals).
+                var h71=hoverAt71??new[]{-2,-2,-2,-2,-2};var hoverLocals=new{l3F5=h71[0],l3ED=h71[1],l3EE=h71[2],l3F4=h71[3],l3F3=h71[4]};
+                var gsTail=gsTrace.Select(t=>t[0].ToString("X")+":"+t[1].ToString("X")).ToArray();
+                var context5800C=Enumerable.Range(0,8).Select(vm.NativeContextBlockWord5800C).ToArray();
+                var gsFont=new{startupFont!.CurrentNode,startupFont.RebuildGeneration,startupFont.Current.Size,startupFont.Current.Weight,startupFont.Current.Aspect,faceSjisHex=Convert.ToHexString(Sys4TextEncoding.ShiftJis.GetBytes(startupFont.Current.Face)),vm.TextState.FontSize,vm.TextState.FontWeight,vm.TextState.NativeField313D0,vm.TextState.NativeField55C};
+                var gsBlock=new{owner.BlockResetCount,owner.LastBlockWordOffset,owner.FreshBlockOwnership,vm.TextState.NativeField7207C};
+                var gsReset71=vm.ExternalScriptResolver!(17738).Script.Instructions.Single(x=>x.ByteOffset==0x6244);
+                File.WriteAllText(Path.Combine(output,"native-gamestart502-hover.json"),JsonSerializer.Serialize(new{status="DEV",gsError,gsLastDepth,hoverLocals,reset71,callbackAt71,context5800C,gsFont,gsFontBefore,gsBlock,reset71WordOffset=gsReset71.WordOffset,gsX,gsY,gsHit,hoverOk,pressOk,releaseOk,gsSelection,fadeMode=fade.Mode1FBC,diagnostics=startupSound.Diagnostics.ToArray(),reports=transitionReports.ToArray(),rngUnchanged=vm.RandomState==rng,gsTrace=gsTail}));
+                if(advText!=null){
+                 var slot1=owner.Require(1);
+                 var adv=new{advText.ShowCount,advText.LineEndCount,advText.RevealedRecords,advText.SameNodeRebuilds,advText.PreparedPacketCount,advText.MessageSpeed14E98,configSpeed=advText.Config.MessageSpeed,configWrites=advText.Config.MessageSpeedWriteCount,advText.Config.AutoLineFeed,
+                  history=owner.TextHistoryCount,vm.TextState.NativeField564};
+                 var tail=gsTail.Skip(Math.Max(0,gsTail.Length-200)).ToArray();
+                 File.WriteAllText(Path.Combine(output,"native-gamestart503-text.json"),JsonSerializer.Serialize(new{status="DEV",gsError,gsLastDepth,adv,advAt6F,advPrepared,hoverOk,pressOk,releaseOk,gsSelection,fadeAlphas,fadeDeviation,gsCont,fadeSourceSha,target20During,fadeMode=fade.Mode1FBC,diagnostics=startupSound.Diagnostics.ToArray(),reports=transitionReports.ToArray(),rngUnchanged=vm.RandomState==rng,gsTrace=tail}));
+                 // Independent geometry oracle for 45B710 at the reached MS Gothic size22 node:half-width cell 22/2=11,line bottom=size+56C;
+                 // the 0x71 reset record supplies the pen origin (L.1C,L.20);41 single-byte characters,one 450AC0 SetDraw per character.
+                 var a6=JsonDocument.Parse(JsonSerializer.Serialize(advAt6F)).RootElement;var ox=a6.GetProperty("l1C").GetInt32();var oy=a6.GetProperty("l20").GetInt32();
+                 var gl=a6.GetProperty("glyphs").EnumerateArray().Select(g=>g.EnumerateArray().Select(v=>v.GetInt32()).ToArray()).ToArray();var bottom=oy+22+1;
+                 Check(gl.Length==42&&Enumerable.Range(0,41).All(k=>gl[k].SequenceEqual(new[]{0,ox+11*k,oy,ox+11*(k+1),bottom}))&&gl[41].SequenceEqual(new[]{0,ox+451,oy,0,0}),"GSMES 0x6E 45B710 glyph vector equals the independent half-width pen/bottom oracle");
+                 var rl=a6.GetProperty("retained")[0];
+                 Check(a6.GetProperty("retained").GetArrayLength()==1&&rl.GetProperty("Left").GetInt32()==ox&&rl.GetProperty("Top").GetInt32()==oy&&rl.GetProperty("Right").GetInt32()==ox+451&&rl.GetProperty("Bottom").GetInt32()==bottom&&rl.GetProperty("textLength").GetInt32()==41&&rl.GetProperty("Flags").GetUInt32()==0x80000000u,"454E90 retains one line rect (start,vec[n-2].x2/y2) with 5939C flags");
+                 Check(a6.GetProperty("RevealedRecords").GetInt32()==41&&a6.GetProperty("SameNodeRebuilds").GetInt32()==41&&a6.GetProperty("l84").GetInt32()==41&&gsSizedNodes.Contains(a6.GetProperty("font").GetInt32())&&a6.GetProperty("size").GetInt32()==22&&a6.GetProperty("effect").GetInt32()==3&&a6.GetProperty("PrimaryColorBgr").GetUInt32()==0xFFFFFFu&&a6.GetProperty("SecondaryColorBgr").GetUInt32()==0x545454u&&a6.GetProperty("LayoutFirst").GetInt32()==1&&a6.GetProperty("LayoutSecond").GetInt32()==1,"immediate 45C1F0 reveals all41 records with per-glyph 52320 self rebuilds on the prepared bold size22 node,authored white/545454 edge radius1");
+                 Check(adv.ShowCount==1&&adv.LineEndCount==1&&adv.history==0&&adv.MessageSpeed14E98==5&&adv.configSpeed==5&&adv.configWrites==2&&adv.NativeField564==6,"0x7F/0x1B5(0)/0x6E/0x6F/0x1B5(local0):speed restored to first-run5,two config writes,no history at negative 5939C");
+                 Check(hoverOk&&pressOk&&releaseOk,"Sys4InputSnapshot hover/press/release of authored item0 (Start)");
+                 Check(fadeAlphas.Count==79&&fadeDeviation.Take(3).All(v=>v<=1)&&fadeDeviation[3]==0&&target20During!=null&&target20During.SequenceEqual(new[]{1024,576}),"authentic 0x24(1,80) mode3 white fade:79 frames within 8-bit quantization of the independent target1-to-white blend");
+                 var gsOrder=gsTail.ToList();int At(string k)=>gsOrder.IndexOf(k);
+                 Check(At("898:6E")>0&&At("8AC:6F")>At("898:6E")&&At("1014:1B5")>At("8AC:6F")&&At("67AC:24")>At("1014:1B5")&&At("6864:1F9")>At("67AC:24")&&At("69A8:3")>At("6864:1F9")&&At("6AE0:1F8")>At("69A8:3")&&At("6BB8:2")>At("6AE0:1F8")&&gsOrder[^1]=="125C:75","authored order GSMES text,0x24 fade,image17839,UNITECH,target1 capture,GAMESTART exit,SYSTEM4 0x75");
+                 Check(gsError=="InvalidOperationException:GAMESTART stop InvalidOperand@SYSTEM4.BIN:125C:Native selected font rebuild remains unprepared","honest frontier:SYSTEM4 ADV-loop 0x75(22)@0x125C font rebuild unprepared");
+                 Check(fade.Mode1FBC==3&&startupSound.Diagnostics.Count==0&&transitionReports.Count==0&&vm.RandomState==rng,"no Sound diagnostics or transition reports;RNG unchanged");
+                 File.WriteAllText(Path.Combine(output,"native-gamestart503-text.json"),JsonSerializer.Serialize(new{status="PASS_SCOPED_GAMESTART_START_TO_SYSTEM4_ADV_FONT_FRONTIER",gsError,gsLastDepth,adv,advAt6F,advPrepared,hoverOk,pressOk,releaseOk,gsSelection,fadeAlphas,fadeDeviation,gsCont,fadeSourceSha,target20During,fadeMode=fade.Mode1FBC,diagnostics=startupSound.Diagnostics.ToArray(),reports=transitionReports.ToArray(),rngUnchanged=vm.RandomState==rng,gsTrace=tail}));
+                 // Post-acceptance synthetic transcription checks on the same VM/text/layout/font owners (authentic evidence already written above).
+                 var synChecks=0;void Syn(bool ok,string why){synChecks++;Check(ok,"ADV text synthetic:"+why);}
+                 Sys4Script One(uint op,params Sys4Argument[] args)=>new(script.Header,new[]{new Sys4Instruction(60,op,"adv-text-fixture",args)},64+8*args.Length);
+                 Sys4VmTrace Run1(Sys4Script fixture){vm.StartRootScript(fixture,"ADV_TEXT_FIXTURE.BIN");return vm.StepFrame(1);}
+                 var speedBefore=advText.MessageSpeed14E98;var writesBefore=advText.Config.MessageSpeedWriteCount;
+                 var t7f=Run1(One(0x7f,new Sys4Argument(3,0x7FFF0)));Syn(t7f.FrameExecutedInstructionCount==1&&vm.EntryControlState.Progress==3&&vm.TryGetGlobalInteger(0x7FFF0,out var rs)&&rs==speedBefore,"0x7F 00427E80 writes 14E98 to operand1,progress3");
+                 var t1b5=Run1(One(0x1b5,new Sys4Argument(0,7)));Syn(t1b5.FrameExecutedInstructionCount==1&&vm.EntryControlState.Progress==3&&advText.MessageSpeed14E98==7&&advText.Config.MessageSpeed==7&&advText.Config.MessageSpeedWriteCount==writesBefore+1,"0x1B5 0041D620 sets 14E98 and message_MessageSpeed");
+                 var f9cBefore=gsOrder.Contains("66B0:8B");
+                 var t8b=Run1(One(0x8b,new Sys4Argument(0,13)));Syn(t8b.FrameExecutedInstructionCount==1&&vm.EntryControlState.Progress==3&&advText.Field14E9C==13&&vm.TextState.NativeField564==6,"0x8B 0041D390 writes 14E9C only (564 stays 58C10's 6)");
+                 var l1=owner.Require(1);var count0=l1.GlyphCount;var shows0=advText.ShowCount;var revealed0=advText.RevealedRecords;
+                 var timed=Run1(One(0x6e,new Sys4Argument(0,1),new Sys4Argument(0,5)));Syn(timed.StopReason!=Sys4VmStopReason.StepLimit&&l1.GlyphCount==count0&&advText.ShowCount==shows0,"timed 14E98!=0 show-text (45B710/44C8C0) fails closed without mutation");
+                 Syn(Run1(One(0x6e,new Sys4Argument(0,1))).StopReason==Sys4VmStopReason.InvalidOperand&&l1.GlyphCount==count0,"malformed show-text operand count rejects");
+                 Run1(One(0x1b5,new Sys4Argument(0,0)));Syn(advText.MessageSpeed14E98==0,"immediate path selected by 0x1B5(0)");
+                 var font0=startupFont.CurrentNode;var nodeOk=startupFont.IsCurrentNode(font0)&&gsSizedNodes.Contains(font0)&&vm.TextState.NativeField313D0==1&&vm.TextState.NativeField55C is >=1 and <=3;
+                 string? drawErr=null;var pen0=l1.Glyph(l1.GlyphCount-1).ToArray();var l84=l1.Word(0x84);
+                 try{advText.ShowImmediate(1,"Begin",0x80000000u);}catch(NotSupportedException e){drawErr=e.Message;}
+                 if(nodeOk){
+                  var adv11=11;var lb=vm.TextState.FontSize+(vm.TextState.NativeField55C!=0?vm.TextState.LayoutSecond:0);
+                  Syn(drawErr==null&&l1.GlyphCount==count0+5&&advText.ShowCount==shows0+1&&advText.RevealedRecords==revealed0+5,"prepared immediate draw appends one record per character and reveals each:"+drawErr+" count"+(l1.GlyphCount-count0)+" revealed"+(advText.RevealedRecords-revealed0)+" shows"+(advText.ShowCount-shows0));
+                  Syn(Enumerable.Range(0,5).All(k=>l1.Glyph(count0-1+k).SequenceEqual(new[]{0,pen0[1]+adv11*k,pen0[2],pen0[1]+adv11*(k+1),pen0[2]+lb})),"appended pen records follow the independent half-width/line-bottom oracle");
+                  var y0=l1.Glyph(l1.GlyphCount-1)[2];advText.EndLine(1,0x80000000u);var pe=l1.Glyph(l1.GlyphCount-1);
+                  Syn(pe[1]==unchecked((int)l1.Word(0x1c))&&pe[2]==y0+vm.TextState.FontSize+6&&advText.LineEndCount==2,"45B0A0 returns pen to L.1C and advances size+564");
+                 }else Syn(drawErr=="Native ADV text requires current prepared aspect1 font node."&&!startupFont.EpochCurrent&&l1.GlyphCount==count0&&advText.ShowCount==shows0&&advText.RevealedRecords==revealed0,"stale font epoch after the SYSTEM4 0x75 frontier fails closed without mutation");
+                 var count1=l1.GlyphCount;var shows1=advText.ShowCount;
+                 foreach(var (label,text) in new[]{("unprepared glyph","~~~"),("double-byte","あ"),("auto line-feed wrap",new string('e',80))}){
+                  var refused=false;try{advText.ShowImmediate(1,text,0x80000000u);}catch(NotSupportedException){refused=true;}
+                  Syn(refused&&l1.GlyphCount==count1&&advText.ShowCount==shows1,label+" text fails closed before any mutation (stale-epoch gate precedes the preflight here)");
+                 }
+                 var emptyBefore=advText.RevealedRecords;advText.ShowImmediate(1,"",0x80000000u);Syn(l1.GlyphCount==count1&&advText.RevealedRecords==emptyBefore,"empty text:45B710 returns0 and reveal adds nothing");
+                 var lateRejected=false;try{advText.PrepareText(gsSizedNodes[0],"Z");}catch(InvalidOperationException){lateRejected=true;}Syn(lateRejected,"sealed owner rejects gameplay-time glyph preparation");
+                 var dupRejected=false;try{vm.AttachNativeAdvText(advText);}catch(InvalidOperationException){dupRejected=true;}Syn(dupRejected,"second ADV text owner attachment rejected");
+                 Syn(vm.RandomState==rng,"synthetic checks leave RNG unchanged");
+                 File.WriteAllText(Path.Combine(output,"native-adv-text503-synthetic.json"),JsonSerializer.Serialize(new{status="PASS",checks=synChecks,nodeOk,drawErr,authentic8BAt66B0=f9cBefore,scope="Post-acceptance single-instruction fixtures on the same VM/text/layout/font owners:0x7F/0x1B5/0x8B semantics,timed/malformed rejection,stale-font-epoch fail-closed draw (unprepared/DBCS/wrap inputs refused before mutation;the preflight branches themselves are not isolated here),empty text,sealing;no native pixel parity claim"}));
+                 return;
+                }
+                var hoverPath=new[]{"6244:71","6630:75","663C:76","6648:77","6654:5B","6670:A0","66F0:51","670C:8F","7864:55","7878:55","788C:55","78A0:5A","78BC:5F","78D8:56","78F4:A0","79EC:51","7A08:5A","7A24:A0","7A7C:77","7A88:78","7A94:1A4","7AA8:5","6718:3","3C:7F","48:1B5","54:5A","70:A0","898:6E"};
+                var at71=Array.IndexOf(gsTail,"6244:71");
+                Check(gsError=="InvalidOperationException:GAMESTART stop UnsupportedOpcode@GSMES.BIN:898:show-text"&&gsLastDepth==3,"GAMESTART hover reaches GSMES native text output 0x6E@0x898 at external depth3 and fails closed");
+                Check(at71>0&&gsTail[at71-1]=="6230:1F7"&&gsTail[^(hoverPath.Length-1)..].SequenceEqual(hoverPath.Skip(1)),"authored hover path 0x1F7,0x71,0x75/76/77,306C branch,0x8F->0x1E0A (0x77/0x78/0x1A4),call-script GSMES,0x7F/0x1B5 to 0x6E");
+                Check(hoverLocals.l3F5==0&&hoverLocals.l3ED==gsX&&hoverLocals.l3EE==gsY&&hoverLocals.l3F4==0,"0x12E hover hit-test selects authored item0 (Start) at the injected point");
+                Check(reset71!=null&&!callbackAt71&&context5800C[0]==136&&context5800C[2]==unchecked((int)gsReset71.WordOffset)&&context5800C[1]==-1&&context5800C.Skip(3).All(w=>w==-1),"nested 0x71 writes only the active slot2 record 5800C (root keeps its own;cleared slots stay -1)");
+                Check(gsBlock.BlockResetCount==10&&gsBlock.LastBlockWordOffset==context5800C[2]&&gsBlock.FreshBlockOwnership&&gsBlock.NativeField7207C==0,"one additional pristine block reset;read-text latch stays clear");
+                Check(gsFont.Size==22&&gsFont.Weight==700&&gsFont.Aspect==1&&gsFont.FontSize==22&&gsFont.FontWeight==700&&gsFont.RebuildGeneration-gsFontBefore.RebuildGeneration==5,"0x75/0x76/0x77/0x77/0x78 perform five prepared rebuilds on the bold size22 node");
+                Check(fade.Mode1FBC==4&&(vm.NativeHostFlagsA5198&8)==0,"0x24 not reached;transition owner retains the completed 0x25 state");
+                Check(startupSound.Diagnostics.Count==0&&startupSound.Protocol.Query(11)==1&&vm.RandomState==rng,"no Sound diagnostics;BGM ch11 playing;RNG unchanged");
+                File.WriteAllText(Path.Combine(output,"native-gamestart502-hover.json"),JsonSerializer.Serialize(new{status="PASS_SCOPED_GAMESTART_HOVER_TO_GSMES_0x6E_FRONTIER",gsError,gsLastDepth,hoverLocals,reset71,callbackAt71,context5800C,gsFont,gsFontBefore,gsBlock,reset71WordOffset=gsReset71.WordOffset,gsX,gsY,gsHit,hoverOk,pressOk,releaseOk,gsSelection,fadeMode=fade.Mode1FBC,diagnostics=startupSound.Diagnostics.ToArray(),reports=transitionReports.ToArray(),rngUnchanged=vm.RandomState==rng,gsTrace=gsTail}));
                 return;
                }
                var frontierInstruction=titleScript.Instructions.Single(i=>i.ByteOffset==8380);

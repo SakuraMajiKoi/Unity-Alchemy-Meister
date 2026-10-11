@@ -13,6 +13,7 @@ internal sealed class Sys4PreparedNativeFontLayout:ISys4PreparedNativeFontLayout
     internal int ReadIntReferenceBox()=>BitConverter.ToInt32(packet,316);
     internal int ReferenceAscent=>BitConverter.ToInt32(packet,264);
     internal short ReferenceAdvance=>BitConverter.ToInt16(packet,332);
+    internal short ReferenceCellIncY=>BitConverter.ToInt16(packet,334); //engine313EA.
     internal byte[] CopyRecord(int index)
     {
         if((uint)index>=4)throw new ArgumentOutOfRangeException(nameof(index));
