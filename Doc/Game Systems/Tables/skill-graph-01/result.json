@@ -1,0 +1,558 @@
+{
+  "status": "PASS",
+  "scope": "four effective SKINIT numeric group/priority/link banks, sparse records and16 append subset/permutation profiles; no strings/defaults/native startup/loadout/closure reachability",
+  "script_sha256": "9ea608b38a7d64e92595a111b760fc466bbc205e361de217b1feccb0e6b06fce",
+  "sources": {
+    "SKINIT": {
+      "effective_sha256": "6eaba497f5f9a29967a12c422729d9204fe14de27f394b2ce8ce21280f956989",
+      "probe": "logical_id=SKINIT.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\patch\\SKINIT.BIN\nlength=124940\nsha256=6EABA497F5F9A29967A12C422729D9204FE14DE27F394B2CE8CE21280F956989\nheader=53595334343333200100000001000000010000000100000001000000010000001C00000000000000F479000000000000F479000000000000F479000092010000\ndimensions=unsupported\n",
+      "strings_skipped": 751,
+      "numeric_end_word": "0x6d3a",
+      "selected_writes": 466
+    },
+    "SKINIT1": {
+      "effective_sha256": "0fd4d105b19265e18ac4e119804ce7dfe06739be588f12d70179f9cd682b8352",
+      "probe": "logical_id=$1$SKINIT.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\$1$SKINIT.BIN\nlength=5148\nsha256=0FD4D105B19265E18AC4E119804CE7DFE06739BE588F12D70179F9CD682B8352\nheader=53595334343333200100000001000000010000000100000001000000010000001C00000000000000F804000000000000F804000000000000F804000092010000\ndimensions=unsupported\n",
+      "strings_skipped": 28,
+      "numeric_end_word": "0x478",
+      "selected_writes": 29
+    },
+    "SKINIT2": {
+      "effective_sha256": "0151b628a30f7823dbf11971a34b201be881eaaf31dc8dc64f5a9b0a5564f592",
+      "probe": "logical_id=$2$SKINIT.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\$2$SKINIT.BIN\nlength=992\nsha256=0151B628A30F7823DBF11971A34B201BE881EAAF31DC8DC64F5A9B0A5564F592\nheader=53595334343333200100000001000000010000000100000001000000010000001C00000000000000E900000000000000E900000000000000E900000092010000\ndimensions=unsupported\n",
+      "strings_skipped": 6,
+      "numeric_end_word": "0xcd",
+      "selected_writes": 8
+    },
+    "SKINIT3": {
+      "effective_sha256": "bbd37f5666ec42e658ccfd458e8d615a2420b77990781fd275f0ae9b21e2313d",
+      "probe": "logical_id=$3$SKINIT.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\$3$SKINIT.BIN\nlength=19416\nsha256=BBD37F5666EC42E658CCFD458E8D615A2420B77990781FD275F0AE9B21E2313D\nheader=53595334343333200100000001000000010000000100000001000000010000001C00000000000000E712000000000000E712000000000000E712000092010000\ndimensions=unsupported\n",
+      "strings_skipped": 118,
+      "numeric_end_word": "0x10cd",
+      "selected_writes": 166
+    }
+  },
+  "cases": 12,
+  "profiles": [
+    {
+      "order": [],
+      "assigned_cells": 466,
+      "different_overwrites": []
+    },
+    {
+      "order": [
+        1
+      ],
+      "assigned_cells": 495,
+      "different_overwrites": []
+    },
+    {
+      "order": [
+        2
+      ],
+      "assigned_cells": 474,
+      "different_overwrites": []
+    },
+    {
+      "order": [
+        3
+      ],
+      "assigned_cells": 632,
+      "different_overwrites": []
+    },
+    {
+      "order": [
+        1,
+        2
+      ],
+      "assigned_cells": 503,
+      "different_overwrites": []
+    },
+    {
+      "order": [
+        2,
+        1
+      ],
+      "assigned_cells": 503,
+      "different_overwrites": []
+    },
+    {
+      "order": [
+        1,
+        3
+      ],
+      "assigned_cells": 661,
+      "different_overwrites": []
+    },
+    {
+      "order": [
+        3,
+        1
+      ],
+      "assigned_cells": 661,
+      "different_overwrites": []
+    },
+    {
+      "order": [
+        2,
+        3
+      ],
+      "assigned_cells": 640,
+      "different_overwrites": []
+    },
+    {
+      "order": [
+        3,
+        2
+      ],
+      "assigned_cells": 640,
+      "different_overwrites": []
+    },
+    {
+      "order": [
+        1,
+        2,
+        3
+      ],
+      "assigned_cells": 669,
+      "different_overwrites": []
+    },
+    {
+      "order": [
+        1,
+        3,
+        2
+      ],
+      "assigned_cells": 669,
+      "different_overwrites": []
+    },
+    {
+      "order": [
+        2,
+        1,
+        3
+      ],
+      "assigned_cells": 669,
+      "different_overwrites": []
+    },
+    {
+      "order": [
+        2,
+        3,
+        1
+      ],
+      "assigned_cells": 669,
+      "different_overwrites": []
+    },
+    {
+      "order": [
+        3,
+        1,
+        2
+      ],
+      "assigned_cells": 669,
+      "different_overwrites": []
+    },
+    {
+      "order": [
+        3,
+        2,
+        1
+      ],
+      "assigned_cells": 669,
+      "different_overwrites": []
+    }
+  ],
+  "native": {
+    "exe_sha256": "977923a70f4170a5bb5847cef2a1f05ef1e79b45699c1204af29243be6ee84f4",
+    "capstone_version": "5.0.7",
+    "dispatch_sha256": "8e5436946900b21e6562091f2fe8434d23a3f6af4d965ec216205d0031c8e68a",
+    "handlers": {
+      "0x50": {
+        "va": "0x427280",
+        "byte_length": 63,
+        "range_scope": "entry through first linear RET; not entire branch closure",
+        "sha256": "e6e2eaeff31d347560a44e00ab587702964fe3acb611ebcf54b130f2f6140bfb",
+        "verified_arithmetic": "add 32-bit"
+      },
+      "0x51": {
+        "va": "0x4272c0",
+        "byte_length": 63,
+        "range_scope": "entry through first linear RET; not entire branch closure",
+        "sha256": "5947687f40a41673c916c7e3f98ca34411bb846a0cda9b5aeed2b8a57c28065a",
+        "verified_arithmetic": "sub 32-bit"
+      },
+      "0x52": {
+        "va": "0x427300",
+        "byte_length": 64,
+        "range_scope": "entry through first linear RET; not entire branch closure",
+        "sha256": "f5f861d9426a8372676143459afe63b04c1a895569981abe14019bc1e697e129",
+        "verified_arithmetic": "imul 32-bit"
+      },
+      "0x53": {
+        "va": "0x427340",
+        "byte_length": 64,
+        "range_scope": "entry through first linear RET; not entire branch closure",
+        "sha256": "538a88d694beffc18a102f2a670a67af584e22651d342ea56d5a88c9c84b67c3",
+        "verified_operation": "signed quotient"
+      },
+      "0x54": {
+        "va": "0x427380",
+        "byte_length": 64,
+        "range_scope": "entry through first linear RET; not entire branch closure",
+        "sha256": "17ff4d15cb4e6cd3441c1977c35b463e849b169933a05984cd75488be0c94f7b",
+        "verified_operation": "signed remainder"
+      },
+      "0x55": {
+        "va": "0x4273c0",
+        "byte_length": 48,
+        "range_scope": "entry through first linear RET; not entire branch closure",
+        "sha256": "b95a91b7b7ec5915a1545cab463bd9da7e1df87c54194877d750bb86398d961a"
+      },
+      "0x56": {
+        "va": "0x4273f0",
+        "byte_length": 63,
+        "range_scope": "entry through first linear RET; not entire branch closure",
+        "sha256": "77e235e15dc8b0717d61ac2ad1f8194a08eb5722bc6f32dc36bfa008e54180de",
+        "verified_arithmetic": "and 32-bit"
+      },
+      "0x57": {
+        "va": "0x427430",
+        "byte_length": 63,
+        "range_scope": "entry through first linear RET; not entire branch closure",
+        "sha256": "47a870a8b0c9a709c7f418a0a63700b33b0f35c0ebcebe56249f8568872133ee",
+        "verified_operation": "32-bit OR"
+      },
+      "0x5a": {
+        "va": "0x427510",
+        "byte_length": 68,
+        "range_scope": "entry through first linear RET; not entire branch closure",
+        "sha256": "6a8f676bfd9949aabd19fec24918991ad4513a5407090390d89b3786301dbf2b",
+        "verified_predicate": "sete"
+      },
+      "0x5c": {
+        "va": "0x4275b0",
+        "byte_length": 68,
+        "range_scope": "entry through first linear RET; not entire branch closure",
+        "sha256": "bd326ce4a26fb6a2f31a4d3b5e0c535618a8d06b82c1d361245c07b7ba4840f3",
+        "verified_predicate": "setl"
+      },
+      "0x5d": {
+        "va": "0x427600",
+        "byte_length": 68,
+        "range_scope": "entry through first linear RET; not entire branch closure",
+        "sha256": "05dbc0935ecb56f04eedc562629d9eafd638436f1dcb577c6272b299e73ade29",
+        "verified_predicate": "setle"
+      },
+      "0x5e": {
+        "va": "0x427650",
+        "byte_length": 68,
+        "range_scope": "entry through first linear RET; not entire branch closure",
+        "sha256": "ab532bf22e4a5aac77ef072173528fe4e441ff02141a32c188beec2f14655486",
+        "verified_predicate": "setg"
+      },
+      "0x5f": {
+        "va": "0x4276a0",
+        "byte_length": 68,
+        "range_scope": "entry through first linear RET; not entire branch closure",
+        "sha256": "58c9e847dfc20b94a2bee2c2b89f3c2cca401243caa8066b6138f121103a47f9",
+        "verified_predicate": "setge"
+      },
+      "0x61": {
+        "va": "0x4277a0",
+        "byte_length": 69,
+        "range_scope": "entry through first linear RET; not entire branch closure",
+        "sha256": "924ebac332760f89c7cf9dd29fe06815bec772445752a2a3cca8b71a7ea03075"
+      },
+      "0x8c": {
+        "va": "0x41db20",
+        "byte_length": 119,
+        "range_scope": "entry through first linear RET; not entire branch closure",
+        "sha256": "afc72bc25946bc67d657ee957e788b4b31cf111eedef2924cbf07c37705911c4"
+      },
+      "0xa0": {
+        "va": "0x41e100",
+        "byte_length": 148,
+        "range_scope": "entry through first linear RET; not entire branch closure",
+        "sha256": "c1eb8907d7e3908696eec143cc0f8f39262b752079dd1cc41f0708628c6f8eef"
+      },
+      "0x12c": {
+        "va": "0x429c80",
+        "byte_length": 106,
+        "range_scope": "entry through first linear RET; not entire branch closure",
+        "sha256": "9b718a59967271ad99b8b4d8bbfff1548e65932a5f5d19da8b2dc5a53d053c0f",
+        "verified_evaluation_order": [
+          4,
+          3,
+          5,
+          2,
+          1
+        ]
+      },
+      "0x135": {
+        "va": "0x42a560",
+        "byte_length": 77,
+        "range_scope": "entry through first linear RET; not entire branch closure",
+        "sha256": "3e8b73b1f4d47797ce0eacf771842a677e4ffae7f441ba27d5effebf5e1d8c73",
+        "verified_operation": "unsigned bit selector <=31 guard; OR shifted 1; invalid branch not executed"
+      }
+    }
+  },
+  "native_fresh_local_evidence": {
+    "sites": {
+      "0x40ede6": [
+        "xor",
+        "ecx, ecx"
+      ],
+      "0x40edf8": [
+        "mov",
+        "edx, dword ptr [eax + 0x57fbc]"
+      ],
+      "0x40edfe": [
+        "inc",
+        "edx"
+      ],
+      "0x40ee10": [
+        "mov",
+        "eax, dword ptr [eax + 0x57fd4]"
+      ],
+      "0x40ee16": [
+        "mov",
+        "edx, dword ptr [esi + 0x593b0]"
+      ],
+      "0x40ee1c": [
+        "mov",
+        "dword ptr [eax + ecx*4], edx"
+      ],
+      "0x40ee1f": [
+        "inc",
+        "ecx"
+      ],
+      "0x40ee39": [
+        "jl",
+        "0x40ee10"
+      ],
+      "0x4052e5": [
+        "mov",
+        "eax, 0"
+      ],
+      "0x4052ed": [
+        "xor",
+        "eax, ebx"
+      ],
+      "0x4052ef": [
+        "rol",
+        "eax, 0x15"
+      ],
+      "0x414195": [
+        "call",
+        "0x4052e0"
+      ],
+      "0x41419a": [
+        "mov",
+        "dword ptr [esi + 0x593b0], eax"
+      ]
+    },
+    "references": {
+      "Tools/Artifacts/OpcodeBatch/native-call-script/opcode-003.txt": "2471c8ad2fe983fa9110ac44c5cf738d8c6dd432851d2fb235957993ca5f60ed",
+      "Tools/Artifacts/OpcodeBatch/native-call-script/helper-0040e6b0.txt": "3c5208bd07a7ee9242536d0cd6213ada0bfa3168cfad074cbd05ceedcfd9bdc1",
+      "OpenMaidEngine/OpenMaidEngine-develop/engine/Age.Engine/Vm/VirtualMachine.ScriptLifecycle.cs": "1c81f9481d21cd5014c80e7ea54a1552ea3d44d3585dd8b848d52992ed1e3e35",
+      "OpenMaidEngine/OpenMaidEngine-develop/engine/Age.Engine/Vm/ExecFrame.cs": "5bb8e7c9f85c656c87aef3f503b651bd530fffc31581a9fdba79da83678c2ab4"
+    },
+    "scope": "fresh PE loader zero-value fill and encoded-zero constructor; OpenMaid fresh-frame comparison is corroboration only"
+  },
+  "artifacts": {
+    "all_append_conditional.json": "5cf05db021109d3e77c0f4270db6587bbeebfbb66087162fa56b8d8b50b44b2a",
+    "base.json": "16f34be6c805ec51f9000c8f9578864fe4d0fe3caa80ccdea679d87afc61ef26",
+    "write-history.json": "4b1640ceb75bed6d7fa215d199829a6288c0cd4f180c8037175c572269dcdf01"
+  },
+  "summary": {
+    "base": {
+      "stats": [
+        {
+          "field": "group",
+          "assigned_cells": 73,
+          "value_counts": {
+            "33": 2,
+            "38": 2,
+            "59": 3,
+            "62": 3,
+            "65": 3,
+            "68": 3,
+            "71": 3,
+            "74": 3,
+            "77": 3,
+            "80": 3,
+            "83": 3,
+            "86": 3,
+            "89": 3,
+            "92": 3,
+            "95": 3,
+            "98": 3,
+            "101": 3,
+            "107": 3,
+            "110": 3,
+            "113": 3,
+            "116": 3,
+            "119": 3,
+            "126": 3,
+            "142": 3,
+            "147": 3
+          }
+        },
+        {
+          "field": "priority",
+          "assigned_cells": 374,
+          "value_counts": {
+            "3": 38,
+            "15": 22,
+            "2": 11,
+            "8": 39,
+            "20": 10,
+            "6": 34,
+            "10": 84,
+            "30": 8,
+            "5": 24,
+            "12": 9,
+            "9": 8,
+            "7": 13,
+            "14": 6,
+            "16": 5,
+            "25": 2,
+            "18": 1,
+            "4": 41,
+            "17": 2,
+            "26": 2,
+            "24": 4,
+            "1": 8,
+            "11": 2,
+            "13": 1
+          }
+        },
+        {
+          "field": "links",
+          "assigned_cells": 19,
+          "value_counts": {
+            "1": 3,
+            "2": 4,
+            "7": 2,
+            "3": 1,
+            "5": 1,
+            "8": 1,
+            "26": 2,
+            "4": 2,
+            "32": 2,
+            "36": 1
+          }
+        }
+      ],
+      "groups": 25,
+      "positive_links": 19,
+      "skill0": {
+        "id": 0,
+        "all_selected_fields_unassigned": true
+      },
+      "linked_target_ids_above_clear299": []
+    },
+    "all_append_conditional": {
+      "stats": [
+        {
+          "field": "group",
+          "assigned_cells": 73,
+          "value_counts": {
+            "33": 2,
+            "38": 2,
+            "59": 3,
+            "62": 3,
+            "65": 3,
+            "68": 3,
+            "71": 3,
+            "74": 3,
+            "77": 3,
+            "80": 3,
+            "83": 3,
+            "86": 3,
+            "89": 3,
+            "92": 3,
+            "95": 3,
+            "98": 3,
+            "101": 3,
+            "107": 3,
+            "110": 3,
+            "113": 3,
+            "116": 3,
+            "119": 3,
+            "126": 3,
+            "142": 3,
+            "147": 3
+          }
+        },
+        {
+          "field": "priority",
+          "assigned_cells": 450,
+          "value_counts": {
+            "3": 38,
+            "15": 28,
+            "2": 11,
+            "8": 43,
+            "20": 21,
+            "6": 34,
+            "10": 89,
+            "30": 36,
+            "5": 25,
+            "12": 12,
+            "9": 8,
+            "7": 14,
+            "14": 7,
+            "16": 8,
+            "25": 3,
+            "18": 1,
+            "4": 45,
+            "17": 3,
+            "26": 2,
+            "24": 10,
+            "1": 8,
+            "11": 2,
+            "13": 1,
+            "28": 1
+          }
+        },
+        {
+          "field": "links",
+          "assigned_cells": 146,
+          "value_counts": {
+            "1": 15,
+            "2": 8,
+            "7": 7,
+            "3": 9,
+            "5": 5,
+            "8": 5,
+            "26": 15,
+            "4": 5,
+            "32": 5,
+            "36": 4,
+            "24": 7,
+            "25": 7,
+            "34": 25,
+            "35": 8,
+            "46": 5,
+            "48": 3,
+            "42": 2,
+            "43": 2,
+            "44": 2,
+            "45": 2,
+            "47": 4,
+            "39": 1
+          }
+        }
+      ],
+      "groups": 25,
+      "positive_links": 146,
+      "skill0": {
+        "id": 0,
+        "all_selected_fields_unassigned": true
+      },
+      "linked_target_ids_above_clear299": []
+    }
+  }
+}

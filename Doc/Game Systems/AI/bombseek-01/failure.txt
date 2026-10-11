@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\AI\audit_bombseek.py", line 89, in main
+    try:run(out)
+        ~~~^^^^^
+  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\AI\audit_bombseek.py", line 81, in run
+    assert actual==want and queue==[] and [e for e in events if e[0] in ('queue-reset','enqueue','dequeue')]==qe,{'input':[shape,action,origin,actor,edge,cat,stage],'diff':[(hex(k),actual.get(k),want.get(k)) for k in set(actual)|set(want) if actual.get(k)!=want.get(k)]}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'input': [1, 100, (5, 5), (3, 3), 0, 0, 0], 'diff': [('0x5353f', 0, 2), ('0x53559', 0, 2), ('0x5355a', 0, 1), ('0x5355b', 0, 2), ('0x53573', 0, 2), ('0x53574', 0, 1), ('0x53576', 0, 1), ('0x53577', 0, 2), ('0x5358f', 0, 2), ('0x53590', 0, 1), ('0x53591', 0, 2), ('0x535ab', 0, 2)]}

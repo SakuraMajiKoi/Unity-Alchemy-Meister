@@ -18,6 +18,9 @@ internal sealed class Sys4PreparedType0QueueHost : ISys4NativeType0QueueHost,ISy
     private readonly Dictionary<int,Sys4PreparedTargetRaster.EffectToken> resourceTokens=new Dictionary<int,Sys4PreparedTargetRaster.EffectToken>();
     private readonly Dictionary<int,Sys4PreparedQueueFallback> fallback=new Dictionary<int,Sys4PreparedQueueFallback>();
     private readonly Dictionary<int,Sys4PreparedQueueFade> fade=new Dictionary<int,Sys4PreparedQueueFade>();
+    //Created (0047D980) destinations:one cold composite owner per prepared fresh occurrence key,resolved by the slot's current physical target.
+    private readonly Dictionary<ulong,(int Slot,Sys4PreparedQueueFallback Fallback,Sys4PreparedQueueFade? Fade)> created=new Dictionary<ulong,(int,Sys4PreparedQueueFallback,Sys4PreparedQueueFade?)>();
+    private readonly int alphaResource;
     private int selectedTarget;
     private readonly Sys4PreparedNativeRenderTargets? nativeTargets;
     public int SelectedTarget=>nativeTargets==null?selectedTarget:nativeTargets.SelectedSourceId??throw new InvalidOperationException("Canonical queue target was rebound outside its owner.");
@@ -45,7 +48,7 @@ internal sealed class Sys4PreparedType0QueueHost : ISys4NativeType0QueueHost,ISy
         ShaderLevelB614=level;fixedViewFirst=viewFirst;fixedViewCount=viewCount;ConfiguredViewState=configuredView;
         foreach(var binding in targetBindings){targets.Add(binding.Key,binding.Value);var token=raster.PreparedTarget(binding.Value);nativeTargets?.RequireCurrentPhysicalTarget(binding.Key,binding.Value,token);targetTokens.Add(binding.Key,token);}
         foreach(var binding in resourceBindings){resources.Add(binding.Key,binding.Value);resourceTokens.Add(binding.Key,raster.PreparedEffect(binding.Value));}
-        var alpha=initialization.AlphaResource!=0?initialization.AlphaResource:(level<2?200:201);
+        var alpha=initialization.AlphaResource!=0?initialization.AlphaResource:(level<2?200:201);alphaResource=alpha;
         foreach(var binding in targetBindings)
         {
             // Callbacks depend on destination lifetime, not command key. A
@@ -75,7 +78,11 @@ internal sealed class Sys4PreparedType0QueueHost : ISys4NativeType0QueueHost,ISy
         var key=targets[id];raster.RequireTarget(key,targetTokens[id]);raster.SelectTarget(key);selectedTarget=id;
     }
     public void ClearSelectedTarget()
-    {raster.RequireTarget(targets[SelectedTarget],targetTokens[SelectedTarget]);if(nativeTargets!=null)nativeTargets.ClearSelected();else raster.Clear(targets[SelectedTarget]);}
+    {
+        //Canonical owners clear the current selected slot,including created kind1/2 slots bound after construction (as SelectTarget).
+        if(nativeTargets!=null){var id=SelectedTarget;if(targets.TryGetValue(id,out var prepared))raster.RequireTarget(prepared,targetTokens[id]);nativeTargets.ClearSelected();return;}
+        raster.RequireTarget(targets[SelectedTarget],targetTokens[SelectedTarget]);raster.Clear(targets[SelectedTarget]);
+    }
     internal void ClearSelectedTargetAndDepth()
     {if(nativeTargets==null)throw new InvalidOperationException("Native20E requires canonical color/depth target owner.");nativeTargets.ClearSelected();}
     public int PhysicalBeginScene()=>raster.BeginScene();
@@ -88,7 +95,29 @@ internal sealed class Sys4PreparedType0QueueHost : ISys4NativeType0QueueHost,ISy
         if(!fallback.ContainsKey(id))throw new InvalidOperationException("Transition target was not prepared.");
         raster.RequireTarget(targets[id],targetTokens[id]);
     }
-    public void CompositeFallback(Sys4NativeSurfaceTransitionQueue.Command command,uint clock,bool pending)=>fallback[command.Surface10].Composite(command,clock,pending);
-    public void CompositeShader(Sys4NativeSurfaceTransitionQueue.Command command,uint clock,bool pending)=>fade[command.Surface10].Composite(command,clock,pending);
+    //Setup-only:a canonical created kind1/2 destination slot backed by the prepared occurrence key (004862B0/0x1F8 re-creation).
+    internal void PrepareCreatedDestination(int slot,ulong key)
+    {
+        if(nativeTargets==null||slot==36||slot==37||targets.ContainsKey(slot)||created.ContainsKey(key))
+            throw new InvalidOperationException("Created queue destination requires canonical owners and a fresh unbound key.");
+        created.Add(key,(slot,new Sys4PreparedQueueFallback(raster,slot,key,targets[36],targets[37]),
+            ShaderLevelB614>=1?new Sys4PreparedQueueFade(raster,slot,key,targets[36],targets[37],resources[alphaResource]):null));
+    }
+    private (int Slot,Sys4PreparedQueueFallback Fallback,Sys4PreparedQueueFade? Fade) Created(int slot)
+    {
+        if(nativeTargets==null||!nativeTargets.TryReadCurrentPhysicalKey(slot,out var key)||!created.TryGetValue(key,out var owner)||owner.Slot!=slot)
+            throw new NotSupportedException("Queued destination slot"+slot+" has no prepared composite for its current physical target.");
+        return owner;
+    }
+    public void CompositeFallback(Sys4NativeSurfaceTransitionQueue.Command command,uint clock,bool pending)
+    {
+        if(fallback.TryGetValue(command.Surface10,out var prepared)){prepared.Composite(command,clock,pending);return;}
+        Created(command.Surface10).Fallback.Composite(command,clock,pending);
+    }
+    public void CompositeShader(Sys4NativeSurfaceTransitionQueue.Command command,uint clock,bool pending)
+    {
+        if(fade.TryGetValue(command.Surface10,out var prepared)){prepared.Composite(command,clock,pending);return;}
+        (Created(command.Surface10).Fade??throw new NotSupportedException("Queued created destination has no prepared shader fade at this level.")).Composite(command,clock,pending);
+    }
 }
 }

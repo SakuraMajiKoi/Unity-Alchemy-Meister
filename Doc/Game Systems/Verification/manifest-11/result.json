@@ -1,0 +1,1784 @@
+{
+  "status": "PASS",
+  "scope": "retained primary proof/source identity and selected doc links; collector channel hashes; no new gameplay/native/runtime test",
+  "proofs": [
+    {
+      "source": "Opcodes/audit_check_bit.py",
+      "source_sha256": "e9b116aeaf4edbda8eb85cbe4443947a090edd4b72574faefa2605750bdd7fa7",
+      "result": "Opcodes/bit-01/result.json",
+      "result_sha256": "726564ec14b803ac3fa6778668f4699161bac3b3a2815df41a419cc5fdaad1d1",
+      "scope": "fresh static PE instruction checks and bit-normalization equation fixtures; no native execution",
+      "cases": [
+        {
+          "index": -2147483648,
+          "value": 0,
+          "result": null,
+          "events": [
+            "advance=7",
+            "read3",
+            "error-helper"
+          ]
+        },
+        {
+          "index": -2147483648,
+          "value": 1,
+          "result": null,
+          "events": [
+            "advance=7",
+            "read3",
+            "error-helper"
+          ]
+        },
+        {
+          "index": -2147483648,
+          "value": -1,
+          "result": null,
+          "events": [
+            "advance=7",
+            "read3",
+            "error-helper"
+          ]
+        },
+        {
+          "index": -2147483648,
+          "value": -2147483648,
+          "result": null,
+          "events": [
+            "advance=7",
+            "read3",
+            "error-helper"
+          ]
+        },
+        {
+          "index": -2147483648,
+          "value": 1073741824,
+          "result": null,
+          "events": [
+            "advance=7",
+            "read3",
+            "error-helper"
+          ]
+        },
+        {
+          "index": -1,
+          "value": 0,
+          "result": null,
+          "events": [
+            "advance=7",
+            "read3",
+            "error-helper"
+          ]
+        },
+        {
+          "index": -1,
+          "value": 1,
+          "result": null,
+          "events": [
+            "advance=7",
+            "read3",
+            "error-helper"
+          ]
+        },
+        {
+          "index": -1,
+          "value": -1,
+          "result": null,
+          "events": [
+            "advance=7",
+            "read3",
+            "error-helper"
+          ]
+        },
+        {
+          "index": -1,
+          "value": -2147483648,
+          "result": null,
+          "events": [
+            "advance=7",
+            "read3",
+            "error-helper"
+          ]
+        },
+        {
+          "index": -1,
+          "value": 1073741824,
+          "result": null,
+          "events": [
+            "advance=7",
+            "read3",
+            "error-helper"
+          ]
+        },
+        {
+          "index": 0,
+          "value": 0,
+          "result": 0,
+          "events": [
+            "advance=7",
+            "read3",
+            "read2",
+            "write1"
+          ]
+        },
+        {
+          "index": 0,
+          "value": 1,
+          "result": 1,
+          "events": [
+            "advance=7",
+            "read3",
+            "read2",
+            "write1"
+          ]
+        },
+        {
+          "index": 0,
+          "value": -1,
+          "result": 1,
+          "events": [
+            "advance=7",
+            "read3",
+            "read2",
+            "write1"
+          ]
+        },
+        {
+          "index": 0,
+          "value": -2147483648,
+          "result": 0,
+          "events": [
+            "advance=7",
+            "read3",
+            "read2",
+            "write1"
+          ]
+        },
+        {
+          "index": 0,
+          "value": 1073741824,
+          "result": 0,
+          "events": [
+            "advance=7",
+            "read3",
+            "read2",
+            "write1"
+          ]
+        },
+        {
+          "index": 1,
+          "value": 0,
+          "result": 0,
+          "events": [
+            "advance=7",
+            "read3",
+            "read2",
+            "write1"
+          ]
+        },
+        {
+          "index": 1,
+          "value": 1,
+          "result": 0,
+          "events": [
+            "advance=7",
+            "read3",
+            "read2",
+            "write1"
+          ]
+        },
+        {
+          "index": 1,
+          "value": -1,
+          "result": 1,
+          "events": [
+            "advance=7",
+            "read3",
+            "read2",
+            "write1"
+          ]
+        },
+        {
+          "index": 1,
+          "value": -2147483648,
+          "result": 0,
+          "events": [
+            "advance=7",
+            "read3",
+            "read2",
+            "write1"
+          ]
+        },
+        {
+          "index": 1,
+          "value": 1073741824,
+          "result": 0,
+          "events": [
+            "advance=7",
+            "read3",
+            "read2",
+            "write1"
+          ]
+        },
+        {
+          "index": 30,
+          "value": 0,
+          "result": 0,
+          "events": [
+            "advance=7",
+            "read3",
+            "read2",
+            "write1"
+          ]
+        },
+        {
+          "index": 30,
+          "value": 1,
+          "result": 0,
+          "events": [
+            "advance=7",
+            "read3",
+            "read2",
+            "write1"
+          ]
+        },
+        {
+          "index": 30,
+          "value": -1,
+          "result": 1,
+          "events": [
+            "advance=7",
+            "read3",
+            "read2",
+            "write1"
+          ]
+        },
+        {
+          "index": 30,
+          "value": -2147483648,
+          "result": 0,
+          "events": [
+            "advance=7",
+            "read3",
+            "read2",
+            "write1"
+          ]
+        },
+        {
+          "index": 30,
+          "value": 1073741824,
+          "result": 1,
+          "events": [
+            "advance=7",
+            "read3",
+            "read2",
+            "write1"
+          ]
+        },
+        {
+          "index": 31,
+          "value": 0,
+          "result": 0,
+          "events": [
+            "advance=7",
+            "read3",
+            "read2",
+            "write1"
+          ]
+        },
+        {
+          "index": 31,
+          "value": 1,
+          "result": 0,
+          "events": [
+            "advance=7",
+            "read3",
+            "read2",
+            "write1"
+          ]
+        },
+        {
+          "index": 31,
+          "value": -1,
+          "result": 1,
+          "events": [
+            "advance=7",
+            "read3",
+            "read2",
+            "write1"
+          ]
+        },
+        {
+          "index": 31,
+          "value": -2147483648,
+          "result": 1,
+          "events": [
+            "advance=7",
+            "read3",
+            "read2",
+            "write1"
+          ]
+        },
+        {
+          "index": 31,
+          "value": 1073741824,
+          "result": 0,
+          "events": [
+            "advance=7",
+            "read3",
+            "read2",
+            "write1"
+          ]
+        },
+        {
+          "index": 32,
+          "value": 0,
+          "result": null,
+          "events": [
+            "advance=7",
+            "read3",
+            "error-helper"
+          ]
+        },
+        {
+          "index": 32,
+          "value": 1,
+          "result": null,
+          "events": [
+            "advance=7",
+            "read3",
+            "error-helper"
+          ]
+        },
+        {
+          "index": 32,
+          "value": -1,
+          "result": null,
+          "events": [
+            "advance=7",
+            "read3",
+            "error-helper"
+          ]
+        },
+        {
+          "index": 32,
+          "value": -2147483648,
+          "result": null,
+          "events": [
+            "advance=7",
+            "read3",
+            "error-helper"
+          ]
+        },
+        {
+          "index": 32,
+          "value": 1073741824,
+          "result": null,
+          "events": [
+            "advance=7",
+            "read3",
+            "error-helper"
+          ]
+        },
+        {
+          "index": 2147483647,
+          "value": 0,
+          "result": null,
+          "events": [
+            "advance=7",
+            "read3",
+            "error-helper"
+          ]
+        },
+        {
+          "index": 2147483647,
+          "value": 1,
+          "result": null,
+          "events": [
+            "advance=7",
+            "read3",
+            "error-helper"
+          ]
+        },
+        {
+          "index": 2147483647,
+          "value": -1,
+          "result": null,
+          "events": [
+            "advance=7",
+            "read3",
+            "error-helper"
+          ]
+        },
+        {
+          "index": 2147483647,
+          "value": -2147483648,
+          "result": null,
+          "events": [
+            "advance=7",
+            "read3",
+            "error-helper"
+          ]
+        },
+        {
+          "index": 2147483647,
+          "value": 1073741824,
+          "result": null,
+          "events": [
+            "advance=7",
+            "read3",
+            "error-helper"
+          ]
+        }
+      ],
+      "full_predicate_cases": null
+    },
+    {
+      "source": "Opcodes/audit_sort_rank.py",
+      "source_sha256": "a2990f0efd177ccb86ac1f3bccb9a63446c6955edee6b54586f9d59e5458e62d",
+      "result": "Opcodes/sort-01/result.json",
+      "result_sha256": "18dfd7f945e9696b646c23bb66cce3a8994d1b9a7866cef025411ac2f3190aa8",
+      "scope": "static native byte checks + insertion/comparison equation equivalence; no native execution",
+      "cases": [
+        {
+          "a": [
+            0
+          ],
+          "b": [
+            0
+          ],
+          "order": [
+            0
+          ]
+        },
+        {
+          "a": [
+            0
+          ],
+          "b": [
+            1
+          ],
+          "order": [
+            0
+          ]
+        },
+        {
+          "a": [
+            0
+          ],
+          "b": [
+            -1
+          ],
+          "order": [
+            0
+          ]
+        },
+        {
+          "a": [
+            0
+          ],
+          "b": [
+            2147483647
+          ],
+          "order": [
+            0
+          ]
+        },
+        {
+          "a": [
+            1,
+            1,
+            1
+          ],
+          "b": [
+            0,
+            1,
+            0
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ]
+        },
+        {
+          "a": [
+            1,
+            1,
+            1
+          ],
+          "b": [
+            1,
+            2,
+            1
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ]
+        },
+        {
+          "a": [
+            1,
+            1,
+            1
+          ],
+          "b": [
+            -1,
+            0,
+            -1
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ]
+        },
+        {
+          "a": [
+            1,
+            1,
+            1
+          ],
+          "b": [
+            2147483647,
+            -2147483648,
+            2147483647
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ]
+        },
+        {
+          "a": [
+            3,
+            2,
+            1
+          ],
+          "b": [
+            0,
+            1,
+            0
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ]
+        },
+        {
+          "a": [
+            3,
+            2,
+            1
+          ],
+          "b": [
+            1,
+            2,
+            1
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ]
+        },
+        {
+          "a": [
+            3,
+            2,
+            1
+          ],
+          "b": [
+            -1,
+            0,
+            -1
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ]
+        },
+        {
+          "a": [
+            3,
+            2,
+            1
+          ],
+          "b": [
+            2147483647,
+            -2147483648,
+            2147483647
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ]
+        },
+        {
+          "a": [
+            2147483647,
+            0,
+            -1
+          ],
+          "b": [
+            0,
+            1,
+            0
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "a": [
+            2147483647,
+            0,
+            -1
+          ],
+          "b": [
+            1,
+            2,
+            1
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ]
+        },
+        {
+          "a": [
+            2147483647,
+            0,
+            -1
+          ],
+          "b": [
+            -1,
+            0,
+            -1
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "a": [
+            2147483647,
+            0,
+            -1
+          ],
+          "b": [
+            2147483647,
+            -2147483648,
+            2147483647
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "a": [
+            0,
+            -1,
+            0,
+            -1
+          ],
+          "b": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "a": [
+            0,
+            -1,
+            0,
+            -1
+          ],
+          "b": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "a": [
+            0,
+            -1,
+            0,
+            -1
+          ],
+          "b": [
+            -1,
+            0,
+            -1,
+            0
+          ],
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "a": [
+            0,
+            -1,
+            0,
+            -1
+          ],
+          "b": [
+            2147483647,
+            -2147483648,
+            2147483647,
+            -2147483648
+          ],
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "a": [
+            5,
+            -4,
+            5,
+            -4
+          ],
+          "b": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        {
+          "a": [
+            5,
+            -4,
+            5,
+            -4
+          ],
+          "b": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        {
+          "a": [
+            5,
+            -4,
+            5,
+            -4
+          ],
+          "b": [
+            -1,
+            0,
+            -1,
+            0
+          ],
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        {
+          "a": [
+            5,
+            -4,
+            5,
+            -4
+          ],
+          "b": [
+            2147483647,
+            -2147483648,
+            2147483647,
+            -2147483648
+          ],
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "a": [
+            2147483647,
+            -2147483648,
+            4,
+            -4
+          ],
+          "b": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "order": [
+            1,
+            3,
+            2,
+            0
+          ]
+        },
+        {
+          "a": [
+            2147483647,
+            -2147483648,
+            4,
+            -4
+          ],
+          "b": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "order": [
+            0,
+            1,
+            3,
+            2
+          ]
+        },
+        {
+          "a": [
+            2147483647,
+            -2147483648,
+            4,
+            -4
+          ],
+          "b": [
+            -1,
+            0,
+            -1,
+            0
+          ],
+          "order": [
+            1,
+            3,
+            2,
+            0
+          ]
+        },
+        {
+          "a": [
+            2147483647,
+            -2147483648,
+            4,
+            -4
+          ],
+          "b": [
+            2147483647,
+            -2147483648,
+            2147483647,
+            -2147483648
+          ],
+          "order": [
+            2,
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "full_predicate_cases": null
+    },
+    {
+      "source": "Combat/audit_status_probability.py",
+      "source_sha256": "b8e3a56d85ba48f214d21523636f072c078603dfc64bf99405bd55f0f6034021",
+      "result": "Combat/probability-01/result.json",
+      "result_sha256": "d0e20166006c29a98770ad1d8f127b043662124042abcda2eb71d3f9e1324039",
+      "scope": "complete CALCILL raw interpreter vs independent gated equation; ADDILL recorded but not executed; synthetic sparse memory, no native execution",
+      "cases": 192,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "Combat/Terrain/audit_land_movement_fields.py",
+      "source_sha256": "b63cf97b0fa920c6535cc46237eb2bf983bba83a69956b76708bf02e03b58818",
+      "result": "Combat/Terrain/movementfields-01/result.json",
+      "result_sha256": "c02811e708409b568826d64c06cd5a26cdb365bcedb39189ec79ba10076c118d",
+      "scope": "selected literal authored cells, no initializer execution or zero-default inference",
+      "cases": null,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "Combat/Terrain/audit_adjacent_support.py",
+      "source_sha256": "db064a9bddd53e7268890b5933090261f11db0276611f12621d10295bcb20c71",
+      "result": "Combat/Terrain/adjacent-02/result.json",
+      "result_sha256": "bea664010f977afdfc68c15a6284744d8ea53b0fd2e3ed77eb4fecc659754aad",
+      "scope": "raw adjacency region vs independent equation; explicit fresh local10=0; no native/game execution",
+      "cases": 50,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/audit_weight_producer.py",
+      "source_sha256": "1c0893bc1a93ba20d1889ac3e87d3ff32ea40e28e268638d2032aa8e2e9e5ad0",
+      "result": "AI/producer-02/result.json",
+      "result_sha256": "bd19224952dc9f81bb17b5d2a85beab422ae365646ea52e71cd16c8f311599d6",
+      "scope": "raw BTRTN words40..13D, stops before family call; valid synthetic memory; no game/runtime/native execution",
+      "cases": 96,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/audit_field_weighted_selection.py",
+      "source_sha256": "5f402a9bcd8fcd750b37a7189e41736eea7c65bfce67b2eb1e175f2e2015020a",
+      "result": "AI/weighted-01/result.json",
+      "result_sha256": "76f964d8395e2dcfa2ec207a090f39542c8c68c47e238b473c790d247f02cace",
+      "scope": "two raw FIELD selectors vs signed-prefix equation; mock draws/errors, no native/runtime execution",
+      "cases": 46,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/audit_field_candidate_builder.py",
+      "source_sha256": "f335a87f1bcf683f4ae023513ec2fdfc6f5a554a8279ea5653911c65d16467e1",
+      "result": "AI/builder-02/result.json",
+      "result_sha256": "4f1c4fe7b2c3fc9c8afa7ff0ca4b13fd8c0161e7161ff3f2388702334a595422",
+      "scope": "raw FIELD builder and complete internal4ACB predicate; separate mocked-boundary cases retained; no native/runtime execution",
+      "cases": null,
+      "full_predicate_cases": 144
+    },
+    {
+      "source": "RNG/audit_conditional_damage_draw.py",
+      "source_sha256": "c9bac0b539db48453cb97892b216f79e2a692088d57d9ae0151048fd4741daad",
+      "result": "RNG/conditional-02/result.json",
+      "result_sha256": "54ca12f61ca92e13ed5121667d5162df85c0c292c2c278eb747fadc9ccb245a3",
+      "scope": "raw early CALCDMG branch, mocked opcode60, stops at CALCBTPARAM call; no native/runtime execution",
+      "cases": 192,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "Tables/FieldMeanings/audit_baseline_transfer.py",
+      "source_sha256": "d5a8d9e3e542a216291c5f2a55c94c3d178ed38251b2d83218b3153528b5cbc2",
+      "result": "Tables/FieldMeanings/baseline-01/result.json",
+      "result_sha256": "6469aa22fd89a526d39b88a4477eaae704782316f9d14cff3f146bcd057df0d4",
+      "scope": "raw CALCREVISE entry vs independent transfer equation, no native/runtime execution",
+      "cases": 24,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "Opcodes/audit_queue_empty.py",
+      "source_sha256": "51ff0985e3447a6712c2162bdc21fe1d24cec68542334f61fb89f4da6b2403d7",
+      "result": "Opcodes/queue-empty-01/result.json",
+      "result_sha256": "8075cff234f9a4ff8d4bfe0e63e857bd860e9f3e2039d57e2aad49ab5547d4d9",
+      "scope": "fresh PE checks and selected prologue stack equations; no native/managed execution or actual heap address observation",
+      "cases": [
+        {
+          "synthetic_context_address": "0x1000",
+          "empty_events": [
+            [
+              "write2",
+              0
+            ],
+            [
+              "write3",
+              4096
+            ]
+          ]
+        },
+        {
+          "synthetic_context_address": "0x12345678",
+          "empty_events": [
+            [
+              "write2",
+              0
+            ],
+            [
+              "write3",
+              305419896
+            ]
+          ]
+        },
+        {
+          "synthetic_context_address": "0x80000000",
+          "empty_events": [
+            [
+              "write2",
+              0
+            ],
+            [
+              "write3",
+              -2147483648
+            ]
+          ]
+        },
+        {
+          "synthetic_context_address": "0xffffffff",
+          "empty_events": [
+            [
+              "write2",
+              0
+            ],
+            [
+              "write3",
+              -1
+            ]
+          ]
+        }
+      ],
+      "full_predicate_cases": null
+    },
+    {
+      "source": "Combat/Terrain/audit_movement_relaxation.py",
+      "source_sha256": "78480f29f0a1ac6b50e17c3d720a32a658b458edefc8140a7194fc0061c86936",
+      "result": "Combat/Terrain/relaxation-02/result.json",
+      "result_sha256": "2f515bd1cecb3483955167db8daac20b7e0006dc0f528ffa3833ac74ea6c996e",
+      "scope": "raw edge-relaxation region after external cell-validation gate; mocked queue append; no full path/native/runtime execution",
+      "cases": 1728,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/audit_record_spawn_slot.py",
+      "source_sha256": "05a5c62ec1b0a58857d5188085f35b506637dbe3740ed1b692e0bdeacab90753",
+      "result": "AI/spawn-02/result.json",
+      "result_sha256": "6b493e4a2b7840ad3df4db034ab1379dc097117b428e693ffcd7cac175b26259",
+      "scope": "raw ADDEN entry after begin-marker; stops before SETEN or no-slot cleanup, no native/runtime execution",
+      "cases": 64,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "Tables/FieldMeanings/audit_seten_growth.py",
+      "source_sha256": "2865cba0d637b5ef0fab3d430b33e63e961f3a61d2959b717a2d4fb370e62376",
+      "result": "Tables/FieldMeanings/growth-02/result.json",
+      "result_sha256": "8677a041cc059a399a363f113b31ad4f32e06df657893c43f38ed479dc3a691d",
+      "scope": "SETEN words 0x103..0x561; stop before helper 0x449D; supplied local accumulators and mocked 0/99 RNG, no runtime/native execution",
+      "cases": 288,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "Tables/FieldMeanings/audit_equipment_status_counts.py",
+      "source_sha256": "e63f554076bca39794650bcab7a32a2caf62942c86e8394e2d3ef79f0dafe491",
+      "result": "Tables/FieldMeanings/equipmentcounts-02/result.json",
+      "result_sha256": "efcda82e6f3c50cf18d5f277223241cf63310e6c7edd4c5266b8fab2592adfc1",
+      "scope": "all 56 EQUIP instructions; mocked ADDILLSUB calls, no downstream status/timer effects, native/runtime execution or RNG",
+      "cases": 128,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/audit_field_btrtn_call_order.py",
+      "source_sha256": "a44da2f680d4e4021cd540f6099422a5648145c1a5bb34a9249f70e13d17aacf",
+      "result": "AI/caller-01/result.json",
+      "result_sha256": "0381b9dd303e88f877e1b619f7539c53e38f18bb7c79ed9a4326ea741278078c",
+      "scope": "FIELD words8CAD..8D5F caller control flow; mocked external/context effects, no full enemy policy or native/runtime execution",
+      "cases": 36,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/audit_atseek_field.py",
+      "source_sha256": "48f48cc7c7eb8f43b1e076b3a63ee22e20e8a595a26c1ddfcdc2e2a764e680ae",
+      "result": "AI/atseek-02/result.json",
+      "result_sha256": "bc47c02a50edd1ba6a81bf4b9d7f6743aa0d4b42662576156f70ad61d4d6432e",
+      "scope": "all72 ATSEEK instructions; modeled FIFO/native empty value, independent graph oracle, bounded synthetic map; no native/runtime execution",
+      "cases": 135,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/audit_scope_radius_origin.py",
+      "source_sha256": "b8a075a7f3867cee5944f27ba37f94c54515c2e1f7fa977d6fdaf19b9e8b3737",
+      "result": "AI/radius-01/result.json",
+      "result_sha256": "17dd2062d0a56632109c209cbff20cbebce33463963e2cc7a5fd3d9fbafb7247",
+      "scope": "21 raw instruction tuple assertions and complete direct typed min/max-reference inventory; static producer evidence only, no formula/runtime execution",
+      "cases": null,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/FieldCellMasks/audit_cell_masks.py",
+      "source_sha256": "8b840af385818de28a0ff7a00b818f9467e2fd600be5f25dc573094f5f7b0120",
+      "result": "AI/FieldCellMasks/masks-02/result.json",
+      "result_sha256": "c3db10c0fc8e2e4556650027ba80e954eb0cf8a5bc88cd6bac48eeb8cb867d48",
+      "scope": "FIELD per-cell words3B2B..3DB6; supplied prior masks/criteria/movement results, no complete owner or native/runtime execution",
+      "cases": 926,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/FieldCellMasks/audit_terrain_mask.py",
+      "source_sha256": "aa573806ec1e44402f5274f3d81f90b502cff9fe4788b2cf1bcbd2fb2038903d",
+      "result": "AI/FieldCellMasks/terrain-02/result.json",
+      "result_sha256": "cd6d2ee7c4ff746309d66718d402c6b153d6bf5041404a03e469363147a32a4e",
+      "scope": "FIELD terrain mask words344C..3686 on one supplied cell; native bit-clear sites; no native/runtime execution or original-map defaults",
+      "cases": 4800,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/FieldCellMasks/audit_participant_tags.py",
+      "source_sha256": "4bd0a3b5cacd6dd292cb19c4a0fcf78179fabeea6c499434a45c31dbe299620b",
+      "result": "AI/FieldCellMasks/participants-01/result.json",
+      "result_sha256": "c9ae5f32d8041ff831a520324a15a3485fb1eec5d809371520c6fda4e04128d8",
+      "scope": "FIELD group helper3397..3400 and participant tags3694..3801; explicit prior cell mask, no callee/runtime execution or guessed faction names",
+      "cases": 1730,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/audit_contact_target.py",
+      "source_sha256": "915f0bc942481c26e031095891506fc5516b35d6e503b92bb566f5dd4b74cff1",
+      "result": "AI/contact-01/result.json",
+      "result_sha256": "352ae76528d7c116fa40379d2f2be16c5e901bdbb246746ce6ef75ce222ee54a",
+      "scope": "FIELD8B9D..8C44, stops before8C45; raw49-to1 scan, independent min-ID oracle and exact overwrites; no full AI/native/runtime execution",
+      "cases": 126,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/audit_phase_actor_scan.py",
+      "source_sha256": "e68f2afd956debea7304210eca93670e2d9ec1f37f835dc43b42f18746f9e400",
+      "result": "AI/phase-01/result.json",
+      "result_sha256": "6e3bb3725e1ed03e5eaab0245ac532c87f5a92639464001acffd1a6cf16edb81",
+      "scope": "FIELD52C3..5356 caller/filter/order only, helper538B mocked to supplied local2F54; no full actor/action policy or native/runtime execution",
+      "cases": 135,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/audit_action_retry_gate.py",
+      "source_sha256": "0343795f194228670b3d9ae972854f331899a1a0f56adbed8548d2bc2a9572c6",
+      "result": "AI/retry-01/result.json",
+      "result_sha256": "d921d34fb86041ebcb922e583a004a3c82df0d96f0367e16fd517f83f0296d0b",
+      "scope": "FIELD53FB..54E1 numeric post-action gate; callbackBBEF mocked, no dispatch/native/runtime execution or original skill names",
+      "cases": 580,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/audit_mvrtn_policy.py",
+      "source_sha256": "cc37ce01ca891ea84ef0f58b6fb542b217ccce44546ef23bf87d5e294ce6d3d3",
+      "result": "AI/mvrtn-02/result.json",
+      "result_sha256": "14d702fa7f2e717e92a2156f0a3fbcecf8de2864f72c45bd178958681370d2c1",
+      "scope": "all112 MVRTN instructions with mocked CALCSCOPE/ATSEEK/methods/clock/20C; independent gates/order oracle, not full native route RNG or movement ranking",
+      "cases": 5194,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/audit_m001_m003.py",
+      "source_sha256": "ae2233f4c461febd40ac7202ce3f56568ea27c080ff0e58844a214358a6bb18e",
+      "result": "AI/methods-01/result.json",
+      "result_sha256": "560857719cf584efec9e044ec1f41d636ac8a1a8cae8950034e82345513aba43",
+      "scope": "full numeric bodies M001/M002/M003 with mocked MVSEEK/SETMVWORK/SETROUTE; native stable-sort contract reused; no full native method/route execution",
+      "cases": 398,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/audit_setmvwork.py",
+      "source_sha256": "64dc3529df585d00cc08ea5935e41863b374a25a0d12a16929979474ab9617bd",
+      "result": "AI/work-01/result.json",
+      "result_sha256": "a3648466dce153ad89497ec48c6f648cd682b48c8795187d2e577fe459b00db6",
+      "scope": "all59 SETMVWORK instructions; full729-cell copied bank/global comparison and explicit occupancy/action inputs; no dependency/runtime/native execution",
+      "cases": 720,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/audit_setroute.py",
+      "source_sha256": "5d8330b76a3c8c54109fb6b28cd1a5b065dee237f951bb2ba12d67d2119d8ada",
+      "result": "AI/route-01/result.json",
+      "result_sha256": "501e880423e5cca698d97634ce9d85feb77da35245d31722c9ae17bca9fa2c80",
+      "scope": "all88 effective SETROUTE numeric instructions, context30 preload, full global comparison against independent route model; no native gameplay/MVSEEK execution",
+      "cases": 6480,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/audit_mvseek_full.py",
+      "source_sha256": "da93bb5dc1093e0c0cc3c526db7aea8b0e1308931dd83ad897db75cdbb39fb27",
+      "result": "AI/movement-01/result.json",
+      "result_sha256": "af37cb1c5e10e08c5f168e5e2e9b79826f1a6e0ec389f04fc63ac158f142a169",
+      "scope": "all217 MVSEEK instructions; three full729-cell grids and2809 localmap cells; ordered FIFO and exact native empty marker model; no original/runtime execution",
+      "cases": 672,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/audit_composed_movement.py",
+      "source_sha256": "175ea3ab14bdae1680d62bade3a705a8bf39d75e0260b40e493022fd07f5d578",
+      "result": "AI/composed-02/result.json",
+      "result_sha256": "b3dcb842b00c4eb84665330f4404f738650bcf8bb5ea54e31c0e2c2379627a28",
+      "scope": "composed full numeric M002/M003 and MVSEEK/SETMVWORK/effective SETROUTE, compared with independently composed equation/FIFO models; scripted rolls, native contracts reused; no native/runtime execution",
+      "cases": 288,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/audit_m017.py",
+      "source_sha256": "8d472e5167c2c1de24ad8cf42d0b760afc1d5e8a63907f680ff91e89ec1de28c",
+      "result": "AI/method17-01/result.json",
+      "result_sha256": "841299bc19a9a712f540b3e68f15716d8ac0787442e8ab8504ce114233f12d9b",
+      "scope": "all54 M017 numeric instructions; mocked MVSEEK/SETMVWORK/SETROUTE, reused pinned stable sort; no native/runtime route execution",
+      "cases": 288,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/audit_m004.py",
+      "source_sha256": "6d1e5bd0449543c107ca992cab52783e23ceddcd05d8a71c704d0ca034e26582",
+      "result": "AI/method4-01/result.json",
+      "result_sha256": "9ad1ef29ee85b2aa72153aefedc1068bac37474aeba6be010c30cbadb2e7c24f",
+      "scope": "all106 M004 numeric instructions composed with full numeric MVSEEK/SETMVWORK/effective SETROUTE; scripted rolls and independent composed models; no native/runtime execution",
+      "cases": 432,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/audit_method_frontier.py",
+      "source_sha256": "7cddaecc4fa55e819b20c350d44ad9f9bc501b041e432d740f72655c43c6bbd5",
+      "result": "AI/frontier-01/result.json",
+      "result_sha256": "90682056defd20d7ae35d751f0d6a0c3c178a5576b007ceba9518882459d0a9c",
+      "scope": "20 effective method identities, exact indexed numeric parsing and branch closure; static calls/draws/sorts/result writes only; no recovered full method equations or runtime execution",
+      "cases": null,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/audit_result_dispatch.py",
+      "source_sha256": "13430a5f48d462d8a54e27cd34e8aa7f9eb5d75af2b9948b3c55fe865ed76856",
+      "result": "AI/dispatch-02/result.json",
+      "result_sha256": "f3cde9ff7cb4f322976566a401ad87e0e9e74bbd004b6f4f0261ea8eedc37794",
+      "scope": "FIELD53A8..53FA branch dispatch only; all five callees opaque identity mocks; no action/runtime execution",
+      "cases": 21,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/audit_m051.py",
+      "source_sha256": "17ab582a4ac034e52d55957beb342674fc9f1cb8a4ad363308ca6d3eb5c1ac2f",
+      "result": "AI/method51-02/result.json",
+      "result_sha256": "88cb2bb1339842fdac50f62975f9176461e6b47e14ee5454c9fd9e806f5f726e",
+      "scope": "all129 M051 numeric instructions; no helper mocks needed; scripted nonnegative rand outputs modulo variable bounds; independent target/action oracle; no native RNG/runtime execution",
+      "cases": 1920,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/audit_m053.py",
+      "source_sha256": "df821cc27214b6e88eb88521392d22994f5b72c79fdd1b03c022658a73e5158a",
+      "result": "AI/method53-01/result.json",
+      "result_sha256": "7f0bd3de2070ab947763b93a26dc8652167c5e5576a3fcad28cf9c5807b1a235",
+      "scope": "all111 M053 numeric instructions, wrapped multiply/add/subtract and signed truncation; one variable-bound modeled draw; independent maximum-pair model; no native RNG/runtime execution",
+      "cases": 1296,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/audit_m052.py",
+      "source_sha256": "2d76fb457d51fb8f9bdb54281fa664af1dbb30af5f581a2190107618cce4614a",
+      "result": "AI/method52-01/result.json",
+      "result_sha256": "36dd8e8fd5d71364f19f9a9bf7f95ec24f63f26f8f497b023de04125f0627129",
+      "scope": "all138 M052 instructions, independently modeled minimum-resource target/action lists; scripted variable-bound rolls; no native RNG/runtime execution",
+      "cases": 512,
+      "full_predicate_cases": null
+    },
+    {
+      "source": "AI/audit_m054.py",
+      "source_sha256": "daf431c1564246a270e81ad3855356613a66312315c09a2abc55e5a633ab545e",
+      "result": "AI/method54-01/result.json",
+      "result_sha256": "6128fd75ccfffd0214ce897bd32b336b91c7157dbc3ecf2a66b5db305883972b",
+      "scope": "all143 M054 numeric instructions; no helper mocks needed; scripted nonnegative rand outputs modulo variable bounds; independent target/action oracle; no native RNG/runtime execution",
+      "cases": 17280,
+      "full_predicate_cases": null
+    }
+  ],
+  "documents": [
+    {
+      "path": "Continuation-2026-10-11.md",
+      "sha256": "e33539ae60f044e597a372204dae604007d4a71b1716aec7899105bb385b4898",
+      "checked_links": [
+        "README.md",
+        "AI/Ranking/FieldEligibilityScans.md",
+        "AI/Ranking/BattleRoutineCandidateRanking.md",
+        "Tables/FieldMeanings/CombatParameterColumns.md",
+        "Tables/FieldMeanings/RevisionFields.md",
+        "Tables/FieldMeanings/InitializerBounds.md",
+        "Combat/Terrain/CoordinateBonus.md",
+        "Combat/Terrain/LandPropertyLinkage.md",
+        "Combat/Terrain/SelectedBonusRows.md",
+        "Combat/Modifiers/CALCDMG-ratio-band-contract.md",
+        "Combat/Modifiers/CALCILL-roll-gate-contract.md",
+        "Combat/Modifiers/ADDILL/ADDILL-status-effect-contract.md",
+        "RNG/Routes/CombatC2j-CalcdmgStoredRollTrace.md",
+        "RNG/Routes/CombatC2j-ClosedExchangeProjection.md",
+        "RNG/Routes/FieldConsumers/G54062-selected-consumers.md",
+        "AI/Ranking/BattleRoutineFamily.md",
+        "Opcodes/SortRankingContract.md",
+        "AI/WeightProducerRaw.md",
+        "AI/FieldWeightedSelection.md",
+        "AI/FieldCandidateRecords.md",
+        "Combat/Terrain/AdjacentSupport.md",
+        "Combat/Terrain/LandMovementFields.md",
+        "Combat/StatusProbabilityRaw.md",
+        "Combat/Modifiers/Definitions/ILINIT-status-definition-contract.md",
+        "Combat/Modifiers/Lifecycle/FIELD-status-tick-contract.md",
+        "RNG/Routes/Order/Refill-and-Exchange-Order.md",
+        "RNG/ConditionalDamageDraw.md",
+        "Opcodes/CheckBitContract.md",
+        "Tables/FieldMeanings/BaselineTransfer.md",
+        "Opcodes/QueueEmptyValue.md",
+        "Combat/Terrain/MovementRelaxation.md",
+        "AI/RecordSpawnSlot.md",
+        "AI/WeightProducerRaw.md",
+        "Verification/continuation-01/result.json",
+        "Verification/supplement-01/result.json",
+        "Verification/order-corrections-01/result.json",
+        "Combat/Modifiers/ThresholdOrigin/initializer-threshold-origin.md",
+        "Tables/FieldMeanings/SetenTemplateGrowth.md",
+        "Tables/FieldMeanings/EquipmentStatusCounts.md",
+        "AI/FieldBattleRoutineCallOrder.md",
+        "AI/AtseekDistanceField.md",
+        "AI/ScopeRadiusOrigin.md",
+        "AI/FieldCellMasks/CellSelection.md",
+        "AI/FieldCellMasks/TerrainMask.md",
+        "AI/FieldCellMasks/ParticipantTags.md",
+        "AI/ContactTargetSelection.md",
+        "AI/PhaseActorOrder.md",
+        "AI/ActionRetryGate.md",
+        "AI/MvrtnRulePolicy.md",
+        "AI/MovementMethods001-003.md",
+        "AI/MovementWorkFilter.md",
+        "AI/SetrouteBacktracking.md",
+        "AI/MvseekComplete.md",
+        "AI/ComposedMovement.md",
+        "AI/MovementMethod004.md",
+        "AI/MovementMethod017.md",
+        "RNG/EnemyMovementDrawOrder.md",
+        "AI/PolicyResultDispatch.md",
+        "AI/ActionMethod051.md",
+        "AI/ActionMethod053.md",
+        "AI/ActionMethods052-054.md"
+      ]
+    },
+    {
+      "path": "Opcodes/CheckBitContract.md",
+      "sha256": "23ce3d389dbe4c8ea853d4fd6de6730d1fa515829322560958bd01f4e7b5e628",
+      "checked_links": [
+        "../../NativeOpcodeEvidence.md",
+        "../RNG/Routes/FieldConsumers/Movement/MVSEEK-Field8-and-StoredRollOrdinal.md",
+        "bit-01/result.json"
+      ]
+    },
+    {
+      "path": "Opcodes/SortRankingContract.md",
+      "sha256": "d4fb8a91d6db8d9a2c7266fc8d8ed13e2cc9248b878e94b550a43fc3eb33c8f1",
+      "checked_links": [
+        "sort-01/result.json"
+      ]
+    },
+    {
+      "path": "Combat/StatusProbabilityRaw.md",
+      "sha256": "31bde54de7b641c9665b89cb53ef44340618827a68cdfc227dec343a793f0a5b",
+      "checked_links": [
+        "Modifiers/CALCILL-roll-gate-contract.md",
+        "Modifiers/ADDILL/ADDILL-status-effect-contract.md",
+        "probability-01/result.json"
+      ]
+    },
+    {
+      "path": "Combat/Terrain/LandMovementFields.md",
+      "sha256": "ccd2df18990214a8957fbf52ecd75b82300a20b8336161e349535a076fa681f2",
+      "checked_links": [
+        "movementfields-01/result.json",
+        "LandPropertyLinkage.md",
+        "CoordinateBonus.md",
+        "../../RNG/Routes/FieldConsumers/Movement/MVSEEK-Field8-and-StoredRollOrdinal.md"
+      ]
+    },
+    {
+      "path": "Combat/Terrain/AdjacentSupport.md",
+      "sha256": "85a90a41f7b5cd580e69b0caf9eaeb0c5c672346b8857f85f33f699c1a221c4d",
+      "checked_links": [
+        "../../Opcodes/CheckBitContract.md",
+        "../../Tables/FieldMeanings/CombatParameterColumns.md",
+        "CoordinateBonus.md",
+        "adjacent-02/result.json",
+        "adjacent-01/result.json"
+      ]
+    },
+    {
+      "path": "AI/WeightProducerRaw.md",
+      "sha256": "931c9a7af2a6013fc0c11d99f030f3a6cffefe978568139e190d3a832b615c22",
+      "checked_links": [
+        "Ranking/SelectorAndWeightProducerFrontier.md",
+        "../Opcodes/CheckBitContract.md",
+        "producer-02/result.json",
+        "producer-01/result.json",
+        "../../NativeOpcodeEvidence.md#opcode-0x6c-integer-block-zero-fill"
+      ]
+    },
+    {
+      "path": "AI/FieldWeightedSelection.md",
+      "sha256": "576f803c9948160d5856d017721d1e253751e7eea0e745dd55004c1f374d1877",
+      "checked_links": [
+        "../RNG/NativeRngContract.md",
+        "weighted-01/result.json",
+        "../RNG/Routes/Order/Refill-and-Exchange-Order.md"
+      ]
+    },
+    {
+      "path": "AI/FieldCandidateRecords.md",
+      "sha256": "d3430bf7a4dcaadeede815f89dcdcd0daafc00e6d03d43fd0b021b0590d7cade",
+      "checked_links": [
+        "FieldWeightedSelection.md",
+        "../Opcodes/CheckBitContract.md",
+        "builder-02/result.json",
+        "builder-01/result.json"
+      ]
+    },
+    {
+      "path": "RNG/ConditionalDamageDraw.md",
+      "sha256": "7a198727488f9f8f94572ec3e0c3d78d7c720f39f2dfa6f234b1102c7310f69c",
+      "checked_links": [
+        "NativeRngContract.md",
+        "conditional-02/result.json",
+        "conditional-01/failure.txt",
+        "../../NativeOpcodeEvidence.md"
+      ]
+    },
+    {
+      "path": "Tables/FieldMeanings/BaselineTransfer.md",
+      "sha256": "c5c5383383a57b9b8805de56ccc56bf4de8717addd62e7ed99d99a8b4b83e5b1",
+      "checked_links": [
+        "RevisionFields.md",
+        "CombatParameterColumns.md",
+        "../../../NativeOpcodeEvidence.md",
+        "baseline-01/result.json"
+      ]
+    },
+    {
+      "path": "Opcodes/QueueEmptyValue.md",
+      "sha256": "a07ec836ee0394e473584a4f1a0f7800224797e0229fc556b40c10a3681fe5c8",
+      "checked_links": [
+        "../../NativeOpcodeEvidence.md#field-initialization-families-0x1ad-0x1320x134-0x10d-0x2300x2310x249",
+        "../RNG/Routes/FieldConsumers/Movement/MVSEEK-Field8-and-StoredRollOrdinal.md",
+        "queue-empty-01/result.json"
+      ]
+    },
+    {
+      "path": "Combat/Terrain/MovementRelaxation.md",
+      "sha256": "1d5ca6105e5281befd2a92d43d2edbc38259037ddb001094d59f2e9d8352c70e",
+      "checked_links": [
+        "relaxation-02/result.json",
+        "relaxation-01/result.json",
+        "../../RNG/Routes/FieldConsumers/Movement/MVSEEK-Field8-and-StoredRollOrdinal.md",
+        "../../Opcodes/QueueEmptyValue.md"
+      ]
+    },
+    {
+      "path": "AI/RecordSpawnSlot.md",
+      "sha256": "053a12d5cc8fd552de437adcaad5f07d24a1e467b81593f4fd73dda2b8c9827d",
+      "checked_links": [
+        "FieldCandidateRecords.md",
+        "spawn-02/result.json",
+        "spawn-01/result.json"
+      ]
+    },
+    {
+      "path": "Tables/FieldMeanings/SetenTemplateGrowth.md",
+      "sha256": "bd9578c0f262717de83532ffe68157740fb46885764423ef469ec8551b2302c0",
+      "checked_links": [
+        "../../AI/RecordSpawnSlot.md",
+        "CombatParameterColumns.md",
+        "RevisionFields.md",
+        "BaselineTransfer.md",
+        "../../RNG/NativeRngContract.md",
+        "growth-02/result.json",
+        "growth-01/result.json"
+      ]
+    },
+    {
+      "path": "Tables/FieldMeanings/EquipmentStatusCounts.md",
+      "sha256": "4338e81005dc884241fd7bff1fceeb5346282bcae4726b9e53526e752fafd49e",
+      "checked_links": [
+        "../../Combat/StatusProbabilityRaw.md",
+        "../../Combat/Modifiers/ADDILL/ADDILL-status-effect-contract.md",
+        "SetenTemplateGrowth.md",
+        "equipmentcounts-02/result.json",
+        "equipmentcounts-01/result.json"
+      ]
+    },
+    {
+      "path": "AI/FieldBattleRoutineCallOrder.md",
+      "sha256": "04fda5ad92dc8b9ed8e34da3a4e8949a414b386b18f75d520d031eeefe7a2486",
+      "checked_links": [
+        "WeightProducerRaw.md",
+        "Ranking/BattleRoutineFamily.md",
+        "Ranking/BattleRoutineCandidateRanking.md",
+        "Ranking/DecisionOwnerFrontier.md",
+        "caller-01/result.json",
+        "../Tables/FieldMeanings/SetenTemplateGrowth.md"
+      ]
+    },
+    {
+      "path": "AI/AtseekDistanceField.md",
+      "sha256": "fcdaca9f8ae86df401052f99a80badd199f52f78ab272e772aaa2fdc679883f2",
+      "checked_links": [
+        "FieldBattleRoutineCallOrder.md",
+        "../Opcodes/QueueEmptyValue.md",
+        "../Combat/Terrain/MovementRelaxation.md",
+        "atseek-02/result.json",
+        "atseek-01/result.json"
+      ]
+    },
+    {
+      "path": "AI/ScopeRadiusOrigin.md",
+      "sha256": "72e026732e6cc7c27c5ef917f8925e4fc370cacbcb327eeea13419ba74993012",
+      "checked_links": [
+        "AtseekDistanceField.md",
+        "radius-01/result.json",
+        "FieldBattleRoutineCallOrder.md"
+      ]
+    },
+    {
+      "path": "AI/FieldCellMasks/CellSelection.md",
+      "sha256": "4a1227bf2b1e7495d77cb72b5ece03fc7e759b4c2e0d189b9af53fb4f21765db",
+      "checked_links": [
+        "../FieldBattleRoutineCallOrder.md",
+        "../ScopeRadiusOrigin.md",
+        "masks-02/result.json",
+        "masks-01/result.json",
+        "TerrainMask.md"
+      ]
+    },
+    {
+      "path": "AI/FieldCellMasks/TerrainMask.md",
+      "sha256": "4d270442f844e822b26c3d6d921431c4d2f713b9769fd9ef80893b0146321768",
+      "checked_links": [
+        "CellSelection.md",
+        "../../Combat/Terrain/LandMovementFields.md",
+        "terrain-02/result.json",
+        "terrain-01/result.json"
+      ]
+    },
+    {
+      "path": "AI/FieldCellMasks/ParticipantTags.md",
+      "sha256": "43c09864aaf2f52880d9c467ed6c00ea48d146a26e1c803a86ab94b4cd961f86",
+      "checked_links": [
+        "CellSelection.md",
+        "../../Combat/Terrain/AdjacentSupport.md",
+        "participants-01/result.json"
+      ]
+    },
+    {
+      "path": "AI/ContactTargetSelection.md",
+      "sha256": "f44da9c48493a83031452449d034bd542989e192add1c651c1de062eb9a6c6ce",
+      "checked_links": [
+        "FieldBattleRoutineCallOrder.md",
+        "FieldCellMasks/ParticipantTags.md",
+        "contact-01/result.json"
+      ]
+    },
+    {
+      "path": "AI/PhaseActorOrder.md",
+      "sha256": "8d1caafe7d3aeae32fbbebb64268e36b5b2969aca4f67abe10410040d64f18f6",
+      "checked_links": [
+        "FieldCellMasks/ParticipantTags.md",
+        "phase-01/result.json"
+      ]
+    },
+    {
+      "path": "AI/ActionRetryGate.md",
+      "sha256": "4769db995e6c3e2c73e5600a9e6acca824f06485d6fa138be8d86f33d46ad168",
+      "checked_links": [
+        "PhaseActorOrder.md",
+        "PhaseActorOrder.md",
+        "../RNG/Routes/Order/Refill-and-Exchange-Order.md",
+        "retry-01/result.json",
+        "FieldCellMasks/TerrainMask.md"
+      ]
+    },
+    {
+      "path": "AI/MvrtnRulePolicy.md",
+      "sha256": "ea79f450853d4a80f51ca06196297b32b1f967effe75e5754a373828ee108ebe",
+      "checked_links": [
+        "mvrtn-02/result.json",
+        "mvrtn-01/result.json"
+      ]
+    },
+    {
+      "path": "AI/MovementMethods001-003.md",
+      "sha256": "fe52eebf33b83db42e775e523ed25e6d8529325a2e81024ba9a7de6f7ce99d51",
+      "checked_links": [
+        "MvrtnRulePolicy.md",
+        "audit_m001_m003.py",
+        "methods-01/result.json",
+        "../Tables/FieldMeanings/SetenTemplateGrowth.md",
+        "../Opcodes/SortRankingContract.md",
+        "../RNG/Routes/Order/Refill-and-Exchange-Order.md",
+        "MovementWorkFilter.md"
+      ]
+    },
+    {
+      "path": "AI/MovementWorkFilter.md",
+      "sha256": "45829216d2cc80c683a04d208700483ac3376950898356aee6a62863ebea1af4",
+      "checked_links": [
+        "audit_setmvwork.py",
+        "work-01/result.json",
+        "WeightProducerRaw.md",
+        "MovementMethods001-003.md"
+      ]
+    },
+    {
+      "path": "AI/SetrouteBacktracking.md",
+      "sha256": "9ac9bab0a679786b460ad4d23571c331e798ace247eb6ff41e839781012e2001",
+      "checked_links": [
+        "audit_setroute.py",
+        "route-01/result.json",
+        "MovementMethods001-003.md"
+      ]
+    },
+    {
+      "path": "AI/MvseekComplete.md",
+      "sha256": "59d716bc1f9ef8034198ad0286b9716da5feae4fe1372aa4bf3bd5fcc94b4616",
+      "checked_links": [
+        "audit_mvseek_full.py",
+        "movement-01/result.json",
+        "../Opcodes/QueueEmptyValue.md",
+        "AtseekDistanceField.md",
+        "../Combat/Terrain/MovementRelaxation.md",
+        "FieldCellMasks/TerrainMask.md",
+        "SetrouteBacktracking.md"
+      ]
+    },
+    {
+      "path": "AI/ComposedMovement.md",
+      "sha256": "4eaa69f1706c36ae752f5772545148d78d089d483b22a6e0c5350764a792f893",
+      "checked_links": [
+        "composed-02/result.json",
+        "audit_composed_movement.py",
+        "MovementMethods001-003.md",
+        "composed-01/failure.txt"
+      ]
+    },
+    {
+      "path": "AI/MovementMethod017.md",
+      "sha256": "a720b7f7a0f694e99681ce120543572d7b107d37e8b3bf87eb750313c5652e55",
+      "checked_links": [
+        "method17-01/result.json",
+        "audit_m017.py",
+        "MovementMethods001-003.md"
+      ]
+    },
+    {
+      "path": "AI/MovementMethod004.md",
+      "sha256": "afb517e2beb71f81d38c39b078a99f815c859dbd7d473e0f51fa1a9a667d15d8",
+      "checked_links": [
+        "method4-01/result.json",
+        "audit_m004.py",
+        "MvseekComplete.md",
+        "MovementWorkFilter.md",
+        "SetrouteBacktracking.md",
+        "MvrtnRulePolicy.md"
+      ]
+    },
+    {
+      "path": "RNG/EnemyMovementDrawOrder.md",
+      "sha256": "b4342f6d2c1775dd96feddf8cbe7875ddeaf03b7914a067f5a3bf725ee5fe911",
+      "checked_links": [
+        "NativeRngContract.md",
+        "../AI/MvrtnRulePolicy.md",
+        "../AI/MovementMethods001-003.md",
+        "../AI/MovementMethod004.md",
+        "../AI/MovementMethod017.md",
+        "../AI/ActionMethod051.md",
+        "../AI/ActionMethod053.md",
+        "../AI/ActionMethods052-054.md",
+        "../AI/MvseekComplete.md",
+        "../AI/MovementWorkFilter.md",
+        "../AI/SetrouteBacktracking.md",
+        "../AI/ActionRetryGate.md",
+        "../AI/ComposedMovement.md",
+        "Routes/Order/Refill-and-Exchange-Order.md",
+        "../Tables/FieldMeanings/SetenTemplateGrowth.md",
+        "../AI/PolicyResultDispatch.md"
+      ]
+    },
+    {
+      "path": "AI/PolicyResultDispatch.md",
+      "sha256": "228c9e59237edbac1fd195060fd1cb1e58355509405b9a99eb0f9bc4beb721c5",
+      "checked_links": [
+        "frontier-01/result.json",
+        "audit_method_frontier.py",
+        "dispatch-02/result.json",
+        "audit_result_dispatch.py",
+        "ActionRetryGate.md",
+        "ActionMethods052-054.md",
+        "dispatch-01/failure.txt"
+      ]
+    },
+    {
+      "path": "AI/ActionMethod051.md",
+      "sha256": "4d87ec261f0773a38e74842f8ea37f98af9c2b246b42a7200286b8dd20879943",
+      "checked_links": [
+        "audit_m051.py",
+        "method51-02/result.json",
+        "MovementWorkFilter.md",
+        "PolicyResultDispatch.md"
+      ]
+    },
+    {
+      "path": "AI/ActionMethod053.md",
+      "sha256": "19328a3c23b64c47b87d66a200d318119c6e63ff21864e323296067d318a0256",
+      "checked_links": [
+        "audit_m053.py",
+        "method53-01/result.json",
+        "ActionMethod051.md",
+        "Ranking/BattleRoutineFamily.md"
+      ]
+    },
+    {
+      "path": "AI/ActionMethods052-054.md",
+      "sha256": "9a84a0726f7607137cceed5fb3fae4824c3077ccdf93d1c63d6ea4a6611c9441",
+      "checked_links": [
+        "PolicyResultDispatch.md",
+        "audit_m052.py",
+        "method52-01/result.json",
+        "audit_m054.py",
+        "method54-01/result.json",
+        "ActionMethod051.md"
+      ]
+    }
+  ],
+  "collectors": [
+    {
+      "path": "Verification\\supplement-01\\result.json",
+      "sha256": "e3a773209438ec5a1c2dd24e7b68bc18833e119b20dd8d65251c61d44f4ed64f",
+      "passed": 5,
+      "commands": 6
+    },
+    {
+      "path": "Verification\\order-corrections-01\\result.json",
+      "sha256": "7b0531272159b06bf1fa28dc10ec4ba1eaa065875619ac2241e0c6f692fb0fc8",
+      "passed": 3,
+      "commands": 3
+    }
+  ],
+  "script_sha256": "74fa9cfe67be2564bdc1e6ca8bff758021e7ef78f6de94487890466088c0de4f"
+}

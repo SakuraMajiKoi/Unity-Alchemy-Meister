@@ -1800,6 +1800,81 @@
         "acceptance": "open"
       },
       "blockers": "0x196 display-furigana (secondary-font ruby);region/auto/voice/backlog wait branches;DBCS glyph ownership;scenario image memory policy;GameSession and first battle not reached;persistence and audible user acceptance open."
+    },
+    {
+      "id": "SC0000 native 0x196 display-furigana ruby and wait fall-through bits to the double-byte frontier",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeRuby507Acceptance.json",
+      "sha256": "68544c19550527b5472b0f345243f23db6d51e80fc3dfce48515583561291a51",
+      "scope": "Managed net8 canonical startup VM (native Sound slice under diagnostic mute) from GAMESTART Start through SYSTEM4 into SC0000:native 0x196 0041D3C0 (progress7,operand3 reading bounded to 1023 bytes,0x6E immediate/timed structure without the ReadTextSkip head,operand1 = 4198D0 slot) with the 45B710 reading tail (pen flag1,4590D0(slot,reading,flags,close.right-start.x,&rec[start].x)):4590D0 on secondary font448 (50C LOGFONT;C8=-50C,CC=355DC=0;GetTextExtentPoint32A cx/cy,bc/b0 spacing,y=start.y+50C under D3D),45EB30->45E4E0 blank (47BA80 geometry,47E580/47E600 lock only,BlankExtentMode1 local measure),457A10 history and 454E90 retained flags|4,flag-1 ruby records revealed in one 450AC0 pass;00411A40 0x4000/0x200 fall through to the 0x80000000 wait (reviewed static evidence) so the 0xC2 BGM fade coexists with a serviced 0x72. Twenty SC0000 waits,two ruby sites (0x3F68,0x4B44;independent GDI extent oracle cx4/cy8),43 timed lines,to the double-byte 0x6E@4CF8 which fails closed as InvalidOperand. 30 synthetics;RNG unchanged,no diagnostics;twice byte-identical;--advance and Unity Tier2 FrameQueue PASS (one recorded warm-copy timing outlier on the first Unity run).",
+      "stages": {
+        "native": "0041D3C0,0045B710 tail,004590D0,0045EB30,0045E4E0,00450AC0,0045C1F0,0044EFE0,00454E90,00457A10,00453800 statically exported;355C8/31478/355DC/355E8/B61C scans;00411A40 tail reviewed",
+        "oracle": "Independent probe GDI extent oracle (own DC/font,GetTextExtentPoint32A=GetTextExtentExPointA) for ruby placement;timed passes = base length+1",
+        "managed": "SC0000 twenty waits and two ruby sites to the double-byte frontier twice byte-identical;30 synthetics;--advance PASS",
+        "unity": "Tier2 FrameQueue compile and queue-host suites PASS (rerun after one recorded timing outlier)",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Double-byte ADV glyphs (44C/45C560);nonblank ruby glyph pixels;region/auto/voice/backlog wait branches;scenario image memory policy;GameSession and first battle not reached;persistence and audible user acceptance open."
+    },
+    {
+      "id": "SC0000 native double-byte ADV glyphs and target occurrences to the 0x28 frontier",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeDbcs508Acceptance.json",
+      "sha256": "53a415eb2c3d63a47d28bf0c4c3e590319b228bffdd71818ec8e45bbb5599f8a",
+      "scope": "Managed net8 canonical startup VM (native Sound slice under diagnostic mute) from GAMESTART Start through SYSTEM4 into SC0000:45B710 double-byte units (lead>=0x80 outside A0..DF;SelectObject(44C) at 0045BD94 instead of 51B70,tmAscent of font44C in the 313F0/31430/355E4 y terms,advance (short)313E8/1=23,no per-glyph 52320 rebuild);font44C = 52320 layout record3 (00452320 @004526C2);460250 >=0x100 uncalibrated GGO on the selected 44C (packets prepared cold from record3);0045C560 centring classes from age.exe tables VA57D1A0/57D184 (-1:313D4/2 cell,0:no centring,1:313D8 fail-closed);18 cold fresh SC0000 0x1F8 kind2 target occurrences. Twenty-three SC0000 waits,two ruby sites,47 timed lines (one reached double-byte unit;per-record advance oracle over 45 lines),authored 0x1F8@4EB4,to the canonical 0x28@51B0 frontier which fails closed. 33 synthetics incl. a double-byte immediate draw and 45C560 classes;RNG unchanged,no diagnostics;twice byte-identical;--advance and Unity Tier2 FrameQueue PASS (one recorded ADV-clear budget failure on the first Unity run).",
+      "stages": {
+        "native": "0045B710 @0045BD41..0045BE86,00452320 44C creation,00452080/00451340,0045C560,00460250 DBCS branches and tables VA57D1A0/57D184 statically exported/decoded (reviewed)",
+        "oracle": "Independent per-record advance/chain/bottom oracle over 45 timed lines;unit-count timed-pass oracle;45C560 class fixtures",
+        "managed": "SC0000 23 waits,ruby and double-byte dialogue to 0x28 twice byte-identical;33 synthetics;--advance PASS",
+        "unity": "Tier2 FrameQueue compile and queue-host suites PASS (rerun after one recorded ADV-clear failure)",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Canonical native 0x28 transition;opener 313D8 and 8140 glyph paths;region/auto/voice/backlog wait branches;scenario image memory policy;GameSession and first battle not reached;persistence and audible user acceptance open."
+    },
+    {
+      "id": "SC0000 native 0x28 stripe transition and helper target occurrences to the 0x223 frontier",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeStripe509Acceptance.json",
+      "sha256": "328f40767a6e41d090c22a5d99df7d7ab5cc0dc6b65493d136caf2803250d464",
+      "scope": "Managed net8 canonical startup VM (native Sound slice under diagnostic mute) from GAMESTART Start through SYSTEM4 into SC0000:native 0x28 0041B150 (progress9,direction read twice 0..4,count<1/skip -> 0043A3D0(op1,0),else 0043CE80(op1,op3,op4+8),A5198|=0x10,0044C8C0(op2) on VM+63650,no input flush);0043CE80 D3D modes8/9 (2024=width/count,int[count] -i,present);00411A40 @004124CA bit0x10 pump (44C950,EffectSkipOnClick click forcing,0043D6B0(r) per-stripe r+1 advance,clear on completion,Sleep(0)). SC0000:51B0 (2,15,64,0) mode8 64x16px completes after 75 service passes (steps80>=79) with the final presented backbuffer byte-identical to source target2;cold fresh occurrences for 18 literal kind2 re-creations and helper kind1 slots51..58 (SYSTEM4 table12424 column2). Thirty-three waits (fall-through 0x200/0x4000),60 timed and 2 immediate SC0000 lines,to 0x223@85650 (surface-transition target preparation fails closed). 37 synthetics;RNG unchanged,no diagnostics;twice byte-identical;--advance and Unity Tier2 FrameQueue PASS (one recorded ADV-clear outlier on the first Unity run).",
+      "stages": {
+        "native": "0041B150,0043CE80,0043D6B0,0043A3D0,0044C8C0/0044C950,00411A40 @004124CA statically exported (reviewed);siblings 0041AF90/0041B070 noted",
+        "oracle": "Operand/region-derived mode/stride/timer,completion rule steps>=count-1+stride,final presented frame equals source target pixels;state-aware history/immediate/timed oracles",
+        "managed": "SC0000 33 waits and the 0x28 transition to 0x223 twice byte-identical;37 synthetics;--advance PASS",
+        "unity": "Tier2 FrameQueue compile and queue-host suites PASS (rerun after one recorded ADV-clear outlier)",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "0x223 surface-transition target preparation (004862B0);0x28 row modes;opener 313D8/8140 glyphs;region/auto/voice/backlog wait branches;GameSession and first battle not reached;persistence and audible user acceptance open."
+    },
+    {
+      "id": "SC0000 native 0x223 target step and enqueue to the queued-pass blend2 frontier",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeQueue510Acceptance.json",
+      "sha256": "d8b0dc33edca39a7a97cfe4c4baa669e730823b6d4f88f22417c6bf5716b202f",
+      "scope": "Managed net8 canonical startup VM (native Sound slice under diagnostic mute) from GAMESTART Start through SYSTEM4 into SC0000:native 0x223 004215B0 (progress17,operands 8..1) and the 004862B0 target step (surfaceTable[surface] vs reference slot36 kind;empty or kind mismatch -> 0047D980(surface,w,h,refKind) through the source table CreateForCommand on cold fresh occurrences;matching kind no work) before the keyed record write;004863C5 sets B574 on every enqueue (corrects the earlier creation-only rule;surface-command VM tests updated);VM rebuilds the prepared key snapshot at 0x223/0x224. SC0000:85650 enqueues key52002 surface51 (slot51 kind1->kind2 1024x576,resource-1,created1,B574 1). Route to the 0x21C graphics wait@82F1C;its first queued type0 pass (deferred after the synthetics because a copied-draw refusal retires the registry) refuses record52001 native blend word2. 37 synthetics;RNG unchanged,no diagnostics;twice byte-identical;--advance (19 surface-command checks) and Unity Tier2 FrameQueue PASS.",
+      "stages": {
+        "native": "004215B0,004862B0 target step/record/B574,0047D980,0046B020/00433670 create virtuals statically exported (reviewed);B574 rule corrected",
+        "oracle": "Native-contract oracle for slot51 re-creation (kind36,dims,resource,created flag),single keyed record and B574;deferred-pass refusal",
+        "managed": "SC0000 to the 0x21C queued pass twice byte-identical;37 synthetics;--advance PASS incl. corrected surface-command VM tests",
+        "unity": "Tier2 FrameQueue compile and queue-host suites PASS",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Native copied-draw blend word2;0x28 row modes;opener 313D8/8140 glyphs;region/auto/voice/backlog wait branches;GameSession and first battle not reached;persistence and audible user acceptance open."
+    },
+    {
+      "id": "SC0000 queued type0 transition (47DAC0 blend selection,created destinations) to the wrap frontier",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeBlend511Acceptance.json",
+      "sha256": "86e0cf501ce64d2be746c3ca0b35e4db15ab2770e645773d3b33cc68eac6dcd3",
+      "scope": "Managed net8 canonical startup VM (native Sound slice under diagnostic mute) from GAMESTART Start through SYSTEM4 into SC0000:4864E0 forwards record+0x30 to 47DAC0;blend switch 1 add,2 ONE/ZERO only for a selected kind1 target (else Begin defaults),3 unmodelled,others no write,then the window override;type0 queue host created-destination composites per cold occurrence key resolved by the slot's current physical target;canonical clear of created selected slots. The 0x223 command composites during the 0x21C wait@82F1C (record52001 blend2 on kind2 slot51 -> defaults) and completes with slot51 byte-identical to target37. Route continues to FD41B=117,six ruby lines,35 waits,to the 0x6E@6184 auto line-feed wrap frontier. 38 synthetics;RNG unchanged,no diagnostics;twice byte-identical;--advance and Unity Tier2 FrameQueue PASS.",
+      "stages": {
+        "native": "0047DAC0 blend switch/window override,004864E0 forwarding statically exported (reviewed)",
+        "oracle": "Completed fallback composite end state equals target37 byte-for-byte;route/reveal/history oracles",
+        "managed": "SC0000 through the queued transition to the wrap frontier twice byte-identical;38 synthetics;--advance PASS",
+        "unity": "Tier2 FrameQueue compile and queue-host suites PASS",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "45B710 auto line-feed wrap;47DAC0 blend3;opener 313D8/8140 glyphs;region/auto/voice/backlog wait branches;GameSession and first battle not reached;persistence and audible user acceptance open."
     }
   ],
   "decisions": "Fresh native-timing save preference is resolved (2026-10-08); no additional decision identified in current baseline. Mandatory original-versus-port C3 comparison remains outstanding until an agent-verified corrected build exists.",

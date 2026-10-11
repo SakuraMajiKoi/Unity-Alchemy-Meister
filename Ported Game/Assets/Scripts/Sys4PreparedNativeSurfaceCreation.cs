@@ -59,10 +59,10 @@ internal sealed class Sys4PreparedNativeSurfaceCreation:ISys4PreparedNativeSurfa
         if(source.BackendBinding is not Binding binding)throw new NotSupportedException("Reached native created source has no prepared owner.");
         var recipe=(binding.Slot,width,height,kind);Sys4PreparedRecordRasterHost.PreparedSourcePayload payload;
         if(occurrences.TryGetValue(recipe,out var queue)){
-            if(queue.Count==0)throw new NotSupportedException("Fresh native allocation occurrence pool exhausted; no reusable fallback.");
+            if(queue.Count==0)throw new NotSupportedException($"Fresh native allocation occurrence pool exhausted; no reusable fallback (slot{recipe.Item1} {recipe.Item2}x{recipe.Item3} kind{recipe.Item4}).");
             payload=queue.Dequeue();ConsumedOccurrenceCount++;
         }
-        else if(!prepared.TryGetValue(recipe,out payload!))throw new NotSupportedException("Reached native created slot/dimensions were not prepared.");
+        else if(!prepared.TryGetValue(recipe,out payload!))throw new NotSupportedException($"Reached native created slot/dimensions were not prepared (slot{recipe.Item1} {recipe.Item2}x{recipe.Item3} kind{recipe.Item4}).");
         host.RequirePayload(payload);if(kind==0)raster.ResetCreatedContent(payload.Key,payload.Token);else raster.ResetCreatedRenderTargetContent(payload.Key,payload.Token);binding.Payload=payload;return 0;
     }
     public void Bind(int slot,Sys4NativeCreatedSurface source)

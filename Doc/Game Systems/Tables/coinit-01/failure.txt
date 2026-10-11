@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\Tables\audit_coinit_callback.py", line 68, in main
+    try:run(out)
+        ~~~^^^^^
+  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\Tables\audit_coinit_callback.py", line 62, in run
+    copyproof=json.loads((AREA/'FieldMeanings/audit-03/result.json').read_text());assert copyproof['audit_script_sha256']==sha(AREA/'FieldMeanings/audit_revision.py')
+                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,3994 @@
+{
+  "status": "PASS",
+  "scope": "fresh PE1F4/1F5 whole-handler disassembly + bounded x86 projection vs independent nesting/clock/queue equations; dispatch target retained proof reused, children/native threads not executed",
+  "cases": 180,
+  "native_executable_sha256": "977923a70f4170a5bb5847cef2a1f05ef1e79b45699c1204af29243be6ee84f4",
+  "ranges": [
+    {
+      "start": "0x417c30",
+      "end": "0x417c7d",
+      "sha256": "90030abd8959200cc45b992cf23886a1c37f2624cc6b798ecf4b170089a82b53"
+    },
+    {
+      "start": "0x417c80",
+      "end": "0x417ccb",
+      "sha256": "1d0a39bb90cd5e532ddf7751de7e4e5abf2d2f0db608e183c4ab01bc9ae70d11"
+    }
+  ],
+  "instructions": [
+    {
+      "address": "0x417c30",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "address": "0x417c31",
+      "mnemonic": "mov",
+      "operands": "esi, ecx"
+    },
+    {
+      "address": "0x417c33",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esi + 0x57fa0]"
+    },
+    {
+      "address": "0x417c39",
+      "mnemonic": "mov",
+      "operands": "ecx, eax"
+    },
+    {
+      "address": "0x417c3b",
+      "mnemonic": "shl",
+      "operands": "ecx, 4"
+    },
+    {
+      "address": "0x417c3e",
+      "mnemonic": "sub",
+      "operands": "ecx, eax"
+    },
+    {
+      "address": "0x417c40",
+      "mnemonic": "mov",
+      "operands": "eax, 1"
+    },
+    {
+      "address": "0x417c45",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + ecx*8 + 0x58014], eax"
+    },
+    {
+      "address": "0x417c4c",
+      "mnemonic": "cmp",
+      "operands": "dword ptr [esi + 0x635d8], 0"
+    },
+    {
+      "address": "0x417c53",
+      "mnemonic": "je",
+      "operands": "0x417c5d"
+    },
+    {
+      "address": "0x417c55",
+      "mnemonic": "add",
+      "operands": "dword ptr [esi + 0x635dc], eax"
+    },
+    {
+      "address": "0x417c5b",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "address": "0x417c5c",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "address": "0x417c5d",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x635d8], eax"
+    },
+    {
+      "address": "0x417c63",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x5743f0]"
+    },
+    {
+      "address": "0x417c69",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esi + 0x55df0]"
+    },
+    {
+      "address": "0x417c6f",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x55df4], edx"
+    },
+    {
+      "address": "0x417c75",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x55df0], eax"
+    },
+    {
+      "address": "0x417c7b",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "address": "0x417c7c",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "address": "0x417c80",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ecx + 0x57fa0]"
+    },
+    {
+      "address": "0x417c86",
+      "mnemonic": "mov",
+      "operands": "edx, eax"
+    },
+    {
+      "address": "0x417c88",
+      "mnemonic": "shl",
+      "operands": "edx, 4"
+    },
+    {
+      "address": "0x417c8b",
+      "mnemonic": "sub",
+      "operands": "edx, eax"
+    },
+    {
+      "address": "0x417c8d",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx + edx*8 + 0x58014], 1"
+    },
+    {
+      "address": "0x417c98",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ecx + 0x635dc]"
+    },
+    {
+      "address": "0x417c9e",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "address": "0x417ca0",
+      "mnemonic": "jle",
+      "operands": "0x417caa"
+    },
+    {
+      "address": "0x417ca2",
+      "mnemonic": "dec",
+      "operands": "eax"
+    },
+    {
+      "address": "0x417ca3",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx + 0x635dc], eax"
+    },
+    {
+      "address": "0x417ca9",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "address": "0x417caa",
+      "mnemonic": "cmp",
+      "operands": "dword ptr [ecx + 0x635d8], 0"
+    },
+    {
+      "address": "0x417cb1",
+      "mnemonic": "je",
+      "operands": "0x417ca9"
+    },
+    {
+      "address": "0x417cb3",
+      "mnemonic": "cmp",
+      "operands": "dword ptr [ecx + 0x73d60], 0"
+    },
+    {
+      "address": "0x417cba",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx + 0x635d8], 0"
+    },
+    {
+      "address": "0x417cc4",
+      "mnemonic": "jne",
+      "operands": "0x417ca9"
+    },
+    {
+      "address": "0x417cc6",
+      "mnemonic": "jmp",
+      "operands": "0x40f4d0"
+    }
+  ],
+  "time_import": [
+    "WINMM.dll",
+    "timeGetTime"
+  ],
+  "queue_proof_sha256": "0b08a429882338565c9830d473e279c7ba171ac7aab9ad4d16d67831fe0a91a9",
+  "capstone_version": "5.0.7",
+  "fixtures": [
+    {
+      "input": [
+        0,
+        -1,
+        0,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -1,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        -1,
+        0,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -1,
+        "0x73d60": 0,
+        "0x55df0": 0,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        -1,
+        0,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -1,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        -1,
+        0,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -1,
+        "0x73d60": 0,
+        "0x55df0": 2147483647,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        -1,
+        0,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -1,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        -1,
+        0,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -1,
+        "0x73d60": 0,
+        "0x55df0": -1,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        -1,
+        1,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -1,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        -1,
+        1,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -1,
+        "0x73d60": 1,
+        "0x55df0": 0,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        -1,
+        1,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -1,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        -1,
+        1,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -1,
+        "0x73d60": 1,
+        "0x55df0": 2147483647,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        -1,
+        1,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -1,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        -1,
+        1,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -1,
+        "0x73d60": 1,
+        "0x55df0": -1,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 0,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        0,
+        0,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        0,
+        0,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 2147483647,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        0,
+        0,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        0,
+        0,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": -1,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 0,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        0,
+        1,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        0,
+        1,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 2147483647,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        0,
+        1,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        0,
+        1,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": -1,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 0,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        1,
+        0,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        1,
+        0,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 2147483647,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        1,
+        0,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        1,
+        0,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": -1,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 0,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        1,
+        1,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        1,
+        1,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 2147483647,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        1,
+        1,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        1,
+        1,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": -1,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 1,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 1,
+        "0x73d60": 0,
+        "0x55df0": 0,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        2,
+        0,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 1,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        2,
+        0,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 1,
+        "0x73d60": 0,
+        "0x55df0": 2147483647,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        2,
+        0,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 1,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        2,
+        0,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 1,
+        "0x73d60": 0,
+        "0x55df0": -1,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 1,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 1,
+        "0x73d60": 1,
+        "0x55df0": 0,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        2,
+        1,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 1,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        2,
+        1,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 1,
+        "0x73d60": 1,
+        "0x55df0": 2147483647,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        2,
+        1,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 1,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        2,
+        1,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 1,
+        "0x73d60": 1,
+        "0x55df0": -1,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        2147483647,
+        0,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 2147483646,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        2147483647,
+        0,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 2147483646,
+        "0x73d60": 0,
+        "0x55df0": 0,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        2147483647,
+        0,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 2147483646,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        2147483647,
+        0,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 2147483646,
+        "0x73d60": 0,
+        "0x55df0": 2147483647,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        2147483647,
+        0,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 2147483646,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        2147483647,
+        0,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 2147483646,
+        "0x73d60": 0,
+        "0x55df0": -1,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        2147483647,
+        1,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 2147483646,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        2147483647,
+        1,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 2147483646,
+        "0x73d60": 1,
+        "0x55df0": 0,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        2147483647,
+        1,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 2147483646,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        2147483647,
+        1,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 2147483646,
+        "0x73d60": 1,
+        "0x55df0": 2147483647,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        0,
+        2147483647,
+        1,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 2147483646,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        0,
+        2147483647,
+        1,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [
+        "timeGetTime"
+      ],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 2147483646,
+        "0x73d60": 1,
+        "0x55df0": -1,
+        "0x55df4": 123
+      }
+    },
+    {
+      "input": [
+        1,
+        -1,
+        0,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -1,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        -1,
+        0,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        -1,
+        0,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -1,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        -1,
+        0,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        -1,
+        0,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -1,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        -1,
+        0,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        -1,
+        1,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -1,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        -1,
+        1,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        -1,
+        1,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -1,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        -1,
+        1,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        -1,
+        1,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -1,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        -1,
+        1,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        0,
+        0,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        0,
+        0,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        0,
+        0,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        0,
+        0,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        0,
+        1,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        0,
+        1,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        0,
+        1,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        0,
+        1,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 1,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        1,
+        0,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        1,
+        0,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 1,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        1,
+        0,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        1,
+        0,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 1,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 1,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        1,
+        1,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        1,
+        1,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 1,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        1,
+        1,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        1,
+        1,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 1,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 1,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 2,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        2,
+        0,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 1,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        2,
+        0,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 2,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        2,
+        0,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 1,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        2,
+        0,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 2,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        2,
+        1,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 1,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        2,
+        1,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 2,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        2,
+        1,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 1,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        2,
+        1,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 2,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        2,
+        1,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 1,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        2,
+        1,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 2,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        2147483647,
+        0,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 2147483646,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        2147483647,
+        0,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -2147483648,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        2147483647,
+        0,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 2147483646,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        2147483647,
+        0,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -2147483648,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        2147483647,
+        0,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 2147483646,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        2147483647,
+        0,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -2147483648,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        2147483647,
+        1,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 2147483646,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        2147483647,
+        1,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -2147483648,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        2147483647,
+        1,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 2147483646,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        2147483647,
+        1,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -2147483648,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        2147483647,
+        1,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 1,
+        "0x635dc": 2147483646,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        1,
+        2147483647,
+        1,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -2147483648,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        -1,
+        0,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -1,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        -1,
+        0,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        -1,
+        0,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -1,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        -1,
+        0,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        -1,
+        0,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -1,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        -1,
+        0,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        -1,
+        1,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -1,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        -1,
+        1,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        -1,
+        1,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -1,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        -1,
+        1,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        -1,
+        1,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -1,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        -1,
+        1,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        0,
+        0,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        0,
+        0,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        0,
+        0,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        0,
+        0,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        0,
+        0,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        0,
+        0,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        0,
+        1,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        0,
+        1,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        0,
+        1,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        0,
+        1,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        0,
+        1,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        0,
+        1,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        1,
+        0,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        1,
+        0,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 1,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        1,
+        0,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        1,
+        0,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 1,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        1,
+        0,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 0,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        1,
+        0,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 1,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        1,
+        1,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        1,
+        1,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 1,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        1,
+        1,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        1,
+        1,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 1,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        1,
+        1,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 0,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        1,
+        1,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 1,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        2,
+        0,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 1,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        2,
+        0,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 2,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        2,
+        0,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 1,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        2,
+        0,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 2,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        2,
+        0,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 1,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        2,
+        0,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 2,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        2,
+        1,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 1,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        2,
+        1,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 2,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        2,
+        1,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 1,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        2,
+        1,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 2,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        2,
+        1,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 1,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        2,
+        1,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 2,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        2147483647,
+        0,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 2147483646,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        2147483647,
+        0,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -2147483648,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        2147483647,
+        0,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 2147483646,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        2147483647,
+        0,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -2147483648,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        2147483647,
+        0,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 2147483646,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        2147483647,
+        0,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [
+        "pending-script-dispatch"
+      ],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -2147483648,
+        "0x73d60": 0,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        2147483647,
+        1,
+        0
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 2147483646,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        2147483647,
+        1,
+        0
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -2147483648,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        2147483647,
+        1,
+        2147483647
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 2147483646,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        2147483647,
+        1,
+        2147483647
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -2147483648,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        2147483647,
+        1,
+        4294967295
+      ],
+      "path": "end-alone",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": -1,
+        "0x635dc": 2147483646,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    },
+    {
+      "input": [
+        -1,
+        2147483647,
+        1,
+        4294967295
+      ],
+      "path": "begin-end",
+      "begin_events": [],
+      "end_events": [],
+      "after": {
+        "0x57fa0": 2,
+        "0x58104": 1,
+        "0x635d8": 0,
+        "0x635dc": -2147483648,
+        "0x73d60": 1,
+        "0x55df0": 123,
+        "0x55df4": 456
+      }
+    }
+  ],
+  "script_sha256": "6c8ee86fa5ff16f6469ec2352c39c4d2666193e37bf2cbfb59f916bc4f1c23bf"
+}

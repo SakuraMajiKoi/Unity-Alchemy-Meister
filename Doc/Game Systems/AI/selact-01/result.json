@@ -1,0 +1,3911 @@
+{
+  "status": "PASS",
+  "scope": "SELACT573..59E role assignment and three identical five-instruction publications only; explicit local mapping fixtures; no UI/selection-generation/helpers/native runtime execution",
+  "effective_vfs": "logical_id=SELACT.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\SELACT.BIN\nlength=32024\nsha256=BCCA9B6F118B961B7580861C1EC061CAE9B82B26EFD3ADC3B2D5F4B4B3CF8480\nheader=5359533434333320DE0F000001000000020000000700000001000000020000001C00000000000000201F000007000000201F000010000000271F00008F000000\ndimensions=unsupported\n",
+  "publication_blocks": [
+    [
+      "0xf6",
+      "0x115"
+    ],
+    [
+      "0x544",
+      "0x563"
+    ],
+    [
+      "0xb45",
+      "0xb64"
+    ]
+  ],
+  "cases": 162,
+  "fixtures": [
+    {
+      "input": [
+        0,
+        7,
+        0,
+        0,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        7,
+        0,
+        0,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        7,
+        0,
+        0,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        7,
+        0,
+        100,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        7,
+        0,
+        100,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        7,
+        0,
+        100,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        7,
+        0,
+        207,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        7,
+        0,
+        207,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        7,
+        0,
+        207,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        7,
+        21,
+        0,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        7,
+        21,
+        0,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        7,
+        21,
+        0,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        7,
+        21,
+        100,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        7,
+        21,
+        100,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        7,
+        21,
+        100,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        7,
+        21,
+        207,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        7,
+        21,
+        207,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        7,
+        21,
+        207,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        7,
+        999,
+        0,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        7,
+        999,
+        0,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        7,
+        999,
+        0,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        7,
+        999,
+        100,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        7,
+        999,
+        100,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        7,
+        999,
+        100,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        7,
+        999,
+        207,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        7,
+        999,
+        207,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        7,
+        999,
+        207,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        0,
+        0,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          0
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        0,
+        0,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          0
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        0,
+        0,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          0
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        0,
+        100,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          0
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        0,
+        100,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          0
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        0,
+        100,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          0
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        0,
+        207,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          0
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        0,
+        207,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          0
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        0,
+        207,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          0
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        21,
+        0,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          21
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        21,
+        0,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          21
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        21,
+        0,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          21
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        21,
+        100,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          21
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        21,
+        100,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          21
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        21,
+        100,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          21
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        21,
+        207,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          21
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        21,
+        207,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          21
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        21,
+        207,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          21
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        999,
+        0,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          999
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        999,
+        0,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          999
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        999,
+        0,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          999
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        999,
+        100,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          999
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        999,
+        100,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          999
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        999,
+        100,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          999
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        999,
+        207,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          999
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        999,
+        207,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          999
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        0,
+        21,
+        999,
+        207,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          999
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        0,
+        0,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        0,
+        0,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        0,
+        0,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        0,
+        100,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        0,
+        100,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        0,
+        100,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        0,
+        207,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        0,
+        207,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        0,
+        207,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        21,
+        0,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        21,
+        0,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        21,
+        0,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        21,
+        100,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        21,
+        100,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        21,
+        100,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        21,
+        207,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        21,
+        207,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        21,
+        207,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        999,
+        0,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        999,
+        0,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        999,
+        0,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        999,
+        100,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        999,
+        100,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        999,
+        100,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        999,
+        207,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        999,
+        207,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        7,
+        999,
+        207,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        0,
+        0,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c5f",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        0,
+        0,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c5f",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        0,
+        0,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c5f",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        0,
+        100,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c5f",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        0,
+        100,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c5f",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        0,
+        100,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c5f",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        0,
+        207,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c5f",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        0,
+        207,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c5f",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        0,
+        207,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c5f",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        21,
+        0,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c5f",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        21,
+        0,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c5f",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        21,
+        0,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c5f",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        21,
+        100,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c5f",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        21,
+        100,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c5f",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        21,
+        100,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c5f",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        21,
+        207,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c5f",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        21,
+        207,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c5f",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        21,
+        207,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c5f",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        999,
+        0,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c5f",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        999,
+        0,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c5f",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        999,
+        0,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c5f",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        999,
+        100,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c5f",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        999,
+        100,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c5f",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        999,
+        100,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c5f",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        999,
+        207,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c5f",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        999,
+        207,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c5f",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        1,
+        21,
+        999,
+        207,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 21,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c5f",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        0,
+        0,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        0,
+        0,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        0,
+        0,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        0,
+        100,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        0,
+        100,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        0,
+        100,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        0,
+        207,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        0,
+        207,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        0,
+        207,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          0
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        21,
+        0,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        21,
+        0,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        21,
+        0,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        21,
+        100,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        21,
+        100,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        21,
+        100,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        21,
+        207,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        21,
+        207,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        21,
+        207,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          21
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        999,
+        0,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        999,
+        0,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        999,
+        0,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        999,
+        100,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        999,
+        100,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        999,
+        100,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        999,
+        207,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        999,
+        207,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        7,
+        999,
+        207,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 7,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c51",
+          999
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        0,
+        0,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          0
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        0,
+        0,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          0
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        0,
+        0,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          0
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        0,
+        100,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          0
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        0,
+        100,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          0
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        0,
+        100,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          0
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        0,
+        207,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          0
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        0,
+        207,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          0
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        0,
+        207,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          0
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        21,
+        0,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          21
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        21,
+        0,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          21
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        21,
+        0,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          21
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        21,
+        100,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          21
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        21,
+        100,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          21
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        21,
+        100,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          21
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        21,
+        207,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          21
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        21,
+        207,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          21
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        21,
+        207,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          21
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        999,
+        0,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          999
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        999,
+        0,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          999
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        999,
+        0,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          999
+        ],
+        [
+          "0x60c51",
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        999,
+        100,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          999
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        999,
+        100,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          999
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        999,
+        100,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          999
+        ],
+        [
+          "0x60c51",
+          100
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        999,
+        207,
+        [
+          "0xf6",
+          "0x115"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          999
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        999,
+        207,
+        [
+          "0x544",
+          "0x563"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          999
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    },
+    {
+      "input": [
+        4,
+        21,
+        999,
+        207,
+        [
+          "0xb45",
+          "0xb64"
+        ]
+      ],
+      "selected_owner": 21,
+      "paired_owner": 7,
+      "writes": [
+        [
+          "0x60c5f",
+          999
+        ],
+        [
+          "0x60c51",
+          207
+        ]
+      ]
+    }
+  ],
+  "script_sha256": "243f73e6655a7cf3da2378e3685a3931fdacab892dc3ff790eecde35de879ea9"
+}

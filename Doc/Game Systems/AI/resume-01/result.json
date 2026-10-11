@@ -1,0 +1,9334 @@
+{
+  "status": "PASS",
+  "scope": "FIELD8C45..8C67 and8DE6..8E44 raw control windows; middle preparation and BTL/helpers opaque; synthetic wait/pending effects; no native battle/runtime execution",
+  "effective_vfs": "logical_id=FIELD.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\patch\\FIELD.BIN\nlength=214932\nsha256=0C93C6815A7B6903564000FF470D4C5854B5BAAC4C994CDDCDA81899E25CBFD4\nheader=53595334343333204254000004000000020000001500000001000000050000001C00000001000000C8CF000091000000C9CF00007C0100005AD00000A0000000\ndimensions=unsupported\n",
+  "instructions": 28,
+  "cases": 240,
+  "fixtures": [
+    {
+      "input": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        0,
+        16,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        0,
+        0,
+        16,
+        0,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        0,
+        0,
+        16,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        0,
+        16,
+        0,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        0,
+        16,
+        1,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        0,
+        16,
+        1,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        0,
+        16,
+        1,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        0,
+        16,
+        1,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        0,
+        6,
+        0,
+        0,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        0,
+        6,
+        0,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        6,
+        0,
+        0,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        6,
+        0,
+        1,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        6,
+        0,
+        1,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        6,
+        0,
+        1,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        6,
+        0,
+        1,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        6,
+        1,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        0,
+        6,
+        1,
+        0,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        0,
+        6,
+        1,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        6,
+        1,
+        0,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        6,
+        1,
+        1,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        6,
+        1,
+        1,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        6,
+        1,
+        1,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        6,
+        1,
+        1,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        6,
+        16,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        0,
+        6,
+        16,
+        0,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        0,
+        6,
+        16,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        6,
+        16,
+        0,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        6,
+        16,
+        1,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        6,
+        16,
+        1,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        6,
+        16,
+        1,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        6,
+        16,
+        1,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        7,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        0,
+        7,
+        0,
+        0,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        0,
+        7,
+        0,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        7,
+        0,
+        0,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        7,
+        0,
+        1,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        7,
+        0,
+        1,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        7,
+        0,
+        1,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        7,
+        0,
+        1,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        7,
+        1,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        0,
+        7,
+        1,
+        0,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        0,
+        7,
+        1,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        7,
+        1,
+        0,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        7,
+        1,
+        1,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        7,
+        1,
+        1,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        7,
+        1,
+        1,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        7,
+        1,
+        1,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        7,
+        16,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        0,
+        7,
+        16,
+        0,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        0,
+        7,
+        16,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        7,
+        16,
+        0,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        7,
+        16,
+        1,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        7,
+        16,
+        1,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        7,
+        16,
+        1,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        7,
+        16,
+        1,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        0,
+        8,
+        0,
+        0,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        0,
+        8,
+        0,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        8,
+        0,
+        0,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        8,
+        0,
+        1,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        8,
+        0,
+        1,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        8,
+        0,
+        1,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        8,
+        0,
+        1,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        8,
+        1,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        0,
+        8,
+        1,
+        0,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        0,
+        8,
+        1,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        8,
+        1,
+        0,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        8,
+        1,
+        1,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        8,
+        1,
+        1,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        8,
+        1,
+        1,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        8,
+        1,
+        1,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        8,
+        16,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        0,
+        8,
+        16,
+        0,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        0,
+        8,
+        16,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        8,
+        16,
+        0,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        8,
+        16,
+        1,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        8,
+        16,
+        1,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        8,
+        16,
+        1,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        8,
+        16,
+        1,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        9,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        0,
+        9,
+        0,
+        0,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        0,
+        9,
+        0,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        9,
+        0,
+        0,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        9,
+        0,
+        1,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        9,
+        0,
+        1,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        9,
+        0,
+        1,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        9,
+        0,
+        1,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        9,
+        1,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        0,
+        9,
+        1,
+        0,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        0,
+        9,
+        1,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        9,
+        1,
+        0,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        9,
+        1,
+        1,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        9,
+        1,
+        1,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        9,
+        1,
+        1,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        9,
+        1,
+        1,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        9,
+        16,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        0,
+        9,
+        16,
+        0,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        0,
+        9,
+        16,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        9,
+        16,
+        0,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ],
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        0,
+        9,
+        16,
+        1,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        9,
+        16,
+        1,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        9,
+        16,
+        1,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        0,
+        9,
+        16,
+        1,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "opaque-preparation",
+          "8C68..8DE5"
+        ],
+        [
+          "helper",
+          "0xa753",
+          6,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 6,
+        "993754": 0,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 1,
+      "exit_word": "0x8dfa"
+    },
+    {
+      "input": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 0,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 0,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 0,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 0,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 0,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 0,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 0,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 0,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 0,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 0,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 0,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 0,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 0,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 0,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 0,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 0,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        0,
+        16,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 0,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        0,
+        16,
+        0,
+        0,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 0,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        0,
+        16,
+        0,
+        1,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 0,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        0,
+        16,
+        0,
+        1,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 0,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        0,
+        16,
+        1,
+        0,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 0,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        0,
+        16,
+        1,
+        0,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 0,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        0,
+        16,
+        1,
+        1,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 0,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        0,
+        16,
+        1,
+        1,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 0,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        6,
+        0,
+        0,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        1,
+        6,
+        0,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        1,
+        6,
+        0,
+        0,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        1,
+        6,
+        0,
+        1,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        6,
+        0,
+        1,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        1,
+        6,
+        0,
+        1,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        1,
+        6,
+        0,
+        1,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 2
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        1,
+        6,
+        1,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        6,
+        1,
+        0,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        1,
+        6,
+        1,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        1,
+        6,
+        1,
+        0,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        1,
+        6,
+        1,
+        1,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        6,
+        1,
+        1,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        1,
+        6,
+        1,
+        1,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        1,
+        6,
+        1,
+        1,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 3
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        1,
+        6,
+        16,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        6,
+        16,
+        0,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        1,
+        6,
+        16,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        1,
+        6,
+        16,
+        0,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        1,
+        6,
+        16,
+        1,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        6,
+        16,
+        1,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ],
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        1,
+        6,
+        16,
+        1,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        1,
+        6,
+        16,
+        1,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "script",
+          "0x448f",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0x1752",
+          6,
+          null
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          7
+        ],
+        [
+          "helper",
+          "0xbbef",
+          6,
+          49
+        ],
+        [
+          "helper",
+          "0xa753",
+          8,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 8,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 18
+      },
+      "response": 1,
+      "exit_word": "0x8e2a"
+    },
+    {
+      "input": [
+        1,
+        7,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        7,
+        0,
+        0,
+        0,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        7,
+        0,
+        0,
+        1,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        7,
+        0,
+        0,
+        1,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        7,
+        0,
+        1,
+        0,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        7,
+        0,
+        1,
+        0,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        7,
+        0,
+        1,
+        1,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        7,
+        0,
+        1,
+        1,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        7,
+        1,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        7,
+        1,
+        0,
+        0,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        7,
+        1,
+        0,
+        1,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        7,
+        1,
+        0,
+        1,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        7,
+        1,
+        1,
+        0,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        7,
+        1,
+        1,
+        0,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        7,
+        1,
+        1,
+        1,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        7,
+        1,
+        1,
+        1,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        7,
+        16,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        7,
+        16,
+        0,
+        0,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        7,
+        16,
+        0,
+        1,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        7,
+        16,
+        0,
+        1,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        7,
+        16,
+        1,
+        0,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        7,
+        16,
+        1,
+        0,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        7,
+        16,
+        1,
+        1,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        7,
+        16,
+        1,
+        1,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        8,
+        0,
+        0,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        1,
+        8,
+        0,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        8,
+        0,
+        0,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        1,
+        8,
+        0,
+        1,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        8,
+        0,
+        1,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        1,
+        8,
+        0,
+        1,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        8,
+        0,
+        1,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        1,
+        8,
+        1,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        8,
+        1,
+        0,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        1,
+        8,
+        1,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        8,
+        1,
+        0,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        1,
+        8,
+        1,
+        1,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        8,
+        1,
+        1,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        1,
+        8,
+        1,
+        1,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        8,
+        1,
+        1,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        1,
+        8,
+        16,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        8,
+        16,
+        0,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        1,
+        8,
+        16,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        8,
+        16,
+        0,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        1,
+        8,
+        16,
+        1,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        8,
+        16,
+        1,
+        0,
+        1
+      ],
+      "events": [
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        1,
+        8,
+        16,
+        1,
+        1,
+        0
+      ],
+      "events": [
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 0,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        8,
+        16,
+        1,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "helper",
+          "0xa753",
+          7,
+          null
+        ]
+      ],
+      "output": {
+        "17037": 1,
+        "12400": 7,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 1,
+      "exit_word": "0x8e3f"
+    },
+    {
+      "input": [
+        1,
+        9,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 9,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        9,
+        0,
+        0,
+        0,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 9,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        9,
+        0,
+        0,
+        1,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 9,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        9,
+        0,
+        0,
+        1,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 9,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        9,
+        0,
+        1,
+        0,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 9,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        9,
+        0,
+        1,
+        0,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 9,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        9,
+        0,
+        1,
+        1,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 9,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        9,
+        0,
+        1,
+        1,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 9,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 0
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        9,
+        1,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 9,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        9,
+        1,
+        0,
+        0,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 9,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        9,
+        1,
+        0,
+        1,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 9,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        9,
+        1,
+        0,
+        1,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 9,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        9,
+        1,
+        1,
+        0,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 9,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        9,
+        1,
+        1,
+        0,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 9,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        9,
+        1,
+        1,
+        1,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 9,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        9,
+        1,
+        1,
+        1,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 9,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 1
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        9,
+        16,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 9,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        9,
+        16,
+        0,
+        0,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 9,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        9,
+        16,
+        0,
+        1,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 9,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        9,
+        16,
+        0,
+        1,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 9,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        9,
+        16,
+        1,
+        0,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 9,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        9,
+        16,
+        1,
+        0,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 9,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        9,
+        16,
+        1,
+        1,
+        0
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 9,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    },
+    {
+      "input": [
+        1,
+        9,
+        16,
+        1,
+        1,
+        1
+      ],
+      "events": [],
+      "output": {
+        "17037": 0,
+        "12400": 9,
+        "993754": 77,
+        "342210": 7,
+        "342211": 49,
+        "17034": 16
+      },
+      "response": 0,
+      "exit_word": "0x8e45"
+    }
+  ],
+  "script_sha256": "5fa4a4825b7c056ea6df9d60829263b11cc0085e36cf8a3386b08dd33d68e10a"
+}

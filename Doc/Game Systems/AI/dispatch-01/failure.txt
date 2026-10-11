@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\AI\audit_result_dispatch.py", line 37, in main
+    try:run(out)
+        ~~~^^^^^
+  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\AI\audit_result_dispatch.py", line 15, in run
+    probe=subprocess.run([str(m.FILES['vfs_probe']),str(m.FILES['effective_data_root']),'0x3434'],capture_output=True,text=True,check=True,timeout=30);assert 'sha256='+PIN.upper() in probe.stdout
+                                                                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

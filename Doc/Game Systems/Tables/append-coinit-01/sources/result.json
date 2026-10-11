@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "scope": "six append AI initializer source identities and indexed numeric metadata only; metadata probe with null output, selected slices in memory, strings skipped; no native mount/startup execution",
+  "sources": [
+    {
+      "name": "COINIT1",
+      "id": "0x1000231",
+      "namespace": 1,
+      "index": "APPEND01.AAI",
+      "index_sha256": "d7519d1ecaa122dffb2db40b376b02395602687b392c6a72e6c6af08e18ba73a",
+      "local": 561,
+      "logical": "$1$COINIT.BIN",
+      "archive": "APPEND01.ALF",
+      "offset": 131927602,
+      "length": 13348,
+      "archive_entry_sha256": "ebed9089b9cabc8e8af53fdcd18d26e26412da678353d52a267dd0700d72f28a",
+      "selected": "Original Translated Game\\$1$COINIT.BIN",
+      "effective_sha256": "10e15b2d4a4f3070fb82b0802f7fa51c5ba6a9ae1d16d46cd9cf6bdda62b2431",
+      "readable": "ENG_Patched/$1$COINIT.BIN",
+      "instructions": 107,
+      "string_opcodes_skipped": 0,
+      "numeric_sha256": "0e2da66c5935be817a2284e7018d890cbc4ea2b11a3ca5aeba1d864343d34e4e"
+    },
+    {
+      "name": "COINIT2",
+      "id": "0x2000115",
+      "namespace": 2,
+      "index": "APPEND02.AAI",
+      "index_sha256": "b35949bd801a07502a4b2354dd1de1fcd35aeddd842677c4bd5db777bb9725c6",
+      "local": 277,
+      "logical": "$2$COINIT.BIN",
+      "archive": "APPEND02.ALF",
+      "offset": 38307647,
+      "length": 64,
+      "archive_entry_sha256": "42ec7dfa014b307a4cda595238587e8e60acc7ab4c3a8fc0139d3ba9d3f2c593",
+      "selected": "archive entry",
+      "effective_sha256": "42ec7dfa014b307a4cda595238587e8e60acc7ab4c3a8fc0139d3ba9d3f2c593",
+      "readable": "ALF_ORIGINAL/APPEND02/$2$COINIT.BIN",
+      "instructions": 1,
+      "string_opcodes_skipped": 0,
+      "numeric_sha256": "53e15f00bc55b2245afc76c143c65abe24c627def586063d00a652be3a36c89b"
+    },
+    {
+      "name": "COINIT3",
+      "id": "0x300024f",
+      "namespace": 3,
+      "index": "APPEND03.AAI",
+      "index_sha256": "85598367083faee30bab67e64c1f5ae3b5af57e712d4aa01837b82ceb762774e",
+      "local": 591,
+      "logical": "$3$COINIT.BIN",
+      "archive": "APPEND03.ALF",
+      "offset": 74788531,
+      "length": 64,
+      "archive_entry_sha256": "42ec7dfa014b307a4cda595238587e8e60acc7ab4c3a8fc0139d3ba9d3f2c593",
+      "selected": "archive entry",
+      "effective_sha256": "42ec7dfa014b307a4cda595238587e8e60acc7ab4c3a8fc0139d3ba9d3f2c593",
+      "readable": "ALF_ORIGINAL/APPEND03/$3$COINIT.BIN",
+      "instructions": 1,
+      "string_opcodes_skipped": 0,
+      "numeric_sha256": "53e15f00bc55b2245afc76c143c65abe24c627def586063d00a652be3a36c89b"
+    }
+  ],
+  "metadata_probe": {
+    "Tools\\LegacyProbe\\bin\\Release\\net8.0\\LegacyProbe.exe": "f3b2d4ac41c58c7f0a93362fa3527fb640e4bd25e7549ff58031454efd526a67",
+    "Tools\\LegacyProbe\\bin\\Release\\net8.0\\LegacyProbe.dll": "71421b3abd1a5048c627680c69573e1bef4e062cb587cf1b2c05f46960d174c5",
+    "Tools\\LegacyProbe\\Program.cs": "85ef87c59c329860154a2c1e7226cb0180f77287fb2a8b0f459ce0507b7c83eb"
+  },
+  "script_sha256": "cc95732c5124f2fa204a00812ed4a30421379718e5a3ac4931e962097f0ca17e"
+}

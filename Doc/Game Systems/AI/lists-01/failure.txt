@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\AI\audit_scope_lists.py", line 40, in main
+    try:run(out)
+        ~~~^^^^^
+  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\AI\audit_scope_lists.py", line 29, in run
+    env['INITIAL']={4:eligible,7:100,10:bounds[0],11:bounds[1]};actual,events,draws=project(code,maximum,g);want=dict(g)
+                                                                                    ~~~~~~~^^^^^^^^^^^^^^^^
+  File "<owned CALCSCOPE list publication>", line 33, in project
+AssertionError

@@ -1246,6 +1246,39 @@
       "subsystem": "native-codec-outer-headers",
       "test": "NativeOuterHeader465Audit"
     },
+    "466c81c497b224e11024670f": {
+      "build": "CombatBoundaryProbe Debug 2026-10-11T20:23 (511 blend/queue composites; LOGO path unchanged)",
+      "candidate_family": "143754cf023a0bdad63d1d31",
+      "cause": null,
+      "classification": "performance-budget",
+      "normalized_signature": "LOGO modal single-pass spike: pass252 27.36ms (render 0.95ms, vm 26.41ms), gc0=0; overBudget=1",
+      "occurrences": {
+        "abddb8f3d2769e81e6e7a966": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeBlend511Dev7/native-opening360-frame-budget.json",
+            "sha256": "25edc1d3fe0ff030235bf0488a65df6d1ddd171ff53e03343e55ab2d1439c965"
+          },
+          "measurements": {
+            "frameMaxMs": 27.3571,
+            "overBudget": 1,
+            "slowCopyTicks": 2298,
+            "slowGc0": 0,
+            "slowMovieTicks": 60110,
+            "slowPass": 252,
+            "slowPublishTicks": 57641,
+            "slowRenderMs": 0.9519,
+            "slowVmMs": 26.4052,
+            "slowYieldTicks": 4794
+          },
+          "raw_signature": "InvalidOperationException Native ADV startup: actual scoped LOGO modal host/render calls meet strict frame budget",
+          "recorded_build": "CombatBoundaryProbe Debug 2026-10-11T20:23 (511 blend/queue composites; LOGO path unchanged)",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "logo-modal-frame-budget",
+      "test": "CombatBoundaryProbe --native-startup-title364 single dev run (LOGO modal movie frame budget)"
+    },
     "47288f87530d7dc04f16562e": {
       "build": null,
       "candidate_family": "1043cfcf599e2fc23060fb13",
@@ -1808,6 +1841,39 @@
       "subsystem": "unclassified",
       "test": "result.json"
     },
+    "68d4cf47ac3a54316271fc85": {
+      "build": "CombatBoundaryProbe Debug 2026-10-11T19:27 (509 0x28 stripe transition; LOGO path unchanged)",
+      "candidate_family": "e102163f0b1cd2a14bbe048c",
+      "cause": null,
+      "classification": "performance-budget",
+      "normalized_signature": "LOGO modal single-pass spike: pass218 25.31ms (render 19.14ms, vm 6.17ms), gc0=0; overBudget=1",
+      "occurrences": {
+        "3dab5eab920c57135e837ec9": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeStripe509Dev16/native-opening360-frame-budget.json",
+            "sha256": "0ebaf41e63e7a1fded503289b9d7aa8e510cf3c4523380d41af177a0615f7ca1"
+          },
+          "measurements": {
+            "frameMaxMs": 25.3102,
+            "overBudget": 1,
+            "slowCopyTicks": 3555,
+            "slowGc0": 0,
+            "slowMovieTicks": 14834,
+            "slowPass": 218,
+            "slowPublishTicks": 11075,
+            "slowRenderMs": 19.1435,
+            "slowVmMs": 6.1667,
+            "slowYieldTicks": 45898
+          },
+          "raw_signature": "InvalidOperationException Native ADV startup: actual scoped LOGO modal host/render calls meet strict frame budget",
+          "recorded_build": "CombatBoundaryProbe Debug 2026-10-11T19:27 (509 0x28 stripe transition; LOGO path unchanged)",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "logo-modal-frame-budget",
+      "test": "CombatBoundaryProbe --native-startup-title364 single dev run (LOGO modal movie frame budget)"
+    },
     "6bd783e43b17ff32a601b825": {
       "build": null,
       "candidate_family": "080546a5d4483b6eb6a85976",
@@ -2301,6 +2367,31 @@
       "resolution": "unresolved",
       "subsystem": "unclassified",
       "test": "build.stdout.log"
+    },
+    "8a6f9a3ca6b687351973fa60": {
+      "build": "Ported Game sources at 508 (DBCS ADV glyphs on font44C, 45C560 centring classes) compiled by Unity in-run",
+      "candidate_family": "6072eeccfce56eeb6c6cf771",
+      "cause": null,
+      "classification": "performance-budget",
+      "normalized_signature": "NativeAdvTextureClearTests representative clear/render budget-or-warm-allocation check failed; the check message carried no values (diagnostic since extended with maxMs/p50Ms/allocatedBytes)",
+      "occurrences": {
+        "3bf92f206c6a4a46584b55fb": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/UnityQueueHost508Frame/unity.log",
+            "sha256": "9e145ea5933c8645eb3b5b47f3582998703e2fed3068f43ef3e18718de298350"
+          },
+          "measurements": {
+            "allocatedBytes": null,
+            "maxMs": null
+          },
+          "raw_signature": "InvalidOperationException: Native ADV texture clear: representative clear/render within strict frame budget and zero warm allocation",
+          "recorded_build": "Ported Game sources at 508 (DBCS ADV glyphs on font44C, 45C560 centring classes) compiled by Unity in-run",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-adv-texture-clear-budget",
+      "test": "Test-UnityPreparedType0Queue.ps1 -FrameQueue (UnityQueueHost508Frame), Unity 6000.5.8f1 batchmode"
     },
     "8aae4b0314337d6a065d1c22": {
       "build": null,
@@ -3435,6 +3526,39 @@
       "subsystem": "unclassified",
       "test": "result.json"
     },
+    "d16de98d1263b1313f5d5675": {
+      "build": "CombatBoundaryProbe Debug 2026-10-11T19:22 (509 0x28 stripe transition; LOGO path unchanged)",
+      "candidate_family": "5ab72706f0d48a10c899dcd6",
+      "cause": null,
+      "classification": "performance-budget",
+      "normalized_signature": "LOGO modal single-pass spike: pass8 22.03ms (render 1.60ms, vm 20.43ms), gc0=0; overBudget=1",
+      "occurrences": {
+        "521fba41d5a1dc96b6e900e5": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeStripe509Dev10/native-opening360-frame-budget.json",
+            "sha256": "fa8c4bbb2c92dcca07e4154a34955df9b0e5bd96004af018107576a093f4af44"
+          },
+          "measurements": {
+            "frameMaxMs": 22.0271,
+            "overBudget": 1,
+            "slowCopyTicks": 200590,
+            "slowGc0": 0,
+            "slowMovieTicks": 200804,
+            "slowPass": 8,
+            "slowPublishTicks": 0,
+            "slowRenderMs": 1.5974,
+            "slowVmMs": 20.4297,
+            "slowYieldTicks": 1519
+          },
+          "raw_signature": "InvalidOperationException Native ADV startup: actual scoped LOGO modal host/render calls meet strict frame budget",
+          "recorded_build": "CombatBoundaryProbe Debug 2026-10-11T19:22 (509 0x28 stripe transition; LOGO path unchanged)",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "logo-modal-frame-budget",
+      "test": "CombatBoundaryProbe --native-startup-title364 single dev run (LOGO modal movie frame budget)"
+    },
     "d4c95997c88966d84210b382": {
       "build": null,
       "candidate_family": "ac7293517f9622d302f2feb9",
@@ -3735,6 +3859,33 @@
       "subsystem": "native-codec-public-abi-build",
       "test": "NativeFloorLook446Build"
     },
+    "e2a0c83a474a480ebce9661a": {
+      "build": "Ported Game sources at 509 (0x28 stripe transition) compiled by Unity in-run",
+      "candidate_family": "7c81e7f99bc9ba8719dc631b",
+      "cause": null,
+      "classification": "performance-budget",
+      "normalized_signature": "NativeAdvTextureClearTests single-sample stall: maxMs 17.4248 vs p50 0.0812 over 384 samples, allocatedBytes 0 (timing outlier, not allocation)",
+      "occurrences": {
+        "ab9f4ae4117b5748688fdc95": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/UnityQueueHost509Frame/unity.log",
+            "sha256": "adce57994d520a607fe4a92dc9ac6df9132058e24d2b3dd48d5cbfda04a04fe2"
+          },
+          "measurements": {
+            "allocatedBytes": 0,
+            "maxMs": 17.4248,
+            "p50Ms": 0.0812,
+            "samples": 384
+          },
+          "raw_signature": "InvalidOperationException: Native ADV texture clear: representative clear/render within strict frame budget and zero warm allocation (maxMs=17.4248,p50Ms=0.0812,allocatedBytes=0,samples=384)",
+          "recorded_build": "Ported Game sources at 509 (0x28 stripe transition) compiled by Unity in-run",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-adv-texture-clear-budget",
+      "test": "Test-UnityPreparedType0Queue.ps1 -FrameQueue (UnityQueueHost509Frame), Unity 6000.5.8f1 batchmode"
+    },
     "e4e12752bb318707ad6baf6a": {
       "build": "CombatBoundaryProbe Debug 2026-10-11 (Dev6)",
       "candidate_family": "7df70337549cad0e089a3449",
@@ -3900,6 +4051,34 @@
       "subsystem": "scripted EOF loop producer capability",
       "test": "NativeSoundRing480"
     },
+    "ee8bc022dab421a798e6464a": {
+      "build": "Ported Game sources at 507 (0x196 ruby,0x4200 wait fall-through,ADV NotSupported->InvalidOperand) compiled by Unity in-run",
+      "candidate_family": "5ef62eccefdaa84b3c71332b",
+      "cause": null,
+      "classification": "performance-budget",
+      "normalized_signature": "PreparedNativeSurfaceCopyTests warm native copy/range single-sample stall: maxMs 31.751 vs p99 0.094, allocation0 preparation0 payloads0; an AssetImportWorkerHW0 became ready during the run (cause unproven)",
+      "occurrences": {
+        "99ccba74074237e583561d79": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/UnityQueueHost507Frame/unity.log",
+            "sha256": "42d93f16601268132b1cd8e278bfe684a743a0208fc15bfa225c5cbbba6d6fae"
+          },
+          "measurements": {
+            "allocation": 0,
+            "maxMs": 31.751,
+            "p99Ms": 0.094,
+            "payloads": 0,
+            "preparation": 0
+          },
+          "raw_signature": "InvalidOperationException: Physical native copy: warm native copy/range no allocation/preparation/stall (allocation=0,preparation=0,payloads=0,maxMs=31.751,p99Ms=0.094)",
+          "recorded_build": "Ported Game sources at 507 (0x196 ruby,0x4200 wait fall-through,ADV NotSupported->InvalidOperand) compiled by Unity in-run",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "prepared-native-surface-copy-warm-stall",
+      "test": "Test-UnityPreparedType0Queue.ps1 -FrameQueue (UnityQueueHost507Frame), Unity 6000.5.8f1 batchmode"
+    },
     "ef5a0c7a671c18f72055f81b": {
       "build": null,
       "candidate_family": "e7c2936a6a2ecab1dd55501c",
@@ -3921,6 +4100,38 @@
       "resolution": "unresolved",
       "subsystem": "native PCM static audit orchestration",
       "test": "Audit-NativePcm422.py"
+    },
+    "f1caa1feebfe025bf3327333": {
+      "build": "CombatBoundaryProbe Debug 2026-10-11T18:39 (508 DBCS ADV glyphs + SC0000 target occurrences; LOGO path unchanged)",
+      "candidate_family": "ad48c95106c5f3aab9745789",
+      "cause": null,
+      "classification": "performance-budget",
+      "normalized_signature": "LOGO modal single-pass spike: pass117 17.56ms (render 16.34ms: movie 1.03ms, copy 0.26ms, publish 0.76ms ticks-based; vm 1.21ms), no GC; other 283 passes within budget",
+      "occurrences": {
+        "04d0e7763cc559b0ef4a685d": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeDbcs508Dev9/native-opening360-frame-budget.json",
+            "sha256": "b7f39fd5b8ee5bb850bb3dec7caa015e7620121c81c2861175e20084e47dd9a6"
+          },
+          "measurements": {
+            "copyTicks": 2591,
+            "frameMaxMs": 17.5556,
+            "gc": 0,
+            "movieTicks": 10311,
+            "pass": 117,
+            "publishTicks": 7556,
+            "renderMs": 16.3448,
+            "vmMs": 1.2108,
+            "yieldTicks": 1036
+          },
+          "raw_signature": "InvalidOperationException Native ADV startup: actual scoped LOGO modal host/render calls meet strict frame budget",
+          "recorded_build": "CombatBoundaryProbe Debug 2026-10-11T18:39 (508 DBCS ADV glyphs + SC0000 target occurrences; LOGO path unchanged)",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "logo-modal-frame-budget",
+      "test": "CombatBoundaryProbe --native-startup-title364 single dev run (LOGO modal movie frame budget)"
     },
     "f5a220e504a4424febbf890a": {
       "build": null,
@@ -4084,6 +4295,7 @@
   },
   "evidence_health": {
     "01049e7b3793191ad72fad7e": "pinned",
+    "04d0e7763cc559b0ef4a685d": "pinned",
     "0643d3d033cd2d344652a901": "pinned",
     "078fa27940cd81df751eccde": "pinned",
     "07ca8b27501712485f571dea": "pinned",
@@ -4126,8 +4338,10 @@
     "3a0efe8d784c8b3ee87932d8": "pinned",
     "3adc56eee7ea5ce6a3bb5601": "pinned",
     "3b04a81188af384da03274c0": "pinned",
+    "3bf92f206c6a4a46584b55fb": "pinned",
     "3c150f461a833963eec7e542": "pinned",
     "3cfe00204ffad59542aba998": "pinned",
+    "3dab5eab920c57135e837ec9": "pinned",
     "3dc716f80f093af6074e3da1": "pinned",
     "4301232de509de9cb54062ac": "pinned",
     "470004189e36cf8ada74156c": "pinned",
@@ -4137,6 +4351,7 @@
     "4cb3adfcc39b6f675caae73f": "pinned",
     "4f2b22c617bcc3b6a3c34e86": "pinned",
     "4feecdd6f7f9a28ff27aaf90": "pinned",
+    "521fba41d5a1dc96b6e900e5": "pinned",
     "52e87716d663209249f4cc73": "pinned",
     "5615a163c69b4d2c67367eea": "pinned",
     "564dc532f9e549afbe3c21ff": "pinned",
@@ -4191,6 +4406,7 @@
     "926793ee0bf4549c6090122d": "pinned",
     "92736748981aee6c07efea24": "pinned",
     "99392c874707572867b7709a": "pinned",
+    "99ccba74074237e583561d79": "pinned",
     "9a7eb90dc881a1996f34c256": "pinned",
     "9a9b2ae562536d1c4332520a": "pinned",
     "9b255cda99721392a6cbd9d9": "pinned",
@@ -4200,6 +4416,8 @@
     "a0cd969699984362b62409cc": "pinned",
     "a8aced8e18354ebbee325007": "pinned",
     "a9cf5a8ed5fea1ebc3fadf4c": "pinned",
+    "ab9f4ae4117b5748688fdc95": "pinned",
+    "abddb8f3d2769e81e6e7a966": "pinned",
     "acd2b480c59a60654c433704": "pinned",
     "b1483d0f0cdad895081007d2": "pinned",
     "b1c7d67b1d511ba88d1f3609": "pinned",
@@ -4254,6 +4472,7 @@
   },
   "occurrence_owners": {
     "01049e7b3793191ad72fad7e": "11bd54cf944b9ba461712a72",
+    "04d0e7763cc559b0ef4a685d": "f1caa1feebfe025bf3327333",
     "0643d3d033cd2d344652a901": "78b1759c13ce465ff2a3e792",
     "078fa27940cd81df751eccde": "d75e4682f3615913cde0cb49",
     "07ca8b27501712485f571dea": "348e93f61f46e411ce812943",
@@ -4296,8 +4515,10 @@
     "3a0efe8d784c8b3ee87932d8": "ac35884cf75c754058eee6fb",
     "3adc56eee7ea5ce6a3bb5601": "fe66c82af95ccee7aed84375",
     "3b04a81188af384da03274c0": "14bacf73e868310f2758a33c",
+    "3bf92f206c6a4a46584b55fb": "8a6f9a3ca6b687351973fa60",
     "3c150f461a833963eec7e542": "72f99b0903c4a7405f4a6277",
     "3cfe00204ffad59542aba998": "1b90796394e1ba7a07c57047",
+    "3dab5eab920c57135e837ec9": "68d4cf47ac3a54316271fc85",
     "3dc716f80f093af6074e3da1": "bfe29589fc8c1f4dfaf3941a",
     "4301232de509de9cb54062ac": "310d6ffede39a0922d9fce01",
     "470004189e36cf8ada74156c": "719508e25ad4a462a88af741",
@@ -4307,6 +4528,7 @@
     "4cb3adfcc39b6f675caae73f": "836ca4c7aac5b46bb325a373",
     "4f2b22c617bcc3b6a3c34e86": "1036e0e56f5b918b4033c685",
     "4feecdd6f7f9a28ff27aaf90": "56f3cd8a002709c0520c8135",
+    "521fba41d5a1dc96b6e900e5": "d16de98d1263b1313f5d5675",
     "52e87716d663209249f4cc73": "9249646c060efdf29abf9ecf",
     "5615a163c69b4d2c67367eea": "bce2849d6d9ea7cbf0c81a99",
     "564dc532f9e549afbe3c21ff": "a11928f45a9d984ad7ca41ed",
@@ -4361,6 +4583,7 @@
     "926793ee0bf4549c6090122d": "2039e9d04c7af66d4658d464",
     "92736748981aee6c07efea24": "c8911e8107b286ee3816c14f",
     "99392c874707572867b7709a": "9f8f287afd636ddf425536a6",
+    "99ccba74074237e583561d79": "ee8bc022dab421a798e6464a",
     "9a7eb90dc881a1996f34c256": "77f074d37783b50db4a8dc05",
     "9a9b2ae562536d1c4332520a": "af66c775bca09255c249222e",
     "9b255cda99721392a6cbd9d9": "50d4f750f246445fe5a4712f",
@@ -4370,6 +4593,8 @@
     "a0cd969699984362b62409cc": "023f84e59b4052f6f737115f",
     "a8aced8e18354ebbee325007": "29642bde55d64fb6d68994a3",
     "a9cf5a8ed5fea1ebc3fadf4c": "fec7fcebf082127c996c964d",
+    "ab9f4ae4117b5748688fdc95": "e2a0c83a474a480ebce9661a",
+    "abddb8f3d2769e81e6e7a966": "466c81c497b224e11024670f",
     "acd2b480c59a60654c433704": "181a3e27e3f990f8df319c07",
     "b1483d0f0cdad895081007d2": "e4e7197b97adecc71664b263",
     "b1c7d67b1d511ba88d1f3609": "31b6149c95226bd7fb479ca6",

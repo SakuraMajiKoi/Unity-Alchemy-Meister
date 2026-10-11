@@ -1143,7 +1143,7 @@ public sealed partial class Sys4Vm
             }
             // 0041AE80 leaves flag8 set; 004198D0 routing (mask 0x045005D8) blocks the
             // next instruction until the 00411A40 pump clears it.
-            if(_nativeTargetTransition!=null&&instruction.Opcode is 0x22 or 0x24 or 0x25&&(NativeHostFlagsA5198&8)!=0)
+            if(_nativeTargetTransition!=null&&(instruction.Opcode is 0x22 or 0x24 or 0x25&&(NativeHostFlagsA5198&8)!=0||instruction.Opcode==0x28&&(NativeHostFlagsA5198&0x10)!=0))
                 return Trace(_activeScript,frameExecuted,Sys4VmStopReason.Waiting,instruction.Opcode,
                     instruction.ByteOffset,"native-transition-requested");
             // 0041C410 timed branch leaves bit0x20000000 set; the 0xB0800021 routing mask
@@ -1202,7 +1202,7 @@ public sealed partial class Sys4Vm
     // forces 0x10000000 ticks, 0043B180 frame, then Sleep(0); no instruction.
     private Sys4VmTrace? PollNativeTargetTransition()
     {
-        if((NativeHostFlagsA5198&8)==0)return null;
+        if((NativeHostFlagsA5198&8)==0)return (NativeHostFlagsA5198&0x10)!=0?PollNativeStripeTransition():null;
         // Earlier 00411A40 branches (message 0x100000, caret 0x40000000,
         // direct movie 0x2000) are not modelled alongside an active transition.
         if((NativeHostFlagsA5198&0x40100000u)!=0||NativeHostField635D8==0&&(NativeHostFlagsA5198&0x2000)!=0)
@@ -1223,6 +1223,34 @@ public sealed partial class Sys4Vm
             catch(NotSupportedException e)
             {return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,_nativeTargetTransitionOpcode,_nativeTargetTransitionByteOffset,e.Message);}
             if(completed)TransitionState.ClearNativeControlFlag(8);
+        }
+        TimerState.SleepNativeModalZero();
+        return completed
+            ?Trace(_activeScript!,0,Sys4VmStopReason.StepLimit,_nativeTargetTransitionOpcode,_nativeTargetTransitionByteOffset,"native-transition-completed")
+            :Trace(_activeScript!,0,Sys4VmStopReason.Waiting,_nativeTargetTransitionOpcode,_nativeTargetTransitionByteOffset,"native-transition-pending");
+    }
+    //00411A40 @004124CA (else of flag8):r=0044C950(VM+63650);EffectSkipOnClick (576160) click edge 0x10 forces 0x10000000;
+    // r>=0 runs 0043D6B0(r),clearing 0x10 when it returns 0;then Sleep(0) and no instruction.
+    private Sys4VmTrace? PollNativeStripeTransition()
+    {
+        if((NativeHostFlagsA5198&0x40100000u)!=0||NativeHostField635D8==0&&(NativeHostFlagsA5198&0x2000)!=0)
+            return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,_nativeTargetTransitionOpcode,_nativeTargetTransitionByteOffset,
+                "Native stripe transition pump with preceding 00411A40 manager branch is not modelled.");
+        var transition=_nativeTargetTransition!;
+        var ticks=TimerState.PollNativeDeadline(transition.StripeTimer);
+        if(_nativeGraphicsWaitHost!.ReadEffectSkipOnClick()!=0)
+        {
+            _nativeInputCallbacks!.AccumulatePendingMask(((ISys4NativeFlaggedInputHost)_nativeInputHost!).ReadConsumingActionMask());
+            if((_nativeInputCallbacks.PendingMask&0x10)!=0)
+            {_nativeInputCallbacks.RemovePendingMask(0x10);ticks=0x10000000;}
+        }
+        var completed=false;
+        if(ticks>=0)
+        {
+            try{completed=!transition.AdvanceStripes(ticks);}
+            catch(NotSupportedException e)
+            {return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,_nativeTargetTransitionOpcode,_nativeTargetTransitionByteOffset,e.Message);}
+            if(completed)TransitionState.ClearNativeControlFlag(0x10);
         }
         TimerState.SleepNativeModalZero();
         return completed
@@ -1262,6 +1290,40 @@ public sealed partial class Sys4Vm
         }
         catch(NotSupportedException e){error=e.Message;return false;}
         FlushNativeInput();
+        return true;
+    }
+    // 0041B150 (0x28):progress9;op4 (direction) read twice and validated 0..4 (failure logs 407AB0/4034F0);op3 strip count;
+    // count<1 or skip bit 0x08000000 draws 0043A3D0(op1,0);else 0043CE80(op1,op3,op4+8),on success A5198|=0x10 and
+    // 0044C8C0(op2) on VM+63650. No input flush.
+    private bool TryNativeStripeTransition(Sys4Instruction instruction,out string? error)
+    {
+        error=null;
+        var transition=_nativeTargetTransition;
+        if(transition==null){error="Native 0x28 transition (0041B150/0043CE80) requires the attached canonical transition owner.";return false;}
+        if(instruction.ArgumentCount!=4){error=$"native 0x28 expects 4 arguments, got {instruction.ArgumentCount}";return false;}
+        EntryControlState.SetProgress(9);
+        try
+        {
+            var direction=Read(instruction.Argument(3),out error);if(error!=null)return false;
+            if(direction<0){error="Native 0x28 negative direction error report (407AB0/4034F0) is not modelled";return false;}
+            direction=Read(instruction.Argument(3),out error);if(error!=null)return false;
+            if(direction>4){error="Native 0x28 direction above4 error report (407AB0/4034F0) is not modelled";return false;}
+            var count=Read(instruction.Argument(2),out error);if(error!=null)return false;
+            if(count<1||(NativeHostFlagsA5198&0x08000000u)!=0)
+            {
+                var shown=Read(instruction.Argument(0),out error);if(error!=null)return false;
+                transition.DrawSkipped(shown);return true;
+            }
+            var mode=Read(instruction.Argument(3),out error);if(error!=null)return false;
+            count=Read(instruction.Argument(2),out error);if(error!=null)return false;
+            var source=Read(instruction.Argument(0),out error);if(error!=null)return false;
+            transition.SetupStripes(source,count,unchecked(mode+8));
+            TransitionState.SetNativeControlFlag(0x10);
+            var duration=Read(instruction.Argument(1),out error);if(error!=null)return false;
+            _nativeTargetTransitionByteOffset=instruction.ByteOffset;_nativeTargetTransitionOpcode=0x28;
+            transition.StripeTimer.Start(TimerState.ObserveNativeDeadlineOrigin(),duration);
+        }
+        catch(NotSupportedException e){error=e.Message;return false;}
         return true;
     }
     // 0041AB80 (0x22, mode1 black) / 0041AD80 (0x24, mode3 white): progress5;
@@ -1504,7 +1566,9 @@ public sealed partial class Sys4Vm
             return TryNativeTargetTransition(instruction, out error);
         if (instruction.Opcode is 0x22 or 0x24 && _nativeRangeRenderPass != null)
             return TryNativeTargetFade(instruction, out error);
-        if (instruction.Opcode is 0x21 or 0x28 && _nativeRangeRenderPass != null)
+        if (instruction.Opcode == 0x28 && _nativeRangeRenderPass != null)
+            return TryNativeStripeTransition(instruction, out error);
+        if (instruction.Opcode == 0x21 && _nativeRangeRenderPass != null)
         {
             error = $"Canonical native 0x{instruction.Opcode:X2} transition is not recovered; the legacy transition path is not canonical.";
             return false;
@@ -2474,8 +2538,14 @@ public sealed partial class Sys4Vm
                 return false;
         }
         if(_nativeSurfaceTransitionQueue!=null)
-            _nativeSurfaceTransitionQueue.Enqueue(values[0],values[1],values[2],values[3],
-                values[4],values[5],values[6],values[7],_nativePrepareTransitionTarget!);
+        {
+            //The target-preparation owner fails closed for unrecovered 004862B0 target kinds/dimensions.
+            try{_nativeSurfaceTransitionQueue.Enqueue(values[0],values[1],values[2],values[3],
+                values[4],values[5],values[6],values[7],_nativePrepareTransitionTarget!);}
+            catch(NotSupportedException e){error=e.Message;return false;}
+            //Native 00484730 allocates the tree node during the enqueue;the ordered key snapshot is rebuilt here,never in a pass.
+            _nativeSurfaceTransitionQueue.PrepareKeyTraversal();
+        }
         else
             SceneEntityState.ApplyComposition223(values[0], values[1], values[2], values[3],
                 values[4], values[5], values[6], values[7]);
@@ -2621,7 +2691,7 @@ public sealed partial class Sys4Vm
             return false;
         }
 
-        if(_nativeSurfaceTransitionQueue!=null)_nativeSurfaceTransitionQueue.Clear();
+        if(_nativeSurfaceTransitionQueue!=null){_nativeSurfaceTransitionQueue.Clear();_nativeSurfaceTransitionQueue.PrepareKeyTraversal();}
         else SceneObjectRegistryState.Reset();
         EntryControlState.SetProgress(1);
         return true;

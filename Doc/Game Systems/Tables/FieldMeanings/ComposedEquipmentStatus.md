@@ -1,0 +1,15 @@
+# Equipment count and status application composition
+
+Verified numerical composition: all56 EQUIP449D instructions invoke the real55-instruction ADDILLSUB4439 body for slots0..29. [Audit](audit_composed_equipment_status.py), [composed-equipment-02 result](composed-equipment-02/result.json):3,072 states and92,160 ordered child calls, full global comparison. Reproduce `C:\Python314\python.exe -B "Doc/Game Systems/Tables/FieldMeanings/audit_composed_equipment_status.py" composed-equipment-03` with a new directory.
+
+Both effective source identities are freshly VFS checked, then the unchanged numerical bodies are composed with fresh child locals. Native arithmetic/pointer/copy/fill and scoped OpenMaid comparisons are reused through the pinned [equipment caller proof](EquipmentStatusCounts.md) and [complete status-body proof](../../Combat/StatusGateAndApplication.md). No runtime/game/native process or asset payload is executed.
+
+EQUIP snapshots old30 counts, clears the row, computes and clamps each new count from three equipment contributions, and publishes it before invoking ADDILLSUB. Its incoming value is0 when G3B2294[slot] is nonzero, otherwise wrap(newCount−oldCount). **Every slot calls ADDILLSUB, including incoming0.** The child then uses the newly published count as its intensity floor.
+
+After its nonzero threshold and zero capability guards pass, ADDILLSUB adds incoming to old intensity with32-bit wrap, floors to newCount, then caps at5. Zero intensity clears the target timer cell; intensity equal to newCount sets that cell to−1; otherwise a positive/nonnegative adjustment publishes the five-step candidate, while a negative adjustment only publishes a strictly lower candidate. Thus an incoming0 can change both intensity and target timer through floor/equality/zero branches. A forwarding guard suppresses the difference value, not this entire child effect.
+
+Fixtures retain the128 original equipment combinations: absent/one/three/repeated item rows, template substitution, old counts−1/0/4/7, alternating difference guards, negative contributions and overflow. They add old intensity0/2/5, threshold0/100, capability0/1 and target timer3/9. All thirty resulting counts, intensities, timer cells, item substitutions, slot/value argument fields and other supplied globals match independent composed equations. Table candidates are explicitly synthetic; no display labels or authored timer defaults are inferred.
+
+No fresh RNG or stored-cursor operation occurs in either body; EQUIP calls ADDILLSUB directly, bypassing ADDILL's atomic/revision wrapper. EQUIP itself does not call CALCREVISE. Final revised state therefore remains a separate caller dependency. SETEN's later revision call, authored equipment table initialization, live scheduling and full status/resource outcome remain open.
+
+[Attempt01](composed-equipment-01/result.json) passed with the same equations and fixture dimensions but reused the retained child effective identity; its [source snapshot](composed-equipment-01/audit-source.py) is retained. Attempt02 adds a fresh child VFS identity check and passes. Neither attempt failed or altered game expectations.

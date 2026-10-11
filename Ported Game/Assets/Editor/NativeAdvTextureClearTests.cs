@@ -54,7 +54,7 @@ internal static class NativeAdvTextureClearTests
             Check(raster.SourcePreparationCount==uploads&&host.PreparedPayloadCount==grids,"warm clear/render has no upload/grid preparation");
             Check(sources.TryReadLockedSourceB610(out var locked)&&locked==-1,"native B610 unlocked sentinel retained");
         }
-        Array.Sort(times);Check(times[times.Length-1]<=16.67&&allocatedBytes==0,"representative clear/render within strict frame budget and zero warm allocation");
+        Array.Sort(times);Check(times[times.Length-1]<=16.67&&allocatedBytes==0,"representative clear/render within strict frame budget and zero warm allocation (maxMs="+times[times.Length-1].ToString("R",System.Globalization.CultureInfo.InvariantCulture)+",p50Ms="+times[times.Length/2].ToString("R",System.Globalization.CultureInfo.InvariantCulture)+",allocatedBytes="+allocatedBytes+",samples="+times.Length+")");
         Check(vm.RandomState==rng,"no RNG change");record.SetDraw(64,0,0,restoreWidth,restoreHeight,0,0,0);
         File.WriteAllText(Path.Combine(output,"native-adv-texture-clear336.json"),
             "{\"status\":\"PASS\",\"checks\":"+checks+",\"pixels\":"+pixels+",\"renderedComparisons\":"+comparisons+",\"samples\":"+times.Length+

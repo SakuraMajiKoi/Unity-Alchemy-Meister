@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\AI\audit_composed_selact.py", line 185, in main
+    try:run(out)
+        ~~~^^^^^
+  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\AI\audit_composed_selact.py", line 173, in run
+    g,l=fixture(*inputs);boundaries.clear();actual,local,events=project(code,g,l);actual,local,trace=tproject(tcode,actual,local);want,eligible,mapping,defaults,mask,xy,calls=expected(g,l,selector)
+                                                                ~~~~~~~^^^^^^^^^^
+  File "<mapping real child calls>", line 22, in project
+  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\AI\audit_composed_selact.py", line 24, in child
+    if target==0x3447:actual,events,q,l=s_project(s_code,g);assert q==[42]
+                                        ~~~~~~~~~^^^^^^^^^^
+  File "<owned full CALCSCOPE numeric projection>", line 39, in project
+  File "<owned full CALCSCOPE numeric projection>", line 8, in read
+KeyError: 2764186

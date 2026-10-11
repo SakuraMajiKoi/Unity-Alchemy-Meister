@@ -139,3 +139,66 @@ Evidence manifest: `Tools/Artifacts/CombatC3Animated/NativeWait506Acceptance.jso
 
 Fail-closed: ReadTextSkip, AdvanceMesOnWheel, voice 7209C, auto mode 59390, 9D738 ≠ 1, region key/click/hover callbacks, right-click/wheel/backlog input, concurrent 00411A40 manager bits during a wait, 0x40000000 not armed by native `0x72`, a root script without a 57FF0 word (read mark), and the 46EBA0 read query.
 
+## Progress507: native 0x196 display-furigana (ruby) and wait fall-through bits
+
+Evidence manifest: `Tools/Artifacts/CombatC3Animated/NativeRuby507Acceptance.json`. Research exports: `NativeRuby507Op196` (0041D3C0), `NativeRuby507Draw` (004590D0), `NativeRuby507Plain` (0045EB30), `NativeRuby507Funcs` (0044EFE0, 0045E4E0, 00450AC0, 0045C1F0, 0045B710, 00454E90, 00457A10, 00453800), `NativeRuby507Tail` (45B710 tail call), `NativeRuby507Fields` (355C8/31478/355DC/355E8/B61C scan), `Reviewer507-Tail-00412320-b` (00411A40 tail).
+
+- **`0x196` (`0041D3C0`):** progress 7. Operand 3 (reading) is copied into a 1024-byte stack buffer (at most 1023 bytes, NUL-terminated). Then, like the `0x6E` handler but without its ReadTextSkip/7207C head:
+  - if 14E98 = 0 or the skip bit 0x08000000 is set: 71F2C = 4198D0(1), then `45C1F0(4198D0(1), text(2), reading, 5939C)` (immediate);
+  - otherwise `45B710(slot, text, reading, 5939C)`; when it returns nonzero, A5198 `|= 0x20000000`, 71F2C = slot and `44C8C0(14E98)` start the timed reveal.
+
+  Operand 1 is the layout slot (4198D0), not a mode.
+- **`45B710` reading tail (@0045C16A):** after the base glyphs, 454E90 and 35598 = 0, a non-NULL reading sets the pen (last) record's flag to 1 and calls `4590D0(slot, reading, flags, closeRecord.right − start.x, &rec[start].x)`. Mid-line wraps (57C = 1) take the same call at 0045BC1A; wrapping is still fail-closed in the port.
+- **`4590D0` ruby renderer (D3D):**
+  - Setup: 31478 = 1, font 448 (the secondary LOGFONT 50C) selected, layout+C8 = −50C and layout+CC = 355DC.
+  - Spacing: cx = GetTextExtentPoint32A(reading) on font 448 and bc = width − cx. If bc < 1: b0 = −(bc/2) and bc = 0. Otherwise bc = bc / ((strlen + 3) >> 1), unsigned.
+  - Placement: the pen record becomes the first ruby glyph at (start.x − b0 + bc, start.y + 50C). There is no +1 under D3D; the +1 applies only when 9D738 ≠ 1 and 355E8 = 0.
+  - Per character (printable 20..7E and A0..DF kept; other single bytes become 0x20; lead bytes form DBCS pairs):
+    1. measure the extent;
+    2. right = x + cx, bottom = y + cy;
+    3. select font 355C8 and GetTextMetricsA;
+    4. call `45EB30` → `45E4E0(slot+0x14, ftol(x·355E0 + 0.5), trunc(y·355E4) [−56C when 355E8 = 0 and 55C = 3], 510, tmAscent, ch)`;
+    5. reselect 448 when B61C = 0;
+    6. `457A10` history (flags|4, size −50C, effect 0) unless 0x80000000;
+    7. `454E90` retained (flags|4, which writes only C8/CC);
+    8. push {1, right + (single ? bc/2 : bc), y, 0, 0}.
+  - Teardown: the last record's x and y are restored, its flag is cleared, the original font is reselected and 31478 = 0.
+- **`45E4E0` blank:** 47BA80 geometry (zero size returns) and the 47E580 lock (failure returns silently). A 0x20 only measures (BlankExtentMode = 1 → 404DA0) into its local pen, then unlocks (47E600); it draws no pixels.
+- **Fields:**
+  - 355DC = 0, written by 58C10 @00458ECC; its other writers, 0x2BE (00423320) and 4596F0, are not modelled.
+  - 355E8 = 0; constructor 588D0 @00458A70 is its only writer.
+  - 355C8 is 44EFE0's scaled copy of 50C (lfHeight = 355D4, lfWidth = 355D0).
+- **`450AC0` reveal:** the loop continues while the revealed record's flag is 1, so a line's ruby records reveal in one pass after its base glyphs. A flagged record skips the 55C bottom (+56C) adjustment. When 355E8 = 0 and 55C = 3, its top and bottom are reduced by 56C and its y by 56C/355E4.
+- **`00411A40` fall-through bits:** 00412048 (0x4000 voice restoration) and 004120B1 (0x200 BGM fade) fall through to 004127D1 in the same pass (EAX reloaded at 00412445). The canonical wait therefore admits them; they are serviced by the pass-prologue `PollNativeBgm`. Every other bit stays exclusive. Independent Haiku review (static), checked by the primary.
+- **Authentic route:**
+  - The 0xC2 BGM fade bit 0x200 is set at the 0x72 wait @0x4250 and serviced.
+  - Twenty SC0000 waits; read marks 1, 3, …, 39.
+  - Two `0x196` sites (0x3F68, 0x4B44), each a one-byte base with a one-byte blank reading: cx = 4 and cy = 8 on font 448 (−8/−4 MS Gothic), so bc = (11 − 4)/2 = 3 and the ruby record sits at (sx + 3, sy − 8). This matches an independent probe-side GDI oracle (own DC/font; GetTextExtentPoint32A = GetTextExtentExPointA).
+  - The timed reveal takes base-length + 1 passes.
+  - **Frontier:** `0x6E` @0x4CF8 with double-byte text fails closed in the 45B710 preflight before mutation (`InvalidOperand`, no longer an escaping exception).
+
+Fail-closed: nonblank ruby glyphs (45E4E0 GGO on 355C8), DBCS readings, multi-character reading string extents, empty readings with a nonempty base, B61C ≠ 0, a changed secondary LOGFONT, 44F180 (548 = 0), 45E4E0 ruby pixels and a GDI device.
+
+## Progress508: double-byte ADV glyphs (font 44C) and SC0000 target occurrences
+
+Evidence manifest: `Tools/Artifacts/CombatC3Animated/NativeDbcs508Acceptance.json`. Research: `Reviewer508-*` exports (independent Haiku review of the 44C writers, 00452320/00452080, 0045C560 and the 00460250 DBCS branches; spot-checked by the primary), `NativeFont282GlyphKeysEvidence/function-00460250.txt`, and `NativeRuby507Funcs/function-0045b710.txt` @0045BD41..0045BE86.
+
+- **`45B710` double-byte unit:** a lead byte (≥ 0x80 outside A0..DF) pairs with the next byte (code = lead<<8 | trail, nb = 2).
+  - Instead of the 51B70 calibration, it calls `SelectObject(454, 44C)` (@0045BD94), so GetTextMetricsA reads font 44C.
+  - The y offset uses the same 313F0/31430/355E4 terms with 44C's tmAscent.
+  - Advance is (short)313E8/(3 − nb) = (short)313E8 (23 at the reached size-22 node; single-byte uses 313E8/2 = 11).
+  - The SelectObject(43C) + 52320 per-glyph rebuild only runs for nb = 1.
+- **Font 44C:** `00452320` deletes and recreates it on every rebuild (@004526C2) as a copy of 4D0 with lfHeight = H and lfWidth = W. H and W are the scaled/aspect-calibrated values, also stored at 35590/3558C (`00452080`/`00451340` for 313D0 ≠ 0). This is exactly the port's 52320 layout record 3. Other 44C writers: constructor 588D0 (0), destructor 4545A0 and unrelated classes.
+- **`460250` with code ≥ 0x100:** no 51B70 and no reselect. `GetGlyphOutlineA` runs on the DC's current font, which is 44C in the ADV path, so double-byte packets are prepared cold from record 3, uncalibrated. 0x8140 takes a separate blank path (fail-closed). The decorated cache key is unchanged (character word).
+- **`0045C560` (313D0 = 1, catalog index ≥ 0, entry pitch bit 0 clear, 35598 ≠ 0):**
+  - Codes < 0x100 return −1. Otherwise it returns the first of two 0x80-byte tables containing the raw {lead, trail} bytes (00556970 substring search), or −1.
+  - Table 0 (age.exe VA 57D1A0 → T+31484) lists closing punctuation 8176/8178/816A/816E/816C/8172/8174/817A/8170/8141..8144. Table 1 (VA 57D184 → T+31504) lists opening brackets 8175/8177/8169/816D/816B/8171/8173/8179/816F.
+  - Result −1 centres in 313D4/2.0 for double-byte codes (00460997) or 313D4/4.0 for single-byte codes (00460983). Result 0 keeps x (00460A44). Result 1 uses 313D8 (004609AB), which is unrecovered and fails closed.
+- **SC0000 target occurrences:** 18 authored literal `0x1F8(1|2, 1024, 576, 2)` re-creations each consume one fresh cold-prepared occurrence; the variable-slot kind-1 site at 0x85574 is unprepared.
+- **Authentic route:**
+  - SC0000 is the English translation, so only one double-byte unit is reached (in `0x6E` @0x4CF8). The independent per-record oracle checks 313E8 vs 313E8/2 advances, the record chain and line bottoms across all 45 timed `0x6E` lines.
+  - Twenty-three `0x72` waits; the last mark stays queued until the next `0x71`.
+  - Target1 re-creation `0x1F8` @0x4EB4.
+  - **Frontier:** canonical `0x28` transition @0x51B0, which fails closed.
+- **Fail-closed:** openers under centring (313D8), 0x8140, truncated lead bytes, trail-0 keys, aspect 0/2, the 548 = 0 producer and the GDI device. ADV draw `NotSupportedException`s in 0x6E/0x6F/0x196 now stop as `InvalidOperand` (Progress507).
+

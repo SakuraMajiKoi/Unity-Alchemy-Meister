@@ -1,0 +1,13 @@
+# M014: accumulated target gradients
+
+Verified effective archived ID44C9, SHA256 `1571b370d897062962a52886aafd9c610063ff7c858f8f4aede2114852a0728f`: all144 numeric instructions,240 fixtures in [method14-01](method14-01/result.json), using [audit_m014.py](audit_m014.py). Reproduce with `C:\Python314\python.exe -B "Doc/Game Systems/AI/audit_m014.py" method14-NN`, choosing a fresh suffix. Relevant indexed BIN body only; no text records inspected. The audit reuses pinned native integer/opcode contracts and complete numerical MVSEEK/SETROUTE helpers; it does not execute the native game or validate CRT seeds.
+
+The method first runs actor-origin MVSEEK mode1. Its participant gate compares the actor's step gradient at each active incompatible participant against `wrap(actorStepAtActor - G16573E[row*50+entry])`. IDs1..49 are scanned ascending; compatibility-bit clear is required. There is no separate positive-gradient gate or actor exclusion. Duplicate coordinates remain separate retained targets.
+
+For every retained coordinate, it runs goal-origin MVSEEK mode1 and adds each interior gradient cell into a fresh729-cell local array, with signed32 wrapping. This is a sum, not a maximum. It then erases the sum at every active nonactor participant coordinate, regardless of compatibility. A final context31 call inherits mode0 because MVSEEK resets the mode; SETMVWORK is never called.
+
+Candidate cells require both accumulated sum and final actor-step value strictly positive. Each consumes bound100 in interior row-major order before sorting. The key is **positive** `wrap((sum << 16) + roll)`, with stable ascending signed sorting. Thus ordinary values favor smaller sums and smaller rolls; wrapped keys retain signed ordering. This differs from the negative-key approach methods.
+
+For each sorted candidate, the method publishes destination X/Y. If its accumulated sum equals the sum at the actor coordinate, it immediately succeeds **without SETROUTE**, even when the coordinates differ. Otherwise it tries SETROUTE and succeeds if that destination's route cell is nonzero. Success increments per-actor/per-entry usage with wrapping and sets result1.
+
+The oracle compares every global mutation, all729 local sum cells, helper calls, draws and route attempts. Fixtures cover negative/zero/large distance arguments, compatibility masks, duplicate participants, occupancy/edge variants and usage overflow. Actor inclusion under mask0 can accumulate roughly39996, exercising shifted-key signed wrapping. Shortcut fixtures retain a sentinel route grid and verify that no route helper ran. No failed attempts occurred. Authored rule reachability, native service interleaving and policy composition remain unresolved.

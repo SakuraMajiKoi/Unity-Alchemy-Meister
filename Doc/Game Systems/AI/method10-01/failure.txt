@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\AI\audit_m010.py", line 54, in main
+    try:run(out)
+        ~~~^^^^^
+  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\AI\audit_m010.py", line 28, in run
+    actual,events,n=project(code,maximum,g);want=dict(g);draws=[];tries=[];calls=[];keys=[0]*50;eligible=[];sorts=[];chosen=None
+                    ~~~~~~~^^^^^^^^^^^^^^^^
+  File "<owned M010 composed projection>", line 41, in project
+KeyError: 82

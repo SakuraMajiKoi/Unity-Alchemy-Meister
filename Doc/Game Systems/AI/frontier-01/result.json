@@ -1,0 +1,2122 @@
+{
+  "status": "PASS",
+  "scope": "20 effective method identities, exact indexed numeric parsing and branch closure; static calls/draws/sorts/result writes only; no recovered full method equations or runtime execution",
+  "methods": [
+    {
+      "method": 5,
+      "id": "0x44c0",
+      "source": "Doc\\Readable_BIN_Files\\ALF_ORIGINAL\\DATA1\\RTN_M005.BIN",
+      "sha256": "cd57edb4e8ad9f57687f7eb21f591d9c27ecd4cc4f3e7318679b89d983f523c5",
+      "effective_vfs": "logical_id=RTN_M005.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x4F66AA5B\nlength=3200\nsha256=CD57EDB4E8AD9F57687F7EB21F591D9C27ECD4CC4F3E7318679B89D983F523C5\nheader=5359533434333320D809000001000000010000000900000001000000010000001C0000000000000010030000010000001003000000000000110300002C010000\ndimensions=unsupported\n",
+      "instructions": 116,
+      "calls": [
+        {
+          "word": "0x18e",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x1bb",
+          "opcode": "0x3",
+          "operands": [
+            [
+              0,
+              17595
+            ]
+          ]
+        },
+        {
+          "word": "0x1be",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x2ef",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              30
+            ]
+          ]
+        }
+      ],
+      "draw_sites": [
+        {
+          "word": "0x24a",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              4
+            ],
+            [
+              0,
+              100
+            ]
+          ]
+        }
+      ],
+      "sort_sites": [
+        {
+          "word": "0x29f",
+          "opcode": "0x12f",
+          "operands": [
+            [
+              9,
+              633
+            ],
+            [
+              9,
+              1258
+            ],
+            [
+              9,
+              1883
+            ],
+            [
+              9,
+              632
+            ]
+          ]
+        }
+      ],
+      "result_flag_writes": [
+        {
+          "word": "0x30a",
+          "opcode": "0x55",
+          "operands": [
+            [
+              3,
+              17033
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "method": 6,
+      "id": "0x44c1",
+      "source": "Doc\\Readable_BIN_Files\\ALF_ORIGINAL\\DATA1\\RTN_M006.BIN",
+      "sha256": "331696eb6e45d18ab443721dd928c3daca1feffd86f4014f84c75454d642ecf9",
+      "effective_vfs": "logical_id=RTN_M006.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x4F66B6DB\nlength=2832\nsha256=331696EB6E45D18AB443721DD928C3DACA1FEFFD86F4014F84C75454D642ECF9\nheader=5359533434333320D209000001000000010000000500000001000000010000001C00000000000000B302000002000000B302000000000000B502000061000000\ndimensions=unsupported\n",
+      "instructions": 107,
+      "calls": [
+        {
+          "word": "0x1d",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x20",
+          "opcode": "0x3",
+          "operands": [
+            [
+              0,
+              17595
+            ]
+          ]
+        },
+        {
+          "word": "0x13e",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x141",
+          "opcode": "0x3",
+          "operands": [
+            [
+              0,
+              17595
+            ]
+          ]
+        },
+        {
+          "word": "0x144",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x275",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              30
+            ]
+          ]
+        }
+      ],
+      "draw_sites": [
+        {
+          "word": "0x118",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              3
+            ],
+            [
+              9,
+              631
+            ]
+          ]
+        },
+        {
+          "word": "0x1d0",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              3
+            ],
+            [
+              0,
+              100
+            ]
+          ]
+        }
+      ],
+      "sort_sites": [
+        {
+          "word": "0x225",
+          "opcode": "0x12f",
+          "operands": [
+            [
+              9,
+              632
+            ],
+            [
+              9,
+              1257
+            ],
+            [
+              9,
+              1882
+            ],
+            [
+              9,
+              631
+            ]
+          ]
+        }
+      ],
+      "result_flag_writes": [
+        {
+          "word": "0x2ad",
+          "opcode": "0x55",
+          "operands": [
+            [
+              3,
+              17033
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "method": 7,
+      "id": "0x44c2",
+      "source": "Doc\\Readable_BIN_Files\\ALF_ORIGINAL\\DATA1\\RTN_M007.BIN",
+      "sha256": "cfedb3a3f12b2249cc68ed70c23fd053e8b533036e8a33b0fd97425ff8465dea",
+      "effective_vfs": "logical_id=RTN_M007.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x4F66C1EB\nlength=3216\nsha256=CFEDB3A3F12B2249CC68ED70C23FD053E8B533036E8A33B0FD97425FF8465DEA\nheader=5359533434333320D309000001000000010000000600000001000000010000001C00000000000000140300000100000014030000000000001503000061000000\ndimensions=unsupported\n",
+      "instructions": 118,
+      "calls": [
+        {
+          "word": "0x1d",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x19f",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x1a2",
+          "opcode": "0x3",
+          "operands": [
+            [
+              0,
+              17595
+            ]
+          ]
+        },
+        {
+          "word": "0x1a5",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x2d6",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              30
+            ]
+          ]
+        }
+      ],
+      "draw_sites": [
+        {
+          "word": "0x179",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              3
+            ],
+            [
+              9,
+              631
+            ]
+          ]
+        },
+        {
+          "word": "0x231",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              3
+            ],
+            [
+              0,
+              100
+            ]
+          ]
+        }
+      ],
+      "sort_sites": [
+        {
+          "word": "0x286",
+          "opcode": "0x12f",
+          "operands": [
+            [
+              9,
+              632
+            ],
+            [
+              9,
+              1257
+            ],
+            [
+              9,
+              1882
+            ],
+            [
+              9,
+              631
+            ]
+          ]
+        }
+      ],
+      "result_flag_writes": [
+        {
+          "word": "0x30e",
+          "opcode": "0x55",
+          "operands": [
+            [
+              3,
+              17033
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "method": 8,
+      "id": "0x44c3",
+      "source": "Doc\\Readable_BIN_Files\\ALF_ORIGINAL\\DATA1\\RTN_M008.BIN",
+      "sha256": "d531a15f4630e7146ec61a7bca7a81415ff6d2a9193bece27e7257060319f2a3",
+      "effective_vfs": "logical_id=RTN_M008.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x4F66CE7B\nlength=2728\nsha256=D531A15F4630E7146EC61A7BCA7A81415FF6D2A9193BECE27E7257060319F2A3\nheader=5359533434333320D509000001000000010000000700000001000000010000001C000000000000009A020000010000009A020000000000009B02000061000000\ndimensions=unsupported\n",
+      "instructions": 106,
+      "calls": [
+        {
+          "word": "0x1d",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x118",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x145",
+          "opcode": "0x3",
+          "operands": [
+            [
+              0,
+              17595
+            ]
+          ]
+        },
+        {
+          "word": "0x148",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x279",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              30
+            ]
+          ]
+        }
+      ],
+      "draw_sites": [
+        {
+          "word": "0x1d4",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              4
+            ],
+            [
+              0,
+              100
+            ]
+          ]
+        }
+      ],
+      "sort_sites": [
+        {
+          "word": "0xed",
+          "opcode": "0x12f",
+          "operands": [
+            [
+              9,
+              633
+            ],
+            [
+              9,
+              1258
+            ],
+            [
+              9,
+              1883
+            ],
+            [
+              0,
+              50
+            ]
+          ]
+        },
+        {
+          "word": "0x229",
+          "opcode": "0x12f",
+          "operands": [
+            [
+              9,
+              633
+            ],
+            [
+              9,
+              1258
+            ],
+            [
+              9,
+              1883
+            ],
+            [
+              9,
+              632
+            ]
+          ]
+        }
+      ],
+      "result_flag_writes": [
+        {
+          "word": "0x294",
+          "opcode": "0x55",
+          "operands": [
+            [
+              3,
+              17033
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "method": 9,
+      "id": "0x44c4",
+      "source": "Doc\\Readable_BIN_Files\\ALF_ORIGINAL\\DATA1\\RTN_M009.BIN",
+      "sha256": "70038a0077324b6b230ba012a6124cafe57559cd44126ef21c4895d03b41a70b",
+      "effective_vfs": "logical_id=RTN_M009.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x4F66D923\nlength=3156\nsha256=70038A0077324B6B230BA012A6124CAFE57559CD44126EF21C4895D03B41A70B\nheader=5359533434333320D709000001000000010000000800000001000000010000001C00000000000000050300000100000005030000000000000603000061000000\ndimensions=unsupported\n",
+      "instructions": 121,
+      "calls": [
+        {
+          "word": "0x1d",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x183",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x1b0",
+          "opcode": "0x3",
+          "operands": [
+            [
+              0,
+              17595
+            ]
+          ]
+        },
+        {
+          "word": "0x1b3",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x2e4",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              30
+            ]
+          ]
+        }
+      ],
+      "draw_sites": [
+        {
+          "word": "0x23f",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              4
+            ],
+            [
+              0,
+              100
+            ]
+          ]
+        }
+      ],
+      "sort_sites": [
+        {
+          "word": "0x158",
+          "opcode": "0x12f",
+          "operands": [
+            [
+              9,
+              633
+            ],
+            [
+              9,
+              1258
+            ],
+            [
+              9,
+              1883
+            ],
+            [
+              0,
+              50
+            ]
+          ]
+        },
+        {
+          "word": "0x294",
+          "opcode": "0x12f",
+          "operands": [
+            [
+              9,
+              633
+            ],
+            [
+              9,
+              1258
+            ],
+            [
+              9,
+              1883
+            ],
+            [
+              9,
+              632
+            ]
+          ]
+        }
+      ],
+      "result_flag_writes": [
+        {
+          "word": "0x2ff",
+          "opcode": "0x55",
+          "operands": [
+            [
+              3,
+              17033
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "method": 10,
+      "id": "0x44c5",
+      "source": "Doc\\Readable_BIN_Files\\ALF_ORIGINAL\\DATA1\\RTN_M010.BIN",
+      "sha256": "31b7554a7048af7ce85d259656c74d67537d264c4e1cb56802f5b5074847666c",
+      "effective_vfs": "logical_id=RTN_M010.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x4F66E577\nlength=3056\nsha256=31B7554A7048AF7CE85D259656C74D67537D264C4E1CB56802F5B5074847666C\nheader=5359533434333320D409000001000000010000000500000001000000010000001C00000000000000EC02000001000000EC02000000000000ED0200002C010000\ndimensions=unsupported\n",
+      "instructions": 116,
+      "calls": [
+        {
+          "word": "0x8f",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x16a",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x197",
+          "opcode": "0x3",
+          "operands": [
+            [
+              0,
+              17595
+            ]
+          ]
+        },
+        {
+          "word": "0x19a",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x2cb",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              30
+            ]
+          ]
+        }
+      ],
+      "draw_sites": [
+        {
+          "word": "0x226",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              4
+            ],
+            [
+              0,
+              100
+            ]
+          ]
+        }
+      ],
+      "sort_sites": [
+        {
+          "word": "0x13f",
+          "opcode": "0x12f",
+          "operands": [
+            [
+              9,
+              632
+            ],
+            [
+              9,
+              1257
+            ],
+            [
+              9,
+              1882
+            ],
+            [
+              0,
+              50
+            ]
+          ]
+        },
+        {
+          "word": "0x27b",
+          "opcode": "0x12f",
+          "operands": [
+            [
+              9,
+              632
+            ],
+            [
+              9,
+              1257
+            ],
+            [
+              9,
+              1882
+            ],
+            [
+              9,
+              631
+            ]
+          ]
+        }
+      ],
+      "result_flag_writes": [
+        {
+          "word": "0x2e6",
+          "opcode": "0x55",
+          "operands": [
+            [
+              3,
+              17033
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "method": 11,
+      "id": "0x44c6",
+      "source": "Doc\\Readable_BIN_Files\\ALF_ORIGINAL\\DATA1\\RTN_M011.BIN",
+      "sha256": "c090337fedc489ad003c976082999dd4011b01e4b3059f29d0b2baab7fd8e81f",
+      "effective_vfs": "logical_id=RTN_M011.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x4F66F167\nlength=3752\nsha256=C090337FEDC489AD003C976082999DD4011B01E4B3059F29D0B2BAAB7FD8E81F\nheader=5359533434333320D909000001000000010000000900000001000000010000001C000000000000009A030000010000009A030000000000009B0300002C010000\ndimensions=unsupported\n",
+      "instructions": 140,
+      "calls": [
+        {
+          "word": "0x139",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x166",
+          "opcode": "0x3",
+          "operands": [
+            [
+              0,
+              17595
+            ]
+          ]
+        },
+        {
+          "word": "0x169",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x2d1",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              30
+            ]
+          ]
+        }
+      ],
+      "draw_sites": [
+        {
+          "word": "0x22c",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              4
+            ],
+            [
+              0,
+              100
+            ]
+          ]
+        }
+      ],
+      "sort_sites": [
+        {
+          "word": "0x281",
+          "opcode": "0x12f",
+          "operands": [
+            [
+              9,
+              632
+            ],
+            [
+              9,
+              1257
+            ],
+            [
+              9,
+              1882
+            ],
+            [
+              9,
+              631
+            ]
+          ]
+        }
+      ],
+      "result_flag_writes": [
+        {
+          "word": "0x2ec",
+          "opcode": "0x55",
+          "operands": [
+            [
+              3,
+              17033
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "method": 12,
+      "id": "0x44c7",
+      "source": "Doc\\Readable_BIN_Files\\ALF_ORIGINAL\\DATA1\\RTN_M012.BIN",
+      "sha256": "5992712f8b3f2e5e16d28e16b13abf07894439879dbb8fcd10f745ef34850912",
+      "effective_vfs": "logical_id=RTN_M012.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x4F67000F\nlength=3200\nsha256=5992712F8B3F2E5E16D28E16B13ABF07894439879DBB8FCD10F745EF34850912\nheader=5359533434333320D809000001000000010000000900000001000000010000001C0000000000000010030000010000001003000000000000110300002C010000\ndimensions=unsupported\n",
+      "instructions": 116,
+      "calls": [
+        {
+          "word": "0x18e",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x1bb",
+          "opcode": "0x3",
+          "operands": [
+            [
+              0,
+              17595
+            ]
+          ]
+        },
+        {
+          "word": "0x1be",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x2ef",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              30
+            ]
+          ]
+        }
+      ],
+      "draw_sites": [
+        {
+          "word": "0x24a",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              4
+            ],
+            [
+              0,
+              100
+            ]
+          ]
+        }
+      ],
+      "sort_sites": [
+        {
+          "word": "0x29f",
+          "opcode": "0x12f",
+          "operands": [
+            [
+              9,
+              633
+            ],
+            [
+              9,
+              1258
+            ],
+            [
+              9,
+              1883
+            ],
+            [
+              9,
+              632
+            ]
+          ]
+        }
+      ],
+      "result_flag_writes": [
+        {
+          "word": "0x30a",
+          "opcode": "0x55",
+          "operands": [
+            [
+              3,
+              17033
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "method": 13,
+      "id": "0x44c8",
+      "source": "Doc\\Readable_BIN_Files\\ALF_ORIGINAL\\DATA1\\RTN_M013.BIN",
+      "sha256": "b3c278290a6f739190fc19ccfc0edd4234f8a2338452bc17ac107f821a2f6c73",
+      "effective_vfs": "logical_id=RTN_M013.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x4F670C8F\nlength=3232\nsha256=B3C278290A6F739190FC19CCFC0EDD4234F8A2338452BC17AC107F821A2F6C73\nheader=5359533434333320D609000001000000010000000500000001000000010000001C0000000000000017030000020000001703000000000000190300002C010000\ndimensions=unsupported\n",
+      "instructions": 123,
+      "calls": [
+        {
+          "word": "0x85",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x88",
+          "opcode": "0x3",
+          "operands": [
+            [
+              0,
+              17595
+            ]
+          ]
+        },
+        {
+          "word": "0x178",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x1a5",
+          "opcode": "0x3",
+          "operands": [
+            [
+              0,
+              17595
+            ]
+          ]
+        },
+        {
+          "word": "0x1a8",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x2d9",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              30
+            ]
+          ]
+        }
+      ],
+      "draw_sites": [
+        {
+          "word": "0x234",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              4
+            ],
+            [
+              0,
+              100
+            ]
+          ]
+        }
+      ],
+      "sort_sites": [
+        {
+          "word": "0x14e",
+          "opcode": "0x12f",
+          "operands": [
+            [
+              9,
+              633
+            ],
+            [
+              9,
+              1258
+            ],
+            [
+              9,
+              1883
+            ],
+            [
+              9,
+              632
+            ]
+          ]
+        },
+        {
+          "word": "0x289",
+          "opcode": "0x12f",
+          "operands": [
+            [
+              9,
+              633
+            ],
+            [
+              9,
+              1258
+            ],
+            [
+              9,
+              1883
+            ],
+            [
+              9,
+              632
+            ]
+          ]
+        }
+      ],
+      "result_flag_writes": [
+        {
+          "word": "0x311",
+          "opcode": "0x55",
+          "operands": [
+            [
+              3,
+              17033
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "method": 14,
+      "id": "0x44c9",
+      "source": "Doc\\Readable_BIN_Files\\ALF_ORIGINAL\\DATA1\\RTN_M014.BIN",
+      "sha256": "1571b370d897062962a52886aafd9c610063ff7c858f8f4aede2114852a0728f",
+      "effective_vfs": "logical_id=RTN_M014.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x4F67192F\nlength=3780\nsha256=1571B370D897062962A52886AAFD9C610063FF7C858F8F4AEDE2114852A0728F\nheader=5359533434333320AB0C000001000000010000000400000001000000010000001C00000000000000A203000000000000A203000000000000A203000061000000\ndimensions=unsupported\n",
+      "instructions": 144,
+      "calls": [
+        {
+          "word": "0x1d",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x125",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x1fe",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x364",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              30
+            ]
+          ]
+        }
+      ],
+      "draw_sites": [
+        {
+          "word": "0x28a",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              732
+            ],
+            [
+              0,
+              100
+            ]
+          ]
+        }
+      ],
+      "sort_sites": [
+        {
+          "word": "0x2f0",
+          "opcode": "0x12f",
+          "operands": [
+            [
+              9,
+              1361
+            ],
+            [
+              9,
+              1986
+            ],
+            [
+              9,
+              2611
+            ],
+            [
+              9,
+              1360
+            ]
+          ]
+        }
+      ],
+      "result_flag_writes": [
+        {
+          "word": "0x39c",
+          "opcode": "0x55",
+          "operands": [
+            [
+              3,
+              17033
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "method": 15,
+      "id": "0x44ca",
+      "source": "Doc\\Readable_BIN_Files\\ALF_ORIGINAL\\DATA1\\RTN_M015.BIN",
+      "sha256": "74d44f740d849f02e59d31646b5a1bc8349a420748be48594d9d9e9b9905f35d",
+      "effective_vfs": "logical_id=RTN_M015.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x4F6727F3\nlength=3040\nsha256=74D44F740D849F02E59D31646B5A1BC8349A420748BE48594D9D9E9B9905F35D\nheader=5359533434333320D509000001000000010000000700000001000000010000001C00000000000000E802000001000000E802000000000000E902000061000000\ndimensions=unsupported\n",
+      "instructions": 116,
+      "calls": [
+        {
+          "word": "0x1d",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x166",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x193",
+          "opcode": "0x3",
+          "operands": [
+            [
+              0,
+              17595
+            ]
+          ]
+        },
+        {
+          "word": "0x196",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x2c7",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              30
+            ]
+          ]
+        }
+      ],
+      "draw_sites": [
+        {
+          "word": "0x222",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              4
+            ],
+            [
+              0,
+              100
+            ]
+          ]
+        }
+      ],
+      "sort_sites": [
+        {
+          "word": "0xed",
+          "opcode": "0x12f",
+          "operands": [
+            [
+              9,
+              633
+            ],
+            [
+              9,
+              1258
+            ],
+            [
+              9,
+              1883
+            ],
+            [
+              0,
+              50
+            ]
+          ]
+        },
+        {
+          "word": "0x277",
+          "opcode": "0x12f",
+          "operands": [
+            [
+              9,
+              633
+            ],
+            [
+              9,
+              1258
+            ],
+            [
+              9,
+              1883
+            ],
+            [
+              9,
+              632
+            ]
+          ]
+        }
+      ],
+      "result_flag_writes": [
+        {
+          "word": "0x2e2",
+          "opcode": "0x55",
+          "operands": [
+            [
+              3,
+              17033
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "method": 16,
+      "id": "0x44cb",
+      "source": "Doc\\Readable_BIN_Files\\ALF_ORIGINAL\\DATA1\\RTN_M016.BIN",
+      "sha256": "3945d9ac644f11318479b64b018cad4508223dfd8d426de4c62ea6f1747be0c9",
+      "effective_vfs": "logical_id=RTN_M016.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x4F6733D3\nlength=3008\nsha256=3945D9AC644F11318479B64B018CAD4508223DFD8D426DE4C62EA6F1747BE0C9\nheader=5359533434333320D209000001000000010000000500000001000000010000001C00000000000000DF02000002000000DF02000000000000E102000056000000\ndimensions=unsupported\n",
+      "instructions": 115,
+      "calls": [
+        {
+          "word": "0x2b",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x2e",
+          "opcode": "0x3",
+          "operands": [
+            [
+              0,
+              17595
+            ]
+          ]
+        },
+        {
+          "word": "0x16a",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x16d",
+          "opcode": "0x3",
+          "operands": [
+            [
+              0,
+              17595
+            ]
+          ]
+        },
+        {
+          "word": "0x170",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x2a1",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              30
+            ]
+          ]
+        }
+      ],
+      "draw_sites": [
+        {
+          "word": "0x144",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              3
+            ],
+            [
+              9,
+              630
+            ]
+          ]
+        },
+        {
+          "word": "0x1fc",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              3
+            ],
+            [
+              0,
+              100
+            ]
+          ]
+        }
+      ],
+      "sort_sites": [
+        {
+          "word": "0x251",
+          "opcode": "0x12f",
+          "operands": [
+            [
+              9,
+              631
+            ],
+            [
+              9,
+              1256
+            ],
+            [
+              9,
+              1881
+            ],
+            [
+              9,
+              630
+            ]
+          ]
+        }
+      ],
+      "result_flag_writes": [
+        {
+          "word": "0x2d9",
+          "opcode": "0x55",
+          "operands": [
+            [
+              3,
+              17033
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "method": 18,
+      "id": "0x44cd",
+      "source": "Doc\\Readable_BIN_Files\\ALF_ORIGINAL\\DATA1\\RTN_M018.BIN",
+      "sha256": "9213cdba52409594d671fffcf4a3f94e09454eb625d113356a51d20cf5faff2d",
+      "effective_vfs": "logical_id=RTN_M018.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x4F674543\nlength=2316\nsha256=9213CDBA52409594D671FFFCF4A3F94E09454EB625D113356A51D20CF5FAFF2D\nheader=5359533434333320D700000001000000010000000400000001000000010000001C00000000000000340200000000000034020000000000003402000056000000\ndimensions=unsupported\n",
+      "instructions": 88,
+      "calls": [
+        {
+          "word": "0xe",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x1f6",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              30
+            ]
+          ]
+        }
+      ],
+      "draw_sites": [
+        {
+          "word": "0x15f",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              204
+            ],
+            [
+              0,
+              100
+            ]
+          ]
+        }
+      ],
+      "sort_sites": [
+        {
+          "word": "0x1a6",
+          "opcode": "0x12f",
+          "operands": [
+            [
+              9,
+              54
+            ],
+            [
+              9,
+              104
+            ],
+            [
+              9,
+              154
+            ],
+            [
+              9,
+              53
+            ]
+          ]
+        }
+      ],
+      "result_flag_writes": [
+        {
+          "word": "0x22e",
+          "opcode": "0x55",
+          "operands": [
+            [
+              3,
+              17033
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "method": 19,
+      "id": "0x44ce",
+      "source": "Doc\\Readable_BIN_Files\\ALF_ORIGINAL\\DATA1\\RTN_M019.BIN",
+      "sha256": "5dcd8944122c15c63f99620e6a4e3b9d34c332efd8b32738dff4fc0418b62a94",
+      "effective_vfs": "logical_id=RTN_M019.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x4F674E4F\nlength=3032\nsha256=5DCD8944122C15C63F99620E6A4E3B9D34C332EFD8B32738DFF4FC0418B62A94\nheader=5359533434333320D709000001000000010000000600000001000000010000001C00000000000000E502000002000000E502000000000000E70200002C010000\ndimensions=unsupported\n",
+      "instructions": 115,
+      "calls": [
+        {
+          "word": "0x3d",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x40",
+          "opcode": "0x3",
+          "operands": [
+            [
+              0,
+              17595
+            ]
+          ]
+        },
+        {
+          "word": "0x170",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x173",
+          "opcode": "0x3",
+          "operands": [
+            [
+              0,
+              17595
+            ]
+          ]
+        },
+        {
+          "word": "0x176",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "word": "0x2a7",
+          "opcode": "0x8",
+          "operands": [
+            [
+              0,
+              30
+            ]
+          ]
+        }
+      ],
+      "draw_sites": [
+        {
+          "word": "0x14a",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              633
+            ]
+          ]
+        },
+        {
+          "word": "0x202",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              5
+            ],
+            [
+              0,
+              100
+            ]
+          ]
+        }
+      ],
+      "sort_sites": [
+        {
+          "word": "0x257",
+          "opcode": "0x12f",
+          "operands": [
+            [
+              9,
+              634
+            ],
+            [
+              9,
+              1259
+            ],
+            [
+              9,
+              1884
+            ],
+            [
+              9,
+              633
+            ]
+          ]
+        }
+      ],
+      "result_flag_writes": [
+        {
+          "word": "0x2df",
+          "opcode": "0x55",
+          "operands": [
+            [
+              3,
+              17033
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "method": 51,
+      "id": "0x44cf",
+      "source": "Doc\\Readable_BIN_Files\\ALF_ORIGINAL\\DATA1\\RTN_M051.BIN",
+      "sha256": "ca15317a543e9f670bfbcbaac1de46a91470ed7d89b2e9465b8bd1eec67bb9fe",
+      "effective_vfs": "logical_id=RTN_M051.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x4F675A27\nlength=3336\nsha256=CA15317A543E9F670BFBCBAAC1DE46A91470ED7D89B2E9465B8BD1EEC67BB9FE\nheader=53595334343333204500000001000000010000000400000001000000010000001C00000000000000330300000000000033030000000000003303000055000000\ndimensions=unsupported\n",
+      "instructions": 129,
+      "calls": [],
+      "draw_sites": [
+        {
+          "word": "0x20f",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              1
+            ],
+            [
+              9,
+              56
+            ]
+          ]
+        },
+        {
+          "word": "0x2f8",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              1
+            ],
+            [
+              9,
+              56
+            ]
+          ]
+        }
+      ],
+      "sort_sites": [],
+      "result_flag_writes": [
+        {
+          "word": "0x32d",
+          "opcode": "0x55",
+          "operands": [
+            [
+              3,
+              17033
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "method": 52,
+      "id": "0x44d0",
+      "source": "Doc\\Readable_BIN_Files\\ALF_ORIGINAL\\DATA1\\RTN_M052.BIN",
+      "sha256": "a79feb79236f85f5ed571e43b9b3268447a2bb3e486bdd66d8e4f18377fa8b33",
+      "effective_vfs": "logical_id=RTN_M052.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x4F67672F\nlength=3628\nsha256=A79FEB79236F85F5ED571E43B9B3268447A2BB3E486BDD66D8E4F18377FA8B33\nheader=53595334343333204600000001000000010000000400000001000000010000001C000000000000007C030000000000007C030000000000007C03000055000000\ndimensions=unsupported\n",
+      "instructions": 138,
+      "calls": [],
+      "draw_sites": [
+        {
+          "word": "0x230",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              1
+            ],
+            [
+              9,
+              56
+            ]
+          ]
+        },
+        {
+          "word": "0x341",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              1
+            ],
+            [
+              9,
+              56
+            ]
+          ]
+        }
+      ],
+      "sort_sites": [],
+      "result_flag_writes": [
+        {
+          "word": "0x376",
+          "opcode": "0x55",
+          "operands": [
+            [
+              3,
+              17033
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "method": 53,
+      "id": "0x44d1",
+      "source": "Doc\\Readable_BIN_Files\\ALF_ORIGINAL\\DATA1\\RTN_M053.BIN",
+      "sha256": "25104d380fb41dccf031894b4ea5fedace89e7b729f4a76606d6177e52a293b5",
+      "effective_vfs": "logical_id=RTN_M053.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x4F67755B\nlength=2952\nsha256=25104D380FB41DCCF031894B4EA5FEDACE89E7B729F4A76606D6177E52A293B5\nheader=53595334343333204900000001000000010000000500000001000000010000001C00000000000000D302000000000000D302000000000000D302000055000000\ndimensions=unsupported\n",
+      "instructions": 111,
+      "calls": [],
+      "draw_sites": [
+        {
+          "word": "0x288",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              1
+            ],
+            [
+              9,
+              56
+            ]
+          ]
+        }
+      ],
+      "sort_sites": [],
+      "result_flag_writes": [
+        {
+          "word": "0x2cd",
+          "opcode": "0x55",
+          "operands": [
+            [
+              3,
+              17033
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "method": 54,
+      "id": "0x44d2",
+      "source": "Doc\\Readable_BIN_Files\\ALF_ORIGINAL\\DATA1\\RTN_M054.BIN",
+      "sha256": "674a4d8eadeeb534439ae48e9eaa88fd1e2ecbb95f07ec17fe97ce01daede59b",
+      "effective_vfs": "logical_id=RTN_M054.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x4F6780E3\nlength=3744\nsha256=674A4D8EADEEB534439AE48E9EAA88FD1E2ECBB95F07EC17FE97CE01DAEDE59B\nheader=53595334343333204A00000001000000010000000600000001000000010000001C0000000000000099030000000000009903000000000000990300002C010000\ndimensions=unsupported\n",
+      "instructions": 143,
+      "calls": [],
+      "draw_sites": [
+        {
+          "word": "0x275",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              1
+            ],
+            [
+              9,
+              58
+            ]
+          ]
+        },
+        {
+          "word": "0x35e",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              1
+            ],
+            [
+              9,
+              58
+            ]
+          ]
+        }
+      ],
+      "sort_sites": [],
+      "result_flag_writes": [
+        {
+          "word": "0x393",
+          "opcode": "0x55",
+          "operands": [
+            [
+              3,
+              17033
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "method": 61,
+      "id": "0x44d3",
+      "source": "Doc\\Readable_BIN_Files\\ENG_Patched\\RTN_M061.BIN",
+      "sha256": "40a0f48aa99384cd3529d6249c05b8b41b0c65a816bf18fe17da4a8d7e7ecd08",
+      "effective_vfs": "logical_id=RTN_M061.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\RTN_M061.BIN\nlength=2328\nsha256=40A0F48AA99384CD3529D6249C05B8B41B0C65A816BF18FE17DA4A8D7E7ECD08\nheader=53595334343333204900000001000000010000000500000001000000010000001C000000000000003702000000000000370200000000000037020000A0000000\ndimensions=unsupported\n",
+      "instructions": 83,
+      "calls": [],
+      "draw_sites": [
+        {
+          "word": "0x10b",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              1
+            ],
+            [
+              9,
+              56
+            ]
+          ]
+        }
+      ],
+      "sort_sites": [],
+      "result_flag_writes": [
+        {
+          "word": "0x231",
+          "opcode": "0x55",
+          "operands": [
+            [
+              3,
+              17033
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "method": 71,
+      "id": "0x44d4",
+      "source": "Doc\\Readable_BIN_Files\\ENG_Patched\\RTN_M071.BIN",
+      "sha256": "8114675a69aa9dcf1eaf158284891d2b3e6c619ae81609d3014c537310f5fd52",
+      "effective_vfs": "logical_id=RTN_M071.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\RTN_M071.BIN\nlength=3764\nsha256=8114675A69AA9DCF1EAF158284891D2B3E6C619AE81609D3014C537310F5FD52\nheader=53595334343333209B13000001000000010000000500000001000000010000001C00000000000000980300000600000098030000000000009E030000A0000000\ndimensions=unsupported\n",
+      "instructions": 144,
+      "calls": [
+        {
+          "word": "0xf5",
+          "opcode": "0x3",
+          "operands": [
+            [
+              0,
+              17559
+            ]
+          ]
+        },
+        {
+          "word": "0xf8",
+          "opcode": "0x3",
+          "operands": [
+            [
+              0,
+              17533
+            ]
+          ]
+        },
+        {
+          "word": "0x247",
+          "opcode": "0x3",
+          "operands": [
+            [
+              0,
+              17559
+            ]
+          ]
+        },
+        {
+          "word": "0x24a",
+          "opcode": "0x3",
+          "operands": [
+            [
+              0,
+              17533
+            ]
+          ]
+        },
+        {
+          "word": "0x363",
+          "opcode": "0x3",
+          "operands": [
+            [
+              0,
+              17559
+            ]
+          ]
+        },
+        {
+          "word": "0x366",
+          "opcode": "0x3",
+          "operands": [
+            [
+              0,
+              17533
+            ]
+          ]
+        }
+      ],
+      "draw_sites": [
+        {
+          "word": "0x326",
+          "opcode": "0x60",
+          "operands": [
+            [
+              9,
+              1
+            ],
+            [
+              9,
+              5006
+            ]
+          ]
+        }
+      ],
+      "sort_sites": [],
+      "result_flag_writes": [
+        {
+          "word": "0x392",
+          "opcode": "0x55",
+          "operands": [
+            [
+              3,
+              17033
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "script_sha256": "7cddaecc4fa55e819b20c350d44ad9f9bc501b041e432d740f72655c43c6bbd5"
+}

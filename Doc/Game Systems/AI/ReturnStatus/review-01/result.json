@@ -1,0 +1,21 @@
+{
+  "command": "python -B Doc/Game Systems/AI/ReturnStatus/audit_local_2f54.py",
+  "exit_code": 0,
+  "status": "PASS",
+  "audit_source_sha256": "3e5ae42c8e4c9577f3049805297bce9ffdcb1586ff9d9856c195ead71d4ffd8c",
+  "counts": {
+    "decoded_instructions": 8563,
+    "direct_local_int_writes": 10,
+    "literal_zero_writes": 1,
+    "literal_one_writes": 9,
+    "pointer_variable_slot_operands": 0,
+    "address_producer_direct_local_int_base_refs": 0,
+    "bulk_copy_sites_unresolved": 10
+  },
+  "pins": {
+    "effective_field_sha256": "0c93c6815a7b6903564000ff470d4c5854b5baac4c994cddcda81899e25cbfd4",
+    "readable_listing_sha256": "4528f9af3d7e37e8f4eecd7aab6005c8e1bbe9b4988212b408980f8c34f55bf3",
+    "helper_sha256": "48d3fd3efac1c7f14b4fee214ad4899c624f18017f87aa75f3005f2629addf1d",
+    "effective_sys4_index_sha256": "0f061f10505631b10da734b090f6f424247fd95c96c4121ad823c837b7cbc652"
+  }
+}

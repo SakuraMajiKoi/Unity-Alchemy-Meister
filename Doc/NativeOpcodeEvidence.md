@@ -678,6 +678,8 @@ Synthetic success/missing tests prove all operand roles, raw IEEE-754 preservati
 
 Dispatch slot resolves to native handler `0x0041D3C0`. Handler sets entry progress seven, resolves operand three into a bounded 1024-byte temporary first, then resolves operand two and integer operand one before calling text renderer with `(mode, base text, reading)`. Managed runtime stores structured runs and preview renders nonblank readings smaller above base text. Synthetic Unicode, empty, and missing-string cases pass. Authentic `0x3F68` uses mode zero and two single-space strings, records one run, and advances 61 instructions to `0xC2 @ 0x40B8` after 2,072 instructions. Both hidden modes pass; boundary/phase hashes are `A8376C9D387486BA64A78866BF23DB208F7C4D241CC70C61BAFC2CE469FD3C65` and `3E793EC8832BAEDFDF1A01F43399DDE9ED648D98656DAD768FD9124EA0DA4225`.
 
+Progress507 (2026-10-11): canonical native `0x196` (`0041D3C0`) now runs on the ADV owners. Operand 1 is the 4198D0 layout slot, not a mode. It uses the `0x6E` immediate/timed structure without the ReadTextSkip head and passes the bounded reading to `45B710`, whose tail calls the `4590D0` ruby renderer on secondary font 448. Blank ruby glyphs produce flag-1 records (revealed in one pass by `450AC0`) plus flags|4 history/retained entries. SC0000 reaches 0x3F68 and 0x4B44 to the double-byte `0x6E` @0x4CF8. The legacy structured-run/preview description above is superseded for native owners. See [NativeAdvText](NativeAdvText.md) Progress507; evidence `Tools/Artifacts/CombatC3Animated/NativeRuby507Acceptance.json`.
+
 ### `0xC2` — fade BGM volume
 
 Native handler `0x0041E550` sets entry progress five. Normal route sets native control flag `0x200`; durations below 1000 normalize by signed `/10` with step ten, while durations 1000 or above normalize by signed `/100` with step one. Effects-suppressed route (`0x08000000`) passes raw duration as fade step and forces controller advance 100. Helpers `0x00469F80` and `0x0046A0C0` confirm target/step/progress storage. Synthetic short, threshold, negative, suppressed, and malformed cases pass. Authentic `(0,2000)` records target zero, 20 ticks, step one, then advances five instructions to `0x1CF @ 0x413C` after 2,077 instructions. Both hidden modes pass; boundary/phase hashes are `A8376C9D387486BA64A78866BF23DB208F7C4D241CC70C61BAFC2CE469FD3C65` and `B756724E2DCC8FE32F7061F2FF5A50BCE9EF220FC86E60DF941F57A3AB27E417`.
@@ -697,6 +699,34 @@ Direct dispatch resolves to handler `0x0041B150`, superseding stale catalog addr
 Synthetic animated, suppressed, helper-failure, and out-of-range tests pass. Authentic `(2,15,64,0)` creates mode eight with twenty 64-pixel segments across 1280 pixels, timer 15, and one successful request. Execution advances 302 instructions to `0x1D2 @ 0x86208`: 4,525 instructions, call depth two. Both hidden modes pass. Detailed shop/interior boundary remains SHA-256 `1DBEB7F2AEFA81E85EEB662129AD9F86040DEE86ACA6F731EAD4A27310471E89`; phase SHA-256 is `8932A3ED1CC0971C930D6F7A7E4C5087406128FB00E9EE179F842BE9F64436D6`.
 
 Evidence: `Tools/Artifacts/OpcodeBatch/native-sc0000-next-028/` and `Tools/Artifacts/PostStartup/sc0000-striped-image-transition.txt`.
+
+
+Progress509 (2026-10-11): canonical native `0x28` now runs on the shared transition object (VM+1C38). Evidence manifest: `Tools/Artifacts/CombatC3Animated/NativeStripe509Acceptance.json`. Research: `Reviewer509-*` (independent Haiku static review; the primary re-checked 0041B150's call list, 0043D6B0 modes 8/9 and the 00411A40 bit 0x10 branch).
+
+**Correction:** operand 3 is the stripe *count* N, and the stripe width is region width / N. The legacy wording above ("twenty 64-pixel segments") is superseded. Authentic `(2,15,64,0)` at 1024×576 gives 64 stripes of 16 px.
+
+- **`0041B150`:**
+  1. Progress 9.
+  2. Operand 4 (direction) is read and must be ≥ 0, then re-read and must be ≤ 4. Failures log via 407AB0/4034F0 (fail-closed).
+  3. Operand 3 is read. If count < 1 or skip bit 0x08000000: `0043A3D0(op1, 0)` immediate draw.
+  4. Otherwise operand 4, operand 3 and operand 1 are read and `0043CE80(op1, op3, op4+8)` runs. On success, A5198 `|= 0x10` and `0044C8C0(op2)` starts the timer at VM+63650 (not 63634). There is no input flush.
+- **`0043CE80` (9D738 = 1):**
+  - Stores 1FC0 = source, 1FBC = mode, 2020 = N, 2010/2014 = 0, and 2018/201C = min(region, source size).
+  - Modes 8/9 require region width % N = 0 (else logging fails closed). They set 2024 = width / N and allocate int[N] at 202C filled with −i, then present (478160) and set 1FB8 = 0.
+  - Modes 10/11 (rows) and 12 (default failure) fail closed.
+- **`0043D6B0` modes 8/9:**
+  - Each call adds r+1 to every counter.
+  - Every counter ≥ 0 draws source rect (x0, T)–(x0 + min(counter, 2024), B) at window position (x0, T): x0 = 2024·i + L for mode 8, or right-aligned from R for mode 9. The draws are framed by 481CC0 / 47B370 … 47B510 / 484070 / 478160.
+  - It returns pending while the last counter < 2024 (signed).
+- **`00411A40` @004124CA** (the else of the 0x08 branch):
+  1. r = 44C950(VM+63650).
+  2. EffectSkipOnClick (key 576160, the same as the 0x08 branch) plus a click edge 0x10 forces 0x10000000.
+  3. If r ≥ 0, run 0043D6B0(r); a zero return clears 0x10.
+  4. Sleep(0); no instruction runs.
+- **Authentic route:**
+  - SC0000:51B0 completes after 75 service passes: summed steps 80 ≥ 63 + 16, with 78 before the final pass. The final presented backbuffer is byte-identical to source target 2.
+  - SC0000's 18 literal 0x1F8 kind-2 re-creations and the background helper's kind-1 targets (slots 51..58 from the SYSTEM4/SC0000 table at global 12424, column 2) use cold fresh occurrences.
+  - **Frontier:** `0x223` @0x85650, where the surface-transition target preparation (004862B0 target kind/dimensions) fails closed.
 
 ### `0x1A2` — store current-data integer
 

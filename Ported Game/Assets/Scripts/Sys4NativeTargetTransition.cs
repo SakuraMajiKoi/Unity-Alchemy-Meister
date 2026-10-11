@@ -50,6 +50,15 @@ internal sealed class Sys4NativeTargetTransition
     internal Sys4NativeSourceRectangle Rectangle2010 {get;private set;}
     internal int FrameCount {get;private set;}
     internal const int FadeTarget=0x20;
+    //0x28 (0041B150) stripe transition:0043CE80 setup,0043D6B0 per-pass service,timer VM+63650 (not 63634).
+    internal Sys4NativeDeadlineTimer StripeTimer {get;}=new Sys4NativeDeadlineTimer();
+    internal int Count2020 {get;private set;}
+    internal int Stride2024 {get;private set;}
+    private int[]? counters202C;
+    internal int Counter(int index)=>counters202C![index];
+    internal int StripeSteps {get;private set;}     //sum of ticks+1 over 0043D6B0 calls since setup
+    internal int LastStripeStep {get;private set;}
+    internal int StripeDraws {get;private set;}
 
     //004063E0 initializes the region from logical a5174/a5178.
     internal Sys4NativeTargetTransition(ISys4NativeTargetTransitionHost host,int logicalWidth,int logicalHeight)
@@ -120,6 +129,46 @@ internal sealed class Sys4NativeTargetTransition
         host.Draw(source,Rectangle2010,Left2000,Top2004,0xFFFFFFFFu);
         host.RestoreOuterMatrix();host.EndDevice();host.Present();
         Step2028=step;Alpha1FB8=1;FrameCount=1;
+    }
+
+    // 0043CE80 D3D branch (9D738==1):1FC0=source,1FBC=mode,2020=count,2010/2014=0,2018/201C=min(region,source);
+    // modes8/9 require region width % count==0,2024=width/count,int[count] at 202C filled -i;then 478160 present,1FB8=0.
+    // Mode8 reveals stripes left to right,mode9 right to left (0043D6B0). Modes10/11 (rows) and12 (default failure) stay unrecovered.
+    internal void SetupStripes(int source,int count,int mode)
+    {
+        RequireModelledDevice();
+        if(mode is not (8 or 9))throw new NotSupportedException("Native 0x28 stripe transition mode "+mode+" (rows/default) remains unrecovered.");
+        if(count<1)throw new InvalidOperationException("0041B150 routes nonpositive stripe counts to 0043A3D0.");
+        var (sw,sh)=host.ReadSourceSize(source);
+        var width=unchecked(Right2008-Left2000);var height=unchecked(Bottom200C-Top2004);
+        if(width%count!=0)throw new NotSupportedException("Native 0043CE80 inexact stripe division logging (57C0D8) is not modelled.");
+        Source1FC0=source;Mode1FBC=mode;Count2020=count;
+        Rectangle2010=new Sys4NativeSourceRectangle(0,0,Min(width,sw),Min(height,sh));
+        Stride2024=width/count;counters202C=new int[count];for(var i=0;i<count;i++)counters202C[i]=-i;
+        StripeSteps=0;LastStripeStep=0;StripeDraws=0;
+        host.Present();Alpha1FB8=0;FrameCount=1;
+    }
+    // 0043D6B0 modes8/9:each stripe counter += ticks+1;started stripes draw source rect (x0,T)-(x0+min(counter,2024),B) at (x0,T)
+    // (B61C!=0:no 00477350 origin offset);returns true while the last counter is below 2024 (signed).
+    internal bool AdvanceStripes(int ticks)
+    {
+        if(Mode1FBC is not (8 or 9)||counters202C==null)throw new InvalidOperationException("Native transition object has no 0x28 stripe setup.");
+        RequireModelledDevice();
+        LastStripeStep=unchecked(ticks+1);StripeSteps=unchecked(StripeSteps+LastStripeStep);
+        host.BeginDevice();host.SaveAndResetOuterMatrix();
+        for(var i=0;i<Count2020;i++)
+        {
+            counters202C[i]=unchecked(counters202C[i]+ticks+1);
+            if(counters202C[i]<0)continue;
+            var w=counters202C[i]<Stride2024?counters202C[i]:Stride2024;
+            int left,right;
+            if(Mode1FBC==8){left=unchecked(Stride2024*i+Left2000);right=unchecked(left+w);}
+            else{right=unchecked(Right2008-Stride2024*i);left=unchecked(right-w);}
+            Rectangle2010=new Sys4NativeSourceRectangle(left,Top2004,right,Bottom200C);
+            host.Draw(Source1FC0,Rectangle2010,(float)left,(float)Top2004,0xFFFFFFFFu);StripeDraws++;
+        }
+        host.RestoreOuterMatrix();host.EndDevice();host.Present();FrameCount++;
+        return (long)counters202C[Count2020-1]-Stride2024<0;
     }
 
     // 0043B180 cases1/3/4: returns true while the transition remains pending.

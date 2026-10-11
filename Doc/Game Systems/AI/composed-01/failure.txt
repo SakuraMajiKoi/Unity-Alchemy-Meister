@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\AI\audit_composed_movement.py", line 51, in main
+    try:run(out)
+        ~~~^^^^^
+  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\AI\audit_composed_movement.py", line 31, in run
+    actual,events,n=project(*methods.decode(which),g)
+                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<owned composed movement projection>", line 33, in project
+AssertionError

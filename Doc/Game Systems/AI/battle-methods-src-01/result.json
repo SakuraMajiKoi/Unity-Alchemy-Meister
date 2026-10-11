@@ -1,0 +1,100 @@
+{
+  "status": "PASS",
+  "scope": "five current effective RTN_B identities and105 indexed numeric instructions only; no method execution/semantics claim",
+  "sources": [
+    {
+      "method": 1,
+      "id": "0x44b6",
+      "sha256": "f675772502424c66d41fd0502453c40848b1ae96950a15760bba87d57cdb7a97",
+      "instructions": 29,
+      "numeric_sha256": "115ea8a1035f87098924b28c84c94393b089c0b36e045afd6cb4b39d130cfdfc",
+      "opcodes": [
+        "0x12c",
+        "0x12f",
+        "0x2",
+        "0x50",
+        "0x51",
+        "0x54",
+        "0x55",
+        "0x56",
+        "0x59",
+        "0x5b",
+        "0x5c",
+        "0x5e",
+        "0x61",
+        "0x8c",
+        "0xa0"
+      ]
+    },
+    {
+      "method": 2,
+      "id": "0x44b7",
+      "sha256": "d5280b41dac9f3c0705942ed120cef35de782521ef0c680c908bbbabff763d84",
+      "instructions": 13,
+      "numeric_sha256": "7a7bb760d6c4b28519fce1ddc87384cf8f05af53e2806e6497b7ea6bf48a0871",
+      "opcodes": [
+        "0x2",
+        "0x55",
+        "0x57",
+        "0x5e",
+        "0x61",
+        "0x8c",
+        "0xa0"
+      ]
+    },
+    {
+      "method": 3,
+      "id": "0x44b8",
+      "sha256": "90b1890361950da7d30a3ea559f3626cc0ccce01fb4611613f033bcdd048d36e",
+      "instructions": 6,
+      "numeric_sha256": "b8dc3e6361e7b9a8a8ae9a92af518aa4e6899a487b60a857b63a1783423e17a6",
+      "opcodes": [
+        "0x2",
+        "0x55",
+        "0x5e",
+        "0x61",
+        "0xa0"
+      ]
+    },
+    {
+      "method": 4,
+      "id": "0x44b9",
+      "sha256": "dd02b5df7671e2e1bb33af23b202a57abea509feb0b09aa109d290889a7b8b83",
+      "instructions": 9,
+      "numeric_sha256": "f37d8e8bb38946e016f9617db9f5ea74cf230e15daaff544b35a0371b58852ea",
+      "opcodes": [
+        "0x12c",
+        "0x2",
+        "0x55",
+        "0x5e",
+        "0x61",
+        "0xa0"
+      ]
+    },
+    {
+      "method": 5,
+      "id": "0x44ba",
+      "sha256": "54502de9a2e54ff8f9276329a90cc5603c82a1cb7674b4930be9c6c92472ebff",
+      "instructions": 48,
+      "numeric_sha256": "0b2e03d4fce463a4d2a1b472193c64c4af5234c85086db9e853384730fd338ef",
+      "opcodes": [
+        "0x12c",
+        "0x2",
+        "0x50",
+        "0x51",
+        "0x52",
+        "0x53",
+        "0x55",
+        "0x56",
+        "0x5a",
+        "0x5b",
+        "0x5c",
+        "0x5e",
+        "0x61",
+        "0x8c",
+        "0xa0"
+      ]
+    }
+  ],
+  "script_sha256": "2cd043c3955293b2da25b53f5f9580f6156bf8099ad45bafb09298c077973566"
+}

@@ -1,0 +1,7931 @@
+{
+  "status": "PASS",
+  "scope": "all54 M017 numeric instructions; mocked MVSEEK/SETMVWORK/SETROUTE, reused pinned stable sort; no native/runtime route execution",
+  "effective_vfs": "logical_id=RTN_M017.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x4F673F93\nlength=1456\nsha256=3E2E52E229D130D3311276C50210B0C2A7648CDB5F529919B39357E687A99C1F\nheader=5359533434333320D100000001000000010000000300000001000000010000001C000000000000005C010000010000005C010000000000005D01000056000000\ndimensions=unsupported\n",
+  "instructions": 54,
+  "cases": 288,
+  "projector_sha256": "ae2233f4c461febd40ac7202ce3f56568ea27c080ff0e58844a214358a6bb18e",
+  "fixtures": [
+    {
+      "input": [
+        0,
+        0,
+        [
+          5,
+          5,
+          5
+        ],
+        null,
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          5,
+          5,
+          5
+        ],
+        null,
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          5,
+          5,
+          5
+        ],
+        null,
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          5,
+          5,
+          5
+        ],
+        null,
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          10,
+          1,
+          7
+        ],
+        null,
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          10,
+          1,
+          7
+        ],
+        null,
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          10,
+          1,
+          7
+        ],
+        null,
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          10,
+          1,
+          7
+        ],
+        null,
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          -1,
+          0,
+          1
+        ],
+        null,
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          -1,
+          0,
+          1
+        ],
+        null,
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          -1,
+          0,
+          1
+        ],
+        null,
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          -1,
+          0,
+          1
+        ],
+        null,
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        null,
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        null,
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        null,
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        null,
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        0,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          5,
+          5,
+          5
+        ],
+        null,
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          5,
+          5,
+          5
+        ],
+        null,
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          5,
+          5,
+          5
+        ],
+        null,
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          5,
+          5,
+          5
+        ],
+        null,
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          10,
+          1,
+          7
+        ],
+        null,
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          10,
+          1,
+          7
+        ],
+        null,
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          10,
+          1,
+          7
+        ],
+        null,
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          10,
+          1,
+          7
+        ],
+        null,
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          -1,
+          0,
+          1
+        ],
+        null,
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          -1,
+          0,
+          1
+        ],
+        null,
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          -1,
+          0,
+          1
+        ],
+        null,
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          -1,
+          0,
+          1
+        ],
+        null,
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        null,
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        null,
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        null,
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        null,
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        1,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          5,
+          5,
+          5
+        ],
+        null,
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          5,
+          5,
+          5
+        ],
+        null,
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          5,
+          5,
+          5
+        ],
+        null,
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          5,
+          5,
+          5
+        ],
+        null,
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          10,
+          1,
+          7
+        ],
+        null,
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          10,
+          1,
+          7
+        ],
+        null,
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          10,
+          1,
+          7
+        ],
+        null,
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          10,
+          1,
+          7
+        ],
+        null,
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          -1,
+          0,
+          1
+        ],
+        null,
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          -1,
+          0,
+          1
+        ],
+        null,
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          -1,
+          0,
+          1
+        ],
+        null,
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          -1,
+          0,
+          1
+        ],
+        null,
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        null,
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        null,
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        null,
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        null,
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        0,
+        31,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          5,
+          5,
+          5
+        ],
+        null,
+        false,
+        0
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "destination": [
+        3,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          5,
+          5,
+          5
+        ],
+        null,
+        false,
+        2147483647
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "destination": [
+        3,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          5,
+          5,
+          5
+        ],
+        null,
+        true,
+        0
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "destination": [
+        3,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          5,
+          5,
+          5
+        ],
+        null,
+        true,
+        2147483647
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "destination": [
+        3,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 1,
+      "usage": 1
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 1,
+      "usage": -2147483648
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 1,
+      "usage": 1
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 1,
+      "usage": -2147483648
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "destination": [
+        3,
+        1
+      ],
+      "result_flag": 1,
+      "usage": 1
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "destination": [
+        3,
+        1
+      ],
+      "result_flag": 1,
+      "usage": -2147483648
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "destination": [
+        3,
+        1
+      ],
+      "result_flag": 1,
+      "usage": 1
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "destination": [
+        3,
+        1
+      ],
+      "result_flag": 1,
+      "usage": -2147483648
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          10,
+          1,
+          7
+        ],
+        null,
+        false,
+        0
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          10,
+          1,
+          7
+        ],
+        null,
+        false,
+        2147483647
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          10,
+          1,
+          7
+        ],
+        null,
+        true,
+        0
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          10,
+          1,
+          7
+        ],
+        null,
+        true,
+        2147483647
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 1,
+      "usage": 1
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 1,
+      "usage": -2147483648
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 1,
+      "usage": 1
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 1,
+      "usage": -2147483648
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "destination": [
+        3,
+        1
+      ],
+      "result_flag": 1,
+      "usage": 1
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "destination": [
+        3,
+        1
+      ],
+      "result_flag": 1,
+      "usage": -2147483648
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "destination": [
+        3,
+        1
+      ],
+      "result_flag": 1,
+      "usage": 1
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "destination": [
+        3,
+        1
+      ],
+      "result_flag": 1,
+      "usage": -2147483648
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          -1,
+          0,
+          1
+        ],
+        null,
+        false,
+        0
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "destination": [
+        3,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          -1,
+          0,
+          1
+        ],
+        null,
+        false,
+        2147483647
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "destination": [
+        3,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          -1,
+          0,
+          1
+        ],
+        null,
+        true,
+        0
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "destination": [
+        3,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          -1,
+          0,
+          1
+        ],
+        null,
+        true,
+        2147483647
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "destination": [
+        3,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 1,
+      "usage": 1
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 1,
+      "usage": -2147483648
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 1,
+      "usage": 1
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 1,
+      "usage": -2147483648
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "destination": [
+        3,
+        1
+      ],
+      "result_flag": 1,
+      "usage": 1
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "destination": [
+        3,
+        1
+      ],
+      "result_flag": 1,
+      "usage": -2147483648
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "destination": [
+        3,
+        1
+      ],
+      "result_flag": 1,
+      "usage": 1
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "destination": [
+        3,
+        1
+      ],
+      "result_flag": 1,
+      "usage": -2147483648
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        null,
+        false,
+        0
+      ],
+      "order": [
+        0,
+        2,
+        1
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "destination": [
+        2,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        null,
+        false,
+        2147483647
+      ],
+      "order": [
+        0,
+        2,
+        1
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "destination": [
+        2,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        null,
+        true,
+        0
+      ],
+      "order": [
+        0,
+        2,
+        1
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        null,
+        true,
+        2147483647
+      ],
+      "order": [
+        0,
+        2,
+        1
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [
+        0,
+        2,
+        1
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 1,
+      "usage": 1
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [
+        0,
+        2,
+        1
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 1,
+      "usage": -2147483648
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [
+        0,
+        2,
+        1
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 1,
+      "usage": 1
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [
+        0,
+        2,
+        1
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 1,
+      "usage": -2147483648
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [
+        0,
+        2,
+        1
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "destination": [
+        3,
+        1
+      ],
+      "result_flag": 1,
+      "usage": 1
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [
+        0,
+        2,
+        1
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "destination": [
+        3,
+        1
+      ],
+      "result_flag": 1,
+      "usage": -2147483648
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [
+        0,
+        2,
+        1
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "destination": [
+        3,
+        1
+      ],
+      "result_flag": 1,
+      "usage": 1
+    },
+    {
+      "input": [
+        1,
+        0,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [
+        0,
+        2,
+        1
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "destination": [
+        3,
+        1
+      ],
+      "result_flag": 1,
+      "usage": -2147483648
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          5,
+          5,
+          5
+        ],
+        null,
+        false,
+        0
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ]
+      ],
+      "destination": [
+        2,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          5,
+          5,
+          5
+        ],
+        null,
+        false,
+        2147483647
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ]
+      ],
+      "destination": [
+        2,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          5,
+          5,
+          5
+        ],
+        null,
+        true,
+        0
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          5,
+          5,
+          5
+        ],
+        null,
+        true,
+        2147483647
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ]
+      ],
+      "destination": [
+        2,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ]
+      ],
+      "destination": [
+        2,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 1,
+      "usage": 1
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 1,
+      "usage": -2147483648
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ]
+      ],
+      "destination": [
+        2,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ]
+      ],
+      "destination": [
+        2,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          10,
+          1,
+          7
+        ],
+        null,
+        false,
+        0
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ]
+      ],
+      "destination": [
+        2,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          10,
+          1,
+          7
+        ],
+        null,
+        false,
+        2147483647
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ]
+      ],
+      "destination": [
+        2,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          10,
+          1,
+          7
+        ],
+        null,
+        true,
+        0
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          10,
+          1,
+          7
+        ],
+        null,
+        true,
+        2147483647
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ]
+      ],
+      "destination": [
+        2,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ]
+      ],
+      "destination": [
+        2,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 1,
+      "usage": 1
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 1,
+      "usage": -2147483648
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ]
+      ],
+      "destination": [
+        2,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ]
+      ],
+      "destination": [
+        2,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          -1,
+          0,
+          1
+        ],
+        null,
+        false,
+        0
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ]
+      ],
+      "destination": [
+        2,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          -1,
+          0,
+          1
+        ],
+        null,
+        false,
+        2147483647
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ]
+      ],
+      "destination": [
+        2,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          -1,
+          0,
+          1
+        ],
+        null,
+        true,
+        0
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          -1,
+          0,
+          1
+        ],
+        null,
+        true,
+        2147483647
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ]
+      ],
+      "destination": [
+        2,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ]
+      ],
+      "destination": [
+        2,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 1,
+      "usage": 1
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 1,
+      "usage": -2147483648
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ]
+      ],
+      "destination": [
+        2,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ]
+      ],
+      "destination": [
+        2,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        null,
+        false,
+        0
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ]
+      ],
+      "destination": [
+        2,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        null,
+        false,
+        2147483647
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ]
+      ],
+      "destination": [
+        2,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        null,
+        true,
+        0
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        null,
+        true,
+        2147483647
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ]
+      ],
+      "destination": [
+        2,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ]
+      ],
+      "destination": [
+        2,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 1,
+      "usage": 1
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 1,
+      "usage": -2147483648
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ]
+      ],
+      "destination": [
+        2,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          2,
+          1
+        ]
+      ],
+      "destination": [
+        2,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        1,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [
+        0
+      ],
+      "tried": [
+        [
+          1,
+          1
+        ]
+      ],
+      "destination": [
+        1,
+        1
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          5,
+          5,
+          5
+        ],
+        null,
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          5,
+          5,
+          5
+        ],
+        null,
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          5,
+          5,
+          5
+        ],
+        null,
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          5,
+          5,
+          5
+        ],
+        null,
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          10,
+          1,
+          7
+        ],
+        null,
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          10,
+          1,
+          7
+        ],
+        null,
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          10,
+          1,
+          7
+        ],
+        null,
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          10,
+          1,
+          7
+        ],
+        null,
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          10,
+          1,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          -1,
+          0,
+          1
+        ],
+        null,
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          -1,
+          0,
+          1
+        ],
+        null,
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          -1,
+          0,
+          1
+        ],
+        null,
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          -1,
+          0,
+          1
+        ],
+        null,
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        null,
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        null,
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        null,
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        null,
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        false,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        0
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 0
+    },
+    {
+      "input": [
+        1,
+        31,
+        [
+          -2147483648,
+          2147483647,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        true,
+        2147483647
+      ],
+      "order": [],
+      "tried": [],
+      "destination": [
+        -77,
+        -88
+      ],
+      "result_flag": 0,
+      "usage": 2147483647
+    }
+  ],
+  "script_sha256": "8d472e5167c2c1de24ad8cf42d0b760afc1d5e8a63907f680ff91e89ec1de28c"
+}

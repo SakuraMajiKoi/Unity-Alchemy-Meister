@@ -58,6 +58,12 @@ internal sealed class Sys4PreparedNativeRenderTargets
             throw new InvalidOperationException("Queued target differs from current canonical source/physical epoch.");
         host.RequirePayload(binding.Payload);raster.RequireTarget(key,target);
     }
+    //Physical key of the slot's current canonical source epoch (no selection or GPU work).
+    internal bool TryReadCurrentPhysicalKey(int slot,out ulong key)
+    {
+        key=0;if(!bindings.TryGetValue(slot,out var binding)||!sources.IsCurrent(slot,binding.Geometry)||!host.IsPayloadBound(slot,binding.Payload,binding.Geometry))return false;
+        key=binding.Payload.Key;return true;
+    }
     internal void SelectCurrent(int slot)
     {
         if(slot==-1)

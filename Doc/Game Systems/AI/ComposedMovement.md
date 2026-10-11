@@ -1,0 +1,11 @@
+# Composed M002/M003 movement evidence
+
+[composed-02](composed-02/result.json) passes288 fixtures comparing complete numeric M002/M003→MVSEEK→SETMVWORK→SETROUTE execution against independently composed equation/FIFO models. [Audit source](audit_composed_movement.py) checks the source identities of all four retained prerequisite proofs, then replaces only explicit helper mocks in the pinned research method projector with those full-body projectors. The transformed projector hash is retained. No runtime, prior audit or reference input is modified.
+
+This strengthens the earlier [method fixtures](MovementMethods001-003.md): destination writes, direct bound100 draw order, stable sort, attempted routes, all globals, complete grids, usage and result flags are compared after real numeric helper effects. Rolls are supplied by the explicit deterministic sequence10,10,5,99, not live native CRT. This closes the scripted helper boundary for these two methods in the fixture scope; it does not close MVRTN, CALCSCOPE, map/table initialization, native services or route-wide shared RNG.
+
+One useful contradiction survives composition: capability3=2 with zero edges can let MVSEEK publish an opponent candidate, while effective SETROUTE rejects every predecessor because it requires capability3==1 or a positive edge. M003 can consequently draw for and try that candidate yet return success flag0. M002 may later accept the actor's origin. Neither mismatch should be “fixed” in a reconstructed vanilla formula.
+
+[composed-01 failure](composed-01/failure.txt) is preserved. The integration harness incorrectly asserted that every MVSEEK return emptied queue0. The complete body explicitly validates origin before resetting the queue; an invalid origin preserves the incoming queue. Removing that unsupported harness assertion produced composed-02. This is a corrected research assumption, not a native/runtime regression.
+
+Reproduce with `C:\Python314\python.exe -B "Doc/Game Systems/AI/audit_composed_movement.py" composed-03`, choosing a new directory. Remaining priority: additional movement methods and the policy→method integration, then authored field initialization and complete native CRT/service interleaving.

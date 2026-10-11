@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\AI\audit_m007.py", line 50, in main
+    try:run(out)
+        ~~~^^^^^
+  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\AI\audit_m007.py", line 26, in run
+    actual,events,n=project(code,maximum,g);want=dict(g);draws=[];tries=[];calls=[];targets=[];positions=[];order=[]
+                    ~~~~~~~^^^^^^^^^^^^^^^^
+  File "<owned M007 composed numeric projection>", line 29, in project
+  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\AI\audit_setmvwork.py", line 42, in project
+    x,y=read(a[1]),read(a[2]);write(a[0],{0x50:lambda:x+y,0x51:lambda:x-y,0x52:lambda:x*y,0x56:lambda:x&y,0x5a:lambda:int(x==y),0x5b:lambda:int(x!=y),0x5c:lambda:int(x<y),0x5e:lambda:int(x>y)}[op]())
+        ~~~~^^^^^^
+  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\AI\audit_setmvwork.py", line 23, in read
+    t,i=addr(a);return (g if t==3 else l)[i]
+                       ~~~~~~~~~~~~~~~~~~^^^
+KeyError: 338966

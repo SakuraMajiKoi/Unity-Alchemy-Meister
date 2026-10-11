@@ -1,0 +1,8591 @@
+[
+  {
+    "row": 1,
+    "entry": 0,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 2,
+    "entry": 0,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 3,
+    "entry": 0,
+    "method": 51,
+    "probability": 50
+  },
+  {
+    "row": 3,
+    "entry": 1,
+    "method": 19,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 3,
+    "entry": 2,
+    "method": 8,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 3,
+    "entry": 3,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 4,
+    "entry": 0,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 5,
+    "entry": 0,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 5,
+    "entry": 1,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 6,
+    "entry": 0,
+    "method": 54,
+    "probability": 75,
+    "arg1": -1,
+    "arg2": 1
+  },
+  {
+    "row": 6,
+    "entry": 1,
+    "method": 19,
+    "probability": 100,
+    "arg1": -1,
+    "arg2": 1
+  },
+  {
+    "row": 6,
+    "entry": 2,
+    "method": 51,
+    "probability": 75
+  },
+  {
+    "row": 6,
+    "entry": 3,
+    "method": 3,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 6,
+    "entry": 4,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 7,
+    "entry": 0,
+    "method": 54,
+    "probability": 75,
+    "arg1": -1,
+    "arg2": 2
+  },
+  {
+    "row": 7,
+    "entry": 1,
+    "method": 19,
+    "probability": 100,
+    "arg1": -1,
+    "arg2": 2
+  },
+  {
+    "row": 7,
+    "entry": 2,
+    "method": 51,
+    "probability": 75
+  },
+  {
+    "row": 7,
+    "entry": 3,
+    "method": 3,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 7,
+    "entry": 4,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 8,
+    "entry": 0,
+    "method": 54,
+    "probability": 75,
+    "arg1": -1,
+    "arg2": 3
+  },
+  {
+    "row": 8,
+    "entry": 1,
+    "method": 19,
+    "probability": 100,
+    "arg1": -1,
+    "arg2": 3
+  },
+  {
+    "row": 8,
+    "entry": 2,
+    "method": 51,
+    "probability": 75
+  },
+  {
+    "row": 8,
+    "entry": 3,
+    "method": 3,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 8,
+    "entry": 4,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 9,
+    "entry": 0,
+    "method": 54,
+    "probability": 75,
+    "arg1": -1,
+    "arg2": 4
+  },
+  {
+    "row": 9,
+    "entry": 1,
+    "method": 19,
+    "probability": 100,
+    "arg1": -1,
+    "arg2": 4
+  },
+  {
+    "row": 9,
+    "entry": 2,
+    "method": 51,
+    "probability": 75
+  },
+  {
+    "row": 9,
+    "entry": 3,
+    "method": 3,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 9,
+    "entry": 4,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 10,
+    "entry": 0,
+    "method": 6,
+    "probability": 100,
+    "arg1": 5
+  },
+  {
+    "row": 10,
+    "entry": 1,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 11,
+    "entry": 0,
+    "method": 6,
+    "probability": 100,
+    "arg1": 4
+  },
+  {
+    "row": 11,
+    "entry": 1,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 12,
+    "entry": 0,
+    "method": 6,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 12,
+    "entry": 1,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 13,
+    "entry": 0,
+    "method": 6,
+    "probability": 100,
+    "arg1": 2
+  },
+  {
+    "row": 13,
+    "entry": 1,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 14,
+    "entry": 0,
+    "method": 6,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 14,
+    "entry": 1,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 15,
+    "entry": 0,
+    "method": 51,
+    "probability": 75
+  },
+  {
+    "row": 15,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 15,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 16,
+    "entry": 0,
+    "method": 51,
+    "probability": 75
+  },
+  {
+    "row": 16,
+    "entry": 1,
+    "method": 3,
+    "probability": 75
+  },
+  {
+    "row": 16,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 17,
+    "entry": 0,
+    "method": 51,
+    "probability": 75
+  },
+  {
+    "row": 17,
+    "entry": 1,
+    "method": 3,
+    "probability": 50
+  },
+  {
+    "row": 17,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 18,
+    "entry": 0,
+    "method": 51,
+    "probability": 75
+  },
+  {
+    "row": 18,
+    "entry": 1,
+    "method": 3,
+    "probability": 25
+  },
+  {
+    "row": 18,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 19,
+    "entry": 0,
+    "method": 51,
+    "probability": 75
+  },
+  {
+    "row": 19,
+    "entry": 1,
+    "method": 14,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 19,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 20,
+    "entry": 0,
+    "method": 51,
+    "probability": 50
+  },
+  {
+    "row": 20,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 20,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 21,
+    "entry": 0,
+    "method": 51,
+    "probability": 50
+  },
+  {
+    "row": 21,
+    "entry": 1,
+    "method": 3,
+    "probability": 75
+  },
+  {
+    "row": 21,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 22,
+    "entry": 0,
+    "method": 51,
+    "probability": 50
+  },
+  {
+    "row": 22,
+    "entry": 1,
+    "method": 3,
+    "probability": 50
+  },
+  {
+    "row": 22,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 23,
+    "entry": 0,
+    "method": 51,
+    "probability": 50
+  },
+  {
+    "row": 23,
+    "entry": 1,
+    "method": 3,
+    "probability": 25
+  },
+  {
+    "row": 23,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 24,
+    "entry": 0,
+    "method": 51,
+    "probability": 50
+  },
+  {
+    "row": 24,
+    "entry": 1,
+    "method": 14,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 24,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 25,
+    "entry": 0,
+    "method": 51,
+    "probability": 25
+  },
+  {
+    "row": 25,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 25,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 26,
+    "entry": 0,
+    "method": 51,
+    "probability": 25
+  },
+  {
+    "row": 26,
+    "entry": 1,
+    "method": 3,
+    "probability": 75
+  },
+  {
+    "row": 26,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 27,
+    "entry": 0,
+    "method": 51,
+    "probability": 25
+  },
+  {
+    "row": 27,
+    "entry": 1,
+    "method": 3,
+    "probability": 50
+  },
+  {
+    "row": 27,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 28,
+    "entry": 0,
+    "method": 51,
+    "probability": 25
+  },
+  {
+    "row": 28,
+    "entry": 1,
+    "method": 3,
+    "probability": 25
+  },
+  {
+    "row": 28,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 29,
+    "entry": 0,
+    "method": 51,
+    "probability": 25
+  },
+  {
+    "row": 29,
+    "entry": 1,
+    "method": 14,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 29,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 30,
+    "entry": 0,
+    "method": 6,
+    "probability": 100,
+    "arg1": 5
+  },
+  {
+    "row": 30,
+    "entry": 1,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 31,
+    "entry": 0,
+    "method": 6,
+    "probability": 100,
+    "arg1": 4
+  },
+  {
+    "row": 31,
+    "entry": 1,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 32,
+    "entry": 0,
+    "method": 6,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 32,
+    "entry": 1,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 33,
+    "entry": 0,
+    "method": 6,
+    "probability": 100,
+    "arg1": 2
+  },
+  {
+    "row": 33,
+    "entry": 1,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 34,
+    "entry": 0,
+    "method": 6,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 34,
+    "entry": 1,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 35,
+    "entry": 0,
+    "method": 52,
+    "probability": 75
+  },
+  {
+    "row": 35,
+    "entry": 1,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 35,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 36,
+    "entry": 0,
+    "method": 52,
+    "probability": 50
+  },
+  {
+    "row": 36,
+    "entry": 1,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 36,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 37,
+    "entry": 0,
+    "method": 52,
+    "probability": 25
+  },
+  {
+    "row": 37,
+    "entry": 1,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 37,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 38,
+    "entry": 0,
+    "method": 53,
+    "probability": 75
+  },
+  {
+    "row": 38,
+    "entry": 1,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 38,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 39,
+    "entry": 0,
+    "method": 53,
+    "probability": 50
+  },
+  {
+    "row": 39,
+    "entry": 1,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 39,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 40,
+    "entry": 0,
+    "method": 53,
+    "probability": 25
+  },
+  {
+    "row": 40,
+    "entry": 1,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 40,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 41,
+    "entry": 0,
+    "method": 15,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 41,
+    "entry": 1,
+    "method": 8,
+    "probability": 100
+  },
+  {
+    "row": 41,
+    "entry": 2,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 42,
+    "entry": 0,
+    "method": 51,
+    "probability": 25
+  },
+  {
+    "row": 42,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 42,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 43,
+    "entry": 0,
+    "method": 8,
+    "probability": 100
+  },
+  {
+    "row": 43,
+    "entry": 1,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 44,
+    "entry": 0,
+    "method": 53,
+    "probability": 50
+  },
+  {
+    "row": 44,
+    "entry": 1,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 44,
+    "entry": 2,
+    "method": 6,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 44,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 45,
+    "entry": 0,
+    "method": 15,
+    "probability": 100,
+    "arg1": 5
+  },
+  {
+    "row": 45,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 45,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 46,
+    "entry": 0,
+    "method": 51,
+    "probability": 50
+  },
+  {
+    "row": 46,
+    "entry": 1,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 46,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 47,
+    "entry": 0,
+    "method": 51,
+    "probability": 50
+  },
+  {
+    "row": 47,
+    "entry": 1,
+    "method": 6,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 47,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 48,
+    "entry": 0,
+    "method": 51,
+    "probability": 50
+  },
+  {
+    "row": 48,
+    "entry": 1,
+    "method": 6,
+    "probability": 100,
+    "arg1": 2
+  },
+  {
+    "row": 48,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 49,
+    "entry": 0,
+    "method": 51,
+    "probability": 50
+  },
+  {
+    "row": 49,
+    "entry": 1,
+    "method": 6,
+    "probability": 100,
+    "arg1": 2
+  },
+  {
+    "row": 49,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 50,
+    "entry": 0,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 50,
+    "entry": 1,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 51,
+    "entry": 0,
+    "method": 6,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 51,
+    "entry": 1,
+    "method": 16,
+    "probability": 100
+  },
+  {
+    "row": 51,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 52,
+    "entry": 0,
+    "method": 61,
+    "probability": 100
+  },
+  {
+    "row": 52,
+    "entry": 1,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 52,
+    "entry": 2,
+    "method": 14,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 52,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 53,
+    "entry": 0,
+    "method": 52,
+    "probability": 50
+  },
+  {
+    "row": 53,
+    "entry": 1,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 53,
+    "entry": 2,
+    "method": 6,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 53,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 54,
+    "entry": 0,
+    "method": 15,
+    "probability": 50,
+    "arg1": 5
+  },
+  {
+    "row": 54,
+    "entry": 1,
+    "method": 13,
+    "probability": 75
+  },
+  {
+    "row": 54,
+    "entry": 2,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 55,
+    "entry": 0,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 55,
+    "entry": 1,
+    "method": 14,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 55,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 56,
+    "entry": 0,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 56,
+    "entry": 1,
+    "method": 14,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 56,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 57,
+    "entry": 0,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 57,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 57,
+    "entry": 2,
+    "method": 19,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 58,
+    "entry": 0,
+    "method": 4,
+    "probability": 100,
+    "arg1": 2
+  },
+  {
+    "row": 59,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 59,
+    "entry": 1,
+    "method": 51,
+    "probability": 50
+  },
+  {
+    "row": 59,
+    "entry": 2,
+    "method": 19,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 59,
+    "entry": 3,
+    "method": 8,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 59,
+    "entry": 4,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 60,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 60,
+    "entry": 1,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 60,
+    "entry": 2,
+    "method": 19,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 60,
+    "entry": 3,
+    "method": 8,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 60,
+    "entry": 4,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 61,
+    "entry": 0,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 61,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 61,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 101,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 2,
+    "arg2": 100,
+    "usage_cap": 1
+  },
+  {
+    "row": 101,
+    "entry": 1,
+    "method": 71,
+    "probability": 80,
+    "arg1": 1,
+    "arg2": 75
+  },
+  {
+    "row": 101,
+    "entry": 2,
+    "method": 17,
+    "probability": 100
+  },
+  {
+    "row": 101,
+    "entry": 3,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 101,
+    "entry": 4,
+    "method": 6,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 102,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 102,
+    "entry": 1,
+    "method": 18,
+    "probability": 100
+  },
+  {
+    "row": 102,
+    "entry": 2,
+    "method": 16,
+    "probability": 100
+  },
+  {
+    "row": 102,
+    "entry": 3,
+    "method": 6,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 103,
+    "entry": 0,
+    "method": 71,
+    "probability": 75,
+    "arg1": 2,
+    "arg2": 100
+  },
+  {
+    "row": 103,
+    "entry": 1,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 103,
+    "entry": 2,
+    "method": 6,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 104,
+    "entry": 0,
+    "method": 71,
+    "probability": 80,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 104,
+    "entry": 1,
+    "method": 52,
+    "probability": 50
+  },
+  {
+    "row": 104,
+    "entry": 2,
+    "method": 6,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 104,
+    "entry": 3,
+    "method": 11,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 1,
+    "ordinal": 1
+  },
+  {
+    "row": 104,
+    "entry": 4,
+    "method": 11,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 7,
+    "ordinal": 2
+  },
+  {
+    "row": 104,
+    "entry": 5,
+    "method": 11,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 7,
+    "ordinal": 3
+  },
+  {
+    "row": 104,
+    "entry": 6,
+    "method": 11,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 1,
+    "ordinal": 4
+  },
+  {
+    "row": 105,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 105,
+    "entry": 1,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 105,
+    "entry": 2,
+    "method": 6,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 105,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 106,
+    "entry": 0,
+    "method": 71,
+    "probability": 40,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 106,
+    "entry": 1,
+    "method": 6,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 106,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 107,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100,
+    "usage_cap": 1
+  },
+  {
+    "row": 107,
+    "entry": 1,
+    "method": 71,
+    "probability": 60,
+    "arg1": 2,
+    "arg2": 85
+  },
+  {
+    "row": 107,
+    "entry": 2,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 107,
+    "entry": 3,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 107,
+    "entry": 4,
+    "method": 6,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 108,
+    "entry": 0,
+    "method": 71,
+    "probability": 60,
+    "arg1": 2,
+    "arg2": 75
+  },
+  {
+    "row": 108,
+    "entry": 1,
+    "method": 17,
+    "probability": 100
+  },
+  {
+    "row": 108,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 109,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 2,
+    "arg2": 100,
+    "usage_cap": 1
+  },
+  {
+    "row": 109,
+    "entry": 1,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 90
+  },
+  {
+    "row": 109,
+    "entry": 2,
+    "method": 6,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 110,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 25
+  },
+  {
+    "row": 110,
+    "entry": 1,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 110,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 111,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100,
+    "usage_cap": 1
+  },
+  {
+    "row": 111,
+    "entry": 1,
+    "method": 71,
+    "probability": 75,
+    "arg1": 2,
+    "arg2": 100
+  },
+  {
+    "row": 111,
+    "entry": 2,
+    "method": 19,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 111,
+    "entry": 3,
+    "method": 17,
+    "probability": 100
+  },
+  {
+    "row": 111,
+    "entry": 4,
+    "method": 19,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 112,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 2,
+    "arg2": 100,
+    "usage_cap": 1
+  },
+  {
+    "row": 112,
+    "entry": 1,
+    "method": 71,
+    "probability": 75,
+    "arg1": 2,
+    "arg2": 100
+  },
+  {
+    "row": 112,
+    "entry": 2,
+    "method": 54,
+    "probability": 100,
+    "arg1": -1,
+    "arg2": 1
+  },
+  {
+    "row": 112,
+    "entry": 3,
+    "method": 1,
+    "probability": 100,
+    "forbidden_flags": {
+      "0": 7016
+    }
+  },
+  {
+    "row": 112,
+    "entry": 4,
+    "method": 19,
+    "probability": 100,
+    "arg1": -1,
+    "arg2": 1
+  },
+  {
+    "row": 112,
+    "entry": 5,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 113,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 113,
+    "entry": 1,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 113,
+    "entry": 2,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 113,
+    "entry": 3,
+    "method": 6,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 113,
+    "entry": 4,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 114,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 114,
+    "entry": 1,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 114,
+    "entry": 2,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 114,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 115,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 2,
+    "arg2": 100
+  },
+  {
+    "row": 115,
+    "entry": 1,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 115,
+    "entry": 2,
+    "method": 6,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 115,
+    "entry": 3,
+    "method": 19,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 116,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 2,
+    "arg2": 100
+  },
+  {
+    "row": 116,
+    "entry": 1,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 116,
+    "entry": 2,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 117,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 2,
+    "arg2": 100
+  },
+  {
+    "row": 117,
+    "entry": 1,
+    "method": 6,
+    "probability": 80,
+    "arg1": 3
+  },
+  {
+    "row": 117,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 118,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 2,
+    "arg2": 100
+  },
+  {
+    "row": 118,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 118,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 119,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 2,
+    "arg2": 100
+  },
+  {
+    "row": 119,
+    "entry": 1,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 119,
+    "entry": 2,
+    "method": 6,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 119,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 120,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100,
+    "forbidden_flags": {
+      "0": 4555
+    }
+  },
+  {
+    "row": 120,
+    "entry": 1,
+    "method": 71,
+    "probability": 50,
+    "arg1": 2,
+    "arg2": 100
+  },
+  {
+    "row": 120,
+    "entry": 2,
+    "method": 52,
+    "probability": 60
+  },
+  {
+    "row": 120,
+    "entry": 3,
+    "method": 53,
+    "probability": 80
+  },
+  {
+    "row": 120,
+    "entry": 4,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 120,
+    "entry": 5,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 121,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 121,
+    "entry": 1,
+    "method": 53,
+    "probability": 80
+  },
+  {
+    "row": 121,
+    "entry": 2,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 121,
+    "entry": 3,
+    "method": 6,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 121,
+    "entry": 4,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 122,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 122,
+    "entry": 1,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 122,
+    "entry": 2,
+    "method": 16,
+    "probability": 100
+  },
+  {
+    "row": 122,
+    "entry": 3,
+    "method": 6,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 122,
+    "entry": 4,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 123,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 123,
+    "entry": 1,
+    "method": 53,
+    "probability": 75
+  },
+  {
+    "row": 123,
+    "entry": 2,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 123,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 124,
+    "entry": 0,
+    "method": 61,
+    "probability": 100
+  },
+  {
+    "row": 124,
+    "entry": 1,
+    "method": 53,
+    "probability": 50
+  },
+  {
+    "row": 124,
+    "entry": 2,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 124,
+    "entry": 3,
+    "method": 14,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 124,
+    "entry": 4,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 125,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 125,
+    "entry": 1,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 125,
+    "entry": 2,
+    "method": 6,
+    "probability": 100,
+    "arg1": 5
+  },
+  {
+    "row": 125,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 126,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 126,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 127,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 2,
+    "arg2": 100
+  },
+  {
+    "row": 127,
+    "entry": 1,
+    "method": 6,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 127,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 128,
+    "entry": 0,
+    "method": 1,
+    "probability": 100,
+    "forbidden_flags": {
+      "0": 3031
+    }
+  },
+  {
+    "row": 128,
+    "entry": 1,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 128,
+    "entry": 2,
+    "method": 53,
+    "probability": 75
+  },
+  {
+    "row": 128,
+    "entry": 3,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 128,
+    "entry": 4,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 129,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 129,
+    "entry": 1,
+    "method": 18,
+    "probability": 30
+  },
+  {
+    "row": 129,
+    "entry": 2,
+    "method": 16,
+    "probability": 50
+  },
+  {
+    "row": 129,
+    "entry": 3,
+    "method": 6,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 201,
+    "entry": 0,
+    "method": 2,
+    "probability": 100,
+    "required_flags": {
+      "0": 2
+    }
+  },
+  {
+    "row": 201,
+    "entry": 1,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 202,
+    "entry": 0,
+    "method": 2,
+    "probability": 100,
+    "required_flags": {
+      "0": 2
+    }
+  },
+  {
+    "row": 202,
+    "entry": 1,
+    "method": 5,
+    "probability": 70,
+    "arg1": 4,
+    "arg2": 7
+  },
+  {
+    "row": 202,
+    "entry": 2,
+    "method": 5,
+    "probability": 80,
+    "arg1": 2,
+    "arg2": 7
+  },
+  {
+    "row": 202,
+    "entry": 3,
+    "method": 5,
+    "probability": 90,
+    "arg1": 4,
+    "arg2": 6
+  },
+  {
+    "row": 202,
+    "entry": 4,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 203,
+    "entry": 0,
+    "method": 5,
+    "probability": 100,
+    "arg1": 8,
+    "arg2": 6,
+    "required_flags": {
+      "0": 5502
+    }
+  },
+  {
+    "row": 203,
+    "entry": 1,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 204,
+    "entry": 0,
+    "method": 19,
+    "probability": 100,
+    "arg1": -1,
+    "arg2": 401,
+    "required_flags": {
+      "0": 5502
+    }
+  },
+  {
+    "row": 204,
+    "entry": 1,
+    "method": 3,
+    "probability": 100,
+    "required_flags": {
+      "0": 5502
+    }
+  },
+  {
+    "row": 204,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 205,
+    "entry": 0,
+    "method": 6,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 205,
+    "entry": 1,
+    "method": 11,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 1,
+    "ordinal": 1
+  },
+  {
+    "row": 205,
+    "entry": 2,
+    "method": 11,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 7,
+    "ordinal": 2
+  },
+  {
+    "row": 205,
+    "entry": 3,
+    "method": 11,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 7,
+    "ordinal": 3
+  },
+  {
+    "row": 205,
+    "entry": 4,
+    "method": 11,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 1,
+    "ordinal": 4
+  },
+  {
+    "row": 205,
+    "entry": 5,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 206,
+    "entry": 0,
+    "method": 11,
+    "probability": 100,
+    "arg1": 3,
+    "arg2": 10,
+    "ordinal": 1
+  },
+  {
+    "row": 206,
+    "entry": 1,
+    "method": 11,
+    "probability": 100,
+    "arg1": 5,
+    "arg2": 10,
+    "ordinal": 2
+  },
+  {
+    "row": 206,
+    "entry": 2,
+    "method": 11,
+    "probability": 100,
+    "arg1": 5,
+    "arg2": 12,
+    "ordinal": 3
+  },
+  {
+    "row": 206,
+    "entry": 3,
+    "method": 11,
+    "probability": 100,
+    "arg1": 5,
+    "arg2": 14,
+    "ordinal": 4
+  },
+  {
+    "row": 206,
+    "entry": 4,
+    "method": 11,
+    "probability": 100,
+    "arg1": 3,
+    "arg2": 14,
+    "ordinal": 5
+  },
+  {
+    "row": 206,
+    "entry": 5,
+    "method": 11,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 14,
+    "ordinal": 6
+  },
+  {
+    "row": 206,
+    "entry": 6,
+    "method": 11,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 12,
+    "ordinal": 7
+  },
+  {
+    "row": 206,
+    "entry": 7,
+    "method": 11,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 10,
+    "ordinal": 8
+  },
+  {
+    "row": 206,
+    "entry": 8,
+    "method": 11,
+    "probability": 100,
+    "arg1": 3,
+    "arg2": 10,
+    "ordinal": 1
+  },
+  {
+    "row": 207,
+    "entry": 0,
+    "method": 11,
+    "probability": 100,
+    "arg1": 3,
+    "arg2": 14,
+    "ordinal": 1
+  },
+  {
+    "row": 207,
+    "entry": 1,
+    "method": 11,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 14,
+    "ordinal": 2
+  },
+  {
+    "row": 207,
+    "entry": 2,
+    "method": 11,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 12,
+    "ordinal": 3
+  },
+  {
+    "row": 207,
+    "entry": 3,
+    "method": 11,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 10,
+    "ordinal": 4
+  },
+  {
+    "row": 207,
+    "entry": 4,
+    "method": 11,
+    "probability": 100,
+    "arg1": 3,
+    "arg2": 10,
+    "ordinal": 5
+  },
+  {
+    "row": 207,
+    "entry": 5,
+    "method": 11,
+    "probability": 100,
+    "arg1": 5,
+    "arg2": 10,
+    "ordinal": 6
+  },
+  {
+    "row": 207,
+    "entry": 6,
+    "method": 11,
+    "probability": 100,
+    "arg1": 5,
+    "arg2": 12,
+    "ordinal": 7
+  },
+  {
+    "row": 207,
+    "entry": 7,
+    "method": 11,
+    "probability": 100,
+    "arg1": 5,
+    "arg2": 14,
+    "ordinal": 8
+  },
+  {
+    "row": 207,
+    "entry": 8,
+    "method": 11,
+    "probability": 100,
+    "arg1": 5,
+    "arg2": 14,
+    "ordinal": 1
+  },
+  {
+    "row": 208,
+    "entry": 0,
+    "method": 11,
+    "probability": 100,
+    "arg1": 12,
+    "arg2": 10,
+    "ordinal": 1
+  },
+  {
+    "row": 208,
+    "entry": 1,
+    "method": 11,
+    "probability": 100,
+    "arg1": 13,
+    "arg2": 11,
+    "ordinal": 2
+  },
+  {
+    "row": 208,
+    "entry": 2,
+    "method": 11,
+    "probability": 100,
+    "arg1": 12,
+    "arg2": 12,
+    "ordinal": 3
+  },
+  {
+    "row": 208,
+    "entry": 3,
+    "method": 11,
+    "probability": 100,
+    "arg1": 11,
+    "arg2": 13,
+    "ordinal": 4
+  },
+  {
+    "row": 208,
+    "entry": 4,
+    "method": 11,
+    "probability": 100,
+    "arg1": 10,
+    "arg2": 14,
+    "ordinal": 5
+  },
+  {
+    "row": 208,
+    "entry": 5,
+    "method": 11,
+    "probability": 100,
+    "arg1": 9,
+    "arg2": 13,
+    "ordinal": 6
+  },
+  {
+    "row": 208,
+    "entry": 6,
+    "method": 11,
+    "probability": 100,
+    "arg1": 9,
+    "arg2": 11,
+    "ordinal": 7
+  },
+  {
+    "row": 208,
+    "entry": 7,
+    "method": 11,
+    "probability": 100,
+    "arg1": 10,
+    "arg2": 10,
+    "ordinal": 8
+  },
+  {
+    "row": 208,
+    "entry": 8,
+    "method": 11,
+    "probability": 100,
+    "arg1": 12,
+    "arg2": 10,
+    "ordinal": 1
+  },
+  {
+    "row": 209,
+    "entry": 0,
+    "method": 11,
+    "probability": 100,
+    "arg1": 13,
+    "arg2": 12,
+    "ordinal": 1
+  },
+  {
+    "row": 209,
+    "entry": 1,
+    "method": 11,
+    "probability": 100,
+    "arg1": 11,
+    "arg2": 12,
+    "ordinal": 2
+  },
+  {
+    "row": 209,
+    "entry": 2,
+    "method": 11,
+    "probability": 100,
+    "arg1": 9,
+    "arg2": 12,
+    "ordinal": 3
+  },
+  {
+    "row": 209,
+    "entry": 3,
+    "method": 11,
+    "probability": 100,
+    "arg1": 9,
+    "arg2": 10,
+    "ordinal": 4
+  },
+  {
+    "row": 209,
+    "entry": 4,
+    "method": 11,
+    "probability": 100,
+    "arg1": 11,
+    "arg2": 10,
+    "ordinal": 5
+  },
+  {
+    "row": 209,
+    "entry": 5,
+    "method": 11,
+    "probability": 100,
+    "arg1": 11,
+    "arg2": 12,
+    "ordinal": 6
+  },
+  {
+    "row": 209,
+    "entry": 6,
+    "method": 11,
+    "probability": 100,
+    "arg1": 11,
+    "arg2": 14,
+    "ordinal": 7
+  },
+  {
+    "row": 209,
+    "entry": 7,
+    "method": 11,
+    "probability": 100,
+    "arg1": 13,
+    "arg2": 14,
+    "ordinal": 8
+  },
+  {
+    "row": 209,
+    "entry": 8,
+    "method": 11,
+    "probability": 100,
+    "arg1": 13,
+    "arg2": 12,
+    "ordinal": 1
+  },
+  {
+    "row": 210,
+    "entry": 0,
+    "method": 54,
+    "probability": 75,
+    "arg1": -1,
+    "arg2": 207
+  },
+  {
+    "row": 210,
+    "entry": 1,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 210,
+    "entry": 2,
+    "method": 19,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 210,
+    "entry": 3,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 211,
+    "entry": 0,
+    "method": 19,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 211,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 212,
+    "entry": 0,
+    "method": 6,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 212,
+    "entry": 1,
+    "method": 2,
+    "probability": 100,
+    "required_flags": {
+      "0": 2
+    }
+  },
+  {
+    "row": 212,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 213,
+    "entry": 0,
+    "method": 5,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 3,
+    "usage_cap": 1
+  },
+  {
+    "row": 213,
+    "entry": 1,
+    "method": 5,
+    "probability": 100,
+    "arg1": 8,
+    "arg2": 3,
+    "usage_cap": 1
+  },
+  {
+    "row": 213,
+    "entry": 2,
+    "method": 5,
+    "probability": 100,
+    "arg1": 8,
+    "arg2": 5,
+    "usage_cap": 1
+  },
+  {
+    "row": 213,
+    "entry": 3,
+    "method": 5,
+    "probability": 100,
+    "arg1": 9,
+    "arg2": 5,
+    "usage_cap": 1
+  },
+  {
+    "row": 213,
+    "entry": 4,
+    "method": 5,
+    "probability": 100,
+    "arg1": 11,
+    "arg2": 5,
+    "usage_cap": 1
+  },
+  {
+    "row": 213,
+    "entry": 5,
+    "method": 1,
+    "probability": 100,
+    "usage_cap": 1
+  },
+  {
+    "row": 213,
+    "entry": 6,
+    "method": 5,
+    "probability": 100,
+    "arg1": 12,
+    "arg2": 4,
+    "usage_cap": 1
+  },
+  {
+    "row": 213,
+    "entry": 7,
+    "method": 5,
+    "probability": 100,
+    "arg1": 13,
+    "arg2": 5,
+    "usage_cap": 1
+  },
+  {
+    "row": 213,
+    "entry": 8,
+    "method": 5,
+    "probability": 100,
+    "arg1": 14,
+    "arg2": 4,
+    "usage_cap": 1
+  },
+  {
+    "row": 213,
+    "entry": 9,
+    "method": 5,
+    "probability": 100,
+    "arg1": 14,
+    "arg2": 3,
+    "usage_cap": 1
+  },
+  {
+    "row": 213,
+    "entry": 10,
+    "method": 5,
+    "probability": 100,
+    "arg1": 15,
+    "arg2": 3
+  },
+  {
+    "row": 214,
+    "entry": 0,
+    "method": 19,
+    "probability": 100,
+    "arg1": -1,
+    "arg2": 1,
+    "forbidden_flags": {
+      "0": 5505
+    }
+  },
+  {
+    "row": 214,
+    "entry": 1,
+    "method": 6,
+    "probability": 100,
+    "arg1": 5
+  },
+  {
+    "row": 214,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 215,
+    "entry": 0,
+    "method": 19,
+    "probability": 100,
+    "arg1": -1,
+    "arg2": 1,
+    "forbidden_flags": {
+      "0": 5505
+    }
+  },
+  {
+    "row": 215,
+    "entry": 1,
+    "method": 51,
+    "probability": 25
+  },
+  {
+    "row": 215,
+    "entry": 2,
+    "method": 3,
+    "probability": 25
+  },
+  {
+    "row": 215,
+    "entry": 3,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 216,
+    "entry": 0,
+    "method": 19,
+    "probability": 60,
+    "arg1": -1,
+    "arg2": 1,
+    "forbidden_flags": {
+      "0": 5505
+    }
+  },
+  {
+    "row": 216,
+    "entry": 1,
+    "method": 51,
+    "probability": 75
+  },
+  {
+    "row": 216,
+    "entry": 2,
+    "method": 14,
+    "probability": 25,
+    "arg1": 1
+  },
+  {
+    "row": 216,
+    "entry": 3,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 217,
+    "entry": 0,
+    "method": 3,
+    "probability": 80
+  },
+  {
+    "row": 217,
+    "entry": 1,
+    "method": 5,
+    "probability": 30,
+    "arg1": 11,
+    "arg2": 10
+  },
+  {
+    "row": 217,
+    "entry": 2,
+    "method": 5,
+    "probability": 30,
+    "arg1": 6,
+    "arg2": 10
+  },
+  {
+    "row": 217,
+    "entry": 3,
+    "method": 5,
+    "probability": 30,
+    "arg1": 16,
+    "arg2": 9
+  },
+  {
+    "row": 217,
+    "entry": 4,
+    "method": 19,
+    "probability": 40,
+    "arg1": -1,
+    "arg2": 2
+  },
+  {
+    "row": 217,
+    "entry": 5,
+    "method": 19,
+    "probability": 60,
+    "arg1": 1
+  },
+  {
+    "row": 217,
+    "entry": 6,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 218,
+    "entry": 0,
+    "method": 1,
+    "probability": 100,
+    "usage_cap": 2,
+    "required_flags": {
+      "0": 5519
+    }
+  },
+  {
+    "row": 218,
+    "entry": 1,
+    "method": 19,
+    "probability": 50,
+    "arg1": -1,
+    "arg2": 2,
+    "required_flags": {
+      "0": 5519
+    }
+  },
+  {
+    "row": 218,
+    "entry": 2,
+    "method": 19,
+    "probability": 50,
+    "arg1": 1,
+    "required_flags": {
+      "0": 5519
+    }
+  },
+  {
+    "row": 218,
+    "entry": 3,
+    "method": 6,
+    "probability": 100,
+    "arg1": 5,
+    "required_flags": {
+      "0": 5519
+    }
+  },
+  {
+    "row": 218,
+    "entry": 4,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 219,
+    "entry": 0,
+    "method": 1,
+    "probability": 100,
+    "forbidden_flags": {
+      "0": 7016
+    }
+  },
+  {
+    "row": 219,
+    "entry": 1,
+    "method": 51,
+    "probability": 30
+  },
+  {
+    "row": 219,
+    "entry": 2,
+    "method": 19,
+    "probability": 100,
+    "arg1": -1,
+    "arg2": 1
+  },
+  {
+    "row": 219,
+    "entry": 3,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 220,
+    "entry": 0,
+    "method": 6,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 220,
+    "entry": 1,
+    "method": 5,
+    "probability": 25,
+    "arg1": 5,
+    "arg2": 6
+  },
+  {
+    "row": 220,
+    "entry": 2,
+    "method": 5,
+    "probability": 50,
+    "arg1": 7,
+    "arg2": 5
+  },
+  {
+    "row": 220,
+    "entry": 3,
+    "method": 5,
+    "probability": 75,
+    "arg1": 7,
+    "arg2": 8
+  },
+  {
+    "row": 220,
+    "entry": 4,
+    "method": 5,
+    "probability": 100,
+    "arg1": 8,
+    "arg2": 7
+  },
+  {
+    "row": 220,
+    "entry": 5,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 221,
+    "entry": 0,
+    "method": 12,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 3
+  },
+  {
+    "row": 221,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 222,
+    "entry": 0,
+    "method": 1,
+    "probability": 100,
+    "forbidden_flags": {
+      "0": 5501
+    }
+  },
+  {
+    "row": 222,
+    "entry": 1,
+    "method": 19,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 222,
+    "entry": 2,
+    "method": 8,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 222,
+    "entry": 3,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 223,
+    "entry": 0,
+    "method": 17,
+    "probability": 100
+  },
+  {
+    "row": 223,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 223,
+    "entry": 2,
+    "method": 19,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 223,
+    "entry": 3,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 224,
+    "entry": 0,
+    "method": 12,
+    "probability": 100,
+    "arg1": 10,
+    "arg2": 7
+  },
+  {
+    "row": 224,
+    "entry": 1,
+    "method": 5,
+    "probability": 100,
+    "arg1": 10,
+    "arg2": 7
+  },
+  {
+    "row": 224,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 225,
+    "entry": 0,
+    "method": 54,
+    "probability": 90,
+    "arg1": -1,
+    "arg2": 4,
+    "forbidden_flags": {
+      "0": 8206
+    }
+  },
+  {
+    "row": 225,
+    "entry": 1,
+    "method": 5,
+    "probability": 100,
+    "arg1": 3,
+    "arg2": 1,
+    "required_flags": {
+      "0": 5503
+    },
+    "forbidden_flags": {
+      "0": 8206
+    }
+  },
+  {
+    "row": 225,
+    "entry": 2,
+    "method": 5,
+    "probability": 100,
+    "arg1": 6,
+    "arg2": 6,
+    "required_flags": {
+      "0": 5507
+    },
+    "forbidden_flags": {
+      "0": 8206
+    }
+  },
+  {
+    "row": 225,
+    "entry": 3,
+    "method": 51,
+    "probability": 75
+  },
+  {
+    "row": 225,
+    "entry": 4,
+    "method": 3,
+    "probability": 25
+  },
+  {
+    "row": 225,
+    "entry": 5,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 226,
+    "entry": 0,
+    "method": 6,
+    "probability": 100,
+    "arg1": 5
+  },
+  {
+    "row": 226,
+    "entry": 1,
+    "method": 19,
+    "probability": 50,
+    "arg1": 2
+  },
+  {
+    "row": 226,
+    "entry": 2,
+    "method": 19,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 227,
+    "entry": 0,
+    "method": 9,
+    "probability": 100
+  },
+  {
+    "row": 227,
+    "entry": 1,
+    "method": 14,
+    "probability": 100,
+    "arg1": 4
+  },
+  {
+    "row": 228,
+    "entry": 0,
+    "method": 1,
+    "probability": 100,
+    "required_flags": {
+      "0": 8901
+    }
+  },
+  {
+    "row": 228,
+    "entry": 1,
+    "method": 12,
+    "probability": 100,
+    "arg1": 10,
+    "arg2": 8
+  },
+  {
+    "row": 229,
+    "entry": 0,
+    "method": 1,
+    "probability": 100,
+    "required_flags": {
+      "0": 8901
+    }
+  },
+  {
+    "row": 229,
+    "entry": 1,
+    "method": 12,
+    "probability": 100,
+    "arg1": 12,
+    "arg2": 8
+  },
+  {
+    "row": 230,
+    "entry": 0,
+    "method": 1,
+    "probability": 100,
+    "usage_cap": 2
+  },
+  {
+    "row": 230,
+    "entry": 1,
+    "method": 6,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 230,
+    "entry": 2,
+    "method": 5,
+    "probability": 100,
+    "arg1": 3,
+    "arg2": 1
+  },
+  {
+    "row": 231,
+    "entry": 0,
+    "method": 19,
+    "probability": 50,
+    "arg1": -1,
+    "arg2": 605,
+    "forbidden_flags": {
+      "0": 5523
+    }
+  },
+  {
+    "row": 231,
+    "entry": 1,
+    "method": 6,
+    "probability": 100,
+    "arg1": 2
+  },
+  {
+    "row": 231,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 232,
+    "entry": 0,
+    "method": 19,
+    "probability": 100,
+    "arg1": -1,
+    "arg2": 1
+  },
+  {
+    "row": 232,
+    "entry": 1,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 233,
+    "entry": 0,
+    "method": 54,
+    "probability": 100,
+    "arg1": -1,
+    "arg2": 1
+  },
+  {
+    "row": 233,
+    "entry": 1,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 233,
+    "entry": 2,
+    "method": 19,
+    "probability": 100,
+    "arg1": -1,
+    "arg2": 1
+  },
+  {
+    "row": 234,
+    "entry": 0,
+    "method": 54,
+    "probability": 100,
+    "arg1": -1,
+    "arg2": 1
+  },
+  {
+    "row": 234,
+    "entry": 1,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 234,
+    "entry": 2,
+    "method": 5,
+    "probability": 50,
+    "arg1": 7,
+    "arg2": 7
+  },
+  {
+    "row": 234,
+    "entry": 3,
+    "method": 5,
+    "probability": 50,
+    "arg1": 3,
+    "arg2": 3
+  },
+  {
+    "row": 234,
+    "entry": 4,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 235,
+    "entry": 0,
+    "method": 1,
+    "probability": 100,
+    "forbidden_flags": {
+      "0": 3516
+    }
+  },
+  {
+    "row": 235,
+    "entry": 1,
+    "method": 51,
+    "probability": 75
+  },
+  {
+    "row": 235,
+    "entry": 2,
+    "method": 17,
+    "probability": 50
+  },
+  {
+    "row": 235,
+    "entry": 3,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 236,
+    "entry": 0,
+    "method": 19,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 236,
+    "entry": 1,
+    "method": 19,
+    "probability": 75,
+    "arg1": -1,
+    "arg2": 13
+  },
+  {
+    "row": 236,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 237,
+    "entry": 0,
+    "method": 5,
+    "probability": 40,
+    "arg1": 3,
+    "arg2": 1
+  },
+  {
+    "row": 237,
+    "entry": 1,
+    "method": 5,
+    "probability": 45,
+    "arg1": 11,
+    "arg2": 1
+  },
+  {
+    "row": 237,
+    "entry": 2,
+    "method": 5,
+    "probability": 50,
+    "arg1": 3,
+    "arg2": 5
+  },
+  {
+    "row": 237,
+    "entry": 3,
+    "method": 5,
+    "probability": 55,
+    "arg1": 11,
+    "arg2": 5
+  },
+  {
+    "row": 237,
+    "entry": 4,
+    "method": 5,
+    "probability": 60,
+    "arg1": 7,
+    "arg2": 1
+  },
+  {
+    "row": 237,
+    "entry": 5,
+    "method": 5,
+    "probability": 65,
+    "arg1": 7,
+    "arg2": 5
+  },
+  {
+    "row": 237,
+    "entry": 6,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 238,
+    "entry": 0,
+    "method": 11,
+    "probability": 100,
+    "arg1": 3,
+    "arg2": 1,
+    "ordinal": 1,
+    "step_cutoff": 2
+  },
+  {
+    "row": 238,
+    "entry": 1,
+    "method": 11,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 1,
+    "ordinal": 2,
+    "step_cutoff": 2
+  },
+  {
+    "row": 238,
+    "entry": 2,
+    "method": 11,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 5,
+    "ordinal": 3,
+    "step_cutoff": 2
+  },
+  {
+    "row": 238,
+    "entry": 3,
+    "method": 11,
+    "probability": 100,
+    "arg1": 3,
+    "arg2": 5,
+    "ordinal": 4,
+    "step_cutoff": 2
+  },
+  {
+    "row": 238,
+    "entry": 4,
+    "method": 11,
+    "probability": 100,
+    "arg1": 3,
+    "arg2": 5,
+    "ordinal": 1,
+    "step_cutoff": 2
+  },
+  {
+    "row": 239,
+    "entry": 0,
+    "method": 11,
+    "probability": 100,
+    "arg1": 11,
+    "arg2": 4,
+    "ordinal": 1,
+    "step_cutoff": 2
+  },
+  {
+    "row": 239,
+    "entry": 1,
+    "method": 11,
+    "probability": 100,
+    "arg1": 9,
+    "arg2": 5,
+    "ordinal": 2,
+    "step_cutoff": 2
+  },
+  {
+    "row": 239,
+    "entry": 2,
+    "method": 11,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 4,
+    "ordinal": 3,
+    "step_cutoff": 2
+  },
+  {
+    "row": 239,
+    "entry": 3,
+    "method": 11,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 1,
+    "ordinal": 4,
+    "step_cutoff": 2
+  },
+  {
+    "row": 239,
+    "entry": 4,
+    "method": 11,
+    "probability": 100,
+    "arg1": 10,
+    "arg2": 1,
+    "ordinal": 5,
+    "step_cutoff": 2
+  },
+  {
+    "row": 239,
+    "entry": 5,
+    "method": 11,
+    "probability": 100,
+    "arg1": 11,
+    "arg2": 3,
+    "ordinal": 6,
+    "step_cutoff": 2
+  },
+  {
+    "row": 239,
+    "entry": 6,
+    "method": 11,
+    "probability": 100,
+    "arg1": 10,
+    "arg2": 5,
+    "ordinal": 7,
+    "step_cutoff": 2
+  },
+  {
+    "row": 239,
+    "entry": 7,
+    "method": 11,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 5,
+    "ordinal": 8,
+    "step_cutoff": 2
+  },
+  {
+    "row": 239,
+    "entry": 8,
+    "method": 11,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 2,
+    "ordinal": 9,
+    "step_cutoff": 2
+  },
+  {
+    "row": 239,
+    "entry": 9,
+    "method": 11,
+    "probability": 100,
+    "arg1": 9,
+    "arg2": 1,
+    "ordinal": 10,
+    "step_cutoff": 2
+  },
+  {
+    "row": 239,
+    "entry": 10,
+    "method": 11,
+    "probability": 100,
+    "arg1": 11,
+    "arg2": 2,
+    "ordinal": 11,
+    "step_cutoff": 2
+  },
+  {
+    "row": 239,
+    "entry": 11,
+    "method": 11,
+    "probability": 100,
+    "arg1": 11,
+    "arg2": 5,
+    "ordinal": 12,
+    "step_cutoff": 2
+  },
+  {
+    "row": 239,
+    "entry": 12,
+    "method": 11,
+    "probability": 100,
+    "arg1": 8,
+    "arg2": 5,
+    "ordinal": 13,
+    "step_cutoff": 2
+  },
+  {
+    "row": 239,
+    "entry": 13,
+    "method": 11,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 3,
+    "ordinal": 14,
+    "step_cutoff": 2
+  },
+  {
+    "row": 239,
+    "entry": 14,
+    "method": 11,
+    "probability": 100,
+    "arg1": 8,
+    "arg2": 1,
+    "ordinal": 15,
+    "step_cutoff": 2
+  },
+  {
+    "row": 239,
+    "entry": 15,
+    "method": 11,
+    "probability": 100,
+    "arg1": 11,
+    "arg2": 4,
+    "ordinal": 1,
+    "step_cutoff": 2
+  },
+  {
+    "row": 240,
+    "entry": 0,
+    "method": 1,
+    "probability": 100,
+    "forbidden_flags": {
+      "0": 5550
+    }
+  },
+  {
+    "row": 240,
+    "entry": 1,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 240,
+    "entry": 2,
+    "method": 16,
+    "probability": 100
+  },
+  {
+    "row": 240,
+    "entry": 3,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 240,
+    "entry": 4,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 241,
+    "entry": 0,
+    "method": 1,
+    "probability": 100,
+    "forbidden_flags": {
+      "0": 5549
+    }
+  },
+  {
+    "row": 241,
+    "entry": 1,
+    "method": 51,
+    "probability": 50
+  },
+  {
+    "row": 241,
+    "entry": 2,
+    "method": 4,
+    "probability": 100,
+    "arg1": 2
+  },
+  {
+    "row": 242,
+    "entry": 0,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 242,
+    "entry": 1,
+    "method": 11,
+    "probability": 100,
+    "arg1": 14,
+    "arg2": 6,
+    "ordinal": 1
+  },
+  {
+    "row": 242,
+    "entry": 2,
+    "method": 11,
+    "probability": 100,
+    "arg1": 12,
+    "arg2": 3,
+    "ordinal": 2
+  },
+  {
+    "row": 242,
+    "entry": 3,
+    "method": 11,
+    "probability": 100,
+    "arg1": 15,
+    "arg2": 1,
+    "ordinal": 3
+  },
+  {
+    "row": 242,
+    "entry": 4,
+    "method": 11,
+    "probability": 100,
+    "arg1": 16,
+    "arg2": 5,
+    "ordinal": 4
+  },
+  {
+    "row": 242,
+    "entry": 5,
+    "method": 11,
+    "probability": 100,
+    "arg1": 14,
+    "arg2": 4,
+    "ordinal": 5
+  },
+  {
+    "row": 242,
+    "entry": 6,
+    "method": 11,
+    "probability": 100,
+    "arg1": 12,
+    "arg2": 1,
+    "ordinal": 6
+  },
+  {
+    "row": 242,
+    "entry": 7,
+    "method": 11,
+    "probability": 100,
+    "arg1": 12,
+    "arg2": 6,
+    "ordinal": 7
+  },
+  {
+    "row": 242,
+    "entry": 8,
+    "method": 11,
+    "probability": 100,
+    "arg1": 16,
+    "arg2": 5,
+    "ordinal": 8
+  },
+  {
+    "row": 242,
+    "entry": 9,
+    "method": 11,
+    "probability": 100,
+    "arg1": 15,
+    "arg2": 1,
+    "ordinal": 9
+  },
+  {
+    "row": 242,
+    "entry": 10,
+    "method": 11,
+    "probability": 100,
+    "arg1": 14,
+    "arg2": 5,
+    "ordinal": 10
+  },
+  {
+    "row": 242,
+    "entry": 11,
+    "method": 11,
+    "probability": 100,
+    "arg1": 12,
+    "arg2": 4,
+    "ordinal": 11
+  },
+  {
+    "row": 242,
+    "entry": 12,
+    "method": 11,
+    "probability": 100,
+    "arg1": 14,
+    "arg2": 1,
+    "ordinal": 12
+  },
+  {
+    "row": 242,
+    "entry": 13,
+    "method": 11,
+    "probability": 100,
+    "arg1": 14,
+    "arg2": 6,
+    "ordinal": 1
+  },
+  {
+    "row": 243,
+    "entry": 0,
+    "method": 12,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 4
+  },
+  {
+    "row": 243,
+    "entry": 1,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 244,
+    "entry": 0,
+    "method": 12,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 5
+  },
+  {
+    "row": 244,
+    "entry": 1,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 245,
+    "entry": 0,
+    "method": 14,
+    "probability": 100,
+    "arg1": 2
+  },
+  {
+    "row": 245,
+    "entry": 1,
+    "method": 5,
+    "probability": 100,
+    "arg1": 2,
+    "arg2": 19
+  },
+  {
+    "row": 245,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 246,
+    "entry": 0,
+    "method": 14,
+    "probability": 100,
+    "arg1": 2
+  },
+  {
+    "row": 246,
+    "entry": 1,
+    "method": 5,
+    "probability": 100,
+    "arg1": 3,
+    "arg2": 19
+  },
+  {
+    "row": 246,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 247,
+    "entry": 0,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 247,
+    "entry": 1,
+    "method": 17,
+    "probability": 100
+  },
+  {
+    "row": 247,
+    "entry": 2,
+    "method": 8,
+    "probability": 100
+  },
+  {
+    "row": 248,
+    "entry": 0,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 248,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 248,
+    "entry": 2,
+    "method": 11,
+    "probability": 100,
+    "arg1": 13,
+    "arg2": 3,
+    "ordinal": 1,
+    "step_cutoff": 3
+  },
+  {
+    "row": 248,
+    "entry": 3,
+    "method": 11,
+    "probability": 100,
+    "arg1": 15,
+    "arg2": 2,
+    "ordinal": 2,
+    "step_cutoff": 3
+  },
+  {
+    "row": 248,
+    "entry": 4,
+    "method": 11,
+    "probability": 100,
+    "arg1": 16,
+    "arg2": 4,
+    "ordinal": 3,
+    "step_cutoff": 3
+  },
+  {
+    "row": 248,
+    "entry": 5,
+    "method": 11,
+    "probability": 100,
+    "arg1": 14,
+    "arg2": 5,
+    "ordinal": 4,
+    "step_cutoff": 3
+  },
+  {
+    "row": 248,
+    "entry": 6,
+    "method": 11,
+    "probability": 100,
+    "arg1": 13,
+    "arg2": 3,
+    "ordinal": 1,
+    "step_cutoff": 3
+  },
+  {
+    "row": 249,
+    "entry": 0,
+    "method": 51,
+    "probability": 50
+  },
+  {
+    "row": 249,
+    "entry": 1,
+    "method": 19,
+    "probability": 100,
+    "arg1": 3,
+    "arg2": 208
+  },
+  {
+    "row": 249,
+    "entry": 2,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 250,
+    "entry": 0,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 250,
+    "entry": 1,
+    "method": 11,
+    "probability": 100,
+    "arg1": 5,
+    "arg2": 10,
+    "ordinal": 1
+  },
+  {
+    "row": 250,
+    "entry": 2,
+    "method": 11,
+    "probability": 100,
+    "arg1": 6,
+    "arg2": 11,
+    "ordinal": 2
+  },
+  {
+    "row": 250,
+    "entry": 3,
+    "method": 11,
+    "probability": 100,
+    "arg1": 5,
+    "arg2": 12,
+    "ordinal": 3
+  },
+  {
+    "row": 250,
+    "entry": 4,
+    "method": 11,
+    "probability": 100,
+    "arg1": 4,
+    "arg2": 11,
+    "ordinal": 4
+  },
+  {
+    "row": 250,
+    "entry": 5,
+    "method": 11,
+    "probability": 100,
+    "arg1": 5,
+    "arg2": 10,
+    "ordinal": 1
+  },
+  {
+    "row": 251,
+    "entry": 0,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 251,
+    "entry": 1,
+    "method": 11,
+    "probability": 100,
+    "arg1": 10,
+    "arg2": 12,
+    "ordinal": 1
+  },
+  {
+    "row": 251,
+    "entry": 2,
+    "method": 11,
+    "probability": 100,
+    "arg1": 9,
+    "arg2": 11,
+    "ordinal": 2
+  },
+  {
+    "row": 251,
+    "entry": 3,
+    "method": 11,
+    "probability": 100,
+    "arg1": 10,
+    "arg2": 10,
+    "ordinal": 3
+  },
+  {
+    "row": 251,
+    "entry": 4,
+    "method": 11,
+    "probability": 100,
+    "arg1": 11,
+    "arg2": 11,
+    "ordinal": 4
+  },
+  {
+    "row": 251,
+    "entry": 5,
+    "method": 11,
+    "probability": 100,
+    "arg1": 10,
+    "arg2": 12,
+    "ordinal": 1
+  },
+  {
+    "row": 252,
+    "entry": 0,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 252,
+    "entry": 1,
+    "method": 11,
+    "probability": 100,
+    "arg1": 5,
+    "arg2": 12,
+    "ordinal": 1
+  },
+  {
+    "row": 252,
+    "entry": 2,
+    "method": 11,
+    "probability": 100,
+    "arg1": 4,
+    "arg2": 13,
+    "ordinal": 2
+  },
+  {
+    "row": 252,
+    "entry": 3,
+    "method": 11,
+    "probability": 100,
+    "arg1": 5,
+    "arg2": 14,
+    "ordinal": 3
+  },
+  {
+    "row": 252,
+    "entry": 4,
+    "method": 11,
+    "probability": 100,
+    "arg1": 6,
+    "arg2": 13,
+    "ordinal": 4
+  },
+  {
+    "row": 252,
+    "entry": 5,
+    "method": 11,
+    "probability": 100,
+    "arg1": 5,
+    "arg2": 12,
+    "ordinal": 1
+  },
+  {
+    "row": 253,
+    "entry": 0,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 253,
+    "entry": 1,
+    "method": 11,
+    "probability": 100,
+    "arg1": 10,
+    "arg2": 14,
+    "ordinal": 1
+  },
+  {
+    "row": 253,
+    "entry": 2,
+    "method": 11,
+    "probability": 100,
+    "arg1": 11,
+    "arg2": 13,
+    "ordinal": 2
+  },
+  {
+    "row": 253,
+    "entry": 3,
+    "method": 11,
+    "probability": 100,
+    "arg1": 10,
+    "arg2": 12,
+    "ordinal": 3
+  },
+  {
+    "row": 253,
+    "entry": 4,
+    "method": 11,
+    "probability": 100,
+    "arg1": 9,
+    "arg2": 13,
+    "ordinal": 4
+  },
+  {
+    "row": 253,
+    "entry": 5,
+    "method": 11,
+    "probability": 100,
+    "arg1": 10,
+    "arg2": 14,
+    "ordinal": 1
+  },
+  {
+    "row": 254,
+    "entry": 0,
+    "method": 5,
+    "probability": 100,
+    "arg1": 8,
+    "arg2": 2,
+    "usage_cap": 1
+  },
+  {
+    "row": 254,
+    "entry": 1,
+    "method": 6,
+    "probability": 100,
+    "arg1": 4
+  },
+  {
+    "row": 254,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 255,
+    "entry": 0,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 255,
+    "entry": 1,
+    "method": 5,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 3
+  },
+  {
+    "row": 255,
+    "entry": 2,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 256,
+    "entry": 0,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 256,
+    "entry": 1,
+    "method": 5,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 12
+  },
+  {
+    "row": 256,
+    "entry": 2,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 257,
+    "entry": 0,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 257,
+    "entry": 1,
+    "method": 5,
+    "probability": 100,
+    "arg1": 13,
+    "arg2": 11
+  },
+  {
+    "row": 257,
+    "entry": 2,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 258,
+    "entry": 0,
+    "method": 5,
+    "probability": 100,
+    "arg1": 8,
+    "arg2": 4
+  },
+  {
+    "row": 258,
+    "entry": 1,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 258,
+    "entry": 2,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 258,
+    "entry": 3,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 259,
+    "entry": 0,
+    "method": 5,
+    "probability": 100,
+    "arg1": 18,
+    "arg2": 9
+  },
+  {
+    "row": 259,
+    "entry": 1,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 259,
+    "entry": 2,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 259,
+    "entry": 3,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 260,
+    "entry": 0,
+    "method": 5,
+    "probability": 100,
+    "arg1": 5,
+    "arg2": 13,
+    "required_flags": {
+      "0": 8230
+    }
+  },
+  {
+    "row": 260,
+    "entry": 1,
+    "method": 19,
+    "probability": 100,
+    "arg1": 1,
+    "required_flags": {
+      "0": 8229
+    }
+  },
+  {
+    "row": 260,
+    "entry": 2,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 260,
+    "entry": 3,
+    "method": 11,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 11,
+    "ordinal": 1
+  },
+  {
+    "row": 260,
+    "entry": 4,
+    "method": 11,
+    "probability": 100,
+    "arg1": 2,
+    "arg2": 11,
+    "ordinal": 2
+  },
+  {
+    "row": 260,
+    "entry": 5,
+    "method": 11,
+    "probability": 100,
+    "arg1": 2,
+    "arg2": 15,
+    "ordinal": 3
+  },
+  {
+    "row": 260,
+    "entry": 6,
+    "method": 11,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 15,
+    "ordinal": 4
+  },
+  {
+    "row": 260,
+    "entry": 7,
+    "method": 11,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 11,
+    "ordinal": 1
+  },
+  {
+    "row": 261,
+    "entry": 0,
+    "method": 11,
+    "probability": 100,
+    "arg1": 19,
+    "arg2": 1,
+    "ordinal": 1,
+    "step_cutoff": 1
+  },
+  {
+    "row": 261,
+    "entry": 1,
+    "method": 11,
+    "probability": 100,
+    "arg1": 19,
+    "arg2": 5,
+    "ordinal": 2,
+    "step_cutoff": 1
+  },
+  {
+    "row": 261,
+    "entry": 2,
+    "method": 11,
+    "probability": 100,
+    "arg1": 19,
+    "arg2": 1,
+    "ordinal": 1,
+    "step_cutoff": 1
+  },
+  {
+    "row": 262,
+    "entry": 0,
+    "method": 11,
+    "probability": 100,
+    "arg1": 17,
+    "arg2": 1,
+    "ordinal": 1,
+    "step_cutoff": 1
+  },
+  {
+    "row": 262,
+    "entry": 1,
+    "method": 11,
+    "probability": 100,
+    "arg1": 17,
+    "arg2": 5,
+    "ordinal": 2,
+    "step_cutoff": 1
+  },
+  {
+    "row": 262,
+    "entry": 2,
+    "method": 11,
+    "probability": 100,
+    "arg1": 17,
+    "arg2": 1,
+    "ordinal": 1,
+    "step_cutoff": 1
+  },
+  {
+    "row": 263,
+    "entry": 0,
+    "method": 11,
+    "probability": 100,
+    "arg1": 15,
+    "arg2": 1,
+    "ordinal": 1,
+    "step_cutoff": 1
+  },
+  {
+    "row": 263,
+    "entry": 1,
+    "method": 11,
+    "probability": 100,
+    "arg1": 15,
+    "arg2": 5,
+    "ordinal": 2,
+    "step_cutoff": 1
+  },
+  {
+    "row": 263,
+    "entry": 2,
+    "method": 11,
+    "probability": 100,
+    "arg1": 15,
+    "arg2": 1,
+    "ordinal": 1,
+    "step_cutoff": 1
+  },
+  {
+    "row": 264,
+    "entry": 0,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 264,
+    "entry": 1,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 265,
+    "entry": 0,
+    "method": 51,
+    "probability": 75
+  },
+  {
+    "row": 265,
+    "entry": 1,
+    "method": 19,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 265,
+    "entry": 2,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 266,
+    "entry": 0,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 266,
+    "entry": 1,
+    "method": 5,
+    "probability": 100,
+    "arg1": 6,
+    "arg2": 14,
+    "usage_cap": 1
+  },
+  {
+    "row": 266,
+    "entry": 2,
+    "method": 5,
+    "probability": 100,
+    "arg1": 4,
+    "arg2": 13,
+    "usage_cap": 1
+  },
+  {
+    "row": 266,
+    "entry": 3,
+    "method": 5,
+    "probability": 100,
+    "arg1": 4,
+    "arg2": 10,
+    "usage_cap": 1
+  },
+  {
+    "row": 266,
+    "entry": 4,
+    "method": 5,
+    "probability": 100,
+    "arg1": 5,
+    "arg2": 9,
+    "usage_cap": 1
+  },
+  {
+    "row": 266,
+    "entry": 5,
+    "method": 5,
+    "probability": 100,
+    "arg1": 4,
+    "arg2": 8,
+    "usage_cap": 1
+  },
+  {
+    "row": 266,
+    "entry": 6,
+    "method": 5,
+    "probability": 100,
+    "arg1": 5,
+    "arg2": 6,
+    "usage_cap": 1
+  },
+  {
+    "row": 266,
+    "entry": 7,
+    "method": 5,
+    "probability": 100,
+    "arg1": 5,
+    "arg2": 4,
+    "usage_cap": 1
+  },
+  {
+    "row": 266,
+    "entry": 8,
+    "method": 5,
+    "probability": 100,
+    "arg1": 6,
+    "arg2": 4,
+    "usage_cap": 1
+  },
+  {
+    "row": 266,
+    "entry": 9,
+    "method": 5,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 4,
+    "usage_cap": 1
+  },
+  {
+    "row": 266,
+    "entry": 10,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 266,
+    "entry": 11,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 267,
+    "entry": 0,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 267,
+    "entry": 1,
+    "method": 5,
+    "probability": 100,
+    "arg1": 6,
+    "arg2": 12,
+    "usage_cap": 1
+  },
+  {
+    "row": 267,
+    "entry": 2,
+    "method": 5,
+    "probability": 100,
+    "arg1": 6,
+    "arg2": 11,
+    "usage_cap": 1
+  },
+  {
+    "row": 267,
+    "entry": 3,
+    "method": 5,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 9,
+    "usage_cap": 1
+  },
+  {
+    "row": 267,
+    "entry": 4,
+    "method": 5,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 8,
+    "usage_cap": 1
+  },
+  {
+    "row": 267,
+    "entry": 5,
+    "method": 5,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 6,
+    "usage_cap": 1
+  },
+  {
+    "row": 267,
+    "entry": 6,
+    "method": 5,
+    "probability": 100,
+    "arg1": 5,
+    "arg2": 6,
+    "usage_cap": 1
+  },
+  {
+    "row": 267,
+    "entry": 7,
+    "method": 5,
+    "probability": 100,
+    "arg1": 5,
+    "arg2": 4,
+    "usage_cap": 1
+  },
+  {
+    "row": 267,
+    "entry": 8,
+    "method": 5,
+    "probability": 100,
+    "arg1": 6,
+    "arg2": 4,
+    "usage_cap": 1
+  },
+  {
+    "row": 267,
+    "entry": 9,
+    "method": 5,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 3,
+    "usage_cap": 1
+  },
+  {
+    "row": 267,
+    "entry": 10,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 267,
+    "entry": 11,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 268,
+    "entry": 0,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 268,
+    "entry": 1,
+    "method": 5,
+    "probability": 100,
+    "arg1": 8,
+    "arg2": 12,
+    "usage_cap": 1
+  },
+  {
+    "row": 268,
+    "entry": 2,
+    "method": 5,
+    "probability": 100,
+    "arg1": 9,
+    "arg2": 11,
+    "usage_cap": 1
+  },
+  {
+    "row": 268,
+    "entry": 3,
+    "method": 5,
+    "probability": 100,
+    "arg1": 9,
+    "arg2": 8,
+    "usage_cap": 1
+  },
+  {
+    "row": 268,
+    "entry": 4,
+    "method": 5,
+    "probability": 100,
+    "arg1": 9,
+    "arg2": 6,
+    "usage_cap": 1
+  },
+  {
+    "row": 268,
+    "entry": 5,
+    "method": 5,
+    "probability": 100,
+    "arg1": 9,
+    "arg2": 4,
+    "usage_cap": 1
+  },
+  {
+    "row": 268,
+    "entry": 6,
+    "method": 5,
+    "probability": 100,
+    "arg1": 8,
+    "arg2": 4,
+    "usage_cap": 1
+  },
+  {
+    "row": 268,
+    "entry": 7,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 268,
+    "entry": 8,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 269,
+    "entry": 0,
+    "method": 5,
+    "probability": 100,
+    "arg1": 14,
+    "arg2": 1
+  },
+  {
+    "row": 269,
+    "entry": 1,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 270,
+    "entry": 0,
+    "method": 5,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 11,
+    "usage_cap": 1
+  },
+  {
+    "row": 270,
+    "entry": 1,
+    "method": 5,
+    "probability": 100,
+    "arg1": 13,
+    "arg2": 4,
+    "usage_cap": 1
+  },
+  {
+    "row": 270,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 271,
+    "entry": 0,
+    "method": 5,
+    "probability": 100,
+    "arg1": 14,
+    "arg2": 10,
+    "usage_cap": 1
+  },
+  {
+    "row": 271,
+    "entry": 1,
+    "method": 5,
+    "probability": 100,
+    "arg1": 8,
+    "arg2": 2,
+    "usage_cap": 1
+  },
+  {
+    "row": 271,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 272,
+    "entry": 0,
+    "method": 51,
+    "probability": 100,
+    "required_flags": {
+      "0": 2010
+    }
+  },
+  {
+    "row": 272,
+    "entry": 1,
+    "method": 8,
+    "probability": 100,
+    "required_flags": {
+      "0": 2011
+    }
+  },
+  {
+    "row": 272,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 273,
+    "entry": 0,
+    "method": 10,
+    "probability": 100,
+    "arg2": 50
+  },
+  {
+    "row": 273,
+    "entry": 1,
+    "method": 1,
+    "probability": 50,
+    "usage_cap": 6,
+    "forbidden_flags": {
+      "0": 3539
+    }
+  },
+  {
+    "row": 273,
+    "entry": 2,
+    "method": 6,
+    "probability": 100,
+    "arg1": 2
+  },
+  {
+    "row": 273,
+    "entry": 3,
+    "method": 5,
+    "probability": 100,
+    "arg1": 8,
+    "arg2": 8,
+    "usage_cap": 1
+  },
+  {
+    "row": 273,
+    "entry": 4,
+    "method": 5,
+    "probability": 100,
+    "arg1": 8,
+    "arg2": 1
+  },
+  {
+    "row": 274,
+    "entry": 0,
+    "method": 53,
+    "probability": 50,
+    "required_flags": {
+      "0": 3539
+    }
+  },
+  {
+    "row": 274,
+    "entry": 1,
+    "method": 51,
+    "probability": 100,
+    "required_flags": {
+      "0": 3539
+    }
+  },
+  {
+    "row": 274,
+    "entry": 2,
+    "method": 6,
+    "probability": 100,
+    "arg1": 1,
+    "required_flags": {
+      "0": 3539
+    }
+  },
+  {
+    "row": 274,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 275,
+    "entry": 0,
+    "method": 12,
+    "probability": 100,
+    "arg1": 3,
+    "arg2": 3
+  },
+  {
+    "row": 276,
+    "entry": 0,
+    "method": 12,
+    "probability": 100,
+    "arg1": 3,
+    "arg2": 5
+  },
+  {
+    "row": 277,
+    "entry": 0,
+    "method": 12,
+    "probability": 100,
+    "arg1": 3,
+    "arg2": 7
+  },
+  {
+    "row": 278,
+    "entry": 0,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 278,
+    "entry": 1,
+    "method": 17,
+    "probability": 100
+  },
+  {
+    "row": 278,
+    "entry": 2,
+    "method": 6,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 278,
+    "entry": 3,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 278,
+    "entry": 4,
+    "method": 19,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 279,
+    "entry": 0,
+    "method": 61,
+    "probability": 25
+  },
+  {
+    "row": 279,
+    "entry": 1,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 279,
+    "entry": 2,
+    "method": 6,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 279,
+    "entry": 3,
+    "method": 5,
+    "probability": 100,
+    "arg1": 17,
+    "arg2": 5
+  },
+  {
+    "row": 279,
+    "entry": 4,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 280,
+    "entry": 0,
+    "method": 19,
+    "probability": 100,
+    "arg1": 1,
+    "required_flags": {
+      "0": 2209
+    }
+  },
+  {
+    "row": 280,
+    "entry": 1,
+    "method": 6,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 280,
+    "entry": 2,
+    "method": 16,
+    "probability": 100
+  },
+  {
+    "row": 280,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 281,
+    "entry": 0,
+    "method": 6,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 281,
+    "entry": 1,
+    "method": 16,
+    "probability": 100
+  },
+  {
+    "row": 281,
+    "entry": 2,
+    "method": 5,
+    "probability": 100,
+    "arg1": 15,
+    "arg2": 4
+  },
+  {
+    "row": 281,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 282,
+    "entry": 0,
+    "method": 6,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 282,
+    "entry": 1,
+    "method": 16,
+    "probability": 100
+  },
+  {
+    "row": 282,
+    "entry": 2,
+    "method": 5,
+    "probability": 100,
+    "arg1": 15,
+    "arg2": 6
+  },
+  {
+    "row": 282,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 283,
+    "entry": 0,
+    "method": 52,
+    "probability": 50
+  },
+  {
+    "row": 283,
+    "entry": 1,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 283,
+    "entry": 2,
+    "method": 6,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 283,
+    "entry": 3,
+    "method": 5,
+    "probability": 100,
+    "arg1": 17,
+    "arg2": 3
+  },
+  {
+    "row": 283,
+    "entry": 4,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 284,
+    "entry": 0,
+    "method": 1,
+    "probability": 100,
+    "forbidden_flags": {
+      "0": 5561
+    }
+  },
+  {
+    "row": 284,
+    "entry": 1,
+    "method": 5,
+    "probability": 100,
+    "arg1": 2,
+    "arg2": 19
+  },
+  {
+    "row": 285,
+    "entry": 0,
+    "method": 1,
+    "probability": 100,
+    "forbidden_flags": {
+      "0": 4011
+    }
+  },
+  {
+    "row": 285,
+    "entry": 1,
+    "method": 19,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 286,
+    "entry": 0,
+    "method": 1,
+    "probability": 100,
+    "forbidden_flags": {
+      "0": 4011
+    }
+  },
+  {
+    "row": 286,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 287,
+    "entry": 0,
+    "method": 1,
+    "probability": 100,
+    "forbidden_flags": {
+      "0": 4011
+    }
+  },
+  {
+    "row": 287,
+    "entry": 1,
+    "method": 71,
+    "probability": 100,
+    "arg1": 2,
+    "arg2": 100
+  },
+  {
+    "row": 287,
+    "entry": 2,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 287,
+    "entry": 3,
+    "method": 6,
+    "probability": 100,
+    "arg1": 2
+  },
+  {
+    "row": 287,
+    "entry": 4,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 288,
+    "entry": 0,
+    "method": 1,
+    "probability": 100,
+    "forbidden_flags": {
+      "0": 4011
+    }
+  },
+  {
+    "row": 288,
+    "entry": 1,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 288,
+    "entry": 2,
+    "method": 6,
+    "probability": 100,
+    "arg1": 2
+  },
+  {
+    "row": 288,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 289,
+    "entry": 0,
+    "method": 1,
+    "probability": 100,
+    "forbidden_flags": {
+      "0": 4011
+    }
+  },
+  {
+    "row": 289,
+    "entry": 1,
+    "method": 16,
+    "probability": 80
+  },
+  {
+    "row": 289,
+    "entry": 2,
+    "method": 6,
+    "probability": 100,
+    "arg1": 2
+  },
+  {
+    "row": 289,
+    "entry": 3,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 289,
+    "entry": 4,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 290,
+    "entry": 0,
+    "method": 1,
+    "probability": 100,
+    "forbidden_flags": {
+      "0": 4011
+    }
+  },
+  {
+    "row": 290,
+    "entry": 1,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 290,
+    "entry": 2,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 290,
+    "entry": 3,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 290,
+    "entry": 4,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 291,
+    "entry": 0,
+    "method": 1,
+    "probability": 100,
+    "forbidden_flags": {
+      "0": 4011
+    }
+  },
+  {
+    "row": 291,
+    "entry": 1,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 291,
+    "entry": 2,
+    "method": 6,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 291,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 292,
+    "entry": 0,
+    "method": 1,
+    "probability": 100,
+    "forbidden_flags": {
+      "0": 5562
+    }
+  },
+  {
+    "row": 292,
+    "entry": 1,
+    "method": 6,
+    "probability": 50,
+    "arg1": 3
+  },
+  {
+    "row": 292,
+    "entry": 2,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 292,
+    "entry": 3,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 293,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 2,
+    "arg2": 100
+  },
+  {
+    "row": 293,
+    "entry": 1,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 293,
+    "entry": 2,
+    "method": 6,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 293,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 294,
+    "entry": 0,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 294,
+    "entry": 1,
+    "method": 5,
+    "probability": 100,
+    "arg1": 8,
+    "arg2": 6
+  },
+  {
+    "row": 295,
+    "entry": 0,
+    "method": 17,
+    "probability": 30
+  },
+  {
+    "row": 295,
+    "entry": 1,
+    "method": 3,
+    "probability": 75
+  },
+  {
+    "row": 295,
+    "entry": 2,
+    "method": 19,
+    "probability": 100,
+    "arg1": -1,
+    "arg2": 6
+  },
+  {
+    "row": 295,
+    "entry": 3,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 296,
+    "entry": 0,
+    "method": 1,
+    "probability": 50
+  },
+  {
+    "row": 296,
+    "entry": 1,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 296,
+    "entry": 2,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 296,
+    "entry": 3,
+    "method": 19,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 297,
+    "entry": 0,
+    "method": 5,
+    "probability": 100,
+    "arg1": 13,
+    "arg2": 3,
+    "usage_cap": 1
+  },
+  {
+    "row": 297,
+    "entry": 1,
+    "method": 13,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 297,
+    "entry": 2,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 297,
+    "entry": 3,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 298,
+    "entry": 0,
+    "method": 5,
+    "probability": 100,
+    "arg1": 10,
+    "arg2": 15,
+    "usage_cap": 1
+  },
+  {
+    "row": 298,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 298,
+    "entry": 2,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 299,
+    "entry": 0,
+    "method": 5,
+    "probability": 100,
+    "arg1": 5,
+    "arg2": 7,
+    "usage_cap": 1
+  },
+  {
+    "row": 299,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 299,
+    "entry": 2,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 300,
+    "entry": 0,
+    "method": 1,
+    "probability": 100,
+    "forbidden_flags": {
+      "0": 3021
+    }
+  },
+  {
+    "row": 300,
+    "entry": 1,
+    "method": 1,
+    "probability": 100,
+    "usage_cap": 1
+  },
+  {
+    "row": 300,
+    "entry": 2,
+    "method": 11,
+    "probability": 100,
+    "arg1": 5,
+    "arg2": 1,
+    "ordinal": 1,
+    "step_cutoff": 2
+  },
+  {
+    "row": 300,
+    "entry": 3,
+    "method": 11,
+    "probability": 100,
+    "arg1": 9,
+    "arg2": 6,
+    "ordinal": 2,
+    "step_cutoff": 2
+  },
+  {
+    "row": 300,
+    "entry": 4,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 301,
+    "entry": 0,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 301,
+    "entry": 1,
+    "method": 5,
+    "probability": 100,
+    "arg1": 8,
+    "arg2": 12,
+    "usage_cap": 1
+  },
+  {
+    "row": 301,
+    "entry": 2,
+    "method": 5,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 10
+  },
+  {
+    "row": 302,
+    "entry": 0,
+    "method": 1,
+    "probability": 100,
+    "forbidden_flags": {
+      "0": 3021
+    }
+  },
+  {
+    "row": 302,
+    "entry": 1,
+    "method": 51,
+    "probability": 75
+  },
+  {
+    "row": 302,
+    "entry": 2,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 302,
+    "entry": 3,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 303,
+    "entry": 0,
+    "method": 3,
+    "probability": 50
+  },
+  {
+    "row": 303,
+    "entry": 1,
+    "method": 13,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 304,
+    "entry": 0,
+    "method": 51,
+    "probability": 40
+  },
+  {
+    "row": 304,
+    "entry": 1,
+    "method": 12,
+    "probability": 100,
+    "arg1": 10,
+    "arg2": 15
+  },
+  {
+    "row": 305,
+    "entry": 0,
+    "method": 51,
+    "probability": 50
+  },
+  {
+    "row": 305,
+    "entry": 1,
+    "method": 3,
+    "probability": 50
+  },
+  {
+    "row": 305,
+    "entry": 2,
+    "method": 13,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 306,
+    "entry": 0,
+    "method": 53,
+    "probability": 50,
+    "required_flags": {
+      "0": 4022
+    }
+  },
+  {
+    "row": 306,
+    "entry": 1,
+    "method": 52,
+    "probability": 75,
+    "required_flags": {
+      "0": 4022
+    }
+  },
+  {
+    "row": 306,
+    "entry": 2,
+    "method": 51,
+    "probability": 100,
+    "required_flags": {
+      "0": 4022
+    }
+  },
+  {
+    "row": 306,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 307,
+    "entry": 0,
+    "method": 52,
+    "probability": 50
+  },
+  {
+    "row": 307,
+    "entry": 1,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 307,
+    "entry": 2,
+    "method": 6,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 307,
+    "entry": 3,
+    "method": 5,
+    "probability": 100,
+    "arg1": 17,
+    "arg2": 7
+  },
+  {
+    "row": 307,
+    "entry": 4,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 308,
+    "entry": 0,
+    "method": 6,
+    "probability": 100,
+    "arg1": 2
+  },
+  {
+    "row": 308,
+    "entry": 1,
+    "method": 5,
+    "probability": 100,
+    "arg1": 2,
+    "arg2": 7
+  },
+  {
+    "row": 308,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 309,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 50
+  },
+  {
+    "row": 309,
+    "entry": 1,
+    "method": 52,
+    "probability": 50
+  },
+  {
+    "row": 309,
+    "entry": 2,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 309,
+    "entry": 3,
+    "method": 6,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 309,
+    "entry": 4,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 310,
+    "entry": 0,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 310,
+    "entry": 1,
+    "method": 16,
+    "probability": 100
+  },
+  {
+    "row": 310,
+    "entry": 2,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 310,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 311,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 311,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 311,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 312,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 312,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 312,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 313,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 313,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 313,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 314,
+    "entry": 0,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 314,
+    "entry": 1,
+    "method": 14,
+    "probability": 100,
+    "arg1": 4
+  },
+  {
+    "row": 314,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 315,
+    "entry": 0,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 315,
+    "entry": 1,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 316,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 316,
+    "entry": 1,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 316,
+    "entry": 2,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 316,
+    "entry": 3,
+    "method": 14,
+    "probability": 100,
+    "arg1": 4
+  },
+  {
+    "row": 316,
+    "entry": 4,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 317,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 317,
+    "entry": 1,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 317,
+    "entry": 2,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 317,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 318,
+    "entry": 0,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 318,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 318,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 319,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 319,
+    "entry": 1,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 319,
+    "entry": 2,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 319,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 320,
+    "entry": 0,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 320,
+    "entry": 1,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 321,
+    "entry": 0,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 321,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 321,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 322,
+    "entry": 0,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 322,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 322,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 323,
+    "entry": 0,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 323,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 323,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 324,
+    "entry": 0,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 324,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 324,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 325,
+    "entry": 0,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 325,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 325,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 326,
+    "entry": 0,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 326,
+    "entry": 1,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 327,
+    "entry": 0,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 327,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 327,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 328,
+    "entry": 0,
+    "method": 1,
+    "probability": 100,
+    "forbidden_flags": {
+      "0": 4835
+    }
+  },
+  {
+    "row": 328,
+    "entry": 1,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 328,
+    "entry": 2,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 328,
+    "entry": 3,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 328,
+    "entry": 4,
+    "method": 6,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 328,
+    "entry": 5,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 329,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 2,
+    "arg2": 100,
+    "required_flags": {
+      "0": 8276
+    }
+  },
+  {
+    "row": 329,
+    "entry": 1,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100,
+    "required_flags": {
+      "0": 8276
+    }
+  },
+  {
+    "row": 329,
+    "entry": 2,
+    "method": 53,
+    "probability": 50,
+    "required_flags": {
+      "0": 8276
+    }
+  },
+  {
+    "row": 329,
+    "entry": 3,
+    "method": 52,
+    "probability": 75,
+    "required_flags": {
+      "0": 8276
+    }
+  },
+  {
+    "row": 329,
+    "entry": 4,
+    "method": 51,
+    "probability": 100,
+    "required_flags": {
+      "0": 8276
+    }
+  },
+  {
+    "row": 329,
+    "entry": 5,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 501,
+    "entry": 0,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 501,
+    "entry": 1,
+    "method": 13,
+    "probability": 100,
+    "usage_cap": 1
+  },
+  {
+    "row": 501,
+    "entry": 2,
+    "method": 5,
+    "probability": 25,
+    "arg1": 18,
+    "arg2": 11
+  },
+  {
+    "row": 501,
+    "entry": 3,
+    "method": 5,
+    "probability": 50,
+    "arg1": 18,
+    "arg2": 15
+  },
+  {
+    "row": 501,
+    "entry": 4,
+    "method": 5,
+    "probability": 75,
+    "arg1": 17,
+    "arg2": 14
+  },
+  {
+    "row": 501,
+    "entry": 5,
+    "method": 5,
+    "probability": 100,
+    "arg1": 20,
+    "arg2": 13
+  },
+  {
+    "row": 502,
+    "entry": 0,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 502,
+    "entry": 1,
+    "method": 13,
+    "probability": 100,
+    "usage_cap": 1
+  },
+  {
+    "row": 502,
+    "entry": 2,
+    "method": 5,
+    "probability": 25,
+    "arg1": 12,
+    "arg2": 13
+  },
+  {
+    "row": 502,
+    "entry": 3,
+    "method": 5,
+    "probability": 50,
+    "arg1": 16,
+    "arg2": 16
+  },
+  {
+    "row": 502,
+    "entry": 4,
+    "method": 5,
+    "probability": 75,
+    "arg1": 15,
+    "arg2": 13
+  },
+  {
+    "row": 502,
+    "entry": 5,
+    "method": 5,
+    "probability": 100,
+    "arg1": 12,
+    "arg2": 14
+  },
+  {
+    "row": 503,
+    "entry": 0,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 503,
+    "entry": 1,
+    "method": 13,
+    "probability": 100,
+    "usage_cap": 1
+  },
+  {
+    "row": 503,
+    "entry": 2,
+    "method": 5,
+    "probability": 25,
+    "arg1": 18,
+    "arg2": 14
+  },
+  {
+    "row": 503,
+    "entry": 3,
+    "method": 5,
+    "probability": 50,
+    "arg1": 14,
+    "arg2": 12
+  },
+  {
+    "row": 503,
+    "entry": 4,
+    "method": 5,
+    "probability": 75,
+    "arg1": 17,
+    "arg2": 16
+  },
+  {
+    "row": 503,
+    "entry": 5,
+    "method": 5,
+    "probability": 100,
+    "arg1": 15,
+    "arg2": 14
+  },
+  {
+    "row": 504,
+    "entry": 0,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 504,
+    "entry": 1,
+    "method": 13,
+    "probability": 100,
+    "usage_cap": 1
+  },
+  {
+    "row": 504,
+    "entry": 2,
+    "method": 5,
+    "probability": 25,
+    "arg1": 18,
+    "arg2": 18
+  },
+  {
+    "row": 504,
+    "entry": 3,
+    "method": 5,
+    "probability": 50,
+    "arg1": 19,
+    "arg2": 17
+  },
+  {
+    "row": 504,
+    "entry": 4,
+    "method": 5,
+    "probability": 75,
+    "arg1": 13,
+    "arg2": 15
+  },
+  {
+    "row": 504,
+    "entry": 5,
+    "method": 5,
+    "probability": 100,
+    "arg1": 16,
+    "arg2": 16
+  },
+  {
+    "row": 505,
+    "entry": 0,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 505,
+    "entry": 1,
+    "method": 13,
+    "probability": 100,
+    "usage_cap": 1
+  },
+  {
+    "row": 505,
+    "entry": 2,
+    "method": 5,
+    "probability": 25,
+    "arg1": 18,
+    "arg2": 14
+  },
+  {
+    "row": 505,
+    "entry": 3,
+    "method": 5,
+    "probability": 50,
+    "arg1": 16,
+    "arg2": 19
+  },
+  {
+    "row": 505,
+    "entry": 4,
+    "method": 5,
+    "probability": 75,
+    "arg1": 17,
+    "arg2": 16
+  },
+  {
+    "row": 505,
+    "entry": 5,
+    "method": 5,
+    "probability": 100,
+    "arg1": 20,
+    "arg2": 19
+  },
+  {
+    "row": 506,
+    "entry": 0,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 506,
+    "entry": 1,
+    "method": 17,
+    "probability": 75
+  },
+  {
+    "row": 506,
+    "entry": 2,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 506,
+    "entry": 3,
+    "method": 19,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 506,
+    "entry": 4,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 507,
+    "entry": 0,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 507,
+    "entry": 1,
+    "method": 17,
+    "probability": 75
+  },
+  {
+    "row": 507,
+    "entry": 2,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 507,
+    "entry": 3,
+    "method": 5,
+    "probability": 100,
+    "arg1": 9,
+    "arg2": 9
+  },
+  {
+    "row": 507,
+    "entry": 4,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 508,
+    "entry": 0,
+    "method": 52,
+    "probability": 50
+  },
+  {
+    "row": 508,
+    "entry": 1,
+    "method": 17,
+    "probability": 50
+  },
+  {
+    "row": 508,
+    "entry": 2,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 508,
+    "entry": 3,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 508,
+    "entry": 4,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 509,
+    "entry": 0,
+    "method": 52,
+    "probability": 75
+  },
+  {
+    "row": 509,
+    "entry": 1,
+    "method": 5,
+    "probability": 100,
+    "arg1": 14,
+    "arg2": 13,
+    "forbidden_flags": {
+      "0": 8804
+    }
+  },
+  {
+    "row": 509,
+    "entry": 2,
+    "method": 5,
+    "probability": 100,
+    "arg1": 3,
+    "arg2": 5
+  },
+  {
+    "row": 510,
+    "entry": 0,
+    "method": 52,
+    "probability": 75
+  },
+  {
+    "row": 510,
+    "entry": 1,
+    "method": 19,
+    "probability": 25,
+    "arg1": 3
+  },
+  {
+    "row": 510,
+    "entry": 2,
+    "method": 19,
+    "probability": 75,
+    "arg1": 1
+  },
+  {
+    "row": 510,
+    "entry": 3,
+    "method": 18,
+    "probability": 100
+  },
+  {
+    "row": 511,
+    "entry": 0,
+    "method": 52,
+    "probability": 75
+  },
+  {
+    "row": 511,
+    "entry": 1,
+    "method": 4,
+    "probability": 50,
+    "arg1": 1
+  },
+  {
+    "row": 511,
+    "entry": 2,
+    "method": 19,
+    "probability": 75,
+    "arg1": 1
+  },
+  {
+    "row": 511,
+    "entry": 3,
+    "method": 18,
+    "probability": 100
+  },
+  {
+    "row": 512,
+    "entry": 0,
+    "method": 52,
+    "probability": 75
+  },
+  {
+    "row": 512,
+    "entry": 1,
+    "method": 18,
+    "probability": 50
+  },
+  {
+    "row": 512,
+    "entry": 2,
+    "method": 19,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 512,
+    "entry": 3,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 513,
+    "entry": 0,
+    "method": 52,
+    "probability": 75
+  },
+  {
+    "row": 513,
+    "entry": 1,
+    "method": 6,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 513,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 514,
+    "entry": 0,
+    "method": 5,
+    "probability": 100,
+    "arg1": 9,
+    "arg2": 1,
+    "usage_cap": 2
+  },
+  {
+    "row": 514,
+    "entry": 1,
+    "method": 52,
+    "probability": 75
+  },
+  {
+    "row": 514,
+    "entry": 2,
+    "method": 17,
+    "probability": 100
+  },
+  {
+    "row": 514,
+    "entry": 3,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 515,
+    "entry": 0,
+    "method": 5,
+    "probability": 100,
+    "arg1": 10,
+    "arg2": 1,
+    "usage_cap": 2
+  },
+  {
+    "row": 515,
+    "entry": 1,
+    "method": 52,
+    "probability": 75
+  },
+  {
+    "row": 515,
+    "entry": 2,
+    "method": 17,
+    "probability": 100
+  },
+  {
+    "row": 515,
+    "entry": 3,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 516,
+    "entry": 0,
+    "method": 5,
+    "probability": 100,
+    "arg1": 11,
+    "arg2": 1,
+    "usage_cap": 2
+  },
+  {
+    "row": 516,
+    "entry": 1,
+    "method": 52,
+    "probability": 75
+  },
+  {
+    "row": 516,
+    "entry": 2,
+    "method": 17,
+    "probability": 100
+  },
+  {
+    "row": 516,
+    "entry": 3,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 517,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 517,
+    "entry": 1,
+    "method": 52,
+    "probability": 75
+  },
+  {
+    "row": 517,
+    "entry": 2,
+    "method": 17,
+    "probability": 100
+  },
+  {
+    "row": 517,
+    "entry": 3,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 518,
+    "entry": 0,
+    "method": 71,
+    "probability": 75,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 518,
+    "entry": 1,
+    "method": 52,
+    "probability": 75
+  },
+  {
+    "row": 518,
+    "entry": 2,
+    "method": 4,
+    "probability": 80,
+    "arg1": 1
+  },
+  {
+    "row": 518,
+    "entry": 3,
+    "method": 17,
+    "probability": 100
+  },
+  {
+    "row": 519,
+    "entry": 1,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 519,
+    "entry": 2,
+    "method": 18,
+    "probability": 100
+  },
+  {
+    "row": 519,
+    "entry": 3,
+    "method": 5,
+    "probability": 17,
+    "arg1": 5
+  },
+  {
+    "row": 519,
+    "entry": 4,
+    "method": 5,
+    "probability": 20,
+    "arg1": 5
+  },
+  {
+    "row": 520,
+    "entry": 0,
+    "method": 53,
+    "probability": 80
+  },
+  {
+    "row": 520,
+    "entry": 1,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 520,
+    "entry": 2,
+    "method": 6,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 520,
+    "entry": 3,
+    "method": 5,
+    "probability": 20,
+    "arg1": 5
+  },
+  {
+    "row": 521,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 521,
+    "entry": 1,
+    "method": 6,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 521,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 522,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 522,
+    "entry": 1,
+    "method": 52,
+    "probability": 50,
+    "arg1": 1
+  },
+  {
+    "row": 522,
+    "entry": 2,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 522,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 523,
+    "entry": 0,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 523,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 523,
+    "entry": 2,
+    "method": 11,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 2,
+    "ordinal": 1
+  },
+  {
+    "row": 523,
+    "entry": 3,
+    "method": 11,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 10,
+    "ordinal": 2
+  },
+  {
+    "row": 523,
+    "entry": 4,
+    "method": 11,
+    "probability": 100,
+    "arg1": 15,
+    "arg2": 10,
+    "ordinal": 3
+  },
+  {
+    "row": 523,
+    "entry": 5,
+    "method": 11,
+    "probability": 100,
+    "arg1": 15,
+    "arg2": 2,
+    "ordinal": 4
+  },
+  {
+    "row": 523,
+    "entry": 6,
+    "method": 11,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 2,
+    "ordinal": 1
+  },
+  {
+    "row": 524,
+    "entry": 0,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 524,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 524,
+    "entry": 2,
+    "method": 11,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 2,
+    "ordinal": 1
+  },
+  {
+    "row": 524,
+    "entry": 3,
+    "method": 11,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 10,
+    "ordinal": 2
+  },
+  {
+    "row": 524,
+    "entry": 4,
+    "method": 11,
+    "probability": 100,
+    "arg1": 15,
+    "arg2": 10,
+    "ordinal": 3
+  },
+  {
+    "row": 524,
+    "entry": 5,
+    "method": 11,
+    "probability": 100,
+    "arg1": 15,
+    "arg2": 2,
+    "ordinal": 4
+  },
+  {
+    "row": 524,
+    "entry": 6,
+    "method": 11,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 2,
+    "ordinal": 1
+  },
+  {
+    "row": 525,
+    "entry": 0,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 525,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 525,
+    "entry": 2,
+    "method": 11,
+    "probability": 100,
+    "arg1": 15,
+    "arg2": 10,
+    "ordinal": 1
+  },
+  {
+    "row": 525,
+    "entry": 3,
+    "method": 11,
+    "probability": 100,
+    "arg1": 15,
+    "arg2": 2,
+    "ordinal": 2
+  },
+  {
+    "row": 525,
+    "entry": 4,
+    "method": 11,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 2,
+    "ordinal": 3
+  },
+  {
+    "row": 525,
+    "entry": 5,
+    "method": 11,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 10,
+    "ordinal": 4
+  },
+  {
+    "row": 525,
+    "entry": 6,
+    "method": 11,
+    "probability": 100,
+    "arg1": 15,
+    "arg2": 10,
+    "ordinal": 1
+  },
+  {
+    "row": 526,
+    "entry": 0,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 526,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 526,
+    "entry": 2,
+    "method": 11,
+    "probability": 100,
+    "arg1": 15,
+    "arg2": 2,
+    "ordinal": 1
+  },
+  {
+    "row": 526,
+    "entry": 3,
+    "method": 11,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 2,
+    "ordinal": 2
+  },
+  {
+    "row": 526,
+    "entry": 4,
+    "method": 11,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 10,
+    "ordinal": 3
+  },
+  {
+    "row": 526,
+    "entry": 5,
+    "method": 11,
+    "probability": 100,
+    "arg1": 15,
+    "arg2": 10,
+    "ordinal": 4
+  },
+  {
+    "row": 526,
+    "entry": 6,
+    "method": 11,
+    "probability": 100,
+    "arg1": 15,
+    "arg2": 2,
+    "ordinal": 1
+  },
+  {
+    "row": 527,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 527,
+    "entry": 1,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 527,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 528,
+    "entry": 0,
+    "method": 71,
+    "probability": 75,
+    "arg1": 2,
+    "arg2": 100
+  },
+  {
+    "row": 528,
+    "entry": 1,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 528,
+    "entry": 2,
+    "method": 6,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 528,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 529,
+    "entry": 0,
+    "method": 71,
+    "probability": 75,
+    "arg1": 2,
+    "arg2": 100
+  },
+  {
+    "row": 529,
+    "entry": 1,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 529,
+    "entry": 2,
+    "method": 17,
+    "probability": 75
+  },
+  {
+    "row": 529,
+    "entry": 3,
+    "method": 6,
+    "probability": 100,
+    "arg1": 3
+  },
+  {
+    "row": 529,
+    "entry": 4,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 530,
+    "entry": 0,
+    "method": 1,
+    "probability": 10
+  },
+  {
+    "row": 530,
+    "entry": 1,
+    "method": 5,
+    "probability": 25,
+    "arg1": 8,
+    "arg2": 1
+  },
+  {
+    "row": 530,
+    "entry": 2,
+    "method": 12,
+    "probability": 100,
+    "arg1": 8,
+    "arg2": 1
+  },
+  {
+    "row": 531,
+    "entry": 0,
+    "method": 1,
+    "probability": 10,
+    "forbidden_flags": {
+      "0": 2717
+    }
+  },
+  {
+    "row": 531,
+    "entry": 1,
+    "method": 5,
+    "probability": 25,
+    "arg1": 10,
+    "arg2": 12,
+    "forbidden_flags": {
+      "0": 2713
+    }
+  },
+  {
+    "row": 531,
+    "entry": 2,
+    "method": 12,
+    "probability": 100,
+    "arg1": 10,
+    "arg2": 12,
+    "forbidden_flags": {
+      "0": 2713
+    }
+  },
+  {
+    "row": 531,
+    "entry": 3,
+    "method": 5,
+    "probability": 25,
+    "arg1": 10,
+    "arg2": 4,
+    "forbidden_flags": {
+      "0": 2715,
+      "1": 2716
+    }
+  },
+  {
+    "row": 531,
+    "entry": 4,
+    "method": 12,
+    "probability": 100,
+    "arg1": 10,
+    "arg2": 4,
+    "forbidden_flags": {
+      "0": 2715,
+      "1": 2716
+    }
+  },
+  {
+    "row": 531,
+    "entry": 5,
+    "method": 1,
+    "probability": 100,
+    "forbidden_flags": {
+      "0": 2716
+    }
+  },
+  {
+    "row": 531,
+    "entry": 6,
+    "method": 5,
+    "probability": 25,
+    "arg1": 6,
+    "arg2": 4,
+    "forbidden_flags": {
+      "0": 2717
+    }
+  },
+  {
+    "row": 531,
+    "entry": 7,
+    "method": 12,
+    "probability": 100,
+    "arg1": 6,
+    "arg2": 4,
+    "forbidden_flags": {
+      "0": 2717
+    }
+  },
+  {
+    "row": 531,
+    "entry": 8,
+    "method": 12,
+    "probability": 100,
+    "arg1": 3,
+    "arg2": 4
+  },
+  {
+    "row": 532,
+    "entry": 0,
+    "method": 5,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 22,
+    "usage_cap": 1
+  },
+  {
+    "row": 532,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 532,
+    "entry": 2,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 533,
+    "entry": 0,
+    "method": 5,
+    "probability": 100,
+    "arg1": 4,
+    "arg2": 22,
+    "usage_cap": 1
+  },
+  {
+    "row": 533,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 533,
+    "entry": 2,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 534,
+    "entry": 0,
+    "method": 19,
+    "probability": 100,
+    "arg1": 3,
+    "arg2": 39
+  },
+  {
+    "row": 534,
+    "entry": 1,
+    "method": 19,
+    "probability": 80,
+    "arg1": 1
+  },
+  {
+    "row": 534,
+    "entry": 2,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 534,
+    "entry": 3,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 535,
+    "entry": 0,
+    "method": 51,
+    "probability": 75
+  },
+  {
+    "row": 535,
+    "entry": 1,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 535,
+    "entry": 2,
+    "method": 14,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 535,
+    "entry": 3,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 536,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 2,
+    "arg2": 100
+  },
+  {
+    "row": 536,
+    "entry": 1,
+    "method": 53,
+    "probability": 50
+  },
+  {
+    "row": 536,
+    "entry": 2,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 536,
+    "entry": 3,
+    "method": 14,
+    "probability": 50,
+    "arg1": 2
+  },
+  {
+    "row": 536,
+    "entry": 4,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 537,
+    "entry": 0,
+    "method": 53,
+    "probability": 75
+  },
+  {
+    "row": 537,
+    "entry": 1,
+    "method": 52,
+    "probability": 75
+  },
+  {
+    "row": 537,
+    "entry": 2,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 537,
+    "entry": 3,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 537,
+    "entry": 4,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 538,
+    "entry": 0,
+    "method": 53,
+    "probability": 10
+  },
+  {
+    "row": 538,
+    "entry": 1,
+    "method": 52,
+    "probability": 15
+  },
+  {
+    "row": 538,
+    "entry": 2,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 538,
+    "entry": 3,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 538,
+    "entry": 4,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 539,
+    "entry": 0,
+    "method": 53,
+    "probability": 80
+  },
+  {
+    "row": 539,
+    "entry": 1,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 539,
+    "entry": 2,
+    "method": 2,
+    "probability": 100,
+    "required_flags": {
+      "0": 2708
+    }
+  },
+  {
+    "row": 539,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 540,
+    "entry": 0,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 540,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 540,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 541,
+    "entry": 0,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 541,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 541,
+    "entry": 2,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 542,
+    "entry": 0,
+    "method": 19,
+    "probability": 100,
+    "arg1": 3,
+    "arg2": 100
+  },
+  {
+    "row": 542,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 542,
+    "entry": 2,
+    "method": 19,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 542,
+    "entry": 3,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 543,
+    "entry": 0,
+    "method": 19,
+    "probability": 100,
+    "arg1": 3,
+    "arg2": 100
+  },
+  {
+    "row": 543,
+    "entry": 1,
+    "method": 51,
+    "probability": 75
+  },
+  {
+    "row": 543,
+    "entry": 2,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 543,
+    "entry": 3,
+    "method": 19,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 543,
+    "entry": 4,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 544,
+    "entry": 0,
+    "method": 1,
+    "probability": 100,
+    "forbidden_flags": {
+      "0": 2713
+    }
+  },
+  {
+    "row": 544,
+    "entry": 1,
+    "method": 19,
+    "probability": 100,
+    "arg1": 3,
+    "arg2": 100
+  },
+  {
+    "row": 544,
+    "entry": 2,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 544,
+    "entry": 3,
+    "method": 19,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 544,
+    "entry": 4,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 545,
+    "entry": 0,
+    "method": 1,
+    "probability": 100,
+    "forbidden_flags": {
+      "0": 2713
+    }
+  },
+  {
+    "row": 545,
+    "entry": 1,
+    "method": 19,
+    "probability": 100,
+    "arg1": 3,
+    "arg2": 100
+  },
+  {
+    "row": 545,
+    "entry": 2,
+    "method": 51,
+    "probability": 75
+  },
+  {
+    "row": 545,
+    "entry": 3,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 545,
+    "entry": 4,
+    "method": 19,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 545,
+    "entry": 5,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 551,
+    "entry": 0,
+    "method": 71,
+    "probability": 50,
+    "arg1": 2,
+    "arg2": 100
+  },
+  {
+    "row": 551,
+    "entry": 1,
+    "method": 52,
+    "probability": 80
+  },
+  {
+    "row": 551,
+    "entry": 2,
+    "method": 51,
+    "probability": 90
+  },
+  {
+    "row": 551,
+    "entry": 3,
+    "method": 17,
+    "probability": 100
+  },
+  {
+    "row": 551,
+    "entry": 4,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 552,
+    "entry": 0,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 552,
+    "entry": 1,
+    "method": 8,
+    "probability": 50
+  },
+  {
+    "row": 552,
+    "entry": 2,
+    "method": 14,
+    "probability": 75,
+    "arg1": 2
+  },
+  {
+    "row": 552,
+    "entry": 3,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 553,
+    "entry": 0,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 553,
+    "entry": 1,
+    "method": 8,
+    "probability": 50
+  },
+  {
+    "row": 553,
+    "entry": 2,
+    "method": 17,
+    "probability": 50
+  },
+  {
+    "row": 553,
+    "entry": 3,
+    "method": 13,
+    "probability": 75
+  },
+  {
+    "row": 553,
+    "entry": 4,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 553,
+    "entry": 5,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 554,
+    "entry": 0,
+    "method": 53,
+    "probability": 50
+  },
+  {
+    "row": 554,
+    "entry": 1,
+    "method": 51,
+    "probability": 75
+  },
+  {
+    "row": 554,
+    "entry": 2,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 554,
+    "entry": 3,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 555,
+    "entry": 0,
+    "method": 71,
+    "probability": 75,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 555,
+    "entry": 1,
+    "method": 17,
+    "probability": 75
+  },
+  {
+    "row": 555,
+    "entry": 2,
+    "method": 16,
+    "probability": 100
+  },
+  {
+    "row": 555,
+    "entry": 3,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 556,
+    "entry": 0,
+    "method": 18,
+    "probability": 50
+  },
+  {
+    "row": 556,
+    "entry": 1,
+    "method": 17,
+    "probability": 75
+  },
+  {
+    "row": 556,
+    "entry": 2,
+    "method": 16,
+    "probability": 100
+  },
+  {
+    "row": 556,
+    "entry": 3,
+    "method": 8,
+    "probability": 100
+  },
+  {
+    "row": 557,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 2,
+    "arg2": 100
+  },
+  {
+    "row": 557,
+    "entry": 1,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 557,
+    "entry": 2,
+    "method": 17,
+    "probability": 100
+  },
+  {
+    "row": 557,
+    "entry": 3,
+    "method": 13,
+    "probability": 100
+  },
+  {
+    "row": 557,
+    "entry": 4,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 558,
+    "entry": 0,
+    "method": 53,
+    "probability": 80
+  },
+  {
+    "row": 558,
+    "entry": 1,
+    "method": 18,
+    "probability": 100
+  },
+  {
+    "row": 558,
+    "entry": 2,
+    "method": 8,
+    "probability": 75
+  },
+  {
+    "row": 558,
+    "entry": 3,
+    "method": 13,
+    "probability": 100
+  },
+  {
+    "row": 558,
+    "entry": 4,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 559,
+    "entry": 0,
+    "method": 16,
+    "probability": 100
+  },
+  {
+    "row": 559,
+    "entry": 1,
+    "method": 17,
+    "probability": 100
+  },
+  {
+    "row": 559,
+    "entry": 2,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 560,
+    "entry": 0,
+    "method": 51,
+    "probability": 50
+  },
+  {
+    "row": 560,
+    "entry": 1,
+    "method": 16,
+    "probability": 75
+  },
+  {
+    "row": 560,
+    "entry": 2,
+    "method": 17,
+    "probability": 100
+  },
+  {
+    "row": 561,
+    "entry": 0,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 561,
+    "entry": 1,
+    "method": 16,
+    "probability": 50
+  },
+  {
+    "row": 561,
+    "entry": 2,
+    "method": 18,
+    "probability": 100
+  },
+  {
+    "row": 561,
+    "entry": 3,
+    "method": 13,
+    "probability": 100
+  },
+  {
+    "row": 561,
+    "entry": 4,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 562,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 2,
+    "arg2": 90
+  },
+  {
+    "row": 562,
+    "entry": 1,
+    "method": 51,
+    "probability": 50
+  },
+  {
+    "row": 562,
+    "entry": 2,
+    "method": 16,
+    "probability": 100
+  },
+  {
+    "row": 562,
+    "entry": 3,
+    "method": 17,
+    "probability": 100
+  },
+  {
+    "row": 562,
+    "entry": 4,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 563,
+    "entry": 0,
+    "method": 51,
+    "probability": 75
+  },
+  {
+    "row": 563,
+    "entry": 1,
+    "method": 17,
+    "probability": 100
+  },
+  {
+    "row": 563,
+    "entry": 2,
+    "method": 13,
+    "probability": 100
+  },
+  {
+    "row": 563,
+    "entry": 3,
+    "method": 8,
+    "probability": 100
+  },
+  {
+    "row": 563,
+    "entry": 4,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 564,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 564,
+    "entry": 1,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 564,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 565,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 2,
+    "arg2": 100
+  },
+  {
+    "row": 565,
+    "entry": 1,
+    "method": 52,
+    "probability": 50
+  },
+  {
+    "row": 565,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 566,
+    "entry": 0,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 566,
+    "entry": 1,
+    "method": 13,
+    "probability": 75
+  },
+  {
+    "row": 566,
+    "entry": 2,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 567,
+    "entry": 0,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 567,
+    "entry": 1,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 567,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 568,
+    "entry": 0,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 568,
+    "entry": 1,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 569,
+    "entry": 0,
+    "method": 51,
+    "probability": 50
+  },
+  {
+    "row": 569,
+    "entry": 1,
+    "method": 17,
+    "probability": 100
+  },
+  {
+    "row": 569,
+    "entry": 2,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 570,
+    "entry": 0,
+    "method": 71,
+    "probability": 75,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 570,
+    "entry": 1,
+    "method": 16,
+    "probability": 75
+  },
+  {
+    "row": 570,
+    "entry": 2,
+    "method": 18,
+    "probability": 100
+  },
+  {
+    "row": 570,
+    "entry": 3,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 571,
+    "entry": 0,
+    "method": 53,
+    "probability": 75
+  },
+  {
+    "row": 571,
+    "entry": 1,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 571,
+    "entry": 2,
+    "method": 16,
+    "probability": 100
+  },
+  {
+    "row": 571,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 572,
+    "entry": 0,
+    "method": 17,
+    "probability": 50
+  },
+  {
+    "row": 572,
+    "entry": 1,
+    "method": 18,
+    "probability": 75
+  },
+  {
+    "row": 572,
+    "entry": 2,
+    "method": 16,
+    "probability": 100
+  },
+  {
+    "row": 572,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 573,
+    "entry": 0,
+    "method": 17,
+    "probability": 50
+  },
+  {
+    "row": 573,
+    "entry": 1,
+    "method": 18,
+    "probability": 75
+  },
+  {
+    "row": 573,
+    "entry": 2,
+    "method": 16,
+    "probability": 100
+  },
+  {
+    "row": 573,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 574,
+    "entry": 0,
+    "method": 17,
+    "probability": 75
+  },
+  {
+    "row": 574,
+    "entry": 1,
+    "method": 16,
+    "probability": 100
+  },
+  {
+    "row": 574,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 575,
+    "entry": 0,
+    "method": 53,
+    "probability": 75
+  },
+  {
+    "row": 575,
+    "entry": 1,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 575,
+    "entry": 2,
+    "method": 14,
+    "probability": 75,
+    "arg1": 1
+  },
+  {
+    "row": 575,
+    "entry": 3,
+    "method": 13,
+    "probability": 50
+  },
+  {
+    "row": 575,
+    "entry": 4,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 576,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 576,
+    "entry": 1,
+    "method": 61,
+    "probability": 75
+  },
+  {
+    "row": 576,
+    "entry": 2,
+    "method": 16,
+    "probability": 75
+  },
+  {
+    "row": 576,
+    "entry": 3,
+    "method": 18,
+    "probability": 100
+  },
+  {
+    "row": 576,
+    "entry": 4,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 577,
+    "entry": 0,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 577,
+    "entry": 1,
+    "method": 16,
+    "probability": 100
+  },
+  {
+    "row": 577,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 578,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 578,
+    "entry": 1,
+    "method": 53,
+    "probability": 100
+  },
+  {
+    "row": 578,
+    "entry": 2,
+    "method": 17,
+    "probability": 75
+  },
+  {
+    "row": 578,
+    "entry": 3,
+    "method": 18,
+    "probability": 100
+  },
+  {
+    "row": 578,
+    "entry": 4,
+    "method": 13,
+    "probability": 100
+  },
+  {
+    "row": 579,
+    "entry": 0,
+    "method": 52,
+    "probability": 80
+  },
+  {
+    "row": 579,
+    "entry": 1,
+    "method": 17,
+    "probability": 100
+  },
+  {
+    "row": 579,
+    "entry": 2,
+    "method": 13,
+    "probability": 75
+  },
+  {
+    "row": 579,
+    "entry": 3,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 580,
+    "entry": 0,
+    "method": 71,
+    "probability": 100,
+    "arg1": 1,
+    "arg2": 100
+  },
+  {
+    "row": 580,
+    "entry": 1,
+    "method": 17,
+    "probability": 50
+  },
+  {
+    "row": 580,
+    "entry": 2,
+    "method": 13,
+    "probability": 100
+  },
+  {
+    "row": 581,
+    "entry": 0,
+    "method": 18,
+    "probability": 50
+  },
+  {
+    "row": 581,
+    "entry": 1,
+    "method": 17,
+    "probability": 100
+  },
+  {
+    "row": 581,
+    "entry": 2,
+    "method": 4,
+    "probability": 75,
+    "arg1": 1
+  },
+  {
+    "row": 581,
+    "entry": 3,
+    "method": 13,
+    "probability": 100
+  },
+  {
+    "row": 582,
+    "entry": 0,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 582,
+    "entry": 1,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 583,
+    "entry": 0,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 583,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 583,
+    "entry": 2,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 584,
+    "entry": 0,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 584,
+    "entry": 1,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 585,
+    "entry": 0,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 585,
+    "entry": 1,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 586,
+    "entry": 0,
+    "method": 16,
+    "probability": 75
+  },
+  {
+    "row": 586,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 586,
+    "entry": 2,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 587,
+    "entry": 0,
+    "method": 51,
+    "probability": 100
+  },
+  {
+    "row": 587,
+    "entry": 1,
+    "method": 18,
+    "probability": 100
+  },
+  {
+    "row": 587,
+    "entry": 2,
+    "method": 2,
+    "probability": 100
+  },
+  {
+    "row": 588,
+    "entry": 0,
+    "method": 51,
+    "probability": 75
+  },
+  {
+    "row": 588,
+    "entry": 1,
+    "method": 3,
+    "probability": 100
+  },
+  {
+    "row": 588,
+    "entry": 2,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 589,
+    "entry": 0,
+    "method": 51,
+    "probability": 50
+  },
+  {
+    "row": 589,
+    "entry": 1,
+    "method": 3,
+    "probability": 75
+  },
+  {
+    "row": 589,
+    "entry": 2,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 590,
+    "entry": 0,
+    "method": 51,
+    "probability": 80
+  },
+  {
+    "row": 590,
+    "entry": 1,
+    "method": 3,
+    "probability": 90
+  },
+  {
+    "row": 590,
+    "entry": 2,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 591,
+    "entry": 0,
+    "method": 5,
+    "probability": 75,
+    "arg1": 10,
+    "arg2": 12
+  },
+  {
+    "row": 591,
+    "entry": 1,
+    "method": 52,
+    "probability": 100
+  },
+  {
+    "row": 591,
+    "entry": 2,
+    "method": 16,
+    "probability": 100
+  },
+  {
+    "row": 591,
+    "entry": 3,
+    "method": 1,
+    "probability": 100
+  },
+  {
+    "row": 601,
+    "entry": 0,
+    "method": 19,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 601,
+    "entry": 1,
+    "method": 4,
+    "probability": 100,
+    "arg1": 1
+  },
+  {
+    "row": 999,
+    "entry": 0,
+    "method": 5,
+    "probability": 100,
+    "arg1": 7,
+    "arg2": 3,
+    "usage_cap": 1
+  }
+]

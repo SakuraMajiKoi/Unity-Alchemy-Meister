@@ -1,0 +1,7 @@
+# Battle ranking with recovered authored coefficients
+
+[Audit](audit_authored_battle_coefficients.py), [authored-battle-01 result](authored-battle-01/result.json):1,009 numerical cases using the [AFINIT coefficient curve](../Tables/AffinityCoefficientsAndStatusThresholds.md). Reproduce with `C:\Python314\python.exe -B "Doc/Game Systems/AI/audit_authored_battle_coefficients.py" authored-battle-02`, using a new directory.
+
+The unchanged full-body [battle selector projection/equations](BattleActionMethods001-005.md) are reused by source/proof identities. B001 and B005 receive12 triples rotated through all12 authored coefficient values, with both actor aliases, preset result states, action types and stored-roll/stat variants. B001 has433 cases including its41-candidate stored-roll-cycle check; B005 has432. B002/B003/B004 retain64/16/64 supplementary cases. All globals and ordered intermediate action publications agree; no fresh draws occur.
+
+This independently checks the established ranking equations with actual recovered numeric coefficient values, including0 and−100 rejection, without changing either algorithm or accepting hypothetical stat names. It does not execute AFINIT, BTRTN coefficient publication, actual loadout initialization or the native RNG stream. The supplied triples are synthetic combinations of authored values, not proof that those complete states occur on a game route. Earlier overflow/negative/empty-list cases remain in the original469-case proof; they were not removed or promoted into this new scope. This audit passed first attempt.

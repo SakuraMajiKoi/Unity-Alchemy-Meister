@@ -31,8 +31,9 @@ internal sealed class Sys4NativeMessageConfig
 // Canonical ADV text owner: 0x6E (0041C410 immediate path:45C1F0 ->45B710 ->
 // D3D 462DD0/460250 ->450AC0 reveal) and 0x6F (0041C580 ->45B0A0).
 // Glyph packets are prepared outside gameplay at the live font node; drawing
-// never creates GDI objects. Wrap (57C==1 overflow), DBCS, aspect0/2, 548==0,
-// 55C==0, line-layout mode (L.70==1) and nonblank/DBCS ruby glyphs fail closed.
+// never creates GDI objects. Wrap (57C==1 overflow), aspect0/2, 548==0, 55C==0,
+// line-layout mode (L.70==1), DBCS openers (45C560==1/313D8), 8140 and nonblank/DBCS ruby glyphs fail closed.
+// DBCS (45B710 nb=2): SelectObject(44C) instead of51B70, full313E8 advance, no52320 rebuild;460250 GGO on 44C.
 // 0x196 (0041D3C0) ruby: 45B710 tail 4590D0 over the base records with the secondary font448.
 internal sealed class Sys4NativeAdvText
 {
@@ -45,6 +46,20 @@ internal sealed class Sys4NativeAdvText
     private readonly Sys4NativeRecordRegistry records;
     private readonly float f38;
     private readonly Dictionary<(int Node,uint Character),int> packetIds=new Dictionary<(int,uint),int>();
+    //45C560 tables:004588D0 strcpy_s 0x80 from age.exe VA57D1A0 into T+31484 (index0) and VA57D184 into T+31504 (index1);
+    //raw 00556970 substring search of the {lead,trail} key. Index0 lists closing punctuation, index1 opening brackets.
+    private static readonly byte[][] CentringTables={
+        new byte[]{0x81,0x76,0x01,0x20,0x81,0x78,0x01,0x81,0x6A,0x01,0x81,0x6E,0x01,0x81,0x6C,0x01,0x81,0x72,0x01,0x81,0x74,0x01,0x81,0x7A,0x01,0x81,0x70,0x01,0x81,0x41,0x01,0x81,0x42,0x01,0x81,0x43,0x01,0x81,0x44,0x01},
+        new byte[]{0x81,0x75,0x01,0x81,0x77,0x01,0x81,0x69,0x01,0x81,0x6D,0x01,0x81,0x6B,0x01,0x81,0x71,0x01,0x81,0x73,0x01,0x81,0x79,0x01,0x81,0x6F}};
+    //0045C560: codes <0x100 return -1;else the first table containing {lead,trail} as raw bytes,or -1.
+    internal static int CentringClass(ushort code)
+    {
+        if(code<0x100)return -1;
+        var lead=(byte)(code>>8);var trail=(byte)code;
+        if(trail==0)throw new NotSupportedException("Native 45C560 one-byte strchr key (trail0) is outside the reached domain.");
+        for(var t=0;t<2;t++){var table=CentringTables[t];for(var k=0;k+1<table.Length;k++)if(table[k]==lead&&table[k+1]==trail)return t;}
+        return -1;
+    }
     private readonly Dictionary<long,Sys4PreparedNativeTextEllipse> ellipses=new Dictionary<long,Sys4PreparedNativeTextEllipse>();
     private bool sealedPreparation;
     internal readonly Sys4NativeMessageConfig Config;
@@ -107,7 +122,19 @@ internal sealed class Sys4NativeAdvText
         for(var at=0;at<bytes.Length&&bytes[at]!=0;at++)
         {
             var ch=bytes[at];
-            if(Lead(ch))throw new NotSupportedException("Native ADV double-byte glyph ownership (44C ascent/45C560) remains unrecovered.");
+            if(Lead(ch))
+            {
+                if(at+1>=bytes.Length||bytes[at+1]==0)throw new NotSupportedException("Native ADV truncated double-byte character remains unrecovered.");
+                var code=(uint)(ch<<8|bytes[at+1]);at++;
+                if(packetIds.ContainsKey((nodeId,code)))continue;
+                if(code==0x8140)throw new NotSupportedException("Native ADV full-width blank 8140 (460250 special case) remains unrecovered.");
+                //460250 skips51B70 for >=0x100:GGO runs on the selected font44C = 52320 layout record3 (scaled 4D0 copy).
+                var wide=Sys4PreparedNativeDirectGlyph.Prepare(node.Layout.CopyRecord(3),-node.Layout.Field(2),node.Size,node.Aspect,weight,node.CatalogIndex,node.CatalogPitch,
+                    unchecked((uint)node.Layout.ReadIntReferenceBox()),0,code,shared.Format,reference);
+                if(wide.Calibrated||wide.WritesCurrentReference||!wide.Glyph.HasBitmap)throw new NotSupportedException("Native ADV double-byte glyph outside the uncalibrated bitmap domain.");
+                packetIds.Add((nodeId,code),shared.AddPreparedPacket(wide));
+                continue;
+            }
             if(ch==0x20||packetIds.ContainsKey((nodeId,ch)))continue;
             if(ch<0x20||ch==0x7f)throw new NotSupportedException("Native ADV control glyph policy remains unrecovered.");
             var packet=Sys4PreparedNativeDirectGlyph.Prepare(primary,-node.Layout.Field(2),node.Size,node.Aspect,weight,node.CatalogIndex,node.CatalogPitch,
@@ -220,7 +247,7 @@ internal sealed class Sys4NativeAdvText
         var ansiFace=Sys4TextEncoding.ShiftJis.GetBytes(node.Face);var family=node.History.FindPrimary(ansiFace);
         Sys4PreparedNativeTextEllipse? ellipse=null;
         if(text55C==3&&!ellipses.TryGetValue(EllipseKey(vm.TextState.LayoutFirst,vm.TextState.LayoutSecond),out ellipse))throw new NotSupportedException("Native ADV ellipse remains unprepared.");
-        var advance=(short)node.Layout.ReferenceAdvance/2; //(short)313E8/(3-nb), nb=1.
+        var advance=(short)node.Layout.ReferenceAdvance/2;var wideAdvance=(int)(short)node.Layout.ReferenceAdvance; //(short)313E8/(3-nb).
         var cellY=(short)node.Layout.ReferenceCellIncY;
         var lineBottom=unchecked(size+(text55C!=0?vm.TextState.LayoutSecond:0));
         //Preflight before any mutation: packets, wrap/overflow flags (4647D0).
@@ -229,12 +256,14 @@ internal sealed class Sys4NativeAdvText
             var right=unchecked((int)layout.Word(0x24));var bottom=unchecked((int)layout.Word(0x28));
             for(var at=0;at<length;at++)
             {
-                var ch=bytes[at];if(Lead(ch))throw new NotSupportedException("Native ADV double-byte text remains unrecovered.");
+                var ch=Unit(bytes,length,ref at,out var nb);var unitAdvance=nb==2?wideAdvance:advance;
                 if(ch!=0x20&&!packetIds.ContainsKey((nodeId,ch)))throw new NotSupportedException("Native ADV glyph packet unprepared.");
-                var f=(right<unchecked(x+advance)?1:0)|((bottom<unchecked(y+cellY)?1:0)<<1);
+                if(nb==2&&node.CatalogIndex>=0&&(node.CatalogPitch&1)==0&&CentringClass(ch)==1)
+                    throw new NotSupportedException("Native ADV opening-bracket 45C560==1 alignment (313D8) remains unrecovered.");
+                var f=(right<unchecked(x+unitAdvance)?1:0)|((bottom<unchecked(y+cellY)?1:0)<<1);
                 if((f&1)==0){if((f&2)!=0)throw new NotSupportedException("Native ADV vertical overflow error 407AB0 policy remains unrecovered.");}
                 else if(Config.AutoLineFeed==1)throw new NotSupportedException("Native ADV auto line-feed wrap path remains unrecovered.");
-                x=unchecked(x+advance);
+                x=unchecked(x+unitAdvance);
             }
             if(reading!=null)RubyPreflight(reading);
         }
@@ -244,8 +273,9 @@ internal sealed class Sys4NativeAdvText
         reveal574=n;layout.Set(0x84,n);
         for(var at=0;at<length;at++)
         {
-            var ch=bytes[at];var pen=layout.Glyph(layout.GlyphCount-1);var saveX=pen[1];var saveY=pen[2];
-            pen[3]=unchecked(saveX+advance);pen[4]=unchecked(saveY+lineBottom);
+            var ch=Unit(bytes,length,ref at,out var nb);var unitAdvance=nb==2?wideAdvance:advance;
+            var pen=layout.Glyph(layout.GlyphCount-1);var saveX=pen[1];var saveY=pen[2];
+            pen[3]=unchecked(saveX+unitAdvance);pen[4]=unchecked(saveY+lineBottom);
             Sys4PreparedNativeDirectGlyph? packet=null;var ascent=0;
             if(ch!=0x20){packet=shared.Packet(packetIds[(nodeId,ch)]);ascent=packet.Ascent;}
             var gx=Ftol((double)(font.Graph.ScaleX*(float)saveX)+0.5);var gy=Ftol((double)(font.Graph.ScaleY*(float)saveY)+0.5);
@@ -256,11 +286,16 @@ internal sealed class Sys4NativeAdvText
                 var bb=Ftol((double)((float)(ascent-referenceY)-font.Graph.ScaleY));
                 gy=unchecked(gy-(a!=0&&a<bb?bb:a));
             }
+            //nb==2:SelectObject(44C) so GetTextMetricsA reads font44C (the DBCS packet's own font) and no51B70/52320.
             Glyph(unchecked(slot+20),gx,gy,ascent,ch,packet,height,weight,family,node,text55C,ellipse);
-            if(!font.RebuildSameNode())throw new NotSupportedException("Native ADV per-glyph 52320 rebuild requires a proven self edge.");
-            SameNodeRebuilds++;
+            if(nb==1)
+            {
+                if(!font.RebuildSameNode())throw new NotSupportedException("Native ADV per-glyph 52320 rebuild requires a proven self edge.");
+                SameNodeRebuilds++;
+            }
+            else DoubleByteGlyphs++;
             pen=layout.Glyph(layout.GlyphCount-1);pen[1]=saveX;pen[2]=saveY;pen[4]=unchecked(saveY+lineBottom);
-            layout.PushGlyph(0,unchecked(saveX+advance),saveY,0,0);
+            layout.PushGlyph(0,unchecked(saveX+unitAdvance),saveY,0,0);
         }
         if(shared.Native3147C!=0){if(!font.RebuildSameNode())throw new NotSupportedException("Native ADV 3147C rebuild requires a proven self edge.");SameNodeRebuilds++;shared.Native3147C=0;}
         var close=layout.GlyphCount-2;var rectRight=layout.GlyphWord(close,3);var rectBottom=layout.GlyphWord(close,4);
@@ -276,6 +311,15 @@ internal sealed class Sys4NativeAdvText
         }
         return 1;
     }
+    //45B710 unit:lead byte (not20..7E,not A0..DF,>=80) pairs with the next byte as lead<<8|trail.
+    private static ushort Unit(byte[] bytes,int length,ref int at,out int nb)
+    {
+        var b=bytes[at];
+        if(!Lead(b)){nb=1;return b;}
+        if(at+1>=length)throw new NotSupportedException("Native ADV truncated double-byte character remains unrecovered.");
+        nb=2;var code=(ushort)(b<<8|bytes[at+1]);at++;return code;
+    }
+    internal int DoubleByteGlyphs {get;private set;}
     private int RubyLength(byte[] reading){var length=Array.IndexOf(reading,(byte)0);return length<0?reading.Length:length;}
     // Everything 4590D0 needs, checked before 45B710 mutates anything.
     private void RubyPreflight(byte[] reading)
@@ -333,7 +377,7 @@ internal sealed class Sys4NativeAdvText
         if(!sources.EndTextureWriteForCommand(source))throw new InvalidOperationException("Native ADV ruby texture unlock failed.");
     }
     // 462DD0 ->460250 for one character at35598=1;31478=0.
-    private void Glyph(int source,int x,int y,int ascent,byte ch,Sys4PreparedNativeDirectGlyph? prepared,int height,int weight,int family,
+    private void Glyph(int source,int x,int y,int ascent,ushort ch,Sys4PreparedNativeDirectGlyph? prepared,int height,int weight,int family,
         Sys4PreparedNativeFontNode node,int effect,Sys4PreparedNativeTextEllipse? ellipse)
     {
         if(!sources.TryReadTextSource(source,out var geometry)||geometry==null)throw new NotSupportedException("Native ADV glyph source absent.");
@@ -351,9 +395,14 @@ internal sealed class Sys4NativeAdvText
             var glyph=packet.Glyph;var esi=x;
             if(node.CatalogIndex>=0&&(node.CatalogPitch&1)==0)
             {
-                //313D0==1 and ch<=FF: 45C560 returns-1, so the cell-width centring applies.
-                var cell=Ftol((double)(vm.TextState.FontSize/4.0f)*f38+0.5);
-                esi=unchecked(cell-Ftol((uint)glyph.Width*0.5+0.5)-glyph.OriginX+x);
+                //313D0==1:45C560 -1 centres in 313D4/4 (SBCS) or 313D4/2 (DBCS,00460997);0 (closers) keeps x;1 refused in preflight.
+                var centring=CentringClass(ch);
+                if(centring==1)throw new NotSupportedException("Native ADV opening-bracket 45C560==1 alignment (313D8) remains unrecovered.");
+                if(centring==-1)
+                {
+                    var cell=Ftol((double)(vm.TextState.FontSize/(ch<0x100?4.0f:2.0f))*f38+0.5);
+                    esi=unchecked(cell-Ftol((uint)glyph.Width*0.5+0.5)-glyph.OriginX+x);
+                }
             }
             if(!glyph.HasBitmap)throw new NotSupportedException("Native zero-bitmap cache allocation policy remains unrecovered.");
             var bounds=geometry.Bounds;
@@ -509,7 +558,9 @@ public sealed partial class Sys4Vm
         if(at<0)
             return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,0x72,_instructionPointer,
                 "Native A5198 0x40000000/0x80000000 without native 0x72 arming is not modelled.");
-        if((NativeHostFlagsA5198&0x3FFFFFFFu)!=0||NativeHostField635D8==0&&(NativeHostFlagsA5198&0x2000)!=0)
+        //00412048 (0x4000 voice restoration) and 004120B1 (0x200 BGM fade) fall through to 004127D1 in the same pass;
+        //both are serviced by the pass-prologue PollNativeBgm (Reviewer507-Tail-00412320-b). Every other bit is exclusive.
+        if((NativeHostFlagsA5198&0x3FFFBDFFu)!=0||NativeHostField635D8==0&&(NativeHostFlagsA5198&0x2000)!=0)
             return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,0x72,at,"Native message wait with a concurrent 00411A40 manager branch is not modelled.");
         if(_nativeInputHost is not ISys4NativeFlaggedInputHost input||_nativeInputCallbacks==null)
             return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,0x72,at,"Native message wait requires the native input host.");
@@ -597,6 +648,12 @@ public sealed partial class Sys4Vm
     private bool TryNativeAdvTextInstruction(Sys4Script script,Sys4Instruction instruction,out string? error)
     {
         if(instruction.Opcode==0x72)return TryNativeMessageWait(script,instruction,out error);
+        //Unrecovered draw domains (checked by the 45B710 preflight before any record mutation) stop as InvalidOperand.
+        try{return TryNativeAdvTextBody(script,instruction,out error);}
+        catch(NotSupportedException e){error=e.Message;return false;}
+    }
+    private bool TryNativeAdvTextBody(Sys4Script script,Sys4Instruction instruction,out string? error)
+    {
         error=null;var owner=nativeAdvText!;
         switch(instruction.Opcode)
         {

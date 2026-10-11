@@ -35,15 +35,15 @@ internal sealed class Sys4NativeSurfaceTransitionQueue
     internal int Count=>commands.Count;
     internal IEnumerable<Command> OrderedCommands=>commands.Values;
 
-    // Callback must recover native target kind/dimensions and failure policy.
-    // It precedes the command write, even when replacing an existing key.
+    // 004862B0:the target step (004862BB..004862FA,see Sys4NativeQueueTargetPreparation) precedes the record
+    // write even when replacing an existing key;004863C5 then sets B574=1 unconditionally (also on replacement).
     internal void Enqueue(int key,int surface,int firstA,int countA,int firstB,int countB,
         int delay,int duration,Action<int> prepareTarget)
     {
         prepareTarget(surface);
-        if(!commands.TryGetValue(key,out _))
-        {preparedKeys=null;manager?.MarkCommandCreated();}
+        if(!commands.TryGetValue(key,out _))preparedKeys=null;
         commands[key]=new Command(key,0,delay,duration,surface,firstA,countA,firstB,countB);
+        manager?.MarkCommandCreated();
     }
 
     // Native worker initializes zero start before any nested target BeginScene.

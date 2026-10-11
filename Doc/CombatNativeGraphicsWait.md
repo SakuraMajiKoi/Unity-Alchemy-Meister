@@ -1681,3 +1681,62 @@ Diagnostic NativeGraphicsCopy165 exported1FC00420660, which is a separate one-op
 5. Mandatory user native-video/audio comparison only after concrete agent-ready C3 build. No repeated optional confirmation pauses.
 
 Next actionable step: reached physical movie controls and complete graphics manager binding, then atomic recorded native wait/session activation. Agent test: scoped headless/rendered regression PASS; native presentation/performance acceptance pending. User test optional during recovery: Load Data, move left, verify instant complete forecast and RMB return. Full Engage/video/audio comparison remains mandatory after agent-ready build.
+
+## Progress510: native 0x223 target step, unconditional B574 and the first authentic enqueue
+
+Evidence manifest: `Tools/Artifacts/CombatC3Animated/NativeQueue510Acceptance.json`. Research: `NativeQueueEnqueue181/function-004862b0.txt` (re-read by the primary), plus `Reviewer510-queueinsert` and `Reviewer510-surfacevt` (independent Haiku static review).
+
+- **`004215B0` (0x223):** progress 0x11 (17). Operands are evaluated 8..1 and passed to `004862B0` (ECX = graphics+4A884 queue owner).
+- **`004862B0` target step (004862BB..004862FA)** runs before the record write:
+  - Entry = surfaceTable[surface] (graphics+A5A8, unchecked index). Reference = graphics+A638 = surfaceTable[36] (dereferenced unconditionally).
+  - An empty entry calls `0047D980(surface, ref.w, ref.h, ref.kind)`. An entry whose +418 kind ≠ ref.kind calls `0047D980(surface, entry.w, entry.h, ref.kind)`. A matching kind does nothing.
+  - The 0x223 operands never supply dimensions or kind. `0047D980` writes 718 = −1 and 728 = 1, releases the old object (vtable[0](1)) and creates the new one; its result is ignored by 004862FA.
+  - Port: `Sys4NativeQueueTargetPreparation` over the source table's `CreateForCommand` (0047D980) on cold fresh occurrences. Creation failure logging, an absent slot 36 and out-of-table indexes fail closed.
+- **Record write:** 0x223 operands map to record fields as follows:
+
+  | Operand | Field |
+  |---|---|
+  | val1 | key |
+  | val2 | +0x10 surface |
+  | val3 | +0x14 |
+  | val4 | +0x1C |
+  | val5 | +0x18 |
+  | val6 | +0x20 |
+  | val7 | +0x08 |
+  | val8 | +0x0C |
+
+  +0x00 and +0x04 are zeroed.
+- **Correction:** `004863C5 MOV [queue+B574],1` is on the straight-line tail with no bypassing branch. Every successful enqueue, including same-key replacement, sets B574. The earlier "creation-only dirty" rule (Internal182/198) is falsified. `Sys4NativeSurfaceTransitionQueue.Enqueue` and `NativeSurfaceCommandVmTests` now follow 004863C5; a preparation failure and 0x224 leave the prior value.
+- **Traversal:** the VM rebuilds the prepared key snapshot after each 0x223 enqueue and 0x224 clear (native allocates the tree node during the enqueue); passes never allocate.
+- **Authentic route:**
+  - SC0000:85650 enqueues key 52002 (start 0, delay 0, duration 890, surface 51; then 52001, 52000, 1, 1).
+  - Helper slot 51 is kind 1 (from 0x1F8 @0x85574) while reference slot 36 is kind 2, so 004862B0 re-creates slot 51 as kind 2 at 1024×576 (resource −1, created flag 1). B574 is set.
+  - **Frontier:** the first manager pass after the 0x21C graphics wait @0x82F1C runs the type0 worker. Its copied draw of record 52001 has native blend word (+0x30) = 2, which is unrecovered, so it fails closed. The probe defers that pass until after its synthetics, because an escaping copied-draw refusal retires the registry by design.
+
+## Progress511: 47DAC0 blend selection, created queue destinations and the first queued type0 transition
+
+Evidence manifest: `Tools/Artifacts/CombatC3Animated/NativeBlend511Acceptance.json`. Research: `Reviewer509-Transition28-draw/function-0047dac0.txt` (switch re-checked by the primary at 0047DE90..0047DED5), `Reviewer511-dac0-tail` and existing sprite exports (independent Haiku static review).
+
+- **`4864E0`** forwards record +0x30 unchanged as the 47DAC0 blend argument; there is no record-level override.
+- **`47DAC0` blend switch** (after sprite Begin(0x10), whose defaults are SRCALPHA/INVSRCALPHA/ADD):
+
+  | Blend | Effect |
+  |---|---|
+  | 1 | SRCALPHA/ONE |
+  | 2 | ONE/ZERO only when B548 ≥ 0 and surfaceTable[B548]+0x418 (kind) = 1; otherwise no write, so the Begin defaults apply |
+  | 3 | REVSUBTRACT + SRCALPHA/ONE (unmodelled, fails closed) |
+  | Any other value | No write |
+
+  Then the window override (0047DF1E: B61C = 0, B548 < 0, window 48C = 1) forces ONE/ZERO for every value.
+- **Port:** `Sys4PreparedRecordRasterHost` maps these onto the proven sprite selectors 0/1/2. Blend 2 on a non-kind-1 target is now selector 0, not the window-only copy selector.
+- **Created destinations:**
+  - `Sys4PreparedType0QueueHost.PrepareCreatedDestination(slot, key)` cold-prepares fallback/fade composites per fresh occurrence key.
+  - At composite time the host resolves the slot's current physical target (`Sys4PreparedNativeRenderTargets.TryReadCurrentPhysicalKey`); a missing composite fails closed.
+  - Canonical `ClearSelectedTarget` now also accepts created slots, like `SelectTarget`.
+- **Authentic route:**
+  - The 0x223 command (key 52002, 890 ms) composites during the 0x21C graphics wait @0x82F1C.
+  - Record 52001 (blend 2) draws into selected slot 51, which is kind 2, so it uses the defaults.
+  - When 0x21C releases, slot 51 is byte-identical to target 37 (progress 1 → fallback ARGB FFFFFFFF) and differs from target 36.
+  - The route continues: background FD41B = 117, four more one-byte blank 0x196 ruby lines, 35 serviced waits.
+  - **Frontier:** `0x6E` @0x6184 needs the 45B710 auto line-feed wrap (57C = 1 overflow), refused in the preflight.
+

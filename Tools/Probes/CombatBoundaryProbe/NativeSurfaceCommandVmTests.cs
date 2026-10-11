@@ -66,24 +66,25 @@ internal static class NativeSurfaceCommandVmTests
         command=queue.OrderedCommands.Single();
         Check(command.Surface10==71&&command.Start4==0&&command.FirstA14==1&&command.CountA1C==2&&
             command.FirstB18==3&&command.CountB20==4&&command.Delay8==5&&command.DurationC==6&&
-            preparationCounts.Last()==1&&preparations.Last()==71&&host.State.DirtyB574==0,"actual223 same-key replacement after target preparation");
-        queue.Visit(-7,123);failPreparation=true;
+            preparationCounts.Last()==1&&preparations.Last()==71&&host.State.DirtyB574==1,"actual223 same-key replacement after target preparation dirties B574 (004863C5)");
+        queue.Visit(-7,123);failPreparation=true;var dirtyBeforeFailure=host.State.DirtyB574;
         vm.StartRootScript(Script(0x223,-7,72,1,2,3,4,5,6),"SURFACE_FAILED_REPLACE.BIN");
         var threw=false;
         try{vm.StepFrame(1);}catch(InvalidOperationException error)when(error.Message=="fixture preparation failure"){threw=true;}
-        Check(threw&&queue.OrderedCommands.Single().Start4==123&&host.State.DirtyB574==0,"preparation failure retains previous command and dirty state");
+        Check(threw&&queue.OrderedCommands.Single().Start4==123&&host.State.DirtyB574==dirtyBeforeFailure,"preparation failure retains previous command and dirty state");
+        var dirtyBeforeClear=host.State.DirtyB574;
         vm.SceneObjectRegistryState.AddRoot(99).AddChild(100);
         vm.StartRootScript(Script(0x224),"SURFACE_CLEAR.BIN");vm.StepFrame(1);
-        Check(queue.Count==0&&host.State.DirtyB574==0,"native224 clears queue without dirtying");
+        Check(queue.Count==0&&host.State.DirtyB574==dirtyBeforeClear,"native224 clears queue without dirtying");
         Check(vm.SceneObjectRegistryState.NativeTopLevelCount==1&&vm.SceneObjectRegistryState.ResetCount==0,"native224 does not retire object registry");
         Check(vm.EntryControlState.Progress==1&&vm.RandomState==rng,"native224 progress/RNG");
         vm.StartRootScript(Script(0x224),"SURFACE_EMPTY_CLEAR.BIN");vm.StepFrame(1);
-        Check(queue.Count==0&&host.State.DirtyB574==0,"repeated native empty clear");
+        Check(queue.Count==0&&host.State.DirtyB574==dirtyBeforeClear,"repeated native empty clear");
         // Direct same-owner queue replacement exercises successful replacement preparation.
         queue.Enqueue(-7,70,1,1,2,1,0,20,preparations.Add);queue.Visit(-7,100);
         host.State.BeginManager(true);host.State.EndManager();
         queue.Enqueue(-7,71,3,4,5,6,7,8,preparations.Add);
-        Check(queue.Count==1&&queue.OrderedCommands.Single().Start4==0&&host.State.DirtyB574==0,"successful same-key replacement preserves creation-only dirty rule");
+        Check(queue.Count==1&&queue.OrderedCommands.Single().Start4==0&&host.State.DirtyB574==1,"successful same-key replacement dirties B574 unconditionally (004863C5;corrects the creation-only rule)");
         vm.StartRootScript(Script(0x223,1,2),"MALFORMED_SURFACE.BIN");var trace=vm.StepFrame(1);
         Check(queue.Count==1&&trace.StopReason!=Sys4VmStopReason.Completed,"malformed223 does not publish partial command");
         replacementVm.SceneObjectRegistryState.AddRoot(99);
@@ -91,7 +92,7 @@ internal static class NativeSurfaceCommandVmTests
         Check(replacementVm.SceneObjectRegistryState.NativeTopLevelCount==0&&replacementVm.SceneObjectRegistryState.ResetCount==1,"legacy224 replay remains intact");
         File.WriteAllText(Path.Combine(output,"native-surface-command-vm-tests.json"),JsonSerializer.Serialize(new{
             status="PASS",checks,productionActivated=false,
-            scope="Actual VM223/224 separate queue ownership, recorded-policy rejection, target preparation ordering, signed operands, creation-only dirty state, RNG and legacy replay preservation",
+            scope="Actual VM223/224 separate queue ownership, recorded-policy rejection, target preparation ordering, signed operands, unconditional 004863C5 B574 dirty state, RNG and legacy replay preservation",
             remaining="actual target preparation failure policy, full manager/view/movie/session-save activation and native-video acceptance"
         },new JsonSerializerOptions{WriteIndented=true}));
     }

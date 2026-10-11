@@ -1,0 +1,4 @@
+PASS FIELD4547 effective VFS/source/listing/index pins; raw tuples decoded: 8,563 instructions from byte 0x3C
+PASS direct typed local-int 0x2F54 MOV writes: one literal-zero at word 0x145E and nine literal-ones at pinned words
+PASS 0/1/7 fixtures: any nonzero exits at 0x13C1/0x1452; only zero reaches reset; post-reset wait test accepts exactly 1
+PASS pointer-variable operands naming slot 0x2F54=0; address-producer direct local-int base refs=0 (computed aliases and bulk-copy targets unresolved); bulk-copy sites=10

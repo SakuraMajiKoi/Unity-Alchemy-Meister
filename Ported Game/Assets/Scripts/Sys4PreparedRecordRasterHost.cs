@@ -134,9 +134,21 @@ internal sealed class Sys4PreparedRecordRasterHost:ISys4PreparedNativeRecordDraw
         var drawFlags=managerCall?0:queueCall?(queueConfiguredView?0:1):facts.DrawFlags;
         var inView=(drawFlags&1)==0&&id>=view.State.First428&&id<unchecked(view.State.First428+view.State.Count42C);
         if(inView&&facts.Outer==0&&facts.Window.Mode48C==2&&special)throw new NotSupportedException("Native special-source view decomposition remains required.");
+        //4864E0 forwards record+0x30 unchanged as the 47DAC0 blend. 47DAC0 switch (0047DE90):1 -> SRCALPHA/ONE (add);
+        //2 -> ONE/ZERO only when B548>=0 and surfaceTable[B548]+0x418 (kind)==1,otherwise no write (sprite Begin defaults);
+        //3 -> REVSUBTRACT (unmodelled);any other value writes nothing. The window override (0047DF1E:B61C==0,B548<0,
+        //window 48C==1) then forces ONE/ZERO for every blend value.
         var blend=unchecked((int)record.Word(0x30));
-        if(blend!=0&&blend!=1)throw new NotSupportedException("Reached native blend branch remains required.");
-        var effectiveBlend=facts.Outer==0&&facts.Selected<0&&facts.Window.Mode48C==1?2:blend;
+        if(blend==3)throw new NotSupportedException($"Reached native blend branch remains required (record{id} blend3 REVSUBTRACT).");
+        var selectedKind1=false;
+        if(blend==2&&facts.Selected>=0)
+        {
+            if(!registry.Surfaces.TryReadTextSource(facts.Selected,out var selectedGeometry)||selectedGeometry==null)
+                throw new NotSupportedException("Native 47DAC0 blend2 with an empty selected surface slot (null +0x418 read) is not modelled.");
+            selectedKind1=selectedGeometry.NativeKind418==1;
+        }
+        var switchBlend=blend==1?1:blend==2&&selectedKind1?2:0;
+        var effectiveBlend=facts.Outer==0&&facts.Selected<0&&facts.Window.Mode48C==1?2:switchBlend;
             if(!composition.Update(manager.ClockB56C))return false;
             var enabled=record.Word(0x68)!=0||(record.Word(0)&4)!=0;
             for(var n=0;n<16;n++)channel[n]=composition.MatrixWord(n);

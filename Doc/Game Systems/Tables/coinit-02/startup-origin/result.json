@@ -1,0 +1,405 @@
+{
+  "status": "PASS",
+  "scope": "28 unconditional base INIT2 initializer callees plus INIT2 numeric bodies; target references and statically resolvable write spans; explicit integer64 payloads only; indirect/computed/native/append writers not excluded",
+  "sources": [
+    {
+      "id": "0x4501",
+      "readable": "ENG_Patched/SCINIT.BIN",
+      "sha256": "3f31ca122b9a3fce5029464d7a42c0fc9cad2807174cfe7ee3e67126d5bd454b",
+      "instructions": 4159,
+      "body_end": "0x5137",
+      "skipped_string_instructions": 0,
+      "effective_vfs": "logical_id=SCINIT.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\SCINIT.BIN\nlength=83224\nsha256=3F31CA122B9A3FCE5029464D7A42C0FC9CAD2807174CFE7EE3E67126D5BD454B\nheader=53595334343333200100000001000000010000000100000001000000010000001C00000000000000375100000000000037510000000000003751000055000000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x4502",
+      "readable": "ENG_Patched/patch/AMINIT2.bin",
+      "sha256": "07a61a3e88b28da30035c044a19018e5361c48cd00233c9a3d5a5395e0afab79",
+      "instructions": 154,
+      "body_end": "0x2fe",
+      "skipped_string_instructions": 26,
+      "effective_vfs": "logical_id=AMINIT2.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\patch\\AMINIT2.BIN\nlength=3584\nsha256=07A61A3E88B28DA30035C044A19018E5361C48CD00233C9A3D5A5395E0AFAB79\nheader=53595334343333200100000001000000010000000100000001000000010000001C00000000000000710300000000000071030000000000007103000092010000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x4503",
+      "readable": "ENG_Patched/patch/QUINIT.bin",
+      "sha256": "54e8c6c76be7dec80101f89a07eb128ca704180d7cec8caffa0c1f385ae13bd2",
+      "instructions": 2181,
+      "body_end": "0x2a95",
+      "skipped_string_instructions": 961,
+      "effective_vfs": "logical_id=QUINIT.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\patch\\QUINIT.BIN\nlength=62576\nsha256=54E8C6C76BE7DEC80101F89A07EB128CA704180D7CEC8CAFFA0C1F385AE13BD2\nheader=53595334343333200100000001000000010000000100000001000000010000001C000000000000000D3D0000000000000D3D0000000000000D3D000092010000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x4504",
+      "readable": "ENG_Patched/patch/ALINIT.bin",
+      "sha256": "9b272b77f0d2b9c08af2a37ff00a968728e23fab8ce9c3a64ac636992eea99f2",
+      "instructions": 3745,
+      "body_end": "0x4921",
+      "skipped_string_instructions": 240,
+      "effective_vfs": "logical_id=ALINIT.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\patch\\ALINIT.BIN\nlength=81596\nsha256=9B272B77F0D2B9C08AF2A37FF00A968728E23FAB8CE9C3A64AC636992EEA99F2\nheader=53595334343333200100000001000000010000000100000001000000010000001C00000000000000A04F000000000000A04F000000000000A04F000055000000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x4505",
+      "readable": "ENG_Patched/IMINIT.BIN",
+      "sha256": "3ae30f46b777431b13fbe8f60aa544908a65de981c5aafb71a37f16abc80a524",
+      "instructions": 814,
+      "body_end": "0x1672",
+      "skipped_string_instructions": 0,
+      "effective_vfs": "logical_id=IMINIT.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\IMINIT.BIN\nlength=23044\nsha256=3AE30F46B777431B13FBE8F60AA544908A65DE981C5AAFB71A37F16ABC80A524\nheader=53595334343333200300000001000000010000000200000001000000010000001C00000000000000721600000000000072160000000000007216000055000000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x4506",
+      "readable": "ALF_ORIGINAL/DATA1/BUINIT.BIN",
+      "sha256": "49c54264ae74792db119e4659f2da303cce9ed9e897d01588b2dca0dd02964aa",
+      "instructions": 377,
+      "body_end": "0x759",
+      "skipped_string_instructions": 0,
+      "effective_vfs": "logical_id=BUINIT.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x4FAB5B81\nlength=11744\nsha256=49C54264AE74792DB119E4659F2DA303CCE9ED9E897D01588B2DCA0DD02964AA\nheader=53595334343333200100000001000000010000000100000001000000010000001C00000000000000690B000000000000690B000000000000690B000064000000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x4507",
+      "readable": "ENG_Patched/patch/ARINIT.bin",
+      "sha256": "3fcc6644290685df7ac54a82215ac8d29710b4281cc14f7d8a6519c362c1ce3f",
+      "instructions": 548,
+      "body_end": "0xafc",
+      "skipped_string_instructions": 111,
+      "effective_vfs": "logical_id=ARINIT.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\patch\\ARINIT.BIN\nlength=14444\nsha256=3FCC6644290685DF7AC54A82215AC8D29710B4281CC14F7D8A6519C362C1CE3F\nheader=53595334343333200100000001000000010000000100000001000000010000001C000000000000000C0E0000000000000C0E0000000000000C0E000092010000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x4508",
+      "readable": "ENG_Patched/patch/EBINIT.bin",
+      "sha256": "b1b935f22f5090650fdab320788645143184fc1f2b0c8814de629539d71c0528",
+      "instructions": 18022,
+      "body_end": "0x16312",
+      "skipped_string_instructions": 1686,
+      "effective_vfs": "logical_id=EBINIT.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\patch\\EBINIT.BIN\nlength=400156\nsha256=B1B935F22F5090650FDAB320788645143184FC1F2B0C8814DE629539D71C0528\nheader=53595334343333200100000001000000010000000100000001000000010000001C00000000000000B886010000000000B886010000000000B886010092010000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x4509",
+      "readable": "ENG_Patched/patch/CNINIT.bin",
+      "sha256": "f6b4bcb5c6c4b28b708b4228f94b7803ad6608c4ee4f53fedc3a5f86782c8aa2",
+      "instructions": 765,
+      "body_end": "0xeed",
+      "skipped_string_instructions": 308,
+      "effective_vfs": "logical_id=CNINIT.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\patch\\CNINIT.BIN\nlength=19376\nsha256=F6B4BCB5C6C4B28B708B4228F94B7803AD6608C4EE4F53FEDC3A5F86782C8AA2\nheader=53595334343333200100000001000000010000000100000001000000010000001C00000000000000DD12000000000000DD12000000000000DD12000055000000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x450a",
+      "readable": "ENG_Patched/patch/ITINIT.bin",
+      "sha256": "745d2561eaf1f1bce77b03cf3b210d999c1910bb16c0be50016106ce78a344af",
+      "instructions": 13303,
+      "body_end": "0x105dd",
+      "skipped_string_instructions": 1979,
+      "effective_vfs": "logical_id=ITINIT.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\patch\\ITINIT.BIN\nlength=297032\nsha256=745D2561EAF1F1BCE77B03CF3B210D999C1910BB16C0BE50016106CE78A344AF\nheader=53595334343333200100000001000000010000000100000001000000010000001C00000000000000032201000000000003220100000000000322010092010000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x450b",
+      "readable": "ENG_Patched/patch/SKINIT.bin",
+      "sha256": "6eaba497f5f9a29967a12c422729d9204fe14de27f394b2ce8ce21280f956989",
+      "instructions": 5404,
+      "body_end": "0x6d3a",
+      "skipped_string_instructions": 751,
+      "effective_vfs": "logical_id=SKINIT.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\patch\\SKINIT.BIN\nlength=124940\nsha256=6EABA497F5F9A29967A12C422729D9204FE14DE27F394B2CE8CE21280F956989\nheader=53595334343333200100000001000000010000000100000001000000010000001C00000000000000F479000000000000F479000000000000F479000092010000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x450c",
+      "readable": "ENG_Patched/patch/ILINIT.bin",
+      "sha256": "8ea29bbafad49c88cc479546908a825c75ae210d673d7775a7e01f59a890e0ff",
+      "instructions": 544,
+      "body_end": "0xbe4",
+      "skipped_string_instructions": 128,
+      "effective_vfs": "logical_id=ILINIT.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\patch\\ILINIT.BIN\nlength=13652\nsha256=8EA29BBAFAD49C88CC479546908A825C75AE210D673D7775A7E01F59A890E0FF\nheader=53595334343333200100000001000000010000000100000001000000010000001C00000000000000460D000000000000460D000000000000460D000055000000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x450d",
+      "readable": "ENG_Patched/patch/AFINIT.bin",
+      "sha256": "2cb184f42dd1a9fed8fc185a05de541ddfeb3064c82cf5affa3e733a432a9cf0",
+      "instructions": 273,
+      "body_end": "0x55f",
+      "skipped_string_instructions": 28,
+      "effective_vfs": "logical_id=AFINIT.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\patch\\AFINIT.BIN\nlength=6544\nsha256=2CB184F42DD1A9FED8FC185A05DE541DDFEB3064C82CF5AFFA3E733A432A9CF0\nheader=53595334343333200100000001000000010000000100000001000000010000001C00000000000000550600000000000055060000000000005506000092010000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x450e",
+      "readable": "ENG_Patched/patch/LAINIT.bin",
+      "sha256": "1bc2bb66f34a3cd7e6e21548dfc06f9c146922e960fc70282f298e51f1aec019",
+      "instructions": 176,
+      "body_end": "0x36c",
+      "skipped_string_instructions": 26,
+      "effective_vfs": "logical_id=LAINIT.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\patch\\LAINIT.BIN\nlength=3828\nsha256=1BC2BB66F34A3CD7E6E21548DFC06F9C146922E960FC70282F298E51F1AEC019\nheader=53595334343333200100000001000000010000000100000001000000010000001C00000000000000AE03000000000000AE03000000000000AE03000092010000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x450f",
+      "readable": "ENG_Patched/patch/OBINIT.bin",
+      "sha256": "5e10c3efe38c3774d67e65dd979b6ff06dc8536b5f5b159e4d128695625cf9c0",
+      "instructions": 456,
+      "body_end": "0x8f6",
+      "skipped_string_instructions": 118,
+      "effective_vfs": "logical_id=OBINIT.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\patch\\OBINIT.BIN\nlength=11976\nsha256=5E10C3EFE38C3774D67E65DD979B6FF06DC8536B5F5B159E4D128695625CF9C0\nheader=53595334343333200100000001000000010000000100000001000000010000001C00000000000000A30B000000000000A30B000000000000A30B000092010000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x4510",
+      "readable": "ENG_Patched/RTINIT.BIN",
+      "sha256": "6cf42d9aa1f05132184cb3fe63970a625e02337073f8dae67acef06b27658841",
+      "instructions": 3395,
+      "body_end": "0x427f",
+      "skipped_string_instructions": 0,
+      "effective_vfs": "logical_id=RTINIT.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\RTINIT.BIN\nlength=68152\nsha256=6CF42D9AA1F05132184CB3FE63970A625E02337073F8DAE67ACEF06B27658841\nheader=53595334343333200100000001000000010000000100000001000000010000001C000000000000007F420000000000007F420000000000007F42000055000000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x4511",
+      "readable": "ENG_Patched/patch/STINIT2.bin",
+      "sha256": "ef2155d5987d53c0dffa8051906751fc37f0ff111b80c5fdb32d69c0bb2dd1dc",
+      "instructions": 1617,
+      "body_end": "0x2003",
+      "skipped_string_instructions": 181,
+      "effective_vfs": "logical_id=STINIT2.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\patch\\STINIT2.BIN\nlength=36352\nsha256=EF2155D5987D53C0DFFA8051906751FC37F0FF111B80C5FDB32D69C0BB2DD1DC\nheader=53595334343333200100000001000000010000000100000001000000010000001C00000000000000712300000000000071230000000000007123000055000000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x4512",
+      "readable": "ALF_ORIGINAL/DATA1/HAINIT.BIN",
+      "sha256": "b69f7c6166413cdb3d6b8475b14a9b98544d4e7bdea2d6d912d8243e44a6c822",
+      "instructions": 616,
+      "body_end": "0xc70",
+      "skipped_string_instructions": 0,
+      "effective_vfs": "logical_id=HAINIT.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x4FBAB711\nlength=12796\nsha256=B69F7C6166413CDB3D6B8475B14A9B98544D4E7BDEA2D6D912D8243E44A6C822\nheader=53595334343333200100000001000000010000000100000001000000010000001C00000000000000700C000000000000700C000000000000700C000051000000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x4513",
+      "readable": "ALF_ORIGINAL/DATA1/DIINIT.BIN",
+      "sha256": "66e5abd0e0b38648780a1166d86b49aad253ea8708c69735c045eb5396008b23",
+      "instructions": 710,
+      "body_end": "0xdda",
+      "skipped_string_instructions": 0,
+      "effective_vfs": "logical_id=DIINIT.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x4FBAE90D\nlength=14244\nsha256=66E5ABD0E0B38648780A1166D86B49AAD253EA8708C69735C045EB5396008B23\nheader=53595334343333200100000001000000010000000100000001000000010000001C00000000000000DA0D000000000000DA0D000000000000DA0D000055000000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x4514",
+      "readable": "ENG_Patched/patch/CDINIT2.bin",
+      "sha256": "655b9af26f8c911deb7309a35c91dad0f08acca68901a22b985b91d452777d77",
+      "instructions": 449,
+      "body_end": "0x8c1",
+      "skipped_string_instructions": 170,
+      "effective_vfs": "logical_id=CDINIT2.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\patch\\CDINIT2.BIN\nlength=15160\nsha256=655B9AF26F8C911DEB7309A35C91DAD0F08ACCA68901A22B985B91D452777D77\nheader=53595334343333200100000001000000010000000100000001000000010000001C00000000000000BF0E000000000000BF0E000000000000BF0E000055000000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x4515",
+      "readable": "ENG_Patched/CGINIT.BIN",
+      "sha256": "7c91a04a57c1757342f90be8ea8f780afabc7914f0d8447cd0d714f167cb0286",
+      "instructions": 5072,
+      "body_end": "0x630c",
+      "skipped_string_instructions": 0,
+      "effective_vfs": "logical_id=CGINIT.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\CGINIT.BIN\nlength=101484\nsha256=7C91A04A57C1757342F90BE8EA8F780AFABC7914F0D8447CD0D714F167CB0286\nheader=53595334343333200100000001000000010000000100000001000000010000001C000000000000000C630000000000000C630000000000000C63000055000000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x4516",
+      "readable": "ALF_ORIGINAL/DATA1/SPINIT.BIN",
+      "sha256": "042ff09aa6be95be08a93d3776db49da97b85bacd1a3f47123611c7c55091570",
+      "instructions": 93,
+      "body_end": "0x1cd",
+      "skipped_string_instructions": 0,
+      "effective_vfs": "logical_id=SPINIT.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x4FBCC6A5\nlength=1904\nsha256=042FF09AA6BE95BE08A93D3776DB49DA97B85BACD1A3F47123611C7C55091570\nheader=53595334343333200100000001000000010000000100000001000000010000001C00000000000000CD01000000000000CD01000000000000CD01000055000000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x4517",
+      "readable": "ENG_Patched/patch/CVINIT.bin",
+      "sha256": "4b82bab035f44755aaa85e14766b4fc8b2df2bf08cad3cbb565f24c2c8980431",
+      "instructions": 184,
+      "body_end": "0x394",
+      "skipped_string_instructions": 77,
+      "effective_vfs": "logical_id=CVINIT.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\patch\\CVINIT.BIN\nlength=4728\nsha256=4B82BAB035F44755AAA85E14766B4FC8B2DF2BF08CAD3CBB565F24C2C8980431\nheader=53595334343333200100000001000000010000000100000001000000010000001C000000000000008F040000000000008F040000000000008F04000055000000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x4518",
+      "readable": "ENG_Patched/patch/FAINIT.bin",
+      "sha256": "5527d17750ecedb7ace1da7426ccacd153921ff98dfcd74ccefb0d1a87961360",
+      "instructions": 1125,
+      "body_end": "0x15f5",
+      "skipped_string_instructions": 329,
+      "effective_vfs": "logical_id=FAINIT.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\patch\\FAINIT.BIN\nlength=27048\nsha256=5527D17750ECEDB7ACE1DA7426CCACD153921FF98DFCD74CCEFB0D1A87961360\nheader=53595334343333200100000001000000010000000100000001000000010000001C000000000000005B1A0000000000005B1A0000000000005B1A000055000000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x4519",
+      "readable": "ENG_Patched/patch/CIINIT.bin",
+      "sha256": "97e5e26f40babcd71ecff6c826acea88bf3d051746de9206531baf745f67c805",
+      "instructions": 279,
+      "body_end": "0x573",
+      "skipped_string_instructions": 136,
+      "effective_vfs": "logical_id=CIINIT.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\patch\\CIINIT.BIN\nlength=7420\nsha256=97E5E26F40BABCD71ECFF6C826ACEA88BF3D051746DE9206531BAF745F67C805\nheader=53595334343333200100000001000000010000000100000001000000010000001C00000000000000300700000000000030070000000000003007000092010000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x451a",
+      "readable": "ENG_Patched/patch/VIINIT.bin",
+      "sha256": "7b631364dec67655bc21ca40c2c6bda755d412ac35cf7c84ecc43d90f024cd0c",
+      "instructions": 579,
+      "body_end": "0xb4b",
+      "skipped_string_instructions": 155,
+      "effective_vfs": "logical_id=VIINIT.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\patch\\VIINIT.BIN\nlength=15136\nsha256=7B631364DEC67655BC21CA40C2C6BDA755D412AC35CF7C84ECC43D90F024CD0C\nheader=53595334343333200100000001000000010000000100000001000000010000001C00000000000000B90E000000000000B90E000000000000B90E000092010000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x451b",
+      "readable": "ALF_ORIGINAL/DATA1/EUINIT.BIN",
+      "sha256": "c7e4b3a49722de4f325e72baa68f0d6783cdcdb29c1a6e783912a8b21cebd3d6",
+      "instructions": 39,
+      "body_end": "0xbf",
+      "skipped_string_instructions": 0,
+      "effective_vfs": "logical_id=EUINIT.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x4FBDA0B1\nlength=824\nsha256=C7E4B3A49722DE4F325E72BAA68F0D6783CDCDB29C1A6E783912A8B21CEBD3D6\nheader=53595334343333200100000001000000010000000100000001000000010000001C00000000000000BF00000000000000BF00000000000000BF00000055000000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x451c",
+      "readable": "ALF_ORIGINAL/DATA1/BTANINIT2.BIN",
+      "sha256": "b85482d255d881ce96a5a76812245c73774cd853de66bdf2257098a749ada338",
+      "instructions": 1053,
+      "body_end": "0x148d",
+      "skipped_string_instructions": 0,
+      "effective_vfs": "logical_id=BTANINIT2.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x4FBDA3E9\nlength=21104\nsha256=B85482D255D881CE96A5A76812245C73774CD853DE66BDF2257098A749ADA338\nheader=53595334343333200100000001000000010000000100000001000000010000001C000000000000008D140000000000008D140000000000008D14000055000000\ndimensions=unsupported\n",
+      "direct_references": [],
+      "overlapping_writes": []
+    },
+    {
+      "id": "0x4542",
+      "readable": "ENG_Patched/patch/INIT2.bin",
+      "sha256": "a60b27687b52d51c06ecfb1371e3aea7393b45a21612bb3715992ef2970925f8",
+      "instructions": 154,
+      "body_end": "0x2d0",
+      "skipped_string_instructions": 51,
+      "effective_vfs": "logical_id=INIT2.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\patch\\INIT2.BIN\nlength=3984\nsha256=A60B27687B52D51C06ECFB1371E3AEA7393B45A21612BB3715992EF2970925F8\nheader=53595334343333200500000001000000010000000400000001000000010000001C00000000000000B203000023000000B203000000000000D503000003000000\ndimensions=unsupported\n",
+      "direct_references": [
+        {
+          "word": "0x7c",
+          "opcode": "0x55",
+          "operands": [
+            [
+              3,
+              4014720
+            ],
+            [
+              0,
+              17700
+            ]
+          ],
+          "labels": [
+            "calcarm_callback_bank"
+          ]
+        }
+      ],
+      "overlapping_writes": [
+        {
+          "id": "0x4542",
+          "readable": "ENG_Patched/patch/INIT2.bin",
+          "word": "0x7c",
+          "opcode": "0x55",
+          "operands": [
+            [
+              3,
+              4014720
+            ],
+            [
+              0,
+              17700
+            ]
+          ],
+          "destination": "0x3d4280",
+          "count": 1,
+          "kind": "scalar-write",
+          "labels": [
+            "calcarm_callback_bank"
+          ],
+          "values": [
+            17700
+          ]
+        }
+      ]
+    }
+  ],
+  "targets": {
+    "calcarm_callback_bank": [
+      4014720,
+      32
+    ]
+  },
+  "write_history": [
+    {
+      "id": "0x4542",
+      "readable": "ENG_Patched/patch/INIT2.bin",
+      "word": "0x7c",
+      "opcode": "0x55",
+      "operands": [
+        [
+          3,
+          4014720
+        ],
+        [
+          0,
+          17700
+        ]
+      ],
+      "destination": "0x3d4280",
+      "count": 1,
+      "kind": "scalar-write",
+      "labels": [
+        "calcarm_callback_bank"
+      ],
+      "values": [
+        17700
+      ]
+    }
+  ],
+  "index_sha256": "694881f0dfa47cd6fe91fe5924eda4e0a6d884fd712e460452d7fecdd11784f3",
+  "opcode_manifest_sha256": "a6cdf9406a566ca8e4182ad127fe5fb166bd457dd9989af67f82914823485ec4",
+  "script_sha256": "94ba02ea0dca8affb98585692de3e6b520881b3e3a494cd3bf3029670ec796b5"
+}
