@@ -366,6 +366,18 @@ public sealed partial class Sys4Vm
         _nativeRangeRenderPass=pass;
         _nativeConfiguredViewState=pass.ConfiguredViewState;
     }
+    private Sys4NativeTargetTransition? _nativeTargetTransition;
+    private int _nativeTargetTransitionByteOffset;
+    internal Sys4NativeTargetTransition? NativeTargetTransition=>_nativeTargetTransition;
+    internal void AttachNativeTargetTransition(Sys4NativeTargetTransition transition)
+    {
+        if(transition==null)throw new ArgumentNullException(nameof(transition));
+        if(_nativeRangeRenderPass==null||_nativeGraphicsWaitHost==null||_nativeInputHost is not ISys4NativeDeviceInputHost||
+            _nativeInputCallbacks==null||(NativeHostFlagsA5198&8)!=0)
+            throw new InvalidOperationException("Native0x25 owner requires attached range/graphics/physical input owners and an idle transition flag.");
+        if(_nativeTargetTransition!=null)throw new InvalidOperationException("Native transition owner already attached.");
+        _nativeTargetTransition=transition;
+    }
     private int _nativeGraphicsWaitByteOffset;
     internal void AttachNativeGraphicsWaitHost(ISys4NativeGraphicsWaitHost host)
     {
@@ -960,6 +972,7 @@ public sealed partial class Sys4Vm
         if(_nativeConfiguredViewState==null)FieldRenderState.UpdateAnimations(presentationClock);
         if(nativeTimingEnabled&&PollRecordedTimingWait() is {} pendingWait)return pendingWait;
         if(_nativeGraphicsWaitHost!=null&&PollNativeGraphicsWait() is {} graphicsWait)return graphicsWait;
+        if(_nativeTargetTransition!=null&&PollNativeTargetTransition() is {} transitionWait)return transitionWait;
         if (InteractiveMessageWaits && TransitionState.IsBlocking)
         {
             if (TransitionState.AdvanceTick())
@@ -1125,6 +1138,11 @@ public sealed partial class Sys4Vm
                 return Trace(_activeScript,frameExecuted,Sys4VmStopReason.Waiting,0x21C,
                     instruction.ByteOffset,"native-graphics-wait-requested");
             }
+            // 0041AE80 leaves flag8 set; 004198D0 routing (mask 0x045005D8) blocks the
+            // next instruction until the 00411A40 pump clears it.
+            if(_nativeTargetTransition!=null&&instruction.Opcode==0x25&&(NativeHostFlagsA5198&8)!=0)
+                return Trace(_activeScript,frameExecuted,Sys4VmStopReason.Waiting,0x25,
+                    instruction.ByteOffset,"native-transition-requested");
             if (instruction.Opcode == 0x72 && InteractiveMessageWaits &&
                 TextState.MessageAcknowledgementPending)
                 return Trace(_activeScript, frameExecuted, Sys4VmStopReason.Waiting, instruction.Opcode,
@@ -1166,6 +1184,73 @@ public sealed partial class Sys4Vm
         }
         return Trace(_activeScript!,0,Sys4VmStopReason.Waiting,0x21C,
             _nativeGraphicsWaitByteOffset,"native-graphics-wait-pending");
+    }
+
+    //00411A40 @00412445: flag8 pump. 0044C950 ticks, EffectSkipOnClick click
+    // forces 0x10000000 ticks, 0043B180 frame, then Sleep(0); no instruction.
+    private Sys4VmTrace? PollNativeTargetTransition()
+    {
+        if((NativeHostFlagsA5198&8)==0)return null;
+        // Earlier 00411A40 branches (message 0x100000, caret 0x40000000,
+        // direct movie 0x2000) are not modelled alongside an active transition.
+        if((NativeHostFlagsA5198&0x40100000u)!=0||NativeHostField635D8==0&&(NativeHostFlagsA5198&0x2000)!=0)
+            return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,0x25,_nativeTargetTransitionByteOffset,
+                "Native0x25 pump with preceding 00411A40 manager branch is not modelled.");
+        var transition=_nativeTargetTransition!;
+        var ticks=TimerState.PollNativeDeadline(transition.Timer);
+        if(_nativeGraphicsWaitHost!.ReadEffectSkipOnClick()!=0)
+        {
+            _nativeInputCallbacks!.AccumulatePendingMask(((ISys4NativeFlaggedInputHost)_nativeInputHost!).ReadConsumingActionMask());
+            if((_nativeInputCallbacks.PendingMask&0x10)!=0)
+            {_nativeInputCallbacks.RemovePendingMask(0x10);ticks=0x10000000;}
+        }
+        var completed=false;
+        if(ticks>=0)
+        {
+            try{completed=!transition.Advance(ticks);}
+            catch(NotSupportedException e)
+            {return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,0x25,_nativeTargetTransitionByteOffset,e.Message);}
+            if(completed)TransitionState.ClearNativeControlFlag(8);
+        }
+        TimerState.SleepNativeModalZero();
+        return completed
+            ?Trace(_activeScript!,0,Sys4VmStopReason.StepLimit,0x25,_nativeTargetTransitionByteOffset,"native-transition-completed")
+            :Trace(_activeScript!,0,Sys4VmStopReason.Waiting,0x25,_nativeTargetTransitionByteOffset,"native-transition-pending");
+    }
+    // 0041AE80: progress7; skip bit draws 0043A3D0(destination,0); otherwise
+    // set flag8, start 0044C8C0, 0043A780 case4, then the 004050F0 input flush.
+    // 004198D0 evaluation order is duration (x3), destination, source.
+    private bool TryNativeTargetTransition(Sys4Instruction instruction,out string? error)
+    {
+        error=null;
+        var transition=_nativeTargetTransition;
+        if(transition==null)
+        {error="Native 0x25 transition (0041AE80/0043A780) requires the attached canonical transition owner.";return false;}
+        if(instruction.ArgumentCount!=3)
+        {error=$"native 0x25 expects 3 arguments, got {instruction.ArgumentCount}";return false;}
+        EntryControlState.SetProgress(7);
+        try
+        {
+            if((NativeHostFlagsA5198&0x08000000u)!=0)
+            {
+                var skippedDestination=Read(instruction.Argument(1),out error);
+                if(error!=null)return false;
+                transition.DrawSkipped(skippedDestination);
+                return true;
+            }
+            TransitionState.SetNativeControlFlag(8);
+            var duration=Read(instruction.Argument(2),out error);
+            if(error!=null)return false;
+            var destination=Read(instruction.Argument(1),out error);
+            if(error!=null)return false;
+            var source=Read(instruction.Argument(0),out error);
+            if(error!=null)return false;
+            _nativeTargetTransitionByteOffset=instruction.ByteOffset;
+            transition.Start(source,destination,duration,TimerState.ObserveNativeDeadlineOrigin());
+        }
+        catch(NotSupportedException e){error=e.Message;return false;}
+        FlushNativeInput();
+        return true;
     }
 
     private Sys4VmTrace? BeginRecordedTimingPass()
@@ -1368,6 +1453,10 @@ public sealed partial class Sys4Vm
             ModuleHandleFlushCount++;
             return true;
         }
+        // Native 0x25 (dispatch slot 9F794 -> 0041AE80 -> transition core 0043A780 case4):
+        // canonical presentation uses the recovered transition owner, never the legacy path.
+        if (instruction.Opcode == 0x25 && _nativeRangeRenderPass != null)
+            return TryNativeTargetTransition(instruction, out error);
         if (instruction.Opcode is 0x21 or 0x22 or 0x24 or 0x25 or 0x28)
             return TryTransitionInstruction(instruction, out error);
         if (instruction.Opcode is 0x21C or 0x238 or 0x24E)
@@ -3792,8 +3881,12 @@ public sealed partial class Sys4Vm
             return false;
         }
 
+        // 00429A70 writes progress3 (0x108); 00429AC0/0041F570 write progress5 (0x109/0x10A) before input access.
         if (instruction.Opcode == 0x108)
+        {
+            EntryControlState.SetProgress(3);
             return TryWrite(instruction.Argument(0), InputState.ReadButtonMask(), ref error);
+        }
         if (instruction.Opcode == 0x10D)
         {
             EntryControlState.SetProgress(3);
@@ -3802,12 +3895,14 @@ public sealed partial class Sys4Vm
 
         if (instruction.Opcode == 0x109)
         {
+            EntryControlState.SetProgress(5);
             InputState.ReadPosition(out var x, out var y);
             if (!TryWrite(instruction.Argument(0), x, ref error))
                 return false;
             return TryWrite(instruction.Argument(1), y, ref error);
         }
 
+        EntryControlState.SetProgress(5);
         var setX = Read(instruction.Argument(0), out error);
         if (error != null)
             return false;

@@ -53,6 +53,7 @@ internal sealed class Sys4NativeRangeRenderPass
     private readonly Func<int> physicalBegin,physicalEnd;
     internal Sys4NativeConfiguredViewState? ConfiguredViewState=>(host as ISys4NativeConfiguredViewOwner)?.ConfiguredViewState;
     internal bool IsOwnedBy(Sys4RenderState render,Sys4NativeGraphicsWaitState owner)=>ReferenceEquals(records,render)&&ReferenceEquals(manager,owner);
+    internal bool SharesDeviceOwners(Sys4NativeDeviceSceneState scene,ISys4NativeRangeRenderHost physical)=>ReferenceEquals(device,scene)&&ReferenceEquals(host,physical);
     private Sys4LayerRecord[]? preparedRecords;
     private int preparedRegistryRevision;
     internal void PrepareRecordTraversal()

@@ -121,7 +121,7 @@ internal sealed class NativeJoinedRawBinding
   if(includeView)Check(ViewDigest(state)==ViewSha256,"all configured-view words and range equal separate full VM dispatch");
   Check(Convert.ToHexString(SHA256.HashData(stream.ToArray()))==expected&&host.Begins==0&&host.Visits==0&&separate.RandomState==rng,"complete cold words equal separate full VM dispatch with no aging/RNG/draw");
  }
- internal static void TestAdvStartup(string root,string output,bool resetBlocks=false,bool prepareStartupImages=false,bool prepareStartupFont=false,bool prepareDeviceBindings=false,bool prepareBackground=false,bool prepareScriptSlots=false,bool prepareSharedCanvas=false,bool followInit2=false,bool prepareCatalog=false,bool prepareInitialRootRun=false,bool prepareOpening=false,bool renderOpening=false,bool resumeOpening=false,bool playOpening=false,bool followOp=false,bool followTitle=false)
+ internal static void TestAdvStartup(string root,string output,bool resetBlocks=false,bool prepareStartupImages=false,bool prepareStartupFont=false,bool prepareDeviceBindings=false,bool prepareBackground=false,bool prepareScriptSlots=false,bool prepareSharedCanvas=false,bool followInit2=false,bool prepareCatalog=false,bool prepareInitialRootRun=false,bool prepareOpening=false,bool renderOpening=false,bool resumeOpening=false,bool playOpening=false,bool followOp=false,bool followTitle=false,Func<LegacyGameVfs,byte[],NativeStartupSound>? bootSound=null,bool prepareTitleImages=false)
  {
   Directory.CreateDirectory(output);var checks=0;void Check(bool ok,string why){checks++;if(!ok)throw new InvalidOperationException("Native ADV startup: "+why);}
   var vfs=new LegacyGameVfs(Path.Combine(root,"Ported Game/Original Game"),Path.Combine(root,"Ported Game/Mods"),Path.Combine(root,"Ported Game/Remaster"));var script=Sys4ScriptParser.Parse(vfs.ReadAllBytes("SYSTEM4.BIN"));
@@ -144,6 +144,8 @@ internal sealed class NativeJoinedRawBinding
   }
   var definitions=script.Instructions.Where(i=>i.Opcode==0x70).ToArray();Check(definitions.Length==9,"all native SYSTEM4 layout definitions");
   var settings=vfs.ReadAllBytes("SYS4INI.BIN");var mode=Sys4IndexReader.ReadStartupInteger(settings,"DrawMode");Check(mode==1,"actual compiled DrawMode1 startup profile");
+  // Native 00415A20 binds Sound before the root script starts.
+  using var startupSound=bootSound?.Invoke(vfs,settings);if(startupSound!=null)Check(followTitle&&startupSound.BootResult==1&&startupSound.Config.NoSetMusic==3&&startupSound.Config.Music==Sys4NativeStartupSoundConfig.PcmMusicSelector&&startupSound.Protocol.Control408Present,"canonical first-run Sound boot selects authored PCM music backend");
   var vm=new Sys4Vm();vm.EnableNativeInputBankShadow();vm.StartRootScript(script,"SYSTEM4.BIN");
   if(prepareInitialRootRun){Check(prepareCatalog,"initial root query requires native boot catalog prefix");vm.InitializeNativeInitialRootRun();}
   var manager=new Sys4NativeGraphicsWaitState(vm.TransitionState);var registry=new Sys4NativeRecordRegistry(manager);var sources=registry.Surfaces;sources.InitializeFreshNativeOwnership();
@@ -153,7 +155,7 @@ internal sealed class NativeJoinedRawBinding
   var range=new Sys4NativeRangeRenderPass(vm.RenderState,registry,new Sys4NativeDeviceSceneState(0,0,0),manager,rangeHost);var queue=new Sys4NativeSurfaceTransitionQueue(manager);var wait=new Sys4PreparedGraphicsWaitHost(vm,manager,range,()=>0);
   // Explicit simulated native startup clock, never compatibility timestamps.
   if(resumeOpening)vm.TimerState.AdvanceHostTime(1000);
-  var ownedClock=1000u;var lastModalSleepTicks=0L;var (startupJournal,journal)=WorkspaceHostClockJournal.Record(0,vm.TimerState.VirtualTimeMilliseconds,()=>ownedClock,duration=>{if(!playOpening||duration!=0)throw new InvalidOperationException("Unexpected startup fixture sleep");var sleepBegan=Stopwatch.GetTimestamp();Thread.Sleep(0);lastModalSleepTicks=Stopwatch.GetTimestamp()-sleepBegan;});
+  var ownedClock=1000u;var lastModalSleepTicks=0L;var titleShortSleeps=false;var titleShortSleepCount=0;var titleSleepTicks=0L;var (startupJournal,journal)=WorkspaceHostClockJournal.Record(0,vm.TimerState.VirtualTimeMilliseconds,()=>ownedClock,duration=>{if(titleShortSleeps&&duration is >0 and <10){titleShortSleepCount++;var sleptAt=Stopwatch.GetTimestamp();Thread.Sleep((int)duration);titleSleepTicks+=Stopwatch.GetTimestamp()-sleptAt;return;}if(!playOpening||duration!=0)throw new InvalidOperationException("Unexpected startup fixture sleep");var sleepBegan=Stopwatch.GetTimestamp();Thread.Sleep(0);lastModalSleepTicks=Stopwatch.GetTimestamp()-sleepBegan;});
   Sys4NativeDeviceInput? deviceBindings=prepareDeviceBindings?new Sys4NativeDeviceInput(false,false):null;
   if(!resumeOpening)vm.AttachRecordedNativePresentation(journal.Bind(()=>0),(ISys4NativeFlaggedInputHost)journal.BindInput(()=>0,deviceBindings is null?new Input():deviceBindings),journal.BindBgm(()=>0,new Bgm()),()=>true,wait,queue,_=>{},range);
   Sys4NativeDeviceParameters? openingParameters=null;
@@ -175,12 +177,14 @@ internal sealed class NativeJoinedRawBinding
   var writer=new Sys4PreparedNativeSurfaceWriter(sources,host,raster);sources.PrepareWriter(writer);
   if(renderOpening){openingTargets=new Sys4PreparedNativeRenderTargets(sources,host,raster);openingTargets.BindBackbufferForSetup(1,initialTarget);}
   var creator=new Sys4PreparedNativeSurfaceCreation(sources,host,raster,writer,openingTargets);sources.PrepareCreator(creator);
-  Sys4NativeRangeRenderPass? openingRange=null;
+  Sys4NativeRangeRenderPass? openingRange=null;Sys4NativeTargetTransition? openingTransition=null;var transitionReports=new List<string>();
   var captureOpeningFrames=true;
   var openingPresentedPixels=renderOpening?new byte[initialTarget.Width*initialTarget.Height*4]:Array.Empty<byte>();
+  Sys4NativeDeviceProfile? openingProfile=null;var gameStartTargetKeys=new List<ulong>();
   if(renderOpening){
    Check(prepareOpening&&initialTarget.Width==1024&&initialTarget.Height==576,"opening manager explicit owned1024x576 device profile");
    var profile=raster.CaptureNativeDeviceProfileForSetup(raster.CaptureDeviceDisplayFormatForSetup());
+   openingProfile=profile;
    Check(profile.OpaqueCapability464&&initialTarget.BackbufferFormat==22,"independent opening pixel oracle requires same native X8 target format");
    raster.PrepareCreatedRenderTargetSource32(70002,1024,576,2,profile.OpaqueCapability464);
    var plan=new Sys4NativeTargetBootstrap(profile,0,1024,576,initialTarget.Width,initialTarget.Height,0);
@@ -195,11 +199,14 @@ internal sealed class NativeJoinedRawBinding
    var worker=new Sys4NativeType0QueueWorker(vm.RenderState,registry,queue,device,manager,targetHost);
    var preparedRangeHost=new Sys4PreparedRangeRenderHost(targetHost,worker,queue,initialization,manager,1,0,0,registry,host,()=>throw new InvalidOperationException("Unprepared opening overlay"),()=>throw new InvalidOperationException("Unprepared window38 publication"),()=>{if(captureOpeningFrames)raster.Read(1,openingPresentedPixels);if(raster.PresentDeviceBackbuffer()<0)throw new InvalidOperationException("Owned opening Present failed");},view);
    openingRange=new Sys4NativeRangeRenderPass(vm.RenderState,registry,device,manager,preparedRangeHost);
+   openingTransition=new Sys4NativeTargetTransition(new Sys4PreparedTargetTransitionHost(openingRange,preparedRangeHost,device,host,1,transitionReports.Add),1024,576);
   }
   if(resumeOpening){
    Check(renderOpening&&openingRange!=null,"authored wait resume requires actual canonical physical range owner");
    wait=new Sys4PreparedGraphicsWaitHost(vm,manager,openingRange!,()=>0);
-   vm.AttachRecordedNativePresentation(journal.Bind(()=>0),(ISys4NativeFlaggedInputHost)journal.BindInput(()=>0,deviceBindings!),journal.BindBgm(()=>0,new Bgm()),()=>true,wait,queue,_=>throw new InvalidOperationException("Unprepared authored transition target"),openingRange!);
+   vm.AttachRecordedNativePresentation(journal.Bind(()=>0),(ISys4NativeFlaggedInputHost)journal.BindInput(()=>0,deviceBindings!),journal.BindBgm(()=>0,startupSound?.Music??new Bgm()),()=>true,wait,queue,_=>throw new InvalidOperationException("Unprepared authored transition target"),openingRange!);
+   vm.AttachNativeTargetTransition(openingTransition!);
+   if(startupSound!=null){vm.AudioState.AttachNativeSe(startupSound.Se);vm.AudioState.AttachNativeSoundPlaying(journal.BindSoundPlaying(()=>0,startupSound.Protocol));}
   }
   var key=80000ul;foreach(var i in definitions){var a=i.Arguments.Select(x=>unchecked((int)x.RawValue)).ToArray();Check(i.Arguments.All(x=>x.Type==0),"literal effective layout operands");creator.PrepareOccurrence32(a[0]+20,a[1],a[2],0,key++,true);}
   if(prepareSharedCanvas){
@@ -240,6 +247,23 @@ internal sealed class NativeJoinedRawBinding
     Check(imageInstruction.ArgumentCount==3&&imageInstruction.Argument(0).Type==0&&imageInstruction.Argument(1).Type==0&&imageInstruction.Argument(2).Type==9&&imageInstruction.Argument(2).RawValue==0,"actual LOGO ordinary image recipe");
     var imageResource=unchecked((int)imageInstruction.Argument(0).RawValue);var image=preparation.Prepare(imageResource,packedKey,false,key++);
     imageFacts.Add(new{resource=imageResource,slot=imageInstruction.Argument(1).RawValue,packedKey,image.Width,image.Height,image.SourceSha256,pixelSha256=Convert.ToHexString(SHA256.HashData(image.Pixels))});
+    if(prepareTitleImages){
+     Check(followTitle&&bootSound!=null,"TITLE images require native startup Sound continuation");
+     // TITLE label_819 authors local42=0-1 before each ordinary image load: same packed key as startup.
+     foreach(var item in titleScript!.Instructions.Where(i=>i.Opcode==0x1f9)){
+      var keyRecipe=titleScript.Instructions.Last(i=>i.ByteOffset<item.ByteOffset);
+      Check(keyRecipe.Opcode==0x51&&keyRecipe.Arguments.Select(a=>a.Type).SequenceEqual(new uint[]{9,0,0})&&keyRecipe.Arguments.Select(a=>a.RawValue).SequenceEqual(new uint[]{0x42,0,1}),"TITLE authors local42=-1 immediately before image load");
+      Check(item.ArgumentCount==3&&item.Argument(0).Type==0&&item.Argument(1).Type==0&&item.Argument(2).Type==9&&item.Argument(2).RawValue==0x42,"authored TITLE literal ordinary image recipe with local42 key");
+      var titleImage=unchecked((int)item.Argument(0).RawValue);var titlePrepared=preparation.Prepare(titleImage,packedKey,false,key++);
+      imageFacts.Add(new{resource=titleImage,slot=item.Argument(1).RawValue,packedKey,titlePrepared.Width,titlePrepared.Height,titlePrepared.SourceSha256,pixelSha256=Convert.ToHexString(SHA256.HashData(titlePrepared.Pixels))});
+     }
+     // TITLE item0 -> GAMESTART.BIN(17738) prologue:authored kind2 targets1/2 (1024x576) under captured device464 and image17651 slot43 with local408=-1 key.
+     var gameStart=Sys4ScriptParser.Parse(vfs.ResolveNumeric(17738).ReadAllBytes());
+     foreach(var offset in new[]{0x96C,0xA30}){var c=gameStart.Instructions.Single(i=>i.ByteOffset==offset);Check(c.Opcode==0x1f8&&c.Arguments.All(a=>a.Type==0)&&c.Arguments.Skip(1).Select(a=>a.RawValue).SequenceEqual(new uint[]{1024,576,2}),"GAMESTART authored kind2 target recipe");var targetKey=key++;gameStartTargetKeys.Add(targetKey);creator.PrepareOccurrence32((int)c.Argument(0).RawValue,1024,576,2,targetKey,openingProfile!.Value.OpaqueCapability464);var targetToken=raster.PreparedTarget(targetKey);raster.SelectNativeTarget(targetKey,targetToken);sprite.PrepareSelectedDestinationForSetup(targetKey,targetToken);}openingTargets!.SelectCurrent(-1);
+     var gsImage=gameStart.Instructions.Single(i=>i.ByteOffset==0x4C10);var gsKey=gameStart.Instructions.Last(i=>i.ByteOffset<gsImage.ByteOffset);
+     Check(gsImage.Opcode==0x1f9&&gsImage.Argument(0).RawValue==17651&&gsImage.Argument(1).RawValue==43&&gsImage.Argument(2).Type==9&&gsImage.Argument(2).RawValue==0x408&&gsKey.Opcode==0x51&&gsKey.Arguments.Select(a=>a.RawValue).SequenceEqual(new uint[]{0x408,0,1}),"GAMESTART authors local408=-1 before image17651");
+     var gsPrepared=preparation.Prepare(17651,packedKey,false,key++);imageFacts.Add(new{resource=17651,slot=43u,packedKey,gsPrepared.Width,gsPrepared.Height,gsPrepared.SourceSha256,pixelSha256=Convert.ToHexString(SHA256.HashData(gsPrepared.Pixels))});
+    }
    }
   }
   var owner=new Sys4NativeAdvLayouts(sources,mode!.Value,1f,1f);vm.AttachNativeAdvLayouts(owner);
@@ -284,6 +308,8 @@ internal sealed class NativeJoinedRawBinding
     if(prepareOpening)vm.ExternalScriptResolver(17731);
     if(followOp)vm.ExternalScriptResolver(opScriptResource);
     if(followTitle){vm.ExternalScriptResolver(initResource);vm.ExternalScriptResolver(titleResource);}
+    // TITLE item0 call-script17738 (GAMESTART.BIN):cold immutable preparation of its literal call closure;dynamic targets stay unprepared.
+    if(prepareTitleImages){pending.Enqueue(17738);while(pending.Count!=0){var scriptResource=pending.Dequeue();if(!seen.Add(scriptResource))continue;foreach(var call in vm.ExternalScriptResolver(scriptResource).Script.Instructions.Where(i=>i.Opcode==3&&i.ArgumentCount==1&&i.Argument(0).Type==0))pending.Enqueue(unchecked((int)call.Argument(0).RawValue));}}
     vm.ExternalScriptResolver=id=>startupScripts.TryGetValue(id,out var cached)?cached:throw new NotSupportedException("INIT2 reached an unprepared external script resource "+id);
    }
    var font=Sys4IndexReader.ReadStartupValue(settings,"Font")!;Check(font!=null&&font.AsSpan().SequenceEqual(Sys4TextEncoding.ShiftJis.GetBytes("ＭＳ 明朝")),"effective compiled Font override; no copied preferences");
@@ -535,6 +561,152 @@ internal sealed class NativeJoinedRawBinding
               }
               Check(titleWords==36&&GlobalDigest(vm.CaptureGlobalDataSnapshot())==GlobalDigest(afterInit)&&vm.AudioState.PlayCount==0&&vm.RandomState==rng&&raster.SourcePreparationCount==beforeDrawUploads,"TITLE arrays change only authored locals, not global/audio/RNG/GPU preparation");
               File.WriteAllText(Path.Combine(output,"native-title362-prefix.json"),JsonSerializer.Serialize(new{status="PASS_SCOPED_AUTHORED_INIT_TITLE_ARRAYS",initResource,titleResource,initInstructions=5,titleInstructions=8,titleWords,frontierOpcode=0xb4,frontierOffset=220,globalSha256=GlobalDigest(afterInit),rngUnchanged=vm.RandomState==rng,activeUploadDelta=raster.SourcePreparationCount-beforeDrawUploads,scope="Same canonical startup VM executes effective root INIT and TITLE numeric prefix after real LOGO/OP. Independent explicit global literal patch and raw DWORD array oracle. Synthetic clock/window and muted media remain scoped; audio/BGM/native title presentation/cache/full boot/persistence/factory/native gameplay acceptance open."}));
+              if(startupSound!=null){
+               var seEntry=vfs.ResolveNumeric(0x3443).LogicalId;var playsBefore=vm.AudioState.PlayCount;
+               var seLoad=vm.StepFrame(1);
+               Check(seLoad.StopReason==Sys4VmStopReason.StepLimit&&seLoad.ResumeByteOffset==240&&startupSound.Se.ReadIdentity(1)==0x3443&&startupSound.Protocol.ReadKnownChannel(1)!=null&&startupSound.Protocol.Query(1)==0&&vm.AudioState.PlayCount==playsBefore+1,"authored TITLE B4 loads SE0x3443 on channel1 through native SE without start");
+               var bgm=vm.StepFrame(3);
+               Check(bgm.StopReason==Sys4VmStopReason.StepLimit&&bgm.ResumeByteOffset==292&&startupSound.Pcm.LastStartResult==1&&startupSound.Pcm.IsPlaying()&&startupSound.Protocol.Query(11)==1&&vm.AudioState.BgmSoundId==36,"authored TITLE B9(36) force-plays selected PCM backend on channel11");
+               var device11=startupSound.Bank.ReadDevice(11)??throw new InvalidOperationException("channel11 device");
+               Check(device11.DiagnosticVolume(out var muted11)==0&&muted11==-10000,"diagnostic mute holds physical channel11");
+               // Research frontier: single steps until the first fail-closed owner.
+               var path=new List<int>();Sys4VmTrace frontier=bgm;string? frontierRejection=null;
+               for(var n=0;n<100000&&frontierRejection==null;n++){
+                try{frontier=vm.StepFrame(1);}catch(NotSupportedException e){frontierRejection=e.Message;break;}
+                if(frontier.StopReason!=Sys4VmStopReason.StepLimit||frontier.FrameExecutedInstructionCount!=1)break;
+                path.Add(frontier.ResumeByteOffset);
+               }
+               if(prepareTitleImages){
+                // Authored label_819 images, label_836 draws and label_8F1 fades execute to the 0x21C graphics wait.
+                var titleImage17747=imageFacts.Select(f=>JsonSerializer.SerializeToElement(f)).Single(f=>f.GetProperty("resource").GetInt32()==17747).GetProperty("pixelSha256").GetString();
+                Check(frontierRejection==null&&frontier.StopReason==Sys4VmStopReason.Waiting&&frontier.StopOpcode==0x21c&&frontier.StopByteOffset==9936&&frontier.ResumeByteOffset==9940&&frontier.ActiveScriptId==titleResource&&path.Count==39&&path[0]==8352&&path[4]==8464&&path[5]==304&&path[18]==9212&&path[19]==316&&path[38]==9936,"prepared TITLE images/draws/fades reach authored 0x21C graphics wait through exact label_819/836/8F1 path");
+                Check((vm.NativeHostFlagsA5198&0x400)!=0&&manager.PendingB57C==1,"0x21C owns pending authored fades");
+                // Explicit synthetic owned manager clock at authored fade boundaries (record1 0..500; records10..25 500+300).
+                var titleSamples=new List<object>();var fadeWait=frontier;var titleBase=ownedClock;var pixelsAt=new Dictionary<uint,string>();captureOpeningFrames=true;
+                foreach(var elapsed in new uint[]{0,1,250,499,500,501,650,799,800}){
+                 ownedClock=titleBase+elapsed;var drawClock=vm.TimerState.ObserveNativeManager();
+                 manager.CaptureManagerClock(drawClock);Check(openingRange!.ExecuteFrame(drawClock),"same canonical manager executes TITLE fade frame");openingTargets!.SelectCurrent(-1);
+                 fadeWait=vm.StepFrame(1);var done=elapsed>=800;
+                 Check(fadeWait.FrameExecutedInstructionCount==0&&fadeWait.StopOpcode==0x21c&&fadeWait.StopByteOffset==9936&&fadeWait.StopReason==(done?Sys4VmStopReason.StepLimit:Sys4VmStopReason.Waiting)&&manager.PendingB57C==(done?0:1)&&((vm.NativeHostFlagsA5198&0x400)!=0)==!done,"TITLE wait polls without instructions and retires exactly at authored800ms");
+                 pixelsAt[elapsed]=Convert.ToHexString(SHA256.HashData(openingPresentedPixels));
+                 titleSamples.Add(new{elapsed,drawClock,pending=manager.PendingB57C,pixelSha256=pixelsAt[elapsed]});
+                }
+                Check(pixelsAt[500]==titleImage17747&&pixelsAt[501]==pixelsAt[500]&&pixelsAt[0]==pixelsAt[1]&&pixelsAt[250]!=pixelsAt[0]&&pixelsAt[650]!=pixelsAt[500]&&pixelsAt[800]!=pixelsAt[799],"presented TITLE at500ms equals independent prepared image17747 pixels;fades progress at authored intermediate clocks");
+                // Continue authored label_44: B4 SE ch2, callbacks, input poll, to idle sleep.
+                path.Clear();frontier=fadeWait;
+                for(var n=0;n<1000;n++){frontier=vm.StepFrame(1);Check(frontier.StopReason==Sys4VmStopReason.StepLimit&&frontier.FrameExecutedInstructionCount==1,"post-wait TITLE single steps");path.Add(frontier.ResumeByteOffset);if(frontier.ResumeByteOffset==1052)break;}
+                Check(path.Count==34&&path[0]==328&&path[33]==1052&&titleScript.Instructions.Single(i=>i.ByteOffset==1052).Opcode==0xc8&&startupSound.Se.ReadIdentity(2)==0x3443&&startupSound.Protocol.ReadKnownChannel(2)!=null,"label_44 loads SE0x3443 ch2, registers callbacks and reaches authored idle sleep(1)");
+                // Idle TITLE: real native short sleeps (production worker semantics) and explicit synthetic16ms manager frames.
+                var idle=new List<object>();titleShortSleeps=true;var dispatchBefore=vm.TimerState.CallbackDispatchCount;string? idleHash=null;var callbackPasses=new List<int>();var titleMax=0.0;var titleSleepMax=0.0;
+                for(var pass=0;pass<24;pass++){
+                 var began=Stopwatch.GetTimestamp();var sleptBefore=titleSleepTicks;var dispatched=vm.TimerState.CallbackDispatchCount;var step=vm.StepFrame(250000);var callback=vm.TimerState.CallbackDispatchCount-dispatched;
+                 ownedClock+=16;var drawClock=vm.TimerState.ObserveNativeManager();manager.CaptureManagerClock(drawClock);Check(openingRange!.ExecuteFrame(drawClock),"TITLE idle manager frame");openingTargets!.SelectCurrent(-1);
+                 // Budget is port processing; the authored sleep(1) is a native wait (Windows timer granularity) timed separately.
+                 var slept=(titleSleepTicks-sleptBefore)*1000.0/Stopwatch.Frequency;var ms=(Stopwatch.GetTimestamp()-began)*1000.0/Stopwatch.Frequency-slept;titleMax=Math.Max(titleMax,ms);titleSleepMax=Math.Max(titleSleepMax,slept);
+                 Check(step.StopReason==Sys4VmStopReason.StepLimit&&step.StopOpcode==0xc8&&step.StopByteOffset==1052&&step.ResumeByteOffset==1064&&step.StopLabel=="native-short-sleep-completed"&&titleShortSleepCount==pass+1,"every idle pass ends at authored sleep(1) after one real native short sleep");
+                 Check(callback is 0 or 1&&(pass==0?step.FrameExecutedInstructionCount==1:callback==0?step.FrameExecutedInstructionCount==14:step.FrameExecutedInstructionCount>14),"idle poll is exactly the authored14-instruction loop unless the 50ms callback dispatches");
+                 if(callback==1)callbackPasses.Add(pass);
+                 var hash=Convert.ToHexString(SHA256.HashData(openingPresentedPixels));
+                 if(callbackPasses.Count==0)Check(hash==pixelsAt[800],"idle frames before first callback keep final fade pixels");
+                 else if(callback==0)Check(hash==idleHash,"idle frames between callbacks are stable");
+                 idleHash=hash;
+                 idle.Add(new{pass,step.FrameExecutedInstructionCount,callback,drawClock,pixelSha256=hash});
+                }
+                captureOpeningFrames=false;titleShortSleeps=false;
+                Check(callbackPasses.Count>=4&&callbackPasses.Zip(callbackPasses.Skip(1),(x,y)=>y-x).All(d=>d==4),"50ms authored callback dispatches every fourth synthetic16ms pass");
+                Check(startupSound.Diagnostics.Count==0,"TITLE idle no Sound diagnostics");Check(startupSound.Attenuations.Select(x=>(x.Channel,x.Attenuation)).SequenceEqual(new[]{(1,0),(11,0),(2,0)}),"base attenuation requests only");Check(startupSound.Protocol.Query(11)==1,"BGM channel11 keeps playing");Check(vm.RandomState==rng,"RNG unchanged");Check(titleMax<=16.67,"TITLE idle processing meets frame budget");
+                File.WriteAllText(Path.Combine(output,"native-title364-menu.json"),JsonSerializer.Serialize(new{status="PASS_SCOPED_TITLE_MENU_IDLE",waitOffset=9936,fadeSamples=titleSamples,image17747PixelSha256=titleImage17747,postWaitSteps=path.Count,idleOffset=1052,idle,callbackPasses,shortSleeps=titleShortSleepCount,callbacks=vm.TimerState.CallbackDispatchCount-dispatchBefore,attenuations=startupSound.Attenuations.Select(x=>new[]{x.Channel,x.Attenuation}).ToArray(),diagnostics=startupSound.Diagnostics.ToArray(),images=imageFacts.Count,rngUnchanged=vm.RandomState==rng}));
+                File.WriteAllText(Path.Combine(output,"native-title364-frame-budget.json"),JsonSerializer.Serialize(new{status=titleMax<=16.67?"PASS":"FAIL",frameMaxMs=titleMax,sleepMaxMs=titleSleepMax,passes=24,measure="port processing per idle pass excluding the authored real sleep(1)"}));
+                // Authored New Game selection through the in-player device snapshot (never global input).
+                // Point: centre of item0 from the authored hit arrays (local24 insets,local0C rects,local00/06 offsets) under the 0x12E geometry.
+                int L(uint i)=>vm.TryGetLocalInteger(i,out var v)?v:throw new InvalidOperationException("TITLE local"+i.ToString("X")+" unset");
+                var titleLocals=Enumerable.Range(0,0x48).Where(i=>vm.TryGetLocalInteger((uint)i,out _)).ToDictionary(i=>i.ToString("X2"),i=>L((uint)i));File.WriteAllText(Path.Combine(output,"native-title499-locals.json"),JsonSerializer.Serialize(titleLocals));
+                // Authored TITLE never writes the 0x12E inset block local24..27;the VM reads unset locals as zero (ValueOrZero).
+                Check(Enumerable.Range(0x24,4).All(i=>!vm.TryGetLocalInteger((uint)i,out _)),"authored inset block local24..27 is unwritten");
+                var hitArrays=Enumerable.Range(0,0x28).Select(i=>i>=0x24?0:L((uint)i)).ToArray();
+                int selectX=hitArrays[0]+((hitArrays[0x0C]-hitArrays[0x25])+(hitArrays[0x0D]-hitArrays[0x24]))/2,selectY=hitArrays[6]+((hitArrays[0x0E]-hitArrays[0x27])+(hitArrays[0x0F]-hitArrays[0x26]))/2;
+                bool Inside(int i)=>selectX-hitArrays[i]>=hitArrays[0x0C+4*i]-hitArrays[0x25]&&selectX-hitArrays[i]<=hitArrays[0x0D+4*i]-hitArrays[0x24]&&selectY-hitArrays[6+i]>=hitArrays[0x0E+4*i]-hitArrays[0x27]&&selectY-hitArrays[6+i]<=hitArrays[0x0F+4*i]-hitArrays[0x26];
+                Check(Inside(0)&&!Enumerable.Range(1,5).Any(Inside),"selection point lies only inside authored item0 (never protected item2)");
+                var selection=new List<object>();titleShortSleeps=true;captureOpeningFrames=true;
+                Sys4VmTrace SelectPass(string phase){
+                 var dispatched=vm.TimerState.CallbackDispatchCount;var step=vm.StepFrame(250000);var callback=vm.TimerState.CallbackDispatchCount-dispatched;
+                 selection.Add(new{phase,step.FrameExecutedInstructionCount,callback,stop=step.StopReason.ToString(),step.StopOpcode,step.StopByteOffset,step.ResumeByteOffset,step.StopLabel,step.ActiveScriptName,step.ExternalScriptDepth,local31=L(0x31),local33=L(0x33),local35=L(0x35),local36=L(0x36),progress=vm.EntryControlState.Progress});
+                 ownedClock+=16;var drawClock=vm.TimerState.ObserveNativeManager();manager.CaptureManagerClock(drawClock);Check(openingRange!.ExecuteFrame(drawClock),"TITLE selection manager frame");openingTargets!.SelectCurrent(-1);
+                 return step;}
+                Sys4VmTrace UntilCallback(string phase){for(var n=0;n<8;n++){var d=vm.TimerState.CallbackDispatchCount;var s=SelectPass(phase);if(vm.TimerState.CallbackDispatchCount!=d)return s;}throw new InvalidOperationException("TITLE callback not dispatched:"+phase);}
+                vm.InputState.ApplyHostSnapshot(new Sys4InputSnapshot(true,false,false,false,selectX,selectY));
+                UntilCallback("hover");
+                Check(L(0x31)==0&&L(0x32)==0&&L(0x33)==0&&L(0x35)==0&&L(0x39)==selectX&&L(0x3A)==selectY,"hover callback hit-tests authored item0");
+                vm.InputState.ApplyHostSnapshot(new Sys4InputSnapshot(true,true,false,false,selectX,selectY));
+                UntilCallback("press");
+                Check((L(0x35)&1)==1&&L(0x31)==0,"press callback latches local35 bit0");
+                vm.InputState.ApplyHostSnapshot(new Sys4InputSnapshot(true,false,false,false,selectX,selectY));
+                var releaseAttenuations=startupSound.Attenuations.Count;var releaseTrace=new List<int[]>();Action<Sys4VmInstructionEvent> traceRelease=e=>releaseTrace.Add(new[]{(int)e.Instruction.ByteOffset,(int)e.Instruction.Opcode});vm.BeforeInstruction+=traceRelease;
+                Sys4VmTrace? release=null;for(var n=0;n<8&&release==null;n++){var d=vm.TimerState.CallbackDispatchCount;var s=vm.StepFrame(250000);if(vm.TimerState.CallbackDispatchCount!=d||s.StopReason!=Sys4VmStopReason.StepLimit)release=s;else{ownedClock+=16;var dc=vm.TimerState.ObserveNativeManager();manager.CaptureManagerClock(dc);Check(openingRange!.ExecuteFrame(dc),"TITLE release-wait manager frame");openingTargets!.SelectCurrent(-1);}}
+                vm.BeforeInstruction-=traceRelease;File.WriteAllText(Path.Combine(output,"native-title499-release-trace.json"),JsonSerializer.Serialize(releaseTrace));
+                Check(release!=null,"release callback dispatched");
+                // Authored release:label_327 item0 -> B4(17648,ch1),B5(1),call-script17738;GAMESTART prologue captures the presented TITLE into created kind2 target1 (0x20C),
+                // renders its own records into created target2,selects the backbuffer and reaches the native0x25(1,2,30) crossfade,which canonical presentation rejects (not modelled).
+                var gsOps=releaseTrace.SkipWhile(t=>t[0]!=0xDA8).Where(t=>t[1] is 0x1f8 or 0x1f9 or 0x1fa or 0x20c or 0x20d or 0x20e or 0x25 or 0x1f6 or 0x23d).Select(t=>t[0]).ToArray();
+                File.WriteAllText(Path.Combine(output,"native-gamestart500-gsops.json"),JsonSerializer.Serialize(gsOps));
+                Check(gsOps.SequenceEqual(new[]{0x96C,0x990,0x99C,0x9A0,0x9C0,0x9CC,0x9D0,0x4C10,0xA30,0xA54,0xA60,0xA64,0xABC,0xAC8}),"GAMESTART authored prologue presentation order to native0x25");
+                var transition=vm.NativeTargetTransition!;
+                var setup=new{stop=release!.StopReason.ToString(),release.StopOpcode,release.StopByteOffset,release.StopLabel,release.ActiveScriptName,release.ExternalScriptDepth,flags=vm.NativeHostFlagsA5198,progress=vm.EntryControlState.Progress,transition.Source1FC0,transition.Destination1FC4,transition.Step2028,transition.Alpha1FB8,transition.FrameCount,interval=transition.Timer.Duration,reports=transitionReports.ToArray()};
+                File.WriteAllText(Path.Combine(output,"native-gamestart500-setup.json"),JsonSerializer.Serialize(setup));
+                var target1=new byte[1024*576*4];var target2=new byte[1024*576*4];raster.Read(gameStartTargetKeys[0],target1);raster.Read(gameStartTargetKeys[1],target2);
+                var target1Sha=Convert.ToHexString(SHA256.HashData(target1));var target2Sha=Convert.ToHexString(SHA256.HashData(target2));var presentedSha=Convert.ToHexString(SHA256.HashData(openingPresentedPixels));
+                Check(target1Sha==idleHash&&presentedSha==idleHash&&target2Sha!=idleHash,"0x20C captured the presented TITLE into target1 exactly;target2 holds a distinct GAMESTART scene;presentation unchanged before0x25");
+                Check(startupSound.Se.ReadIdentity(1)==17648&&startupSound.Attenuations.Select(x=>(x.Channel,x.Attenuation)).SequenceEqual(new[]{(1,0),(11,0),(2,0),(1,0)})&&startupSound.Diagnostics.Count==0&&startupSound.Protocol.Query(11)==1&&vm.RandomState==rng,"item0 loads SE17648 ch1;BGM ch11 playing;no diagnostics;RNG unchanged");
+                // Native0x25 pump passes (00411A40@00412445) then GAMESTART continuation to its first idle wait.
+                var transitionFrames=new List<object>();var continuation=new List<object>();var contTrace=new List<int[]>();Action<Sys4VmInstructionEvent> traceCont=e=>contTrace.Add(new[]{(int)e.Instruction.ByteOffset,(int)e.Instruction.Opcode});
+                var transitionBase=ownedClock;var drawnAlphas=new List<int>();
+var deviationMax=new int[4];var idleLoop=true;var idleCallbacks=new List<int>();
+                string? contError=null;var frameGate=new Sys4NativeFrameRenderGate(manager,vm.RenderState);var gated=new List<int[]>();
+                // 00411A40@00411E7C gate (copy interlock and new movie picture are absent:no movie/copy owners on this path).
+                void GatedFrame(string why){ownedClock+=16;var dc=vm.TimerState.ObserveNativeManager();var drew=frameGate.ExecuteCapturedFrame(openingRange!,dc,1,0,vm.SceneControlState.NativeField9D73C,vm.NativeHostFlagsA5198,vm.NativeHostField635D8,false,false,out var prepared,out var requested);Check(drew==requested,why);gated.Add(new[]{prepared?1:0,requested?1:0,manager.DirtyB574==0?0:1});openingTargets!.SelectCurrent(-1);}
+                try{
+                 for(var n=0;n<400&&(vm.NativeHostFlagsA5198&8)!=0;n++){
+                  var framesBefore=transition.FrameCount;var step=vm.StepFrame(250000);var presented=Convert.ToHexString(SHA256.HashData(openingPresentedPixels));
+                  // Independent blend oracle: source opaque, destination at the drawn alpha (ideal real-valued blend per byte).
+                  int[]? deviation=null;int? drawnAlpha=null;
+                  if(transition.FrameCount==framesBefore+1&&(vm.NativeHostFlagsA5198&8)!=0)
+                  {
+                   var a=Math.Min(transition.Alpha1FB8-transition.Step2028,0xFF);drawnAlpha=a;deviation=new int[4];
+                   for(var b=0;b<openingPresentedPixels.Length;b++){var ideal=(target1[b]*(255.0-a)+target2[b]*(double)a)/255.0;var dv=(int)Math.Ceiling(Math.Abs(openingPresentedPixels[b]-ideal)-1e-9);if(dv>deviation[b&3])deviation[b&3]=dv;}
+                   drawnAlphas.Add(a);for(var c=0;c<4;c++)deviationMax[c]=Math.Max(deviationMax[c],deviation[c]);
+                  }
+                  transitionFrames.Add(new{n,drawnAlpha,deviation,stop=step.StopReason.ToString(),step.StopOpcode,step.StopByteOffset,step.StopLabel,step.FrameExecutedInstructionCount,alpha=transition.Alpha1FB8,frames=transition.FrameCount,lateness=transition.Timer.Lateness,clock=unchecked(ownedClock-transitionBase),presented});
+                  if(step.StopReason is not (Sys4VmStopReason.Waiting or Sys4VmStopReason.StepLimit))throw new InvalidOperationException("transition pass stop "+step.StopReason+":"+step.StopLabel);
+                  GatedFrame("GAMESTART transition manager frame");}
+                 vm.BeforeInstruction+=traceCont;
+                 for(var n=0;n<64;n++){
+                  var step=vm.StepFrame(250000);
+                  idleLoop&=step.StopReason==Sys4VmStopReason.StepLimit&&step.StopOpcode==0xc8&&step.StopByteOffset==0xC34&&step.StopLabel=="native-short-sleep-completed"&&step.ActiveScriptName=="GAMESTART.BIN"&&vm.NativeHostFlagsA5198==0&&(step.FrameExecutedInstructionCount==7||n%4==0);
+                  if(step.FrameExecutedInstructionCount>7)idleCallbacks.Add(n);
+                  continuation.Add(new{n,stop=step.StopReason.ToString(),step.StopOpcode,step.StopByteOffset,step.ResumeByteOffset,step.StopLabel,step.ActiveScriptName,step.FrameExecutedInstructionCount,flags=vm.NativeHostFlagsA5198});
+                  if(step.StopReason is not (Sys4VmStopReason.Waiting or Sys4VmStopReason.StepLimit)){contError=step.StopReason+"@"+step.StopByteOffset.ToString("X")+":"+step.StopLabel;break;}
+                  GatedFrame("GAMESTART manager frame");}
+                }catch(Exception e){contError=e.GetType().Name+":"+e.Message;}
+                vm.BeforeInstruction-=traceCont;
+                var finalPresented=Convert.ToHexString(SHA256.HashData(openingPresentedPixels));
+                Check(release!.StopReason==Sys4VmStopReason.Waiting&&release.StopLabel=="native-transition-requested"&&release.StopOpcode==0x25&&release.StopByteOffset==0xAC8&&release.ActiveScriptName=="GAMESTART.BIN"&&release.ExternalScriptDepth==2,"GAMESTART native0x25(1,2,30)@0xAC8 sets flag8 and blocks the next instruction");
+                Check(transition.Source1FC0==1&&transition.Destination1FC4==2&&transition.Step2028==16&&transition.Timer.Duration==30&&transitionReports.Count==0,"0041AE80 duration30:interval30,step16,targets1->2 equal dims");
+                Check(contError==null,"transition and GAMESTART continuation without fail-closed stop:"+contError);
+                Check(drawnAlphas.SequenceEqual(Enumerable.Range(0,15).Select(k=>1+16*k))&&transition.Alpha1FB8==257&&transition.FrameCount==18&&(vm.NativeHostFlagsA5198&8)==0,"0043B180 cross-fade frames alpha1..225 presented, alpha241 overdrawn by completion in the same pump, 18 transition presents");
+                Check(deviationMax[0]<=1&&deviationMax[1]<=1&&deviationMax[2]<=1&&deviationMax[3]==0,"cross-fade pixels within 8-bit quantization of the independent target1/target2 blend");
+                Check(finalPresented==target2Sha&&gated.All(g=>g[0]==0&&g[1]==0)&&vm.SceneControlState.NativeField9D73C==0,"completion presents target2 exactly;00411E7C gate (view9D73C=0,no0x2400) never runs the manager during transition/idle");
+                Check(idleLoop&&idleCallbacks.Count==16&&idleCallbacks.Zip(idleCallbacks.Skip(1),(x,y)=>y-x).All(d=>d==4),"GAMESTART idle sleep(1)@0xC34 loop with the 50ms callback every fourth pass");
+                Check(startupSound.Diagnostics.Count==0&&startupSound.Protocol.Query(11)==1&&vm.RandomState==rng,"no Sound diagnostics;BGM ch11 playing;RNG unchanged");
+                File.WriteAllText(Path.Combine(output,"native-gamestart500-transition.json"),JsonSerializer.Serialize(new{status="PASS_SCOPED_GAMESTART_TRANSITION_TO_IDLE",drawnAlphas,deviationMax,idleCallbacks,transitionFrames,continuation,gated,view9D73C=vm.SceneControlState.NativeField9D73C,contError,contTrace,reports=transitionReports.ToArray(),finalPresented,target2Sha,diagnostics=startupSound.Diagnostics.ToArray(),rngUnchanged=vm.RandomState==rng}));
+                titleShortSleeps=false;captureOpeningFrames=false;
+                File.WriteAllText(Path.Combine(output,"native-title499-selection.json"),JsonSerializer.Serialize(new{status="PASS_SCOPED_TITLE_NEW_GAME_TO_GAMESTART_0x25_SETUP",selectX,selectY,hitArrays,selection,releaseStop=release.StopReason.ToString(),releaseLabel=release.StopLabel,release.StopOpcode,release.StopByteOffset,release.FrameExecutedInstructionCount,gsOps,target1Sha,target2Sha,presentedSha,titleIdleSha=idleHash,se1=startupSound.Se.ReadIdentity(1),se2=startupSound.Se.ReadIdentity(2),bgm11=startupSound.Protocol.Query(11),attenuations=startupSound.Attenuations.Select(x=>new[]{x.Channel,x.Attenuation}).ToArray(),releaseAttenuations,diagnostics=startupSound.Diagnostics.ToArray(),rngUnchanged=vm.RandomState==rng}));
+                return;
+               }
+               var frontierInstruction=titleScript.Instructions.Single(i=>i.ByteOffset==8380);
+               Check(frontierRejection=="Reached image source is not prepared."&&path.SequenceEqual(new[]{8352,8380})&&frontier.ActiveScriptId==titleResource&&frontierInstruction.Opcode==0x1f9&&frontierInstruction.Argument(0).Type==0&&frontierInstruction.Argument(0).RawValue==17746,"authored call label_819 reaches unprepared title image17746 set-texture; fail-closed research frontier");
+               Check(startupSound.Diagnostics.Count==0&&startupSound.Attenuations.Select(a=>(a.Channel,a.Attenuation)).SequenceEqual(new[]{(1,0),(11,0)})&&startupSound.Se.ReadIdentity(1)==0x3443&&startupSound.Protocol.Query(11)==1&&vm.RandomState==rng,"native SE/BGM state retained across frontier; base attenuation0 requests only; RNG unchanged");
+               File.WriteAllText(Path.Combine(output,"native-title363-sound.json"),JsonSerializer.Serialize(new{status="PASS_SCOPED_TITLE_NATIVE_SOUND",clipReports=startupSound.CodecDiagnostics.Count(d=>d=="clip"),seResource=seEntry,rejected=frontierRejection,path,stopReason=frontier.StopReason.ToString(),stopOpcode=frontier.StopOpcode,stopOffset=frontier.StopByteOffset,resumeOffset=frontier.ResumeByteOffset,executed=frontier.FrameExecutedInstructionCount,activeScript=frontier.ActiveScriptId,stopLabel=frontier.StopLabel,attenuations=startupSound.Attenuations.Select(a=>new[]{a.Channel,a.Attenuation}).ToArray(),diagnostics=startupSound.Diagnostics.ToArray(),codec=startupSound.CodecDiagnostics.Distinct().ToArray(),rngUnchanged=vm.RandomState==rng}));
+              }
              }
             }
            }

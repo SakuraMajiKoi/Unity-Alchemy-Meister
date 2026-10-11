@@ -1605,6 +1605,111 @@
         "acceptance": "open"
       },
       "blockers": "Canonical engine boot,live precision binding,Unity/player activation,persistence and audible gates remain open."
+    },
+    {
+      "id": "Native PCM channel11 route",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeSoundRoutes496Acceptance.json",
+      "sha256": "799ce67d63a5ea6310775dcc5d1d6772acf5b754bda62b8d2dfbaceaeffc2da0",
+      "scope": "Native WavePCM 004901F0 family (real winmm via custom I/O procedure) on every SE*.WAV equals winmm memory-file oracle and independent chunk walk,0x2000 chunking/final status0/rewind/close. Native SE manager 00489FB0/0048A0B0/0048A0E0/0048A1A0/0048A1D0 behind Sys4AudioState 0xB4/B5/BA/B6 forwarding:authentic startup sound0x3443 channel2 load/start/query/unload,unbound/enable414 returns,unknown-header close/reject. Corrected PCM494 (0044EAB0 ECX=resource manager): authored SYS4INI PCM word36\u21920044EAB0 plain catalog\u2192BGM036 via0048AF80/0048AAE0 on physical channel11 with explicit diagnostic mute (attenuation requests recorded);main-thread PC24 prefill and 0048A570 worker CW027F refill full ring equal independently sequenced offline decode,twice in Unity editor Mono. Not audible,no title script,persistence or gameplay.",
+      "stages": {
+        "native": "0046DF70/0044EAB0/0048AF80/0048AAE0 exports",
+        "oracle": "Offline main24-prefill/worker53 decode sequence",
+        "managed": "Real BGM036 route under diagnostic mute",
+        "unity": "12checks twice",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "AOGG/namespaced resources,voice manager,canonical TITLE past0xB4@220,persistence and audible user acceptance remain open."
+    },
+    {
+      "id": "Native SE manager and opcodes",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeSoundRoutes496Acceptance.json",
+      "sha256": "799ce67d63a5ea6310775dcc5d1d6772acf5b754bda62b8d2dfbaceaeffc2da0",
+      "scope": "Native WavePCM 004901F0 family (real winmm via custom I/O procedure) on every SE*.WAV equals winmm memory-file oracle and independent chunk walk,0x2000 chunking/final status0/rewind/close. Native SE manager 00489FB0/0048A0B0/0048A0E0/0048A1A0/0048A1D0 behind Sys4AudioState 0xB4/B5/BA/B6 forwarding:authentic startup sound0x3443 channel2 load/start/query/unload,unbound/enable414 returns,unknown-header close/reject. Corrected PCM494 (0044EAB0 ECX=resource manager): authored SYS4INI PCM word36\u21920044EAB0 plain catalog\u2192BGM036 via0048AF80/0048AAE0 on physical channel11 with explicit diagnostic mute (attenuation requests recorded);main-thread PC24 prefill and 0048A570 worker CW027F refill full ring equal independently sequenced offline decode,twice in Unity editor Mono. Not audible,no title script,persistence or gameplay.",
+      "stages": {
+        "native": "00489FB0/0048A0B0/0048A0E0/A1A0/A1D0 and 0xB4/B5/B6/BA handler exports",
+        "oracle": "Native call/identity order",
+        "managed": "SE020 load/start/query/unload via Sys4AudioState forwarding",
+        "unity": "13checks twice",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "AOGG/namespaced resources,voice manager,canonical TITLE past0xB4@220,persistence and audible user acceptance remain open."
+    },
+    {
+      "id": "Native WavePCM RIFF decoder",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeSoundRoutes496Acceptance.json",
+      "sha256": "799ce67d63a5ea6310775dcc5d1d6772acf5b754bda62b8d2dfbaceaeffc2da0",
+      "scope": "Native WavePCM 004901F0 family (real winmm via custom I/O procedure) on every SE*.WAV equals winmm memory-file oracle and independent chunk walk,0x2000 chunking/final status0/rewind/close. Native SE manager 00489FB0/0048A0B0/0048A0E0/0048A1A0/0048A1D0 behind Sys4AudioState 0xB4/B5/BA/B6 forwarding:authentic startup sound0x3443 channel2 load/start/query/unload,unbound/enable414 returns,unknown-header close/reject. Corrected PCM494 (0044EAB0 ECX=resource manager): authored SYS4INI PCM word36\u21920044EAB0 plain catalog\u2192BGM036 via0048AF80/0048AAE0 on physical channel11 with explicit diagnostic mute (attenuation requests recorded);main-thread PC24 prefill and 0048A570 worker CW027F refill full ring equal independently sequenced offline decode,twice in Unity editor Mono. Not audible,no title script,persistence or gameplay.",
+      "stages": {
+        "native": "004901F0 vtable00583268 methods/reset/destructor exports",
+        "oracle": "Real winmm native-handle oracle and independent chunk walk",
+        "managed": "11 SE*.WAV resources all bytes/chunks/rewind/close",
+        "unity": "89checks twice",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "AOGG/namespaced resources,voice manager,canonical TITLE past0xB4@220,persistence and audible user acceptance remain open."
+    },
+    {
+      "id": "Canonical startup native Sound to TITLE image frontier",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeTitleSound497Acceptance.json",
+      "sha256": "dc919cb02ee7940154dfeb775537f6531a52c9c82c7d576f7c82ba46c1d8de3c",
+      "scope": "Managed net8 canonical startup VM (TestAdvStartup) with native 00415A20 Sound slice under diagnostic mute:first-run stored sound:Music from authored NOSETMUSIC3 selects PCM backend2 (other selectors reject);physical Sound boot result1;TITLE 0xB4@220 loads SE020.WAV on channel1;B9(36) starts PCM BGM on channel11 (worker refill);execution reaches call label_819 and set-texture 0x1F9 image17746 at byte8380,which fails closed on the unprepared cached image source. Twice,identical;RNG unchanged;no diagnostics.",
+      "stages": {
+        "native": "00471270 defaults/00473B5A NOSETMUSIC/00469DB0 selector/00415A20 bind order disassembly",
+        "oracle": "Authored TITLE bytecode path 220\u2192240\u2192292\u21928352\u21928380 and native selector dispatch",
+        "managed": "SE020 ch1 load,BGM036 ch11 start,frontier rejection;twice identical",
+        "unity": "not rerun (new shared file only)",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "TITLE images17746/17747 and label_836 draw sources unprepared;persistence,voice manager and audible user acceptance open."
+    },
+    {
+      "id": "Canonical startup TITLE images, fades and menu idle loop",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeTitleMenu498Acceptance.json",
+      "sha256": "31d6b6607906fb508d237eb2f8f9243f8fe066563b481b76e40fb088da18fba0",
+      "scope": "Managed net8 canonical startup VM (TestAdvStartup,native Sound slice under diagnostic mute):TITLE label_819 prepares cached images17746/17747 (authored local42=-1 key),label_836 draws,label_8F1 0x203/0x202 fades;0x21C graphics wait polls without instructions and retires exactly at authored800ms under explicit synthetic manager clock;presented pixels at500ms equal independently prepared image17747 pixels;label_44 loads SE0x3443 ch2,registers joy/50ms timer callbacks and reaches the authored input-poll idle sleep(1)@1052;24 idle passes with real native short sleeps:14-instruction poll,timer callback every fourth synthetic16ms pass,stable pixels,BGM ch11 playing,RNG unchanged,no diagnostics,processing within16.67ms. Twice identical (relative clocks).",
+      "stages": {
+        "native": "Authored TITLE bytecode (label_819/836/8F1/44/AC/182) and established 0x21C/0xC8 VM semantics",
+        "oracle": "Independent prepared image17747 pixel hash at authored500ms fade boundary;authored fade durations",
+        "managed": "Twice identical relative to clock base;frame budget met",
+        "unity": "not rerun (probe-only changes)",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Menu input selection,label_FE attract restart and game start not exercised;persistence,voice manager and audible user acceptance open."
+    },
+    {
+      "id": "Canonical TITLE New Game selection to GAMESTART 0x25 frontier",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeTitleSelect499Acceptance.json",
+      "sha256": "9286beea6d1484d9a980692a6de635b1f87bb207b4544a04d77f372b70994c29",
+      "scope": "Managed net8 canonical startup VM (native Sound slice under diagnostic mute) from the accepted TITLE idle loop:authored New Game point (item0 centre 776,313 from TITLE hit arrays,inside only item0;protected item2 never selected) injected solely through in-player Sys4InputSnapshot hover/press/release;authored callbacks hit-test,latch local35 bit0 and run the release branch:SE17648 loads ch1,TITLE hands off to GAMESTART.BIN whose prologue creates targets1/2,0x20D/0x20E/0x20C captures (target1 equals presented TITLE exactly,target2 distinct prepared image17651 scene) and stops fail-closed at canonical native 0x25@0xAC8 (not modelled). BGM ch11 playing,RNG unchanged,no diagnostics. Twice byte-identical;--advance regression and Unity Tier2 queue-host suites PASS.",
+      "stages": {
+        "native": "Authored TITLE callbacks/release branch and GAMESTART prologue bytecode;0x25 handler 0041AE80 statically identified",
+        "oracle": "target1 equals independently captured presented TITLE pixels;authored hit arrays bound the selection point",
+        "managed": "Twice byte-identical;--advance regression PASS",
+        "unity": "Tier2 compile and queue-host suites PASS",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Canonical native 0x25 (0041AE80/0043A780 case4/00411A40 pump/0043B180) not modelled;GAMESTART input loop,GameSession and first battle not reached;persistence,voice manager and audible user acceptance open."
+    },
+    {
+      "id": "Canonical GAMESTART native 0x25 transition to GAMESTART idle loop",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeTransition500Acceptance.json",
+      "sha256": "bea245799e744025df52c877d7f0ca1a8c14c88aecc53518e3db82250bc07561",
+      "scope": "Managed net8 canonical startup VM (native Sound slice under diagnostic mute) from accepted TITLE New Game selection into GAMESTART.BIN:canonical native 0x25(1,2,30)@0xAC8 transcribed from 0041AE80 (flag8,0044C8C0 interval/step16,0043A780 case4 setup,004050F0 flush),the 00411A40@00412445 pump (0044C950 ticks,EffectSkipOnClick) and 0043B180 frames on the shared device/raster owners:18 presents,drawn alphas 1..225 step16 within 1/255 of the ideal blend,final present equals target2 exactly;manager frames gated by 00411E7C (9D73C=0 so none draw);GAMESTART then reaches its idle sleep(1)@0xC34 loop with the 50ms callback every 4th pass. BGM ch11 playing,RNG unchanged,no diagnostics. 54 synthetic transcription checks;twice byte-identical;--advance regression and Unity Tier2 FrameQueue suites PASS.",
+      "stages": {
+        "native": "0041AE80/0043A780 case4/00411A40@00412445 pump/0043B180/0043A3D0 statically transcribed",
+        "oracle": "Per-frame ideal blend of independently captured target1/target2 pixels;final present equals target2 exactly",
+        "managed": "54 synthetic checks;twice byte-identical;--advance regression PASS",
+        "unity": "Tier2 FrameQueue compile and queue-host suites PASS",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "GAMESTART input loop/menu,GameSession and first battle not reached;TITLE manager frames not yet gated;persistence,voice manager and audible user acceptance open."
     }
   ],
   "decisions": "Fresh native-timing save preference is resolved (2026-10-08); no additional decision identified in current baseline. Mandatory original-versus-port C3 comparison remains outstanding until an agent-verified corrected build exists.",

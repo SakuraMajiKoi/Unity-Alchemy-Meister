@@ -42,6 +42,7 @@ files=[]
 for f in items:
  if f.name=='OwnedOggWorker474.cs':files+=[client,helper]
  elif f.name=='Host.cs':files.append(t/'Host.cs')
+ elif f.name=='Sys4NativeSoundOwnedChannel.cs':files+=[f,f.with_name('Sys4NativeWavePcm.cs')] # 496: channel accepts the raw WavePCM fmt.
  else:files.append(f)
 project(t/'Host',files)
 pins=[pin(f) for f in sorted({*common[1:],client,probes/'Host.cs',probes/'Host475.cs',frozen/'Host.cs',frozen/'Host.csproj',Path(__file__).resolve(),*[f for f in files if f.is_relative_to(r) and not f.is_relative_to(o)]},key=str)]

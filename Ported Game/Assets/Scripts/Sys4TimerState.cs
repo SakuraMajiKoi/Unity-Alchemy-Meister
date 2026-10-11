@@ -61,6 +61,18 @@ public sealed class Sys4TimerState
         return true;
     }
     internal void RecordSuppressedSleep()=>SuppressedSleepCount++;
+    //0044C8C0/0044C950 on the recorded clock (same origin/poll/tail purposes as C8).
+    internal uint ObserveNativeDeadlineOrigin()
+    {
+        if(_nativeClock==null)throw new System.InvalidOperationException("Native deadline timer requires recorded clock.");
+        return Observe(Sys4ClockOperation.SleepOrigin);
+    }
+    internal int PollNativeDeadline(Sys4NativeDeadlineTimer timer)
+    {
+        if(_nativeClock==null||timer==null)throw new System.InvalidOperationException("Native deadline poll requires recorded clock.");
+        return timer.PollCompletion(Observe(Sys4ClockOperation.WaitCompletion),
+            milliseconds=>_nativeClock!.Sleep(Sys4ClockOperation.CompletionTail,(int)milliseconds));
+    }
 
     public bool WaitsSuppressed { get; set; }
     public ulong VirtualTimeMilliseconds { get; private set; }

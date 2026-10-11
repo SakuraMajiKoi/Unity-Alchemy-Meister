@@ -67,7 +67,13 @@ internal sealed class Sys4PreparedType0QueueHost : ISys4NativeType0QueueHost,ISy
         return true;
     }
     public void SelectTarget(int id)
-    {var key=targets[id];raster.RequireTarget(key,targetTokens[id]);if(nativeTargets!=null){nativeTargets.RequireCurrentPhysicalTarget(id,key,targetTokens[id]);nativeTargets.SelectCurrent(id);}else{raster.SelectTarget(key);selectedTarget=id;}}
+    {
+        // Canonical 0x20D selects through the shared source table (as NativeReachedSourceHistory):
+        // created kind1/2 slots bound after construction are selectable; unbound slots still reject.
+        if(nativeTargets!=null)
+        {if(targets.TryGetValue(id,out var prepared)){raster.RequireTarget(prepared,targetTokens[id]);nativeTargets.RequireCurrentPhysicalTarget(id,prepared,targetTokens[id]);}nativeTargets.SelectCurrent(id);return;}
+        var key=targets[id];raster.RequireTarget(key,targetTokens[id]);raster.SelectTarget(key);selectedTarget=id;
+    }
     public void ClearSelectedTarget()
     {raster.RequireTarget(targets[SelectedTarget],targetTokens[SelectedTarget]);if(nativeTargets!=null)nativeTargets.ClearSelected();else raster.Clear(targets[SelectedTarget]);}
     internal void ClearSelectedTargetAndDepth()

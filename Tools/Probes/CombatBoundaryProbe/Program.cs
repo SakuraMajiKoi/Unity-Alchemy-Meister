@@ -12,7 +12,10 @@ if(args.Length==4&&args[3]=="--candidate-ogg382"){CandidateOggCodecTests382.Run(
 if(args.Length==4&&args[3]=="--candidate-signal384"){CandidateOggCodecTests382.Run(args[1],args[2]);CandidateOggCodecTests382.RunSignal384(args[1],args[2]);return;}
 if(args.Length==3&&args[2]=="--native-startup-modal360"){NativeJoinedRawBinding.TestAdvStartup(args[0],args[1],true,true,true,true,true,true,true,true,true,true,true,true,true,true);return;}
 if(args.Length==3&&args[2]=="--native-startup-op361"){NativeJoinedRawBinding.TestAdvStartup(args[0],args[1],true,true,true,true,true,true,true,true,true,true,true,true,true,true,true);return;}
+if(args.Length==6&&args[2]=="--native-startup-title364"){NativeJoinedRawBinding.TestAdvStartup(args[0],args[1],true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,(vfs,settings)=>new NativeStartupSound(vfs,settings,args[3],args[4],args[5]),true);return;}
+if(args.Length==6&&args[2]=="--native-startup-title363"){NativeJoinedRawBinding.TestAdvStartup(args[0],args[1],true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,(vfs,settings)=>new NativeStartupSound(vfs,settings,args[3],args[4],args[5]));return;}
 if(args.Length==3&&args[2]=="--native-startup-title362"){NativeJoinedRawBinding.TestAdvStartup(args[0],args[1],true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true);return;}
+if(args.Length==3&&args[2]=="--native-target-transition500"){NativeTargetTransitionTests.Run(args[1]);return;}
 if(args.Length==3&&args[2]=="--native-modal-movie-pass359"){NativeModalMoviePassTests.Run(args[1]);return;}
 if(args.Length==3&&args[2]=="--native-sound-playing363"){NativeSoundPlayingQueryTests.Run(args[1]);return;}
 if(args.Length==3&&args[2]=="--native-bgm-forced364"){NativeBgmForcedStartTests.Run(args[1]);return;}
@@ -233,6 +236,7 @@ NativeTargetSnapshotTests.Run(output);
 NativeMovieManagerPendingTests.Run(output);
 NativeMovieWaitJournalTests.Run(Sys4Header.Parse(vfs.ReadAllBytes("BTL.BIN")),vfs,output);
 NativeFrameRenderGateTests.Run(output);
+NativeTargetTransitionTests.Run(output);
 NativeConfiguredViewTests.Run(output);
 PreparedConfiguredViewTests.Run(output);
 PreparedWindowPivotHostTests.Run(output);

@@ -173,6 +173,38 @@ internal sealed class Sys4PreparedRecordRasterHost:ISys4PreparedNativeRecordDraw
         finally{drawing=false;}
     }
     private readonly uint[] newScratch=new uint[16],multiplyScratch=new uint[16];
+    //0043A780/0043B180/0043A3D0 case4 ->47DAC0 outside manager/record work:
+    //zero center, region-origin position, blend0. B58C was cleared by the last
+    //record draw. Only the captured outer-composite backbuffer domain without
+    //window offsets or outer matrix is modelled; others fail closed.
+    internal (int Width,int Height) ReadDirectSourceSize(int id)
+    {
+        if(drawing||manager.ManagerPassActive)throw new InvalidOperationException("Direct source size requires inactive manager.");
+        if((uint)id>=1000u||!sources.TryGetValue(id,out var source)||source.Geometry==null||!registry.Surfaces.IsCurrent(id,source.Geometry))
+            throw new NotSupportedException("Native0047BA80 for an unbound or out-of-table source is not modelled.");
+        return(source.Geometry.Width,source.Geometry.Height);
+    }
+    internal bool DrawDirectOutsideManager(int id,Sys4NativeSourceRectangle rectangle,float x,float y,uint argb)
+    {
+        if(drawing||registry.CopiedDrawActive||manager.ManagerPassActive)throw new InvalidOperationException("Direct transition draw requires inactive manager outside copied record.");
+        if(!sources.TryGetValue(id,out var source)||source.Geometry==null||!registry.Surfaces.IsCurrent(id,source.Geometry))
+            throw new NotSupportedException("Direct transition draw of an unbound/retired source is not modelled.");
+        drawing=true;
+        try
+        {
+            facts=capture(id);
+            if(facts.Outer==0||facts.Selected!=-1||facts.OuterMatrixEnabled!=0||facts.Window.Flag488==0||facts.PerspectiveTranslation)
+                throw new NotSupportedException("Direct transition draw requires captured outer-composite backbuffer facts without window offsets/outer matrix.");
+            sprite.RequireSource(source.Key,source.Token);
+            var clipped=Sys4NativeSpriteClip.Clip(rectangle,source.Geometry.Bounds,x,y,0,facts.Expand,0,0);
+            if(!clipped.Drawable)return true;
+            Identity(matrix);
+            var position=Sys4NativeSpritePosition.AdjustNoCenter(unchecked((uint)BitConverter.SingleToInt32Bits(clipped.X)),unchecked((uint)BitConverter.SingleToInt32Bits(clipped.Y)),0,id,facts.Outer,facts.Selected,facts.Window);
+            sprite.SetTransform(matrix);sprite.Begin16(0);
+            source.Divided.Draw(clipped.Rectangle,F(position.X),F(position.Y),F(position.Z),argb,sprite);sprite.End();return true;
+        }
+        finally{drawing=false;}
+    }
     //483390 ->481FD0 ->47DAC0 with source38, rectangle(0,0,470,474),
     //null center, zero position, blend0, whiteFFFFFFFF. Record4864E0 clears
     //B58C before returning, so direct publication inherits no record/view matrix.

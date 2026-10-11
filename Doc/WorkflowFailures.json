@@ -109,6 +109,28 @@
       "subsystem": "native-codec-genuine-integer",
       "test": "NativeGenuineInteger468Build"
     },
+    "07838bfefa5d1a132be2e3a9": {
+      "build": null,
+      "candidate_family": "6282d5c6f4d2a07d6ad77fdd",
+      "cause": null,
+      "classification": "research frontier reached by unbounded frame stepping",
+      "normalized_signature": "TITLE label_819 set-texture reaches unprepared cached image source",
+      "occurrences": {
+        "80301264a4e6166e22251c64": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeTitleSound363Dev2/failure.txt",
+            "sha256": "f16920742a78c57b08120df72822276bc68f9930ed6d382bd162f97302b91c27"
+          },
+          "measurements": {},
+          "raw_signature": "NotSupportedException Reached image source is not prepared Sys4PreparedCachedImageLoader.Resolve",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "canonical startup TITLE frontier",
+      "test": "NativeTitleSound363Dev2"
+    },
     "078686e454a9677056bed196": {
       "build": null,
       "candidate_family": "c2e76eb9b53869eba2aa8a5a",
@@ -152,6 +174,28 @@
       "resolution": "unresolved",
       "subsystem": "isolated codec static auditor",
       "test": "Audit-NativeStrided410.py"
+    },
+    "0c96df5672d8c113ee8ea8b7": {
+      "build": null,
+      "candidate_family": "664351df969f1004c80148e5",
+      "cause": null,
+      "classification": "invalid evidence: stale binary after failed build",
+      "normalized_signature": "TITLE label_819 set-texture reaches unprepared cached image source",
+      "occurrences": {
+        "d2ed03d713c1616f7ad867ff": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeTitleSound363Dev3/failure-stale-binary.txt",
+            "sha256": "f16920742a78c57b08120df72822276bc68f9930ed6d382bd162f97302b91c27"
+          },
+          "measurements": {},
+          "raw_signature": "stale binary after CS0136 build failure; NotSupportedException Reached image source is not prepared",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "canonical startup TITLE frontier",
+      "test": "NativeTitleSound363Dev3"
     },
     "0d15cf52adf1d3a80630ee4f": {
       "build": null,
@@ -467,6 +511,28 @@
       "subsystem": "unclassified",
       "test": "result.json"
     },
+    "1990a70f57aa486a86bb1379": {
+      "build": "CombatBoundaryProbe Debug 2026-10-11T02:06:16",
+      "candidate_family": "d1b966f5f9bc163d735e48b9",
+      "cause": null,
+      "classification": "invocation-error",
+      "normalized_signature": "Saved forecast boundary changed: default mode expects 0x191 UnsupportedOpcode but 0x191 TryIntegerAbsolute is implemented since init;maintained gate is --advance",
+      "occurrences": {
+        "edc829bf3e2a5bbffa2ec7c5": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/InputProgress499Contracts/stderr.log",
+            "sha256": "2f333f3281eb0d6d151fba671c7ec81428cf8aad74da07a25868191eeed860fa"
+          },
+          "measurements": {},
+          "raw_signature": "System.InvalidOperationException: Saved forecast boundary changed. at Program.cs:line 499",
+          "recorded_build": "CombatBoundaryProbe Debug 2026-10-11T02:06:16",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "probe-harness",
+      "test": "CombatBoundaryProbe default contract suite (no --advance)"
+    },
     "1b819194dafb895f2cbd27b4": {
       "build": null,
       "candidate_family": "cdb7ae20bb5283da79ebf665",
@@ -612,6 +678,28 @@
       "subsystem": "unclassified",
       "test": "stderr-0.log"
     },
+    "20da5a42dcf1cad1b24f6161": {
+      "build": "CombatBoundaryProbe Debug 2026-10-11 (Dev7)",
+      "candidate_family": "268778c5aefca7df85b0bd31",
+      "cause": null,
+      "classification": "implementation-gap",
+      "normalized_signature": "Created GAMESTART kind2 targets lacked sprite destination projection during setup;fixed by PrepareSelectedDestinationForSetup per created target",
+      "occurrences": {
+        "6cf12e00faeb07df28f77439": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeTitleSelect499Dev7/stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "measurements": {},
+          "raw_signature": "InvalidOperationException Selected sprite target/projection was not prepared at Sys4PreparedSpriteRasterHost.ResolveSelectedDestination",
+          "recorded_build": "CombatBoundaryProbe Debug 2026-10-11 (Dev7)",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "canonical-presentation",
+      "test": "CombatBoundaryProbe --native-startup-title364 (TITLE New Game selection 499)"
+    },
     "217372d66f5e2e1cbd005244": {
       "build": null,
       "candidate_family": "3012d0fb22655148ee7191e7",
@@ -701,6 +789,28 @@
       "resolution": "unresolved",
       "subsystem": "native-codec-transform-composition",
       "test": "NativeAllocatedTransforms463Build"
+    },
+    "298219f83ea420bad28481e8": {
+      "build": null,
+      "candidate_family": "e63958b49626b4769d75567a",
+      "cause": null,
+      "classification": "runner path resolution error",
+      "normalized_signature": "runner resolved task paths against process working directory",
+      "occurrences": {
+        "8774863d7fdaad1b48fa6216": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeTitleSound497/failure.txt",
+            "sha256": "801802d89e8ca2f6a21377807eb8dce820dd32789c9208601ed7302b676e0388"
+          },
+          "measurements": {},
+          "raw_signature": "GetFullPath against Tools/Automation; Get-FileHash path not found",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native title sound runner",
+      "test": "NativeTitleSound497"
     },
     "2d8bf4c68d0698594a177b13": {
       "build": null,
@@ -810,6 +920,28 @@
       "subsystem": "Managed physical Sound490 regression harness",
       "test": "PhysicalSound490Tier2After491"
     },
+    "31b6149c95226bd7fb479ca6": {
+      "build": "CombatBoundaryProbe Debug 2026-10-11T02:58:30 (Dev1)",
+      "candidate_family": "5b3a26e13c2681ad69a23311",
+      "cause": null,
+      "classification": "implementation-gap",
+      "normalized_signature": "Native0x25 set flag8 but canonical VM kept executing GAMESTART past @0xAC8 in the same frame (routing block only active under skip policy);fixed by explicit native-transition-requested stop",
+      "occurrences": {
+        "b1c7d67b1d511ba88d1f3609": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeTransition500Dev1/stderr.log",
+            "sha256": "d1ff9adc4b064467d026dde4dbd3341665290cd178001ac75ede3f74cb07153f"
+          },
+          "measurements": {},
+          "raw_signature": "InvalidOperationException Native ADV startup: GAMESTART authored prologue presentation order to native0x25",
+          "recorded_build": "CombatBoundaryProbe Debug 2026-10-11T02:58:30 (Dev1)",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "canonical-presentation",
+      "test": "CombatBoundaryProbe --native-startup-title364 (GAMESTART native 0x25 transition 500)"
+    },
     "348e93f61f46e411ce812943": {
       "build": null,
       "candidate_family": "50d85bb8e79444c9aafd4dc1",
@@ -853,6 +985,28 @@
       "resolution": "unresolved",
       "subsystem": "owned x86 launch",
       "test": "Test-NativeSetupParse452"
+    },
+    "385858176152fa881e1cf223": {
+      "build": "CombatBoundaryProbe Debug 2026-10-11T01:53:30",
+      "candidate_family": "2e33f1e8e65a43dc07d1950a",
+      "cause": null,
+      "classification": "frontier",
+      "normalized_signature": "InvalidOperationException:Unexpected startup fixture sleep at TITLE sleep(1)@1052",
+      "occurrences": {
+        "d1b744c3f2e86b4d9dac69f8": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeTitleImages364Dev2/native-title364-frontier.json",
+            "sha256": "dd1e50563487e2887dcb2df4509313aab89d8f07e103ac2a308e8b413643dd7d"
+          },
+          "measurements": {},
+          "raw_signature": "rejected=InvalidOperationException:Unexpected startup fixture sleep;stopOffset=1052",
+          "recorded_build": "CombatBoundaryProbe Debug 2026-10-11T01:53:30",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "canonical startup TITLE idle",
+      "test": "native-startup-title364"
     },
     "3bf82a9c7c4f6a566d7c43f8": {
       "build": null,
@@ -1302,6 +1456,50 @@
       "subsystem": "native-codec-owned-numeric-memory",
       "test": "NativeBookPower438"
     },
+    "5794f5d070be564be7471cbe": {
+      "build": null,
+      "candidate_family": "e9898e4d3fa44f061e88ae01",
+      "cause": null,
+      "classification": "unclassified retained failure",
+      "normalized_signature": "Tier2 harness explicit compile list lacked Sys4NativeWavePcm.cs after shared channel change",
+      "occurrences": {
+        "4c901d2040af86871ff43183": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/PhysicalSound490Tier2After496/failure.txt",
+            "sha256": "d0e5c84ba16abbfb28ed52615ef746515b62aa72c43f1c1efb6065387629fac8"
+          },
+          "measurements": {},
+          "raw_signature": "error CS0246: Sys4NativeRawWaveFormat",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "Physical Sound490 Tier2 regression harness",
+      "test": "PhysicalSound490Tier2After496"
+    },
+    "57d1fdb4e26a6fd0c0ceca60": {
+      "build": null,
+      "candidate_family": "238a4ae446b06cb65a373f33",
+      "cause": null,
+      "classification": "runner path resolution error",
+      "normalized_signature": "runner launched dotnet with relative probe path from wrong working directory",
+      "occurrences": {
+        "c41d45ff99c542f3d1591f07": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeTitleSound497b/stderr-0.log",
+            "sha256": "c90a844a4355db3572effc788f7f59baa8f520fabe4743ce0ff16bcb7c679f19"
+          },
+          "measurements": {},
+          "raw_signature": "Could not execute because the specified command or file was not found",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native title sound runner",
+      "test": "NativeTitleSound497b"
+    },
     "58158273e1c305e4d04172dd": {
       "build": null,
       "candidate_family": "e0980b8c9920b40fc03b109f",
@@ -1433,6 +1631,28 @@
       "resolution": "unresolved",
       "subsystem": "Managed physical Sound490 test oracle",
       "test": "PhysicalSound490Dev3"
+    },
+    "663b0d8836e2cf80d5f60fe2": {
+      "build": null,
+      "candidate_family": "c6e7bab365fd17320ee3eb1c",
+      "cause": null,
+      "classification": "unclassified retained probe lifetime failure",
+      "normalized_signature": "probe retired the Sound bank while channels remained loaded",
+      "occurrences": {
+        "eb49f4f380c140daf34fe5ab": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeTitleSound363Dev1/failure.txt",
+            "sha256": "bdbda00a1d270569552ba0545ee871187390e11cc7c060e9f97affe5ae574c90"
+          },
+          "measurements": {},
+          "raw_signature": "Bank.Dispose InvalidOperationException Unload Sound channels before bank retirement",
+          "recorded_build": null,
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "canonical startup native Sound probe teardown",
+      "test": "NativeTitleSound363Dev1"
     },
     "6787a6f378413a4975059597": {
       "build": null,
@@ -2200,6 +2420,28 @@
       "resolution": "unresolved",
       "subsystem": "unclassified",
       "test": "stderr-0.log"
+    },
+    "9b457225f66c1a23f3c47c1a": {
+      "build": "CombatBoundaryProbe Debug 2026-10-11T01:57:27",
+      "candidate_family": "c4c89f94f789ee9bd00b52d3",
+      "cause": null,
+      "classification": "test-design",
+      "normalized_signature": "TITLE idle combined final check failed (frame budget measured real sleep(1) wall time)",
+      "occurrences": {
+        "7e0e915dc6f25386aed1226a": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeTitleMenu498/stderr-0.log",
+            "sha256": "e39800a3de3db9628ad40da15f07136852e0a07baa7a4844aedb6fb64dbc894a"
+          },
+          "measurements": {},
+          "raw_signature": "Check failed: BGM keeps playing, base attenuation requests only, RNG unchanged, idle passes meet frame budget",
+          "recorded_build": "CombatBoundaryProbe Debug 2026-10-11T01:57:27",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "canonical startup TITLE idle",
+      "test": "Test-NativeTitleMenu498.ps1"
     },
     "9f8f287afd636ddf425536a6": {
       "build": "4C55C9E114D3CAC72ACD255AA7E6BDF5528D9BD9340FB8D80C9BE3ECA8347775",
@@ -3308,6 +3550,28 @@
       "subsystem": "native-codec-public-abi-build",
       "test": "NativeFloorLook446Build"
     },
+    "e4e12752bb318707ad6baf6a": {
+      "build": "CombatBoundaryProbe Debug 2026-10-11 (Dev6)",
+      "candidate_family": "7df70337549cad0e089a3449",
+      "cause": null,
+      "classification": "implementation-gap",
+      "normalized_signature": "Canonical 0x20D selected created kind1 target absent from queue-host fixed map (KeyNotFound 1);fixed by routing canonical selection through shared source table",
+      "occurrences": {
+        "379eb7b8f33695e45554f27d": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeTitleSelect499Dev6/stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "measurements": {},
+          "raw_signature": "KeyNotFoundException key 1 at Sys4PreparedType0QueueHost.SelectTarget",
+          "recorded_build": "CombatBoundaryProbe Debug 2026-10-11 (Dev6)",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "canonical-presentation",
+      "test": "CombatBoundaryProbe --native-startup-title364 (TITLE New Game selection 499)"
+    },
     "e4e7197b97adecc71664b263": {
       "build": "none",
       "candidate_family": "5cb039c9d4d9d5a383539764",
@@ -3642,6 +3906,7 @@
     "32d7c1dbdad57192bfdc6d30": "pinned",
     "331f125df608d047ce432de8": "pinned",
     "348ea4780235fa382e393557": "pinned",
+    "379eb7b8f33695e45554f27d": "pinned",
     "397f3f954f25097cc530d369": "pinned",
     "3a0efe8d784c8b3ee87932d8": "pinned",
     "3adc56eee7ea5ce6a3bb5601": "pinned",
@@ -3652,6 +3917,7 @@
     "4301232de509de9cb54062ac": "pinned",
     "470004189e36cf8ada74156c": "pinned",
     "4822935ff953edeeac883b88": "pinned",
+    "4c901d2040af86871ff43183": "pinned",
     "4cb3adfcc39b6f675caae73f": "pinned",
     "4f2b22c617bcc3b6a3c34e86": "pinned",
     "4feecdd6f7f9a28ff27aaf90": "pinned",
@@ -3670,6 +3936,7 @@
     "6a6989f33a7c4cc1b8aa9631": "pinned",
     "6b00d0831c1cf2c0deb99e02": "pinned",
     "6c9a914b59f7cc62e064da11": "pinned",
+    "6cf12e00faeb07df28f77439": "pinned",
     "6ee53c3ac97ce32cd1204be2": "pinned",
     "6f1562624a1656c7cb6778e5": "pinned",
     "6f7a9b06e7049095ed2602b1": "pinned",
@@ -3681,10 +3948,12 @@
     "78a3b42e4346a70cf31bac33": "pinned",
     "7bf4cfc6b024f5229f1b6b5c": "pinned",
     "7da686ac457474815dbe3c79": "pinned",
+    "7e0e915dc6f25386aed1226a": "pinned",
     "7e343c2a4d181916fb086142": "pinned",
     "7e896c3d1583ff8c03ab4578": "pinned",
     "7f4215bae95670c0a46365d8": "pinned",
     "7f735cfba2ca36a8c961f4a4": "pinned",
+    "80301264a4e6166e22251c64": "pinned",
     "80cc1bfb055c26805b3e014e": "pinned",
     "81017530e188b0031075438a": "pinned",
     "81778bd398de9ed5de487825": "pinned",
@@ -3694,6 +3963,7 @@
     "84548b6f227c89af1f1b4a43": "pinned",
     "85b516c7958fafd149a7f9bf": "pinned",
     "8711e3744a51efeb270ece59": "pinned",
+    "8774863d7fdaad1b48fa6216": "pinned",
     "88387deff9047e3378327e0b": "pinned",
     "8a73ef45914bcf879a59b5b7": "pinned",
     "8ecadb2780a196349b6e20b2": "pinned",
@@ -3711,6 +3981,7 @@
     "a9cf5a8ed5fea1ebc3fadf4c": "pinned",
     "acd2b480c59a60654c433704": "pinned",
     "b1483d0f0cdad895081007d2": "pinned",
+    "b1c7d67b1d511ba88d1f3609": "pinned",
     "b57bfd9731882042a53cf371": "pinned",
     "b5e93e4b9395a290125b0d6b": "pinned",
     "b8381dae0365c411cec395b6": "pinned",
@@ -3718,6 +3989,7 @@
     "c074e470adb80a0607611679": "pinned",
     "c1dda3cd41a75ecd1719c139": "pinned",
     "c417a506417c871938fcffd3": "pinned",
+    "c41d45ff99c542f3d1591f07": "pinned",
     "c8b6a10955bd39be0bc6335c": "pinned",
     "c93886a2ca2b280e5f14eed9": "pinned",
     "ca5d7a185b5e7b8aaa4c4466": "pinned",
@@ -3726,6 +3998,8 @@
     "cd2274c34ed0febf2bae06a8": "pinned",
     "ce6391f4eb19a8f5308738cb": "pinned",
     "d02a0b2e261d742f25b68e0a": "pinned",
+    "d1b744c3f2e86b4d9dac69f8": "pinned",
+    "d2ed03d713c1616f7ad867ff": "pinned",
     "d4722c855927dab3c8312317": "pinned",
     "d597ec9175865a0738546ac7": "pinned",
     "d6d12a74d4e4fc5c8fd6b2ee": "pinned",
@@ -3741,7 +4015,9 @@
     "e8381c18562a14bd3dd628fa": "pinned",
     "ea9616091809d517c793b639": "pinned",
     "eaf9c5035c57432f45e8b22a": "pinned",
+    "eb49f4f380c140daf34fe5ab": "pinned",
     "eb565eae72500262a5f00840": "pinned",
+    "edc829bf3e2a5bbffa2ec7c5": "pinned",
     "edd02971bd52fd7e59e7b55c": "pinned",
     "eeccff3d306381218b4a2d26": "pinned",
     "f2e08e2e95eaa098a2acce90": "pinned",
@@ -3792,6 +4068,7 @@
     "32d7c1dbdad57192bfdc6d30": "6bd783e43b17ff32a601b825",
     "331f125df608d047ce432de8": "702506b09ef6483b96172ecc",
     "348ea4780235fa382e393557": "114a95a43ee869aa67213b61",
+    "379eb7b8f33695e45554f27d": "e4e12752bb318707ad6baf6a",
     "397f3f954f25097cc530d369": "914c2bb34d6f58d27306ce88",
     "3a0efe8d784c8b3ee87932d8": "ac35884cf75c754058eee6fb",
     "3adc56eee7ea5ce6a3bb5601": "fe66c82af95ccee7aed84375",
@@ -3802,6 +4079,7 @@
     "4301232de509de9cb54062ac": "310d6ffede39a0922d9fce01",
     "470004189e36cf8ada74156c": "719508e25ad4a462a88af741",
     "4822935ff953edeeac883b88": "90c1d8f1d50eac99cdcac3da",
+    "4c901d2040af86871ff43183": "5794f5d070be564be7471cbe",
     "4cb3adfcc39b6f675caae73f": "836ca4c7aac5b46bb325a373",
     "4f2b22c617bcc3b6a3c34e86": "1036e0e56f5b918b4033c685",
     "4feecdd6f7f9a28ff27aaf90": "56f3cd8a002709c0520c8135",
@@ -3820,6 +4098,7 @@
     "6a6989f33a7c4cc1b8aa9631": "c0b2f47a5258fb347101c0ea",
     "6b00d0831c1cf2c0deb99e02": "b9b321ab3301d6941fc72eed",
     "6c9a914b59f7cc62e064da11": "031d3a873a1eebb078b968a8",
+    "6cf12e00faeb07df28f77439": "20da5a42dcf1cad1b24f6161",
     "6ee53c3ac97ce32cd1204be2": "82856034c4fe461dba1daea9",
     "6f1562624a1656c7cb6778e5": "2d8bf4c68d0698594a177b13",
     "6f7a9b06e7049095ed2602b1": "80b7f898edd17a25ce733e75",
@@ -3831,10 +4110,12 @@
     "78a3b42e4346a70cf31bac33": "217372d66f5e2e1cbd005244",
     "7bf4cfc6b024f5229f1b6b5c": "89efa72238882ef3499f48ea",
     "7da686ac457474815dbe3c79": "5a80d39aeec5c4f68f09156a",
+    "7e0e915dc6f25386aed1226a": "9b457225f66c1a23f3c47c1a",
     "7e343c2a4d181916fb086142": "1b819194dafb895f2cbd27b4",
     "7e896c3d1583ff8c03ab4578": "4eef6fc4409eb82504c77098",
     "7f4215bae95670c0a46365d8": "8f9742171d98412e1df7e9c4",
     "7f735cfba2ca36a8c961f4a4": "85bb43cd417de83bfa73eedc",
+    "80301264a4e6166e22251c64": "07838bfefa5d1a132be2e3a9",
     "80cc1bfb055c26805b3e014e": "42d00b900ad895e53ef8d094",
     "81017530e188b0031075438a": "a260c2c6b40e30f7a75ccf2d",
     "81778bd398de9ed5de487825": "d4c95997c88966d84210b382",
@@ -3844,6 +4125,7 @@
     "84548b6f227c89af1f1b4a43": "e0008008019e15f3b2e827af",
     "85b516c7958fafd149a7f9bf": "2fc3ea4576644df09e7dc1fd",
     "8711e3744a51efeb270ece59": "e0172192dba93ad752757edf",
+    "8774863d7fdaad1b48fa6216": "298219f83ea420bad28481e8",
     "88387deff9047e3378327e0b": "7b6882c047ed536854199e48",
     "8a73ef45914bcf879a59b5b7": "82d2f17f5aa18c7b309f09ac",
     "8ecadb2780a196349b6e20b2": "f5a220e504a4424febbf890a",
@@ -3861,6 +4143,7 @@
     "a9cf5a8ed5fea1ebc3fadf4c": "fec7fcebf082127c996c964d",
     "acd2b480c59a60654c433704": "181a3e27e3f990f8df319c07",
     "b1483d0f0cdad895081007d2": "e4e7197b97adecc71664b263",
+    "b1c7d67b1d511ba88d1f3609": "31b6149c95226bd7fb479ca6",
     "b57bfd9731882042a53cf371": "e1b20d7d277ec789aa574eda",
     "b5e93e4b9395a290125b0d6b": "bfc9729fb4feeb2c4478947e",
     "b8381dae0365c411cec395b6": "4aacd6db98f0ce728852aa97",
@@ -3868,6 +4151,7 @@
     "c074e470adb80a0607611679": "8b743fb90d950c337a4c4fa2",
     "c1dda3cd41a75ecd1719c139": "23c8d548e376a9e07dd85425",
     "c417a506417c871938fcffd3": "ef5a0c7a671c18f72055f81b",
+    "c41d45ff99c542f3d1591f07": "57d1fdb4e26a6fd0c0ceca60",
     "c8b6a10955bd39be0bc6335c": "bf25ec00675a66c93414ad3f",
     "c93886a2ca2b280e5f14eed9": "4489f1ec837b21105b76efc2",
     "ca5d7a185b5e7b8aaa4c4466": "14e9fd7600d4e56c94e43ca9",
@@ -3876,6 +4160,8 @@
     "cd2274c34ed0febf2bae06a8": "52b4ff006608427eac1ce16e",
     "ce6391f4eb19a8f5308738cb": "757907cf022adcfe7bd4ffd7",
     "d02a0b2e261d742f25b68e0a": "b2c9db5f7d3cbef5edd82cbf",
+    "d1b744c3f2e86b4d9dac69f8": "385858176152fa881e1cf223",
+    "d2ed03d713c1616f7ad867ff": "0c96df5672d8c113ee8ea8b7",
     "d4722c855927dab3c8312317": "6ddecc860d2a21d4297bea0f",
     "d597ec9175865a0738546ac7": "d829c9e1a7accb7452b5f245",
     "d6d12a74d4e4fc5c8fd6b2ee": "fb43e5c64d752ceb82bb010d",
@@ -3891,7 +4177,9 @@
     "e8381c18562a14bd3dd628fa": "cdda43495fff2146d916d3c0",
     "ea9616091809d517c793b639": "0ed0aef093f0b8575b1c1ca4",
     "eaf9c5035c57432f45e8b22a": "1dfa262c38fdcb1167445258",
+    "eb49f4f380c140daf34fe5ab": "663b0d8836e2cf80d5f60fe2",
     "eb565eae72500262a5f00840": "b28d79d4d0411865a4222250",
+    "edc829bf3e2a5bbffa2ec7c5": "1990a70f57aa486a86bb1379",
     "edd02971bd52fd7e59e7b55c": "4ccfa36bdfe2167c7c1c47eb",
     "eeccff3d306381218b4a2d26": "82620b8b9c8dc32060ce366f",
     "f2e08e2e95eaa098a2acce90": "fcc0c1ea72e7998684144a2e",
