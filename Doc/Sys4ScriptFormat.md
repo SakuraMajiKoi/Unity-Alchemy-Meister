@@ -1,5 +1,11 @@
 # SYS4 Script Structure and Startup Trace
 
+## Darkshade source/control leads — not investigated yet
+
+The [reconciliation](DarkshadeReconciliation.md) adds an explicitly provisional [intake](<Game Systems/DarkshadeUninvestigated.md>) without replacing established contracts. New source-model claims include 317 scene filename candidates / 1,794 joined roots; 7,678 selected raw03 sites (3,733 literal / 3,945 dynamic); 3,944 immediate same-pointer bindings plus SYSTEM4's direct global1270 call; and a 92-source literal-only helper closure. See N18–N28 for source profiles, predicate/alias limits, provider/index/description joins and physical-version counts.
+
+These claims are **not investigated yet**. Metadata walks retain possible branches and conditional continuation, not executed call targets or a complete CFG. Additional bank/observer claims (N17), AGERC service linkage (N29), direct raw93/raw09 effects (N30) and external writer/append feasibility (N31) likewise remain candidates. The existing operand order, faults, frame ownership, waits and persistence evidence below stays authoritative.
+
 ## Scope and evidence
 
 Clean-room Unity parser/trace milestone completed 2026-08-15. Facts were cross-checked against pinned `Eushully-Decompiler` and MIT-licensed `Eushully-Bin-Editor` opcode research, then validated independently against user-owned files. Runtime contains new C# implementation plus curated interface facts only; no proprietary script bytes or third-party implementation code.

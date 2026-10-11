@@ -159,12 +159,17 @@ public sealed class Sys4Script
     public int InstructionDataEnd { get; }
     public IReadOnlyDictionary<uint, Sys4DataArray> DataArrays { get; }
     public IReadOnlyDictionary<uint, string> DataStrings { get; }
+    // Footer table 1 (header 0x24/0x28): loader 0040E6B0 binds it to context
+    // 57FF4 (length) / 57FF8 (pointer); values are the script's 0x71 block word offsets.
+    public IReadOnlyList<int> BlockTable { get; }
 
     public Sys4Script(Sys4Header header, IReadOnlyList<Sys4Instruction> instructions, int instructionDataEnd,
         IReadOnlyDictionary<uint, Sys4DataArray>? dataArrays = null,
-        IReadOnlyDictionary<uint, string>? dataStrings = null)
+        IReadOnlyDictionary<uint, string>? dataStrings = null,
+        IReadOnlyList<int>? blockTable = null)
     {
         Header = header;
+        BlockTable = blockTable == null ? Array.Empty<int>() : Array.AsReadOnly(new List<int>(blockTable).ToArray());
         var frozenInstructions=new Sys4Instruction[instructions.Count];
         var instructionIndex=new Dictionary<int,Sys4Instruction>(instructions.Count);
         for(var index=0;index<instructions.Count;index++)
@@ -286,7 +291,10 @@ public static class Sys4ScriptParser
 
         if (position != instructionEnd)
             throw new Sys4FormatException($"Instruction stream ended at 0x{position:X}, expected 0x{instructionEnd:X}.");
-        return new Sys4Script(header, instructions, instructionEnd, dataArrays, dataStrings);
+        var blockTable = new int[header.Tables[0].Length];
+        for (var index = 0; index < blockTable.Length; index++)
+            blockTable[index] = unchecked((int)Sys4Header.ReadU32(data, header.Tables[0].ByteOffset + index * 4));
+        return new Sys4Script(header, instructions, instructionEnd, dataArrays, dataStrings, blockTable);
     }
 
     private static int CheckedDataOffset(uint wordOffset, int fileLength, string kind)
@@ -335,6 +343,10 @@ internal static class Sys4StartupOpcodeCatalog
             0x20F => 3, 0x210 => 1, 0x211 => 1,
             0x1B1 => 1, 0x1B4 => 0, 0x1C1 => 3, 0x212 => 2, 0x213 => 3,
             0x248 => 1, 0x25A => 1, 0x2BC => 11, 0x2DB => 1,
+            // Resource109 (SC0000) literal call-script closure framing, native catalog arity matched
+            // against all 64 identical-SHA Readable listings (Audit-NativeScenarioClosure504).
+            0x32 => 10, 0x19E => 2, 0x1A0 => 9, 0x1A1 => 2, 0x1AB => 2, 0x1AC => 3, 0x1AE => 3, 0x1AF => 3,
+            0x1BD => 1, 0x1C8 => 2, 0x1D1 => 5, 0x1D4 => 4, 0x233 => 5,
             0x1 => 0, 0x2 => 0, 0x3 => 1, 0x5 => 0, 0x8 => 1, 0x9 => 0, 0x21 => 2, 0x22 => 2, 0x24 => 2, 0x25 => 3, 0x28 => 4,
             0x50 => 3, 0x51 => 3, 0x52 => 3, 0x53 => 3, 0x54 => 3, 0x55 => 2,
             0x56 => 3, 0x57 => 3, 0x58 => 3, 0x59 => 3, 0x5A => 3, 0x5B => 3, 0x5C => 3,

@@ -1,0 +1,291 @@
+{
+  "status": "PASS",
+  "scope": "raw edge-relaxation region after external cell-validation gate; mocked queue append; no full path/native/runtime execution",
+  "effective_vfs": "logical_id=MVSEEK.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x4FFBB837\nlength=5756\nsha256=82732289F54E34771ADDD2EB2B182B5C980E3DAB1BA0A1EC5C1DCCC6D5CD8281\nheader=5359533434333320170B000001000000010000000600000001000000010000001C000000000000008D050000000000008D050000030000008D050000A0000000\ndimensions=unsupported\n",
+  "instructions": 27,
+  "cases": 1728,
+  "event_digest": "76544f82339c3467bafc846726a612d963b4048132fd692f89b62b700e161426",
+  "samples": [
+    {
+      "steps": 5,
+      "resource": 0,
+      "old_steps": 4,
+      "old_resource": 0,
+      "old_composite": 4,
+      "threshold": 5,
+      "accepted": true,
+      "events": [
+        [
+          "write",
+          "0x51b6c",
+          4
+        ],
+        [
+          "write",
+          "0x523f7",
+          0
+        ],
+        [
+          "write",
+          "0x526d0",
+          0
+        ],
+        [
+          "append-queue0",
+          196612
+        ]
+      ]
+    },
+    {
+      "steps": 5,
+      "resource": 0,
+      "old_steps": 4,
+      "old_resource": 1,
+      "old_composite": 65540,
+      "threshold": 5,
+      "accepted": false,
+      "events": []
+    },
+    {
+      "steps": 5,
+      "resource": 0,
+      "old_steps": 5,
+      "old_resource": 0,
+      "old_composite": 5,
+      "threshold": 5,
+      "accepted": true,
+      "events": [
+        [
+          "write",
+          "0x51b6c",
+          4
+        ],
+        [
+          "write",
+          "0x523f7",
+          0
+        ],
+        [
+          "write",
+          "0x526d0",
+          0
+        ],
+        [
+          "append-queue0",
+          196612
+        ]
+      ]
+    },
+    {
+      "steps": 5,
+      "resource": 0,
+      "old_steps": 5,
+      "old_resource": 1,
+      "old_composite": 65541,
+      "threshold": 5,
+      "accepted": false,
+      "events": []
+    },
+    {
+      "steps": 5,
+      "resource": 15,
+      "old_steps": 4,
+      "old_resource": 0,
+      "old_composite": 4,
+      "threshold": 5,
+      "accepted": true,
+      "events": [
+        [
+          "write",
+          "0x51b6c",
+          4
+        ],
+        [
+          "write",
+          "0x523f7",
+          15
+        ],
+        [
+          "write",
+          "0x526d0",
+          0
+        ],
+        [
+          "append-queue0",
+          196612
+        ]
+      ]
+    },
+    {
+      "steps": 5,
+      "resource": 15,
+      "old_steps": 4,
+      "old_resource": 1,
+      "old_composite": 65540,
+      "threshold": 5,
+      "accepted": false,
+      "events": []
+    },
+    {
+      "steps": 5,
+      "resource": 15,
+      "old_steps": 5,
+      "old_resource": 0,
+      "old_composite": 5,
+      "threshold": 5,
+      "accepted": true,
+      "events": [
+        [
+          "write",
+          "0x51b6c",
+          4
+        ],
+        [
+          "write",
+          "0x523f7",
+          15
+        ],
+        [
+          "write",
+          "0x526d0",
+          0
+        ],
+        [
+          "append-queue0",
+          196612
+        ]
+      ]
+    },
+    {
+      "steps": 5,
+      "resource": 15,
+      "old_steps": 5,
+      "old_resource": 1,
+      "old_composite": 65541,
+      "threshold": 5,
+      "accepted": false,
+      "events": []
+    },
+    {
+      "steps": 5,
+      "resource": 16,
+      "old_steps": 4,
+      "old_resource": 0,
+      "old_composite": 4,
+      "threshold": 4,
+      "accepted": true,
+      "events": [
+        [
+          "write",
+          "0x51b6c",
+          4
+        ],
+        [
+          "write",
+          "0x523f7",
+          16
+        ],
+        [
+          "write",
+          "0x526d0",
+          0
+        ],
+        [
+          "append-queue0",
+          196612
+        ]
+      ]
+    },
+    {
+      "steps": 5,
+      "resource": 16,
+      "old_steps": 4,
+      "old_resource": 1,
+      "old_composite": 65540,
+      "threshold": 4,
+      "accepted": false,
+      "events": []
+    },
+    {
+      "steps": 5,
+      "resource": 16,
+      "old_steps": 5,
+      "old_resource": 0,
+      "old_composite": 5,
+      "threshold": 4,
+      "accepted": false,
+      "events": []
+    },
+    {
+      "steps": 5,
+      "resource": 16,
+      "old_steps": 5,
+      "old_resource": 1,
+      "old_composite": 65541,
+      "threshold": 4,
+      "accepted": false,
+      "events": []
+    },
+    {
+      "steps": 5,
+      "resource": 17,
+      "old_steps": 4,
+      "old_resource": 0,
+      "old_composite": 4,
+      "threshold": 4,
+      "accepted": true,
+      "events": [
+        [
+          "write",
+          "0x51b6c",
+          4
+        ],
+        [
+          "write",
+          "0x523f7",
+          17
+        ],
+        [
+          "write",
+          "0x526d0",
+          0
+        ],
+        [
+          "append-queue0",
+          196612
+        ]
+      ]
+    },
+    {
+      "steps": 5,
+      "resource": 17,
+      "old_steps": 4,
+      "old_resource": 1,
+      "old_composite": 65540,
+      "threshold": 4,
+      "accepted": false,
+      "events": []
+    },
+    {
+      "steps": 5,
+      "resource": 17,
+      "old_steps": 5,
+      "old_resource": 0,
+      "old_composite": 5,
+      "threshold": 4,
+      "accepted": false,
+      "events": []
+    },
+    {
+      "steps": 5,
+      "resource": 17,
+      "old_steps": 5,
+      "old_resource": 1,
+      "old_composite": 65541,
+      "threshold": 4,
+      "accepted": false,
+      "events": []
+    }
+  ],
+  "script_sha256": "78480f29f0a1ac6b50e17c3d720a32a658b458edefc8140a7194fc0061c86936"
+}

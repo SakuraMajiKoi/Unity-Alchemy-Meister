@@ -746,6 +746,37 @@
       "subsystem": "Unity channel host portability",
       "test": "ManagedSoundChannel488Unity"
     },
+    "25c7084482d4fe4a40deaf13": {
+      "build": "CombatBoundaryProbe Debug 2026-10-11T13:43:27 (SC0000 scenario images + timed 0x6E reveal)",
+      "candidate_family": "749e421e23dae45b465ba36a",
+      "cause": null,
+      "classification": "performance-budget",
+      "normalized_signature": "LOGO modal single-pass spike: pass196 16.92ms (vm 15.65ms incl movie 14.6ms, copy 9.6ms, publish 5.0ms), no GC; other 282 passes within budget",
+      "occurrences": {
+        "484a0663fe0ea0d1be13f848": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeScenario505Dev10/native-opening360-frame-budget.json",
+            "sha256": "4344534388019c589e1e7b9fe5b8c576c6ee4c26fa74801b8d623c9ed64fee6e"
+          },
+          "measurements": {
+            "copyMs": 9.5756,
+            "frameMaxMs": 16.9206,
+            "gc": 0,
+            "movieMs": 14.5853,
+            "pass": 196,
+            "publishMs": 4.9822,
+            "renderMs": 1.2709,
+            "vmMs": 15.6497
+          },
+          "raw_signature": "InvalidOperationException Native ADV startup: actual scoped LOGO modal host/render calls meet strict frame budget",
+          "recorded_build": "CombatBoundaryProbe Debug 2026-10-11T13:43:27 (SC0000 scenario images + timed 0x6E reveal)",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "logo-modal-frame-budget",
+      "test": "CombatBoundaryProbe --native-startup-title364 single dev run (LOGO modal movie frame budget)"
+    },
     "260ec3d7582d6c70a96ca6cd": {
       "build": "Unity 6000.5.8f1 batch, workspace sources at 2026-10-11 503 (ADV text owner); probe dll 10:02:44",
       "candidate_family": "821cd112adf76aa38b4685ad",
@@ -3426,6 +3457,37 @@
       "subsystem": "isolated floor1 oracle generator",
       "test": "Build-NativeFloorInverse415.ps1"
     },
+    "d5c43d3645408fdbf9b0e2b6": {
+      "build": "CombatBoundaryProbe Debug 2026-10-11T14:09:55 (native 0x72 wait-for-input + read-text DB, untested beyond LOGO)",
+      "candidate_family": "7257781a7c10e503d138797b",
+      "cause": null,
+      "classification": "performance-budget",
+      "normalized_signature": "LOGO modal single-pass spike: pass250 24.92ms (vm 24.29ms incl movie 23.67ms, copy 3.15ms, publish 20.50ms), no GC; other 282 passes within budget",
+      "occurrences": {
+        "9efe384158809945eb9d59d4": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeWait506Dev1/native-opening360-frame-budget.json",
+            "sha256": "7b7fd00491c13a46f8b1d01d8098a82dc3990457fba20f6c554a0e6302d5f43d"
+          },
+          "measurements": {
+            "copyMs": 3.1469,
+            "frameMaxMs": 24.9209,
+            "gc": 0,
+            "movieMs": 23.6722,
+            "pass": 250,
+            "publishMs": 20.5031,
+            "renderMs": 0.6314,
+            "vmMs": 24.2895
+          },
+          "raw_signature": "InvalidOperationException Native ADV startup: actual scoped LOGO modal host/render calls meet strict frame budget",
+          "recorded_build": "CombatBoundaryProbe Debug 2026-10-11T14:09:55 (native 0x72 wait-for-input + read-text DB, untested beyond LOGO)",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "logo-modal-frame-budget",
+      "test": "CombatBoundaryProbe --native-startup-title364 single dev run (LOGO modal movie frame budget)"
+    },
     "d75e4682f3615913cde0cb49": {
       "build": "NativeGenuineStream467Build",
       "candidate_family": "5aa00e0faf03ab506b412969",
@@ -4070,6 +4132,7 @@
     "4301232de509de9cb54062ac": "pinned",
     "470004189e36cf8ada74156c": "pinned",
     "4822935ff953edeeac883b88": "pinned",
+    "484a0663fe0ea0d1be13f848": "pinned",
     "4c901d2040af86871ff43183": "pinned",
     "4cb3adfcc39b6f675caae73f": "pinned",
     "4f2b22c617bcc3b6a3c34e86": "pinned",
@@ -4132,6 +4195,7 @@
     "9a9b2ae562536d1c4332520a": "pinned",
     "9b255cda99721392a6cbd9d9": "pinned",
     "9daaf950298f7c501b4bfe3d": "pinned",
+    "9efe384158809945eb9d59d4": "pinned",
     "a04e7b1279fdfbef0c33b367": "pinned",
     "a0cd969699984362b62409cc": "pinned",
     "a8aced8e18354ebbee325007": "pinned",
@@ -4238,6 +4302,7 @@
     "4301232de509de9cb54062ac": "310d6ffede39a0922d9fce01",
     "470004189e36cf8ada74156c": "719508e25ad4a462a88af741",
     "4822935ff953edeeac883b88": "90c1d8f1d50eac99cdcac3da",
+    "484a0663fe0ea0d1be13f848": "25c7084482d4fe4a40deaf13",
     "4c901d2040af86871ff43183": "5794f5d070be564be7471cbe",
     "4cb3adfcc39b6f675caae73f": "836ca4c7aac5b46bb325a373",
     "4f2b22c617bcc3b6a3c34e86": "1036e0e56f5b918b4033c685",
@@ -4300,6 +4365,7 @@
     "9a9b2ae562536d1c4332520a": "af66c775bca09255c249222e",
     "9b255cda99721392a6cbd9d9": "50d4f750f246445fe5a4712f",
     "9daaf950298f7c501b4bfe3d": "0d15cf52adf1d3a80630ee4f",
+    "9efe384158809945eb9d59d4": "d5c43d3645408fdbf9b0e2b6",
     "a04e7b1279fdfbef0c33b367": "aa353e4e0503dc39b2cb6f24",
     "a0cd969699984362b62409cc": "023f84e59b4052f6f737115f",
     "a8aced8e18354ebbee325007": "29642bde55d64fb6d68994a3",

@@ -1,0 +1,4 @@
+PASS effective MVSEEK/SETEN/FELLOWSTATUS/STATUS hashes and numeric listings pinned in both roots
+PASS column 8 has independent MVSEEK, FELLOWSTATUS, and STATUS consumers
+PASS column 9 has FELLOWSTATUS direct consumer and SETEN 0..13 loop consumer
+PASS column 13 has independent FELLOWSTATUS and STATUS consumers; SETEN loop covers it

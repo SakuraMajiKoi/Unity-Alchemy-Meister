@@ -1,0 +1,194 @@
+{
+  "scope": "independent research checks only; no native/runtime/Unity parity",
+  "results": [
+    {
+      "name": "field-filter",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Doc\\Game Systems\\AI\\Ranking\\project_field_filter.py",
+        "--verify"
+      ],
+      "script_sha256": "f6341b547534e62b74947c37b0f7fa32ca4de2df38bda75fb4bf0e856d27c751",
+      "script_stable": true,
+      "exit_code": 0,
+      "elapsed_seconds": 0.09101710002869368,
+      "stdout_sha256": "d579d72728c54070f04bc58da09e9fb5f4449b816f35a205346e987dae835413",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pass": true
+    },
+    {
+      "name": "decision-frontier",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Doc\\Game Systems\\AI\\Ranking\\audit_decision_frontier.py",
+        "--verify"
+      ],
+      "script_sha256": "3e735c26dcb95248b318a591a175cd04df5c1703e709a72d65c0a9be77b49f14",
+      "script_stable": true,
+      "exit_code": 0,
+      "elapsed_seconds": 0.07293270016089082,
+      "stdout_sha256": "90f11a74c13eebc69a75b6de0cbb3a04c4e590094f50f683ca04c2a7becb73fd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pass": true
+    },
+    {
+      "name": "candidate-ranking",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Doc\\Game Systems\\AI\\Ranking\\project_rtn_b005_selection.py",
+        "--verify"
+      ],
+      "script_sha256": "ea974481e163ea814434ab1adc42c447ecb1493072611d757a6d36c9262fe841",
+      "script_stable": true,
+      "exit_code": 0,
+      "elapsed_seconds": 0.09885080019012094,
+      "stdout_sha256": "6f0b2f12ccc5d13cbae0a3c88f905cd32c2ef7e76250c5d48c0fefda33c90d8d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pass": true
+    },
+    {
+      "name": "observed-rolls",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Doc\\Game Systems\\RNG\\Routes\\audit_c2j_calcdmg_route.py"
+      ],
+      "script_sha256": "8560e10e945a8a5b2f1825b35180507d83c6d590eaf92443f40f96c53f85fc4b",
+      "script_stable": true,
+      "exit_code": 0,
+      "elapsed_seconds": 1.161784800235182,
+      "stdout_sha256": "3ecc81225224e77da7b08c61f70535a1145081453f2588b8f5f74dee9c593d84",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pass": true
+    },
+    {
+      "name": "exchange-projection",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Doc\\Game Systems\\RNG\\Routes\\audit_closed_exchange_projection.py"
+      ],
+      "script_sha256": "dde165b4a47a639545e2630af0ba588816d9cad0a4daaae134062ce51ab7bedf",
+      "script_stable": true,
+      "exit_code": 0,
+      "elapsed_seconds": 0.5715284999459982,
+      "stdout_sha256": "9647d38eaa9653b6bea08c03b0027980f5f0390fe92cb9951201c24c788168e3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pass": true
+    },
+    {
+      "name": "field-consumers",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Doc\\Game Systems\\RNG\\Routes\\FieldConsumers\\audit_field_consumers.py"
+      ],
+      "script_sha256": "31039986092b7b98daecff3a9ec972921763f5d3c69f977bfd56e6b1085b22bf",
+      "script_stable": true,
+      "exit_code": 0,
+      "elapsed_seconds": 0.8465706002898514,
+      "stdout_sha256": "67904034023bcc8134f495d71ac80295f3238a1fa3d033749cda6890c56f4991",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pass": true
+    },
+    {
+      "name": "status-gate",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Doc\\Game Systems\\Combat\\Modifiers\\calcill-threshold-audit.py"
+      ],
+      "script_sha256": "0a4333435c2814e32e33b8e8f6ac14d5c7460b60a05757b0e377c6b6b2eb47d8",
+      "script_stable": true,
+      "exit_code": 0,
+      "elapsed_seconds": 0.24644860019907355,
+      "stdout_sha256": "c3ba8081d8fca6e4183876133ff58b3cf5c8081c9b80531995e6af9d9be8de42",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pass": true
+    },
+    {
+      "name": "ratio-band",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Doc\\Game Systems\\Combat\\Modifiers\\CALCDMG-ratio-band-audit.py"
+      ],
+      "script_sha256": "7e6e35793c366cf0c8c35bfcacb34ac3dab77bc3fbf00bb5967d960b57c0a990",
+      "script_stable": true,
+      "exit_code": 0,
+      "elapsed_seconds": 0.2541360999457538,
+      "stdout_sha256": "4659a720017bf3fb39de947a32e6db30791637986506a32563e959eb2dca1c79",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pass": true
+    },
+    {
+      "name": "revision",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Doc\\Game Systems\\Tables\\FieldMeanings\\audit_revision.py",
+        "collected-revision-01"
+      ],
+      "script_sha256": "b26f1327b188451271a72c53515389ed2892c49f25d6fb182dff1479a31b9351",
+      "script_stable": true,
+      "exit_code": 0,
+      "elapsed_seconds": 0.5831981999799609,
+      "stdout_sha256": "8bf79a41cb6ef8d3d4df091b4d5bea07c5248c0ffa5f4962f94f37f7435b7099",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pass": true
+    },
+    {
+      "name": "parameter-fields",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Doc\\Game Systems\\Tables\\FieldMeanings\\audit_parameter_fields.py",
+        "collected-param-01"
+      ],
+      "script_sha256": "edf3dde47ce2f1be4c80d32f1dd306ab55816222700659c040bab3c135df776e",
+      "script_stable": true,
+      "exit_code": 0,
+      "elapsed_seconds": 0.16524500027298927,
+      "stdout_sha256": "a56966ed800dcb14d8852c795e69ae17289cdb781c86ac9ffe8a09873b932b66",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pass": true
+    },
+    {
+      "name": "coordinate-bonus",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Doc\\Game Systems\\Combat\\Terrain\\audit_coordinate_bonus.py",
+        "collected-bonus-01"
+      ],
+      "script_sha256": "1a0286da655b825b7c356533f030ff6dd6b09b4ea12355b109deb5eecfdc0d2e",
+      "script_stable": true,
+      "exit_code": 0,
+      "elapsed_seconds": 0.24748100014403462,
+      "stdout_sha256": "abcc22b7228f1c1c4f35b5e7b02f7cb27682d62a0db5c918b89fbd95244ed4ff",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pass": true
+    },
+    {
+      "name": "bonus-writers",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Doc\\Game Systems\\Combat\\Terrain\\audit_bonus_rows.py",
+        "collected-rows-01"
+      ],
+      "script_sha256": "471ed616e99eb77267bb530a3d8ba619c6991b91cdc1964efda3dcc34a91184e",
+      "script_stable": true,
+      "exit_code": 0,
+      "elapsed_seconds": 0.16870279982686043,
+      "stdout_sha256": "d8070b3895c19e3e111b887c55242e20fbc50f24c9ca2fa69488f5a579aa2be7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pass": true
+    }
+  ],
+  "passed": 12,
+  "commands": 12
+}

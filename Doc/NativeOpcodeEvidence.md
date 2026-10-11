@@ -1,5 +1,11 @@
 # Native Opcode Evidence
 
+## Darkshade native leads — not investigated yet
+
+The [documentation reconciliation](DarkshadeReconciliation.md) retains new external claims in the [uninvestigated intake](<Game Systems/DarkshadeUninvestigated.md>): native append opener `0x401410` may differ from the base patch trampoline (N15); feature flags may restrict constructor-registered handlers and external exports claim broader coverage (N16); six-bank swaps, allocation padding/sentinel extent and observation helpers need scoped layout checks (N17); AGERC callback/provider linkage and full direct raw93/raw09 effects extend the current native frontier (N29/N30).
+
+All are **not investigated yet** here. Matching executable/script hashes establish identity, not these additional semantics. External user approvals and reported IDA/live passes are attributed claims. Existing byte-pinned handler contracts, proof scopes and acceptance gates remain preferred; no conflicting claim was imported.
+
 ## Reproducible analysis boundary
 
 Analysis is read-only and clean-room. Generated Ghidra projects/reports live under ignored `Tools/Artifacts/`; only independently described interfaces and behavior enter Unity source.
@@ -425,7 +431,7 @@ Evidence: `Tools/Artifacts/OpcodeBatch/native-gsmes-tooltip/`, including handler
 
 Confidence: high for operands, message-speed field, string resolution, line lifecycle, external-context return, translated result, and authentic resume point.
 
-Progress503 (2026-10-11): the immediate path now runs on the canonical owner `Sys4NativeAdvText` (glyph vector, retained rect, reveal records, same-node rebuilds, edge-radius ellipse). `0x8B` (`0x0041D390`) writes `+0x14E9C`. Timed/ReadTextSkip/wrap/DBCS paths fail closed. Contracts and evidence: [NativeAdvText](NativeAdvText.md).
+Progress503 (2026-10-11): the immediate path now runs on the canonical owner `Sys4NativeAdvText` (glyph vector, retained rect, reveal records, same-node rebuilds, edge-radius ellipse). `0x8B` (`0x0041D390`) writes VM `+0x14E9C`, which is text-engine `+0x564` (text engine at VM `+0x14938`), confirming the earlier presentation-batch reading. Progress504 also adds native `0x197` → 44EFE0 secondary-font ownership (identical-record self rebuild only). Progress505 adds the timed branch (`0x0041C4DA`): with 14E98 ≠ 0 and no skip bit, 45B710 draws, then A5198 `|= 0x20000000`, 71F2C and `0x0044C8C0(14E98)` arm the 6390C timer; the main loop (`0x00411A40` @`0x004127BE`) runs `0x004070A0` per pass, which reveals one 450AC0 record per due `0x0044C9C0` period, or completes on the click edge 0x10 (59394 latch) or held skip 0x40 (71F1C = 0 → skip bit). ReadTextSkip, wrap, DBCS, the wheel branch and the 9D738 ≠ 1 `Sleep` path fail closed. Contracts and evidence: [NativeAdvText](NativeAdvText.md).
 
 ## Opcodes `0x238`, `0x24E`, and `0x21C`: Begin Game transition control
 
@@ -659,6 +665,8 @@ Four synthetic combinations prove ordinary write, low-bit preserve, high-bit who
 Handler `0x0041C780` evaluates one operand and writes progress three. It merges input action bit `0x40` with native force field `+0x13DC`, applies `message_ReadTextSkip` matching through latch `+0x7207C` and engine flag `0x08000000`, conditionally completes pending playback `+0x7209C`, initializes message-input/window state under flags `0x80000000/0x40000000`, and optionally schedules `message_AutoMessageTime1` when `+0x7208C` permits. Active text-skip performs final text completion.
 
 Synthetic tests prove normal, matching skip, forced-input, pending-completion, and automatic-delay branches. Authentic SC0000 executes six of 1,035 static sites, all with operand zero: six input resets/window initializations, no skip or automatic scheduling, final flags `0xC0000408`. Execution advances 462 instructions to `0x228 @ 0x3A40`: 1,530 instructions, call depth one. Both hidden modes pass. Boundary SHA-256 remains `AF1068319388783A00893D8916EFB391D22207501AF9F9C4CFC78EF7147408D1`; phase SHA-256 is `B1B1EFB12E0EFE2C2935AE65E89B3EB5D8E1266F0844BF347B6B8925D0DF4AE6`.
+
+Progress506 (2026-10-11): native `0x72` now runs on the canonical owners. It arms 0x80000000 and the 0x40000000 caret timer 63928 (`44C8F0`), and `452730(slot, −1, &63A04)` publishes the frame count. `00411A40` advances the caret per due `44C950` and services `00411390` then `Sleep(2)`. A click edge clears the wait, erases the indicator record and marks the block read in the VM+49F24 read-text database (46E410/46E530; drained by the next `0x71` via 46FB90/46F750). SC0000 services eight waits to `0x196` @0x3F68. See [NativeAdvText](NativeAdvText.md) Progress506; evidence `Tools/Artifacts/CombatC3Animated/NativeWait506Acceptance.json`.
 
 ## Opcode `0x228`: scene world-vector query
 

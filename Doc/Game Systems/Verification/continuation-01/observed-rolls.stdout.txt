@@ -1,0 +1,5 @@
+PASS VfsEntryProbe pinned hashes; BTL/CALCDMG/COMMITBTL resolve to manifest-matching bytes in both data roots
+PASS BTL 0x5680 enters CALCDMG; trace=input seed 2888055511 phase 10 draws 5158; 31,017 instruction rows
+PASS CALCDMG stored-roll order: lookup cursor 0, ADD, MOD20; lookup cursor 1, ADD, MOD20
+PASS recorded branch at 0x472C reaches 0x4884; alternate stored-roll lookup 0x47B8 is absent from this call
+PASS opcode 0x60 draws=0 in recorded CALCDMG call; RNG state/phase/draw count unchanged on every trace row

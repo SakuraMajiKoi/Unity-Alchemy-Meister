@@ -1,0 +1,170 @@
+{
+  "scope": "raw numeric RTN_B001 instruction interpreter compared with independent compacted-row equation; synthetic globals only, no SYS4/native/game execution",
+  "supersedes": "rtn_b001_b004_family_projection.json (incorrect assumption that scan index and eligible count were the same)",
+  "sources": {
+    "RTN_B001.BIN": {
+      "bytes": 808,
+      "sha256": "F675772502424C66D41FD0502453C40848B1AE96950A15760BBA87D57CDB7A97"
+    },
+    "RTN_B002.BIN": {
+      "bytes": 360,
+      "sha256": "D5280B41DAC9F3C0705942ED120CEF35DE782521EF0C680C908BBBABFF763D84"
+    },
+    "RTN_B003.BIN": {
+      "bytes": 188,
+      "sha256": "90B1890361950DA7D30A3EA559F3626CC0CCCE01FB4611613F033BCDD048D36E"
+    },
+    "RTN_B004.BIN": {
+      "bytes": 280,
+      "sha256": "DD02B5DF7671E2E1BB33AF23B202A57ABEA509FEB0B09AA109D290889A7B8B83"
+    }
+  },
+  "native_contract": "0x12F receives sort count as operand 4 and stably sorts indices ascending by signed unchecked key1+key2; 0x03 creates zero-initialized fresh local banks",
+  "equation": "Candidate scan i=0..999. If G[339002+i]>0 and G[0x3A1C80+i]!=2, eligible ordinal n increments; table cell is G[326108+G[2792329]*20+(n%20)], not i%20. Append key1=wrap32(0-wrap32(wrap32(weight<<16)+tableCell)), key2=0, and candidate ID i at compact ordinal n. 0x12F count is n. Stable ascending signed key sum selects compact position 0, then its stored candidate ID. When n=0, the explicit count-zero branch exits before output and success-flag writes.",
+  "cases": {
+    "rejected_rows_compacted_and_roll_uses_eligible_ordinal": {
+      "status": "PASS",
+      "result": {
+        "eligible_count": 2,
+        "sort_count_operand": 2,
+        "accepted_first": [
+          {
+            "candidate": 7,
+            "ordinal": 0
+          },
+          {
+            "candidate": 11,
+            "ordinal": 1
+          }
+        ],
+        "accepted_last": [
+          {
+            "candidate": 7,
+            "ordinal": 0
+          },
+          {
+            "candidate": 11,
+            "ordinal": 1
+          }
+        ],
+        "selected_candidate": 7,
+        "output_written": true,
+        "success_flag": 1,
+        "candidate_visit_count": 1000
+      }
+    },
+    "equal_keys_stable_first_eligible_wins": {
+      "status": "PASS",
+      "result": {
+        "eligible_count": 2,
+        "sort_count_operand": 2,
+        "accepted_first": [
+          {
+            "candidate": 2,
+            "ordinal": 0
+          },
+          {
+            "candidate": 6,
+            "ordinal": 1
+          }
+        ],
+        "accepted_last": [
+          {
+            "candidate": 2,
+            "ordinal": 0
+          },
+          {
+            "candidate": 6,
+            "ordinal": 1
+          }
+        ],
+        "selected_candidate": 2,
+        "output_written": true,
+        "success_flag": 1,
+        "candidate_visit_count": 1000
+      }
+    },
+    "exact_1000_eligible_rows": {
+      "status": "PASS",
+      "result": {
+        "eligible_count": 1000,
+        "sort_count_operand": 1000,
+        "accepted_first": [
+          {
+            "candidate": 0,
+            "ordinal": 0
+          },
+          {
+            "candidate": 1,
+            "ordinal": 1
+          },
+          {
+            "candidate": 2,
+            "ordinal": 2
+          }
+        ],
+        "accepted_last": [
+          {
+            "candidate": 997,
+            "ordinal": 997
+          },
+          {
+            "candidate": 998,
+            "ordinal": 998
+          },
+          {
+            "candidate": 999,
+            "ordinal": 999
+          }
+        ],
+        "selected_candidate": 0,
+        "output_written": true,
+        "success_flag": 1,
+        "candidate_visit_count": 1000
+      }
+    },
+    "no_eligible_rows_sort_count_zero_preserves_outputs": {
+      "status": "PASS",
+      "result": {
+        "eligible_count": 0,
+        "sort_count_operand": 0,
+        "accepted_first": [],
+        "accepted_last": [],
+        "selected_candidate": 55,
+        "output_written": false,
+        "success_flag": 44,
+        "candidate_visit_count": 1000
+      }
+    }
+  },
+  "sibling_numeric_cases_from_raw_anchors": {
+    "B002_both_positive_second_flag_priority": {
+      "output": 22,
+      "flag": 1
+    },
+    "B002_first_only": {
+      "output": 21,
+      "flag": 1
+    },
+    "B002_neither_positive_no_write": {
+      "output": null,
+      "flag": 0
+    },
+    "B003_positive_writes_zero": {
+      "output": 0,
+      "flag": 1
+    },
+    "B003_nonpositive_no_write": {
+      "output": null,
+      "flag": 0
+    },
+    "B004_selected_row7_positive": {
+      "output": 7,
+      "flag": 1
+    },
+    "B004_selected_row7_nonpositive": {
+      "output": null,
+      "flag": 0
+    }
+  }
+}

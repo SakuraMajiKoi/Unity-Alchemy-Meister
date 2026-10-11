@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\Tables\FieldMeanings\audit_revision.py", line 138, in <module>
+    try: run(out)
+         ~~~^^^^^
+  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\Tables\FieldMeanings\audit_revision.py", line 120, in run
+    assert 'sha256='+wanted.upper() in p.stdout,p.stdout
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: logical_id=CALCREVISE.BIN
+provenance=OriginalLoose: D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Original Translated Game\CALCREVISE.BIN
+length=8856
+sha256=E8DDEE4B02EE021AB4D69813DD3AACC239A7472509B5B892511BBC9B2067F662
+header=5359533434333320FB03000001000000010000000900000001000000010000001C00000000000000960800000100000096080000000000009708000061000000
+dimensions=unsupported
+

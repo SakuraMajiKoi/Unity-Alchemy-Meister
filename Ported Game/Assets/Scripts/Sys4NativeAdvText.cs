@@ -16,6 +16,10 @@ internal sealed class Sys4NativeMessageConfig
     internal int AutoLineFeed {get;}
     internal int? AuthoredAutoLineFeed {get;}
     internal int MessageSpeedWriteCount {get;private set;}
+    // 00471270 registers message:AdvanceMesOnWheel=0 (EBX zero) and set:WheelKeyDown=1;
+    // SYS4INI WHEELKEYDOWN imports message:WheelKeyDownOnTW, not these keys.
+    internal int AdvanceMesOnWheel {get;}=0;
+    internal int WheelKeyDown {get;}=1;
     private Sys4NativeMessageConfig(int? autoLineFeed){AuthoredAutoLineFeed=autoLineFeed;AutoLineFeed=autoLineFeed??1;}
     internal static Sys4NativeMessageConfig ResolveFirstRun(byte[] sys4ini)
     {
@@ -28,7 +32,8 @@ internal sealed class Sys4NativeMessageConfig
 // D3D 462DD0/460250 ->450AC0 reveal) and 0x6F (0041C580 ->45B0A0).
 // Glyph packets are prepared outside gameplay at the live font node; drawing
 // never creates GDI objects. Wrap (57C==1 overflow), DBCS, aspect0/2, 548==0,
-// 55C==0, line-layout mode (L.70==1), delayed reveal and ruby fail closed.
+// 55C==0, line-layout mode (L.70==1) and nonblank/DBCS ruby glyphs fail closed.
+// 0x196 (0041D3C0) ruby: 45B710 tail 4590D0 over the base records with the secondary font448.
 internal sealed class Sys4NativeAdvText
 {
     private readonly Sys4Vm vm;
@@ -44,18 +49,32 @@ internal sealed class Sys4NativeAdvText
     private bool sealedPreparation;
     internal readonly Sys4NativeMessageConfig Config;
     internal int MessageSpeed14E98 {get;private set;}
-    private int? field14E9C;
-    internal int Field14E9C=>field14E9C??throw new NotSupportedException("Native 14E9C has no reached write");
     internal int Native558 {get;}=0; //58C10.
     private int? reveal574;
     internal int Reveal574=>reveal574??throw new NotSupportedException("Native reveal cursor 574 has no reached write");
     internal int ShowCount {get;private set;}
+    internal int TimedShowCount {get;private set;}
+    internal int RevealAllCount {get;private set;}
+    // 6390C timer object armed by 0044C8C0(14E98) and queried by 0044C9C0.
+    internal Sys4NativeDeadlineTimer RevealTimer {get;}=new Sys4NativeDeadlineTimer();
+    internal int Native59394 {get;private set;} //00413E50 zero;004070A0 click completion sets1;0041C780 clears.
+    internal int Device9D738 {get;}
     internal int LineEndCount {get;private set;}
     internal int RevealedRecords {get;private set;}
     internal int SameNodeRebuilds {get;private set;}
     internal int PreparedPacketCount=>packetIds.Count;
+    //4590D0 inputs prepared cold: GetTextExtentPoint32A on font448 (secondary LOGFONT50C) per single-byte reading character.
+    private readonly Dictionary<byte,(int Cx,int Cy)> rubyExtents=new Dictionary<byte,(int,int)>();
+    private byte[]? rubyFont448;
+    internal int PreparedRubyExtents=>rubyExtents.Count;
+    internal int RubyCalls {get;private set;}
+    internal int RubyGlyphs {get;private set;}
+    internal int RubyBlankLocks {get;private set;}
+    internal int LastRubyB0 {get;private set;}
+    internal int LastRubyBc {get;private set;}
+    private const int Native355E8=0; //588D0 @00458A70 is its only writer (NativeRuby507Fields scan).
     internal Sys4NativeAdvText(Sys4Vm vm,Sys4NativeAdvLayouts layouts,Sys4PreparedNativeSurfaceWriter writer,Sys4PreparedNativeFontSession font,
-        Sys4NativeRecordRegistry records,Sys4NativeMessageConfig config,Sys4NativeWindowGeometry window)
+        Sys4NativeRecordRegistry records,Sys4NativeMessageConfig config,Sys4NativeWindowGeometry window,int device9D738)
     {
         this.vm=vm??throw new ArgumentNullException(nameof(vm));this.layouts=layouts??throw new ArgumentNullException(nameof(layouts));sources=layouts.Sources;
         this.writer=writer??throw new ArgumentNullException(nameof(writer));this.font=font??throw new ArgumentNullException(nameof(font));
@@ -67,6 +86,7 @@ internal sealed class Sys4NativeAdvText
         //460250 [40C].488 ? 1 : 4E0.
         f38=window.Flag488!=0?1f:window.Factor4E0;
         MessageSpeed14E98=config.MessageSpeed; //00415EF3 reads message_MessageSpeed at startup.
+        Device9D738=device9D738;
     }
     internal bool IsOwnedBy(Sys4Vm owner,Sys4NativeAdvLayouts table)=>ReferenceEquals(owner,vm)&&ReferenceEquals(table,layouts);
     private static long EllipseKey(int x,int y)=>((long)(uint)x<<32)|(uint)y;
@@ -97,23 +117,94 @@ internal sealed class Sys4NativeAdvText
             packetIds.Add((nodeId,ch),shared.AddPreparedPacket(packet));
         }
     }
+    // Reading characters of a 0x196 literal: control bytes draw as 0x20 (4590D0);DBCS and string extents of more than
+    // one character stay fail-closed at draw time. Measured on the DPI-unaware DISPLAY information DC like 588D0.
+    internal void PrepareRuby(string reading)
+    {
+        if(sealedPreparation||!sources.SourceSetupAllowed)throw new InvalidOperationException("Inactive ADV ruby preparation required.");
+        var record=font.RequireSecondaryFont448();
+        if(rubyFont448!=null&&!rubyFont448.AsSpan().SequenceEqual(record))throw new NotSupportedException("Native ruby font448 changed during preparation.");
+        var bytes=Sys4TextEncoding.ShiftJis.GetBytes(reading);var wanted=new List<uint>();
+        foreach(var raw in bytes)
+        {
+            if(raw==0)break;
+            if(Lead(raw))throw new NotSupportedException("Native ruby double-byte reading remains unrecovered.");
+            var ch=RubySingle(raw);if(!rubyExtents.ContainsKey(ch)&&!wanted.Contains(ch))wanted.Add(ch);
+        }
+        rubyFont448=record;if(wanted.Count==0)return;
+        var prepared=Sys4PreparedNativeFont.Prepare(record,wanted.ToArray(),new[]{0});
+        foreach(var ch in wanted){var e=prepared.GetGlyph(ch,0).TextExtent;rubyExtents.Add((byte)ch,(e.Width,e.Height));}
+    }
+    //4590D0 single-byte class: printable20..7E and A0..DF keep the byte;other non-lead bytes draw as20.
+    private static byte RubySingle(byte b)=>b>=0x20&&b<0x7f||b>=0xa0&&b<=0xdf?b:(byte)0x20;
     internal void Seal()=>sealedPreparation=true;
     private static bool Lead(byte b)=>b>=0x80&&!(b>=0xa0&&b<=0xdf);
     internal void SetMessageSpeed(int value)=>MessageSpeed14E98=value;
-    internal void SetField14E9C(int value)=>field14E9C=value; //0041D390.
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     private static int Ftol(double value)=>checked((int)Math.Truncate(value));
     private int EffectiveEffect=>vm.TextState.NativeField55C;
     private int Native548=>shared.Format==1?0:1; //SelectFormat(548,35584): format1 iff548==0.
     // 45C1F0: 35598=1;45B710;35598=0;repeat 450AC0 until nonzero.
-    internal void ShowImmediate(int slot,string text,uint flags5939C)
+    internal void ShowImmediate(int slot,string text,uint flags5939C,byte[]? reading=null)
     {
         if(!sealedPreparation)throw new InvalidOperationException("Sealed ADV text preparation required.");
-        shared.Native35598=1;Draw(slot,text,flags5939C);shared.Native35598=0;
+        shared.Native35598=1;Draw(slot,text,flags5939C,reading);shared.Native35598=0;
         while(Reveal(slot)==0){}
         ShowCount++;
     }
-    private int Draw(int slot,string text,uint flags)
+    // 0041C410 timed branch: 45B710 alone (it sets35598 itself after preflight);
+    // the caller owns A5198 bit0x20000000, 71F2C and the 44C8C0 timer start.
+    internal int ShowTimed(int slot,string text,uint flags5939C,byte[]? reading=null)
+    {
+        if(!sealedPreparation)throw new InvalidOperationException("Sealed ADV text preparation required.");
+        var drawn=Draw(slot,text,flags5939C,reading);
+        if(drawn!=0)TimedShowCount++;
+        return drawn;
+    }
+    // 004070A0 completion loops: repeat 450AC0 until nonzero.
+    internal void RevealAll(int slot){while(Reveal(slot)==0){}RevealAllCount++;}
+    internal void SetNative59394(int value)=>Native59394=value;
+    internal int WaitIndicatorFrames63A04 {get;private set;} //0x72 452730(slot,-1,&63A04) writes layout+5C.
+    internal int WaitIndicatorDrawCount {get;private set;}
+    //Inspection for oracles: record words0..11 (flags,source,rect,anchor,position) or null when absent.
+    internal uint[]? InspectRecord(int id)
+    {
+        Sys4NativeRecordMatrices record;
+        try{record=records.RequireExisting(id);}catch(InvalidOperationException){return null;}
+        var words=new uint[12];for(var k=0;k<12;k++)words[k]=record.Word(k*4);return words;
+    }
+    internal int WaitIndicatorEraseCount {get;private set;}
+    //00452730 wait indicator,D3D path (9D738==1). slot0 selects engine+4CC;the table is indexed directly.
+    //frame-1 publishes layout+5C then still draws cell -1 (C remainder/quotient);frame-2 erases record layout+64.
+    internal void DrawWaitIndicator(int slot,int frame)
+    {
+        if(Device9D738!=1)throw new NotSupportedException("Native wait-indicator GDI path (9D738!=1) is not modelled");
+        if(slot==0)slot=layouts.CurrentSlot;
+        var layout=layouts.RequireDirectSlot(slot);
+        if(layout.Word(0x58)==0)return;
+        int x,y;
+        var follow=layouts.WaitIndicatorFollowLastGlyph;
+        if(follow==1)
+        {
+            if(layout.GlyphCount==0)throw new NotSupportedException("Native wait-indicator pen read of an empty glyph vector");
+            var pen=layout.Glyph(layout.GlyphCount-1);
+            x=unchecked((int)layout.Word(0xc)+pen[1]+(int)layout.Word(0x50));y=unchecked((int)layout.Word(0x10)+pen[2]+(int)layout.Word(0x54));
+        }
+        else if(follow==0){x=unchecked((int)layout.Word(0x50)+(int)layout.Word(0xc));y=unchecked((int)layout.Word(0x54)+(int)layout.Word(0x10));}
+        else throw new NotSupportedException("Native wait-indicator anchor outside0/1 leaves position uninitialized");
+        var handle=unchecked((int)layout.Word(0x64));
+        if(frame==-1)WaitIndicatorFrames63A04=unchecked((int)layout.Word(0x5c));
+        else if(frame==-2){records.EraseForCommand(handle);WaitIndicatorEraseCount++;return;}
+        var columns=unchecked((int)layout.Word(0x60));
+        if(columns==0)throw new NotSupportedException("Native wait-indicator zero column count divides by zero");
+        int l40=(int)layout.Word(0x40),l44=(int)layout.Word(0x44),l48=(int)layout.Word(0x48),l4C=(int)layout.Word(0x4c);
+        var dx=unchecked((l48-l40)*(frame%columns));var dy=unchecked((l4C-l44)*(frame/columns));
+        var left=unchecked(l40+dx);var right=unchecked(l48+dx);
+        if(left<0||right<0)return;
+        records.EnsureForCommand(handle).SetDraw(unchecked((int)layout.Word(0x3c)),left,unchecked(l44+dy),right,unchecked(l4C+dy),(float)x,(float)y,0f);
+        WaitIndicatorDrawCount++;
+    }
+    private int Draw(int slot,string text,uint flags,byte[]? reading)
     {
         var bytes=Sys4TextEncoding.ShiftJis.GetBytes(text);var length=Array.IndexOf(bytes,(byte)0);if(length<0)length=bytes.Length;
         if(length==0)return 0;
@@ -145,6 +236,7 @@ internal sealed class Sys4NativeAdvText
                 else if(Config.AutoLineFeed==1)throw new NotSupportedException("Native ADV auto line-feed wrap path remains unrecovered.");
                 x=unchecked(x+advance);
             }
+            if(reading!=null)RubyPreflight(reading);
         }
         shared.Native3147C=0;shared.Native35598=1;
         layout.Snapshot(vm.TextState.FontFace,size,text55C,vm.TextState.PrimaryColorBgr,unchecked((uint)Native558),vm.TextState.SecondaryColorBgr,vm.TextState.FontWeight,vm.TextState.LayoutFirst,vm.TextState.LayoutSecond);
@@ -176,7 +268,69 @@ internal sealed class Sys4NativeAdvText
             layouts.AddTextHistory(slot,flags,startX,startY,rectRight,rectBottom,size,text55C,vm.TextState.PrimaryColorBgr,vm.TextState.SecondaryColorBgr,unchecked((uint)Native558),text);
         layout.AddRetained(flags,startX,startY,rectRight,rectBottom,size,text55C,text,vm.TextState.PrimaryColorBgr,unchecked((uint)Native558),vm.TextState.SecondaryColorBgr,vm.TextState.FontFace,vm.TextState.FontWeight,vm.TextState.LayoutFirst,vm.TextState.LayoutSecond);
         shared.Native35598=0;
+        if(reading!=null)
+        {
+            //45C16A: last (pen) record flag=1, then 4590D0(slot,reading,flags,close.right-start.x,&rec[start].x).
+            layout.Glyph(layout.GlyphCount-1)[0]=1;
+            Ruby(slot,layout,reading,flags,unchecked(rectRight-startX),n);
+        }
         return 1;
+    }
+    private int RubyLength(byte[] reading){var length=Array.IndexOf(reading,(byte)0);return length<0?reading.Length:length;}
+    // Everything 4590D0 needs, checked before 45B710 mutates anything.
+    private void RubyPreflight(byte[] reading)
+    {
+        var record=font.RequireSecondaryFont448();
+        if(rubyFont448==null||!rubyFont448.AsSpan().SequenceEqual(record))throw new NotSupportedException("Native ruby font448 extents unprepared for the current secondary LOGFONT.");
+        if(font.Graph.SourceB61C!=0)throw new NotSupportedException("Native ruby B61C!=0 (extents on font355C8) remains unrecovered.");
+        var length=RubyLength(reading);
+        if(length==0)throw new NotSupportedException("Native empty ruby reading (zero-length GetTextExtentPoint32A) remains unrecovered.");
+        if(length!=1)throw new NotSupportedException("Native multi-character ruby string extent remains unprepared.");
+        if(Lead(reading[0]))throw new NotSupportedException("Native ruby double-byte reading remains unrecovered.");
+        var ch=RubySingle(reading[0]);
+        if(!rubyExtents.ContainsKey(ch))throw new NotSupportedException("Native ruby extent unprepared.");
+        if(ch!=0x20)throw new NotSupportedException("Native ruby nonblank 45E4E0 glyph on font355C8 remains unrecovered.");
+    }
+    // 4590D0 (D3D 9D738==1): 31478=1 and font448 selected for its duration;layout+C8=-50C,+CC=355DC.
+    private void Ruby(int slot,Sys4NativeAdvLayouts.Layout layout,byte[] reading,uint flags,int width,int start)
+    {
+        var height50C=vm.TextState.SecondaryFontHeight;var size=unchecked(-height50C);
+        layout.Set(0xc8,size);layout.Set(0xcc,font.Native355DC);
+        var length=RubyLength(reading);
+        var cx=rubyExtents[RubySingle(reading[0])].Cx; //Whole string = its single character (length1 preflight).
+        var bc=unchecked(width-cx);var b0=0;
+        if(bc<1){b0=-(bc/2);bc=0;}else bc=unchecked((int)((uint)bc/(uint)((length+3)>>1)));
+        LastRubyB0=b0;LastRubyBc=bc;
+        var count=layout.GlyphCount;var saveX=layout.GlyphWord(count-1,1);var saveY=layout.GlyphWord(count-1,2);
+        var y=unchecked(layout.GlyphWord(start,2)+height50C); //+1 only when9D738!=1&&355E8==0.
+        var pen=layout.Glyph(count-1);pen[1]=unchecked(layout.GlyphWord(start,1)-b0+bc);pen[2]=y;
+        for(var at=0;at<length;at++)
+        {
+            var ch=RubySingle(reading[at]);var extent=rubyExtents[ch];
+            pen=layout.Glyph(layout.GlyphCount-1);
+            pen[3]=unchecked(pen[1]+extent.Cx);pen[4]=unchecked(pen[2]+extent.Cy);
+            //Font355C8 selected,GetTextMetricsA,45EB30(slot+14,...)->45E4E0. A blank only measures (BlankExtentMode
+            //404DA0) into its local pen and locks/unlocks the target;B61C==0 reselects font448.
+            RubyBlank(unchecked(slot+20));
+            var chText=Sys4TextEncoding.ShiftJis.GetString(new[]{ch});
+            if(unchecked((int)flags)>=0)
+                layouts.AddTextHistory(slot,flags|4,pen[1],pen[2],pen[3],pen[4],size,0,vm.TextState.PrimaryColorBgr,vm.TextState.SecondaryColorBgr,unchecked((uint)Native558),chText); //457A10.
+            layout.AddRetained(flags|4,pen[1],pen[2],pen[3],pen[4],size,0,chText,vm.TextState.PrimaryColorBgr,unchecked((uint)Native558),vm.TextState.SecondaryColorBgr,"",font.Native355DC,0,0); //454E90.
+            layout.PushGlyph(1,unchecked(bc/2+pen[3]),pen[2],0,0); //453800 single-byte advance bc/2.
+            RubyGlyphs++;
+        }
+        var last=layout.Glyph(layout.GlyphCount-1);last[1]=saveX;last[2]=saveY;last[0]=0;
+        RubyCalls++;
+    }
+    // 45E4E0 for a lone blank: 47BA80 geometry (zero size returns), 47E580 lock (failure returns), 47E600 unlock.
+    private void RubyBlank(int source)
+    {
+        if(!sources.TryReadTextSource(source,out var geometry)||geometry==null)throw new NotSupportedException("Native ADV ruby source absent.");
+        writer.RequireTextBinding(source,geometry);
+        if(geometry.Width==0||geometry.Height==0)return;
+        if(!sources.BeginTextureWriteForCommand(source,out _))return;
+        RubyBlankLocks++;
+        if(!sources.EndTextureWriteForCommand(source))throw new InvalidOperationException("Native ADV ruby texture unlock failed.");
     }
     // 462DD0 ->460250 for one character at35598=1;31478=0.
     private void Glyph(int source,int x,int y,int ascent,byte ch,Sys4PreparedNativeDirectGlyph? prepared,int height,int weight,int family,
@@ -234,7 +388,12 @@ internal sealed class Sys4NativeAdvText
                     if(effect==3&&Native548==0)throw new NotSupportedException("Native ADV 548==0 ellipse reveal offset remains unrecovered.");
                 }
             }
-            else throw new NotSupportedException("Native ADV flagged reveal record (355E8) remains unrecovered.");
+            else if(Native355E8==0&&effect==3)
+            {
+                //450CBF flagged (ruby) record under the ellipse effect: top/bottom-=56C and y-=56C/355E4.
+                top=unchecked(top-vm.TextState.LayoutSecond);bottom=unchecked(bottom-vm.TextState.LayoutSecond);
+                fy=(float)(fy-(double)vm.TextState.LayoutSecond/font.Graph.ScaleY);
+            }
             records.EnsureForCommand(unchecked((int)layout.Word(0x68)+index)).SetDraw(unchecked(slot+20),left,top,right,bottom,fx,fy,0f);
             RevealedRecords++;
             var flagOld=layout.GlyphWord(index,0);index++;reveal574=index;layout.Set(0x84,index);
@@ -268,8 +427,176 @@ public sealed partial class Sys4Vm
             throw new InvalidOperationException("Native ADV text requires one same-VM layout owner.");
         nativeAdvText=owner;
     }
+    private int _nativeTimedTextByteOffset=-1;
+    private uint _nativeTimedTextOpcode=0x6e;
+    // 00411A40 @004127BE: A5198 bit0x20000000 runs 004070A0 and no instruction this pass.
+    // Device word 9D738==1 selects the 0044C9C0 periodic timer (Sleep(14E98) path fails closed).
+    private Sys4VmTrace? PollNativeTimedText()
+    {
+        if(nativeAdvText==null||(NativeHostFlagsA5198&0x20000000u)==0)return null;
+        var owner=nativeAdvText;
+        if((NativeHostFlagsA5198&0x48100040u)!=0||NativeHostField635D8==0&&(NativeHostFlagsA5198&0x2000)!=0)
+            return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,_nativeTimedTextOpcode,_nativeTimedTextByteOffset,
+                "Native timed reveal with preceding 00411A40 manager branch is not modelled.");
+        if(_nativeInputHost is not ISys4NativeFlaggedInputHost input||_nativeInputCallbacks==null||owner.Device9D738!=1)
+            return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,_nativeTimedTextOpcode,_nativeTimedTextByteOffset,
+                "Native timed reveal requires the native input host and D3D device word9D738==1.");
+        var bank=_nativeInputCallbacks;var slot=TextState.NativeField71F2C;
+        try
+        {
+            bank.ClearPendingMask();bank.AccumulatePendingMask(input.ReadHeldActionMask()); //A519C=0;00466200.
+            if((bank.PendingMask&0x40)!=0)
+            {
+                if(bank.NativeField71F1C==0)
+                {
+                    NativeHostFlagsA5198=(NativeHostFlagsA5198&~0x20000000u)|0x08000000u;bank.ClearPendingMask();
+                    owner.RevealAll(slot);
+                    return Trace(_activeScript!,0,Sys4VmStopReason.StepLimit,_nativeTimedTextOpcode,_nativeTimedTextByteOffset,"native-timed-text-skip-completed");
+                }
+            }
+            else if(owner.Native59394!=0)
+            {
+                NativeHostFlagsA5198&=~0x20000000u;owner.RevealAll(slot);
+                return Trace(_activeScript!,0,Sys4VmStopReason.StepLimit,_nativeTimedTextOpcode,_nativeTimedTextByteOffset,"native-timed-text-completed");
+            }
+            else
+            {
+                bank.ClearPendingMask();bank.AccumulatePendingMask(input.ReadConsumingActionMask()); //A519C=0;004661C0.
+                if((bank.PendingMask&0x10)!=0)
+                {
+                    NativeHostFlagsA5198&=~0x20000000u;owner.SetNative59394(1);bank.ClearPendingMask();
+                    owner.RevealAll(slot);
+                    return Trace(_activeScript!,0,Sys4VmStopReason.StepLimit,_nativeTimedTextOpcode,_nativeTimedTextByteOffset,"native-timed-text-click-completed");
+                }
+                if(owner.Config.AdvanceMesOnWheel==1)
+                    return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,_nativeTimedTextOpcode,_nativeTimedTextByteOffset,
+                        "Native AdvanceMesOnWheel reveal completion (WheelKeyDown/1C34) is not modelled.");
+                bank.ClearField71F1C();
+            }
+            if(TimerState.PollNativePeriodic(owner.RevealTimer)<0)
+                return Trace(_activeScript!,0,Sys4VmStopReason.Waiting,_nativeTimedTextOpcode,_nativeTimedTextByteOffset,"native-timed-text-pending");
+            if(owner.Reveal(slot)==0)
+                return Trace(_activeScript!,0,Sys4VmStopReason.Waiting,_nativeTimedTextOpcode,_nativeTimedTextByteOffset,"native-timed-text-pending");
+            NativeHostFlagsA5198&=~0x20000000u;
+            return Trace(_activeScript!,0,Sys4VmStopReason.StepLimit,_nativeTimedTextOpcode,_nativeTimedTextByteOffset,"native-timed-text-revealed");
+        }
+        catch(NotSupportedException e)
+        {return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,_nativeTimedTextOpcode,_nativeTimedTextByteOffset,e.Message);}
+    }
+    private int _nativeMessageWaitByteOffset=-1;
+    internal int NativeMessageWaitCompletions {get;private set;}
+    internal int NativeHostShortSleeps {get;private set;}
+    //0046E410(5800C,57FF8,57FF4) then 0046E6D0(57FF0,index,57FF4) for the active context record.
+    private int RequireNativeReadMarkOwner()
+    {
+        if(_activeScriptId is not int scriptId)throw new NotSupportedException("Native read mark requires the loaded script word57FF0");
+        if((uint)_nativeInputSlot>=Sys4NativeInputCallbacks.ContextCount)throw new NotSupportedException("Native read mark requires a reached context record");
+        return scriptId;
+    }
+    private void MarkNativeReadText(Sys4Script script)
+    {
+        var scriptId=RequireNativeReadMarkOwner();
+        var db=nativeAdvLayouts!.ReadText;var table=script.BlockTable;
+        db.Enqueue(scriptId,db.FindBlock(nativeContextBlockWord5800C[_nativeInputSlot],table,table.Count),table.Count);
+    }
+    // 00411A40: @00412230 a due 44C950 on 63928 draws 452730(71F2C,63A00,0) and advances 63A00 mod63A04
+    // (falls through);bit0x80000000 (after the 0x08/0x10/0x80/0x100/0x400/0x40/0x08000000/0x20000000 branches)
+    // runs 00411390 then Sleep(2). Only the native 0x72 arming is serviced; other concurrent bits fail closed.
+    private Sys4VmTrace? PollNativeMessageWait()
+    {
+        if(nativeAdvText==null||(NativeHostFlagsA5198&0xC0000000u)==0)return null;
+        var owner=nativeAdvText;var at=_nativeMessageWaitByteOffset;
+        if(at<0)
+            return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,0x72,_instructionPointer,
+                "Native A5198 0x40000000/0x80000000 without native 0x72 arming is not modelled.");
+        if((NativeHostFlagsA5198&0x3FFFFFFFu)!=0||NativeHostField635D8==0&&(NativeHostFlagsA5198&0x2000)!=0)
+            return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,0x72,at,"Native message wait with a concurrent 00411A40 manager branch is not modelled.");
+        if(_nativeInputHost is not ISys4NativeFlaggedInputHost input||_nativeInputCallbacks==null)
+            return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,0x72,at,"Native message wait requires the native input host.");
+        var bank=_nativeInputCallbacks;
+        try
+        {
+            if((NativeHostFlagsA5198&0x40000000u)!=0&&TimerState.PollNativeDeadline(nativeAdvLayouts!.WaitIndicatorTimer)>=0)
+            {
+                owner.DrawWaitIndicator(TextState.NativeField71F2C,TextState.NativeField63A00);
+                if(owner.WaitIndicatorFrames63A04==0)throw new NotSupportedException("Native wait-indicator frame count63A04 zero divides by zero");
+                TextState.NativeField63A00=(TextState.NativeField63A00+1)%owner.WaitIndicatorFrames63A04;
+            }
+            if((NativeHostFlagsA5198&0x80000000u)==0)return null;
+            //00411390 (AdvanceMesOnWheel==0;59390 auto mode fails closed). Region object VM+5238:
+            //C6D4 tracking latch,C6E8 live hit,5640 count;403D20 key match,404CC0 click,403E20 hover.
+            bank.ClearPendingMask();bank.AccumulatePendingMask(input.ReadConsumingActionMask());
+            if(NativeField59390!=0)throw new NotSupportedException("Native 00411390 auto-message (59390) branch is not modelled");
+            var mask=bank.PendingMask;var label="native-message-wait-pending";var regions=MouseRegionState;var tracking=regions.LifecycleLatch;
+            if(tracking&&regions.SelectNativeKeyTarget(mask)!=-1)
+                throw new NotSupportedException("Native 00411390 region key callback (00403D20/004050F0) is not modelled");
+            if((mask&0x50)!=0)
+            {
+                if((mask&0x10)!=0&&tracking&&regions.ActiveRegionIndex>=0&&regions.ActiveRegionIndex<regions.Count)
+                    throw new NotSupportedException("Native 00411390 region click callback (00404CC0) is not modelled");
+                RequireNativeReadMarkOwner(); //Refuse before mutation.
+                NativeHostFlagsA5198&=~0x80000000u;
+                if((NativeHostFlagsA5198&0x40000000u)!=0)
+                {
+                    if((NativeHostFlagsA5198&0x100000u)==0)owner.DrawWaitIndicator(TextState.NativeField71F2C,-2);
+                    NativeHostFlagsA5198&=~0x40000000u;
+                }
+                MarkNativeReadText(_activeScript!); //No region click (C6D4==0 or C6E8 outside[0,5640)).
+                if((mask&0x40)!=0){NativeHostFlagsA5198|=0x08000000u;bank.ClearPendingMask();}
+                bank.RemovePendingMask(0x10);
+                _nativeMessageWaitByteOffset=-1;NativeMessageWaitCompletions++;label="native-message-wait-completed";
+            }
+            else if(mask!=0)throw new NotSupportedException("Native 00411390 right-click/wheel/backlog input branches are not modelled");
+            else if(tracking&&regions.PollNativeHoverTarget()!=-1)
+                throw new NotSupportedException("Native 00411390 region hover callback (00403E20/00407D40/00405090(-3)) is not modelled");
+            TimerState.SleepNativeHostShort(2);NativeHostShortSleeps++;_nativeSleepByteOffset=at;
+            return Trace(_activeScript!,0,label=="native-message-wait-pending"?Sys4VmStopReason.Waiting:Sys4VmStopReason.StepLimit,0x72,at,label);
+        }
+        catch(NotSupportedException e)
+        {return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,0x72,at,e.Message);}
+    }
+    private bool TryNativeMessageWait(Sys4Script script,Sys4Instruction instruction,out string? error)
+    {
+        //0041C780.
+        error=null;var owner=nativeAdvText!;
+        if(instruction.ArgumentCount!=1){error="Native wait-for-input operand count differs";return false;}
+        if(_nativeInputHost is not ISys4NativeFlaggedInputHost input||_nativeInputCallbacks==null){error="Native wait-for-input requires the native input host";return false;}
+        if(owner.Config.ReadTextSkip!=0){error="Native ReadTextSkip wait-for-input branch (0046E410/0046EBA0) remains unrecovered";return false;}
+        if(owner.Config.AdvanceMesOnWheel!=0){error="Native AdvanceMesOnWheel 00411390 completion is not modelled";return false;}
+        if(VoiceTextPlaybackState.NativeField7209C!=0){error="Native wait-for-input voice dispatch (0048FF60,7209C) is not modelled on the native owners";return false;}
+        if(NativeField59390!=0){error="Native wait-for-input auto-message timer (59390,63784) is not modelled";return false;}
+        if(owner.Device9D738!=1){error="Native wait-indicator GDI path (9D738!=1) is not modelled";return false;}
+        EntryControlState.SetProgress(3);
+        var held=input.ReadHeldActionMask(); //00466200 into a local.
+        if(TextState.NativeField13DC!=0)held|=0x40;
+        if(TextState.NativeField7207C!=0)TextState.SetNativeField7207C(0); //ReadTextSkip==0.
+        if(TextState.NativeField7207C==0&&(held&0x40)==0)NativeHostFlagsA5198&=~0x08000000u;
+        try
+        {
+            if((NativeHostFlagsA5198&0x08000000u)!=0)RequireNativeReadMarkOwner(); //Skip path marks;refuse before mutation.
+            if((NativeHostFlagsA5198&0x08000000u)==0)
+            {
+                var bank=_nativeInputCallbacks;bank.ClearPendingMask();bank.AccumulatePendingMask(input.ReadConsumingActionMask());bank.ClearPendingMask(); //004661C0 then A519C=0.
+                var slot=Read(instruction.Argument(0),out error);if(error!=null)return false;
+                TextState.NativeField71F2C=slot;
+                owner.DrawWaitIndicator(slot,-1);
+                NativeHostFlagsA5198|=0x80000000u;
+                if((NativeHostFlagsA5198&0x40000000u)==0)
+                {
+                    NativeHostFlagsA5198|=0x40000000u;TextState.NativeField63A00=0;
+                    nativeAdvLayouts!.WaitIndicatorTimer.Restart(TimerState.ObserveNativeDeadlineOrigin()); //0044C8F0.
+                }
+                _nativeMessageWaitByteOffset=instruction.ByteOffset;
+            }
+            owner.SetNative59394(0);
+            if((NativeHostFlagsA5198&0x08000000u)!=0)MarkNativeReadText(script);
+        }
+        catch(NotSupportedException e){error=e.Message;return false;}
+        return true;
+    }
     private bool TryNativeAdvTextInstruction(Sys4Script script,Sys4Instruction instruction,out string? error)
     {
+        if(instruction.Opcode==0x72)return TryNativeMessageWait(script,instruction,out error);
         error=null;var owner=nativeAdvText!;
         switch(instruction.Opcode)
         {
@@ -290,10 +617,10 @@ public sealed partial class Sys4Vm
             }
             case 0x8b:
             {
-                //0041D390: progress3, VM14E9C=op1 (not text line spacing564).
-                if(instruction.ArgumentCount!=1){error="Native 14E9C operand count differs";return false;}
+                //0041D390: progress3, VM+14E9C=op1;the text engine is VM+14938, so this is line spacing text+564.
+                if(instruction.ArgumentCount!=1){error="Native line-spacing operand count differs";return false;}
                 EntryControlState.SetProgress(3);
-                var value=Read(instruction.Argument(0),out error);if(error!=null)return false;owner.SetField14E9C(value);return true;
+                var value=Read(instruction.Argument(0),out error);if(error!=null)return false;TextState.SetNativeField564(value);return true;
             }
             case 0x6e:
             {
@@ -301,12 +628,52 @@ public sealed partial class Sys4Vm
                 EntryControlState.SetProgress(5);
                 if(owner.Config.ReadTextSkip!=0){error="Native ReadTextSkip show-text branch (0046E410/0046EBA0) remains unrecovered";return false;}
                 if(TextState.NativeField7207C!=0)TextState.SetNativeField7207C(0);
-                if(owner.MessageSpeed14E98!=0){error="Native timed show-text reveal (45B710/44C8C0, A5198) remains unrecovered";return false;}
                 var flags=TbState;
+                if(owner.MessageSpeed14E98!=0&&(NativeHostFlagsA5198&0x08000000u)==0)
+                {
+                    //0041C4E6: 5939C, 418FF0(2) text, 4198D0(1) slot, 45B710; on nonzero 4198D0(1) into71F2C,
+                    // A5198|=0x20000000 and 0044C8C0(14E98) on the 6390C timer (origin timeGetTime).
+                    if(owner.Device9D738!=1){error="Native timed reveal Sleep(14E98) path (9D738!=1) is not modelled";return false;}
+                    var timedText=ReadString(script,instruction.Argument(1),out error);if(error!=null)return false;
+                    var timedSlot=Read(instruction.Argument(0),out error);if(error!=null)return false;
+                    if(owner.ShowTimed(timedSlot,timedText,flags)==0)return true;
+                    var revealSlot=Read(instruction.Argument(0),out error);if(error!=null)return false;
+                    NativeHostFlagsA5198|=0x20000000u;TextState.NativeField71F2C=revealSlot;
+                    owner.RevealTimer.Start(TimerState.ObserveNativeDeadlineOrigin(),owner.MessageSpeed14E98);
+                    _nativeTimedTextByteOffset=instruction.ByteOffset;_nativeTimedTextOpcode=0x6e;
+                    return true;
+                }
                 var first=Read(instruction.Argument(0),out error);if(error!=null)return false;TextState.NativeField71F2C=first;
                 var text=ReadString(script,instruction.Argument(1),out error);if(error!=null)return false;
                 var slot=Read(instruction.Argument(0),out error);if(error!=null)return false;
                 owner.ShowImmediate(slot,text,flags);return true;
+            }
+            case 0x196:
+            {
+                //0041D3C0: progress7;418FF0(3) reading copied into a 1024-byte buffer (1023 bytes at most);no ReadTextSkip/7207C head.
+                if(instruction.ArgumentCount!=3){error="Native display-furigana operand count differs";return false;}
+                EntryControlState.SetProgress(7);
+                var readingText=ReadString(script,instruction.Argument(2),out error);if(error!=null)return false;
+                var raw=Sys4TextEncoding.ShiftJis.GetBytes(readingText);var cut=Array.IndexOf(raw,(byte)0);if(cut<0)cut=raw.Length;if(cut>1023)cut=1023;
+                var reading=new byte[cut];Array.Copy(raw,reading,cut);
+                var flags=TbState;
+                if(owner.MessageSpeed14E98==0||(NativeHostFlagsA5198&0x08000000u)!=0)
+                {
+                    //4198D0(1) into71F2C, 418FF0(2), 4198D0(1), 45C1F0.
+                    var first=Read(instruction.Argument(0),out error);if(error!=null)return false;TextState.NativeField71F2C=first;
+                    var text=ReadString(script,instruction.Argument(1),out error);if(error!=null)return false;
+                    var slot=Read(instruction.Argument(0),out error);if(error!=null)return false;
+                    owner.ShowImmediate(slot,text,flags,reading);return true;
+                }
+                if(owner.Device9D738!=1){error="Native timed reveal Sleep(14E98) path (9D738!=1) is not modelled";return false;}
+                var timedText=ReadString(script,instruction.Argument(1),out error);if(error!=null)return false;
+                var timedSlot=Read(instruction.Argument(0),out error);if(error!=null)return false;
+                if(owner.ShowTimed(timedSlot,timedText,flags,reading)==0)return true;
+                var revealSlot=Read(instruction.Argument(0),out error);if(error!=null)return false;
+                NativeHostFlagsA5198|=0x20000000u;TextState.NativeField71F2C=revealSlot;
+                owner.RevealTimer.Start(TimerState.ObserveNativeDeadlineOrigin(),owner.MessageSpeed14E98);
+                _nativeTimedTextByteOffset=instruction.ByteOffset;_nativeTimedTextOpcode=0x196;
+                return true;
             }
             case 0x6f:
             {

@@ -1,0 +1,60 @@
+"""Publish native 0x72 wait-for-input (0041C780/00411390/00452730/44C8F0) and the VM+49F24 read-text database to the SC0000 0x196 frontier (506);retain failures."""
+from pathlib import Path
+import json,hashlib
+r=Path.cwd();a=r/'Tools/Artifacts/CombatC3Animated'
+def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
+def pin(p):return dict(path=p.resolve().relative_to(r).as_posix(),sha256=hashlib.sha256(p.read_bytes()).hexdigest().upper())
+def verify(q):assert pin(r/q['path'])['sha256']==q['sha256'].upper(),q['path']
+run=a/'NativeWait506Final2';i=read(run/'identity.json');assert i['status']=='PASS'
+WORKER='E09309C56D34C91C454FAE988559CE840792CE21934446E330CF24AE98D74F0B';DLL='665E4826467E0FA9EF06C85325BDA2969014AAE62D17AD4B6F8900D2AEC2CF97'
+assert i['workerSha256']==WORKER and i['codecDllSha256']==DLL
+binaries=[pin(a/'OggCodecWorker489Final/Build/kamidori_ogg_codec_worker489.exe'),pin(a/'ManagedOgg384Final/x86/ogg_codec_candidate382.dll')]
+for p,h in zip(i['protectedPaths'],i['protectedHashes']):verify(dict(path=p,sha256=h))
+syn=read(run/'synthetic/native-target-transition-tests.json');assert syn['status']=='PASS' and syn['checks']>=1092
+reports=[pin(run/'identity.json'),pin(run/'synthetic/native-target-transition-tests.json')]
+deterministic=['native-gamestart506-scenario.json','native-adv-text506-synthetic.json','native-gamestart500-transition.json','native-gamestart500-setup.json','native-gamestart500-gsops.json','native-title499-selection.json','native-title499-release-trace.json','native-title499-locals.json','native-title362-prefix.json']
+for n in deterministic:assert (run/'repeat-0'/n).read_bytes()==(run/'repeat-1'/n).read_bytes(),n
+MARKS=[1,3,5,7,9,11,13,15]
+for k in (0,1):
+ d=run/f'repeat-{k}';g=read(d/'native-gamestart506-scenario.json');y=read(d/'native-adv-text506-synthetic.json');m=read(d/'native-title364-menu.json');b=read(d/'native-title364-frame-budget.json')
+ assert g['status']=='PASS_SCOPED_SC0000_MESSAGE_WAITS_TO_FURIGANA_FRONTIER' and g['gsError']=='InvalidOperationException:GAMESTART stop UnsupportedOpcode@SC0000.BIN:3F68:display-furigana'
+ assert g['scenarioStop']['global4F6']==109 and g['scenarioImageSummary']['count']==125 and g['scenarioTextSummary']['shows']==1474 and g['timedPasses']==g['timedLengths'] and len(g['timedPasses'])==15
+ assert g['expectedMarks']==MARKS and g['clickPasses']==[40]+[2]*7 and len(g['msgWaits'])==8 and len(g['msgClicks'])==8 and g['caretFrame']==10 and g['caretFollow']==1
+ v=g['adv'];assert v['TimedShowCount']==15 and v['LineEndCount']==16 and v['history']==30 and v['RevealedRecords']==779 and v['a5198']==0 and v['Native59394']==0 and v['revealTimer']['Duration']==5
+ c=v['caret'];assert c['WaitIndicatorFrames63A04']==32 and c['WaitIndicatorDrawCount']==10 and c['WaitIndicatorEraseCount']==8 and c['NativeMessageWaitCompletions']==8 and c['NativeHostShortSleeps']==62
+ t=v['readText'];assert t['sc0000']==MARKS and t['Count464']==8 and t['Head460']==8 and t['High470']==8 and t['DrainedCount']==8 and t['ScriptCount']==1
+ q=v['regions'];assert q['Count']==11 and q['ActiveRegionIndex']==-1 and q['LifecycleLatch'] is True and q['OwnerScriptName']=='SC0000.BIN'
+ assert v['NativeField564']==10 and v['SecondaryRebuildCount']==1 and (v['Native355CC'],v['Native355D0'],v['Native355D4'])==(-4,4,8) and v['fontAtStop']['EpochCurrent'] is True and v['fontAtStop']['CurrentNode'] in v['fontAtStop']['gsSizedNodes']
+ assert g['diagnostics']==[] and g['reports']==[] and g['rngUnchanged'] is True and g['hoverOk'] and g['pressOk'] and g['releaseOk']
+ assert y['status']=='PASS' and y['checks']>=28 and y['nodeOk'] is True and len(y['preflight'])==3
+ assert m['status']=='PASS_SCOPED_TITLE_MENU_IDLE' and m['images']==8 and b['status']=='PASS' and b['frameMaxMs']<=16.67 and len(b['perPass'])==24
+ reports+=[pin(d/n) for n in deterministic+['native-title364-menu.json','native-title364-frame-budget.json']]
+u=read(a/'UnityQueueHost506Frame/identity.json');assert u['status']=='PASS' and u['unityVersion']=='6000.5.8f1'
+for q in u['sources']:verify(q)
+reports+=[pin(a/'UnityQueueHost506Frame/identity.json'),pin(a/'UnityQueueHost506Frame/unity-type0-queue-host.json')]
+adv=a/'Advance506';assert adv.joinpath('stderr.log').stat().st_size==0 and adv.joinpath('result.txt').read_text(encoding='utf-8').startswith('PASS')
+reports+=[pin(adv/'stdout.log'),pin(adv/'result.txt'),pin(adv/'native-target-transition-tests.json'),pin(adv/'native-mouse-vm-tests.json'),pin(adv/'native-skip-vm-tests.json')]
+prior=read(a/'NativeScenario505Acceptance.json')
+for q in prior['protected']:verify(q)
+src=['Ported Game/Assets/Scripts/Sys4NativeAdvText.cs','Ported Game/Assets/Scripts/Sys4NativeAdvLayouts.cs','Ported Game/Assets/Scripts/Sys4NativeReadTextDb.cs','Ported Game/Assets/Scripts/Sys4ScriptParser.cs','Ported Game/Assets/Scripts/Sys4TimerState.cs','Ported Game/Assets/Scripts/Sys4Vm.cs','Ported Game/Assets/Scripts/Sys4MouseRegionState.cs','Tools/Probes/CombatBoundaryProbe/NativeJoinedRawBinding.cs','Tools/Automation/Test-NativeWait506.ps1','Doc/NativeAdvText.md','Doc/NativeOpcodeEvidence.md']
+sources=[pin(r/p) for p in src]+[pin(Path(__file__))]
+failures=[pin(a/f'NativeWait506Dev{n}/stderr.log') for n in range(1,10)]+[pin(a/'NativeWait506Dev1/native-opening360-frame-budget.json'),pin(a/'NativeWait506Final/SUPERSEDED.txt'),pin(a/'NativeWait506Final/identity.json')]
+research=[pin(p) for n in ('NativeWait506Funcs','NativeWait506Fields','NativeReadText506','NativeReadText506Fields','NativeReadText506Mark','NativeReadText506Loader','NativeReadText506Db') for p in sorted((a/n).glob('*.txt'))+[a/n/'identity.json']]
+research+=[pin(a/'NativeMouseRouting154'/f) for f in ('function-00416e50.txt','function-00407d40.txt','function-00405090.txt')]
+research+=[pin(a/'NativeMessageOwners147'/f) for f in ('function-00403D20.txt','function-00403E20.txt','function-00404CC0.txt','function-00404F30.txt')]+[pin(a/'NativeFlaggedCallbacks143/function-004050F0.txt'),pin(a/'NativeWait505Op72/function-0041c780.txt')]
+research+=[pin(a/'NativeWait506Dev10/stdout.log'),pin(a/'NativeWait506Dev3/native-gamestart505-scenario.json')]+[pin(run/f'repeat-{k}/native-scenario506-preparation-timing.json') for k in (0,1)]
+mp=a/'NativeWait506Acceptance.json';assert not mp.exists()
+scope='Managed net8 canonical startup VM (native Sound slice under diagnostic mute) from GAMESTART Start through SYSTEM4 into SC0000:native 0x72 0041C780 (progress3;466200/13DC held skip,ReadTextSkip0 7207C,4661C0 flush,452730(slot,-1,&63A04),A5198 0x80000000|0x40000000,63A00=0,44C8F0 restart of the 63928 wait-indicator timer,59394=0) and its 00411A40 servicing:due 44C950 draws 452730(71F2C,63A00) D3D cell records (layout 3C..64,14EA8 pen anchor) and advances 63A00 mod63A04;00411390 then Sleep(2) per pass on the real short-sleep host;with SC0000 0x94 region tracking live (C6D4,11 regions,C6E8=-1) 403D20 key match and 403E20 hover return -1;an in-player WM_LBUTTONDOWN edge 0x10 clears the wait,erases the indicator (452730 -2) and marks the block read in the VM+49F24 read-text database (46E410 footer-table1 search,46E530 queue;46FB90/46F750 drain at the next 0x71 into script109 flags). Eight SC0000 waits serviced (first after 40 passes:10 caret frames at period64),15 timed 0x6E,background FD41B=113,to 0x196 display-furigana@3F68 which fails closed. 28 synthetics incl. read-text DB search/grow/compact/realloc;RNG unchanged,no diagnostics;twice byte-identical;--advance and Unity Tier2 FrameQueue PASS.'
+mp.write_text(json.dumps(dict(status='PASS_SCOPED_SC0000_MESSAGE_WAITS_TO_FURIGANA_FRONTIER',scope=scope,reports=reports,research=research,binaries=binaries,sources=sources,protected=prior['protected'],retainedFailures=failures,failureIds=['d5c43d3645408fdbf9b0e2b6'],
+ correctsPrior=dict(manifest='Tools/Artifacts/CombatC3Animated/NativeScenario505Acceptance.json',claim="status field 'PASS_SCOPED_SYSTEM4_ADV_LOOP_TO_SC0000_IMAGE_FRONTIER'",correction="stale 504 label in the 505 manifest;its pinned evidence status is PASS_SCOPED_SC0000_TIMED_TEXT_TO_WAIT_FOR_INPUT_FRONTIER (scope/evidence unaffected)"),
+ productionFactoryInstalled=False,limitations=['0x196 display-furigana (0041D3C0,secondary-font ruby) not implemented (frontier)','00411390 region key/click/hover callbacks (403D20/404CC0/403E20 with 407D40/405090(-3)),right-click 71F30 callback,wheel/ReDrawTextOnKey backlog (451E10,CALLBACK_TEXT.BIN) and the 59390 auto-mode timers (63784,AutoMessageTime0/1) fail closed','0x72 voice dispatch (7209C/48FF60),ReadTextSkip (46EBA0) and AdvanceMesOnWheel fail closed;root scripts lack the 57FF0 script word so their read marks refuse','Caret pixels not compared with native frames (record words only);GDI 452730 path (9D738!=1) fails closed','DBCS glyph ownership and scenario image memory policy still open','LOGO modal single-pass budget spike recurred in Dev1 (d5c43d3645408fdbf9b0e2b6,24.9ms,cause unproven;same subsystem as 25c7084482d4fe4a40deaf13)','Synthetic16ms manager clock;production timing host not exercised','GameSession and first battle not reached;diagnostic mute,no audible/visual user acceptance']),indent=2)+'\n',encoding='utf-8')
+p=r/'Doc/ProjectProgress.metadata.json';m=read(p);sha=pin(mp)['sha256'].lower();ident='SC0000 native 0x72 message waits, wait indicator and read-text database to the 0x196 frontier'
+assert not any(q['id']==ident for q in m['boundaries'])
+m['boundaries'].append(dict(id=ident,manifest=mp.relative_to(r).as_posix(),sha256=sha,scope=scope,stages=dict(native='0041C780,00411390,00411A40 caret/click branches,00452730,0044C8F0,46E410/46E530/46FB90/46F750/46F690,40E6B0 loader footer binding and 403D20/403E20/404CC0/404F30/407D40/405090/416E50 region helpers statically exported;C6D4/59390/7208C/63A00/63A04 field scans',oracle='Independent footer-table rank oracle for read marks,caret cadence floor(16(p+1)/64) and cell/position oracle from layout words and the pen,Sleep(2) count per pass;read-text DB fixtures',managed='SC0000 eight serviced waits to 0x196 twice byte-identical;28 synthetics;--advance regression PASS',unity='Tier2 FrameQueue compile and queue-host suites PASS',production='not integrated',acceptance='open'),blockers='0x196 display-furigana (secondary-font ruby);region/auto/voice/backlog wait branches;DBCS glyph ownership;scenario image memory policy;GameSession and first battle not reached;persistence and audible user acceptance open.'))
+p.write_text(json.dumps(m,indent=2)+'\n',encoding='utf-8')
+p=r/'Doc/Plan.md';s=p.read_text(encoding='utf-8-sig');marker='Remaining gates, in dependency order:';assert s.count(marker)==1 and 'Progress506:' not in s
+note='Progress506: native 0x72 (0041C780) now arms the A5198 0x80000000 click wait and the 0x40000000 wait indicator (452730 records on the 63928 timer,63A00/63A04);00411A40 advances the indicator per due 44C950 and services 00411390 then Sleep(2);a click clears the wait,erases the indicator and marks the block in the VM+49F24 read-text database (drained into per-script flags by the next 0x71). SC0000 region tracking (C6D4) stays live with no hit. The authentic route services eight SC0000 waits through timed dialogue and a new background to 0x196 display-furigana@3F68,which fails closed. Evidence:Tools/Artifacts/CombatC3Animated/NativeWait506Acceptance.json;contracts:Doc/NativeAdvText.md. Factory off/C3 open/C4 gated.\n\n'
+s=s.replace(marker,note+marker,1)
+old=[l for l in s.splitlines() if l.startswith('Next actionable step: recover native 0x72 wait-for-input (0041C780)')];assert len(old)==1
+s=s.replace(old[0],'Next actionable step: recover native 0x196 display-furigana (0041D3C0) on the canonical text/secondary-font owners (operand3 reading into the bounded 1024-byte temporary,base text,mode;the 0x197 secondary LOGFONT/355CC-355D4 ruby placement over the base glyph records,reveal/history interaction),then continue SC0000 dialogue toward GameSession and the first battle. Existing timing/state/RNG/input gates remain binding.',1)
+p.write_text(s,encoding='utf-8');print('PASS published native 0x72 message waits506;C3 open')

@@ -1,5 +1,13 @@
 # Kamidori gameplay systems checklist
 
+## Darkshade gameplay candidates — not investigated yet
+
+The [reconciliation summary](DarkshadeReconciliation.md) records 31 New / 0 confirmed Conflicting / 12 Existing / 10 Less Detailed topic groups. New gameplay information is added as **not investigated yet** in [DarkshadeUninvestigated.md](<Game Systems/DarkshadeUninvestigated.md>), not as implemented or accepted checklist coverage.
+
+N01–N06 add candidate character/stat/resistance/equipment/cap joins. N07/N08 propose a saved growth accumulator with guaranteed quotient, strict random comparison on the scaled remainder, and reset only on a random bonus; Marwen/turn/map capture claims remain external. N09/N10 add composite promotion keys and separate stat/cap/resistance, default-skill, availability and unlock effects. N11–N14 add enemy/drop, recipe Evaluation, settlement/workshop/clothing/progression and supplementary table leads. N18–N28 add numeric scene/quest/provider/call metadata without story reachability or gameplay outcome proof.
+
+Existing local findings remain more likely accurate until independent investigation resolves discrepancies. Missing external supporting reports/captures prevent promotion; topic counts do not measure native accuracy, feature completion or C3 acceptance.
+
 ### Current C3 fresh native-timing acceptance baseline — 2026-10-08
 
 User selected fresh native-timing save for C3 acceptance. Timing preference resolved. Missing timestamps in protected format1 checkpoints must never be inferred or synthesized. Existing checkpoints remain unchanged legacy regression fixtures. Future labelled compatibility migration stays separate from native save fidelity and cannot satisfy C3 acceptance. See Doc/NativePresentationSaveMigration.md.

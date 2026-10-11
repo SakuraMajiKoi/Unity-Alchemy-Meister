@@ -974,6 +974,8 @@ public sealed partial class Sys4Vm
         if(nativeTimingEnabled&&PollRecordedTimingWait() is {} pendingWait)return pendingWait;
         if(_nativeGraphicsWaitHost!=null&&PollNativeGraphicsWait() is {} graphicsWait)return graphicsWait;
         if(_nativeTargetTransition!=null&&PollNativeTargetTransition() is {} transitionWait)return transitionWait;
+        if(PollNativeTimedText() is {} timedTextWait)return timedTextWait;
+        if(PollNativeMessageWait() is {} messageWait)return messageWait;
         if (InteractiveMessageWaits && TransitionState.IsBlocking)
         {
             if (TransitionState.AdvanceTick())
@@ -1144,6 +1146,15 @@ public sealed partial class Sys4Vm
             if(_nativeTargetTransition!=null&&instruction.Opcode is 0x22 or 0x24 or 0x25&&(NativeHostFlagsA5198&8)!=0)
                 return Trace(_activeScript,frameExecuted,Sys4VmStopReason.Waiting,instruction.Opcode,
                     instruction.ByteOffset,"native-transition-requested");
+            // 0041C410 timed branch leaves bit0x20000000 set; the 0xB0800021 routing mask
+            // blocks the next instruction until 004070A0 clears it.
+            if(nativeAdvText!=null&&instruction.Opcode is 0x6e or 0x196&&(NativeHostFlagsA5198&0x20000000u)!=0)
+                return Trace(_activeScript,frameExecuted,Sys4VmStopReason.Waiting,instruction.Opcode,
+                    instruction.ByteOffset,"native-timed-text-requested");
+            // 0041C780 sets bit0x80000000 (routing mask0xB0800021);00411390 services it next pass.
+            if(nativeAdvText!=null&&instruction.Opcode==0x72&&(NativeHostFlagsA5198&0x80000000u)!=0)
+                return Trace(_activeScript,frameExecuted,Sys4VmStopReason.Waiting,0x72,
+                    instruction.ByteOffset,"native-message-wait-requested");
             if (instruction.Opcode == 0x72 && InteractiveMessageWaits &&
                 TextState.MessageAcknowledgementPending)
                 return Trace(_activeScript, frameExecuted, Sys4VmStopReason.Waiting, instruction.Opcode,
@@ -1405,10 +1416,10 @@ public sealed partial class Sys4Vm
             if(instruction.Opcode==0x2bc)return TryNativeAdvWaitIndicator(instruction,out error);
             if(instruction.Opcode==0x1b1)return TryNativeAdvIndicatorAnchor(instruction,out error);
             if(instruction.Opcode is 0x212 or 0x213)return TryNativeAdvRecordRange(instruction,out error);
-            if(nativeAdvText!=null&&instruction.Opcode is 0x6e or 0x6f or 0x7f or 0x1b5 or 0x8b)return TryNativeAdvTextInstruction(script,instruction,out error);
+            if(nativeAdvText!=null&&instruction.Opcode is 0x6e or 0x6f or 0x72 or 0x7f or 0x1b5 or 0x8b or 0x196)return TryNativeAdvTextInstruction(script,instruction,out error);
             // Do not cross into legacy ADV rendering/history after native layout
-            // activation. Without the canonical text owner (and for 0x72) fail closed.
-            if(instruction.Opcode is 0x6e or 0x6f or 0x72)return false;
+            // activation. Without the canonical text owner fail closed.
+            if(instruction.Opcode is 0x6e or 0x6f or 0x72 or 0x196)return false;
         }
         if(nativeRecords!=null&&IsNativeRawRecordCommand(instruction.Opcode))
             return TryNativeRawRecordInstruction(nativeRecords,script,instruction,out error);

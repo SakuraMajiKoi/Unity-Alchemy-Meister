@@ -1755,6 +1755,51 @@
         "acceptance": "open"
       },
       "blockers": "SYSTEM4 ADV-loop font/setting owners from 0x125C (0x75/0x76/0x77/set-font/0x2BD/0x197/0x8B/0x78/0x1A4) unprepared;timed/ReadTextSkip/wrap/DBCS text;prologue,GameSession and first battle not reached;persistence,voice manager and audible user acceptance open."
+    },
+    {
+      "id": "SYSTEM4 ADV-loop font owners and SC0000 scenario entry to first background image frontier",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeFont504Acceptance.json",
+      "sha256": "068d3f9bd6239dfc7c51e1c614aa9b06c1ca85d9503cfddc81e133e5c2438435",
+      "scope": "Managed net8 canonical startup VM (native Sound slice under diagnostic mute):58C10 bootstrap scalars (564=6,355D8=8 with secondary 50C/510 and paired 18E90/18E94) now owned at font bootstrap;0x8B 0041D390 writes VM+14E9C = text+564 line spacing (text engine VM+14938;503 split corrected),so startup SYSTEM4 0x9BC makes 564=10;native 0x197 0041D500 writes 355D8/50C/18E90/510/18E94 then 44EFE0 self rebuild for a byte-identical secondary LOGFONT (355CC/355D0/355D4=-4/4/8),changed sizes and 0x196 fail closed. GAMESTART Start route now continues into the SYSTEM4 ADV loop label_47E:0x75(22) proven kind1 size self edge and 0x76/0x77 colour self rebuilds on the reached bold size22 node,306C==2 skips set-font,then 0x19C/0x1F5 and call-script global4F6=109 SC0000 (64-script literal closure framed by native catalog arity,304749 Readable-matched checks);SC0000 background routine 0x1F9 FD41B=110 fails closed (image unprepared). 18 synthetic fixtures incl. isolated preflight refusals. RNG unchanged,no diagnostics;twice byte-identical;--advance and Unity Tier2 FrameQueue PASS.",
+      "stages": {
+        "native": "0041D390/0041D500/44EFE0/58C10 statically exported;exhaustive 50C/510/18E90/18E94/355D8/355CC-355D4 writer scan;text engine VM+14938 call sites;SYS4INI 109=SC0000",
+        "oracle": "Derived 355CC/355D0/355D4 from FILD/FMUL/FADD0.5/_ftol arithmetic;EndLine size+564;64-script closure decoded by native catalog arity against identical-SHA Readable listings",
+        "managed": "Start route to SC0000 twice byte-identical;18 synthetics;--advance regression PASS",
+        "unity": "Tier2 FrameQueue compile and queue-host suites PASS",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "SC0000 scenario image preparation policy (125 literal FD41B backgrounds) and character/CG/voice/BGM owners;timed text reveal/0x72 waits;GameSession and first battle not reached;persistence and audible user acceptance open."
+    },
+    {
+      "id": "SC0000 scenario image vocabulary and timed text reveal to the 0x72 wait frontier",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeScenario505Acceptance.json",
+      "sha256": "f61d88a00f7637455b03984e5ac46d9e695b03c005a02fb249009fadca392ea8",
+      "scope": "Managed net8 canonical startup VM (native Sound slice under diagnostic mute) from GAMESTART Start through the SYSTEM4 ADV loop into SC0000:cold setup-time preparation of the SC0000 picture vocabulary (125 literal FD41B images through 0x1F9 FD41B/FD437/local0=-1 at 0x84074/0x853F0;opaque hashes only) and single-byte glyph packets for its 1474 0x6E literals (DBCS lines fail closed);timed 0x6E 0041C410 (speed5:45B710 draw,A5198 0x20000000,71F2C,44C8C0 on 6390C) routes the next instruction to wait;00411A40 pass driver 004070A0 (9D738==1) reveals one 450AC0 record per due 44C9C0 period (63/18 passes equal literal byte lengths at the 16ms manager clock),click edge 0x10 completes with the 59394 latch,held skip 0x40/71F1C;then 0x6F and the 0x72 wait-for-input frontier (0041C780 caret/auto/voice owners) fails closed. 21 synthetics;RNG unchanged,no diagnostics;twice byte-identical;--advance and Unity Tier2 FrameQueue PASS.",
+      "stages": {
+        "native": "0041C410 timed branch,004070A0 pass driver,0044C8C0/0044C9C0 timer,00411A40 @004127BE dispatch,0041C780 (0x72) statically exported;A5198/6390C/71F2C/9D738/71F1C/59394/1C34 field scans;imports Sleep/timeGetTime and wheel keys resolved read-only",
+        "oracle": "Independent pass/length oracle (one 450AC0 record per due 5ms period at 16ms passes);SC0000 picture routine site checks",
+        "managed": "SC0000 timed dialogue to 0x72 twice byte-identical;21 synthetics (per-pass reveal,click completion,59394 latch);--advance regression PASS",
+        "unity": "Tier2 FrameQueue compile and queue-host suites PASS",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "0x72 wait-for-input (0041C780:caret 452730,0x80000000/0x40000000 timers,auto 63784,voice 7209C);DBCS glyph ownership;scenario image memory policy;GameSession and first battle not reached;persistence and audible user acceptance open."
+    },
+    {
+      "id": "SC0000 native 0x72 message waits, wait indicator and read-text database to the 0x196 frontier",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeWait506Acceptance.json",
+      "sha256": "f85d75b9114a33dd16a6de60e9de8b3efefeaf1beeaf349e0698caa0e198f53b",
+      "scope": "Managed net8 canonical startup VM (native Sound slice under diagnostic mute) from GAMESTART Start through SYSTEM4 into SC0000:native 0x72 0041C780 (progress3;466200/13DC held skip,ReadTextSkip0 7207C,4661C0 flush,452730(slot,-1,&63A04),A5198 0x80000000|0x40000000,63A00=0,44C8F0 restart of the 63928 wait-indicator timer,59394=0) and its 00411A40 servicing:due 44C950 draws 452730(71F2C,63A00) D3D cell records (layout 3C..64,14EA8 pen anchor) and advances 63A00 mod63A04;00411390 then Sleep(2) per pass on the real short-sleep host;with SC0000 0x94 region tracking live (C6D4,11 regions,C6E8=-1) 403D20 key match and 403E20 hover return -1;an in-player WM_LBUTTONDOWN edge 0x10 clears the wait,erases the indicator (452730 -2) and marks the block read in the VM+49F24 read-text database (46E410 footer-table1 search,46E530 queue;46FB90/46F750 drain at the next 0x71 into script109 flags). Eight SC0000 waits serviced (first after 40 passes:10 caret frames at period64),15 timed 0x6E,background FD41B=113,to 0x196 display-furigana@3F68 which fails closed. 28 synthetics incl. read-text DB search/grow/compact/realloc;RNG unchanged,no diagnostics;twice byte-identical;--advance and Unity Tier2 FrameQueue PASS.",
+      "stages": {
+        "native": "0041C780,00411390,00411A40 caret/click branches,00452730,0044C8F0,46E410/46E530/46FB90/46F750/46F690,40E6B0 loader footer binding and 403D20/403E20/404CC0/404F30/407D40/405090/416E50 region helpers statically exported;C6D4/59390/7208C/63A00/63A04 field scans",
+        "oracle": "Independent footer-table rank oracle for read marks,caret cadence floor(16(p+1)/64) and cell/position oracle from layout words and the pen,Sleep(2) count per pass;read-text DB fixtures",
+        "managed": "SC0000 eight serviced waits to 0x196 twice byte-identical;28 synthetics;--advance regression PASS",
+        "unity": "Tier2 FrameQueue compile and queue-host suites PASS",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "0x196 display-furigana (secondary-font ruby);region/auto/voice/backlog wait branches;DBCS glyph ownership;scenario image memory policy;GameSession and first battle not reached;persistence and audible user acceptance open."
     }
   ],
   "decisions": "Fresh native-timing save preference is resolved (2026-10-08); no additional decision identified in current baseline. Mandatory original-versus-port C3 comparison remains outstanding until an agent-verified corrected build exists.",

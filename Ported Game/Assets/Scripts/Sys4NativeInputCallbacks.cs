@@ -65,6 +65,7 @@ internal sealed class Sys4NativeInputCallbacks
     internal int ScanIndex(int context){CheckContext(context);return scanIndices[context];}
     internal int CountSnapshot(int context){CheckContext(context);return countSnapshots[context];}
     internal void ClearPendingMask()=>PendingMask=0;
+    internal void ClearField71F1C()=>NativeField71F1C=0; //004070A0 @004071CE.
     internal bool ProcessFlaggedMask(uint sampledMask,int cancelMesSkipOnClick,out bool clearSkip)
     {
         // 004110F0 accumulates into A519C. Returns authored settings callback

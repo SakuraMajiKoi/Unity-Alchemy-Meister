@@ -1,0 +1,17 @@
+# Thirty-record selection reaches ADDEN participant setup
+
+The FIELD record path calls numeric resource0x2D26 at word0x9A44 (file byte0x2694C). The script index resolves it to ADDEN, and effective VFS matches the3,876-byte archive candidate at DATA1.ALF offset0x291640A3, SHA-256 `538F091A1EF5BDBE8B81D4E8302AA3780F4A95EEF8D6A33DC96111F619394A4C`. Its input G2A9B8A is the selected record, while G2A9B89 becomes a participant slot and G2A9B8B a template value. This is a setup/spawn dependency, not proof that record weighting is combat action ranking.
+
+After the entry begin marker, ADDEN copies supplied coordinates GFEC0C/GFEC0D into locals0/1. For a nonzero record, it maps G140A2C[record] into G2A9B8B, clears the selected-slot global to0, and scans slots10..48 in ascending order. A slot qualifies when `(G53C16[slot] & 0x200001) != 1`. The first qualifying slot is selected immediately; later slots are not considered. Active-bit0 alone makes a slot fail, while bit21 alongside bit0 makes the masked value differ from1 and therefore qualify. These are exact bits, with human state names unresolved.
+
+If no slot qualifies, G2A9B89 remains0 and control jumps to word0x3B6 before SETEN. The template mapping has already been written. Slot49 is excluded from this normal scan, even if its flag is0.
+
+Record0 is a separate arm: it ignores the mapping table, sets template802 when G360D<4 (signed), otherwise514, and forces participant slot49 without scanning its flag. Thus a general "always choose the first free slot" rule would be incorrect for this input. The numeric threshold is authored; no difficulty, faction or boss name is guessed for it.
+
+On either successful arm, ADDEN copies G1409B4[record] into G60CAE[selectedSlot], then calls SETEN resource0x4434 at word0xB4. That proves G1409B4's transfer into a participant category bank, and strengthens the relationship between the [record predicate/list schema](FieldCandidateRecords.md) and participant setup. The subsequent active-flag mutation and other ADDEN operations are outside this audit; SETEN is recorded as a call boundary, not executed.
+
+Run `python -B "Doc/Game Systems/AI/audit_record_spawn_slot.py" NEW_RUN_NAME`. [spawn-02/result.json](spawn-02/result.json) retains64 raw/equation cases over32 instructions plus the hash-pinned raw FIELD caller tuple. [spawn-01/result.json](spawn-01/result.json) preserves the earlier entry-only proof. Cases cover record0/nonzero, threshold inputs-1/3/4/99, occupied lists, earliest/multiple eligible slots, bit21, unrelated flag bits and slot49 exclusion. Complete compared global state and write/call events are retained. Mapping93/category3 and coordinates2/3 in fixtures are supplied test values, not claimed authored defaults.
+
+Native integer, pointer and branch contracts are the same pinned SYS4433 evidence used by preceding FIELD/BTRTN studies. Readable indexes were consulted before the effective-source check; OpenMaid supplies no accepted category/slot labels. No game/native/managed runtime is executed, no protected strings/assets are decoded, and no runtime or shared planning/progress file is changed.
+
+Still unresolved: record field initialization, slot-flag meanings/lifecycle, SETEN's complete baseline/resource/template schema, later ADDEN setup/publication and the full enemy-turn movement/action caller. Keep spawn-record weighted choice separate from BTRTN's action criteria until those owners are linked by native control flow.

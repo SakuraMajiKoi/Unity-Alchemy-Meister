@@ -102,13 +102,15 @@ internal sealed class Sys4NativeAdvLayouts
     internal bool FreshBlockOwnership=>freshBlockOwnership;
     internal int BlockResetCount {get;private set;}
     internal int LastBlockWordOffset {get;private set;}=-1; //405300 initial5800C.
-    //Only native timer+18 configuration is recovered here. Origin/NextTick
-    //and live wait-indicator advancement require the actual recorded clock owner.
-    internal int WaitIndicatorPeriod {get;private set;}=500; //40C2B0->44C930.
+    //VM+63928 wait-indicator timer: 40C2B0->44C930(500) and 0x2BC write +18;0x72 0041C780
+    //restarts it (44C8F0) and 00411A40 @00412237 polls 44C950 on the recorded clock.
+    internal Sys4NativeDeadlineTimer WaitIndicatorTimer {get;}=new Sys4NativeDeadlineTimer();
+    internal int WaitIndicatorPeriod=>WaitIndicatorTimer.Duration;
+    internal Sys4NativeReadTextDb ReadText {get;}=new Sys4NativeReadTextDb(); //VM+49F24 (46F690).
     private int? waitIndicatorFollowLastGlyph;
     internal int WaitIndicatorFollowLastGlyph=>waitIndicatorFollowLastGlyph??throw new NotSupportedException("Native wait-indicator anchoring has no reached write");
     internal void SetWaitIndicatorFollowLastGlyph(int value)=>waitIndicatorFollowLastGlyph=value; //41D5F0 engine14EA8, no boolean coercion.
-    internal void SetWaitIndicatorPeriod(int period)=>WaitIndicatorPeriod=period==0?1:period;
+    internal void SetWaitIndicatorPeriod(int period)=>WaitIndicatorTimer.SetDuration(period); //44C930:0 becomes1.
     internal void ConfigureWaitIndicator(ReadOnlySpan<int> args)
     {
         if(args.Length!=10)throw new ArgumentException("Native wait-indicator descriptor requires ten words");
@@ -142,8 +144,7 @@ internal sealed class Sys4NativeAdvLayouts
         layout.ResetEmptyGlyphState(); //4544E0 runs after clear/erase/history.
         LastBlockWordOffset=unchecked((int)wordOffset);
         Array.Copy(legacyDescriptors,legacyBackup,300);Sources.CaptureDescriptorBackupForCommand();
-        //46F690 constructs read-text queue460/464/470 all0; no producer
-        //may enqueue through this scope.46FB90 then performs zero iterations.
+        //The caller drains the read-text queue (46FB90) after the 5800C write.
         BlockResetCount++;
     }
     internal Sys4NativeAdvLayouts(Sys4NativeSurfaceGeometryRegistry sources,int drawMode,float factorX,float factorY)
@@ -152,6 +153,7 @@ internal sealed class Sys4NativeAdvLayouts
         if(!sources.SourceSetupAllowed||drawMode!=1||factorX!=1f||factorY!=1f)
             throw new NotSupportedException("Native ADV startup currently requires captured D3D draw-mode1 and unit physical scale");
         for(var n=0;n<layouts.Length;n++)layouts[n]=new Layout();
+        WaitIndicatorTimer.SetDuration(500); //40C2B0->44C930.
     }
     private int Resolve(int slot)
     {if(slot==0)slot=CurrentSlot;if((uint)slot>=10)throw new NotSupportedException("Native ADV invalid layout/error policy requires recovery");return slot;}
@@ -221,6 +223,7 @@ public sealed partial class Sys4Vm
         nativeAdvLayouts.ResetPristineBlock(slot,instruction.WordOffset,TbState,_nativeRangeRenderPass!.NativeRecordRegistry!);
         //41C620:(57FB8-57FB4)>>2 of the active record;57FB8 addresses the opcode word.
         nativeContextBlockWord5800C[_nativeInputSlot]=unchecked((int)instruction.WordOffset);
+        nativeAdvLayouts.ReadText.Drain(); //41C620 @0041C6B4 46FB90.
         //41C620 disabled-message:ReadTextSkip branch only writes7207C when set.
         if(TextState.NativeField7207C!=0)TextState.SetNativeField7207C(0);
         return true;

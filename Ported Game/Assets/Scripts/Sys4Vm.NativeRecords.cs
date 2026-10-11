@@ -8,7 +8,7 @@ public sealed partial class Sys4Vm
     private readonly Sys4NativeDigitConfigurations nativeDigitConfigurations=new Sys4NativeDigitConfigurations();
     // Partial canonical ownership only; unrecovered commands cannot fall through
     // to legacy scene fields while a raw native registry is attached.
-    private static bool IsNativeRawRecordCommand(uint op)=>op is 0x75 or 0x76 or 0x77 or 0x78 or 0x2bd or 0x2db or 0x2dc or 0x2dd or 0x2de or 0x1a4 or 0x1a5 or 0x1f6 or 0x1f7 or 0x1f8 or 0x1f9 or 0x1fa or 0x1fb or 0x1fc or
+    private static bool IsNativeRawRecordCommand(uint op)=>op is 0x75 or 0x76 or 0x77 or 0x78 or 0x197 or 0x2bd or 0x2db or 0x2dc or 0x2dd or 0x2de or 0x1a4 or 0x1a5 or 0x1f6 or 0x1f7 or 0x1f8 or 0x1f9 or 0x1fa or 0x1fb or 0x1fc or
         0x1fd or 0x1fe or 0x1ff or 0x202 or 0x203 or 0x204 or 0x205 or 0x207 or 0x208 or 0x209 or 0x20b or 0x214 or 0x215 or 0x216 or
         0x217 or 0x218 or 0x219 or 0x21a or 0x21d or 0x21e or 0x21f or
         0x220 or 0x230 or 0x231 or 0x232 or 0x233 or 0x234 or 0x235 or 0x239 or 0x23b or 0x23d or 0x242 or 0x249 or 0x2da;
@@ -33,6 +33,7 @@ public sealed partial class Sys4Vm
         error=null;var op=instruction.Opcode;
         if(op==0x1a5)return TryNativeFontSelectionInstruction(records,script,instruction,out error);
         if(op is 0x75 or 0x76 or 0x77 or 0x78 or 0x2bd or 0x2db)return TryNativeFontInstruction(records,instruction,out error);
+        if(op==0x197)return TryNativeSecondaryFontInstruction(records,instruction,out error);
         if(op is 0x2dc or 0x2dd or 0x2de)return TryNativeFontCatalogInstruction(records,script,instruction,out error);
         if(op is 0x204 or 0x205)return TryNativeTextInstruction(records,script,instruction,out error);
         if(op is 0x23b or 0x2da)return TryNativeDigitInstruction(records,instruction,out error);

@@ -1,0 +1,1514 @@
+{
+  "status": "PASS",
+  "scope": "two raw FIELD selectors vs signed-prefix equation; mock draws/errors, no native/runtime execution",
+  "effective_vfs": "logical_id=FIELD.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\patch\\FIELD.BIN\nlength=214932\nsha256=0C93C6815A7B6903564000FF470D4C5854B5BAAC4C994CDDCDA81899E25CBFD4\nheader=53595334343333204254000004000000020000001500000001000000050000001C00000001000000C8CF000091000000C9CF00007C0100005AD00000A0000000\ndimensions=unsupported\n",
+  "instructions": 46,
+  "cases": 46,
+  "fixtures": [
+    {
+      "kind": "guarded",
+      "weights": [],
+      "signed_total": 0,
+      "prefixes": [],
+      "mock_roll": 0,
+      "output": -77,
+      "events": [],
+      "exit": "return"
+    },
+    {
+      "kind": "ungated",
+      "weights": [],
+      "signed_total": 0,
+      "prefixes": [],
+      "mock_roll": 0,
+      "output": -77,
+      "events": [
+        [
+          "draw",
+          "0x9fe3",
+          0
+        ],
+        [
+          "native-error",
+          "0x10005"
+        ]
+      ],
+      "exit": "error-boundary"
+    },
+    {
+      "kind": "guarded",
+      "weights": [
+        0
+      ],
+      "signed_total": 0,
+      "prefixes": [
+        0
+      ],
+      "mock_roll": 0,
+      "output": -77,
+      "events": [],
+      "exit": "return"
+    },
+    {
+      "kind": "ungated",
+      "weights": [
+        0
+      ],
+      "signed_total": 0,
+      "prefixes": [
+        0
+      ],
+      "mock_roll": 0,
+      "output": 10,
+      "events": [
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ],
+        [
+          "draw",
+          "0x9fe3",
+          0
+        ],
+        [
+          "native-error",
+          "0x10005"
+        ]
+      ],
+      "exit": "error-boundary"
+    },
+    {
+      "kind": "guarded",
+      "weights": [
+        0,
+        0
+      ],
+      "signed_total": 0,
+      "prefixes": [
+        0,
+        0
+      ],
+      "mock_roll": 0,
+      "output": -77,
+      "events": [],
+      "exit": "return"
+    },
+    {
+      "kind": "ungated",
+      "weights": [
+        0,
+        0
+      ],
+      "signed_total": 0,
+      "prefixes": [
+        0,
+        0
+      ],
+      "mock_roll": 0,
+      "output": 13,
+      "events": [
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          13
+        ],
+        [
+          "draw",
+          "0x9fe3",
+          0
+        ],
+        [
+          "native-error",
+          "0x10005"
+        ]
+      ],
+      "exit": "error-boundary"
+    },
+    {
+      "kind": "guarded",
+      "weights": [
+        1
+      ],
+      "signed_total": 1,
+      "prefixes": [
+        1
+      ],
+      "mock_roll": 0,
+      "output": 10,
+      "events": [
+        [
+          "draw",
+          "0x83bf",
+          1
+        ],
+        [
+          "write",
+          "0x2a64bb",
+          10
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "ungated",
+      "weights": [
+        1
+      ],
+      "signed_total": 1,
+      "prefixes": [
+        1
+      ],
+      "mock_roll": 0,
+      "output": 10,
+      "events": [
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ],
+        [
+          "draw",
+          "0x9fe3",
+          1
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "guarded",
+      "weights": [
+        1,
+        1
+      ],
+      "signed_total": 2,
+      "prefixes": [
+        1,
+        2
+      ],
+      "mock_roll": 0,
+      "output": 10,
+      "events": [
+        [
+          "draw",
+          "0x83bf",
+          2
+        ],
+        [
+          "write",
+          "0x2a64bb",
+          10
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "ungated",
+      "weights": [
+        1,
+        1
+      ],
+      "signed_total": 2,
+      "prefixes": [
+        1,
+        2
+      ],
+      "mock_roll": 0,
+      "output": 10,
+      "events": [
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          13
+        ],
+        [
+          "draw",
+          "0x9fe3",
+          2
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "guarded",
+      "weights": [
+        1,
+        1
+      ],
+      "signed_total": 2,
+      "prefixes": [
+        1,
+        2
+      ],
+      "mock_roll": 1,
+      "output": 13,
+      "events": [
+        [
+          "draw",
+          "0x83bf",
+          2
+        ],
+        [
+          "write",
+          "0x2a64bb",
+          13
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "ungated",
+      "weights": [
+        1,
+        1
+      ],
+      "signed_total": 2,
+      "prefixes": [
+        1,
+        2
+      ],
+      "mock_roll": 1,
+      "output": 13,
+      "events": [
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          13
+        ],
+        [
+          "draw",
+          "0x9fe3",
+          2
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          13
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "guarded",
+      "weights": [
+        0,
+        1
+      ],
+      "signed_total": 1,
+      "prefixes": [
+        0,
+        1
+      ],
+      "mock_roll": 0,
+      "output": 13,
+      "events": [
+        [
+          "draw",
+          "0x83bf",
+          1
+        ],
+        [
+          "write",
+          "0x2a64bb",
+          13
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "ungated",
+      "weights": [
+        0,
+        1
+      ],
+      "signed_total": 1,
+      "prefixes": [
+        0,
+        1
+      ],
+      "mock_roll": 0,
+      "output": 13,
+      "events": [
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          13
+        ],
+        [
+          "draw",
+          "0x9fe3",
+          1
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          13
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "guarded",
+      "weights": [
+        1,
+        0,
+        1
+      ],
+      "signed_total": 2,
+      "prefixes": [
+        1,
+        1,
+        2
+      ],
+      "mock_roll": 0,
+      "output": 10,
+      "events": [
+        [
+          "draw",
+          "0x83bf",
+          2
+        ],
+        [
+          "write",
+          "0x2a64bb",
+          10
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "ungated",
+      "weights": [
+        1,
+        0,
+        1
+      ],
+      "signed_total": 2,
+      "prefixes": [
+        1,
+        1,
+        2
+      ],
+      "mock_roll": 0,
+      "output": 10,
+      "events": [
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          13
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          16
+        ],
+        [
+          "draw",
+          "0x9fe3",
+          2
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "guarded",
+      "weights": [
+        1,
+        0,
+        1
+      ],
+      "signed_total": 2,
+      "prefixes": [
+        1,
+        1,
+        2
+      ],
+      "mock_roll": 1,
+      "output": 16,
+      "events": [
+        [
+          "draw",
+          "0x83bf",
+          2
+        ],
+        [
+          "write",
+          "0x2a64bb",
+          16
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "ungated",
+      "weights": [
+        1,
+        0,
+        1
+      ],
+      "signed_total": 2,
+      "prefixes": [
+        1,
+        1,
+        2
+      ],
+      "mock_roll": 1,
+      "output": 16,
+      "events": [
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          13
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          16
+        ],
+        [
+          "draw",
+          "0x9fe3",
+          2
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          16
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "guarded",
+      "weights": [
+        3,
+        2,
+        5
+      ],
+      "signed_total": 10,
+      "prefixes": [
+        3,
+        5,
+        10
+      ],
+      "mock_roll": 0,
+      "output": 10,
+      "events": [
+        [
+          "draw",
+          "0x83bf",
+          10
+        ],
+        [
+          "write",
+          "0x2a64bb",
+          10
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "ungated",
+      "weights": [
+        3,
+        2,
+        5
+      ],
+      "signed_total": 10,
+      "prefixes": [
+        3,
+        5,
+        10
+      ],
+      "mock_roll": 0,
+      "output": 10,
+      "events": [
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          13
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          16
+        ],
+        [
+          "draw",
+          "0x9fe3",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "guarded",
+      "weights": [
+        3,
+        2,
+        5
+      ],
+      "signed_total": 10,
+      "prefixes": [
+        3,
+        5,
+        10
+      ],
+      "mock_roll": 1,
+      "output": 10,
+      "events": [
+        [
+          "draw",
+          "0x83bf",
+          10
+        ],
+        [
+          "write",
+          "0x2a64bb",
+          10
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "ungated",
+      "weights": [
+        3,
+        2,
+        5
+      ],
+      "signed_total": 10,
+      "prefixes": [
+        3,
+        5,
+        10
+      ],
+      "mock_roll": 1,
+      "output": 10,
+      "events": [
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          13
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          16
+        ],
+        [
+          "draw",
+          "0x9fe3",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "guarded",
+      "weights": [
+        3,
+        2,
+        5
+      ],
+      "signed_total": 10,
+      "prefixes": [
+        3,
+        5,
+        10
+      ],
+      "mock_roll": 2,
+      "output": 10,
+      "events": [
+        [
+          "draw",
+          "0x83bf",
+          10
+        ],
+        [
+          "write",
+          "0x2a64bb",
+          10
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "ungated",
+      "weights": [
+        3,
+        2,
+        5
+      ],
+      "signed_total": 10,
+      "prefixes": [
+        3,
+        5,
+        10
+      ],
+      "mock_roll": 2,
+      "output": 10,
+      "events": [
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          13
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          16
+        ],
+        [
+          "draw",
+          "0x9fe3",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "guarded",
+      "weights": [
+        3,
+        2,
+        5
+      ],
+      "signed_total": 10,
+      "prefixes": [
+        3,
+        5,
+        10
+      ],
+      "mock_roll": 3,
+      "output": 13,
+      "events": [
+        [
+          "draw",
+          "0x83bf",
+          10
+        ],
+        [
+          "write",
+          "0x2a64bb",
+          13
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "ungated",
+      "weights": [
+        3,
+        2,
+        5
+      ],
+      "signed_total": 10,
+      "prefixes": [
+        3,
+        5,
+        10
+      ],
+      "mock_roll": 3,
+      "output": 13,
+      "events": [
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          13
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          16
+        ],
+        [
+          "draw",
+          "0x9fe3",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          13
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "guarded",
+      "weights": [
+        3,
+        2,
+        5
+      ],
+      "signed_total": 10,
+      "prefixes": [
+        3,
+        5,
+        10
+      ],
+      "mock_roll": 4,
+      "output": 13,
+      "events": [
+        [
+          "draw",
+          "0x83bf",
+          10
+        ],
+        [
+          "write",
+          "0x2a64bb",
+          13
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "ungated",
+      "weights": [
+        3,
+        2,
+        5
+      ],
+      "signed_total": 10,
+      "prefixes": [
+        3,
+        5,
+        10
+      ],
+      "mock_roll": 4,
+      "output": 13,
+      "events": [
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          13
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          16
+        ],
+        [
+          "draw",
+          "0x9fe3",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          13
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "guarded",
+      "weights": [
+        3,
+        2,
+        5
+      ],
+      "signed_total": 10,
+      "prefixes": [
+        3,
+        5,
+        10
+      ],
+      "mock_roll": 5,
+      "output": 16,
+      "events": [
+        [
+          "draw",
+          "0x83bf",
+          10
+        ],
+        [
+          "write",
+          "0x2a64bb",
+          16
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "ungated",
+      "weights": [
+        3,
+        2,
+        5
+      ],
+      "signed_total": 10,
+      "prefixes": [
+        3,
+        5,
+        10
+      ],
+      "mock_roll": 5,
+      "output": 16,
+      "events": [
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          13
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          16
+        ],
+        [
+          "draw",
+          "0x9fe3",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          16
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "guarded",
+      "weights": [
+        3,
+        2,
+        5
+      ],
+      "signed_total": 10,
+      "prefixes": [
+        3,
+        5,
+        10
+      ],
+      "mock_roll": 6,
+      "output": 16,
+      "events": [
+        [
+          "draw",
+          "0x83bf",
+          10
+        ],
+        [
+          "write",
+          "0x2a64bb",
+          16
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "ungated",
+      "weights": [
+        3,
+        2,
+        5
+      ],
+      "signed_total": 10,
+      "prefixes": [
+        3,
+        5,
+        10
+      ],
+      "mock_roll": 6,
+      "output": 16,
+      "events": [
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          13
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          16
+        ],
+        [
+          "draw",
+          "0x9fe3",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          16
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "guarded",
+      "weights": [
+        3,
+        2,
+        5
+      ],
+      "signed_total": 10,
+      "prefixes": [
+        3,
+        5,
+        10
+      ],
+      "mock_roll": 7,
+      "output": 16,
+      "events": [
+        [
+          "draw",
+          "0x83bf",
+          10
+        ],
+        [
+          "write",
+          "0x2a64bb",
+          16
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "ungated",
+      "weights": [
+        3,
+        2,
+        5
+      ],
+      "signed_total": 10,
+      "prefixes": [
+        3,
+        5,
+        10
+      ],
+      "mock_roll": 7,
+      "output": 16,
+      "events": [
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          13
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          16
+        ],
+        [
+          "draw",
+          "0x9fe3",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          16
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "guarded",
+      "weights": [
+        3,
+        2,
+        5
+      ],
+      "signed_total": 10,
+      "prefixes": [
+        3,
+        5,
+        10
+      ],
+      "mock_roll": 8,
+      "output": 16,
+      "events": [
+        [
+          "draw",
+          "0x83bf",
+          10
+        ],
+        [
+          "write",
+          "0x2a64bb",
+          16
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "ungated",
+      "weights": [
+        3,
+        2,
+        5
+      ],
+      "signed_total": 10,
+      "prefixes": [
+        3,
+        5,
+        10
+      ],
+      "mock_roll": 8,
+      "output": 16,
+      "events": [
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          13
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          16
+        ],
+        [
+          "draw",
+          "0x9fe3",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          16
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "guarded",
+      "weights": [
+        3,
+        2,
+        5
+      ],
+      "signed_total": 10,
+      "prefixes": [
+        3,
+        5,
+        10
+      ],
+      "mock_roll": 9,
+      "output": 16,
+      "events": [
+        [
+          "draw",
+          "0x83bf",
+          10
+        ],
+        [
+          "write",
+          "0x2a64bb",
+          16
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "ungated",
+      "weights": [
+        3,
+        2,
+        5
+      ],
+      "signed_total": 10,
+      "prefixes": [
+        3,
+        5,
+        10
+      ],
+      "mock_roll": 9,
+      "output": 16,
+      "events": [
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          13
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          16
+        ],
+        [
+          "draw",
+          "0x9fe3",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          16
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "guarded",
+      "weights": [
+        -1,
+        2
+      ],
+      "signed_total": 1,
+      "prefixes": [
+        -1,
+        1
+      ],
+      "mock_roll": 0,
+      "output": 13,
+      "events": [
+        [
+          "draw",
+          "0x83bf",
+          1
+        ],
+        [
+          "write",
+          "0x2a64bb",
+          13
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "ungated",
+      "weights": [
+        -1,
+        2
+      ],
+      "signed_total": 1,
+      "prefixes": [
+        -1,
+        1
+      ],
+      "mock_roll": 0,
+      "output": 13,
+      "events": [
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          13
+        ],
+        [
+          "draw",
+          "0x9fe3",
+          1
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          13
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "guarded",
+      "weights": [
+        2,
+        -1
+      ],
+      "signed_total": 1,
+      "prefixes": [
+        2,
+        1
+      ],
+      "mock_roll": 0,
+      "output": 10,
+      "events": [
+        [
+          "draw",
+          "0x83bf",
+          1
+        ],
+        [
+          "write",
+          "0x2a64bb",
+          10
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "ungated",
+      "weights": [
+        2,
+        -1
+      ],
+      "signed_total": 1,
+      "prefixes": [
+        2,
+        1
+      ],
+      "mock_roll": 0,
+      "output": 10,
+      "events": [
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          13
+        ],
+        [
+          "draw",
+          "0x9fe3",
+          1
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "guarded",
+      "weights": [
+        1,
+        -2
+      ],
+      "signed_total": -1,
+      "prefixes": [
+        1,
+        -1
+      ],
+      "mock_roll": 0,
+      "output": 10,
+      "events": [
+        [
+          "draw",
+          "0x83bf",
+          -1
+        ],
+        [
+          "write",
+          "0x2a64bb",
+          10
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "ungated",
+      "weights": [
+        1,
+        -2
+      ],
+      "signed_total": -1,
+      "prefixes": [
+        1,
+        -1
+      ],
+      "mock_roll": 0,
+      "output": 10,
+      "events": [
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          13
+        ],
+        [
+          "draw",
+          "0x9fe3",
+          -1
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "guarded",
+      "weights": [
+        2147483647,
+        1
+      ],
+      "signed_total": -2147483648,
+      "prefixes": [
+        2147483647,
+        -2147483648
+      ],
+      "mock_roll": 0,
+      "output": 10,
+      "events": [
+        [
+          "draw",
+          "0x83bf",
+          -2147483648
+        ],
+        [
+          "write",
+          "0x2a64bb",
+          10
+        ]
+      ],
+      "exit": "stop"
+    },
+    {
+      "kind": "ungated",
+      "weights": [
+        2147483647,
+        1
+      ],
+      "signed_total": -2147483648,
+      "prefixes": [
+        2147483647,
+        -2147483648
+      ],
+      "mock_roll": 0,
+      "output": 10,
+      "events": [
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          13
+        ],
+        [
+          "draw",
+          "0x9fe3",
+          -2147483648
+        ],
+        [
+          "write",
+          "0x2a9b8a",
+          10
+        ]
+      ],
+      "exit": "stop"
+    }
+  ],
+  "script_sha256": "5f402a9bcd8fcd750b37a7189e41736eea7c65bfce67b2eb1e175f2e2015020a"
+}

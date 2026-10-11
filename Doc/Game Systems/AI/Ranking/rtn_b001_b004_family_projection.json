@@ -1,0 +1,71 @@
+{
+  "scope": "numeric static projection of four hash-pinned RTN_B001..B004 routines; no SYS4/native/game execution",
+  "sources": {
+    "RTN_B001.BIN": {
+      "bytes": 808,
+      "sha256": "F675772502424C66D41FD0502453C40848B1AE96950A15760BBA87D57CDB7A97"
+    },
+    "RTN_B002.BIN": {
+      "bytes": 360,
+      "sha256": "D5280B41DAC9F3C0705942ED120CEF35DE782521EF0C680C908BBBABFF763D84"
+    },
+    "RTN_B003.BIN": {
+      "bytes": 188,
+      "sha256": "90B1890361950DA7D30A3EA559F3626CC0CCCE01FB4611613F033BCDD048D36E"
+    },
+    "RTN_B004.BIN": {
+      "bytes": 280,
+      "sha256": "DD02B5DF7671E2E1BB33AF23B202A57ABEA509FEB0B09AA109D290889A7B8B83"
+    }
+  },
+  "contracts": {
+    "B001": "For i=0..999, key1=s32(-s32((G[339002+i]<<16)+G[326108+G[2792329]*20+i%20])); key2 is an unwritten fresh local-bank slot and therefore zero by native external-call loader contract. Sort all 1000 logical indices ascending by s32(key1+key2), stable on equal sums; returned logical index selects stored ID i. Eligibility weight>0 and category!=2 is computed but does not compact the sort input.",
+    "B002": "If either G[339023] or G[339024] is positive, write 22 when G[339024]>0 else 21; otherwise no output write.",
+    "B003": "If G[339002]>0, write literal 0; otherwise no output write.",
+    "B004": "Read one row from numeric 50-column table G[2164126 + G[1364124]*50 + G[1364125]]; if G[339002+row]>0, write row, else no output write.",
+    "B001_tie": "Stable 0x12F leaves the earlier logical index first when signed key sums are equal."
+  },
+  "cases": {
+    "B001_signed_ascending_and_ineligible_rows_still_count": {
+      "selected_index": 4,
+      "selected_key": -1966080,
+      "eligible": false,
+      "first_five_sorted": [
+        4,
+        2,
+        3,
+        1,
+        0
+      ],
+      "eligible_indices": [
+        1,
+        2,
+        3
+      ]
+    },
+    "B001_equal_key_stability_with_zero_unwritten_key2": {
+      "selected_index": 2,
+      "selected_key": -1310720,
+      "eligible": true,
+      "first_five_sorted": [
+        2,
+        3,
+        1,
+        0,
+        4
+      ],
+      "eligible_indices": [
+        1,
+        2,
+        3
+      ]
+    },
+    "B002_both_positive_prefers_second_flag": 22,
+    "B002_only_first_positive": 21,
+    "B002_neither_positive_no_write": null,
+    "B003_positive_gate": 0,
+    "B003_zero_gate": null,
+    "B004_selected_row_positive_gate": 7,
+    "B004_selected_row_nonpositive_gate": null
+  }
+}

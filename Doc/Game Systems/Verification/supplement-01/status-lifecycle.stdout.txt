@@ -1,0 +1,4 @@
+effective FIELD/STAGEROUND patch VFS hashes match Readable numeric BIN candidates
+FIELD tick and nearest gates match pinned raw tuples at words 0x9615..0x97FB
+STAGEROUND patch has no direct typed-global references to 0x60D44 or 0x61320
+raw timer interpreter fixtures pass: D=0; D=1,T=-1/0/1/2/INTMAX; call occurs only T=1

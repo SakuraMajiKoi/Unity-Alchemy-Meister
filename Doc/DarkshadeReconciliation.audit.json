@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "input_files": 5,
+  "records": 53,
+  "counts": {
+    "New": 31,
+    "Conflicting": 0,
+    "Existing": 12,
+    "Less Detailed": 10
+  },
+  "matched_local_document_pins": 31,
+  "matched_selected_script_hashes": 732,
+  "scene_baseline_hash": "matched",
+  "scope": "document integrity, classification coverage, metadata consistency and source identities; no semantic/native/runtime acceptance"
+}

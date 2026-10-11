@@ -1,0 +1,4 @@
+PASS captured C2j globals and CALCDMG trace: first pair 30/49, delta 6, cursor 0→2
+PASS C3 isolated projection: order 1,0,1; six rolls consumed; deltas 6,1,6; cursor 0→6; zero-HP boundary
+PASS numeric BTL bank mapping: lastdelta-derived writes target G545DA row/stride3/column0; revised G54062 index starts at column10
+PASS COMMITBTL static refill site pinned; BTL call site later in linear offsets under G1372DA==0 guard; no complete trace records that call/refill

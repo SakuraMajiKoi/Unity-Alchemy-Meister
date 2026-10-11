@@ -1,5 +1,21 @@
 # Independent original game-system research
 
+## Darkshade intake — not investigated yet (2026-10-11)
+
+The [reconciliation summary](../DarkshadeReconciliation.md) compares all five incoming files with existing documentation: **31 New, 0 confirmed Conflicting, 12 Existing and 10 Less Detailed topic groups**. Existing local evidence remains the preferred authority. Zero confirmed conflicts does not verify the new claims; all 31 additions are **not investigated yet** and are recorded in [DarkshadeUninvestigated.md](DarkshadeUninvestigated.md).
+
+New research leads added to this documentation are:
+
+- N01–N06: trainer/stat names, initial live character state, canonical/roster/participant joins, effective default attacks, resistance display and natural-cap consumers.
+- N07–N10: saved growth accumulators and strict remainder-threshold formula, Marwen multipliers/transition captures, composite title identity, stat/cap/skill effects and unlock writers.
+- N11–N14: expanded enemy/drop/scaling claims, recipe Evaluation and capability gates, settlement/workshop/clothing/item progression and supplementary semantic table fields.
+- N15–N17: append-opener qualification, feature-based handler availability, external handler-export coverage, bank swaps and observer side effects.
+- N18–N25: scene candidate/body/callback metadata, catalog remaps, item/quest flag packets, spawn/roster/removal inputs, literal graph closure and provider candidates.
+- N26–N30: selected/physical dynamic-call metadata, index writers, replay-grid candidates, description joins, AGERC linkage and direct reset/context effects.
+- N31: attributed writer reconstruction and additive-append feasibility; external acceptance does not establish local compiler/package support.
+
+The intake retains source pins, numeric evidence leads and limitations. It introduces no runtime contract, native acceptance, external user decision or permission to launch a live observer. Existing verified discoveries below are unchanged.
+
 Owned research area, 2026-10-11. Investigation only: no runtime implementation, shared planning/progress updates, existing-evidence edits, game launches, rendered captures or save writes. Bounded agents wrote only their assigned subfolders; the primary reviewed conclusions against native bytes and corrected unsupported interpretations. No native-fidelity or gameplay acceptance is implied.
 
 ## Verified discoveries and evidence

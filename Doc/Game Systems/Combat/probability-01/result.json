@@ -1,0 +1,2482 @@
+{
+  "status": "PASS",
+  "scope": "complete CALCILL raw interpreter vs independent gated equation; ADDILL recorded but not executed; synthetic sparse memory, no native execution",
+  "instructions": 25,
+  "cases": 192,
+  "effective_identity": "logical_id=CALCILL.BIN\nprovenance=OriginalArchive: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\DATA1.ALF @ 0x2DCF1360\nlength=756\nsha256=AFB15B35CFFB37ECA84A4B494FEC6CBFFC13699E5985C26969D178A6EF7099A9\nheader=53595334343333200600000001000000010000000500000001000000010000001C00000000000000AD00000001000000AD00000000000000AE0000002C010000\ndimensions=unsupported\n",
+  "script_sha256": "b8e3a56d85ba48f214d21523636f072c078603dfc64bf99405bd55f0f6034021",
+  "fixtures": [
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 0,
+      "incoming": -1,
+      "cursor": -1,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 0,
+      "incoming": -1,
+      "cursor": -1,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 0,
+      "incoming": -1,
+      "cursor": 0,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 0,
+      "incoming": -1,
+      "cursor": 0,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 0,
+      "incoming": -1,
+      "cursor": 19,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 0,
+      "incoming": -1,
+      "cursor": 19,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 0,
+      "incoming": -1,
+      "cursor": 2147483647,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 0,
+      "incoming": -1,
+      "cursor": 2147483647,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 0,
+      "incoming": 0,
+      "cursor": -1,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 0,
+      "incoming": 0,
+      "cursor": -1,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 0,
+      "incoming": 0,
+      "cursor": 0,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 0,
+      "incoming": 0,
+      "cursor": 0,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 0,
+      "incoming": 0,
+      "cursor": 19,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 0,
+      "incoming": 0,
+      "cursor": 19,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 0,
+      "incoming": 0,
+      "cursor": 2147483647,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 0,
+      "incoming": 0,
+      "cursor": 2147483647,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 0,
+      "incoming": 1,
+      "cursor": -1,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "write",
+          "0x2a3236",
+          6
+        ],
+        [
+          "write",
+          "0x534d4",
+          0
+        ],
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 0,
+      "incoming": 1,
+      "cursor": -1,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "write",
+          "0x2a3236",
+          7
+        ],
+        [
+          "write",
+          "0x534d4",
+          0
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 0,
+      "incoming": 1,
+      "cursor": 0,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "write",
+          "0x2a3236",
+          6
+        ],
+        [
+          "write",
+          "0x534d4",
+          1
+        ],
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 0,
+      "incoming": 1,
+      "cursor": 0,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "write",
+          "0x2a3236",
+          7
+        ],
+        [
+          "write",
+          "0x534d4",
+          1
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 0,
+      "incoming": 1,
+      "cursor": 19,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "write",
+          "0x2a3236",
+          6
+        ],
+        [
+          "write",
+          "0x534d4",
+          0
+        ],
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 0,
+      "incoming": 1,
+      "cursor": 19,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "write",
+          "0x2a3236",
+          7
+        ],
+        [
+          "write",
+          "0x534d4",
+          0
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 0,
+      "incoming": 1,
+      "cursor": 2147483647,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "write",
+          "0x2a3236",
+          6
+        ],
+        [
+          "write",
+          "0x534d4",
+          -8
+        ],
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 0,
+      "incoming": 1,
+      "cursor": 2147483647,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "write",
+          "0x2a3236",
+          7
+        ],
+        [
+          "write",
+          "0x534d4",
+          -8
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 1,
+      "incoming": -1,
+      "cursor": -1,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 1,
+      "incoming": -1,
+      "cursor": -1,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 1,
+      "incoming": -1,
+      "cursor": 0,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 1,
+      "incoming": -1,
+      "cursor": 0,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 1,
+      "incoming": -1,
+      "cursor": 19,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 1,
+      "incoming": -1,
+      "cursor": 19,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 1,
+      "incoming": -1,
+      "cursor": 2147483647,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 1,
+      "incoming": -1,
+      "cursor": 2147483647,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 1,
+      "incoming": 0,
+      "cursor": -1,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 1,
+      "incoming": 0,
+      "cursor": -1,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 1,
+      "incoming": 0,
+      "cursor": 0,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 1,
+      "incoming": 0,
+      "cursor": 0,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 1,
+      "incoming": 0,
+      "cursor": 19,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 1,
+      "incoming": 0,
+      "cursor": 19,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 1,
+      "incoming": 0,
+      "cursor": 2147483647,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 1,
+      "incoming": 0,
+      "cursor": 2147483647,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 1,
+      "incoming": 1,
+      "cursor": -1,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 1,
+      "incoming": 1,
+      "cursor": -1,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 1,
+      "incoming": 1,
+      "cursor": 0,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 1,
+      "incoming": 1,
+      "cursor": 0,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 1,
+      "incoming": 1,
+      "cursor": 19,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 1,
+      "incoming": 1,
+      "cursor": 19,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 1,
+      "incoming": 1,
+      "cursor": 2147483647,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 4,
+      "gate": 0,
+      "property": 1,
+      "incoming": 1,
+      "cursor": 2147483647,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 0,
+      "incoming": -1,
+      "cursor": -1,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 0,
+      "incoming": -1,
+      "cursor": -1,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 0,
+      "incoming": -1,
+      "cursor": 0,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 0,
+      "incoming": -1,
+      "cursor": 0,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 0,
+      "incoming": -1,
+      "cursor": 19,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 0,
+      "incoming": -1,
+      "cursor": 19,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 0,
+      "incoming": -1,
+      "cursor": 2147483647,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 0,
+      "incoming": -1,
+      "cursor": 2147483647,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 0,
+      "incoming": 0,
+      "cursor": -1,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 0,
+      "incoming": 0,
+      "cursor": -1,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 0,
+      "incoming": 0,
+      "cursor": 0,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 0,
+      "incoming": 0,
+      "cursor": 0,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 0,
+      "incoming": 0,
+      "cursor": 19,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 0,
+      "incoming": 0,
+      "cursor": 19,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 0,
+      "incoming": 0,
+      "cursor": 2147483647,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 0,
+      "incoming": 0,
+      "cursor": 2147483647,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 0,
+      "incoming": 1,
+      "cursor": -1,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "write",
+          "0x2a3236",
+          6
+        ],
+        [
+          "write",
+          "0x534d4",
+          0
+        ],
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 0,
+      "incoming": 1,
+      "cursor": -1,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "write",
+          "0x2a3236",
+          7
+        ],
+        [
+          "write",
+          "0x534d4",
+          0
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 0,
+      "incoming": 1,
+      "cursor": 0,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "write",
+          "0x2a3236",
+          6
+        ],
+        [
+          "write",
+          "0x534d4",
+          1
+        ],
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 0,
+      "incoming": 1,
+      "cursor": 0,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "write",
+          "0x2a3236",
+          7
+        ],
+        [
+          "write",
+          "0x534d4",
+          1
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 0,
+      "incoming": 1,
+      "cursor": 19,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "write",
+          "0x2a3236",
+          6
+        ],
+        [
+          "write",
+          "0x534d4",
+          0
+        ],
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 0,
+      "incoming": 1,
+      "cursor": 19,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "write",
+          "0x2a3236",
+          7
+        ],
+        [
+          "write",
+          "0x534d4",
+          0
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 0,
+      "incoming": 1,
+      "cursor": 2147483647,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "write",
+          "0x2a3236",
+          6
+        ],
+        [
+          "write",
+          "0x534d4",
+          -8
+        ],
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 0,
+      "incoming": 1,
+      "cursor": 2147483647,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "write",
+          "0x2a3236",
+          7
+        ],
+        [
+          "write",
+          "0x534d4",
+          -8
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 1,
+      "incoming": -1,
+      "cursor": -1,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 1,
+      "incoming": -1,
+      "cursor": -1,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 1,
+      "incoming": -1,
+      "cursor": 0,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 1,
+      "incoming": -1,
+      "cursor": 0,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 1,
+      "incoming": -1,
+      "cursor": 19,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 1,
+      "incoming": -1,
+      "cursor": 19,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 1,
+      "incoming": -1,
+      "cursor": 2147483647,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 1,
+      "incoming": -1,
+      "cursor": 2147483647,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 1,
+      "incoming": 0,
+      "cursor": -1,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 1,
+      "incoming": 0,
+      "cursor": -1,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 1,
+      "incoming": 0,
+      "cursor": 0,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 1,
+      "incoming": 0,
+      "cursor": 0,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 1,
+      "incoming": 0,
+      "cursor": 19,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 1,
+      "incoming": 0,
+      "cursor": 19,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 1,
+      "incoming": 0,
+      "cursor": 2147483647,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 1,
+      "incoming": 0,
+      "cursor": 2147483647,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 1,
+      "incoming": 1,
+      "cursor": -1,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "write",
+          "0x2a3236",
+          6
+        ],
+        [
+          "write",
+          "0x534d4",
+          0
+        ],
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 1,
+      "incoming": 1,
+      "cursor": -1,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "write",
+          "0x2a3236",
+          7
+        ],
+        [
+          "write",
+          "0x534d4",
+          0
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 1,
+      "incoming": 1,
+      "cursor": 0,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "write",
+          "0x2a3236",
+          6
+        ],
+        [
+          "write",
+          "0x534d4",
+          1
+        ],
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 1,
+      "incoming": 1,
+      "cursor": 0,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "write",
+          "0x2a3236",
+          7
+        ],
+        [
+          "write",
+          "0x534d4",
+          1
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 1,
+      "incoming": 1,
+      "cursor": 19,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "write",
+          "0x2a3236",
+          6
+        ],
+        [
+          "write",
+          "0x534d4",
+          0
+        ],
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 1,
+      "incoming": 1,
+      "cursor": 19,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "write",
+          "0x2a3236",
+          7
+        ],
+        [
+          "write",
+          "0x534d4",
+          0
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 1,
+      "incoming": 1,
+      "cursor": 2147483647,
+      "roll": 6,
+      "threshold": 7,
+      "events": [
+        [
+          "write",
+          "0x2a3236",
+          6
+        ],
+        [
+          "write",
+          "0x534d4",
+          -8
+        ],
+        [
+          "call",
+          "0x343c"
+        ]
+      ]
+    },
+    {
+      "count": 4,
+      "gate": 1,
+      "property": 1,
+      "incoming": 1,
+      "cursor": 2147483647,
+      "roll": 7,
+      "threshold": 7,
+      "events": [
+        [
+          "write",
+          "0x2a3236",
+          7
+        ],
+        [
+          "write",
+          "0x534d4",
+          -8
+        ]
+      ]
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 0,
+      "incoming": -1,
+      "cursor": -1,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 0,
+      "incoming": -1,
+      "cursor": -1,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 0,
+      "incoming": -1,
+      "cursor": 0,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 0,
+      "incoming": -1,
+      "cursor": 0,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 0,
+      "incoming": -1,
+      "cursor": 19,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 0,
+      "incoming": -1,
+      "cursor": 19,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 0,
+      "incoming": -1,
+      "cursor": 2147483647,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 0,
+      "incoming": -1,
+      "cursor": 2147483647,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 0,
+      "incoming": 0,
+      "cursor": -1,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 0,
+      "incoming": 0,
+      "cursor": -1,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 0,
+      "incoming": 0,
+      "cursor": 0,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 0,
+      "incoming": 0,
+      "cursor": 0,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 0,
+      "incoming": 0,
+      "cursor": 19,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 0,
+      "incoming": 0,
+      "cursor": 19,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 0,
+      "incoming": 0,
+      "cursor": 2147483647,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 0,
+      "incoming": 0,
+      "cursor": 2147483647,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 0,
+      "incoming": 1,
+      "cursor": -1,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 0,
+      "incoming": 1,
+      "cursor": -1,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 0,
+      "incoming": 1,
+      "cursor": 0,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 0,
+      "incoming": 1,
+      "cursor": 0,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 0,
+      "incoming": 1,
+      "cursor": 19,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 0,
+      "incoming": 1,
+      "cursor": 19,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 0,
+      "incoming": 1,
+      "cursor": 2147483647,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 0,
+      "incoming": 1,
+      "cursor": 2147483647,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 1,
+      "incoming": -1,
+      "cursor": -1,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 1,
+      "incoming": -1,
+      "cursor": -1,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 1,
+      "incoming": -1,
+      "cursor": 0,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 1,
+      "incoming": -1,
+      "cursor": 0,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 1,
+      "incoming": -1,
+      "cursor": 19,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 1,
+      "incoming": -1,
+      "cursor": 19,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 1,
+      "incoming": -1,
+      "cursor": 2147483647,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 1,
+      "incoming": -1,
+      "cursor": 2147483647,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 1,
+      "incoming": 0,
+      "cursor": -1,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 1,
+      "incoming": 0,
+      "cursor": -1,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 1,
+      "incoming": 0,
+      "cursor": 0,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 1,
+      "incoming": 0,
+      "cursor": 0,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 1,
+      "incoming": 0,
+      "cursor": 19,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 1,
+      "incoming": 0,
+      "cursor": 19,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 1,
+      "incoming": 0,
+      "cursor": 2147483647,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 1,
+      "incoming": 0,
+      "cursor": 2147483647,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 1,
+      "incoming": 1,
+      "cursor": -1,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 1,
+      "incoming": 1,
+      "cursor": -1,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 1,
+      "incoming": 1,
+      "cursor": 0,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 1,
+      "incoming": 1,
+      "cursor": 0,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 1,
+      "incoming": 1,
+      "cursor": 19,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 1,
+      "incoming": 1,
+      "cursor": 19,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 1,
+      "incoming": 1,
+      "cursor": 2147483647,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 0,
+      "property": 1,
+      "incoming": 1,
+      "cursor": 2147483647,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 0,
+      "incoming": -1,
+      "cursor": -1,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 0,
+      "incoming": -1,
+      "cursor": -1,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 0,
+      "incoming": -1,
+      "cursor": 0,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 0,
+      "incoming": -1,
+      "cursor": 0,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 0,
+      "incoming": -1,
+      "cursor": 19,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 0,
+      "incoming": -1,
+      "cursor": 19,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 0,
+      "incoming": -1,
+      "cursor": 2147483647,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 0,
+      "incoming": -1,
+      "cursor": 2147483647,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 0,
+      "incoming": 0,
+      "cursor": -1,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 0,
+      "incoming": 0,
+      "cursor": -1,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 0,
+      "incoming": 0,
+      "cursor": 0,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 0,
+      "incoming": 0,
+      "cursor": 0,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 0,
+      "incoming": 0,
+      "cursor": 19,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 0,
+      "incoming": 0,
+      "cursor": 19,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 0,
+      "incoming": 0,
+      "cursor": 2147483647,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 0,
+      "incoming": 0,
+      "cursor": 2147483647,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 0,
+      "incoming": 1,
+      "cursor": -1,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 0,
+      "incoming": 1,
+      "cursor": -1,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 0,
+      "incoming": 1,
+      "cursor": 0,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 0,
+      "incoming": 1,
+      "cursor": 0,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 0,
+      "incoming": 1,
+      "cursor": 19,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 0,
+      "incoming": 1,
+      "cursor": 19,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 0,
+      "incoming": 1,
+      "cursor": 2147483647,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 0,
+      "incoming": 1,
+      "cursor": 2147483647,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 1,
+      "incoming": -1,
+      "cursor": -1,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 1,
+      "incoming": -1,
+      "cursor": -1,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 1,
+      "incoming": -1,
+      "cursor": 0,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 1,
+      "incoming": -1,
+      "cursor": 0,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 1,
+      "incoming": -1,
+      "cursor": 19,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 1,
+      "incoming": -1,
+      "cursor": 19,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 1,
+      "incoming": -1,
+      "cursor": 2147483647,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 1,
+      "incoming": -1,
+      "cursor": 2147483647,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 1,
+      "incoming": 0,
+      "cursor": -1,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 1,
+      "incoming": 0,
+      "cursor": -1,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 1,
+      "incoming": 0,
+      "cursor": 0,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 1,
+      "incoming": 0,
+      "cursor": 0,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 1,
+      "incoming": 0,
+      "cursor": 19,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 1,
+      "incoming": 0,
+      "cursor": 19,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 1,
+      "incoming": 0,
+      "cursor": 2147483647,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 1,
+      "incoming": 0,
+      "cursor": 2147483647,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 1,
+      "incoming": 1,
+      "cursor": -1,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 1,
+      "incoming": 1,
+      "cursor": -1,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 1,
+      "incoming": 1,
+      "cursor": 0,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 1,
+      "incoming": 1,
+      "cursor": 0,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 1,
+      "incoming": 1,
+      "cursor": 19,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 1,
+      "incoming": 1,
+      "cursor": 19,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 1,
+      "incoming": 1,
+      "cursor": 2147483647,
+      "roll": 6,
+      "threshold": 7,
+      "events": []
+    },
+    {
+      "count": 5,
+      "gate": 1,
+      "property": 1,
+      "incoming": 1,
+      "cursor": 2147483647,
+      "roll": 7,
+      "threshold": 7,
+      "events": []
+    }
+  ]
+}

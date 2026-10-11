@@ -44,6 +44,15 @@ public sealed class Sys4TimerState
         _nativeClock.Sleep(Sys4ClockOperation.ModalSleep,0);
         //Sleep0 yields; it does not observe timeGetTime or advance virtual time.
     }
+    //00411A40 per-pass Sleep(n<10) after a manager branch (e.g. 00411390 then Sleep(2)):
+    //the same real short-sleep host as authored C8 short sleeps, without script yield bookkeeping.
+    internal void SleepNativeHostShort(int milliseconds)
+    {
+        if(_nativeClock==null||NativeSleepPending||NativeShortSleepPending||milliseconds is <0 or >=10)
+            throw new System.InvalidOperationException("Native host short sleep requires recorded idle clock owner.");
+        _nativeClock.Sleep(Sys4ClockOperation.ShortSleep,milliseconds);
+        NativeShortSleepPending=!_nativeClock.ShortSleepCompleted();
+    }
     internal bool PollNativeShortSleep()
     {
         if(!NativeShortSleepPending)return true;
@@ -72,6 +81,13 @@ public sealed class Sys4TimerState
         if(_nativeClock==null||timer==null)throw new System.InvalidOperationException("Native deadline poll requires recorded clock.");
         return timer.PollCompletion(Observe(Sys4ClockOperation.WaitCompletion),
             milliseconds=>_nativeClock!.Sleep(Sys4ClockOperation.CompletionTail,(int)milliseconds));
+    }
+
+    //0044C9C0 periodic query (same deadline-timer object family/purpose as0044C950).
+    internal int PollNativePeriodic(Sys4NativeDeadlineTimer timer)
+    {
+        if(_nativeClock==null||timer==null)throw new System.InvalidOperationException("Native periodic poll requires recorded clock.");
+        return timer.PollPeriodic(Observe(Sys4ClockOperation.WaitCompletion));
     }
 
     public bool WaitsSuppressed { get; set; }

@@ -1,0 +1,918 @@
+{
+  "status": "PASS",
+  "scope": "FIELD words8CAD..8D5F caller control flow; mocked external/context effects, no full enemy policy or native/runtime execution",
+  "effective_vfs": "logical_id=FIELD.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\patch\\FIELD.BIN\nlength=214932\nsha256=0C93C6815A7B6903564000FF470D4C5854B5BAAC4C994CDDCDA81899E25CBFD4\nheader=53595334343333204254000004000000020000001500000001000000050000001C00000001000000C8CF000091000000C9CF00007C0100005AD00000A0000000\ndimensions=unsupported\n",
+  "instructions": 33,
+  "cases": 36,
+  "fixtures": [
+    {
+      "categories": [
+        0,
+        0
+      ],
+      "flags": 0,
+      "events": [
+        [
+          "mock-context-call",
+          29
+        ],
+        [
+          "write",
+          "0x3b2bac",
+          13
+        ],
+        [
+          "write",
+          "0x2a9b89",
+          49
+        ],
+        [
+          "mock-external-call",
+          "0x3447",
+          49,
+          13
+        ],
+        [
+          "mock-external-call",
+          "0x3448",
+          49,
+          13
+        ],
+        [
+          "mock-external-call",
+          "0x3431",
+          49,
+          13
+        ]
+      ],
+      "exit": "0x8d5f"
+    },
+    {
+      "categories": [
+        0,
+        0
+      ],
+      "flags": 1,
+      "events": [
+        [
+          "write",
+          "0x3b2bac",
+          0
+        ],
+        [
+          "write",
+          "0x2a9b89",
+          7
+        ],
+        [
+          "mock-external-call",
+          "0x3448",
+          7,
+          0
+        ],
+        [
+          "write",
+          "0x2a9b89",
+          49
+        ],
+        [
+          "mock-external-call",
+          "0x3447",
+          49,
+          0
+        ],
+        [
+          "mock-external-call",
+          "0x3448",
+          49,
+          0
+        ],
+        [
+          "mock-external-call",
+          "0x3431",
+          49,
+          0
+        ]
+      ],
+      "exit": "0x8d5f"
+    },
+    {
+      "categories": [
+        0,
+        0
+      ],
+      "flags": 2,
+      "events": [
+        [
+          "mock-context-call",
+          29
+        ],
+        [
+          "write",
+          "0x3b2bac",
+          13
+        ],
+        [
+          "write",
+          "0x2a9b89",
+          49
+        ],
+        [
+          "mock-external-call",
+          "0x3447",
+          49,
+          13
+        ],
+        [
+          "mock-external-call",
+          "0x3448",
+          49,
+          13
+        ],
+        [
+          "mock-external-call",
+          "0x3431",
+          49,
+          13
+        ]
+      ],
+      "exit": "0x8d5f"
+    },
+    {
+      "categories": [
+        0,
+        0
+      ],
+      "flags": 3,
+      "events": [
+        [
+          "write",
+          "0x3b2bac",
+          0
+        ],
+        [
+          "write",
+          "0x2a9b89",
+          7
+        ],
+        [
+          "mock-external-call",
+          "0x3448",
+          7,
+          0
+        ],
+        [
+          "write",
+          "0x2a9b89",
+          49
+        ],
+        [
+          "mock-external-call",
+          "0x3447",
+          49,
+          0
+        ],
+        [
+          "mock-external-call",
+          "0x3448",
+          49,
+          0
+        ],
+        [
+          "mock-external-call",
+          "0x3431",
+          49,
+          0
+        ]
+      ],
+      "exit": "0x8d5f"
+    },
+    {
+      "categories": [
+        0,
+        1
+      ],
+      "flags": 0,
+      "events": [],
+      "exit": "0x8cd7"
+    },
+    {
+      "categories": [
+        0,
+        1
+      ],
+      "flags": 1,
+      "events": [],
+      "exit": "0x8cd7"
+    },
+    {
+      "categories": [
+        0,
+        1
+      ],
+      "flags": 2,
+      "events": [],
+      "exit": "0x8cd7"
+    },
+    {
+      "categories": [
+        0,
+        1
+      ],
+      "flags": 3,
+      "events": [],
+      "exit": "0x8cd7"
+    },
+    {
+      "categories": [
+        0,
+        4
+      ],
+      "flags": 0,
+      "events": [
+        [
+          "mock-context-call",
+          29
+        ],
+        [
+          "write",
+          "0x3b2bac",
+          13
+        ],
+        [
+          "write",
+          "0x2a9b89",
+          49
+        ],
+        [
+          "mock-external-call",
+          "0x3447",
+          49,
+          13
+        ],
+        [
+          "mock-external-call",
+          "0x3448",
+          49,
+          13
+        ],
+        [
+          "mock-external-call",
+          "0x3431",
+          49,
+          13
+        ]
+      ],
+      "exit": "0x8d5f"
+    },
+    {
+      "categories": [
+        0,
+        4
+      ],
+      "flags": 1,
+      "events": [
+        [
+          "write",
+          "0x3b2bac",
+          0
+        ],
+        [
+          "write",
+          "0x2a9b89",
+          7
+        ],
+        [
+          "mock-external-call",
+          "0x3448",
+          7,
+          0
+        ],
+        [
+          "write",
+          "0x2a9b89",
+          49
+        ],
+        [
+          "mock-external-call",
+          "0x3447",
+          49,
+          0
+        ],
+        [
+          "mock-external-call",
+          "0x3448",
+          49,
+          0
+        ],
+        [
+          "mock-external-call",
+          "0x3431",
+          49,
+          0
+        ]
+      ],
+      "exit": "0x8d5f"
+    },
+    {
+      "categories": [
+        0,
+        4
+      ],
+      "flags": 2,
+      "events": [
+        [
+          "mock-context-call",
+          29
+        ],
+        [
+          "write",
+          "0x3b2bac",
+          13
+        ],
+        [
+          "write",
+          "0x2a9b89",
+          49
+        ],
+        [
+          "mock-external-call",
+          "0x3447",
+          49,
+          13
+        ],
+        [
+          "mock-external-call",
+          "0x3448",
+          49,
+          13
+        ],
+        [
+          "mock-external-call",
+          "0x3431",
+          49,
+          13
+        ]
+      ],
+      "exit": "0x8d5f"
+    },
+    {
+      "categories": [
+        0,
+        4
+      ],
+      "flags": 3,
+      "events": [
+        [
+          "write",
+          "0x3b2bac",
+          0
+        ],
+        [
+          "write",
+          "0x2a9b89",
+          7
+        ],
+        [
+          "mock-external-call",
+          "0x3448",
+          7,
+          0
+        ],
+        [
+          "write",
+          "0x2a9b89",
+          49
+        ],
+        [
+          "mock-external-call",
+          "0x3447",
+          49,
+          0
+        ],
+        [
+          "mock-external-call",
+          "0x3448",
+          49,
+          0
+        ],
+        [
+          "mock-external-call",
+          "0x3431",
+          49,
+          0
+        ]
+      ],
+      "exit": "0x8d5f"
+    },
+    {
+      "categories": [
+        1,
+        0
+      ],
+      "flags": 0,
+      "events": [],
+      "exit": "0x8cd7"
+    },
+    {
+      "categories": [
+        1,
+        0
+      ],
+      "flags": 1,
+      "events": [],
+      "exit": "0x8cd7"
+    },
+    {
+      "categories": [
+        1,
+        0
+      ],
+      "flags": 2,
+      "events": [],
+      "exit": "0x8cd7"
+    },
+    {
+      "categories": [
+        1,
+        0
+      ],
+      "flags": 3,
+      "events": [],
+      "exit": "0x8cd7"
+    },
+    {
+      "categories": [
+        1,
+        1
+      ],
+      "flags": 0,
+      "events": [],
+      "exit": "0x8cd7"
+    },
+    {
+      "categories": [
+        1,
+        1
+      ],
+      "flags": 1,
+      "events": [],
+      "exit": "0x8cd7"
+    },
+    {
+      "categories": [
+        1,
+        1
+      ],
+      "flags": 2,
+      "events": [],
+      "exit": "0x8cd7"
+    },
+    {
+      "categories": [
+        1,
+        1
+      ],
+      "flags": 3,
+      "events": [],
+      "exit": "0x8cd7"
+    },
+    {
+      "categories": [
+        1,
+        4
+      ],
+      "flags": 0,
+      "events": [],
+      "exit": "0x8cd7"
+    },
+    {
+      "categories": [
+        1,
+        4
+      ],
+      "flags": 1,
+      "events": [],
+      "exit": "0x8cd7"
+    },
+    {
+      "categories": [
+        1,
+        4
+      ],
+      "flags": 2,
+      "events": [],
+      "exit": "0x8cd7"
+    },
+    {
+      "categories": [
+        1,
+        4
+      ],
+      "flags": 3,
+      "events": [],
+      "exit": "0x8cd7"
+    },
+    {
+      "categories": [
+        4,
+        0
+      ],
+      "flags": 0,
+      "events": [
+        [
+          "mock-context-call",
+          29
+        ],
+        [
+          "write",
+          "0x3b2bac",
+          13
+        ],
+        [
+          "write",
+          "0x2a9b89",
+          49
+        ],
+        [
+          "mock-external-call",
+          "0x3447",
+          49,
+          13
+        ],
+        [
+          "mock-external-call",
+          "0x3448",
+          49,
+          13
+        ],
+        [
+          "mock-external-call",
+          "0x3431",
+          49,
+          13
+        ]
+      ],
+      "exit": "0x8d5f"
+    },
+    {
+      "categories": [
+        4,
+        0
+      ],
+      "flags": 1,
+      "events": [
+        [
+          "write",
+          "0x3b2bac",
+          0
+        ],
+        [
+          "write",
+          "0x2a9b89",
+          7
+        ],
+        [
+          "mock-external-call",
+          "0x3448",
+          7,
+          0
+        ],
+        [
+          "write",
+          "0x2a9b89",
+          49
+        ],
+        [
+          "mock-external-call",
+          "0x3447",
+          49,
+          0
+        ],
+        [
+          "mock-external-call",
+          "0x3448",
+          49,
+          0
+        ],
+        [
+          "mock-external-call",
+          "0x3431",
+          49,
+          0
+        ]
+      ],
+      "exit": "0x8d5f"
+    },
+    {
+      "categories": [
+        4,
+        0
+      ],
+      "flags": 2,
+      "events": [
+        [
+          "mock-context-call",
+          29
+        ],
+        [
+          "write",
+          "0x3b2bac",
+          13
+        ],
+        [
+          "write",
+          "0x2a9b89",
+          49
+        ],
+        [
+          "mock-external-call",
+          "0x3447",
+          49,
+          13
+        ],
+        [
+          "mock-external-call",
+          "0x3448",
+          49,
+          13
+        ],
+        [
+          "mock-external-call",
+          "0x3431",
+          49,
+          13
+        ]
+      ],
+      "exit": "0x8d5f"
+    },
+    {
+      "categories": [
+        4,
+        0
+      ],
+      "flags": 3,
+      "events": [
+        [
+          "write",
+          "0x3b2bac",
+          0
+        ],
+        [
+          "write",
+          "0x2a9b89",
+          7
+        ],
+        [
+          "mock-external-call",
+          "0x3448",
+          7,
+          0
+        ],
+        [
+          "write",
+          "0x2a9b89",
+          49
+        ],
+        [
+          "mock-external-call",
+          "0x3447",
+          49,
+          0
+        ],
+        [
+          "mock-external-call",
+          "0x3448",
+          49,
+          0
+        ],
+        [
+          "mock-external-call",
+          "0x3431",
+          49,
+          0
+        ]
+      ],
+      "exit": "0x8d5f"
+    },
+    {
+      "categories": [
+        4,
+        1
+      ],
+      "flags": 0,
+      "events": [],
+      "exit": "0x8cd7"
+    },
+    {
+      "categories": [
+        4,
+        1
+      ],
+      "flags": 1,
+      "events": [],
+      "exit": "0x8cd7"
+    },
+    {
+      "categories": [
+        4,
+        1
+      ],
+      "flags": 2,
+      "events": [],
+      "exit": "0x8cd7"
+    },
+    {
+      "categories": [
+        4,
+        1
+      ],
+      "flags": 3,
+      "events": [],
+      "exit": "0x8cd7"
+    },
+    {
+      "categories": [
+        4,
+        4
+      ],
+      "flags": 0,
+      "events": [
+        [
+          "mock-context-call",
+          29
+        ],
+        [
+          "write",
+          "0x3b2bac",
+          13
+        ],
+        [
+          "write",
+          "0x2a9b89",
+          49
+        ],
+        [
+          "mock-external-call",
+          "0x3447",
+          49,
+          13
+        ],
+        [
+          "mock-external-call",
+          "0x3448",
+          49,
+          13
+        ],
+        [
+          "mock-external-call",
+          "0x3431",
+          49,
+          13
+        ]
+      ],
+      "exit": "0x8d5f"
+    },
+    {
+      "categories": [
+        4,
+        4
+      ],
+      "flags": 1,
+      "events": [
+        [
+          "write",
+          "0x3b2bac",
+          0
+        ],
+        [
+          "write",
+          "0x2a9b89",
+          7
+        ],
+        [
+          "mock-external-call",
+          "0x3448",
+          7,
+          0
+        ],
+        [
+          "write",
+          "0x2a9b89",
+          49
+        ],
+        [
+          "mock-external-call",
+          "0x3447",
+          49,
+          0
+        ],
+        [
+          "mock-external-call",
+          "0x3448",
+          49,
+          0
+        ],
+        [
+          "mock-external-call",
+          "0x3431",
+          49,
+          0
+        ]
+      ],
+      "exit": "0x8d5f"
+    },
+    {
+      "categories": [
+        4,
+        4
+      ],
+      "flags": 2,
+      "events": [
+        [
+          "mock-context-call",
+          29
+        ],
+        [
+          "write",
+          "0x3b2bac",
+          13
+        ],
+        [
+          "write",
+          "0x2a9b89",
+          49
+        ],
+        [
+          "mock-external-call",
+          "0x3447",
+          49,
+          13
+        ],
+        [
+          "mock-external-call",
+          "0x3448",
+          49,
+          13
+        ],
+        [
+          "mock-external-call",
+          "0x3431",
+          49,
+          13
+        ]
+      ],
+      "exit": "0x8d5f"
+    },
+    {
+      "categories": [
+        4,
+        4
+      ],
+      "flags": 3,
+      "events": [
+        [
+          "write",
+          "0x3b2bac",
+          0
+        ],
+        [
+          "write",
+          "0x2a9b89",
+          7
+        ],
+        [
+          "mock-external-call",
+          "0x3448",
+          7,
+          0
+        ],
+        [
+          "write",
+          "0x2a9b89",
+          49
+        ],
+        [
+          "mock-external-call",
+          "0x3447",
+          49,
+          0
+        ],
+        [
+          "mock-external-call",
+          "0x3448",
+          49,
+          0
+        ],
+        [
+          "mock-external-call",
+          "0x3431",
+          49,
+          0
+        ]
+      ],
+      "exit": "0x8d5f"
+    }
+  ],
+  "script_sha256": "a44da2f680d4e4021cd540f6099422a5648145c1a5bb34a9249f70e13d17aacf"
+}

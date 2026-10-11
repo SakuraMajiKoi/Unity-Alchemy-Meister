@@ -1,0 +1,2 @@
+PASS_FIELD_FIRST_MATCH cases=18 start=43958 exit=44115
+output=D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\AI\Ranking\field_filter_projection.json

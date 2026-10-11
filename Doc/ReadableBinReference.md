@@ -1,5 +1,11 @@
 # Readable BIN references — 2026-10-04
 
+## Darkshade comparison — not investigated yet (2026-10-11)
+
+The updated external database report and two scene/dynamic metadata catalogs are reviewed in [DarkshadeReconciliation.md](DarkshadeReconciliation.md). All **732/732** incoming selected-source hashes match `Tools/Artifacts/OpcodeCensus/Corpus/effective-sys4-scripts.csv`; the included scene catalog matches the dynamic catalog's baseline SHA-256. This is source correlation, not a fresh effective-VFS read or semantic verification.
+
+New field/control/provider claims are **not investigated yet** and copied into our [uninvestigated intake](<Game Systems/DarkshadeUninvestigated.md>). The older `Readable_BIN_Files/Docs/kamidori-databases-analysis.md` remains immutable reference material; incoming updates do not overwrite it. Japanese/original, selected English, physical-version, candidate-scan and actual allocation counts remain distinct. External `.AI/TEMP`, IDA/live captures and linked reports are absent; their passes/user decisions are not our evidence or acceptance.
+
 ## Scope and provenance
 
 ### Divided C3 source recovery177–178

@@ -78,14 +78,17 @@ internal sealed class Sys4PreparedNativeFontGraph
   var known=previous.CopyRecordKnownness();if(kind==2){Array.Fill(known,true,28,ansi.Length+1);Array.Fill(known,true,88,ansi.Length+2);Array.Fill(known,true,208,ansi.Length+1);}
   var next=nodes.Count;nodes.Add(new Sys4PreparedNativeFontNode(layout,gdi,history,face,size,weight,aspect,index,pitch,primaryHistory,known));edges.Add(key,next);return next;
  }
- internal void PrepareRepeatedRebuild(int at)
+ internal void PrepareRepeatedRebuild(int at)=>PrepareSelfTransition(at,0);
+ // 163D0 re-selecting the node's own size (kind1) when it is proven not to change raw/GDI state.
+ internal void PrepareRepeatedSizeRebuild(int at)=>PrepareSelfTransition(at,1);
+ private void PrepareSelfTransition(int at,int kind)
  {
   if(sealedGraph)throw new InvalidOperationException("Font graph sealed.");var node=nodes[at];
   //Use a separately proved successful rebuild to establish an exact self edge; no skipped rebuild.
-  var next=PrepareTransition(at,0,node.Size,node.Weight,node.Aspect,node.Face);var candidate=nodes[next];
+  var next=PrepareTransition(at,kind,node.Size,node.Weight,node.Aspect,node.Face);var candidate=nodes[next];
   for(var b=0;b<356;b++)if(node.Layout.ReadByte(b)!=candidate.Layout.ReadByte(b))throw new NotSupportedException("Native repeated rebuild changes raw profile; prepare its explicit next state.");
   for(var b=0;b<444;b++)if(node.Gdi.ReadByte(b)!=candidate.Gdi.ReadByte(b))throw new NotSupportedException("Native repeated rebuild changes GDI ownership metrics; prepare its explicit next state.");
-  edges[new Sys4NativeFontTransitionKey(at,0,node.Size,node.Weight,node.Aspect,node.Face)]=at;
+  edges[new Sys4NativeFontTransitionKey(at,kind,node.Size,node.Weight,node.Aspect,node.Face)]=at;
  }
  internal void Seal()=>sealedGraph=true;
  internal bool IsSealed=>sealedGraph;
@@ -95,8 +98,47 @@ internal sealed class Sys4PreparedNativeFontGraph
  internal bool TryNext(Sys4NativeFontTransitionKey key,out int next)=>edges.TryGetValue(key,out next);
  private static void Put(byte[] raw,int at,int value){var v=unchecked((uint)value);for(var b=0;b<4;b++)raw[at+b]=(byte)(v>>(8*b));}
 }
-internal sealed class Sys4PreparedNativeFontSession:ISys4PreparedNativeFontSelectionCommands,ISys4PreparedNativeTextCommands
+internal sealed class Sys4PreparedNativeFontSession:ISys4PreparedNativeFontSelectionCommands,ISys4PreparedNativeSecondaryFontCommands,ISys4PreparedNativeTextCommands
 {
+ private int? native355CC,native355D0,native355D4;
+ internal int SecondaryRebuildCount {get;private set;}
+ internal int Native355CC=>native355CC??throw new NotSupportedException("Native 355CC has no reached write");
+ internal int Native355D0=>native355D0??throw new NotSupportedException("Native 355D0 has no reached write");
+ internal int Native355D4=>native355D4??throw new NotSupportedException("Native 355D4 has no reached write");
+ private byte[]? secondaryRecord;
+ // Secondary LOGFONT text+50C as left by 58C10 (52320 layout record2 is its own reference font, not50C).
+ internal void PrepareSecondaryRecord(byte[] record)
+ {
+  if(secondaryRecord!=null||changing||!sources.SourceSetupAllowed||record==null||record.Length!=60||
+     BitConverter.ToInt32(record,0)!=vm.TextState.SecondaryFontHeight||BitConverter.ToInt32(record,4)!=vm.TextState.SecondaryFontWidth)
+   throw new InvalidOperationException("Inactive secondary LOGFONT matching logical 50C/510 required.");
+  secondaryRecord=(byte[])record.Clone();
+ }
+ //58C10 @00458ECC zeroes355DC;its other writers 0x2BE (00423320) and 4596F0 are not modelled and fail closed.
+ internal int Native355DC=>0;
+ //Secondary font448 = CreateFontIndirectA(50C) by 44EFE0 (58C10 startup or a byte-identical RebuildSecondary);
+ //logical50C/510 must still match the prepared record.
+ internal byte[] RequireSecondaryFont448()
+ {
+  if(secondaryRecord==null||BitConverter.ToInt32(secondaryRecord,0)!=vm.TextState.SecondaryFontHeight||BitConverter.ToInt32(secondaryRecord,4)!=vm.TextState.SecondaryFontWidth)
+   throw new NotSupportedException("Native secondary font448 requires a 44EFE0 rebuild of the current logical 50C/510 LOGFONT");
+  return (byte[])secondaryRecord.Clone();
+ }
+ // 44EFE0 after 0041D500 wrote 355D8/50C/18E90/510/18E94 (TextState). Only 58C10/0041D500/4596F0
+ // write 50C/510, always paired with 18E90/18E94. A byte-identical secondary LOGFONT recreates identical
+ // secondary/rotated GDI fonts and TEXTMETRIC490; a changed one needs separately prepared secondary GDI
+ // ownership and fails closed.
+ public bool RebuildSecondary(int requestedSize)
+ {
+  if(changing||!sources.SourceSetupAllowed||!EpochCurrent||secondaryRecord==null||requestedSize!=vm.TextState.SecondaryFontSize)return false;
+  if(secondaryRecord[28]==0)return false; //528 empty face skips 44EFE0;that branch is not modelled.
+  if(BitConverter.ToInt32(secondaryRecord,0)!=vm.TextState.SecondaryFontHeight||BitConverter.ToInt32(secondaryRecord,4)!=vm.TextState.SecondaryFontWidth)return false;
+  //410->B61C==0 and unit 355E0==355E4 make the 5C9BC8/574DF0 aspect query irrelevant (both paths keep trunc(h/2)).
+  if(graph.SourceB61C!=0||graph.ScaleX!=1f||graph.ScaleY!=1f)return false;
+  //FILD355D8,FMUL355E4,FADD 0.5(574620),557C30 truncation.
+  var height=checked((int)Math.Truncate((double)((float)requestedSize*graph.ScaleY)+0.5));
+  native355CC=vm.TextState.SecondaryFontWidth;native355D0=height/2;native355D4=height;SecondaryRebuildCount++;return true;
+ }
  private readonly Sys4Vm vm;private readonly Sys4NativeSurfaceGeometryRegistry sources;private readonly Sys4PreparedNativeDirectTextState shared;private readonly Sys4PreparedNativeFontGraph graph;
  private int style,face,weight,effect,aspect;private bool changing;
  private readonly Sys4PreparedNativeDirectText?[] textProfiles;

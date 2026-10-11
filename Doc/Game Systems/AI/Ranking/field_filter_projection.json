@@ -1,0 +1,2023 @@
+{
+  "scope": "synthetic static projection of the two alternate FIELD scans at words 43958..44115 and 44118..44268; selector-gate words are recorded numerically; not dynamic/native parity",
+  "sources": {
+    "effective_vfs_field": {
+      "path": "Ported Game/Original Game/patch/FIELD.BIN",
+      "sha256": "0C93C6815A7B6903564000FF470D4C5854B5BAAC4C994CDDCDA81899E25CBFD4",
+      "bytes": 214932
+    },
+    "readable_patch_field": {
+      "path": "Doc/Readable_BIN_Files/ENG_Patched/patch/FIELD.BIN",
+      "sha256": "0C93C6815A7B6903564000FF470D4C5854B5BAAC4C994CDDCDA81899E25CBFD4",
+      "bytes": 214932
+    }
+  },
+  "native_opcode_semantics": "combat audit pins 0x50 ADD, 0x56 AND, 0x57 OR, 0x5A SETE, 0x5C SETL, 0x5E SETG; separately pinned 0x5B is SETNE; 0xA0 branch uses operand2 for nonzero, -1 fallthrough",
+  "mode_gate": "raw FIELD words 43803..43951: G[1311776]==0 branches to 44268; ==-1 selects short local[12163]=0..4 loop; ==-2 enters loop A; any other value enters loop B",
+  "equations": [
+    "loop A at 43958: scan i=1..49 ascending; let c=category[i], s=G[1311788+c]; first i with ((active[i]&1)==1) && type_gate[unit_type[i]]>0 && c!=1 && (s==0 || s!=G[1311789]) reaches RET at 44111; otherwise exits to 44268 after the bound check at 50",
+    "loop B at 44118: scan i=1..49 ascending; let c=category[i], s=G[1311788+c]; first i with ((active[i]&1)==1) && marker[i]==G[1311776] && c!=1 && (s==0 || s!=G[1311789]) reaches RET at 44264; otherwise exits to 44268 after the bound check at 50"
+  ],
+  "cases": [
+    {
+      "case": "no_match",
+      "result": {
+        "outcome": "exit_scan_to_44268",
+        "candidate_visits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "selected_candidate": null,
+        "selected_category": null,
+        "return_word": 44115
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "single_49",
+      "result": {
+        "outcome": "ret",
+        "candidate_visits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "selected_candidate": 49,
+        "selected_category": 8,
+        "return_word": 44111
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "multiple_first_wins",
+      "result": {
+        "outcome": "ret",
+        "candidate_visits": [
+          1,
+          2,
+          3
+        ],
+        "selected_candidate": 3,
+        "selected_category": 4,
+        "return_word": 44111
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "candidate_50_excluded",
+      "result": {
+        "outcome": "exit_scan_to_44268",
+        "candidate_visits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "selected_candidate": null,
+        "selected_category": null,
+        "return_word": 44115
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "inactive_lowbit_zero",
+      "result": {
+        "outcome": "exit_scan_to_44268",
+        "candidate_visits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "selected_candidate": null,
+        "selected_category": null,
+        "return_word": 44115
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "no_positive_type_gate",
+      "result": {
+        "outcome": "exit_scan_to_44268",
+        "candidate_visits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "selected_candidate": null,
+        "selected_category": null,
+        "return_word": 44115
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "category_non1_state_zero",
+      "result": {
+        "outcome": "ret",
+        "candidate_visits": [
+          1,
+          2
+        ],
+        "selected_candidate": 2,
+        "selected_category": 3,
+        "return_word": 44111
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "category1_state_zero_rejected",
+      "result": {
+        "outcome": "exit_scan_to_44268",
+        "candidate_visits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "selected_candidate": null,
+        "selected_category": null,
+        "return_word": 44115
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "state_different_from_global",
+      "result": {
+        "outcome": "ret",
+        "candidate_visits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "selected_candidate": 6,
+        "selected_category": 7,
+        "return_word": 44111
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "state_equals_global_rejected",
+      "result": {
+        "outcome": "exit_scan_to_44268",
+        "candidate_visits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "selected_candidate": null,
+        "selected_category": null,
+        "return_word": 44115
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "second_no_match",
+      "result": {
+        "outcome": "exit_scan_to_44268",
+        "candidate_visits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "selected_candidate": null,
+        "selected_category": null,
+        "return_word": 44268
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "second_single_49",
+      "result": {
+        "outcome": "ret",
+        "candidate_visits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "selected_candidate": 49,
+        "selected_category": 8,
+        "return_word": 44264
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "second_multiple_first_wins",
+      "result": {
+        "outcome": "ret",
+        "candidate_visits": [
+          1,
+          2
+        ],
+        "selected_candidate": 2,
+        "selected_category": 4,
+        "return_word": 44264
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "second_wrong_marker",
+      "result": {
+        "outcome": "exit_scan_to_44268",
+        "candidate_visits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "selected_candidate": null,
+        "selected_category": null,
+        "return_word": 44268
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "second_category1_rejected",
+      "result": {
+        "outcome": "exit_scan_to_44268",
+        "candidate_visits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "selected_candidate": null,
+        "selected_category": null,
+        "return_word": 44268
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "second_state_equals_global_rejected",
+      "result": {
+        "outcome": "exit_scan_to_44268",
+        "candidate_visits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "selected_candidate": null,
+        "selected_category": null,
+        "return_word": 44268
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "second_inactive_lowbit_zero",
+      "result": {
+        "outcome": "exit_scan_to_44268",
+        "candidate_visits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "selected_candidate": null,
+        "selected_category": null,
+        "return_word": 44268
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "second_candidate_50_excluded",
+      "result": {
+        "outcome": "exit_scan_to_44268",
+        "candidate_visits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "selected_candidate": null,
+        "selected_category": null,
+        "return_word": 44268
+      },
+      "status": "PASS"
+    }
+  ],
+  "raw_instructions": [
+    {
+      "word": 43803,
+      "opcode": 160,
+      "operands": [
+        [
+          3,
+          1311776
+        ],
+        [
+          0,
+          4294967295
+        ],
+        [
+          0,
+          44268
+        ]
+      ]
+    },
+    {
+      "word": 43810,
+      "opcode": 81,
+      "operands": [
+        [
+          9,
+          21547
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "word": 43817,
+      "opcode": 90,
+      "operands": [
+        [
+          9,
+          21550
+        ],
+        [
+          3,
+          1311776
+        ],
+        [
+          9,
+          21547
+        ]
+      ]
+    },
+    {
+      "word": 43824,
+      "opcode": 160,
+      "operands": [
+        [
+          9,
+          21550
+        ],
+        [
+          0,
+          4294967295
+        ],
+        [
+          0,
+          43937
+        ]
+      ]
+    },
+    {
+      "word": 43831,
+      "opcode": 85,
+      "operands": [
+        [
+          9,
+          12163
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "word": 43836,
+      "opcode": 140,
+      "operands": [
+        [
+          0,
+          43846
+        ]
+      ]
+    },
+    {
+      "word": 43846,
+      "opcode": 92,
+      "operands": [
+        [
+          9,
+          21547
+        ],
+        [
+          9,
+          12163
+        ],
+        [
+          0,
+          5
+        ]
+      ]
+    },
+    {
+      "word": 43853,
+      "opcode": 160,
+      "operands": [
+        [
+          9,
+          21547
+        ],
+        [
+          0,
+          4294967295
+        ],
+        [
+          0,
+          43934
+        ]
+      ]
+    },
+    {
+      "word": 43874,
+      "opcode": 91,
+      "operands": [
+        [
+          9,
+          21547
+        ],
+        [
+          9,
+          12163
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "word": 43923,
+      "opcode": 160,
+      "operands": [
+        [
+          9,
+          21552
+        ],
+        [
+          0,
+          4294967295
+        ],
+        [
+          0,
+          43931
+        ]
+      ]
+    },
+    {
+      "word": 43930,
+      "opcode": 5,
+      "operands": []
+    },
+    {
+      "word": 43931,
+      "opcode": 140,
+      "operands": [
+        [
+          0,
+          43839
+        ]
+      ]
+    },
+    {
+      "word": 43934,
+      "opcode": 140,
+      "operands": [
+        [
+          0,
+          44268
+        ]
+      ]
+    },
+    {
+      "word": 43937,
+      "opcode": 81,
+      "operands": [
+        [
+          9,
+          21547
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "word": 43944,
+      "opcode": 90,
+      "operands": [
+        [
+          9,
+          21550
+        ],
+        [
+          3,
+          1311776
+        ],
+        [
+          9,
+          21547
+        ]
+      ]
+    },
+    {
+      "word": 43951,
+      "opcode": 160,
+      "operands": [
+        [
+          9,
+          21550
+        ],
+        [
+          0,
+          4294967295
+        ],
+        [
+          0,
+          44118
+        ]
+      ]
+    },
+    {
+      "word": 43958,
+      "opcode": 85,
+      "operands": [
+        [
+          9,
+          12166
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "word": 43963,
+      "opcode": 140,
+      "operands": [
+        [
+          0,
+          43973
+        ]
+      ]
+    },
+    {
+      "word": 43966,
+      "opcode": 80,
+      "operands": [
+        [
+          9,
+          12166
+        ],
+        [
+          9,
+          12166
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "word": 43973,
+      "opcode": 92,
+      "operands": [
+        [
+          9,
+          21547
+        ],
+        [
+          9,
+          12166
+        ],
+        [
+          0,
+          50
+        ]
+      ]
+    },
+    {
+      "word": 43980,
+      "opcode": 160,
+      "operands": [
+        [
+          9,
+          21547
+        ],
+        [
+          0,
+          4294967295
+        ],
+        [
+          0,
+          44115
+        ]
+      ]
+    },
+    {
+      "word": 43987,
+      "opcode": 97,
+      "operands": [
+        [
+          12,
+          4
+        ],
+        [
+          3,
+          343062
+        ],
+        [
+          9,
+          12166
+        ]
+      ]
+    },
+    {
+      "word": 43994,
+      "opcode": 86,
+      "operands": [
+        [
+          9,
+          21547
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "word": 44001,
+      "opcode": 90,
+      "operands": [
+        [
+          9,
+          21548
+        ],
+        [
+          9,
+          21547
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "word": 44008,
+      "opcode": 97,
+      "operands": [
+        [
+          12,
+          7
+        ],
+        [
+          3,
+          342962
+        ],
+        [
+          9,
+          12166
+        ]
+      ]
+    },
+    {
+      "word": 44015,
+      "opcode": 97,
+      "operands": [
+        [
+          12,
+          10
+        ],
+        [
+          3,
+          2844332
+        ],
+        [
+          12,
+          7
+        ]
+      ]
+    },
+    {
+      "word": 44022,
+      "opcode": 94,
+      "operands": [
+        [
+          9,
+          21553
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "word": 44029,
+      "opcode": 86,
+      "operands": [
+        [
+          9,
+          21552
+        ],
+        [
+          9,
+          21548
+        ],
+        [
+          9,
+          21553
+        ]
+      ]
+    },
+    {
+      "word": 44036,
+      "opcode": 160,
+      "operands": [
+        [
+          9,
+          21552
+        ],
+        [
+          0,
+          4294967295
+        ],
+        [
+          0,
+          44112
+        ]
+      ]
+    },
+    {
+      "word": 44043,
+      "opcode": 97,
+      "operands": [
+        [
+          12,
+          3
+        ],
+        [
+          3,
+          396462
+        ],
+        [
+          9,
+          12166
+        ]
+      ]
+    },
+    {
+      "word": 44050,
+      "opcode": 85,
+      "operands": [
+        [
+          9,
+          12163
+        ],
+        [
+          12,
+          3
+        ]
+      ]
+    },
+    {
+      "word": 44055,
+      "opcode": 91,
+      "operands": [
+        [
+          9,
+          21547
+        ],
+        [
+          9,
+          12163
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "word": 44062,
+      "opcode": 97,
+      "operands": [
+        [
+          12,
+          6
+        ],
+        [
+          3,
+          1311788
+        ],
+        [
+          9,
+          12163
+        ]
+      ]
+    },
+    {
+      "word": 44069,
+      "opcode": 90,
+      "operands": [
+        [
+          9,
+          21550
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "word": 44076,
+      "opcode": 97,
+      "operands": [
+        [
+          12,
+          10
+        ],
+        [
+          3,
+          1311788
+        ],
+        [
+          9,
+          12163
+        ]
+      ]
+    },
+    {
+      "word": 44083,
+      "opcode": 91,
+      "operands": [
+        [
+          9,
+          21553
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          3,
+          1311789
+        ]
+      ]
+    },
+    {
+      "word": 44090,
+      "opcode": 87,
+      "operands": [
+        [
+          9,
+          21551
+        ],
+        [
+          9,
+          21550
+        ],
+        [
+          9,
+          21553
+        ]
+      ]
+    },
+    {
+      "word": 44097,
+      "opcode": 86,
+      "operands": [
+        [
+          9,
+          21552
+        ],
+        [
+          9,
+          21547
+        ],
+        [
+          9,
+          21551
+        ]
+      ]
+    },
+    {
+      "word": 44104,
+      "opcode": 160,
+      "operands": [
+        [
+          9,
+          21552
+        ],
+        [
+          0,
+          4294967295
+        ],
+        [
+          0,
+          44112
+        ]
+      ]
+    },
+    {
+      "word": 44111,
+      "opcode": 5,
+      "operands": []
+    },
+    {
+      "word": 44112,
+      "opcode": 140,
+      "operands": [
+        [
+          0,
+          43966
+        ]
+      ]
+    },
+    {
+      "word": 44115,
+      "opcode": 140,
+      "operands": [
+        [
+          0,
+          44268
+        ]
+      ]
+    },
+    {
+      "word": 44118,
+      "opcode": 85,
+      "operands": [
+        [
+          9,
+          12166
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "word": 44123,
+      "opcode": 140,
+      "operands": [
+        [
+          0,
+          44133
+        ]
+      ]
+    },
+    {
+      "word": 44126,
+      "opcode": 80,
+      "operands": [
+        [
+          9,
+          12166
+        ],
+        [
+          9,
+          12166
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "word": 44133,
+      "opcode": 92,
+      "operands": [
+        [
+          9,
+          21547
+        ],
+        [
+          9,
+          12166
+        ],
+        [
+          0,
+          50
+        ]
+      ]
+    },
+    {
+      "word": 44140,
+      "opcode": 160,
+      "operands": [
+        [
+          9,
+          21547
+        ],
+        [
+          0,
+          4294967295
+        ],
+        [
+          0,
+          44268
+        ]
+      ]
+    },
+    {
+      "word": 44147,
+      "opcode": 97,
+      "operands": [
+        [
+          12,
+          4
+        ],
+        [
+          3,
+          343062
+        ],
+        [
+          9,
+          12166
+        ]
+      ]
+    },
+    {
+      "word": 44154,
+      "opcode": 86,
+      "operands": [
+        [
+          9,
+          21547
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "word": 44161,
+      "opcode": 90,
+      "operands": [
+        [
+          9,
+          21548
+        ],
+        [
+          9,
+          21547
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "word": 44168,
+      "opcode": 97,
+      "operands": [
+        [
+          12,
+          10
+        ],
+        [
+          3,
+          342962
+        ],
+        [
+          9,
+          12166
+        ]
+      ]
+    },
+    {
+      "word": 44175,
+      "opcode": 90,
+      "operands": [
+        [
+          9,
+          21553
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          3,
+          1311776
+        ]
+      ]
+    },
+    {
+      "word": 44182,
+      "opcode": 86,
+      "operands": [
+        [
+          9,
+          21551
+        ],
+        [
+          9,
+          21548
+        ],
+        [
+          9,
+          21553
+        ]
+      ]
+    },
+    {
+      "word": 44189,
+      "opcode": 160,
+      "operands": [
+        [
+          9,
+          21551
+        ],
+        [
+          0,
+          4294967295
+        ],
+        [
+          0,
+          44265
+        ]
+      ]
+    },
+    {
+      "word": 44196,
+      "opcode": 97,
+      "operands": [
+        [
+          12,
+          3
+        ],
+        [
+          3,
+          396462
+        ],
+        [
+          9,
+          12166
+        ]
+      ]
+    },
+    {
+      "word": 44203,
+      "opcode": 85,
+      "operands": [
+        [
+          9,
+          12163
+        ],
+        [
+          12,
+          3
+        ]
+      ]
+    },
+    {
+      "word": 44208,
+      "opcode": 91,
+      "operands": [
+        [
+          9,
+          21547
+        ],
+        [
+          9,
+          12163
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "word": 44215,
+      "opcode": 97,
+      "operands": [
+        [
+          12,
+          6
+        ],
+        [
+          3,
+          1311788
+        ],
+        [
+          9,
+          12163
+        ]
+      ]
+    },
+    {
+      "word": 44222,
+      "opcode": 90,
+      "operands": [
+        [
+          9,
+          21550
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "word": 44229,
+      "opcode": 97,
+      "operands": [
+        [
+          12,
+          10
+        ],
+        [
+          3,
+          1311788
+        ],
+        [
+          9,
+          12163
+        ]
+      ]
+    },
+    {
+      "word": 44236,
+      "opcode": 91,
+      "operands": [
+        [
+          9,
+          21553
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          3,
+          1311789
+        ]
+      ]
+    },
+    {
+      "word": 44243,
+      "opcode": 87,
+      "operands": [
+        [
+          9,
+          21551
+        ],
+        [
+          9,
+          21550
+        ],
+        [
+          9,
+          21553
+        ]
+      ]
+    },
+    {
+      "word": 44250,
+      "opcode": 86,
+      "operands": [
+        [
+          9,
+          21552
+        ],
+        [
+          9,
+          21547
+        ],
+        [
+          9,
+          21551
+        ]
+      ]
+    },
+    {
+      "word": 44257,
+      "opcode": 160,
+      "operands": [
+        [
+          9,
+          21552
+        ],
+        [
+          0,
+          4294967295
+        ],
+        [
+          0,
+          44265
+        ]
+      ]
+    },
+    {
+      "word": 44264,
+      "opcode": 5,
+      "operands": []
+    },
+    {
+      "word": 44265,
+      "opcode": 140,
+      "operands": [
+        [
+          0,
+          44126
+        ]
+      ]
+    },
+    {
+      "word": 44268,
+      "opcode": 160,
+      "operands": [
+        [
+          3,
+          1311777
+        ],
+        [
+          0,
+          4294967295
+        ],
+        [
+          0,
+          44304
+        ]
+      ]
+    }
+  ]
+}

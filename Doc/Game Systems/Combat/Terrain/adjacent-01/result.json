@@ -1,0 +1,1301 @@
+{
+  "status": "PASS",
+  "scope": "raw adjacency region vs independent equation; explicit fresh local10=0; no native/game execution",
+  "sources": {
+    "0x343A": "logical_id=CALCSUPPORT.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\CALCSUPPORT.BIN\nlength=3364\nsha256=9839B450E70162D050995F4BEB900F5BEB1ADBA761F8BA8BFF4FCB3245C9ED81\nheader=53595334343333201400000001000000010000000600000001000000010000001C000000000000003A030000000000003A030000000000003A0300006C000000\ndimensions=unsupported\n",
+    "0x4542": "logical_id=INIT2.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\patch\\INIT2.BIN\nlength=3984\nsha256=A60B27687B52D51C06ECFB1371E3AEA7393B45A21612BB3715992EF2970925F8\nheader=53595334343333200500000001000000010000000400000001000000010000001C00000000000000B203000023000000B203000000000000D503000003000000\ndimensions=unsupported\n"
+  },
+  "instructions": 91,
+  "cases": 50,
+  "directions": [
+    [
+      0,
+      0,
+      -1,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      -1,
+      0
+    ]
+  ],
+  "digest": "11c85edcaf0c401190e8edd4cf85be07b0df7441ebd93b6edc4ba2c345e3777c",
+  "samples": [
+    {
+      "flags": [
+        0,
+        0
+      ],
+      "selected": [],
+      "writes": [],
+      "mask": 3
+    },
+    {
+      "flags": [
+        0,
+        1
+      ],
+      "selected": [
+        [
+          1,
+          11,
+          38
+        ],
+        [
+          2,
+          12,
+          38
+        ],
+        [
+          3,
+          13,
+          38
+        ],
+        [
+          4,
+          14,
+          38
+        ]
+      ],
+      "writes": [
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd1",
+          "value": 90
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd2",
+          "value": 90
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd3",
+          "value": 90
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd4",
+          "value": 90
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd5",
+          "value": 90
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd6",
+          "value": 90
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd7",
+          "value": 90
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd8",
+          "value": 90
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd9",
+          "value": 90
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dda",
+          "value": 90
+        },
+        {
+          "word": "0x329",
+          "slot": "0x2a2ddb",
+          "value": 6
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd1",
+          "value": 80
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd2",
+          "value": 79
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd3",
+          "value": 78
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd4",
+          "value": 77
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd5",
+          "value": 76
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd6",
+          "value": 75
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd7",
+          "value": 74
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd8",
+          "value": 73
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd9",
+          "value": 72
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dda",
+          "value": 71
+        },
+        {
+          "word": "0x329",
+          "slot": "0x2a2ddb",
+          "value": 3
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd1",
+          "value": 70
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd2",
+          "value": 68
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd3",
+          "value": 66
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd4",
+          "value": 64
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd5",
+          "value": 62
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd6",
+          "value": 60
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd7",
+          "value": 58
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd8",
+          "value": 56
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd9",
+          "value": 54
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dda",
+          "value": 52
+        },
+        {
+          "word": "0x329",
+          "slot": "0x2a2ddb",
+          "value": 0
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd1",
+          "value": 60
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd2",
+          "value": 57
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd3",
+          "value": 54
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd4",
+          "value": 51
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd5",
+          "value": 48
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd6",
+          "value": 45
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd7",
+          "value": 42
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd8",
+          "value": 39
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd9",
+          "value": 36
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dda",
+          "value": 33
+        },
+        {
+          "word": "0x329",
+          "slot": "0x2a2ddb",
+          "value": -3
+        }
+      ],
+      "mask": 3
+    },
+    {
+      "flags": [
+        1,
+        0
+      ],
+      "selected": [
+        [
+          1,
+          11,
+          50
+        ],
+        [
+          2,
+          12,
+          50
+        ],
+        [
+          3,
+          13,
+          50
+        ],
+        [
+          4,
+          14,
+          50
+        ]
+      ],
+      "writes": [
+        {
+          "word": "0x2b0",
+          "slot": "0x2a2ddc",
+          "value": 1
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd1",
+          "value": 110
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd2",
+          "value": 112
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd3",
+          "value": 114
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd4",
+          "value": 116
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd5",
+          "value": 118
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd6",
+          "value": 120
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd7",
+          "value": 122
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd8",
+          "value": 124
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd9",
+          "value": 126
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dda",
+          "value": 128
+        },
+        {
+          "word": "0x329",
+          "slot": "0x2a2ddb",
+          "value": 14
+        },
+        {
+          "word": "0x2b0",
+          "slot": "0x2a2ddc",
+          "value": 1
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd1",
+          "value": 120
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd2",
+          "value": 123
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd3",
+          "value": 126
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd4",
+          "value": 129
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd5",
+          "value": 132
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd6",
+          "value": 135
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd7",
+          "value": 138
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd8",
+          "value": 141
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd9",
+          "value": 144
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dda",
+          "value": 147
+        },
+        {
+          "word": "0x329",
+          "slot": "0x2a2ddb",
+          "value": 19
+        },
+        {
+          "word": "0x2b0",
+          "slot": "0x2a2ddc",
+          "value": 1
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd1",
+          "value": 130
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd2",
+          "value": 134
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd3",
+          "value": 138
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd4",
+          "value": 142
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd5",
+          "value": 146
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd6",
+          "value": 150
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd7",
+          "value": 154
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd8",
+          "value": 158
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd9",
+          "value": 162
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dda",
+          "value": 166
+        },
+        {
+          "word": "0x329",
+          "slot": "0x2a2ddb",
+          "value": 24
+        },
+        {
+          "word": "0x2b0",
+          "slot": "0x2a2ddc",
+          "value": 1
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd1",
+          "value": 140
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd2",
+          "value": 145
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd3",
+          "value": 150
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd4",
+          "value": 155
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd5",
+          "value": 160
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd6",
+          "value": 165
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd7",
+          "value": 170
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd8",
+          "value": 175
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd9",
+          "value": 180
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dda",
+          "value": 185
+        },
+        {
+          "word": "0x329",
+          "slot": "0x2a2ddb",
+          "value": 29
+        }
+      ],
+      "mask": 3
+    },
+    {
+      "flags": [
+        1,
+        1
+      ],
+      "selected": [
+        [
+          1,
+          11,
+          50
+        ],
+        [
+          2,
+          12,
+          50
+        ],
+        [
+          3,
+          13,
+          50
+        ],
+        [
+          4,
+          14,
+          50
+        ]
+      ],
+      "writes": [
+        {
+          "word": "0x2b0",
+          "slot": "0x2a2ddc",
+          "value": 1
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd1",
+          "value": 110
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd2",
+          "value": 112
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd3",
+          "value": 114
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd4",
+          "value": 116
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd5",
+          "value": 118
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd6",
+          "value": 120
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd7",
+          "value": 122
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd8",
+          "value": 124
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd9",
+          "value": 126
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dda",
+          "value": 128
+        },
+        {
+          "word": "0x329",
+          "slot": "0x2a2ddb",
+          "value": 14
+        },
+        {
+          "word": "0x2b0",
+          "slot": "0x2a2ddc",
+          "value": 1
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd1",
+          "value": 120
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd2",
+          "value": 123
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd3",
+          "value": 126
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd4",
+          "value": 129
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd5",
+          "value": 132
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd6",
+          "value": 135
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd7",
+          "value": 138
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd8",
+          "value": 141
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd9",
+          "value": 144
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dda",
+          "value": 147
+        },
+        {
+          "word": "0x329",
+          "slot": "0x2a2ddb",
+          "value": 19
+        },
+        {
+          "word": "0x2b0",
+          "slot": "0x2a2ddc",
+          "value": 1
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd1",
+          "value": 130
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd2",
+          "value": 134
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd3",
+          "value": 138
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd4",
+          "value": 142
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd5",
+          "value": 146
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd6",
+          "value": 150
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd7",
+          "value": 154
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd8",
+          "value": 158
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd9",
+          "value": 162
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dda",
+          "value": 166
+        },
+        {
+          "word": "0x329",
+          "slot": "0x2a2ddb",
+          "value": 24
+        },
+        {
+          "word": "0x2b0",
+          "slot": "0x2a2ddc",
+          "value": 1
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd1",
+          "value": 140
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd2",
+          "value": 145
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd3",
+          "value": 150
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd4",
+          "value": 155
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd5",
+          "value": 160
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd6",
+          "value": 165
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd7",
+          "value": 170
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd8",
+          "value": 175
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd9",
+          "value": 180
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dda",
+          "value": 185
+        },
+        {
+          "word": "0x329",
+          "slot": "0x2a2ddb",
+          "value": 29
+        }
+      ],
+      "mask": 3
+    },
+    {
+      "duplicate_earlier_incompatible": false,
+      "selected": [
+        [
+          1,
+          11,
+          50
+        ],
+        [
+          2,
+          12,
+          50
+        ],
+        [
+          3,
+          13,
+          50
+        ],
+        [
+          4,
+          14,
+          50
+        ]
+      ],
+      "writes": [
+        {
+          "word": "0x2b0",
+          "slot": "0x2a2ddc",
+          "value": 1
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd1",
+          "value": 110
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd2",
+          "value": 112
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd3",
+          "value": 114
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd4",
+          "value": 116
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd5",
+          "value": 118
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd6",
+          "value": 120
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd7",
+          "value": 122
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd8",
+          "value": 124
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd9",
+          "value": 126
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dda",
+          "value": 128
+        },
+        {
+          "word": "0x329",
+          "slot": "0x2a2ddb",
+          "value": 14
+        },
+        {
+          "word": "0x2b0",
+          "slot": "0x2a2ddc",
+          "value": 1
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd1",
+          "value": 120
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd2",
+          "value": 123
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd3",
+          "value": 126
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd4",
+          "value": 129
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd5",
+          "value": 132
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd6",
+          "value": 135
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd7",
+          "value": 138
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd8",
+          "value": 141
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd9",
+          "value": 144
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dda",
+          "value": 147
+        },
+        {
+          "word": "0x329",
+          "slot": "0x2a2ddb",
+          "value": 19
+        },
+        {
+          "word": "0x2b0",
+          "slot": "0x2a2ddc",
+          "value": 1
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd1",
+          "value": 130
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd2",
+          "value": 134
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd3",
+          "value": 138
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd4",
+          "value": 142
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd5",
+          "value": 146
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd6",
+          "value": 150
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd7",
+          "value": 154
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd8",
+          "value": 158
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd9",
+          "value": 162
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dda",
+          "value": 166
+        },
+        {
+          "word": "0x329",
+          "slot": "0x2a2ddb",
+          "value": 24
+        },
+        {
+          "word": "0x2b0",
+          "slot": "0x2a2ddc",
+          "value": 1
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd1",
+          "value": 140
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd2",
+          "value": 145
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd3",
+          "value": 150
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd4",
+          "value": 155
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd5",
+          "value": 160
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd6",
+          "value": 165
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd7",
+          "value": 170
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd8",
+          "value": 175
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd9",
+          "value": 180
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dda",
+          "value": 185
+        },
+        {
+          "word": "0x329",
+          "slot": "0x2a2ddb",
+          "value": 29
+        }
+      ]
+    },
+    {
+      "duplicate_earlier_incompatible": true,
+      "selected": [
+        [
+          2,
+          12,
+          50
+        ],
+        [
+          3,
+          13,
+          50
+        ],
+        [
+          4,
+          14,
+          50
+        ]
+      ],
+      "writes": [
+        {
+          "word": "0x2b0",
+          "slot": "0x2a2ddc",
+          "value": 1
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd1",
+          "value": 110
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd2",
+          "value": 112
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd3",
+          "value": 114
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd4",
+          "value": 116
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd5",
+          "value": 118
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd6",
+          "value": 120
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd7",
+          "value": 122
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd8",
+          "value": 124
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd9",
+          "value": 126
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dda",
+          "value": 128
+        },
+        {
+          "word": "0x329",
+          "slot": "0x2a2ddb",
+          "value": 14
+        },
+        {
+          "word": "0x2b0",
+          "slot": "0x2a2ddc",
+          "value": 1
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd1",
+          "value": 120
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd2",
+          "value": 123
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd3",
+          "value": 126
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd4",
+          "value": 129
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd5",
+          "value": 132
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd6",
+          "value": 135
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd7",
+          "value": 138
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd8",
+          "value": 141
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd9",
+          "value": 144
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dda",
+          "value": 147
+        },
+        {
+          "word": "0x329",
+          "slot": "0x2a2ddb",
+          "value": 19
+        },
+        {
+          "word": "0x2b0",
+          "slot": "0x2a2ddc",
+          "value": 1
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd1",
+          "value": 130
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd2",
+          "value": 134
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd3",
+          "value": 138
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd4",
+          "value": 142
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd5",
+          "value": 146
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd6",
+          "value": 150
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd7",
+          "value": 154
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd8",
+          "value": 158
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dd9",
+          "value": 162
+        },
+        {
+          "word": "0x311",
+          "slot": "0x2a2dda",
+          "value": 166
+        },
+        {
+          "word": "0x329",
+          "slot": "0x2a2ddb",
+          "value": 24
+        }
+      ]
+    }
+  ],
+  "script_sha256": "54c0d616383a50c8af4d3ad7703c7c7010a681b69c98b0dc6ec9460317f1105e"
+}

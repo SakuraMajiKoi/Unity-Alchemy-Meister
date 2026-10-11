@@ -22,6 +22,13 @@ internal interface ISys4PreparedNativeFontSelectionCommands:ISys4PreparedNativeF
     //2C080 logs absent catalog family, then raw writes/rebuild/primary history/logical face/rotated history.
     bool SelectFaceAndRebuild(string face);
 }
+// 0041D500 writes 355D8, 50C/18E90=-size and 510/18E94=-(size/2), then tail-calls 44EFE0
+// (secondary and rotated-secondary GDI fonts, TEXTMETRIC 490, scaled 355CC/355D0/355D4).
+internal interface ISys4PreparedNativeSecondaryFontCommands
+{
+    bool IsOwnedBy(Sys4Vm vm, Sys4NativeSurfaceGeometryRegistry sources);
+    bool RebuildSecondary(int requestedSize);
+}
 internal interface ISys4PreparedNativeFontCatalogCommands
 {
     bool IsOwnedBy(Sys4Vm vm, Sys4NativeSurfaceGeometryRegistry sources);
@@ -121,6 +128,24 @@ public sealed partial class Sys4Vm
             error = "Native selected font rebuild remains unprepared"; return false;
         }
         finally { nativeFontCommandActive = false; }
+    }
+    private bool TryNativeSecondaryFontInstruction(Sys4NativeRecordRegistry records,Sys4Instruction instruction,out string? error)
+    {
+        error=null;
+        if(nativeFontCommands is not ISys4PreparedNativeSecondaryFontCommands producer||!producer.IsOwnedBy(this,records.Surfaces))return false;
+        if(nativeFontCommandActive||nativeTextCommandActive||nativeFontCatalogCommandActive)
+        {error="Native secondary font command reentry requires separate recovery";return false;}
+        if(instruction.ArgumentCount!=1){error="Native secondary font argument count mismatch";return false;}
+        EntryControlState.SetProgress(3);
+        var value=Read(instruction.Argument(0),out error);if(error!=null)return false;
+        nativeFontCommandActive=true;
+        try
+        {
+            TextState.SetSecondaryFontSize(value);
+            if(producer.RebuildSecondary(value))return true;
+            error="Native secondary font rebuild remains unprepared";return false;
+        }
+        finally{nativeFontCommandActive=false;}
     }
     internal void PrepareNativeTextCommands(ISys4PreparedNativeTextCommands producer)
     {

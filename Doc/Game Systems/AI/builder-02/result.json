@@ -1,0 +1,7675 @@
+{
+  "status": "PASS",
+  "scope": "raw FIELD builder and complete internal4ACB predicate; separate mocked-boundary cases retained; no native/runtime execution",
+  "effective_vfs": "logical_id=FIELD.BIN\nprovenance=OriginalLoose: D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Original Translated Game\\patch\\FIELD.BIN\nlength=214932\nsha256=0C93C6815A7B6903564000FF470D4C5854B5BAAC4C994CDDCDA81899E25CBFD4\nheader=53595334343333204254000004000000020000001500000001000000050000001C00000001000000C8CF000091000000C9CF00007C0100005AD00000A0000000\ndimensions=unsupported\n",
+  "instructions": 83,
+  "mocked_builder_cases": 72,
+  "full_builder_predicate_cases": 144,
+  "fixtures": [
+    {
+      "kind": 0,
+      "stage_matches": false,
+      "mock_predicate": 0,
+      "weight": 0,
+      "selected_ids": [],
+      "events": []
+    },
+    {
+      "kind": 0,
+      "stage_matches": false,
+      "mock_predicate": 0,
+      "weight": 1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 0,
+      "stage_matches": false,
+      "mock_predicate": 0,
+      "weight": -1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 0,
+      "stage_matches": false,
+      "mock_predicate": 1,
+      "weight": 0,
+      "selected_ids": [],
+      "events": []
+    },
+    {
+      "kind": 0,
+      "stage_matches": false,
+      "mock_predicate": 1,
+      "weight": 1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": 0,
+      "stage_matches": false,
+      "mock_predicate": 1,
+      "weight": -1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": 0,
+      "stage_matches": true,
+      "mock_predicate": 0,
+      "weight": 0,
+      "selected_ids": [],
+      "events": []
+    },
+    {
+      "kind": 0,
+      "stage_matches": true,
+      "mock_predicate": 0,
+      "weight": 1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 0,
+      "stage_matches": true,
+      "mock_predicate": 0,
+      "weight": -1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 0,
+      "stage_matches": true,
+      "mock_predicate": 1,
+      "weight": 0,
+      "selected_ids": [],
+      "events": []
+    },
+    {
+      "kind": 0,
+      "stage_matches": true,
+      "mock_predicate": 1,
+      "weight": 1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": 0,
+      "stage_matches": true,
+      "mock_predicate": 1,
+      "weight": -1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": 1,
+      "stage_matches": false,
+      "mock_predicate": 0,
+      "weight": 0,
+      "selected_ids": [],
+      "events": []
+    },
+    {
+      "kind": 1,
+      "stage_matches": false,
+      "mock_predicate": 0,
+      "weight": 1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 1,
+      "stage_matches": false,
+      "mock_predicate": 0,
+      "weight": -1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 1,
+      "stage_matches": false,
+      "mock_predicate": 1,
+      "weight": 0,
+      "selected_ids": [],
+      "events": []
+    },
+    {
+      "kind": 1,
+      "stage_matches": false,
+      "mock_predicate": 1,
+      "weight": 1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": 1,
+      "stage_matches": false,
+      "mock_predicate": 1,
+      "weight": -1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": 1,
+      "stage_matches": true,
+      "mock_predicate": 0,
+      "weight": 0,
+      "selected_ids": [],
+      "events": []
+    },
+    {
+      "kind": 1,
+      "stage_matches": true,
+      "mock_predicate": 0,
+      "weight": 1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 1,
+      "stage_matches": true,
+      "mock_predicate": 0,
+      "weight": -1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 1,
+      "stage_matches": true,
+      "mock_predicate": 1,
+      "weight": 0,
+      "selected_ids": [],
+      "events": []
+    },
+    {
+      "kind": 1,
+      "stage_matches": true,
+      "mock_predicate": 1,
+      "weight": 1,
+      "selected_ids": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28
+      ],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          1
+        ],
+        [
+          "append",
+          12522,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          1
+        ],
+        [
+          "append",
+          12523,
+          2
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          1
+        ],
+        [
+          "append",
+          12524,
+          4
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          1
+        ],
+        [
+          "append",
+          12525,
+          6
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          1
+        ],
+        [
+          "append",
+          12526,
+          8
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          1
+        ],
+        [
+          "append",
+          12527,
+          10
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          1
+        ],
+        [
+          "append",
+          12528,
+          12
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          1
+        ],
+        [
+          "append",
+          12529,
+          14
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          1
+        ],
+        [
+          "append",
+          12530,
+          16
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          1
+        ],
+        [
+          "append",
+          12531,
+          18
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          1
+        ],
+        [
+          "append",
+          12532,
+          20
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          1
+        ],
+        [
+          "append",
+          12533,
+          22
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          1
+        ],
+        [
+          "append",
+          12534,
+          24
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          1
+        ],
+        [
+          "append",
+          12535,
+          26
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          1
+        ],
+        [
+          "append",
+          12536,
+          28
+        ]
+      ]
+    },
+    {
+      "kind": 1,
+      "stage_matches": true,
+      "mock_predicate": 1,
+      "weight": -1,
+      "selected_ids": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28
+      ],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          1
+        ],
+        [
+          "append",
+          12522,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          1
+        ],
+        [
+          "append",
+          12523,
+          2
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          1
+        ],
+        [
+          "append",
+          12524,
+          4
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          1
+        ],
+        [
+          "append",
+          12525,
+          6
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          1
+        ],
+        [
+          "append",
+          12526,
+          8
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          1
+        ],
+        [
+          "append",
+          12527,
+          10
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          1
+        ],
+        [
+          "append",
+          12528,
+          12
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          1
+        ],
+        [
+          "append",
+          12529,
+          14
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          1
+        ],
+        [
+          "append",
+          12530,
+          16
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          1
+        ],
+        [
+          "append",
+          12531,
+          18
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          1
+        ],
+        [
+          "append",
+          12532,
+          20
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          1
+        ],
+        [
+          "append",
+          12533,
+          22
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          1
+        ],
+        [
+          "append",
+          12534,
+          24
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          1
+        ],
+        [
+          "append",
+          12535,
+          26
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          1
+        ],
+        [
+          "append",
+          12536,
+          28
+        ]
+      ]
+    },
+    {
+      "kind": 4,
+      "stage_matches": false,
+      "mock_predicate": 0,
+      "weight": 0,
+      "selected_ids": [],
+      "events": []
+    },
+    {
+      "kind": 4,
+      "stage_matches": false,
+      "mock_predicate": 0,
+      "weight": 1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 4,
+      "stage_matches": false,
+      "mock_predicate": 0,
+      "weight": -1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 4,
+      "stage_matches": false,
+      "mock_predicate": 1,
+      "weight": 0,
+      "selected_ids": [],
+      "events": []
+    },
+    {
+      "kind": 4,
+      "stage_matches": false,
+      "mock_predicate": 1,
+      "weight": 1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": 4,
+      "stage_matches": false,
+      "mock_predicate": 1,
+      "weight": -1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": 4,
+      "stage_matches": true,
+      "mock_predicate": 0,
+      "weight": 0,
+      "selected_ids": [],
+      "events": []
+    },
+    {
+      "kind": 4,
+      "stage_matches": true,
+      "mock_predicate": 0,
+      "weight": 1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 4,
+      "stage_matches": true,
+      "mock_predicate": 0,
+      "weight": -1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 4,
+      "stage_matches": true,
+      "mock_predicate": 1,
+      "weight": 0,
+      "selected_ids": [],
+      "events": []
+    },
+    {
+      "kind": 4,
+      "stage_matches": true,
+      "mock_predicate": 1,
+      "weight": 1,
+      "selected_ids": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28
+      ],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          1
+        ],
+        [
+          "append",
+          12522,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          1
+        ],
+        [
+          "append",
+          12523,
+          2
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          1
+        ],
+        [
+          "append",
+          12524,
+          4
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          1
+        ],
+        [
+          "append",
+          12525,
+          6
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          1
+        ],
+        [
+          "append",
+          12526,
+          8
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          1
+        ],
+        [
+          "append",
+          12527,
+          10
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          1
+        ],
+        [
+          "append",
+          12528,
+          12
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          1
+        ],
+        [
+          "append",
+          12529,
+          14
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          1
+        ],
+        [
+          "append",
+          12530,
+          16
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          1
+        ],
+        [
+          "append",
+          12531,
+          18
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          1
+        ],
+        [
+          "append",
+          12532,
+          20
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          1
+        ],
+        [
+          "append",
+          12533,
+          22
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          1
+        ],
+        [
+          "append",
+          12534,
+          24
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          1
+        ],
+        [
+          "append",
+          12535,
+          26
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          1
+        ],
+        [
+          "append",
+          12536,
+          28
+        ]
+      ]
+    },
+    {
+      "kind": 4,
+      "stage_matches": true,
+      "mock_predicate": 1,
+      "weight": -1,
+      "selected_ids": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28
+      ],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          1
+        ],
+        [
+          "append",
+          12522,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          1
+        ],
+        [
+          "append",
+          12523,
+          2
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          1
+        ],
+        [
+          "append",
+          12524,
+          4
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          1
+        ],
+        [
+          "append",
+          12525,
+          6
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          1
+        ],
+        [
+          "append",
+          12526,
+          8
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          1
+        ],
+        [
+          "append",
+          12527,
+          10
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          1
+        ],
+        [
+          "append",
+          12528,
+          12
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          1
+        ],
+        [
+          "append",
+          12529,
+          14
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          1
+        ],
+        [
+          "append",
+          12530,
+          16
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          1
+        ],
+        [
+          "append",
+          12531,
+          18
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          1
+        ],
+        [
+          "append",
+          12532,
+          20
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          1
+        ],
+        [
+          "append",
+          12533,
+          22
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          1
+        ],
+        [
+          "append",
+          12534,
+          24
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          1
+        ],
+        [
+          "append",
+          12535,
+          26
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          1
+        ],
+        [
+          "append",
+          12536,
+          28
+        ]
+      ]
+    },
+    {
+      "kind": 5,
+      "stage_matches": false,
+      "mock_predicate": 0,
+      "weight": 0,
+      "selected_ids": [],
+      "events": []
+    },
+    {
+      "kind": 5,
+      "stage_matches": false,
+      "mock_predicate": 0,
+      "weight": 1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 5,
+      "stage_matches": false,
+      "mock_predicate": 0,
+      "weight": -1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 5,
+      "stage_matches": false,
+      "mock_predicate": 1,
+      "weight": 0,
+      "selected_ids": [],
+      "events": []
+    },
+    {
+      "kind": 5,
+      "stage_matches": false,
+      "mock_predicate": 1,
+      "weight": 1,
+      "selected_ids": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28
+      ],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          1
+        ],
+        [
+          "append",
+          12522,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          1
+        ],
+        [
+          "append",
+          12523,
+          2
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          1
+        ],
+        [
+          "append",
+          12524,
+          4
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          1
+        ],
+        [
+          "append",
+          12525,
+          6
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          1
+        ],
+        [
+          "append",
+          12526,
+          8
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          1
+        ],
+        [
+          "append",
+          12527,
+          10
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          1
+        ],
+        [
+          "append",
+          12528,
+          12
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          1
+        ],
+        [
+          "append",
+          12529,
+          14
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          1
+        ],
+        [
+          "append",
+          12530,
+          16
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          1
+        ],
+        [
+          "append",
+          12531,
+          18
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          1
+        ],
+        [
+          "append",
+          12532,
+          20
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          1
+        ],
+        [
+          "append",
+          12533,
+          22
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          1
+        ],
+        [
+          "append",
+          12534,
+          24
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          1
+        ],
+        [
+          "append",
+          12535,
+          26
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          1
+        ],
+        [
+          "append",
+          12536,
+          28
+        ]
+      ]
+    },
+    {
+      "kind": 5,
+      "stage_matches": false,
+      "mock_predicate": 1,
+      "weight": -1,
+      "selected_ids": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28
+      ],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          1
+        ],
+        [
+          "append",
+          12522,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          1
+        ],
+        [
+          "append",
+          12523,
+          2
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          1
+        ],
+        [
+          "append",
+          12524,
+          4
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          1
+        ],
+        [
+          "append",
+          12525,
+          6
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          1
+        ],
+        [
+          "append",
+          12526,
+          8
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          1
+        ],
+        [
+          "append",
+          12527,
+          10
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          1
+        ],
+        [
+          "append",
+          12528,
+          12
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          1
+        ],
+        [
+          "append",
+          12529,
+          14
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          1
+        ],
+        [
+          "append",
+          12530,
+          16
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          1
+        ],
+        [
+          "append",
+          12531,
+          18
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          1
+        ],
+        [
+          "append",
+          12532,
+          20
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          1
+        ],
+        [
+          "append",
+          12533,
+          22
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          1
+        ],
+        [
+          "append",
+          12534,
+          24
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          1
+        ],
+        [
+          "append",
+          12535,
+          26
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          1
+        ],
+        [
+          "append",
+          12536,
+          28
+        ]
+      ]
+    },
+    {
+      "kind": 5,
+      "stage_matches": true,
+      "mock_predicate": 0,
+      "weight": 0,
+      "selected_ids": [],
+      "events": []
+    },
+    {
+      "kind": 5,
+      "stage_matches": true,
+      "mock_predicate": 0,
+      "weight": 1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 5,
+      "stage_matches": true,
+      "mock_predicate": 0,
+      "weight": -1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 5,
+      "stage_matches": true,
+      "mock_predicate": 1,
+      "weight": 0,
+      "selected_ids": [],
+      "events": []
+    },
+    {
+      "kind": 5,
+      "stage_matches": true,
+      "mock_predicate": 1,
+      "weight": 1,
+      "selected_ids": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28
+      ],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          1
+        ],
+        [
+          "append",
+          12522,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          1
+        ],
+        [
+          "append",
+          12523,
+          2
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          1
+        ],
+        [
+          "append",
+          12524,
+          4
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          1
+        ],
+        [
+          "append",
+          12525,
+          6
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          1
+        ],
+        [
+          "append",
+          12526,
+          8
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          1
+        ],
+        [
+          "append",
+          12527,
+          10
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          1
+        ],
+        [
+          "append",
+          12528,
+          12
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          1
+        ],
+        [
+          "append",
+          12529,
+          14
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          1
+        ],
+        [
+          "append",
+          12530,
+          16
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          1
+        ],
+        [
+          "append",
+          12531,
+          18
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          1
+        ],
+        [
+          "append",
+          12532,
+          20
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          1
+        ],
+        [
+          "append",
+          12533,
+          22
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          1
+        ],
+        [
+          "append",
+          12534,
+          24
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          1
+        ],
+        [
+          "append",
+          12535,
+          26
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          1
+        ],
+        [
+          "append",
+          12536,
+          28
+        ]
+      ]
+    },
+    {
+      "kind": 5,
+      "stage_matches": true,
+      "mock_predicate": 1,
+      "weight": -1,
+      "selected_ids": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28
+      ],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          1
+        ],
+        [
+          "append",
+          12522,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          1
+        ],
+        [
+          "append",
+          12523,
+          2
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          1
+        ],
+        [
+          "append",
+          12524,
+          4
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          1
+        ],
+        [
+          "append",
+          12525,
+          6
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          1
+        ],
+        [
+          "append",
+          12526,
+          8
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          1
+        ],
+        [
+          "append",
+          12527,
+          10
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          1
+        ],
+        [
+          "append",
+          12528,
+          12
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          1
+        ],
+        [
+          "append",
+          12529,
+          14
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          1
+        ],
+        [
+          "append",
+          12530,
+          16
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          1
+        ],
+        [
+          "append",
+          12531,
+          18
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          1
+        ],
+        [
+          "append",
+          12532,
+          20
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          1
+        ],
+        [
+          "append",
+          12533,
+          22
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          1
+        ],
+        [
+          "append",
+          12534,
+          24
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          1
+        ],
+        [
+          "append",
+          12535,
+          26
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          1
+        ],
+        [
+          "append",
+          12536,
+          28
+        ]
+      ]
+    },
+    {
+      "kind": 6,
+      "stage_matches": false,
+      "mock_predicate": 0,
+      "weight": 0,
+      "selected_ids": [],
+      "events": []
+    },
+    {
+      "kind": 6,
+      "stage_matches": false,
+      "mock_predicate": 0,
+      "weight": 1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 6,
+      "stage_matches": false,
+      "mock_predicate": 0,
+      "weight": -1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 6,
+      "stage_matches": false,
+      "mock_predicate": 1,
+      "weight": 0,
+      "selected_ids": [],
+      "events": []
+    },
+    {
+      "kind": 6,
+      "stage_matches": false,
+      "mock_predicate": 1,
+      "weight": 1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": 6,
+      "stage_matches": false,
+      "mock_predicate": 1,
+      "weight": -1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": 6,
+      "stage_matches": true,
+      "mock_predicate": 0,
+      "weight": 0,
+      "selected_ids": [],
+      "events": []
+    },
+    {
+      "kind": 6,
+      "stage_matches": true,
+      "mock_predicate": 0,
+      "weight": 1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 6,
+      "stage_matches": true,
+      "mock_predicate": 0,
+      "weight": -1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 6,
+      "stage_matches": true,
+      "mock_predicate": 1,
+      "weight": 0,
+      "selected_ids": [],
+      "events": []
+    },
+    {
+      "kind": 6,
+      "stage_matches": true,
+      "mock_predicate": 1,
+      "weight": 1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": 6,
+      "stage_matches": true,
+      "mock_predicate": 1,
+      "weight": -1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          1
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": 26,
+      "stage_matches": false,
+      "mock_predicate": 0,
+      "weight": 0,
+      "selected_ids": [],
+      "events": []
+    },
+    {
+      "kind": 26,
+      "stage_matches": false,
+      "mock_predicate": 0,
+      "weight": 1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 26,
+      "stage_matches": false,
+      "mock_predicate": 0,
+      "weight": -1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 26,
+      "stage_matches": false,
+      "mock_predicate": 1,
+      "weight": 0,
+      "selected_ids": [],
+      "events": []
+    },
+    {
+      "kind": 26,
+      "stage_matches": false,
+      "mock_predicate": 1,
+      "weight": 1,
+      "selected_ids": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28
+      ],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          1
+        ],
+        [
+          "append",
+          12522,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          1
+        ],
+        [
+          "append",
+          12523,
+          2
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          1
+        ],
+        [
+          "append",
+          12524,
+          4
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          1
+        ],
+        [
+          "append",
+          12525,
+          6
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          1
+        ],
+        [
+          "append",
+          12526,
+          8
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          1
+        ],
+        [
+          "append",
+          12527,
+          10
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          1
+        ],
+        [
+          "append",
+          12528,
+          12
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          1
+        ],
+        [
+          "append",
+          12529,
+          14
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          1
+        ],
+        [
+          "append",
+          12530,
+          16
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          1
+        ],
+        [
+          "append",
+          12531,
+          18
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          1
+        ],
+        [
+          "append",
+          12532,
+          20
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          1
+        ],
+        [
+          "append",
+          12533,
+          22
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          1
+        ],
+        [
+          "append",
+          12534,
+          24
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          1
+        ],
+        [
+          "append",
+          12535,
+          26
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          1
+        ],
+        [
+          "append",
+          12536,
+          28
+        ]
+      ]
+    },
+    {
+      "kind": 26,
+      "stage_matches": false,
+      "mock_predicate": 1,
+      "weight": -1,
+      "selected_ids": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28
+      ],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          1
+        ],
+        [
+          "append",
+          12522,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          1
+        ],
+        [
+          "append",
+          12523,
+          2
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          1
+        ],
+        [
+          "append",
+          12524,
+          4
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          1
+        ],
+        [
+          "append",
+          12525,
+          6
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          1
+        ],
+        [
+          "append",
+          12526,
+          8
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          1
+        ],
+        [
+          "append",
+          12527,
+          10
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          1
+        ],
+        [
+          "append",
+          12528,
+          12
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          1
+        ],
+        [
+          "append",
+          12529,
+          14
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          1
+        ],
+        [
+          "append",
+          12530,
+          16
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          1
+        ],
+        [
+          "append",
+          12531,
+          18
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          1
+        ],
+        [
+          "append",
+          12532,
+          20
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          1
+        ],
+        [
+          "append",
+          12533,
+          22
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          1
+        ],
+        [
+          "append",
+          12534,
+          24
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          1
+        ],
+        [
+          "append",
+          12535,
+          26
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          1
+        ],
+        [
+          "append",
+          12536,
+          28
+        ]
+      ]
+    },
+    {
+      "kind": 26,
+      "stage_matches": true,
+      "mock_predicate": 0,
+      "weight": 0,
+      "selected_ids": [],
+      "events": []
+    },
+    {
+      "kind": 26,
+      "stage_matches": true,
+      "mock_predicate": 0,
+      "weight": 1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 26,
+      "stage_matches": true,
+      "mock_predicate": 0,
+      "weight": -1,
+      "selected_ids": [],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 26,
+      "stage_matches": true,
+      "mock_predicate": 1,
+      "weight": 0,
+      "selected_ids": [],
+      "events": []
+    },
+    {
+      "kind": 26,
+      "stage_matches": true,
+      "mock_predicate": 1,
+      "weight": 1,
+      "selected_ids": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28
+      ],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          1
+        ],
+        [
+          "append",
+          12522,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          1
+        ],
+        [
+          "append",
+          12523,
+          2
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          1
+        ],
+        [
+          "append",
+          12524,
+          4
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          1
+        ],
+        [
+          "append",
+          12525,
+          6
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          1
+        ],
+        [
+          "append",
+          12526,
+          8
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          1
+        ],
+        [
+          "append",
+          12527,
+          10
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          1
+        ],
+        [
+          "append",
+          12528,
+          12
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          1
+        ],
+        [
+          "append",
+          12529,
+          14
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          1
+        ],
+        [
+          "append",
+          12530,
+          16
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          1
+        ],
+        [
+          "append",
+          12531,
+          18
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          1
+        ],
+        [
+          "append",
+          12532,
+          20
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          1
+        ],
+        [
+          "append",
+          12533,
+          22
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          1
+        ],
+        [
+          "append",
+          12534,
+          24
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          1
+        ],
+        [
+          "append",
+          12535,
+          26
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          1
+        ],
+        [
+          "append",
+          12536,
+          28
+        ]
+      ]
+    },
+    {
+      "kind": 26,
+      "stage_matches": true,
+      "mock_predicate": 1,
+      "weight": -1,
+      "selected_ids": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28
+      ],
+      "events": [
+        [
+          "mock-call",
+          "0x4acb",
+          0,
+          1
+        ],
+        [
+          "append",
+          12522,
+          0
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          2,
+          1
+        ],
+        [
+          "append",
+          12523,
+          2
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          4,
+          1
+        ],
+        [
+          "append",
+          12524,
+          4
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          6,
+          1
+        ],
+        [
+          "append",
+          12525,
+          6
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          8,
+          1
+        ],
+        [
+          "append",
+          12526,
+          8
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          10,
+          1
+        ],
+        [
+          "append",
+          12527,
+          10
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          12,
+          1
+        ],
+        [
+          "append",
+          12528,
+          12
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          14,
+          1
+        ],
+        [
+          "append",
+          12529,
+          14
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          16,
+          1
+        ],
+        [
+          "append",
+          12530,
+          16
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          18,
+          1
+        ],
+        [
+          "append",
+          12531,
+          18
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          20,
+          1
+        ],
+        [
+          "append",
+          12532,
+          20
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          22,
+          1
+        ],
+        [
+          "append",
+          12533,
+          22
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          24,
+          1
+        ],
+        [
+          "append",
+          12534,
+          24
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          26,
+          1
+        ],
+        [
+          "append",
+          12535,
+          26
+        ],
+        [
+          "mock-call",
+          "0x4acb",
+          28,
+          1
+        ],
+        [
+          "append",
+          12536,
+          28
+        ]
+      ]
+    }
+  ],
+  "full_fixtures": [
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 0,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 0,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 0,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 1,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 1,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 1,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 2,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 2,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 2,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 0,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 0,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 0,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 1,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 1,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 1,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 2,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 2,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 2,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 0,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 0,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 0,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 1,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 1,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 1,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 2,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 2,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 2,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 0,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 0,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 0,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 1,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 1,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 1,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 2,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 2,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 2,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 0,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 0,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 0,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 1,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 1,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 1,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 2,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 2,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 2,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 0,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 0,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 0,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 1,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 1,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 1,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 2,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 2,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 2,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 0,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 0,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 0,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 1,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 1,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 1,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 2,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 2,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 2,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 0,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 0,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 0,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 1,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 1,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 1,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 2,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 2,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 0,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 2,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 0,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 0,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 0,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 1,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 1,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 1,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 2,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 2,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 2,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 0,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 0,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 0,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 1,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 1,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 1,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 2,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 2,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 2,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 0,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 0,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 0,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 1,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 1,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 1,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 2,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 2,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 2,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 0,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 0,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 0,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 1,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 1,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 1,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 2,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 2,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 0,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 2,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 0,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 0,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 0,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 1,
+      "forbidden_flag": 0,
+      "eligible": true,
+      "selected_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ]
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 1,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 1,
+      "forbidden_flag": 2,
+      "eligible": true,
+      "selected_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ]
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 2,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 2,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 0,
+      "required_flag": 2,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 0,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 0,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 0,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 1,
+      "forbidden_flag": 0,
+      "eligible": true,
+      "selected_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ]
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 1,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 1,
+      "forbidden_flag": 2,
+      "eligible": true,
+      "selected_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ]
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 2,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 2,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 0,
+      "stage_flag": 1,
+      "required_flag": 2,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 0,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 0,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 0,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 1,
+      "forbidden_flag": 0,
+      "eligible": true,
+      "selected_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ]
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 1,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 1,
+      "forbidden_flag": 2,
+      "eligible": true,
+      "selected_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ]
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 2,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 2,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 0,
+      "required_flag": 2,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 0,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 0,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 0,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 1,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 1,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 1,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 2,
+      "forbidden_flag": 0,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 2,
+      "forbidden_flag": 1,
+      "eligible": false,
+      "selected_ids": []
+    },
+    {
+      "available": 42,
+      "mask": 4,
+      "mode": 2,
+      "stage_flag": 1,
+      "required_flag": 2,
+      "forbidden_flag": 2,
+      "eligible": false,
+      "selected_ids": []
+    }
+  ],
+  "script_sha256": "f335a87f1bcf683f4ae023513ec2fdfc6f5a554a8279ea5653911c65d16467e1"
+}

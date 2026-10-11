@@ -1,0 +1,15 @@
+# CALCDMG action204/207 conditional RNG draw
+
+The observed C2j CALCDMG call's zero opcode0x60 count is route-specific. The effective original CALCDMG (`0x3435`,22,720 bytes, SHA-256 `D47F30B8AFA9DDF5382B73D0DC790A29E7379C8B632336C20C7880460A0F78A9`) has an earlier conditional direct draw at body word0x76, file byte0x214. This branch is independent of the later stored-roll hit/critical/status consumers.
+
+Starting at word0x1B, let side `s=G3B2BAD` and action `a=GF29CA[s]`. If `a` is neither204 nor207, the branch jumps directly to0x11F and performs no direct draw. Otherwise, it copies seven two-cell combat banks (`F29CC/CE/D0/D2/D4/D6/CA`) into local slots4022..4035, then executes exactly one opcode0x60 with bound100 into local14.
+
+With participant `p=GF29C8[s]` and opponent `o=GF29C8[1-s]`, compute `q=wrap32(wrap32(draw+G54062[p*14+7])-G54062[o*14+7])`. When `q<60`, the branch increments `G60C4A[p]` by1 and calls CALCBTPARAM (`0x3431`); when `q>=90`, it increments the selected action by2 and calls the same script. For60..89 inclusive, neither action write nor call occurs. These are actual numeric action IDs and thresholds; their displayed skill names and design purpose remain unknown.
+
+The native [opcode0x60 contract](NativeRngContract.md) means reaching this draw advances the phase and CRT stream before reading bound100, then stores the remainder. It does not merely consume `G4F9DC` or move `G534D4`. In the selected region, the stored-roll cursor remains untouched. This adds one direct draw before later combat calculations on those two action paths; a route-wide trace must account for it even if a particular battle trace does not visit it.
+
+[conditional-02/result.json](conditional-02/result.json) retains192 raw/equation cases over38 instructions, both sides, IDs203/204/207/208, boundary draw values0/59/60/89/90/99, signed stat differences and overflow. The interpreter supplies a mock opcode0x60 result and records the draw/copy/write/call sequence; it does not execute native RNG or CALCBTPARAM. On a selected increment branch it stops at that external-call boundary; on other branches it stops at0x11F. Later action restoration and bank/callee effects are unassessed here.
+
+Reproduce: `python -B "Doc/Game Systems/RNG/audit_conditional_damage_draw.py" NEW_RUN_NAME`. The audit verifies effective VFS and matching Readable bytes before interpreting raw tuples. The first [conditional-01/failure.txt](conditional-01/failure.txt) is retained: the audit used the wrong resource ID0x3432; the script-file index established CALCDMG's ID0x3435, and only that invocation was corrected. No input or semantic expectation was changed to hide the failed identity check.
+
+Native arithmetic, pointer, copy and branch contracts are supported by the pinned handlers in [NativeOpcodeEvidence](../../NativeOpcodeEvidence.md); opcode0x1B0 copies source operand1 to destination operand2. The existing RNG report records the scoped OpenMaid comparison and rejects cross-revision ordering transfer. No scene strings, protected content, game/native process, runtime source or shared progress files are inspected or changed.
