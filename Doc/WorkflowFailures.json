@@ -1769,6 +1769,53 @@
       "subsystem": "Managed physical Sound490 test oracle",
       "test": "PhysicalSound490Dev3"
     },
+    "63de27d72dd93f7d7433a98d": {
+      "build": "probe binary from NativeMap514Dev8 (same binary as Advance514 first run and Advance514b)",
+      "candidate_family": "879b142ff7f1d184e487742c",
+      "cause": null,
+      "classification": "harness-misuse-invalid-run",
+      "normalized_signature": "advance gate rerun into a non-empty output directory refuses existing session-save evidence; rerun into a fresh directory (Advance514b) passed",
+      "occurrences": {
+        "9fc5d2cf3b2caab359bc0967": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/Advance514/stderr.log",
+            "sha256": "d2f14506494603ad536ca5bdb2f83a3cef5216e24f227088f4366fd625296b50"
+          },
+          "measurements": {},
+          "raw_signature": "InvalidOperationException: Fresh native save evidence required (NativeSessionSaveTests.Run line 93)",
+          "recorded_build": "probe binary from NativeMap514Dev8 (same binary as Advance514 first run and Advance514b)",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "workflow-artifact-identity",
+      "test": "CombatBoundaryProbe --advance (Advance514 rerun into an existing directory)"
+    },
+    "65e67edb1c605915a3e489bf": {
+      "build": "515 sources (canonical font transition, occurrence recipe query) compiled by Unity in-run",
+      "candidate_family": "86a5036ea4b36b018dd3784a",
+      "cause": null,
+      "classification": "single-sample-timing-outlier",
+      "normalized_signature": "warm native copy/range single-sample stall above budget with zero allocation/preparation; same family as ee8bc022dab421a798e6464a; cause unproven",
+      "occurrences": {
+        "50f1900fa53bdd5cc77f5143": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/UnityQueueHost515Frame2/unity.log",
+            "sha256": "0acfd1c1ea285f05009a6636b4f5c899a31abf190fe2ae080c34ffdd2df72b43"
+          },
+          "measurements": {
+            "maxMs": 28.055,
+            "p99Ms": 0.096
+          },
+          "raw_signature": "InvalidOperationException: Physical native copy: warm native copy/range no allocation/preparation/stall (allocation=0,preparation=0,payloads=0,maxMs=28.055,p99Ms=0.096)",
+          "recorded_build": "515 sources (canonical font transition, occurrence recipe query) compiled by Unity in-run",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "physical-native-copy-warm-timing",
+      "test": "Test-UnityPreparedType0Queue.ps1 -FrameQueue (UnityQueueHost515Frame2), Unity 6000.5.8f1 batchmode"
+    },
     "6601bce6bf039307e571d62b": {
       "build": "CombatBoundaryProbe Debug 2026-10-11T08:14:05",
       "candidate_family": "d424aaf683a68b642038b0e7",
@@ -2429,6 +2476,28 @@
       "subsystem": "native-text",
       "test": "native-direct-text-stall-phases358.json"
     },
+    "8b14a116761e89f52193f705": {
+      "build": "probe binary built by NativeMap514Dev7, before the map-preparation wall-clock was moved out of the deterministic scenario JSON",
+      "candidate_family": "10fcf4b3b677110ad3060e14",
+      "cause": null,
+      "classification": "stale-binary-invalid-run",
+      "normalized_signature": "test script reused an older probe binary; the non-deterministic mapImageSummary.ms differed between repeats; the run is invalid evidence, rerun after rebuild as NativeMap514Final2",
+      "occurrences": {
+        "51e19987f34ae13fd8a1f8a5": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/NativeMap514Final/repeat-1/native-gamestart514-scenario.json",
+            "sha256": "f0626be5dabfe2591846711c4a0425e7a59dc0bf5bb28757340192e7324b25f2"
+          },
+          "measurements": {},
+          "raw_signature": "FIELD 514 map evidence differs between repeats (.mapImageSummary.ms 1376.8854 vs 1450.7301)",
+          "recorded_build": "probe binary built by NativeMap514Dev7, before the map-preparation wall-clock was moved out of the deterministic scenario JSON",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "workflow-build-identity",
+      "test": "Test-NativeMap514.ps1 (NativeMap514Final), managed net8 probe"
+    },
     "8b743fb90d950c337a4c4fa2": {
       "build": null,
       "candidate_family": "6f79568e82be8d56fc162a58",
@@ -2613,6 +2682,28 @@
       "resolution": "unresolved",
       "subsystem": "unclassified",
       "test": "build.stdout.log"
+    },
+    "9316169bb87afa832a37365b": {
+      "build": "515 sources with the CanSetSize pre-mutation 0x75 guard (since reverted)",
+      "candidate_family": "ca6d6205a9b956442b307a21",
+      "cause": null,
+      "classification": "contract-conflict-own-change",
+      "normalized_signature": "new 0x75 pre-mutation guard contradicted the established Editor contract that an unprepared size keeps native store-then-rebuild order and leaves a terminal unaccepted epoch; guard reverted, probe-side handling instead",
+      "occurrences": {
+        "c023d117acb58342857c965b": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/UnityQueueHost515Frame/unity.log",
+            "sha256": "f3d04ea4a4c7e7b6b05ae37bd8164ba2607c1b3554ac414d9edfaa8c594f0d6b"
+          },
+          "measurements": {},
+          "raw_signature": "InvalidOperationException: Native font session: late unprepared size retains VM logical assignment and preceding raw owner",
+          "recorded_build": "515 sources with the CanSetSize pre-mutation 0x75 guard (since reverted)",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-font-session-contract",
+      "test": "Test-UnityPreparedType0Queue.ps1 -FrameQueue (UnityQueueHost515Frame), Unity 6000.5.8f1 batchmode"
     },
     "97cc037320e1b35abf3cd220": {
       "build": null,
@@ -3952,6 +4043,28 @@
       "subsystem": "x86 control-word helper",
       "test": "NativeAudioContexts476"
     },
+    "e628baa38a5a27472218ac03": {
+      "build": "512 sources with occurrence recycling (before native re-creation) compiled by Unity in-run",
+      "candidate_family": "caeed4d72c1638f492e52aaa",
+      "cause": null,
+      "classification": "test-expectation-conflict",
+      "normalized_signature": "PreparedNativeSurfaceCopyTests Occurrences322 asserted pool exhaustion without reuse; 512 recycling (later replaced by physical 0047D980 re-creation) returned the retired occurrence, so the third creation succeeded",
+      "occurrences": {
+        "327213cc238f358e5947f7be": {
+          "evidence": {
+            "path": "Tools/Artifacts/CombatC3Animated/UnityQueueHost512Frame/unity.log",
+            "sha256": "1ed5a8c002f85e78fd0ae5a74e8ce1f76bbf6c33dda57e3ee2123df46c4a01c7"
+          },
+          "measurements": {},
+          "raw_signature": "InvalidOperationException: Fresh allocation occurrences322: pool exhaustion has no reusable fallback",
+          "recorded_build": "512 sources with occurrence recycling (before native re-creation) compiled by Unity in-run",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "fresh-allocation-occurrence-policy",
+      "test": "Test-UnityPreparedType0Queue.ps1 -FrameQueue (UnityQueueHost512Frame), Unity 6000.5.8f1 batchmode"
+    },
     "e75c7943221da191b4dd195a": {
       "build": null,
       "candidate_family": "ee681457a0c9d6bcb0b1c5d6",
@@ -4330,6 +4443,7 @@
     "2f5ad5e6843883bbec809449": "pinned",
     "305991aaa9d174a98e44a894": "pinned",
     "312699fa84d5b2c7cb7a8574": "pinned",
+    "327213cc238f358e5947f7be": "pinned",
     "32d7c1dbdad57192bfdc6d30": "pinned",
     "331f125df608d047ce432de8": "pinned",
     "348ea4780235fa382e393557": "pinned",
@@ -4351,6 +4465,8 @@
     "4cb3adfcc39b6f675caae73f": "pinned",
     "4f2b22c617bcc3b6a3c34e86": "pinned",
     "4feecdd6f7f9a28ff27aaf90": "pinned",
+    "50f1900fa53bdd5cc77f5143": "pinned",
+    "51e19987f34ae13fd8a1f8a5": "pinned",
     "521fba41d5a1dc96b6e900e5": "pinned",
     "52e87716d663209249f4cc73": "pinned",
     "5615a163c69b4d2c67367eea": "pinned",
@@ -4412,6 +4528,7 @@
     "9b255cda99721392a6cbd9d9": "pinned",
     "9daaf950298f7c501b4bfe3d": "pinned",
     "9efe384158809945eb9d59d4": "pinned",
+    "9fc5d2cf3b2caab359bc0967": "pinned",
     "a04e7b1279fdfbef0c33b367": "pinned",
     "a0cd969699984362b62409cc": "pinned",
     "a8aced8e18354ebbee325007": "pinned",
@@ -4426,6 +4543,7 @@
     "b5e93e4b9395a290125b0d6b": "pinned",
     "b8381dae0365c411cec395b6": "pinned",
     "b888063ec527525622ff245c": "pinned",
+    "c023d117acb58342857c965b": "pinned",
     "c074e470adb80a0607611679": "pinned",
     "c1dda3cd41a75ecd1719c139": "pinned",
     "c417a506417c871938fcffd3": "pinned",
@@ -4507,6 +4625,7 @@
     "2f5ad5e6843883bbec809449": "a1e6e9d7c19a986ea7524d3b",
     "305991aaa9d174a98e44a894": "078686e454a9677056bed196",
     "312699fa84d5b2c7cb7a8574": "1eacc58fb6e8cc696ab1b4a1",
+    "327213cc238f358e5947f7be": "e628baa38a5a27472218ac03",
     "32d7c1dbdad57192bfdc6d30": "6bd783e43b17ff32a601b825",
     "331f125df608d047ce432de8": "702506b09ef6483b96172ecc",
     "348ea4780235fa382e393557": "114a95a43ee869aa67213b61",
@@ -4528,6 +4647,8 @@
     "4cb3adfcc39b6f675caae73f": "836ca4c7aac5b46bb325a373",
     "4f2b22c617bcc3b6a3c34e86": "1036e0e56f5b918b4033c685",
     "4feecdd6f7f9a28ff27aaf90": "56f3cd8a002709c0520c8135",
+    "50f1900fa53bdd5cc77f5143": "65e67edb1c605915a3e489bf",
+    "51e19987f34ae13fd8a1f8a5": "8b14a116761e89f52193f705",
     "521fba41d5a1dc96b6e900e5": "d16de98d1263b1313f5d5675",
     "52e87716d663209249f4cc73": "9249646c060efdf29abf9ecf",
     "5615a163c69b4d2c67367eea": "bce2849d6d9ea7cbf0c81a99",
@@ -4589,6 +4710,7 @@
     "9b255cda99721392a6cbd9d9": "50d4f750f246445fe5a4712f",
     "9daaf950298f7c501b4bfe3d": "0d15cf52adf1d3a80630ee4f",
     "9efe384158809945eb9d59d4": "d5c43d3645408fdbf9b0e2b6",
+    "9fc5d2cf3b2caab359bc0967": "63de27d72dd93f7d7433a98d",
     "a04e7b1279fdfbef0c33b367": "aa353e4e0503dc39b2cb6f24",
     "a0cd969699984362b62409cc": "023f84e59b4052f6f737115f",
     "a8aced8e18354ebbee325007": "29642bde55d64fb6d68994a3",
@@ -4603,6 +4725,7 @@
     "b5e93e4b9395a290125b0d6b": "bfc9729fb4feeb2c4478947e",
     "b8381dae0365c411cec395b6": "4aacd6db98f0ce728852aa97",
     "b888063ec527525622ff245c": "af824724219184feced87a1e",
+    "c023d117acb58342857c965b": "9316169bb87afa832a37365b",
     "c074e470adb80a0607611679": "8b743fb90d950c337a4c4fa2",
     "c1dda3cd41a75ecd1719c139": "23c8d548e376a9e07dd85425",
     "c417a506417c871938fcffd3": "ef5a0c7a671c18f72055f81b",

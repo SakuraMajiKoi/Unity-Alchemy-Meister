@@ -126,6 +126,27 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
         Check(sys4_target_prepare_created_source(context,key,width,height));var token=new SourceToken(width,height,0);token.MarkMutable();token.ResetCreatedContent();sources[key]=token;SourcePreparationCount++;
     }
     internal void ResetCreatedContent(ulong key,SourceToken token){RequireMutable(key,token,false);token.ResetCreatedContent();}
+    //0047D980 re-creation of a retired fresh occurrence at command time:release the physical texture and allocate a
+    //driver-fresh one of the same size/format (no clear/upload);content is unspecified until authored initialization.
+    internal void RecreateRetiredOccurrence(ulong key,SourceToken source)
+    {
+        Ready();RequireSource(key,source);
+        if(source.WriteLocked)throw new InvalidOperationException("Locked created source cannot be re-created.");
+        if(source.RenderTargetAlias)
+        {
+            var target=PreparedTarget(key);
+            if(!ReferenceEquals(target.AliasSource,source))throw new InvalidOperationException("Created target/source alias owner mismatch.");
+            if(IsTargetSelected(key,target))throw new NotSupportedException("Re-creating a still-selected native target requires a retained texture lease.");
+            Check(sys4_target_recreate_created_render_target(context,key));
+        }
+        else
+        {
+            if(sys4_target_created_source_abi()!=1)throw new InvalidOperationException("Prepared created-source extension ABI mismatch.");
+            Check(sys4_target_prepare_created_source(context,key,source.Width,source.Height));
+        }
+        source.ResetCreatedContent();RecreatedOccurrenceCount++;
+    }
+    internal int RecreatedOccurrenceCount {get;private set;}
     private void RequireMutable(ulong key,SourceToken token,bool locked)
     {
         Ready();RequireSource(key,token);
@@ -347,6 +368,7 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_created_render_target_abi();
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_prepare_native_depth(IntPtr context,int width,int height);
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_prepare_created_render_target(IntPtr context,ulong key,int width,int height,int kind,int opaqueCapability);
+    [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_recreate_created_render_target(IntPtr context,ulong key);
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_select_native(IntPtr context,ulong key);
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_selected_viewport(IntPtr context,ulong key,out int x,out int y,out int width,out int height);
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_clear_native(IntPtr context,ulong key);

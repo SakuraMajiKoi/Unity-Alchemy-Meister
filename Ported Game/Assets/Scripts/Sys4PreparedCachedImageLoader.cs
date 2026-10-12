@@ -42,6 +42,8 @@ internal sealed class Sys4PreparedCachedImageLoader:ISys4PreparedNativeSurfaceLo
         this.sources=sources;this.host=host;
     }
     internal void RequirePreparationHost(Sys4PreparedRecordRasterHost candidate){if(!ReferenceEquals(candidate,host)||!sources.SourceSetupAllowed)throw new InvalidOperationException("Cached image preparation requires matching inactive physical/source owner.");}
+    // Pure query: an immutable key/mode variant of the source is already cached (no state change).
+    internal bool HasVariant(int sourceId,uint key,bool divided)=>images.TryGetValue(sourceId,out var image)&&image.Variants.ContainsKey((key,divided));
     internal void PrepareImage(int sourceId,uint key,bool divided,int width,int height,string sha256,Sys4PreparedRecordRasterHost.PreparedSourcePayload payload)
     {
         if(!sources.SourceSetupAllowed)throw new InvalidOperationException("Image variants must prepare outside active source commands/draw.");

@@ -1875,6 +1875,111 @@
         "acceptance": "open"
       },
       "blockers": "45B710 auto line-feed wrap;47DAC0 blend3;opener 313D8/8140 glyphs;region/auto/voice/backlog wait branches;GameSession and first battle not reached;persistence and audible user acceptance open."
+    },
+    {
+      "id": "SC0000 45B710 auto line-feed wrap and physical occurrence re-creation to the 0x1FE frontier",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeWrap512Acceptance.json",
+      "sha256": "4536d5cb8dd571ec0133b0191953c44d8dffcbd45858e73ae51b2ff66a5332c6",
+      "scope": "Managed net8 canonical startup VM (native Sound slice under diagnostic mute) from GAMESTART Start through SYSTEM4 into SC0000:45B710 auto line-feed wrap (4647D0 bit1 with 57C==1 except 8141/8142/8176;line so far -> 459640 history and 454E90 retained,4163D0 same-size rebuild on a prepared self edge,45B0A0 line end;restart at the new pen;tail uses the last line) and physical 0047D980 re-creation of retired fresh occurrences (native sys4_target_recreate_created_render_target releases then CreateTexture's a driver-fresh texture;content unspecified;19 on the route). Route:one wrap@6184,seven ruby lines (empty 0x196@6590),50 waits,FD41B=125,to the 0x1FE set-entity-axis-angle@855C frontier. 38 synthetics incl. a positive wrap fixture;RNG unchanged,no diagnostics;twice byte-identical;--advance and Unity Tier2 FrameQueue PASS (Occurrences322 fixture updated to the re-creation policy).",
+      "stages": {
+        "native": "0045B710 wrap block 0045B9A4..0045BCA7,004163D0,004647D0,00459640 statically exported/re-read",
+        "oracle": "Wrap-aware per-record pen oracle from the pre-draw pen (L.1C,L.24,size+564),wrap-aware history/line-end/unit counts;positive wrap fixture",
+        "managed": "SC0000 to the 0x1FE frontier twice byte-identical;38 synthetics;--advance PASS",
+        "unity": "Tier2 FrameQueue PASS with the rebuilt raster DLL (TargetRaster512)",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "0x1FE entity axis angle and the entity/rotation family;wrapped ruby;opener 313D8/8140 glyphs;region/auto/voice/backlog wait branches;GameSession and first battle not reached;persistence and audible user acceptance open."
+    },
+    {
+      "id": "SC0000 completion and FIELD.BIN entry to the map-texture frontier",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeEntity513Acceptance.json",
+      "sha256": "48e9c305ddf08b32c9634fdda945f47f827433500da9ebdfcd93abd84a340072",
+      "scope": "Managed net8 canonical startup VM (native Sound slice under diagnostic mute) from GAMESTART Start through SYSTEM4 into SC0000 to completion:cold rotation-command preparation lets 0x1FE/0x21F entity setup run on the raw-record owners;229 timed lines,142 waits (all marks drained),seven ruby lines;SYSTEM4 0x1C08 mode4 literal call into FIELD.BIN; a cold authored-call-table closure (0x61/0x12C pointer tables feeding opcode3 calls;178 scripts parsed,1 unparsable unprepared);RNG unchanged to the FIELD call,102 authored draws after;to the SETMAPTEX.BIN 0x1F9@0x58 map-texture frontier. 38 synthetics;twice byte-identical;--advance PASS;Unity Tier2 reused from 512 by pinned unchanged runtime sources.",
+      "stages": {
+        "native": "existing handlers;rotation math NativeRotationMath223 reused;SYSTEM4 0x1C08 literal FIELD call verified from script bytes",
+        "oracle": "Route,reveal,history,wait/read-mark and RNG-to-FIELD oracles over the full SC0000",
+        "managed": "SC0000 complete and FIELD entry to the SETMAPTEX frontier twice byte-identical;38 synthetics;--advance PASS",
+        "unity": "512 Tier2 reused by pinned unchanged runtime sources",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "FIELD map-texture vocabulary;opcode 0x24F parse;map presentation/GameSession;first battle;persistence and audible user acceptance open."
+    },
+    {
+      "id": "FIELD map vocabulary to the DRAWCH unit-sprite frontier",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeMap514Acceptance.json",
+      "sha256": "0eda5d17bb938e5d5f1e122a5ee082744c3eb0720f82a15a3d6cb27a97963b11",
+      "scope": "Managed net8 canonical startup VM (native Sound slice under diagnostic mute) from GAMESTART Start through SC0000 completion into FIELD.BIN map setup:the FIELD image and created-slot vocabulary is prepared cold from authored literal writes in the prepared closure (258 images incl. 36 divided 0x249:SETMAPTEX 0x140414/5,layer 0x140432/0x2A3629,objects 0x2A363E,READICON column6 of 0x2D3018/0x2B10BC;76 MPINIT minimap sizes x slots66-68),the canonical writer attached as 0x207 copier;FIELD runs SETMAPTEX,READICON,DRAWMAP,DRAWOBJ,DRAWMINIMAP to the DRAWCH.BIN 0x1F9@0x188 unit-sprite frontier. 38 synthetics;twice byte-identical;--advance PASS;Unity Tier2 reused from 512 by pinned unchanged runtime sources.",
+      "stages": {
+        "native": "existing 0x1F9/0x249/0x1F8/0x207 handlers;consumer load sites verified from effective script bytes",
+        "oracle": "Authored literal-write vocabulary per consumer table;route order SETMAPTEX..DRAWMINIMAP",
+        "managed": "FIELD map setup to the DRAWCH frontier twice byte-identical;38 synthetics;--advance PASS",
+        "unity": "512 Tier2 reused by pinned unchanged runtime sources",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "DRAWCH unit sprite dataflow;opcode 0x24F parse;map presentation/GameSession;first battle;persistence and audible user acceptance open."
+    },
+    {
+      "id": "Unit sprites,canonical font closure and portraits to the DRAWCHP direct-text frontier",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeSprite515Acceptance.json",
+      "sha256": "3f602ba2493741771a31c6da582adb2fc3d68fae2179868199360ea2cfa49d88",
+      "scope": "Managed net8 canonical startup VM (native Sound slice under diagnostic mute) from GAMESTART Start through SC0000 into FIELD:514 map vocabulary plus DRAWCH unit sprites (208 ids,key 0xFF00),38 literal kind0 creation recipes,a canonical FIELD font closure (3192 nodes over closure 0x75 sizes,0x2BD weights and configured catalog faces;byte-identical rebuilds reuse nodes) and 129 divided DRAWCHP portraits;DRAWCHP's authored font block (306C!=8 path) runs to the DRAWCHP.BIN 0x204@0x784 unit-name direct-text frontier;a synthetic return 0x2BD/0x75(22)/0x1A5/0x75(22) reaches the prepared ADV node. 38 synthetics;twice byte-identical;--advance PASS;Unity Tier2:515 sources compiled in Unity but execution stopped twice at the warm-copy timing check (maxMs 28/30 during AssetImportWorker prewarm;failures recorded);512 Tier2 results reused for unchanged sources,the only pinned change being the additive HasOccurrenceRecipe query (verified by line removal);the additive canonical font transition is exercised by the managed probe only.",
+      "stages": {
+        "native": "existing 0x1F9/0x1F8 handlers;SETCH/SETEN row-copy dataflow from verified script bytes;0x1B0 direction open",
+        "oracle": "Authored literal column vocabularies;route order through DRAWCHP;font return to the ADV node",
+        "managed": "FIELD to the DRAWCHP direct-text frontier twice byte-identical;synthetics PASS;--advance PASS",
+        "unity": "512 Tier2 reused for unchanged sources (SurfaceCreation differs only by the additive query,verified);515 Tier2 compiled but blocked twice by the warm-copy timing stall during AssetImportWorker prewarm",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "DRAWCHP direct text;Unity Tier2 warm-copy harness isolation;opcode 0x24F parse;map presentation/GameSession;first battle;persistence and audible user acceptance open."
+    },
+    {
+      "id": "FIELD unit-panel direct text and completion to the next-scenario frontier",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeText516Acceptance.json",
+      "sha256": "61fc945ed4f023f00da20e37c19dadc34315376eb8718c7e116dd10a177cef95",
+      "scope": "Managed net8 canonical startup VM (native Sound slice under diagnostic mute) from GAMESTART Start through SC0000 and FIELD to its exit:515 vocabulary plus the DRAWCHP direct-text owner (1641 authored panel strings from tables 0x2E9F/0x4228/0x5998 and literals,99 glyph characters incl. the 0x205 numeric alphabet,1188 format5 packets,870 node profiles),4 kind1/2 literal target creations and a 4096-quad host sprite capacity;FIELD runs DRAWCHP and ENTERMAP to its exit;SYSTEM4 0xBC8 0x4F6=0x1372DD[FEC10] then 0x13E0 calls scenario 11543 (not among 46 registered scenes),which the cold closure does not hold. Synthetics PASS;twice byte-identical;--advance PASS;Unity Tier2 PASS (UnityQueueHost515Frame4) on the unchanged runtime sources after isolating the batch run from the Editor import worker (causal effect unproven).",
+      "stages": {
+        "native": "existing 0x204/0x205 text handlers,numeric formatter and 0x1F8 target creation;SYSTEM4 0xBC8 scenario table read verified from script bytes",
+        "oracle": "Authored string-table vocabulary;FIELD exit and SYSTEM4 return;registered-scene catalog check",
+        "managed": "FIELD completion to the next-scenario frontier twice byte-identical;synthetics PASS;--advance PASS",
+        "unity": "UnityQueueHost515Frame4 Tier2 PASS on unchanged runtime sources (import-worker isolation;effect unproven)",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "scenario-loading preparation for 11543 and the event-table scenarios (registered scenes guarded);opcode 0x24F parse;map presentation/GameSession;first battle;persistence and audible user acceptance open."
+    },
+    {
+      "id": "SC2000 scenario-load boundary to the controllable FIELD wait",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeScenario517Acceptance.json",
+      "sha256": "8d6f85ce39fad30940a978510040dae53e7df2d651ddb8d7547b47c28068325c",
+      "scope": "Managed net8 canonical startup VM (native Sound slice under diagnostic mute) from GAMESTART Start through SC0000 and the first FIELD visit (516 vocabulary),then the SYSTEM4 0x13E0 scenario-load boundary (loader 0040E6B0 parses synchronously at the call):the scheduled non-registered SCINIT event-table scenario 11543 SC2000.BIN is prepared at the call (parse/closure,ADV glyph packets at the reached and boundary-reachable font nodes via an append-only sealed-owner reopen,string bank 0x322..0x16AA,picture routine images,objective string assignments into the direct-text vocabulary) and runs to its exit;SYSTEM4 CHECKCONTRACT,the FIELD map rebuild and the AIM objective panel (direct text for all 26 cold 0x204 consumers resolved by reaching assignments) follow;an in-player Sys4InputSnapshot press released only after the AIM 50ms callback latch (0x135@0x538) dismisses AIM;MVSEEK(31)/ATSEEK(29)/SETROUTE(30) retained contexts run and the route reaches the controllable FIELD cooperative wait 0xC8@0x5284. SC0000-era assertions read a read-only boundary snapshot. Synthetics PASS;twice byte-identical;--advance PASS;Unity Tier2 PASS (UnityQueueHost517Frame2,after one recorded warm-copy single-sample stall in UnityQueueHost517Frame).",
+      "stages": {
+        "native": "call-script loader 0040E6B0 synchronous parse;SCINIT event table 0x1372DD verified from script bytes;AIM callback latch and retained contexts per prior native evidence",
+        "oracle": "Registered-scene catalog guard;authored literal/bank/pointer assignment vocabulary;owner-run order to FIELD 0xC8@0x5284",
+        "managed": "SC2000 to the controllable FIELD wait twice byte-identical;synthetics PASS;--advance PASS",
+        "unity": "UnityQueueHost517Frame2 Tier2 PASS on the changed runtime sources (one recorded warm-copy stall,one rerun)",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "0x251/0x2DA renderer-command consumption on the canonical raster;unparsable event-table scenarios (6 coordination requests open);map cursor/interaction;GameSession/Unity production integration;first battle;persistence and audible user acceptance open."
+    },
+    {
+      "id": "Parser framing for six scenario opcodes (execution fail-closed)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeScenario518Acceptance.json",
+      "sha256": "4b4136f3bcf2f0b7a41d40e7f00847e220ae88ab3b68c85e0a11afe5a622cf2f",
+      "scope": "Managed SYS4 parser decodes the fixed operand framing of 0x24F(10)/0x250(10)/0x234(5)/0x227(6)/0x027(4)/0x22E(6) pairs from coordination responses (wrappers 422ED0/422F60/421C60/42B230/41B070/421940),independently re-checked by a whole-corpus parse (538 base-namespace scripts parsed;all 246 SCINIT event-table scenarios parse;site counts 10/34/21/12/1/1 equal the ledger effective calls;operand tag patterns equal the responses);executing any of them stops UnsupportedOpcode (workers unrecovered). The 517 canonical route to the controllable FIELD wait 0xC8@0x5284 is unchanged in behaviour (SC0200 now parses;its callee SHOWALLMAP 0x0FA is the only unparsable closure member). Twice byte-identical;--advance PASS;Unity Tier2 PASS (UnityQueueHost518Frame).",
+      "stages": {
+        "native": "wrapper reader order/pair counts from coordination responses (Codex static byte evidence);workers unrecovered",
+        "oracle": "Whole-corpus parse consistency:site counts equal ledger effective calls,tag patterns equal responses",
+        "managed": "All 246 event-table scenarios parse;execution UnsupportedOpcode;517 route twice byte-identical;--advance PASS",
+        "unity": "UnityQueueHost518Frame Tier2 PASS on the changed parser",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Worker semantics for the six opcodes;0x0FA/0x147/0x137 framing (requests open);0x251/0x2DA consumption;map interaction;GameSession integration;first battle;user acceptance open."
     }
   ],
   "decisions": "Fresh native-timing save preference is resolved (2026-10-08); no additional decision identified in current baseline. Mandatory original-versus-port C3 comparison remains outstanding until an agent-verified corrected build exists.",

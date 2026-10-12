@@ -27,6 +27,15 @@ public static class PreparedType0QueueProbe
     public static void RunFrame()=>RunOwned(true,true);
     private static void RunOwned(bool rangePass,bool framePass=false)
     {
+        //Timing isolation:the Editor prewarms an out-of-process import worker whose domain reload overlapped the warm timing loops
+        //(failures 65e67edb1c605915a3e489bf/ee8bc022dab421a798e6464a). This owned batch run needs no imports;restore the user's setting afterwards.
+        var desiredWorkers=UnityEditor.AssetDatabase.DesiredWorkerCount;
+        UnityEditor.AssetDatabase.DesiredWorkerCount=0;UnityEditor.AssetDatabase.ForceToDesiredWorkerCount();
+        try{RunOwnedIsolated(rangePass,framePass);}
+        finally{UnityEditor.AssetDatabase.DesiredWorkerCount=desiredWorkers;}
+    }
+    private static void RunOwnedIsolated(bool rangePass,bool framePass)
+    {
         var args=Environment.GetCommandLineArgs();var index=Array.IndexOf(args,"-queueHostArtifacts");
         if(index<0||index+1>=args.Length)throw new InvalidOperationException("Owned artifact path required");
         var root=Directory.GetParent(Application.dataPath).Parent.FullName;var output=Path.GetFullPath(args[index+1]);

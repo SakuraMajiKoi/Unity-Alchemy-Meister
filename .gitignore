@@ -106,7 +106,8 @@
 /Ported Game/Saves/
 /Doc/Readable_BIN_Files/
 /Doc/Darkshade/
-
+/Doc/AgentCoordination/
+/Doc/Game Systems/
 # Downloaded third-party tools, SDKs, and copied upstream decoder sources.
 /KamiModTools/
 /OpenMaidEngine/

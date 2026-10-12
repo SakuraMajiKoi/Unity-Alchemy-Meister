@@ -137,8 +137,12 @@ internal static class PreparedNativeSurfaceCopyTests
   Check(newPayload.Key==9431&&ReferenceEquals(newPayload.Token,second)&&!ReferenceEquals(oldGeometry,newGeometry)&&!second.PixelsDefined,"second creation selects separate untouched allocation and fresh geometry");
   raster.ReadAllocatedSourceForSetup(9431,second,actual);for(int n=0;n<actual.Length;n++)Check(actual[n]==baseline[n],"second allocation preserves its own initial bytes, not previous texture writes");
   var rejected=false;try{host.RequireCurrentSourceForRead(880,oldGeometry!);}catch(InvalidOperationException){rejected=true;}Check(rejected,"retired geometry cannot resolve first physical payload");
-  rejected=false;try{sources.CreateForCommand(880,width,height,0);}catch(NotSupportedException){rejected=true;}Check(rejected,"pool exhaustion has no reusable fallback");
-  Check(creator.PreparedOccurrenceCount==2&&creator.ConsumedOccurrenceCount==2,"exact prepared/consumed occurrence cursors");
+  //Retirement physically re-creates the first occurrence (0047D980 release+driver CreateTexture) and returns it to the pool:
+  //the third creation binds key9430 again with unspecified content,never a reused texture object.
+  var recreated0=raster.RecreatedOccurrenceCount;var version0=first.ContentVersion;
+  Check(sources.CreateForCommand(880,width,height,0),"third creation binds the physically re-created first occurrence");sources.TryReadTextSource(880,out var thirdGeometry);var thirdPayload=host.RequireCurrentSourceForRead(880,thirdGeometry!);
+  Check(thirdPayload.Key==9430&&ReferenceEquals(thirdPayload.Token,first)&&!first.PixelsDefined&&first.ContentVersion!=version0&&raster.RecreatedOccurrenceCount==recreated0+1&&creator.RecycledOccurrenceCount==2,"re-created occurrence content unspecified with a new content version");
+  Check(creator.PreparedOccurrenceCount==2&&creator.ConsumedOccurrenceCount==3,"exact prepared/consumed occurrence cursors");
   Check(raster.SourcePreparationCount==uploads&&host.PreparedPayloadCount==grids&&vm.RandomState==rng,"no active upload/grid/RNG change");sources.ReleaseForCommand(880);
   File.WriteAllText(Path.Combine(output,"native-fresh-occurrence322-tests.json"),"{\"status\":\"PASS\",\"occurrences\":2,\"checks\":"+checks+",\"pixels\":"+(width*height*2)+",\"activeUploadDelta\":0,\"activeGridDelta\":0,\"scope\":\"Actual1F8/20B same canonical slot selects two distinct cold-created ordinary allocations; second preserves independent unspecified baseline, retired geometry rejects and pool exhaustion never reuses. Full reached occurrence/text/cache/clock/save/factory/video/gameplay remain separate\"}");
  }

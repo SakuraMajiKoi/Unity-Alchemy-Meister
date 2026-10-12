@@ -171,3 +171,108 @@ Verified [queued child RET−10 restoration and next dispatch](Opcodes/QueuedChi
 [Complete numerical participant revision](Tables/FieldMeanings/CompleteParticipantRevision.md):1,296 states/4,428 true child calls across1,394 available instructions; CALCREVISE→CALCARM→all four COINIT bodies, skill closure and status/clamps. Full final globals and prefix/callback/closure write/call order agree; tail intermediate order remains the prior proof's scope. Known supplied callbacks consume no RNG. ADDILL outer release/queued children remain a route boundary.
 
 [Status with full revision and native atomic handlers](Combat/StatusWithCompleteRevision.md):1,296 sequences/2,592 real CALCILL calls,576 stored reads/1,440 wrapper dispatches. A blocked status still revises, clearing capability31 and enabling the next call; rebuilt capability2 and retained301 differ. Fresh37 native atomic instructions project synthetic clocks/explicit empty pending queue. Nonempty queued children and actual route stream remain open.
+
+[Global integer zero and allocation RNG](Opcodes/GlobalIntegerZeroAndAllocationRng.md):144 native neutral-fill/codec cases plus54 allocation/retry projections. Fresh banks initialize logical0 with encoded neutral cells; physical0 generally decodes nonzero. Each bank's padding plus allocation attempts consume F+2 direct CRT draws. Actual configured bounds, bank predicate and startup ordering remain open; a bounded independent count-owner investigation is running. One missing-register harness failure is retained.
+
+
+[Constructor and bank startup order](RNG/ConstructorAndBankStartupOrder.md):14 fresh native sites pin constructor completion/reseed before same-owner catalog initialization, with conditional SYS3INI fallback. [Configured-count independent review](Opcodes/configured-count-review-01/result.json):21 fresh sites confirm header+0x114 = 0x3D4301, exclusive export versus inclusive storage/recode. The bounded count-owner investigation completed; retained [specification](Opcodes/GlobalCountBounds/spec.md) includes failed leads and validity uncertainty. Startup helper draws/thread and later writers remain open.
+
+
+[Pre-bank directory helper and memory-flip predicate](RNG/PreBankDirectoryAndMemFlip.md):15 native successful directory projections consume no CRT draw/setter;7 predicate cases establish exactly1 or2 banks. Kamidori constructor registers default1 for set:EnableMemFlip; loaded query/overrides remain open. API/error callback behavior is unresolved. Corrected projector flags/source snapshot and misaligned discovery are retained. The helper subagent hit its usage limit; primary completed this bounded investigation without runtime edits.
+
+
+[Installed memory-flip override](RNG/InstalledMemFlipOverride.md):matched catalog pair26 ENABLEMEMFLIP=0,44-pair/846-byte trailer schema,25 fresh native import/conversion/setter sites. This contradicts using constructor default1 as the loaded value; one bank is a strong inference conditional on successful import/ordinary decimal conversion. Full conversion/importer/thread RNG remains open. Two incorrect literal-length harness failures/source snapshots are retained.
+
+
+[Native decimal conversion](RNG/NativeDecimalConversion.md):24 full wrapper/core/locale-helper projections prove ASCII0→0 and signed endpoints under pinned static C locale/global-mode0. No executed CRT RNG/error calls; register restoration and two stack fills match. This closes the installed memory-flip conversion step conditionally, not full startup/importer/thread state.
+
+
+[Cold sentinel field origins](Tables/ColdSentinelFieldOrigins.md):seven skill0/item0/callback spans lie below the exclusive configured count and are native logical0 immediately after neutral fill.29 fresh effective base startup sources show only INIT2 callback slot0 among selected numerical writes. Conditional consequences for grouped priorities/item0 grants/ranges are documented; preceding INIT, computed/native, append, later writers and save/load remain open.
+
+
+[Expanded startup sentinel writer coverage](Tables/StartupSentinelWriterCoverage.md):117 selected effective sources across29 base+INIT+84 append children+3 autoruns. INIT is four literal assignments/RET, with no selected write or RNG. Only append callback slots1..3 register; no additional selected skill0/item0/callback references. Cold/literal-profile defaults narrow earlier uncertainty, while computed/native/string effects and gated registered startup children remain open. Retained append01/02 differ only in corrected reused scope labeling.
+
+
+[Registered stage startup children](Tables/RegisteredStageStartupChildren.md):STINIT1–3,4,095/1,689/5,490 instructions; no03/08/60 or selected sentinel references; direct global55/51/64 destination census retained.120 selected startup sources covered in total; string/native/live-thread effects remain open. One pre-resolution quoting syntax failure and corrected source snapshots are retained. Stage-record schemas/consumers are a useful next target.
+
+
+[Stage spawn-record schema and sparse overlays](Tables/StageSpawnRecordSchema.md):four full numerical STINIT bodies,2,304 isolated+3,408 composed states, exact globals/per-cell write order. Base clears2,356 cells before all stage branches; append scripts are sparse overlays. Thirty-record870-cell bank schema now connects eight known field families to FIELD eligibility/weighted choice and ADDEN mapping.209 keyed IDs plusoutside values/all8 append masks composed; unknown scalar/90-cell banks and native192/live RNG remain open. One omitted-prefix failure and insufficient composition-domain pass are retained with source snapshots.
+
+
+[Stage record setup-scalar overrides](Tables/StageRecordLevelOverrides.md):G140A4A floor,G140A68 nonzero cap override,G140A86 nonzero divisor override now join retained SETEN consumer formulas. All explicit stage-source divisor writes1; source counts and fallback0 are distinguished. Schema-v2 preserves v1 and unknown90-cell layouts. Full stage audit05 remains5,712 projections with added field/consumer provenance. ADDEN tail discovery identifies a later conditional tied-grid fresh draw plus two external31 boundaries, not yet executed/recovered.
+
+
+[ADDEN placement and fresh draw](AI/AddenPlacementAndFreshDraw.md):2,592 supplied post-SETEN states, two actual217-instruction MVSEEK call paths,1,632 atomic-release/960 REMOVEEN boundaries. Largest positive remaining-step ranking, row-major ties, restored-actor second mode0 call, singleton one-draw behavior and bit/counter publication verified. Earlier minimum/external31 exploratory labels are corrected explicitly. Full SETEN/removal/native queue/thread remain open; no route-wide ordinal claim.
+
+
+[Stage policy row connectivity](Tables/StagePolicyRowsAndRuleConnectivity.md):14,754 authored triplet references joined to selected all-append rule programs. G140AA4/G140AFE are verified record-major movement/battle policy triplets; schema-v3 preserves v1/v2. Only movement row350 lacks selected method entries, at stage213/record15/all3 slots, template507. Weight0 excludes it from the recovered weighted-selector profile; initial placement/other writers remain unknown. Complete stage audit06 still5,712 states with policy consumer pins.
+
+
+[Initial record coordinates/zero-weight placement](AI/InitialRecordCoordinatesAndZeroWeight.md):288 states/27 instructions plus7 entry sites establish recordX/Y, nonzero-owner coordinate override, returned participant-cost accounting and bit0 publication. Initial records1..29 with weight0 use slot10+r/SETEN; nonzero weights list, unlike later0..29 weighted builder. Schema-v4 resolves all15/29-cell bank families to observed roles. Stage213/record15 conditionally maps to participant25,(3,1),template507,movement350,battle111. Complete SETEN/predicate/template initialization/live callbacks remain open. Full stage audit07/updated policy-reference02 preserve5,712/14,754 counts.
+
+
+[Template507 base initialization](Tables/Template507BaseInitialization.md):29 fresh base sources/38 targeted writes, all EBINIT, pin scalar25/cap99/divisor1,14 stats/growth and coefficient cells, skills1/481/47. No base equipment/cost writes found. This links skill481 to battle111 preferred481 without claiming live defaults/availability/identity. Omitted cold0 remains conditional; append/native/name-handler effects and complete setup/RNG remain open. Continued research on2026-10-12.
+
+
+[Template507 append coverage](Tables/Template507AppendWriterCoverage.md):87 fresh append startup sources, no selected target references/writes. The selected literal template profile is unchanged; computed/native/registered/later writers remain open. [Structured unresolved questions](OpenQuestions-2026-10-12.json) retain spawn/startup RNG joins,row350 lifecycle,extra-slot validity and enum/domain gaps. Base STINIT adds one source beyond the prior120-source startup inventory; source counts are static coverage, not integration.
+
+
+[SETEN skill and inactive-resource tail](Tables/FieldMeanings/SetenSkillAndResourceTail.md):108 supplied states/67 available instructions. Template8 to participant11 skill mapping, pre-revision clearing of slots4..6, bit0-dependent post-revision current-resource reset and first-two equipment-list publication verified. Revision/name/native callback/RNG remain explicit boundaries.
+
+
+[Template507 authored growth/CRT stream](Tables/FieldMeanings/Template507GrowthAndCrtStream.md):120 prepared states with real INIT2 bounds, original SETEN103..561 and independent native CRT projections. Exact per-level/column draw traces and outgoing thread states;98..666 draws in selected profiles. Supplied starting states are not startup seeds. Audit01 weaker draw-word labeling retained;02 independently asserts37D. Complete setup/name/callback/route ordinal remains open.
+
+
+[Stage213 initial setup entry](AI/Stage213InitialSetupEntry.md):30 original numerical predicate/caller projections,15 accepted. Record15 reaches SETEN with participant25/template507/category2 in phases0..2 unless stage flag equals1 exactly; no draw/global write on rejection and no draw before child boundary. Stage-flag producer/name/setup/route RNG remain open.
+
+
+[Template507 authored skill closure](Tables/Template507AuthoredSkillClosure.md):29 base+87 append selected-field origin checks,8 explicit SKINIT writes,36 raw/graph projections. Under prepared cold/literal fields FIFO1→481→47 enables allthree;481 widens range to encompass1..2 and overwrites its retained flag beyond the300-cell clear. Other flags300..999 persist. Complete equipment/status/eligibility/name/live RNG remains open.
+
+
+[Template507 action481 scope](AI/Template507Action481Scope.md):29 base/87 append targeted origins, resource effects[0,−4,0]/coefficient selector1,648 complete CALCSCOPE states/36 publishing481. Current second resource must pass wrap(value−4)>=0; status6 clears/returns, status7 positive blocks type6. Exact[0,481] range/masks verified under prepared item0/pair/restriction profile. Two preparation syntax failures/snapshots and lookup failures retained. Complete post-revision state/route/opponent coefficient remain open.
+
+
+[Stage213 battle111 selection](AI/Stage213Battle111Selection.md):2880 original BTRTN/B004/B003 projections using pinned template507 scope buffers and all12 authored coefficients. Preferred481→action0→fallback21, distance/strict coefficient/stored-roll gates and opponent capability29 first-ordinal limit verified. No fresh draw in these bodies; route/refill/opponent producers remain open. One missing-GT harness failure/source retained.
+
+[SETEN prefix/opaque string ownership](Tables/FieldMeanings/SetenPrefixAndOpaqueStringBoundary.md):81 integer-prefix projections/11 fresh PE sites; template/record/cost publication and global-string slot29A←3482 for p25/t507 recovered without string access. Native source/writer pointer ownership is verified; transitive copy/heap/RNG and full normal return remain open. Incorrect prefix-count failure/snapshot retained;02 asserts exact10 word starts.
+
+
+[Native string copy/growth](Opcodes/NativeStringCopyAndGrowth.md):196 original instruction projections recover inline capacity15, conditional heap representation, destination-capacity reuse, normal return/growth boundaries and exact unsigned growth-capacity formula. Original string values remain unread. [Allocator/callback paths](RNG/NativeStringAllocatorAndCallbacks.md):72 projections,40 normal returns/32 exception boundaries. Failed HeapAlloc can invoke decoded new-handler at inner malloc and outer new owners; exact callback/errno/retry ordering depends on G5CD688. Live callbacks/TLS/OS/free/memcpy remain explicit route-RNG boundaries. No failed audits.
+
+
+[Normal native string growth composition](Opcodes/NativeStringGrowthComposition.md):168 full helper compositions/32 growth paths recover old-byte preservation, conditional old-heap free, exact pointer/capacity/length/terminator publication and native returns. Two oracle/provenance failures retained. [Native small copy helper](Opcodes/NativeSmallCopyHelper.md):384 paths/233 executed sites/24 jump-table reads, snapshot-equivalent overlapping/disjoint copying and DF restoration for sampled counts<128; no native calls on those paths. Three harness-coverage failures plus discarded linear table-crossing discovery retained.192 reader/writer/free/allocator/error owners remain the next composition boundary.
+
+
+[Native string with actual small copy](Opcodes/NativeStringWithActualSmallCopy.md):168 original helper compositions/32 growth cases now execute556EF0 instead of supplying memcpy behavior. All prepared byte/field/register/call equations pass; alloc/free/192 outer/error/native thread remain explicit. One ambiguous source-transform failure/snapshot retained. Logical CF handling corrected in expanded evaluator; unchanged prior scopes retained. Next native frontier is192 typeE wrapper/temporary cleanup and HeapFree/error propagation.
+
+
+[Native string free/error routing](RNG/NativeStringFreeAndErrorRouting.md):54 full wrapper/free projections. Null skips all API work; nonzero pointer calls HeapFree; failure invokes errno accessor→GetLastError→mapping→errno write and still returns. No new-handler/direct rand call in inspected bodies. OS/TLS/remapping remain supplied boundaries. No failed audit. Current native192 frontier is outer typeE reader/writer/temporary cleanup with original name length still opaque.
+
+
+User2026-10-12 shifts research to exhaustive opcode discovery/verification and explicitly authorizes workspace-instruction discovery links. [Research entry point](ResearchIndex.md), [ascending opcode index](OpcodeIndex.md), [machine inventory](OpcodeInventory.json) and [method](Opcodes/OpcodeInventoryMethod.md) now separate437 constructor registrations/117 catalog-only IDs,3 completed native handler reviews/105 existing scoped-note rows,219 retained local source candidates and279 OpenMaid claims. Implementation completion remains unknown; no candidate/claim is promoted. [1A7/1A8](Opcodes/ControlMarkers1A7And1A8.md) pass40 states; [1AD](Opcodes/PublishControlMarker1AD.md) passes100 and disproves a prior-progress gate asserted in older prose, agreeing with its later correction. Native constructor and registry are independently rechecked; shared ledger summary hash mismatch retained. Generator/check04/check03 PASS437 rows; setup/provenance/encoding/line-ending failures/snapshots retained. Workspace instructions add only three permanent research/status/ownership bullets and preserve all other original bytes. Runtime/tests/shared planning/accepted metadata remain unchanged.
+
+
+## Opcode verification continuation —2026-10-12
+
+Fresh native reviews now cover36/437 constructor registrations, up from3; discovery remains437/437 within the pinned constructor, runtime mutation closure open, implementation completeness unknown.050–05F arithmetic/assignment/comparisons and061–06C pointer/literal/fill operations are verified as complete opcode-specific contracts within explicit prepared operand/dependency preconditions.060 remains scoped prior RNG evidence pending explicit whole-handler review.010/0AF/19B/1D5/21C add exact state-only contracts;0AF shares1A8 handler416DD0.
+
+The new native projections pass7,168 arithmetic cases plus176 scalar/vector-head reader cases,960 state cases,2,400 pointer cases,3,072 unsigned pointer-comparison cases,96 raw-cache fill cases,144 forward literal-copy/overlap cases and320 pointer-slot-address cases:14,336 total prepared cases. Fresh12-script VFS numeric evidence covers all16 arithmetic IDs,061/063,06C and21C. Native-unused062/065/066–06B and010/0AF retain0 corpus calls; no authored sites are invented.064 authored-site completion remains open.
+
+Verified distinctions: binary integer read3 before2; signed integers versus unsigned pointers; codec storage and IDIV fault boundary; pointer arithmetic scale4/28 selected by destination; address resolver vector-object result versus scalar reader element0;065 obtains pointer-slot address without reading slot contents;064 re-reads operand2 and transforms forward with overlap feedback;06C reloads cached raw word593B0 without re-encoding it. Field lifecycle/flags/markers, floating/string/error/allocation paths and OS fault disposition remain unknown where named.
+
+Two failures are retained: pointer-arithmetic-01 interpreter-generation indentation error, corrected02; pointer-sites-01 incorrect all-three-site expectation with preliminary collector output, corrected02 explicitly records062 absence. All prior source/proof/doc snapshots remain. Changes are confined to this research area; previously authorized permanent instruction links remain unchanged. No runtime/source/test/accepted-progress/original/protected-content changes or native process execution. Usage/automation cost is unavailable and not estimated; no subagents used for this batch.
+
+
+The fresh bounded handler map covers all437 registrations/436 native starts and21,486 numerical instruction sites.34 registration graphs retain unresolved edges; helper/exception/function closure is not inferred.314 unique graphs directly call integer reader4198D0 and110 call integer writer426750, making their remaining conversions/array/error contracts the highest-value shared dependencies. The map adds no V claims. Manifest77 passes147 primary proof identities and129 document/link checks; later map/document publication is covered by the next manifest.
+
+
+Operand-conversion survey freshly checks13 reader tag routes and pins557C30 gate5CE848: nonzero selects CVTTSD2SI/EAX32, zero selects FISTP64 plus adjustment. Numerical/FP environment semantics remain open; no inferred generic cast is accepted. Existing24-case static C-locale decimal helper proof is explicitly linked for reuse, without claiming arbitrary string/overflow/current-locale closure. No V promotion from this structural survey.
+
+
+## All-opcode verification pass and requested stop —2026-10-12
+
+32 scalar-transfer/normalization/ABS contracts pass3,552 cases, increasing accepted prepared-domain reviews36→68 of437. All437 native export headers match the census, and21,586 fresh Ghidra instruction sites were independently decoded from pinned PE bytes.326 IDs agree across retained copies,108 lack old exports,3 retain disagreement/incomplete identity at0C1/21C/224; REP representation discrepancies at071/2D8 remain.369 complete semantic reviews are still unresolved; static export agreement adds no V claims. Native implementation completion remains unknown.
+
+19C conditional state failure and collector-publication NameError are retained without repair or promotion. The delegated Ghidra workflow also failed its first export because an overlapping launcher unmounted SUBST X:, then reused/overwrote the owned project/partial export files on a second successful run. Both logs remain, but first partial export fragments were overwritten. Ghidra used AppData preferences/log/symbol/cache locations outside assigned ownership. These tool-isolation violations are explicitly recorded; successful export does not imply clean isolation or no interference risk. No game process ran and primary runtime/shared progress/original files were not changed.
+
+The machine per-ID ledger and AllOpcodeVerificationPass spec separate complete native/source checks from accepted semantic proof, all pending questions and deferred failures. The user explicitly requested stopping after this pass; the workstream is stopped. No further investigation, repair, Ghidra launch or host-state cleanup is authorized by this stop record.

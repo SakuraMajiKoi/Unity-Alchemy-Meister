@@ -501,6 +501,27 @@ API HRESULT sys4_target_prepare_created_render_target(Context* c,std::uint64_t k
   c->sources.emplace(key,std::move(source));c->targets.emplace(key,std::move(target)); //No clear, lock, pixel upload or duplicate texture.
  });
 }
+//0047D980 re-creation of a prepared created render target in place:release the old texture first (vtable[0](1)),then
+//CreateTexture a driver-fresh texture of the same size/format (no clear/lock/upload). A selected, backbuffer or
+//write-locked alias is refused;the source alias is rebound to the new texture.
+API HRESULT sys4_target_recreate_created_render_target(Context* c,std::uint64_t key){
+ if(!c)return E_POINTER;
+ return guarded([&](){auto t=c->targets.find(key);auto s=c->sources.find(key);
+  if(t==c->targets.end()||s==c->sources.end()||t->second->backbuffer||!s->second->renderTarget||s->second->writeLocked||s->second->children.size()!=1)throw Failure{D3DERR_INVALIDCALL};
+  if(c->selectedSurface==t->second->surface.p)throw Failure{D3DERR_INVALIDCALL};
+  const UINT width=t->second->width,height=t->second->height;const D3DFORMAT format=t->second->format;
+  s->second->children.clear();t->second.reset();
+  auto target=std::make_unique<Target>();target->format=format;
+  check(c->device.p->CreateTexture(width,height,1,D3DUSAGE_RENDERTARGET,format,D3DPOOL_DEFAULT,target->texture.put(),nullptr));
+  D3DSURFACE_DESC desc{};check(target->texture.p->GetLevelDesc(0,&desc));
+  if(desc.Width!=width||desc.Height!=height||desc.Format!=format||desc.Usage!=D3DUSAGE_RENDERTARGET||desc.Pool!=D3DPOOL_DEFAULT)throw Failure{D3DERR_NOTAVAILABLE};
+  target->width=desc.Width;target->height=desc.Height;
+  check(target->texture.p->GetSurfaceLevel(0,target->surface.put()));
+  check(c->device.p->CreateOffscreenPlainSurface(width,height,format,D3DPOOL_SYSTEMMEM,target->readback.put(),nullptr));
+  auto child=std::make_unique<Child>();child->texture.p=target->texture.p;child->texture.p->AddRef();child->width=desc.Width;child->height=desc.Height;
+  s->second->children.push_back(std::move(child));t->second=std::move(target);
+ });
+}
 API HRESULT sys4_target_select_native(Context* c,std::uint64_t key){
  if(!c)return E_POINTER;
  return guarded([&](){auto& target=c->target(key);

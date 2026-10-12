@@ -165,6 +165,18 @@ internal sealed class Sys4NativeAdvText
     //4590D0 single-byte class: printable20..7E and A0..DF keep the byte;other non-lead bytes draw as20.
     private static byte RubySingle(byte b)=>b>=0x20&&b<0x7f||b>=0xa0&&b<=0xdf?b:(byte)0x20;
     internal void Seal()=>sealedPreparation=true;
+    // Script-load boundary (call-script loader 0040E6B0 parses the callee synchronously): a sealed owner with idle sources may
+    // append packets/ruby extents for the loaded script. Existing packet IDs, records and extents are unchanged; the caller reseals
+    // before the VM continues.
+    internal void ReopenAtLoadBoundary()
+    {
+        if(!sealedPreparation||!sources.SourceSetupAllowed)throw new InvalidOperationException("Sealed idle ADV owner required at a script-load boundary.");
+        sealedPreparation=false;LoadBoundaryReopenCount++;
+    }
+    internal int LoadBoundaryReopenCount{get;private set;}
+    // Opaque fail-closed diagnostic of the last unprepared draw unit (font node, 1/2-byte unit); no character content.
+    internal int UnpreparedNode{get;private set;}=-1;
+    internal int UnpreparedUnitBytes{get;private set;}
     private static bool Lead(byte b)=>b>=0x80&&!(b>=0xa0&&b<=0xdf);
     internal void SetMessageSpeed(int value)=>MessageSpeed14E98=value;
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
@@ -254,26 +266,55 @@ internal sealed class Sys4NativeAdvText
         {
             var last=layout.Glyph(layout.GlyphCount-1);var x=last[1];var y=last[2];
             var right=unchecked((int)layout.Word(0x24));var bottom=unchecked((int)layout.Word(0x28));
+            var wraps=0;var drawn=0;
             for(var at=0;at<length;at++)
             {
                 var ch=Unit(bytes,length,ref at,out var nb);var unitAdvance=nb==2?wideAdvance:advance;
-                if(ch!=0x20&&!packetIds.ContainsKey((nodeId,ch)))throw new NotSupportedException("Native ADV glyph packet unprepared.");
+                if(ch!=0x20&&!packetIds.ContainsKey((nodeId,ch))){UnpreparedNode=nodeId;UnpreparedUnitBytes=nb;throw new NotSupportedException("Native ADV glyph packet unprepared.");}
                 if(nb==2&&node.CatalogIndex>=0&&(node.CatalogPitch&1)==0&&CentringClass(ch)==1)
                     throw new NotSupportedException("Native ADV opening-bracket 45C560==1 alignment (313D8) remains unrecovered.");
                 var f=(right<unchecked(x+unitAdvance)?1:0)|((bottom<unchecked(y+cellY)?1:0)<<1);
                 if((f&1)==0){if((f&2)!=0)throw new NotSupportedException("Native ADV vertical overflow error 407AB0 policy remains unrecovered.");}
-                else if(Config.AutoLineFeed==1)throw new NotSupportedException("Native ADV auto line-feed wrap path remains unrecovered.");
-                x=unchecked(x+unitAdvance);
+                else if(Wraps(ch))
+                {
+                    //0045B9E4:57C==1 and not 8141/8142/8176:the line so far is closed and 45B0A0 moves the pen (aspect1:size+564).
+                    if(layout.GlyphCount+drawn<2)throw new NotSupportedException("Native ADV wrap before any glyph record reads an absent rec[n-2].");
+                    if(!font.HasSelfSizeEdge(size))throw new NotSupportedException("Native ADV wrap 4163D0 same-size rebuild requires a proven self edge.");
+                    x=unchecked((int)layout.Word(0x1c));y=unchecked(y+vm.TextState.NativeField564+vm.TextState.FontSize);wraps++;
+                }
+                x=unchecked(x+unitAdvance);drawn++;
             }
-            if(reading!=null)RubyPreflight(reading);
+            if(reading!=null)
+            {
+                if(wraps!=0)throw new NotSupportedException("Native ADV wrapped ruby split (45BB53 proportional reading at 4590D0) remains unrecovered.");
+                RubyPreflight(reading);
+            }
         }
         shared.Native3147C=0;shared.Native35598=1;
         layout.Snapshot(vm.TextState.FontFace,size,text55C,vm.TextState.PrimaryColorBgr,unchecked((uint)Native558),vm.TextState.SecondaryColorBgr,vm.TextState.FontWeight,vm.TextState.LayoutFirst,vm.TextState.LayoutSecond);
         var n=layout.GlyphCount-1;var startX=layout.GlyphWord(n,1);var startY=layout.GlyphWord(n,2);
-        reveal574=n;layout.Set(0x84,n);
+        reveal574=n;layout.Set(0x84,n);var lineStart=0;
         for(var at=0;at<length;at++)
         {
+            var unitStart=at;
             var ch=Unit(bytes,length,ref at,out var nb);var unitAdvance=nb==2?wideAdvance:advance;
+            {
+                var last=layout.Glyph(layout.GlyphCount-1);
+                var f=(unchecked((int)layout.Word(0x24))<unchecked(last[1]+unitAdvance)?1:0)|((unchecked((int)layout.Word(0x28))<unchecked(last[2]+cellY)?1:0)<<1);
+                if((f&1)!=0&&Wraps(ch))
+                {
+                    //0045BA18..0045BC4C:line so far -> 459640 history (flags>=0),454E90 retained,4163D0(313D4),45B0A0(slot,flags);restart the line.
+                    var lineText=Sys4TextEncoding.ShiftJis.GetString(bytes,lineStart,unitStart-lineStart);
+                    var wrapClose=layout.GlyphCount-2;var wrapRight=layout.GlyphWord(wrapClose,3);var wrapBottom=layout.GlyphWord(wrapClose,4);
+                    if(unchecked((int)flags)>=0)
+                        layouts.AddTextHistory(slot,flags,startX,startY,wrapRight,wrapBottom,size,text55C,vm.TextState.PrimaryColorBgr,vm.TextState.SecondaryColorBgr,unchecked((uint)Native558),lineText);
+                    layout.AddRetained(flags,startX,startY,wrapRight,wrapBottom,size,text55C,lineText,vm.TextState.PrimaryColorBgr,unchecked((uint)Native558),vm.TextState.SecondaryColorBgr,vm.TextState.FontFace,vm.TextState.FontWeight,vm.TextState.LayoutFirst,vm.TextState.LayoutSecond);
+                    vm.TextState.SetFontSize(size);
+                    if(!font.SetSizeAndRebuild(size)||!font.IsCurrentNode(nodeId))throw new InvalidOperationException("Native ADV wrap 4163D0 rebuild diverged from its preflight.");
+                    EndLine(slot,flags);WrapCount++;
+                    var restart=layout.Glyph(layout.GlyphCount-1);startX=restart[1];startY=restart[2];lineStart=unitStart;
+                }
+            }
             var pen=layout.Glyph(layout.GlyphCount-1);var saveX=pen[1];var saveY=pen[2];
             pen[3]=unchecked(saveX+unitAdvance);pen[4]=unchecked(saveY+lineBottom);
             Sys4PreparedNativeDirectGlyph? packet=null;var ascent=0;
@@ -299,9 +340,10 @@ internal sealed class Sys4NativeAdvText
         }
         if(shared.Native3147C!=0){if(!font.RebuildSameNode())throw new NotSupportedException("Native ADV 3147C rebuild requires a proven self edge.");SameNodeRebuilds++;shared.Native3147C=0;}
         var close=layout.GlyphCount-2;var rectRight=layout.GlyphWord(close,3);var rectBottom=layout.GlyphWord(close,4);
+        var tailText=lineStart==0?text:Sys4TextEncoding.ShiftJis.GetString(bytes,lineStart,length-lineStart); //local_b4:the current line start.
         if(unchecked((int)flags)>=0)
-            layouts.AddTextHistory(slot,flags,startX,startY,rectRight,rectBottom,size,text55C,vm.TextState.PrimaryColorBgr,vm.TextState.SecondaryColorBgr,unchecked((uint)Native558),text);
-        layout.AddRetained(flags,startX,startY,rectRight,rectBottom,size,text55C,text,vm.TextState.PrimaryColorBgr,unchecked((uint)Native558),vm.TextState.SecondaryColorBgr,vm.TextState.FontFace,vm.TextState.FontWeight,vm.TextState.LayoutFirst,vm.TextState.LayoutSecond);
+            layouts.AddTextHistory(slot,flags,startX,startY,rectRight,rectBottom,size,text55C,vm.TextState.PrimaryColorBgr,vm.TextState.SecondaryColorBgr,unchecked((uint)Native558),tailText);
+        layout.AddRetained(flags,startX,startY,rectRight,rectBottom,size,text55C,tailText,vm.TextState.PrimaryColorBgr,unchecked((uint)Native558),vm.TextState.SecondaryColorBgr,vm.TextState.FontFace,vm.TextState.FontWeight,vm.TextState.LayoutFirst,vm.TextState.LayoutSecond);
         shared.Native35598=0;
         if(reading!=null)
         {
@@ -311,6 +353,9 @@ internal sealed class Sys4NativeAdvText
         }
         return 1;
     }
+    internal int WrapCount {get;private set;}
+    //0045B9E4..0045BA12:wrap only when 57C (AutoLineFeed)==1 and the unit is not 8141/8142/8176 (、。」).
+    private bool Wraps(ushort ch)=>Config.AutoLineFeed==1&&ch is not (0x8141 or 0x8142 or 0x8176);
     //45B710 unit:lead byte (not20..7E,not A0..DF,>=80) pairs with the next byte as lead<<8|trail.
     private static ushort Unit(byte[] bytes,int length,ref int at,out int nb)
     {

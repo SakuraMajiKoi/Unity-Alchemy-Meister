@@ -148,7 +148,7 @@ internal sealed class NativeJoinedRawBinding
   using var startupSound=bootSound?.Invoke(vfs,settings);if(startupSound!=null)Check(followTitle&&startupSound.BootResult==1&&startupSound.Config.NoSetMusic==3&&startupSound.Config.Music==Sys4NativeStartupSoundConfig.PcmMusicSelector&&startupSound.Protocol.Control408Present,"canonical first-run Sound boot selects authored PCM music backend");
   var vm=new Sys4Vm();vm.EnableNativeInputBankShadow();vm.StartRootScript(script,"SYSTEM4.BIN");
   if(prepareInitialRootRun){Check(prepareCatalog,"initial root query requires native boot catalog prefix");vm.InitializeNativeInitialRootRun();}
-  var manager=new Sys4NativeGraphicsWaitState(vm.TransitionState);var registry=new Sys4NativeRecordRegistry(manager);var sources=registry.Surfaces;sources.InitializeFreshNativeOwnership();
+  var manager=new Sys4NativeGraphicsWaitState(vm.TransitionState);var registry=new Sys4NativeRecordRegistry(manager);registry.PrepareRotationCommands();var sources=registry.Surfaces;sources.InitializeFreshNativeOwnership();
   if(resetBlocks)sources.InitializeFreshNativeDescriptors();
   var state=new Sys4NativeConfiguredViewState(manager);var identity=new uint[16];for(var n=0;n<16;n++)identity[n]=n%5==0?0x3f800000u:0;
   var view=new Sys4PreparedConfiguredViewHost(state,manager,identity,()=>new Sys4NativeAdjustedPivot(0,0,0));var rangeHost=new RangeHost(view,manager,state,registry);
@@ -169,12 +169,14 @@ internal sealed class NativeJoinedRawBinding
   var projection=(uint[])identity.Clone();
   if(renderOpening){initialTarget=raster.PrepareDeviceBackbufferForSetup(1);raster.SelectNativeTarget(1,initialTarget);raster.CaptureSelectedProjectionForSetup(1,initialTarget,projection);}
   else{raster.PrepareTarget(1,32,32);initialTarget=raster.PreparedTarget(1);}
-  var sprite=new Sys4PreparedSpriteRasterHost(raster,1,initialTarget,projection,16,10,identity,renderOpening);
+  //Host CPU quad preallocation only:native D3DX sprite batches grow and the native submit chunks at 4096 quads,so any capacity >= the per-Begin quad count is equivalent;
+  //FIELD map/object frames exceed the opening's 16. Exceeding 4096 fails closed.
+  var sprite=new Sys4PreparedSpriteRasterHost(raster,1,initialTarget,projection,4096,10,identity,renderOpening);
   if(renderOpening)sprite.PrepareSelectedDestinationForSetup(1,initialTarget);
   var facts=new Sys4NativeSpriteDrawFacts(1,0,0,0,false,false,new Sys4NativeWindowGeometry(1,0,0,0,1,1),identity,identity,identity,identity);
-  Sys4PreparedNativeRenderTargets? openingTargets=null;Sys4PreparedType0QueueHost? openingQueueHost=null;
+  Sys4PreparedNativeRenderTargets? openingTargets=null;var closureScripts=new Dictionary<int,Sys4ResolvedScript>();var unparsableScripts=new SortedSet<int>();Sys4PreparedType0QueueHost? openingQueueHost=null;
   var host=new Sys4PreparedRecordRasterHost(registry,manager,view,sprite,_=>renderOpening?new Sys4NativeSpriteDrawFacts(1,openingTargets!.SelectedSourceId??throw new InvalidOperationException("Opening target ownership lost"),0,0,false,false,new Sys4NativeWindowGeometry(1,0,0,0,1,1),identity,identity,identity,identity):facts);
-  var writer=new Sys4PreparedNativeSurfaceWriter(sources,host,raster);sources.PrepareWriter(writer);
+  var writer=new Sys4PreparedNativeSurfaceWriter(sources,host,raster);sources.PrepareWriter(writer);sources.PrepareCopier(writer); //Same canonical private writer owns 0x207 ordinary copies (FIELD minimap).
   if(renderOpening){openingTargets=new Sys4PreparedNativeRenderTargets(sources,host,raster);openingTargets.BindBackbufferForSetup(1,initialTarget);}
   var creator=new Sys4PreparedNativeSurfaceCreation(sources,host,raster,writer,openingTargets);sources.PrepareCreator(creator);
   Sys4NativeRangeRenderPass? openingRange=null;Sys4NativeTargetTransition? openingTransition=null;var transitionReports=new List<string>();
@@ -215,7 +217,10 @@ internal sealed class NativeJoinedRawBinding
    Check(canvas.Opcode==0x1f8&&canvas.Arguments.All(a=>a.Type==0)&&canvas.Arguments.Select(a=>a.RawValue).SequenceEqual(new uint[]{3,1024,576,0}),"effective authored ordinary canvas recipe");
    creator.PrepareOccurrence32(3,1024,576,0,key++,false);
   }
-  var imageFacts=new List<object>();Sys4PreparedCachedImageLoader? startupLoader=null;var scenarioImageFacts=new List<object>();object? scenarioImageSummary=null;object? scenarioTextSummary=null;double scenarioImageMs=0,scenarioTextMs=0;
+  var aimPress=-1;var aimRelease=-1;var aimPolls=0;var aimPressIndex=0;var aimEvents=new List<object>();object? fieldControllable=null;object? fieldRegions=null;int hoverAt=-1;Sys4GlobalDataSnapshot? hoverG0=null;long[][]? hoverDiff=null;
+  Func<object>? advSnapshotFn=null;object? advAtLoadObj=null;int[]? listLensAtLoad=null;Action? onScenarioLoad=null;
+  Func<int,Sys4ResolvedScript?>? prepareScenario=null;Func<IReadOnlyCollection<string>,int[]>? prepareDirectStrings=null;var directGlobals=new SortedSet<uint>();var directBanks=new List<uint[]>();var scenarioLoads=new List<object>();var scenarioLoadMs=new List<double>();
+  var imageFacts=new List<object>();Sys4PreparedCachedImageLoader? startupLoader=null;var scenarioImageFacts=new List<object>();object? scenarioImageSummary=null;object? scenarioTextSummary=null;double scenarioImageMs=0,scenarioTextMs=0,mapImageMs=0,fontClosureMs=0,panelTextMs=0;object? fontClosure=null;object? panelText=null;Func<int,bool,Sys4NativeImageRgba>? prepareStartupImage=null;Func<int,uint,Sys4NativeImageRgba>? prepareStartupKeyedImage=null;object? mapImageSummary=null;var mapImageFacts=new List<object>();
   if(prepareStartupImages){
    Check(resetBlocks,"startup images require explicit reached descriptor profile");
    var keyInstruction=script.Instructions.Single(i=>i.ByteOffset==616);
@@ -225,7 +230,7 @@ internal sealed class NativeJoinedRawBinding
    Check(keyTrace.FrameExecutedInstructionCount==1&&keyKnown&&rawKey==-1,"canonical subtraction resolves authored image key");
    var packedKey=rawKey<0?0u:0xff000000u|(unchecked((uint)rawKey)&0xffffffu);
    startupLoader=new Sys4PreparedCachedImageLoader(sources,host);sources.PrepareLoader(startupLoader);
-   var preparation=new Sys4PreparedNativeImagePreparation(vfs,raster,host,startupLoader,32,128);
+   var preparation=new Sys4PreparedNativeImagePreparation(vfs,raster,host,startupLoader,32,128);prepareStartupImage=(id,divided)=>preparation.Prepare(id,packedKey,divided,key++);prepareStartupKeyedImage=(id,k)=>preparation.Prepare(id,k,false,key++);
    foreach(var item in script.Instructions.Where(i=>i.Opcode==0x1f9)){
     Check(item.ArgumentCount==3&&item.Argument(0).Type==0&&item.Argument(1).Type==0&&item.Argument(2).Type==9&&item.Argument(2).RawValue==0,"authored startup literal ordinary image recipe and zero key");
     var resource=unchecked((int)item.Argument(0).RawValue);var image=preparation.Prepare(resource,packedKey,false,key++);
@@ -316,7 +321,7 @@ internal sealed class NativeJoinedRawBinding
   var gsSizedNodes=new List<int>();Sys4NativeAdvText? advText=null;var advPrepared=new List<object>();
   Sys4PreparedNativeFontSession? startupFont=null;Sys4PreparedNativeFontCatalog? startupCatalog=null;Sys4PreparedNativeFontGraph? startupGraph=null;
   if(prepareStartupFont){
-   var startupScripts=new Dictionary<int,Sys4ResolvedScript>();
+   var startupScripts=closureScripts;
    vm.ExternalScriptResolver=id=>{
     if(startupScripts.TryGetValue(id,out var cached))return cached;
     var entry=vfs.ResolveNumeric(id);var resolved=new Sys4ResolvedScript(id,entry.LogicalId,Sys4ScriptParser.Parse(entry.ReadAllBytes()));startupScripts.Add(id,resolved);return resolved;
@@ -349,17 +354,120 @@ internal sealed class NativeJoinedRawBinding
     // TITLE item0 call-script17738 (GAMESTART.BIN):cold immutable preparation of its literal call closure;dynamic targets stay unprepared.
     // CALCCC 0x1A4 call-script local-ptr1 dispatches the authored global table 3D4260..3D427F (32 entries;INIT2 writes 3D4260=17699 CCINIT);
     // its literal table writes in prepared scripts join the cold closure. Entries outside the effective VFS stay unprepared (fail closed).
-    if(prepareTitleImages){pending.Enqueue(17738);while(pending.Count!=0){
+    if(prepareTitleImages){pending.Enqueue(17738);
+     // SYSTEM4 0x1C08 (global0 mode4 after SC0000) authors a literal call-script 17735 FIELD.BIN:only that reached site seeds the closure.
+     {var fieldCall=script.Instructions.Single(i=>i.ByteOffset==0x1C08);Check(fieldCall.Opcode==3&&fieldCall.Argument(0).Type==0&&fieldCall.Argument(0).RawValue==17735&&vfs.ResolveNumeric(17735).LogicalId=="FIELD.BIN","SYSTEM4 0x1C08 literal call-script FIELD.BIN");pending.Enqueue(17735);}while(pending.Count!=0){
      while(pending.Count!=0){var scriptResource=pending.Dequeue();if(!seen.Add(scriptResource))continue;
-      foreach(var call in vm.ExternalScriptResolver(scriptResource).Script.Instructions.Where(i=>i.Opcode==3&&i.ArgumentCount==1&&i.Argument(0).Type==0))pending.Enqueue(unchecked((int)call.Argument(0).RawValue));}
+      //Closure members the parser cannot decode (opcode census gap) stay unprepared and fail closed if reached.
+      Sys4ResolvedScript resolvedClosure;try{resolvedClosure=vm.ExternalScriptResolver(scriptResource);}catch(Sys4FormatException){unparsableScripts.Add(scriptResource);continue;}
+      foreach(var call in resolvedClosure.Script.Instructions.Where(i=>i.Opcode==3&&i.ArgumentCount==1&&i.Argument(0).Type==0))pending.Enqueue(unchecked((int)call.Argument(0).RawValue));}
      // SYSTEM4 call-script global-int[g] (0x13E0 global4F6) joins with SYSTEM4's own literal writes (0xC14 writes 109 on the New Game path).
       // TITLE's alternate4F6 writes belong to other menu entries (incl. protected collection paths) and stay unprepared/fail closed.
       var dynamicGlobals=script.Instructions.Where(i=>i.Opcode==3&&i.ArgumentCount==1&&i.Argument(0).Type==3).Select(i=>i.Argument(0).RawValue).ToHashSet();
-      var tableWrites=startupScripts.Values.ToArray().SelectMany(r=>r.Script.Instructions).Where(i=>i.Opcode==0x55&&i.ArgumentCount==2&&i.Argument(0).RawValue is >=0x3D4260 and <0x3D4280)
+      // Authored call tables:a 0x61/0x12C (1-D/2-D) index-int-pointer whose register feeds an opcode-3 call within the next three instructions names a global table base;
+      // literal 0x55 writes of .BIN resource ids into [base,base+256) in prepared scripts join the closure (parse-only),to a fixpoint (CALCCC 3D4260,FIELD 3D4180,...).
+      bool ScriptName(int id){try{return vfs.ResolveNumeric(id).LogicalId.EndsWith(".BIN",StringComparison.OrdinalIgnoreCase);}catch(Exception e)when(e is System.IO.IOException or InvalidDataException){return false;}}
+      var callTables=startupScripts.Values.ToArray().SelectMany(r=>{var ins=r.Script.Instructions;var bases=new List<uint>();
+        for(var k=0;k<ins.Count;k++){var i=ins[k];if(!(i.Opcode==0x61&&i.ArgumentCount==3||i.Opcode==0x12c&&i.ArgumentCount==5)||i.Argument(0).Type!=12||i.Argument(1).Type!=3)continue;
+         for(var m=k+1;m<Math.Min(ins.Count,k+4);m++){var c=ins[m];if(c.Opcode==3&&c.ArgumentCount==1&&c.Argument(0).Type==12&&c.Argument(0).RawValue==i.Argument(0).RawValue){bases.Add(i.Argument(1).RawValue);break;}}}
+        return bases;}).ToHashSet();
+      var tableWrites=startupScripts.Values.ToArray().SelectMany(r=>r.Script.Instructions).Where(i=>i.Opcode==0x55&&i.ArgumentCount==2&&(i.Argument(0).RawValue is >=0x3D4260 and <0x3D4280||callTables.Any(b=>i.Argument(0).RawValue>=b&&i.Argument(0).RawValue<b+4096))
+        &&i.Argument(1).Type==0&&i.Argument(1).RawValue>0&&i.Argument(1).RawValue<0x10000&&ScriptName((int)i.Argument(1).RawValue))
        .Concat(script.Instructions.Where(i=>i.Opcode==0x55&&i.ArgumentCount==2&&dynamicGlobals.Contains(i.Argument(0).RawValue)));
       foreach(var table in tableWrites.Where(i=>i.Opcode==0x55&&i.ArgumentCount==2&&i.Argument(0).Type==3&&i.Argument(1).Type==0))
       if(!seen.Contains(unchecked((int)table.Argument(1).RawValue)))pending.Enqueue(unchecked((int)table.Argument(1).RawValue));}}
-    vm.ExternalScriptResolver=id=>startupScripts.TryGetValue(id,out var cached)?cached:throw new NotSupportedException("INIT2 reached an unprepared external script resource "+id);
+    // SYSTEM4 0x13E0 call-script global4F6 loads the scheduled scenario synchronously (loader 0040E6B0 parses at call time):a non-registered
+    // SCINIT event-table scenario is prepared at that boundary (prepareScenario);anything else stays unprepared and fails closed.
+    vm.ExternalScriptResolver=id=>startupScripts.TryGetValue(id,out var cached)?cached:prepareScenario?.Invoke(id)??throw new NotSupportedException("INIT2 reached an unprepared external script resource "+id);
+    // FIELD map-texture vocabulary (SETMAPTEX.BIN 17553,called literally by FIELD.BIN):authored load sites verified from effective bytes;image ids come only from
+    // literal 0x55 writes in prepared closure scripts (STINIT family for 0x140414/0x140415 and the 0x140432 layer entries 1..19,0x2A3629 alternates,OBINIT 0x2A363E object table).
+    // Opaque map imagery:dimensions/hashes only,never viewed. Append-namespace ids (nonzero high byte) are not mounted cold and stay unprepared (fail closed if reached).
+    if(prepareTitleImages&&prepareStartupImage!=null&&startupScripts.TryGetValue(17553,out var setMapTex)){
+     var sm=setMapTex.Script.Instructions;Sys4Instruction At(int o)=>sm.Single(i=>i.ByteOffset==o);
+     Check(Convert.ToHexString(SHA256.HashData(vfs.ResolveNumeric(17553).ReadAllBytes()))=="5C9175DC4513CDE0CF5B19CB0FAE0A56EFCB588CC60E81A8B75EC0D5584F92A8","effective SETMAPTEX matches Readable ENG_Patched identity");
+     bool Load(Sys4Instruction i,int op,int a0type,uint a0,int slotType,uint slot)=>i.Opcode==op&&i.ArgumentCount==3&&i.Argument(0).Type==a0type&&i.Argument(0).RawValue==a0&&i.Argument(1).Type==slotType&&(slotType!=0||i.Argument(1).RawValue==slot);
+     bool Lookup(int o,uint b)=>At(o).Opcode==0x61&&At(o).Argument(1).Type==3&&At(o).Argument(1).RawValue==b;
+     Check(Load(At(0x58),0x1f9,3,0x140414,0,62)&&Load(At(0x90),0x1f9,3,0x140415,0,63)&&Load(At(0xC8),0x1f9,0,13360,0,64)&&Load(At(0x100),0x1f9,0,17566,0,65)&&At(0x320).Argument(2).RawValue==20&&Lookup(0x358,0x140432)&&Lookup(0x3AC,0x140432)&&Lookup(0x47C,0x2A3629)
+       &&At(0x400).Opcode==0x1f9&&At(0x4D0).Opcode==0x1f9&&At(0x55C).Argument(2).RawValue==50&&Lookup(0x594,0x1404AA)&&Lookup(0x650,0x2A363E)&&Lookup(0x688,0x2A363E)&&At(0x6C0).Opcode==0x249&&At(0x7CC).Opcode==0x1f9&&At(0x804).Opcode==0x1f9,
+       "SETMAPTEX authors map 0x140414/5->62/63,literals 13360/17566,layer loop 1..19 over 0x140432 (alternate 0x2A3629) into 82+i,0x249 object textures from 0x2A363E[0x1404AA[k]],guarded append 282/283");
+     // Table extents end at the next authored indexed base (0x2A363E,0x2A36A2 per the effective 0x61 base inventory).
+     bool In(uint g,uint lo,uint count)=>g>=lo&&g<lo+count;
+     var writes=startupScripts.Values.ToArray().SelectMany(r=>r.Script.Instructions.Where(i=>i.Opcode==0x55&&i.ArgumentCount==2&&i.Argument(0).Type==3&&i.Argument(1).Type==0).Select(i=>(r.Script,i))).ToArray();
+     var plain=writes.Where(w=>In(w.i.Argument(0).RawValue,0x140414,2)||In(w.i.Argument(0).RawValue,0x140433,19)||In(w.i.Argument(0).RawValue,0x2A3629,0x2A363E-0x2A3629)).Select(w=>unchecked((int)w.i.Argument(1).RawValue)).Where(v=>v>0).Concat(new[]{13360,17566});
+     // READICON.BIN (17496,called by SETMAPTEX and DRAWCHP after literal FD42D=6) loads 0x2D3018[0x642C9[..]][FD42D] or 0x2B10BC[0x2A9B8B][FD42D] (stride17) into slot FD437,key -1;
+     // reload skipped when 0x216 reports the same resource. Image ids:literal writes into column6 of either table (extent to the next indexed base 0x2DB4E8/0x2B570C).
+     if(startupScripts.TryGetValue(17496,out var readIcon)){var ri=readIcon.Script.Instructions;
+      Check(Convert.ToHexString(SHA256.HashData(vfs.ResolveNumeric(17496).ReadAllBytes()))=="EBEDC4BB94917CDB16DC87389C47B8E3C9418ACDC3C24D2EC35715BFE7763EE4"&&ri.Count==15&&ri.Single(i=>i.ByteOffset==0x1B0) is var rl&&rl.Opcode==0x1f9&&rl.Argument(1).Type==3&&rl.Argument(1).RawValue==0xFD437
+        &&ri.Count(i=>i.Opcode==0x12c&&i.Argument(4).Type==3&&i.Argument(4).RawValue==0xFD42D&&i.Argument(3).RawValue==17&&(i.Argument(1).RawValue==0x2D3018||i.Argument(1).RawValue==0x2B10BC))==3
+        &&startupScripts.Values.SelectMany(r=>r.Script.Instructions.Select((x,k)=>(r,x,k))).Where(t=>t.x.Opcode==3&&t.x.ArgumentCount==1&&t.x.Argument(0).Type==0&&t.x.Argument(0).RawValue==17496)
+          .All(t=>t.r.Script.Instructions.Take(t.k).Last(i=>i.Opcode==0x55&&i.Argument(0).Type==3&&i.Argument(0).RawValue==0xFD42D).Argument(1) is var col&&col.Type==0&&col.RawValue==6),
+       "effective READICON (ALF_ORIGINAL identity) loads column FD42D of 0x2D3018/0x2B10BC into slot FD437;every prepared caller authors FD42D=6");
+      plain=plain.Concat(writes.Where(w=>w.i.Argument(0).RawValue is var g&&(g>=0x2B10BC&&g<0x2B570C&&(g-0x2B10BC)%17==6||g>=0x2D3018&&g<0x2DB4E8&&(g-0x2D3018)%17==6)).Select(w=>unchecked((int)w.i.Argument(1).RawValue)).Where(v=>v>0));}
+     // DRAWCH.BIN (17493) loads 0x538C4[0x2A9B89][7] (stride15) into slot 142+unit with literal key 0xFF00. 0x538C4 rows are filled only by SETCH (element copy of
+     // 0x2D3018[0x642C9[..]] or 0x2B10BC[0x2A9B8B],stride17,same column) and SETEN (15-cell 0x1B0 block between 0x2B10BC and 0x538C4 rows);either 0x1B0 operand order
+     // leaves column7 drawn only from master column7. Sprite ids:literal writes into column7 of 0x2D3018/0x2B10BC (ITINIT/EBINIT),prepared with the authored key.
+     var spriteIds=new List<int>();uint spriteKey=0;
+     if(startupScripts.TryGetValue(17493,out var drawCh)){var dc=drawCh.Script.Instructions;
+      int Res(string n){var hit=startupScripts.Values.Where(r=>r.LogicalId==n).ToArray();Check(hit.Length==1,"prepared closure holds "+n);return hit[0].NumericId;}
+      var setCh=startupScripts[Res("SETCH.BIN")].Script.Instructions;var setEn=startupScripts[Res("SETEN.BIN")].Script.Instructions;
+      Sys4Instruction AtIn(IReadOnlyList<Sys4Instruction> l,int o)=>l.Single(i=>i.ByteOffset==o);
+      bool L2(IReadOnlyList<Sys4Instruction> l,int o,uint b,uint stride)=>AtIn(l,o) is var x&&x.Opcode==0x12c&&x.Argument(1).Type==3&&x.Argument(1).RawValue==b&&x.Argument(3).Type==0&&x.Argument(3).RawValue==stride;
+      var load=AtIn(dc,0x188);
+      Check(Convert.ToHexString(SHA256.HashData(vfs.ResolveNumeric(17493).ReadAllBytes()))=="0130F35A8DFC6D32686E5BFDF6AC0805AB56CF449878ADBABCA5A2FB33601ED7"
+        &&Convert.ToHexString(SHA256.HashData(vfs.ResolveNumeric(Res("SETCH.BIN")).ReadAllBytes()))=="830B36B0AEAF858493EFC2C8C4F6674560C75EB682EE795EFC60B65969B2D96B"
+        &&Convert.ToHexString(SHA256.HashData(vfs.ResolveNumeric(Res("SETEN.BIN")).ReadAllBytes()))=="95D63C449231FDF7D40CE8CB7B1825A8270196EEC5310E42EAF87C7BB64ED3AC"
+        &&L2(dc,0xC4,0x538C4,15)&&AtIn(dc,0xC4).Argument(4).Type==0&&AtIn(dc,0xC4).Argument(4).RawValue==7&&load.Opcode==0x1f9&&load.Argument(2).Type==0&&load.Argument(2).RawValue==0xFF00
+        &&L2(setCh,0x4B4,0x2D3018,17)&&L2(setCh,0x544,0x538C4,15)&&L2(setCh,0x590,0x2B10BC,17)&&L2(setCh,0x5BC,0x538C4,15)
+        &&L2(setEn,0x448,0x2B10BC,17)&&L2(setEn,0x488,0x538C4,15)&&AtIn(setEn,0x4C8).Opcode==0x1b0&&AtIn(setEn,0x4C8).Argument(2).RawValue==15
+        &&!writes.Any(w=>w.i.Argument(0).RawValue is >=0x538C4 and <0x53BB2),
+       "effective DRAWCH/SETCH/SETEN (ALF_ORIGINAL identities):unit sprite column7 of 0x538C4 is copied only from master column7,key 0xFF00");
+      spriteKey=0xff000000u|(0xFF00u&0xffffffu);
+      spriteIds=writes.Where(w=>w.i.Argument(0).RawValue is var g&&(g>=0x2B10BC&&g<0x2B570C&&(g-0x2B10BC)%17==7||g>=0x2D3018&&g<0x2DB4E8&&(g-0x2D3018)%17==7)).Select(w=>unchecked((int)w.i.Argument(1).RawValue)).Where(v=>v>0).Distinct().OrderBy(v=>v).ToList();}
+     var objects=writes.Where(w=>In(w.i.Argument(0).RawValue,0x2A363E,0x2A36A2-0x2A363E)).Select(w=>unchecked((int)w.i.Argument(1).RawValue)).Where(v=>v>0);
+     var appendIds=new SortedSet<int>();var mapWatch=Stopwatch.StartNew();long mapPixels=0;
+     foreach(var (ids,divided) in new[]{(plain,false),(objects,true)})
+      foreach(var id in ids.Distinct().OrderBy(x=>x)){if((id>>24)!=0){appendIds.Add(id);continue;}
+       var prepared=prepareStartupImage(id,divided);mapPixels+=(long)prepared.Width*prepared.Height;mapImageFacts.Add(new{resource=id,divided,prepared.Width,prepared.Height,prepared.SourceSha256});}
+     // DRAWMINIMAP.BIN (17523,called by FIELD) creates kind0 slots 66/67/68 sized 32+10*global4287 by 32+10*global4288. Map sizes:every literal 0x55 global4287 write
+     // in prepared scripts is immediately followed by its literal global4288 write (MPINIT pairs);one fresh occurrence per authored size and slot (retired ones are re-created).
+     var minimapRecipes=new SortedSet<(int,int)>();
+     if(startupScripts.TryGetValue(17523,out var miniMap)){var mm=miniMap.Script.Instructions;Sys4Instruction M(int o)=>mm.Single(i=>i.ByteOffset==o);
+      bool Lit(Sys4Argument x,uint v)=>x.Type==0&&x.RawValue==v;bool Glob(Sys4Argument x,uint v)=>x.Type==3&&x.RawValue==v;
+      Check(Convert.ToHexString(SHA256.HashData(vfs.ResolveNumeric(17523).ReadAllBytes()))=="A157AD7C6C3024F4F4F638F531E0074DEE019EF6A98904971C23173795077B94"
+        &&M(0x9C).Opcode==0x52&&Glob(M(0x9C).Argument(1),0x4287)&&Lit(M(0x9C).Argument(2),10)&&M(0xB8).Opcode==0x50&&Glob(M(0xB8).Argument(0),0x2A2DE2)&&Lit(M(0xB8).Argument(1),32)
+        &&M(0xD4).Opcode==0x52&&Glob(M(0xD4).Argument(1),0x4288)&&Lit(M(0xD4).Argument(2),10)&&M(0xF0).Opcode==0x50&&Glob(M(0xF0).Argument(0),0x2A2DE3)&&Lit(M(0xF0).Argument(1),32)
+        &&new[]{(0x10C,66u),(0x130,67u),(0x154,68u)}.All(c=>M(c.Item1).Opcode==0x1f8&&Lit(M(c.Item1).Argument(0),c.Item2)&&Glob(M(c.Item1).Argument(1),0x2A2DE2)&&Glob(M(c.Item1).Argument(2),0x2A2DE3)&&Lit(M(c.Item1).Argument(3),0))
+        &&mm.Count(i=>i.Opcode==0x1f8)==3&&!mm.Any(i=>i.Opcode==0x55&&i.Argument(0).Type==3&&i.Argument(0).RawValue is 0x2A2DE2 or 0x2A2DE3),
+       "effective DRAWMINIMAP (ALF_ORIGINAL identity) creates kind0 66/67/68 at (32+10*W)x(32+10*H)");
+      foreach(var r in startupScripts.Values.ToArray()){var ins=r.Script.Instructions;
+       for(var k=0;k<ins.Count;k++){var w=ins[k];if(!(w.Opcode==0x55&&w.ArgumentCount==2&&Glob(w.Argument(0),0x4287)))continue;
+        var h=k+1<ins.Count?ins[k+1]:null;Check(w.Argument(1).Type==0&&h!=null&&h.Opcode==0x55&&Glob(h.Argument(0),0x4288)&&h.Argument(1).Type==0,"authored map width write pairs with an immediately following literal height");
+        minimapRecipes.Add((32+10*unchecked((int)w.Argument(1).RawValue),32+10*unchecked((int)h.Argument(1).RawValue)));}}
+      foreach(var (w,h) in minimapRecipes)foreach(var slot in new[]{66,67,68})creator.PrepareOccurrence32(slot,w,h,0,key++,false);}
+     // DRAWCHP.BIN (13362) 0x249@0x418 loads divided 0x538C4[0x428B][local1] into slot 69,key -1,with local1 in {0,1,2} (literal movs @0x284/0x2DC/0x2FC by HP ratio);
+     // the same SETCH/SETEN identity row copies make master columns 0..2 of 0x2D3018/0x2B10BC the only sources.
+     var portraitIds=new List<int>();
+     if(startupScripts.TryGetValue(13362,out var drawChp)){var dp=drawChp.Script.Instructions;Sys4Instruction D(int o)=>dp.Single(i=>i.ByteOffset==o);
+      Check(Convert.ToHexString(SHA256.HashData(vfs.ResolveNumeric(13362).ReadAllBytes()))=="BFFFA1786768C86990D63225EE91BA2487814373FBDD544CADC2840D97654793"&&D(0x418).Opcode==0x249&&D(0x418).Argument(1).RawValue==69
+        &&D(0x3D0).Opcode==0x12c&&D(0x3D0).Argument(1).RawValue==0x538C4&&D(0x3D0).Argument(3).RawValue==15&&D(0x3D0).Argument(4).Type==9&&D(0x3D0).Argument(4).RawValue==1
+        &&new[]{(0x284,2u),(0x2DC,1u),(0x2FC,0u)}.All(c=>D(c.Item1).Opcode==0x55&&D(c.Item1).Argument(0).Type==9&&D(c.Item1).Argument(0).RawValue==1&&D(c.Item1).Argument(1).Type==0&&D(c.Item1).Argument(1).RawValue==c.Item2)
+        &&dp.Count(i=>i.Opcode==0x55&&i.Argument(0).Type==9&&i.Argument(0).RawValue==1)==3,
+       "effective DRAWCHP (ENG_Patched identity) loads divided portrait 0x538C4[unit][0..2] into slot 69");
+      portraitIds=writes.Where(w=>w.i.Argument(0).RawValue is var g&&(g>=0x2B10BC&&g<0x2B570C&&(g-0x2B10BC)%17<=2||g>=0x2D3018&&g<0x2DB4E8&&(g-0x2D3018)%17<=2)).Select(w=>unchecked((int)w.i.Argument(1).RawValue)).Where(v=>v>0).Distinct().OrderBy(v=>v).ToList();}
+     var portraitCount=0;foreach(var id in portraitIds){if((id>>24)!=0){appendIds.Add(id);continue;}var prepared=prepareStartupImage!(id,true);portraitCount++;mapPixels+=(long)prepared.Width*prepared.Height;mapImageFacts.Add(new{resource=id,divided=true,prepared.Width,prepared.Height,prepared.SourceSha256});}
+     var spriteCount=0;foreach(var id in spriteIds){if((id>>24)!=0){appendIds.Add(id);continue;}var prepared=prepareStartupKeyedImage!(id,spriteKey);spriteCount++;mapPixels+=(long)prepared.Width*prepared.Height;mapImageFacts.Add(new{resource=id,divided=false,key=spriteKey,prepared.Width,prepared.Height,prepared.SourceSha256});}
+     // Literal kind0 creations (0x1F8 slot/width/height/kind all int literals) in prepared FIELD-side closure scripts get one fresh occurrence per recipe not already pooled
+     // (retired occurrences are physically re-created);kind1/2 targets and computed sizes stay explicit per consumer.
+     var literalCreations=new SortedSet<(int,int,int,int)>();var targetCreations=0;
+     foreach(var r in startupScripts.Values.ToArray())foreach(var c in r.Script.Instructions.Where(i=>i.Opcode==0x1f8&&i.ArgumentCount==4&&i.Arguments.All(x=>x.Type==0)&&i.Argument(3).RawValue<=2)){
+      var rc=(unchecked((int)c.Argument(0).RawValue),unchecked((int)c.Argument(1).RawValue),unchecked((int)c.Argument(2).RawValue),unchecked((int)c.Argument(3).RawValue));
+      if(rc.Item1<0||rc.Item1>=1000||rc.Item2<=0||rc.Item3<=0||creator.HasOccurrenceRecipe(rc.Item1,rc.Item2,rc.Item3,rc.Item4)||!literalCreations.Add(rc))continue;
+      var ck=key++;creator.PrepareOccurrence32(rc.Item1,rc.Item2,rc.Item3,rc.Item4,ck,rc.Item4!=0&&openingProfile!.Value.OpaqueCapability464);
+      // Kind1/2 render targets follow the SC0000 helper recipe:selected native target plus the sprite's selected-destination setup.
+      if(rc.Item4!=0){var ct=raster.PreparedTarget(ck);raster.SelectNativeTarget(ck,ct);sprite.PrepareSelectedDestinationForSetup(ck,ct);targetCreations++;}}
+     if(targetCreations>0)openingTargets!.SelectCurrent(-1);
+     mapImageSummary=new{portraits=portraitCount,sprites=spriteCount,literalCreations=literalCreations.Count,targetCreations,minimapSizes=minimapRecipes.Count,count=mapImageFacts.Count,pixels=mapPixels,appendUnprepared=appendIds.ToArray()};mapImageMs=mapWatch.Elapsed.TotalMilliseconds;
+    }
    }
    var font=Sys4IndexReader.ReadStartupValue(settings,"Font")!;Check(font!=null&&font.AsSpan().SequenceEqual(Sys4TextEncoding.ShiftJis.GetBytes("ＭＳ 明朝")),"effective compiled Font override; no copied preferences");
    Check(Sys4IndexReader.ReadStartupInteger(settings,"UseProportionalFont")==1&&Sys4IndexReader.ReadStartupInteger(settings,"EnableAntiFont")==1,"effective native font numeric overrides");
@@ -417,6 +525,24 @@ internal sealed class NativeJoinedRawBinding
      }
     }
    }
+   // FIELD-side font closure:from the reached sized nodes,every authored state op of the prepared script closure (0x75 literal sizes,0x2BD weights 0/700,
+   // 0x1A5 catalog-present configured faces,plain kind0 colour/0x78 rebuilds) is prepared canonically (byte-identical results reuse the existing node) to a fixpoint.
+   var fontClosureWatch=Stopwatch.StartNew();
+   if(gsSizedNodes.Count>0){
+    var ins=closureScripts.Values.SelectMany(r=>r.Script.Instructions).ToArray();
+    var sizes=ins.Where(i=>i.Opcode==0x75&&i.ArgumentCount==1&&i.Argument(0).Type==0).Select(i=>unchecked((int)i.Argument(0).RawValue)).Distinct().OrderBy(x=>x).ToArray();
+    var weights=ins.Where(i=>i.Opcode==0x2bd&&i.ArgumentCount==1&&i.Argument(0).Type==0).Select(i=>i.Argument(0).RawValue!=0?700:0).Distinct().OrderBy(x=>x).ToArray();
+    var aspects=ins.Where(i=>i.Opcode==0x2db&&i.ArgumentCount==1).Select(i=>{Check(i.Argument(0).Type==0,"literal 0x2DB aspect");return unchecked((int)i.Argument(0).RawValue);}).Distinct().OrderBy(x=>x).ToArray();
+    //SELFONT.BIN@0x2E68 (config font chooser) selects an enumerated local face string:not cold-preparable,fails closed if reached.
+    Check(closureScripts.Values.Where(r=>r.LogicalId!="SELFONT.BIN").SelectMany(r=>r.Script.Instructions).Where(i=>i.Opcode==0x1a5).All(i=>i.Argument(0).Type==5&&i.Argument(0).RawValue is 0x279 or 0x27A),"prepared closure 0x1A5 operands are only the configured faces 0x279/0x27A:"+string.Join(",",closureScripts.Values.SelectMany(r=>r.Script.Instructions.Where(i=>i.Opcode==0x1a5&&!(i.Argument(0).Type==5&&i.Argument(0).RawValue is 0x279 or 0x27A)).Select(i=>r.LogicalId+"@"+i.ByteOffset.ToString("X")+":"+i.Argument(0).Type+"/"+i.Argument(0).RawValue.ToString("X")))));
+    var faces=authoredFontFaces.Distinct().Where(f=>{var b=Sys4TextEncoding.ShiftJis.GetBytes(f);return catalog.FindAnsi(b,b.Length)>=0;}).OrderBy(f=>f,StringComparer.Ordinal).ToArray();
+    var pending=new Queue<int>(gsSizedNodes);var visited=new HashSet<int>();
+    while(pending.Count>0){var n=pending.Dequeue();if(!visited.Add(n))continue;Check(visited.Count<=4096,"bounded FIELD font closure");var at=graph.Node(n);
+     void Go(int k,int z,int w,string f){var next=graph.PrepareCanonicalTransition(n,k,z,w,at.Aspect,f);if(!visited.Contains(next))pending.Enqueue(next);}
+     void GoAspect(int q){var next=graph.PrepareCanonicalTransition(n,0,at.Size,at.Weight,q,at.Face);if(!visited.Contains(next))pending.Enqueue(next);}
+     Go(0,at.Size,at.Weight,at.Face);foreach(var z in sizes)Go(1,z,at.Weight,at.Face);foreach(var w in weights)Go(0,at.Size,w,at.Face);foreach(var q in aspects)GoAspect(q);foreach(var f in faces)Go(2,at.Size,at.Weight,f);}
+    fontClosure=new{nodes=visited.Count,graphNodes=graph.Count,merges=graph.CanonicalMergeCount,sizes,weights,aspects,faces=faces.Length};}
+   fontClosureMs=fontClosureWatch.Elapsed.TotalMilliseconds;
    graph.Seal();startupGraph=graph;
    vm.TextState.SetFontFace(initial.Face);vm.TextState.SetFontSize(24);vm.TextState.SetFontWeightEnabled(0);vm.TextState.SetNativeField313D0(0);vm.TextState.SetNativeField55C(1);
    //58C10 scalars:564 line spacing and 355D8 secondary size (with50C/510 and paired18E90/18E94).
@@ -424,6 +550,78 @@ internal sealed class NativeJoinedRawBinding
    vm.TextState.SetNativeField564(bootstrap.Scalar(0));vm.TextState.SetSecondaryFontSize(bootstrap.Scalar(2));
    var gm=Enumerable.Range(0,20).Select(b=>layout.ReadByte(336+b)).ToArray();var shared=new Sys4PreparedNativeDirectTextState(vm,sources,Array.Empty<Sys4PreparedNativeDirectGlyph>(),gm,0,0,Sys4PreparedNativeFont.SelectFormat(1,0));
    startupFont=new Sys4PreparedNativeFontSession(vm,sources,shared,graph);startupFont.PrepareSecondaryRecord(bootstrap.CopyRecord(1));vm.PrepareNativeFontCommands(startupFont);
+   // FIELD unit-panel direct text (0x204/0x205,DRAWCHP 13362):the string vocabulary is every literal 0x192 set-string into the authored panel tables
+   // 0x2E9F/0x4228/0x5998 (extents to the next string-bank base 0x3287/0x49F8/0x5D80) plus DRAWCHP's literal 0x204 operands (opaque text:hashes/counts only).
+   // Profiles:every prepared font node at a DRAWCHP 0x75 size,effect 1 (DRAWCHP 0x78(1));format-5 glyph packets per raw/catalog/reference signature and character.
+   if(gsSizedNodes.Count>0&&closureScripts.TryGetValue(13362,out var panelScript)){
+    var textWatch=Stopwatch.StartNew();bool InTable(uint g)=>g>=0x2E9F&&g<0x3287||g>=0x4228&&g<0x49F8||g>=0x5998&&g<0x5D80;
+    var panelStrings=new SortedSet<string>(StringComparer.Ordinal);
+    foreach(var r in closureScripts.Values)foreach(var i in r.Script.Instructions.Where(i=>i.Opcode==0x192&&i.ArgumentCount==2&&i.Argument(0).Type==5&&InTable(i.Argument(0).RawValue)&&i.Argument(1).Type==2))
+     if(r.Script.TryGetDataString(i.Argument(1).RawValue,out var t))panelStrings.Add(t);
+    foreach(var i in panelScript.Script.Instructions.Where(i=>i.Opcode==0x204&&i.ArgumentCount==4&&i.Argument(3).Type==2))if(panelScript.Script.TryGetDataString(i.Argument(3).RawValue,out var t))panelStrings.Add(t);
+    var panelSizes=panelScript.Script.Instructions.Where(i=>i.Opcode==0x75&&i.Argument(0).Type==0).Select(i=>unchecked((int)i.Argument(0).RawValue)).ToHashSet();
+    var panelEffects=panelScript.Script.Instructions.Where(i=>i.Opcode==0x78&&i.Argument(0).Type==0).Select(i=>unchecked((int)i.Argument(0).RawValue)).Distinct().ToArray();
+    Check(panelEffects.SequenceEqual(new[]{1}),"DRAWCHP authors effect 0x78(1) for its panel text");
+    // Every other 0x204 consumer in the cold closure (e.g. AIM.BIN 17524,the FIELD objective panel):each drawn string operand is resolved by its reaching
+    // authored assignments (0x192 assign:native string-assign contract):a literal;a global's literal assignments;a pointer bound by 0x61/0x12C to a type-5 bank
+    // (literal assignments in [base,next indexed type-5 base));a local string's assignments in the same script. Union over-approximates;unresolved sources
+    // stay recorded and fail closed at draw time. Sizes/effects:each consumer's literal 0x75/0x78.
+    var directConsumers=new List<object>();
+    {var allIns=closureScripts.Values.SelectMany(r=>r.Script.Instructions.Select(i=>(r.Script,i))).ToArray();
+     var bankBases=allIns.Where(t=>(t.i.Opcode==0x61&&t.i.ArgumentCount==3||t.i.Opcode==0x12c&&t.i.ArgumentCount==5)&&t.i.Argument(1).Type==5).Select(t=>t.i.Argument(1).RawValue).Distinct().OrderBy(x=>x).ToArray();
+     var globalAssign=allIns.Where(t=>t.i.Opcode==0x192&&t.i.ArgumentCount==2&&t.i.Argument(0).Type==5).ToLookup(t=>t.i.Argument(0).RawValue);
+     // Assignments through a string pointer bound (0x61/0x12C,within four instructions) to a type-5 bank write anywhere in [base,next indexed base).
+     var pointerAssign=new List<(uint lo,uint hi,Sys4Script owner,int at)>();
+     foreach(var r in closureScripts.Values){var li=r.Script.Instructions;for(var k=0;k<li.Count;k++){var i=li[k];if(i.Opcode!=0x192||i.ArgumentCount!=2||i.Argument(0).Type is not (8 or 14))continue;
+      for(var m=k-1;m>=Math.Max(0,k-4);m--){var q=li[m];if((q.Opcode==0x61&&q.ArgumentCount==3||q.Opcode==0x12c&&q.ArgumentCount==5)&&q.Argument(0).Type==i.Argument(0).Type&&q.Argument(0).RawValue==i.Argument(0).RawValue){
+        if(q.Argument(1).Type==5){var b=q.Argument(1).RawValue;pointerAssign.Add((b,bankBases.Where(x=>x>b).DefaultIfEmpty(b+0x10000).First(),r.Script,k));}break;}}}}
+     foreach(var consumer in closureScripts.Values.Where(r=>r.NumericId!=13362&&r.Script.Instructions.Any(i=>i.Opcode==0x204)).OrderBy(r=>r.NumericId)){
+      var ci=consumer.Script.Instructions;int unresolved=0;var banks=new SortedSet<uint>();var stringsBefore=panelStrings.Count;var visiting=new HashSet<(uint,uint)>();
+      void Literal(Sys4Script owner,uint word){if(owner.TryGetDataString(word,out var t))panelStrings.Add(t);else unresolved++;}
+      void Bank(uint b){if(!banks.Add(b))return;var end=bankBases.Where(x=>x>b).DefaultIfEmpty(b+0x10000).First();directBanks.Add(new[]{b,end});
+       foreach(var t in allIns.Where(t=>t.i.Opcode==0x192&&t.i.ArgumentCount==2&&t.i.Argument(0).Type==5&&t.i.Argument(0).RawValue>=b&&t.i.Argument(0).RawValue<end)){if(t.i.Argument(1).Type==2)Literal(t.Script,t.i.Argument(1).RawValue);else unresolved++;}}
+      void Source(Sys4Script owner,IReadOnlyList<Sys4Instruction> list,int at,uint type,uint value){
+       if(!visiting.Add((type,value))&&type is 5 or 11)return;
+       switch(type){
+        case 2:Literal(owner,value);break;
+        case 5:{directGlobals.Add(value);var any=false;foreach(var t in globalAssign[value]){any=true;Source(t.Script,t.Script.Instructions,-1,t.i.Argument(1).Type,t.i.Argument(1).RawValue);}
+         foreach(var pa in pointerAssign.Where(pa=>value>=pa.lo&&value<pa.hi)){any=true;var src=pa.owner.Instructions[pa.at].Argument(1);Source(pa.owner,pa.owner.Instructions,pa.at,src.Type,src.RawValue);}
+         if(!any)unresolved++;break;}
+        case 8: case 14:{var bound=false;if(at>0)for(var m=at-1;m>=Math.Max(0,at-4);m--){var q=list[m];if((q.Opcode==0x61&&q.ArgumentCount==3||q.Opcode==0x12c&&q.ArgumentCount==5)&&q.Argument(0).Type==type&&q.Argument(0).RawValue==value){if(q.Argument(1).Type==5){Bank(q.Argument(1).RawValue);bound=true;}break;}}
+         if(!bound)unresolved++;break;}
+        case 11:{var defs=0;for(var m=0;m<list.Count;m++){var q=list[m];if(q.Opcode==0x192&&q.ArgumentCount==2&&q.Argument(0).Type==11&&q.Argument(0).RawValue==value){defs++;Source(owner,list,m,q.Argument(1).Type,q.Argument(1).RawValue);}}if(defs==0)unresolved++;break;}
+        default:unresolved++;break;}}
+      for(var k=0;k<ci.Count;k++){var i=ci[k];if(i.Opcode!=0x204||i.ArgumentCount!=4)continue;visiting.Clear();Source(consumer.Script,ci,k,i.Argument(3).Type,i.Argument(3).RawValue);}
+      var sizes=ci.Where(i=>i.Opcode==0x75&&i.Argument(0).Type==0).Select(i=>unchecked((int)i.Argument(0).RawValue)).ToArray();var effects=ci.Where(i=>i.Opcode==0x78&&i.Argument(0).Type==0).Select(i=>unchecked((int)i.Argument(0).RawValue)).Distinct().ToArray();
+      foreach(var z in sizes)panelSizes.Add(z);panelEffects=panelEffects.Union(effects).OrderBy(x=>x).ToArray();
+      directConsumers.Add(new{consumer.NumericId,consumer.LogicalId,draws=ci.Count(i=>i.Opcode==0x204),numeric=ci.Count(i=>i.Opcode==0x205),addedStrings=panelStrings.Count-stringsBefore,unresolved,banks=banks.ToArray(),sizes=sizes.Distinct().OrderBy(x=>x).ToArray(),effects});}}
+    var chars=new SortedSet<uint>();
+    void Chars(string t,ISet<uint> into){var bytes=Sys4TextEncoding.ShiftJis.GetBytes(t);for(var at=0;at<bytes.Length&&bytes[at]!=0;){uint c=bytes[at++];if(c>=0x80&&!(c>=0xa0&&c<=0xdf)){Check(at<bytes.Length,"complete double-byte panel string");c=(c<<8)|bytes[at++];}if(!(c<=0x20||c==0x7f||c==0x8140))into.Add(c);}}
+    foreach(var t in panelStrings)Chars(t,chars);
+    // 0x205 numeric output alphabet (Sys4NativeNumericText 407260/4181F0):half-width '0'..'9','-','+','#' or their full-width 0x824F..0x8258,0x817C,0x817B,0x8194.
+    foreach(var c in "0123456789-+#")chars.Add(c);for(uint d=0x824F;d<=0x8258;d++)chars.Add(d);chars.Add(0x817C);chars.Add(0x817B);chars.Add(0x8194);
+    var metricsBySig=new Dictionary<string,Sys4PreparedNativeFont>();var packetSigs=new HashSet<string>();var profiles=0;var packets=0;
+    string Sig(Sys4PreparedNativeFontNode f)=>Convert.ToHexString(f.Layout.CopyRecord(0))+":"+f.Size+":"+f.Aspect+":"+f.CatalogIndex+":"+f.CatalogPitch+":"+f.Layout.ReadIntReferenceBox();
+    var textNodes=Enumerable.Range(0,startupGraph!.Count).Where(n=>panelSizes.Contains(startupGraph.Node(n).Size)).ToArray();
+    var sigNodes=new List<int>();var profileList=new List<Sys4PreparedNativeDirectText>();
+    foreach(var n in textNodes){var f=startupGraph.Node(n);var sig=Sig(f);if(!packetSigs.Add(sig))continue;sigNodes.Add(n);var raw=f.Layout.CopyRecord(0);var pgm=Enumerable.Range(0,20).Select(b=>f.Layout.ReadByte(336+b)).ToArray();
+     foreach(var c in chars){startupFont.Shared.AddPreparedPacket(Sys4PreparedNativeDirectGlyph.Prepare(raw,f.Size,f.Aspect,f.Weight,f.CatalogIndex,f.CatalogPitch,unchecked((uint)f.Layout.ReadIntReferenceBox()),0,c,startupFont.Shared.Format,pgm));packets++;}}
+    foreach(var n in textNodes){var f=startupGraph.Node(n);var raw=f.Layout.CopyRecord(0);var rawKey=Convert.ToHexString(raw);
+     if(!metricsBySig.TryGetValue(rawKey,out var metrics)){metrics=Sys4PreparedNativeFont.Prepare(raw,new uint[]{0x20,0x8140},new[]{0});metricsBySig.Add(rawKey,metrics);}
+     var family=f.History.FindPrimary(Sys4TextEncoding.ShiftJis.GetBytes(f.Face));
+     foreach(var effect in panelEffects){var profile=new Sys4PreparedNativeDirectText(vm,sources,writer,startupFont.Shared,metrics,f.Size,f.Aspect,family,1,f.Layout.ReferenceAdvance,f.Layout.ReferenceAscent,startupFont,n,effect);
+      foreach(var t in panelStrings)profile.PrepareString(t);startupFont.PrepareTextProfile(n,effect,profile);profileList.Add(profile);profiles++;}}
+    startupFont.SealTextProfiles();vm.PrepareNativeTextCommands(startupFont);
+    // Script-load boundary extension of the sealed direct-text vocabulary (append-only:packets for new characters per signature,then each registered
+    // profile prepares the new strings;existing packet ids/strings unchanged). Returns {new strings,new characters,new packets}.
+    prepareDirectStrings=texts=>{var fresh=texts.Where(t=>!panelStrings.Contains(t)).Distinct(StringComparer.Ordinal).ToArray();var wanted=new SortedSet<uint>();
+     foreach(var t in fresh)Chars(t,wanted);wanted.ExceptWith(chars);var added=0;
+     foreach(var n in sigNodes){var f=startupGraph.Node(n);var raw=f.Layout.CopyRecord(0);var pgm=Enumerable.Range(0,20).Select(b=>f.Layout.ReadByte(336+b)).ToArray();
+      foreach(var c in wanted){startupFont.Shared.AddPreparedPacket(Sys4PreparedNativeDirectGlyph.Prepare(raw,f.Size,f.Aspect,f.Weight,f.CatalogIndex,f.CatalogPitch,unchecked((uint)f.Layout.ReadIntReferenceBox()),0,c,startupFont.Shared.Format,pgm));added++;}}
+     chars.UnionWith(wanted);foreach(var t in fresh){panelStrings.Add(t);foreach(var profile in profileList)profile.PrepareString(t);}
+     return new[]{fresh.Length,wanted.Count,added};};
+    panelText=new{directConsumers,effects=panelEffects,strings=panelStrings.Count,stringsSha256=Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(string.Join((char)10,panelStrings)))),characters=chars.Count,signatures=packetSigs.Count,packets,profiles,metrics=metricsBySig.Count,sizes=panelSizes.OrderBy(x=>x).ToArray()};
+    panelTextMs=textWatch.Elapsed.TotalMilliseconds;}
   }
   if(resetBlocks){owner.InitializeFreshBlockOwnership();registry.EnsureForCommand(0);registry.EnsureForCommand(1);vm.TextState.SetNativeField7207C(1);}
   if(startupFont!=null&&gsSizedNodes.Count>0){
@@ -451,7 +649,76 @@ internal sealed class NativeJoinedRawBinding
     var helper85=sc.Instructions.Where(i=>i.ByteOffset>=0x85300&&i.ByteOffset<0x855C0).Select(i=>new{i.ByteOffset,i.Opcode,args=i.Arguments.Select(x=>new long[]{(long)x.Type,unchecked((int)x.RawValue)}).ToArray()}).ToArray();
     var tableWriters=new List<object>();foreach(var (nm,bytes) in new[]{("SYSTEM4",vfs.ReadAllBytes("SYSTEM4.BIN")),("INIT",vfs.ResolveNumeric(17732).ReadAllBytes()),("TITLE",vfs.ResolveNumeric(17733).ReadAllBytes()),("GAMESTART",vfs.ResolveNumeric(17738).ReadAllBytes()),("SC0000",vfs.ResolveNumeric(109).ReadAllBytes())}){
      foreach(var i in Sys4ScriptParser.Parse(bytes).Instructions)if(i.Arguments.Any(x=>x.Type==3&&x.RawValue>=12424&&x.RawValue<12724))tableWriters.Add(new{nm,i.ByteOffset,i.Opcode,args=i.Arguments.Select(x=>new long[]{(long)x.Type,unchecked((int)x.RawValue)}).ToArray()});}
-    scenarioTextSummary=new{tableWriters,helper85,sc1F8,shows=scShows,refused=scRefused,reasons=scReasons,packets=advText.PreparedPacketCount,ruby=scRuby,rubyRefused,rubyReasons,rubyExtents=advText.PreparedRubyExtents};scenarioTextMs=scWatch.Elapsed.TotalMilliseconds;}
+    var name17735=vfs.ResolveNumeric(17693).LogicalId;var sys1C08=Sys4ScriptParser.Parse(vfs.ResolveNumeric(17735).ReadAllBytes()).Instructions.Where(i=>i.ByteOffset>=0xA00&&i.ByteOffset<=0xBE8).Select(i=>new{i.ByteOffset,i.Opcode,args=i.Arguments.Select(x=>new long[]{(long)x.Type,unchecked((int)x.RawValue)}).ToArray()}).ToArray();
+    scenarioTextSummary=new{name17735,sys1C08,tableWriters,helper85,sc1F8,shows=scShows,refused=scRefused,reasons=scReasons,packets=advText.PreparedPacketCount,ruby=scRuby,rubyRefused,rubyReasons,rubyExtents=advText.PreparedRubyExtents};scenarioTextMs=scWatch.Elapsed.TotalMilliseconds;}
+   // Scenario-load boundary (SYSTEM4 0x13E0 call-script global4F6;loader 0040E6B0 parses synchronously at the call):the scheduled scenario must be a literal
+   // SCINIT event-table entry (0x1372DD..0x3D4180) and not a registered scene (opaque catalog;registered scenes are never parsed for text,prepared or shown).
+   // Same per-scenario vocabulary as SC0000:parse plus its literal/authored-call-table closure (parse-only),0x6E/0x196 glyph packets at the reached ADV nodes,
+   // and the authored picture routine images (0x1F9 global FD41B,slot FD437,key local0=-1) from literal FD41B writes. Opaque:ids/counts/hashes only.
+   {var scinitScript=Sys4ScriptParser.Parse(vfs.ReadAllBytes("SCINIT.BIN"));
+    var eventScenarios=scinitScript.Instructions.Where(i=>i.Opcode==0x55&&i.ArgumentCount==2&&i.Argument(0).Type==3&&i.Argument(0).RawValue>=0x1372DD&&i.Argument(0).RawValue<0x3D4180&&i.Argument(1).Type==0).Select(i=>unchecked((int)i.Argument(1).RawValue)).ToHashSet();
+    var advForScenario=advText;var scenarioNodes=gsSizedNodes.ToArray();
+    prepareScenario=id=>{
+     if(!eventScenarios.Contains(id))return null;
+     if(ReplaySceneCatalog.Read(vm,_=>true).SelectableEntries.Any(e=>e.SceneId==id))return null; //registered scene:guarded,never prepared
+     if(advAtLoadObj==null){advAtLoadObj=advSnapshotFn?.Invoke();onScenarioLoad?.Invoke();}
+     var watch=Stopwatch.StartNew();var added=new List<int>();
+     bool IsScript(int r){try{return vfs.ResolveNumeric(r).LogicalId.EndsWith(".BIN",StringComparison.OrdinalIgnoreCase);}catch(Exception e)when(e is IOException or InvalidDataException or KeyNotFoundException or ArgumentException){return false;}}
+     var pending=new Queue<int>();pending.Enqueue(id);
+     while(pending.Count!=0){var r=pending.Dequeue();if(closureScripts.ContainsKey(r)||unparsableScripts.Contains(r)||!IsScript(r))continue;
+      var entry=vfs.ResolveNumeric(r);Sys4Script parsed;try{parsed=Sys4ScriptParser.Parse(entry.ReadAllBytes());}catch(Sys4FormatException){unparsableScripts.Add(r);continue;}
+      closureScripts.Add(r,new Sys4ResolvedScript(r,entry.LogicalId,parsed));added.Add(r);
+      foreach(var c in parsed.Instructions.Where(i=>i.Opcode==3&&i.ArgumentCount==1&&i.Argument(0).Type==0))pending.Enqueue(unchecked((int)c.Argument(0).RawValue));
+      // authored call tables (0x61/0x12C base feeding an opcode-3 call within three instructions):literal .BIN writes into [base,base+4096) across the closure.
+      var ins=parsed.Instructions;for(var k=0;k<ins.Count;k++){var i=ins[k];if(!(i.Opcode==0x61&&i.ArgumentCount==3||i.Opcode==0x12c&&i.ArgumentCount==5)||i.Argument(0).Type!=12||i.Argument(1).Type!=3)continue;
+       for(var m=k+1;m<Math.Min(ins.Count,k+4);m++){var c=ins[m];if(c.Opcode==3&&c.ArgumentCount==1&&c.Argument(0).Type==12&&c.Argument(0).RawValue==i.Argument(0).RawValue){var b=i.Argument(1).RawValue;
+         foreach(var w in closureScripts.Values.ToArray().SelectMany(x=>x.Script.Instructions).Where(x=>x.Opcode==0x55&&x.ArgumentCount==2&&x.Argument(0).Type==3&&x.Argument(0).RawValue>=b&&x.Argument(0).RawValue<b+4096&&x.Argument(1).Type==0&&x.Argument(1).RawValue is >0 and <0x10000))pending.Enqueue(unchecked((int)w.Argument(1).RawValue));break;}}}}
+     var sc=closureScripts[id].Script;int shows=0,refused=0,ruby=0,rubyRefused=0;var bankFacts=new List<object>();var reasons=new SortedDictionary<string,int>();
+     // Text nodes:the reached ADV nodes,the live node at the load boundary,and every node the sealed canonical graph reaches from them under the
+     // scenario's own literal 0x75 sizes,0x2BD weights and (if it authors 0x1A5) the prepared faces;other nodes stay fail-closed at draw time.
+     var fontGraph=startupFont!.Graph;var boundaryNode=startupFont.CurrentNode;
+     var scSizes=sc.Instructions.Where(i=>i.Opcode==0x75&&i.ArgumentCount==1&&i.Argument(0).Type==0).Select(i=>unchecked((int)i.Argument(0).RawValue)).Distinct().ToArray();
+     var scWeights=sc.Instructions.Where(i=>i.Opcode==0x2bd&&i.ArgumentCount==1&&i.Argument(0).Type==0).Select(i=>i.Argument(0).RawValue!=0?700:0).Distinct().ToArray();
+     var scFaces=sc.Instructions.Any(i=>i.Opcode==0x1a5)?scenarioNodes.Append(boundaryNode).Select(n=>fontGraph.Node(n).Face).Distinct().ToArray():Array.Empty<string>();
+     var textNodes=new SortedSet<int>(scenarioNodes){boundaryNode};{var q=new Queue<int>(textNodes);
+      while(q.Count>0){var n=q.Dequeue();var at=fontGraph.Node(n);Check(textNodes.Count<=4096,"bounded scenario text node closure");
+       void Next(int kind,int z,int w,string f){if(fontGraph.TryNext(new Sys4NativeFontTransitionKey(n,kind,z,w,at.Aspect,f),out var nx)&&textNodes.Add(nx))q.Enqueue(nx);}
+       Next(0,at.Size,at.Weight,at.Face);foreach(var z in scSizes)Next(1,z,at.Weight,at.Face);foreach(var w in scWeights)Next(0,at.Size,w,at.Face);foreach(var f in scFaces)Next(2,at.Size,at.Weight,f);}}
+     advForScenario.ReopenAtLoadBoundary();try{
+     foreach(var show in sc.Instructions.Where(i=>i.Opcode==0x6e&&i.ArgumentCount==2&&i.Argument(1).Type==2)){
+      if(!sc.TryGetDataString(show.Argument(1).RawValue,out var literal))continue;shows++;
+      foreach(var n in textNodes){try{advForScenario.PrepareText(n,literal);}catch(NotSupportedException e){refused++;reasons[e.Message]=reasons.GetValueOrDefault(e.Message)+1;}}}
+     foreach(var rb in sc.Instructions.Where(i=>i.Opcode==0x196&&i.ArgumentCount==3&&i.Argument(1).Type==2&&i.Argument(2).Type==2)){
+      if(!sc.TryGetDataString(rb.Argument(1).RawValue,out var rubyBase)||!sc.TryGetDataString(rb.Argument(2).RawValue,out var reading))continue;ruby++;
+      foreach(var n in textNodes){try{advForScenario.PrepareText(n,rubyBase);}catch(NotSupportedException e){rubyRefused++;reasons["base:"+e.Message]=reasons.GetValueOrDefault("base:"+e.Message)+1;}}
+      try{advForScenario.PrepareRuby(reading);}catch(NotSupportedException e){rubyRefused++;reasons["reading:"+e.Message]=reasons.GetValueOrDefault("reading:"+e.Message)+1;}}
+      // 0x6E drawing through a local/global string pointer bound by a 0x61/0x12C index into a type-5 global string bank (e.g. SC2000 0x12C 0x322+[306D]*5+[306F]):
+      // every literal 0x192 write into that bank (extent to the next indexed type-5 base in the prepared closure) is prepared;non-literal writers stay recorded and fail closed.
+      var allIns=closureScripts.Values.SelectMany(x=>x.Script.Instructions.Select(i=>(x.Script,i))).ToArray();
+      var stringBases=allIns.Where(t=>(t.i.Opcode==0x61&&t.i.ArgumentCount==3||t.i.Opcode==0x12c&&t.i.ArgumentCount==5)&&t.i.Argument(1).Type==5).Select(t=>t.i.Argument(1).RawValue).Distinct().OrderBy(x=>x).ToArray();
+      var drawnBanks=new SortedSet<uint>();var scIns=sc.Instructions;
+      for(var k=0;k<scIns.Count;k++){var i=scIns[k];if(i.Opcode!=0x6e||i.ArgumentCount!=2||i.Argument(1).Type is not (8 or 14))continue;
+       for(var m=k-1;m>=Math.Max(0,k-4);m--){var p=scIns[m];if((p.Opcode==0x61&&p.ArgumentCount==3||p.Opcode==0x12c&&p.ArgumentCount==5)&&p.Argument(0).Type==i.Argument(1).Type&&p.Argument(0).RawValue==i.Argument(1).RawValue){if(p.Argument(1).Type==5)drawnBanks.Add(p.Argument(1).RawValue);break;}}}
+      foreach(var bank in drawnBanks){var end=stringBases.Where(b=>b>bank).DefaultIfEmpty(bank+0x10000).First();
+       var writes=allIns.Where(t=>t.i.Opcode==0x192&&t.i.ArgumentCount==2&&t.i.Argument(0).Type==5&&t.i.Argument(0).RawValue>=bank&&t.i.Argument(0).RawValue<end).ToArray();
+       int literal=0,nonLiteral=0,bankRefused=0;var strings=new SortedSet<string>(StringComparer.Ordinal);
+       foreach(var (owner,w) in writes){if(w.Argument(1).Type!=2||!owner.TryGetDataString(w.Argument(1).RawValue,out var text)){nonLiteral++;continue;}literal++;strings.Add(text);}
+       foreach(var text in strings)foreach(var n in textNodes){try{advForScenario.PrepareText(n,text);}catch(NotSupportedException e){bankRefused++;reasons["bank:"+e.Message]=reasons.GetValueOrDefault("bank:"+e.Message)+1;}}
+       bankFacts.Add(new{bank,end,literal,nonLiteral,distinct=strings.Count,stringsSha256=Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(string.Join((char)10,strings)))),refused=bankRefused});}
+     }finally{advForScenario.Seal();}
+     // Direct-text globals/banks drawn by cold consumers (e.g. AIM objective strings 0x27B..0x280) assigned by the loaded scenario's literal 0x192.
+     var directTexts=new List<string>();int directNonLiteral=0;
+     foreach(var i in sc.Instructions.Where(i=>i.Opcode==0x192&&i.ArgumentCount==2&&i.Argument(0).Type==5&&(directGlobals.Contains(i.Argument(0).RawValue)||directBanks.Any(b=>i.Argument(0).RawValue>=b[0]&&i.Argument(0).RawValue<b[1])))){
+      if(i.Argument(1).Type==2&&sc.TryGetDataString(i.Argument(1).RawValue,out var t))directTexts.Add(t);else directNonLiteral++;}
+     var directAdded=prepareDirectStrings?.Invoke(directTexts)??Array.Empty<int>();
+     var pictureSites=sc.Instructions.Where(i=>i.Opcode==0x1f9&&i.ArgumentCount>=2&&i.Argument(0).Type==3&&i.Argument(0).RawValue==0xFD41B).ToArray();
+     foreach(var site in pictureSites){var k=sc.Instructions.Last(i=>i.ByteOffset<site.ByteOffset);
+      Check(site.Argument(1).Type==3&&site.Argument(1).RawValue==0xFD437&&k.Opcode==0x51&&k.Arguments.Select(a=>a.RawValue).SequenceEqual(new uint[]{0,0,1}),"scenario "+id+" picture routine authors image global FD41B,slot FD437,key local0=-1 @"+site.ByteOffset.ToString("X"));}
+     var imageIds=pictureSites.Length==0?Array.Empty<int>():sc.Instructions.Where(i=>i.Opcode==0x55&&i.ArgumentCount==2&&i.Argument(0).Type==3&&i.Argument(0).RawValue==0xFD41B&&i.Argument(1).Type==0).Select(i=>unchecked((int)i.Argument(1).RawValue)).Distinct().OrderBy(x=>x).ToArray();
+     long pixels=0;var images=new List<object>();var reused=0;foreach(var img in imageIds){if(startupLoader!.HasVariant(img,0u,false)){reused++;continue;}var p=prepareStartupImage!(img,false);pixels+=(long)p.Width*p.Height;images.Add(new{resource=img,p.Width,p.Height,p.SourceSha256});}
+     scenarioLoads.Add(new{id,name=closureScripts[id].LogicalId,sha256=Convert.ToHexString(SHA256.HashData(vfs.ResolveNumeric(id).ReadAllBytes())),added=added.Select(a=>closureScripts[a].LogicalId).ToArray(),unparsable=unparsableScripts.ToArray(),
+      boundaryNode,textNodes=textNodes.ToArray(),directAssignments=directTexts.Count,directNonLiteral,directAdded,shows,refused,ruby,rubyRefused,banks=bankFacts,reasons,packets=advForScenario.PreparedPacketCount,pictureSites=pictureSites.Select(x=>x.ByteOffset).ToArray(),images=images.Count,reusedImages=reused,pixels,imageFacts=images});scenarioLoadMs.Add(watch.Elapsed.TotalMilliseconds);
+     return closureScripts[id];};}
    // GAMESTART 0x1A4(global FD49A,FD49A)@0x7A94 reads the edge radius authored by CHECKCONFIG mov FD49A literals (1 with colour545454/effect3, or 0);unwritten globals read 0.
    var checkConfig=Sys4ScriptParser.Parse(vfs.ReadAllBytes("CHECKCONFIG.BIN"));
    var edges=checkConfig.Instructions.Where(i=>i.Opcode==0x55&&i.ArgumentCount==2&&i.Argument(0).Type==3&&i.Argument(0).RawValue==0xFD49A&&i.Argument(1).Type==0).Select(i=>unchecked((int)i.Argument(1).RawValue)).Append(0).Distinct().Order().ToArray();
@@ -798,7 +1065,7 @@ var deviationMax=new int[4];var idleLoop=true;var idleCallbacks=new List<int>();
                 bool GInside(int i)=>gsX-GX(i)>=GR(4*i)-gIns[1]&&gsX-GX(i)<=GR(4*i+1)-gIns[0]&&gsY-GY(i)>=GR(4*i+2)-gIns[3]&&gsY-GY(i)<=GR(4*i+3)-gIns[2];
                 Check(GInside(0)&&!Enumerable.Range(1,gsCount-1).Any(GInside),"GAMESTART point lies only inside authored item0 (Start)");
                 var gsHit=new{insets=gIns,unsetInsets=gsUnsetInsets,rects=Enumerable.Range(0,4*gsCount).Select(GR).ToArray(),xoff=Enumerable.Range(0,gsCount).Select(GX).ToArray(),yoff=Enumerable.Range(0,gsCount).Select(GY).ToArray()};
-                var gsSelection=new List<object>();string? gsError=null;var gsLastDepth=-1;Sys4VmTrace? fadeRequest=null;var gsTrace=new List<int[]>();var gsIns=new List<Sys4Instruction>();object? reset71=null;object? advAt6F=null;bool callbackAt71=false;int[]? hoverAt71=null;object? q223=null;object? q21c=null;var deferredAt=-1;uint deferredFlags=0;var gsTb=new List<uint>();var gsImmediate=new List<bool>();var postUnits=new Dictionary<int,int>();
+                var gsSelection=new List<object>();string? gsError=null;var gsLastDepth=-1;Sys4VmTrace? fadeRequest=null;var gsTrace=new List<int[]>();var gsIns=new List<Sys4Instruction>();object? reset71=null;object? advAt6F=null;bool callbackAt71=false;int[]? hoverAt71=null;object? q223=null;uint? rngAtField=null;int secondaryAtField=-1;int fadeModeAtField=-1;int last4F6=int.MinValue;var writes4F6=new List<(Sys4Instruction Ins,int Value)>();int[]? regionsAtWait=null;object? gsErrorAt=null;object? q21c=null;var deferredAt=-1;uint deferredFlags=0;int[]? prePen=null;var gsTb=new List<uint>();var gsWrap=new List<int>();var gsImmediate=new List<bool>();var postUnits=new Dictionary<int,int>();
                 static int UnitCount(string t){var raw=Sys4TextEncoding.ShiftJis.GetBytes(t);var c=0;for(var q=0;q<raw.Length&&raw[q]!=0;q++){if(raw[q]>=0x80&&!(raw[q]>=0xA0&&raw[q]<=0xDF))q++;c++;}return c;}
                 Action<Sys4VmInstructionEvent> traceGs=e=>{
                  // First instruction after the 0x21C graphics wait released:the queued type0 fallback composite has completed into the re-created slot51.
@@ -810,8 +1077,12 @@ var deviationMax=new int[4];var idleLoop=true;var idleCallbacks=new List<int>();
                  if(gsIns.Count>0&&gsIns[^1].Opcode==0x223&&q223==null){sources.TryReadTextSource(51,out var g51);sources.TryReadCreatedFlag728(51,out var c51);sources.TryReadResourceIdentity(51,out var r51);
                   q223=new{at=gsIns[^1].ByteOffset,commands=queue.OrderedCommands.Select(c=>new[]{c.Key,c.Start4,c.Delay8,c.DurationC,c.Surface10,c.FirstA14,c.FirstB18,c.CountA1C,c.CountB20}).ToArray(),dirty=manager.DirtyB574,slot51=g51==null?null:new[]{g51.Width,g51.Height,g51.NativeKind418},created51=c51,resource51=r51,
                    kind36=sources.TryReadTextSource(36,out var g36)&&g36!=null?g36.NativeKind418:-1};}
-                 if(gsIns.Count>0&&gsIns[^1].Opcode==0x6e&&advText!=null){var lay=owner.Require(vm.TextState.NativeField71F2C);if(lay.RetainedCount>0)postUnits[gsIns.Count-1]=UnitCount(lay.Retained(lay.RetainedCount-1).Text);}
-                 gsTrace.Add(new[]{(int)e.Instruction.ByteOffset,(int)e.Instruction.Opcode});gsIns.Add(e.Instruction);gsTb.Add(e.TbState);
+                 if(gsIns.Count>0&&gsIns[^1].Opcode==0x6e&&advText!=null){var lay=owner.Require(vm.TextState.NativeField71F2C);var wk=advText.WrapCount-gsWrap[^1];
+                  if(lay.RetainedCount>wk)postUnits[gsIns.Count-1]=UnitCount(string.Concat(Enumerable.Range(lay.RetainedCount-1-wk,wk+1).Select(k=>lay.Retained(k).Text)));}
+                 gsTrace.Add(new[]{(int)e.Instruction.ByteOffset,(int)e.Instruction.Opcode});gsIns.Add(e.Instruction);gsTb.Add(e.TbState);gsWrap.Add(advText?.WrapCount??0);
+                 if(vm.TryGetGlobalInteger(0x4F6,out var g4f6)&&g4f6!=last4F6){if(last4F6!=int.MinValue)writes4F6.Add((e.Instruction,g4f6));last4F6=g4f6;}
+                 if(rngAtField==null&&e.Instruction.Opcode==3&&e.Instruction.ByteOffset==0x1C08&&e.Instruction.ArgumentCount==1&&e.Instruction.Argument(0).RawValue==17735){rngAtField=vm.RandomState;secondaryAtField=startupFont!.SecondaryRebuildCount;fadeModeAtField=vm.NativeTargetTransition!.Mode1FBC;}
+                 if(e.Instruction.Opcode==0x6e&&advText!=null){var ps=e.Instruction.Argument(0).Type==0?(int)e.Instruction.Argument(0).RawValue:vm.TextState.NativeField71F2C;var pl=owner.Require(ps==0?owner.CurrentSlot:ps);if(pl.GlyphCount>0){var pp=pl.Glyph(pl.GlyphCount-1);prePen=new[]{pp[1],pp[2]};}}
                  gsImmediate.Add(advText!=null&&(advText.MessageSpeed14E98==0||(vm.NativeHostFlagsA5198&0x08000000u)!=0));if(e.Instruction.Opcode==0x6f&&advAt6F==null&&advText!=null){var l1=owner.Require(1);advAt6F=new{glyphs=Enumerable.Range(0,l1.GlyphCount).Select(k=>l1.Glyph(k).ToArray()).ToArray(),retained=Enumerable.Range(0,l1.RetainedCount).Select(k=>{var r=l1.Retained(k);return new{r.Flags,r.Left,r.Top,r.Right,r.Bottom,textLength=r.Text.Length};}).ToArray(),l1C=l1.Word(0x1c),l20=l1.Word(0x20),l0C=l1.Word(0xc),l10=l1.Word(0x10),l68=l1.Word(0x68),l84=l1.Word(0x84),advText.RevealedRecords,advText.SameNodeRebuilds,font=startupFont!.CurrentNode,size=vm.TextState.FontSize,effect=vm.TextState.NativeField55C,vm.TextState.PrimaryColorBgr,vm.TextState.SecondaryColorBgr,vm.TextState.LayoutFirst,vm.TextState.LayoutSecond,flags=vm.TbState};}if(e.Instruction.Opcode==0x71&&reset71==null){callbackAt71=vm.NativeHostCallbackActive;reset71=new{owner.FreshBlockOwnership,vm.TextState.ReadTextSkipEnabled,vm.NativeHostCallbackActive,owner.BlockResetCount};hoverAt71=new[]{Z(0x3F5),Z(0x3ED),Z(0x3EE),Z(0x3F4),Z(0x3F3)};}};
                 Sys4VmTrace GsPass(string phase){
                  var d=vm.TimerState.CallbackDispatchCount;var step=vm.StepFrame(250000);gsLastDepth=step.ExternalScriptDepth;
@@ -819,7 +1090,12 @@ var deviationMax=new int[4];var idleLoop=true;var idleCallbacks=new List<int>();
                  if(step.StopReason is not (Sys4VmStopReason.Waiting or Sys4VmStopReason.StepLimit))throw new InvalidOperationException("GAMESTART stop "+step.StopReason+"@"+step.ActiveScriptName+":"+step.StopByteOffset.ToString("X")+":"+step.StopLabel);
                  GatedFrame("GAMESTART selection manager frame");return step;}
                 Sys4VmTrace GsUntilCallback(string phase){for(var n=0;n<8;n++){var d=vm.TimerState.CallbackDispatchCount;var s=GsPass(phase);if(vm.TimerState.CallbackDispatchCount!=d)return s;}throw new InvalidOperationException("GAMESTART callback not dispatched:"+phase);}
-                var fadeDetail=new List<object>();var fadeFrames=new List<object>();var fadeAlphas=new List<int>();var fadeDeviation=new int[4];var gsCont=new List<object>();var rubyAt=new List<object>();var lineAt=new List<object>();var stripeAt=new List<object>();var msgWaits=new List<object>();var msgClicks=new List<object>();var clickPasses=new List<int>();uint[]? caretRecord=null;int[]? caretLayout=null;int[]? caretPen=null;int caretFollow=-1,caretFrame=-1;byte[]? fadeSource=null;string? fadeSourceSha=null;var fade=vm.NativeTargetTransition!;
+                var fadeDetail=new List<object>();var fadeFrames=new List<object>();var fadeAlphas=new List<int>();var fadeDeviation=new int[4];var gsCont=new List<object>();var rubyAt=new List<object>();var lineAt=new List<object>();var wrapsSeen=0;var stripeAt=new List<object>();var msgWaits=new List<object>();var msgClicks=new List<object>();var clickPasses=new List<int>();uint[]? caretRecord=null;int[]? caretLayout=null;int[]? caretPen=null;int caretFollow=-1,caretFrame=-1;byte[]? fadeSource=null;string? fadeSourceSha=null;var fade=vm.NativeTargetTransition!;
+                // One snapshot shape for the ADV counters:taken read-only at the SYSTEM4 0x13E0 scenario-load boundary and at the end (same anonymous type).
+                var advFn=()=>new{advText.ShowCount,advText.TimedShowCount,advText.RevealAllCount,revealTimer=new{advText.RevealTimer.Duration,advText.RevealTimer.NextTick,advText.RevealTimer.Elapsed,advText.RevealTimer.Lateness},advText.Native59394,a5198=vm.NativeHostFlagsA5198,caret=new{advText.WaitIndicatorFrames63A04,advText.WaitIndicatorDrawCount,advText.WaitIndicatorEraseCount,frame63A00=vm.TextState.NativeField63A00,vm.NativeMessageWaitCompletions,vm.NativeHostShortSleeps},readText=new{owner.ReadText.Head460,owner.ReadText.Count464,owner.ReadText.High470,owner.ReadText.Cursor474,owner.ReadText.DrainedCount,owner.ReadText.ScriptCount,sc0000=owner.ReadText.FlagsFor(109)?.Select((v,k)=>(v,k)).Where(t=>t.v!=0).Select(t=>t.k).ToArray()},regions=new{vm.MouseRegionState.Count,vm.MouseRegionState.ActiveRegionIndex,vm.MouseRegionState.NativeRememberedRegion,vm.MouseRegionState.NativeEnterPending,vm.MouseRegionState.OwnerScriptName,vm.MouseRegionState.LifecycleLatch,vm.MouseRegionState.DeferredReset,vm.MouseRegionState.TrackingPending,vm.MouseRegionState.TrackingBeginCount,vm.MouseRegionState.ResetCount,match=vm.MouseRegionState.Regions.Select(r=>r.MatchValue).ToArray()},advText.DoubleByteGlyphs,advText.WrapCount,vm.TextState.FontSize,ruby=new{advText.RubyCalls,advText.RubyGlyphs,advText.RubyBlankLocks,advText.LastRubyB0,advText.LastRubyBc,advText.PreparedRubyExtents},advText.LineEndCount,advText.RevealedRecords,advText.SameNodeRebuilds,advText.PreparedPacketCount,advText.MessageSpeed14E98,configSpeed=advText.Config.MessageSpeed,configWrites=advText.Config.MessageSpeedWriteCount,advText.Config.AutoLineFeed,
+                  history=owner.TextHistoryCount,vm.TextState.NativeField564,startupFont!.SecondaryRebuildCount,startupFont.Native355CC,startupFont.Native355D0,startupFont.Native355D4,vm.TextState.SecondaryFontSize,vm.TextState.SecondaryFontHeight,vm.TextState.SecondaryFontWidth,
+                  fontAtStop=new{startupFont.CurrentNode,nodeSize=startupFont.Current.Size,nodeWeight=startupFont.Current.Weight,nodeAspect=startupFont.Current.Aspect,nodeFace=startupFont.Current.Face,startupFont.EpochCurrent,vm.TextState.FontSize,vm.TextState.FontWeight,vm.TextState.NativeField313D0,vm.TextState.NativeField55C,gsSizedNodes=gsSizedNodes.ToArray(),graphNodes=startupFont.Graph.Count}};
+                advSnapshotFn=()=>advFn();onScenarioLoad=()=>listLensAtLoad=new[]{msgWaits.Count,msgClicks.Count,clickPasses.Count,lineAt.Count,rubyAt.Count,stripeAt.Count,gsIns.Count,gsCont.Count};
                 var seBefore=startupSound.Attenuations.Count;bool hoverOk=false,pressOk=false,releaseOk=false;int[]? target20During=null;
                 var gsFontBefore=new{startupFont!.CurrentNode,startupFont.RebuildGeneration};
                 titleShortSleeps=true;captureOpeningFrames=true; //Present readback for the Start fade oracle;GAMESTART idle sleep(1)@0xC34 after the hover routine returns (same real native short sleep host).
@@ -849,7 +1125,18 @@ var deviationMax=new int[4];var idleLoop=true;var idleCallbacks=new List<int>();
                    GatedFrame("GAMESTART fade manager frame");}
                   var whiteSha=Convert.ToHexString(SHA256.HashData(Enumerable.Repeat((byte)0xFF,1024*576*4).ToArray()));
                   gsCont.Add(new{phase="fade-complete",flags=vm.NativeHostFlagsA5198,presented=Convert.ToHexString(SHA256.HashData(openingPresentedPixels)),whiteSha,target20After=sources.TryReadMetrics(Sys4NativeTargetTransition.FadeTarget,out var aw,out var ah)?new[]{aw,ah}:null});
-                  string? lastStop=null;var waitPasses=0;for(var n=0;n<12000;n++){var s=GsPass("continuation");
+                  string? lastStop=null;var waitPasses=0;for(var n=0;n<80000;n++){var s=GsPass("continuation");
+                   // AIM objective panel (FIELD->AIM 0xC8@0x3FC poll):its 50ms 0xCC callback reads 0x108 buttons;press sets the latch (0x135@0x488/0x538),release selects exit.
+                   // In-player Sys4InputSnapshot press at the first poll,release only after the latch instruction executed;bounded,never auto-skipped.
+                   if(s.ActiveScriptName=="AIM.BIN"&&s.StopByteOffset==0x3FC&&aimRelease<0){aimPolls++;
+                    if(aimPress<0){vm.InputState.ReadPosition(out var px,out var py);vm.InputState.ApplyHostSnapshot(new Sys4InputSnapshot(true,true,false,false,px,py));aimPress=n;aimPressIndex=gsIns.Count;aimEvents.Add(new{n,phase="press",px,py,polls=aimPolls});}
+                    else if(gsIns.Skip(aimPressIndex).Any(x=>x.Opcode==0x135&&x.ByteOffset is 0x488 or 0x538&&closureScripts[17524].Script.TryGetInstruction(x.ByteOffset,out var li)&&ReferenceEquals(li,x))){
+                     vm.InputState.ReadPosition(out var rx,out var ry);vm.InputState.ApplyHostSnapshot(new Sys4InputSnapshot(true,false,false,false,rx,ry));aimRelease=n;aimEvents.Add(new{n,phase="release",polls=aimPolls,latchAt=gsIns.Skip(aimPressIndex).First(x=>x.Opcode==0x135).ByteOffset});}
+                    else if(aimPolls>2000)throw new InvalidOperationException("AIM objective latch not observed within 2000 polls after press");}
+                   // DEV hover oracle:move the cursor (no button) and diff VM globals after FIELD's callbacks have run.
+                   if(hoverAt>=0&&n==hoverAt+40){var g1=vm.CaptureGlobalDataSnapshot();hoverDiff=g1.Integers.Where(kv=>!hoverG0!.Integers.TryGetValue(kv.Key,out var v0)||v0!=kv.Value).Select(kv=>new[]{(long)kv.Key,hoverG0!.Integers.TryGetValue(kv.Key,out var v0b)?v0b:long.MinValue,kv.Value}).ToArray();break;}
+                   if(aimRelease>=0&&hoverAt<0&&s.ActiveScriptName=="FIELD.BIN"&&s.StopOpcode==0xc8&&s.StopByteOffset==0x5284&&Environment.GetEnvironmentVariable("KAMI_HOVER_PROBE") is string hp){var xy=hp.Split(',').Select(int.Parse).ToArray();hoverG0=vm.CaptureGlobalDataSnapshot();vm.InputState.ApplyHostSnapshot(new Sys4InputSnapshot(true,false,false,false,xy[0],xy[1]));hoverAt=n;fieldControllable=new{n,s.StopReason,s.ExternalScriptDepth,polls=aimPolls};continue;}
+                   if(aimRelease>=0&&s.ActiveScriptName=="FIELD.BIN"&&s.StopOpcode==0xc8&&s.StopByteOffset==0x5284){fieldControllable=new{n,s.StopReason,s.ExternalScriptDepth,polls=aimPolls};fieldRegions=new{vm.MouseRegionState.Count,vm.MouseRegionState.OwnerScriptName,vm.MouseRegionState.ActiveRegionIndex,regions=vm.MouseRegionState.Regions.Select(r=>new[]{r.X,r.Y,r.Right,r.Bottom,r.MatchValue,r.PrimaryTargetWordOffset}).ToArray(),pos=new Func<int[]>(()=>{vm.InputState.ReadPosition(out var qx,out var qy);return new[]{qx,qy};})()};break;}
                    // In-player WM_LBUTTONDOWN/UP through the native device owner at each native 0x72 wait (first wait:40 passes so the 500ms caret timer fires).
                    // 0x196 timed request:45B710+4590D0 records are complete before the first reveal pass (independent ruby oracle below).
                    // 0x28 (0041B150/0043CE80/0043D6B0):setup state at the request;at completion the presented backbuffer vs the source target (first SC0000 slot2 occurrence).
@@ -858,8 +1145,9 @@ var deviationMax=new int[4];var idleLoop=true;var idleCallbacks=new List<int>();
                     stripeAt.Add(new{n,s.StopLabel,s.StopByteOffset,tr.Mode1FBC,tr.Source1FC0,tr.Count2020,tr.Stride2024,tr.StripeSteps,tr.LastStripeStep,tr.StripeDraws,tr.FrameCount,rect=new[]{tr.Rectangle2010.Left,tr.Rectangle2010.Top,tr.Rectangle2010.Right,tr.Rectangle2010.Bottom},
                      region=new[]{tr.Left2000,tr.Top2004,tr.Right2008,tr.Bottom200C},timer=tr.StripeTimer.Duration,a5198=vm.NativeHostFlagsA5198,presented=Convert.ToHexString(SHA256.HashData(openingPresentedPixels)),source=srcPix==null?null:Convert.ToHexString(SHA256.HashData(srcPix)),diff});}
                    if(s.StopLabel=="native-timed-text-requested"&&s.StopOpcode==0x6e){var ll=owner.Require(vm.TextState.NativeField71F2C);var l84v=(int)ll.Word(0x84);
-                    var drawnText=Sys4TextEncoding.ShiftJis.GetBytes(ll.Retained(ll.RetainedCount-1).Text);var unitWidths=new List<int>();for(var q=0;q<drawnText.Length&&drawnText[q]!=0;q++){if(drawnText[q]>=0x80&&!(drawnText[q]>=0xA0&&drawnText[q]<=0xDF)){unitWidths.Add(2);q++;}else unitWidths.Add(1);}
-                    lineAt.Add(new{n,s.StopByteOffset,literal=s.ActiveScriptName=="SC0000.BIN"&&vm.ExternalScriptResolver!(109).Script.Instructions.Single(x=>x.ByteOffset==s.StopByteOffset).Argument(1).Type==2,widths=unitWidths,records=Enumerable.Range(l84v,ll.GlyphCount-l84v).Select(k=>ll.Glyph(k).ToArray()).ToArray()});}
+                    var wrapsNow=advText!.WrapCount-wrapsSeen;wrapsSeen=advText.WrapCount;
+                    var drawnText=Sys4TextEncoding.ShiftJis.GetBytes(string.Concat(Enumerable.Range(ll.RetainedCount-1-wrapsNow,wrapsNow+1).Select(k=>ll.Retained(k).Text)));var unitWidths=new List<int>();for(var q=0;q<drawnText.Length&&drawnText[q]!=0;q++){if(drawnText[q]>=0x80&&!(drawnText[q]>=0xA0&&drawnText[q]<=0xDF)){unitWidths.Add(2);q++;}else unitWidths.Add(1);}
+                    lineAt.Add(new{n,s.StopByteOffset,prePen,fontSize=vm.TextState.FontSize,refAdvance=(int)(short)startupFont!.Current.Layout.ReferenceAdvance,wraps=wrapsNow,l1C=(int)ll.Word(0x1c),l24=(int)ll.Word(0x24),literal=s.ActiveScriptName=="SC0000.BIN"&&vm.ExternalScriptResolver!(109).Script.Instructions.Single(x=>x.ByteOffset==s.StopByteOffset).Argument(1).Type==2,widths=unitWidths,records=Enumerable.Range(l84v,ll.GlyphCount-l84v).Select(k=>ll.Glyph(k).ToArray()).ToArray()});}
                    if(s.StopLabel=="native-timed-text-requested"&&s.StopOpcode==0x196){var rl=owner.Require(vm.TextState.NativeField71F2C);var gc=rl.GlyphCount;
                     rubyAt.Add(new{n,s.StopByteOffset,count=gc,tail=Enumerable.Range(Math.Max(0,gc-3),Math.Min(3,gc)).Select(k=>rl.Glyph(k).ToArray()).ToArray(),l84=(int)rl.Word(0x84),c8=(int)rl.Word(0xc8),cc=(int)rl.Word(0xcc),
                      retained=Enumerable.Range(Math.Max(0,rl.RetainedCount-2),Math.Min(2,rl.RetainedCount)).Select(k=>{var r=rl.Retained(k);return new{r.Flags,r.Left,r.Top,r.Right,r.Bottom,textLength=r.Text.Length};}).ToArray(),
@@ -868,11 +1156,14 @@ var deviationMax=new int[4];var idleLoop=true;var idleCallbacks=new List<int>();
                    if(s.StopLabel=="native-message-wait-requested"){waitPasses=0;msgWaits.Add(new{n,s.ActiveScriptName,s.StopByteOffset,frames=advText!.WaitIndicatorFrames63A04,timer=new{owner.WaitIndicatorTimer.Duration,owner.WaitIndicatorTimer.NextTick},a5198=vm.NativeHostFlagsA5198});}
                    else if(s.StopLabel=="native-message-wait-pending"){waitPasses++;if(waitPasses==(msgClicks.Count==0?40:2)){
                     if(msgClicks.Count==0){/*452730 slot0 selects engine+4CC*/var cl=owner.Require(vm.TextState.NativeField71F2C);caretLayout=new[]{0x0c,0x10,0x3c,0x40,0x44,0x48,0x4c,0x50,0x54,0x58,0x5c,0x60,0x64}.Select(o=>unchecked((int)cl.Word(o))).ToArray();
-                     caretPen=cl.GlyphCount>0?cl.Glyph(cl.GlyphCount-1).ToArray():null;caretFollow=owner.WaitIndicatorFollowLastGlyph;caretFrame=vm.TextState.NativeField63A00;caretRecord=advText!.InspectRecord(caretLayout[12]);}
+                     caretPen=cl.GlyphCount>0?cl.Glyph(cl.GlyphCount-1).ToArray():null;caretFollow=owner.WaitIndicatorFollowLastGlyph;caretFrame=vm.TextState.NativeField63A00;caretRecord=advText!.InspectRecord(caretLayout[12]);
+                     regionsAtWait=new[]{vm.MouseRegionState.Count,vm.MouseRegionState.ActiveRegionIndex,vm.MouseRegionState.LifecycleLatch?1:0,vm.MouseRegionState.ResetCount,vm.MouseRegionState.OwnerScriptName=="SC0000.BIN"?1:0};}
                     deviceBindings!.QueueMouseMessage(0,true);}}
                    else if(s.StopLabel=="native-message-wait-completed"){clickPasses.Add(waitPasses);msgClicks.Add(new{n,s.StopByteOffset,waitPasses,caret63A00=vm.TextState.NativeField63A00,draws=advText!.WaitIndicatorDrawCount,erases=advText.WaitIndicatorEraseCount,queue=new{owner.ReadText.Head460,owner.ReadText.Count464,owner.ReadText.High470,owner.ReadText.Cursor474},a5198=vm.NativeHostFlagsA5198});deviceBindings!.QueueMouseMessage(0,false);}var stopKey=s.StopReason+":"+s.StopLabel+":"+s.ActiveScriptName+":"+s.StopByteOffset.ToString("X");if(stopKey!=lastStop){gsCont.Add(new{n,stop=s.StopReason.ToString(),s.StopOpcode,s.StopByteOffset,s.StopLabel,s.ActiveScriptName,s.ExternalScriptDepth,s.FrameExecutedInstructionCount});lastStop=stopKey;}}
                  }
-                }catch(Exception e){gsError=e.GetType().Name+":"+e.Message;}
+                }catch(Exception e){gsError=e.GetType().Name+":"+e.Message;
+                 if(gsIns.Count>0){var lastIns=gsIns[^1];var owner2=closureScripts.FirstOrDefault(kv=>kv.Value.Script.Instructions.Any(x=>ReferenceEquals(x,lastIns)));
+                  gsErrorAt=new{script=owner2.Value?.LogicalId,resource=owner2.Key,lastIns.ByteOffset,lastIns.Opcode,args=lastIns.Arguments.Select(x=>new long[]{(long)x.Type,unchecked((int)x.RawValue)}).ToArray()};}}
                 vm.BeforeInstruction-=traceGs;
                 titleShortSleeps=false;captureOpeningFrames=false;
                 // Honest frontier:the authored hover routine word0x187D (reached from the mouse callback after 0x12E selects item0) opens ADV text block1 with
@@ -889,12 +1180,21 @@ var deviationMax=new int[4];var idleLoop=true;var idleCallbacks=new List<int>();
                 File.WriteAllText(Path.Combine(output,"native-gamestart502-hover.json"),JsonSerializer.Serialize(new{status="DEV",gsError,gsLastDepth,hoverLocals,reset71,callbackAt71,context5800C,gsFont,gsFontBefore,gsBlock,reset71WordOffset=gsReset71.WordOffset,gsX,gsY,gsHit,hoverOk,pressOk,releaseOk,gsSelection,fadeMode=fade.Mode1FBC,diagnostics=startupSound.Diagnostics.ToArray(),reports=transitionReports.ToArray(),rngUnchanged=vm.RandomState==rng,gsTrace=gsTail}));
                 if(advText!=null){
                  var slot1=owner.Require(1);
-                 var adv=new{advText.ShowCount,advText.TimedShowCount,advText.RevealAllCount,revealTimer=new{advText.RevealTimer.Duration,advText.RevealTimer.NextTick,advText.RevealTimer.Elapsed,advText.RevealTimer.Lateness},advText.Native59394,a5198=vm.NativeHostFlagsA5198,caret=new{advText.WaitIndicatorFrames63A04,advText.WaitIndicatorDrawCount,advText.WaitIndicatorEraseCount,frame63A00=vm.TextState.NativeField63A00,vm.NativeMessageWaitCompletions,vm.NativeHostShortSleeps},readText=new{owner.ReadText.Head460,owner.ReadText.Count464,owner.ReadText.High470,owner.ReadText.Cursor474,owner.ReadText.DrainedCount,owner.ReadText.ScriptCount,sc0000=owner.ReadText.FlagsFor(109)?.Select((v,k)=>(v,k)).Where(t=>t.v!=0).Select(t=>t.k).ToArray()},regions=new{vm.MouseRegionState.Count,vm.MouseRegionState.ActiveRegionIndex,vm.MouseRegionState.NativeRememberedRegion,vm.MouseRegionState.NativeEnterPending,vm.MouseRegionState.OwnerScriptName,vm.MouseRegionState.LifecycleLatch,vm.MouseRegionState.DeferredReset,vm.MouseRegionState.TrackingPending,vm.MouseRegionState.TrackingBeginCount,vm.MouseRegionState.ResetCount,match=vm.MouseRegionState.Regions.Select(r=>r.MatchValue).ToArray()},advText.DoubleByteGlyphs,vm.TextState.FontSize,ruby=new{advText.RubyCalls,advText.RubyGlyphs,advText.RubyBlankLocks,advText.LastRubyB0,advText.LastRubyBc,advText.PreparedRubyExtents},advText.LineEndCount,advText.RevealedRecords,advText.SameNodeRebuilds,advText.PreparedPacketCount,advText.MessageSpeed14E98,configSpeed=advText.Config.MessageSpeed,configWrites=advText.Config.MessageSpeedWriteCount,advText.Config.AutoLineFeed,
-                  history=owner.TextHistoryCount,vm.TextState.NativeField564,startupFont!.SecondaryRebuildCount,startupFont.Native355CC,startupFont.Native355D0,startupFont.Native355D4,vm.TextState.SecondaryFontSize,vm.TextState.SecondaryFontHeight,vm.TextState.SecondaryFontWidth,
-                  fontAtStop=new{startupFont.CurrentNode,nodeSize=startupFont.Current.Size,nodeWeight=startupFont.Current.Weight,nodeAspect=startupFont.Current.Aspect,nodeFace=startupFont.Current.Face,startupFont.EpochCurrent,vm.TextState.FontSize,vm.TextState.FontWeight,vm.TextState.NativeField313D0,vm.TextState.NativeField55C,gsSizedNodes=gsSizedNodes.ToArray(),graphNodes=startupFont.Graph.Count}};
+                 // Full post-boundary evidence is kept;the SC0000-era lists are trimmed to their scenario-load boundary lengths for the 516-era assertions.
+                 var afterLoad=new{msgWaits=msgWaits.Skip(listLensAtLoad?[0]??msgWaits.Count).ToArray(),msgClicks=msgClicks.Skip(listLensAtLoad?[1]??msgClicks.Count).ToArray(),clickPasses=clickPasses.Skip(listLensAtLoad?[2]??clickPasses.Count).ToArray(),
+                  lines=lineAt.Count-(listLensAtLoad?[3]??lineAt.Count),ruby=rubyAt.Count-(listLensAtLoad?[4]??rubyAt.Count),stripes=stripeAt.Skip(listLensAtLoad?[5]??stripeAt.Count).ToArray(),instructions=gsIns.Count-(listLensAtLoad?[6]??gsIns.Count),stops=gsCont.Skip(listLensAtLoad?[7]??gsCont.Count).ToArray()};
+                 var gsInsAll=gsIns.ToList();
+                 if(listLensAtLoad!=null){void Trim<T>(List<T> l,int n){if(l.Count>n)l.RemoveRange(n,l.Count-n);}Trim(msgWaits,listLensAtLoad[0]);Trim(msgClicks,listLensAtLoad[1]);Trim(clickPasses,listLensAtLoad[2]);Trim(lineAt,listLensAtLoad[3]);Trim(rubyAt,listLensAtLoad[4]);Trim(stripeAt,listLensAtLoad[5]);Trim(gsIns,listLensAtLoad[6]);Trim(gsCont,listLensAtLoad[7]);}
+                 var advEnd=advFn();var adv=advAtLoadObj==null?advEnd:As(advAtLoadObj,advEnd); //SC0000-era assertions read the scenario-load boundary snapshot (the 516 stop state).
+                 static T As<T>(object o,T _)=>(T)o;
                  var tail=gsTail.Skip(Math.Max(0,gsTail.Length-200)).ToArray();
-                 int G(uint g)=>vm.TryGetGlobalInteger(g,out var v)?v:int.MinValue;var scenarioStop=new{global4F6=G(0x4F6),global306C=G(0x306C),fd41b=G(0xFD41B),fd437=G(0xFD437),fd435=G(0xFD435)};
-                 File.WriteAllText(Path.Combine(output,"native-gamestart506-scenario.json"),JsonSerializer.Serialize(new{status="DEV",q21c,q223,stripeAt,rubyAt,msgWaits,msgClicks,scenarioTextSummary,scenarioImageSummary,scenarioImages=scenarioImageFacts,scenarioStop,gsError,gsLastDepth,adv,advAt6F,advPrepared,hoverOk,pressOk,releaseOk,gsSelection,fadeAlphas,fadeDeviation,gsCont,fadeSourceSha,target20During,fadeMode=fade.Mode1FBC,diagnostics=startupSound.Diagnostics.ToArray(),reports=transitionReports.ToArray(),rngUnchanged=vm.RandomState==rng,gsTrace=tail}));
+                 // Opaque owner-run summary of the whole GAMESTART continuation (script name,first/last offset,instruction count,exit opcode2 seen).
+                 object[] OwnerRuns(){var map=new Dictionary<Sys4Instruction,string>(ReferenceEqualityComparer.Instance);foreach(var r in closureScripts.Values)foreach(var x in r.Script.Instructions)map.TryAdd(x,r.LogicalId);
+                  var runs=new List<object>();string? cur=null;int first=0,count=0,last=0;bool exit=false;
+                  foreach(var x in gsInsAll){var o=map.TryGetValue(x,out var nm)?nm:"?";if(o!=cur){if(cur!=null)runs.Add(new{script=cur,first,last,count,exit});cur=o;first=x.ByteOffset;count=0;exit=false;}count++;last=x.ByteOffset;if(x.Opcode==2)exit=true;}
+                  if(cur!=null)runs.Add(new{script=cur,first,last,count,exit});return runs.ToArray();}
+                 int G(uint g)=>vm.TryGetGlobalInteger(g,out var v)?v:int.MinValue;var scenarioStop=new{global4F6=G(0x4F6),global306C=G(0x306C),fd41b=G(0xFD41B),fd437=G(0xFD437),fd435=G(0xFD435),mapTex=new[]{G(0x140414),G(0x140415)},mapLayers=Enumerable.Range(0,20).Select(k=>G(0x140432u+(uint)k)).ToArray(),mapLayerAlt=Enumerable.Range(0,20).Select(k=>G(0x2A3629u+(uint)k)).ToArray(),mapObj=Enumerable.Range(0,50).Select(k=>G(0x1404AAu+(uint)k)).ToArray(),g321E=G(0x321E),writes4F6=writes4F6.Select(w=>{var o=closureScripts.FirstOrDefault(kv=>kv.Value.Script.Instructions.Any(x=>ReferenceEquals(x,w.Ins)));return (o.Value?.LogicalId??"?")+"@"+w.Ins.ByteOffset.ToString("X")+":"+w.Ins.Opcode.ToString("X")+"="+w.Value;}).ToArray(),next4F6=G(0x4F6),registeredScenes=ReplaySceneCatalog.Read(vm,_=>true).SelectableEntries.Select(e=>e.SceneId).Distinct().Count(),next4F6Registered=ReplaySceneCatalog.Read(vm,_=>true).SelectableEntries.Any(e=>e.SceneId==G(0x4F6))};
+                 File.WriteAllText(Path.Combine(output,"native-gamestart506-scenario.json"),JsonSerializer.Serialize(new{status="DEV",gsErrorAt,unparsableScripts,scenarioLoads,aimEvents,fieldControllable,fieldRegions,hoverDiff,ownerRuns=OwnerRuns(),objectiveStrings=Enumerable.Range(0x27B,6).Select(g=>vm.TryGetGlobalString((uint)g,out var v)?v.Length:-1).ToArray(),objectiveMatches=Enumerable.Range(0x27B,6).Select(g=>vm.TryGetGlobalString((uint)g,out var v)&&closureScripts.TryGetValue(11543,out var s20)&&s20.Script.Instructions.Any(i=>i.Opcode==0x192&&i.ArgumentCount==2&&i.Argument(0).Type==5&&i.Argument(0).RawValue==(uint)g&&i.Argument(1).Type==2&&s20.Script.TryGetDataString(i.Argument(1).RawValue,out var lit)&&lit==v)).ToArray(),objectiveLiteralLengths=closureScripts.TryGetValue(11543,out var s20b)?s20b.Script.Instructions.Where(i=>i.Opcode==0x192&&i.ArgumentCount==2&&i.Argument(0).Type==5&&i.Argument(0).RawValue is >=0x27B and <=0x280&&i.Argument(1).Type==2).Select(i=>s20b.Script.TryGetDataString(i.Argument(1).RawValue,out var lit)?lit.Length:-1).ToArray():null,liveTextProfile=startupFont?.HasCurrentTextProfile,liveDrawFailure=startupFont?.CurrentTextDrawFailure,liveEffect=vm.TextState.NativeField55C,liveSize=startupFont?.Current.Size,ownerTail=gsIns.Skip(Math.Max(0,gsIns.Count-400)).Select(x=>(closureScripts.Values.FirstOrDefault(r=>r.Script.TryGetInstruction(x.ByteOffset,out var y)&&ReferenceEquals(y,x))?.LogicalId??"?")+"@"+x.ByteOffset.ToString("X")+":"+x.Opcode.ToString("X")).ToArray(),unpreparedNode=advText?.UnpreparedNode,unpreparedUnitBytes=advText?.UnpreparedUnitBytes,currentFontNode=startupFont?.CurrentNode,preparedAdvNodes=gsSizedNodes,q21c,q223,stripeAt,rubyAt,msgWaits,msgClicks,scenarioTextSummary,scenarioImageSummary,scenarioImages=scenarioImageFacts,mapImageSummary,mapImages=mapImageFacts,fontClosure,panelText,scenarioStop,gsError,gsLastDepth,adv,advAt6F,advPrepared,hoverOk,pressOk,releaseOk,gsSelection,fadeAlphas,fadeDeviation,gsCont,fadeSourceSha,target20During,fadeMode=fade.Mode1FBC,diagnostics=startupSound.Diagnostics.ToArray(),reports=transitionReports.ToArray(),rngUnchanged=vm.RandomState==rng,gsTrace=tail}));
                  // Independent geometry oracle for 45B710 at the reached MS Gothic size22 node:half-width cell 22/2=11,line bottom=size+56C;
                  // the 0x71 reset record supplies the pen origin (L.1C,L.20);41 single-byte characters,one 450AC0 SetDraw per character.
                  var a6=JsonDocument.Parse(JsonSerializer.Serialize(advAt6F)).RootElement;var ox=a6.GetProperty("l1C").GetInt32();var oy=a6.GetProperty("l20").GetInt32();
@@ -907,26 +1207,52 @@ var deviationMax=new int[4];var idleLoop=true;var idleCallbacks=new List<int>();
                  var scH=vm.ExternalScriptResolver!(109).Script;int LenH(Sys4Instruction i){if(i.Argument(1).Type!=2)return -1;Check(scH.TryGetDataString(i.Argument(1).RawValue,out var t),"SC0000 literal@"+i.ByteOffset.ToString("X"));return Sys4TextEncoding.ShiftJis.GetByteCount(t);}
                  // 45B710 returns0 for an empty literal:no timed branch and no history (505 empty-text contract);only the 0x6E@3F54 before 0x196 is empty (length only,no text exposure).
                  var scEmpty6E=scExec.Where(i=>i.Opcode==0x6e&&LenH(i)==0).Select(i=>i.ByteOffset).ToList();
-                 var scFrontier=scExec[^1];Check(scFrontier.Opcode==0x6e&&scFrontier.ByteOffset==0x6184,"last executed SC0000 instruction is the frontier 0x6E@6184");
-                 var scDone=scExec.Take(scExec.Count-1).ToList();
+                 //SC0000 now runs to completion and returns to SYSTEM4 (no SC0000 frontier):every executed SC0000 instruction completed.
+                 var scDone=scExec.ToList();
                  var sc6E=scDone.Count(i=>i.Opcode==0x6e)-scEmpty6E.Count;var sc6F=scDone.Count(i=>i.Opcode==0x6f);var sc72=scDone.Count(i=>i.Opcode==0x72);
                  // 0x196 (0041D3C0):every reached site is a one-byte base with a one-byte reading (lengths only,no text exposure);45B710 logs the base and 4590D0 one flags|4 ruby entry.
-                 var sc196=scDone.Where(i=>i.Opcode==0x196).ToList();int LenR(Sys4Instruction i){Check(scH.TryGetDataString(i.Argument(2).RawValue,out var t),"SC0000 reading");return Sys4TextEncoding.ShiftJis.GetByteCount(t);}
-                 Check(sc196.Select(i=>i.ByteOffset).SequenceEqual(new[]{0x3F68,0x4B44,0x6114,0x6130,0x614C,0x6168})&&sc196.All(i=>LenH(i)==1&&LenR(i)==1)&&adv.ruby.RubyCalls==6&&adv.ruby.RubyGlyphs==6&&adv.ruby.RubyBlankLocks==6,"SC0000 reaches six 0x196 sites,each base1/reading1 byte:six 4590D0 calls,one blank 45E4E0 lock/unlock each");
+                 int LenR(Sys4Instruction i){Check(scH.TryGetDataString(i.Argument(2).RawValue,out var t),"SC0000 reading");return Sys4TextEncoding.ShiftJis.GetByteCount(t);}
+                 //An empty 0x196 base makes 45B710 return 0 (no timed request,no ruby,no history);only non-empty sites count.
+                 var sc196All=scDone.Where(i=>i.Opcode==0x196).ToList();var sc196=sc196All.Where(i=>LenH(i)>0).ToList();Check(sc196All.Except(sc196).All(i=>LenH(i)==0&&LenR(i)==0),"empty 0x196 sites have empty base and reading");
+                 Check(sc196.Take(2).Select(i=>i.ByteOffset).SequenceEqual(new[]{0x3F68,0x4B44})&&sc196.All(i=>LenH(i)==1&&LenR(i)==1)&&adv.ruby.RubyCalls==sc196.Count&&adv.ruby.RubyGlyphs==sc196.Count&&adv.ruby.RubyBlankLocks==sc196.Count,"SC0000 reaches "+sc196.Count+" 0x196 sites,each base1/reading1 byte:one 4590D0 call and one blank 45E4E0 lock/unlock each:"+string.Join(",",sc196.Select(i=>i.ByteOffset.ToString("X")+"/"+LenH(i)+"/"+LenR(i)))+" calls"+adv.ruby.RubyCalls);
                  // 459640/457A10 log only while 5939C (TbState at execution) is non-negative:non-empty 0x6E and 0x6F one entry,0x196 base plus one ruby entry.
                  var tbAt=new Dictionary<Sys4Instruction,uint>(ReferenceEqualityComparer.Instance);for(var k=0;k<gsIns.Count;k++)tbAt[gsIns[k]]=gsTb[k];
-                 var expectedHistory=scDone.Where(i=>unchecked((int)tbAt[i])>=0).Sum(i=>i.Opcode==0x6f?1:i.Opcode==0x196?2:i.Opcode==0x6e&&!scEmpty6E.Contains(i.ByteOffset)?1:0);
+                 // A wrap adds the closed line (459640) and the 45B0A0 flags|8 line end while 5939C>=0.
+                 var scSetAll=new HashSet<Sys4Instruction>(scDone,ReferenceEqualityComparer.Instance);int WrapsOf(int k)=>(k+1<gsWrap.Count?gsWrap[k+1]:advText!.WrapCount)-gsWrap[k];
+                 var expectedHistory=Enumerable.Range(0,gsIns.Count-1).Where(k=>scSetAll.Contains(gsIns[k])&&unchecked((int)gsTb[k])>=0).Sum(k=>{var i=gsIns[k];return (i.Opcode==0x6f?1:i.Opcode==0x196?(LenH(i)>0?2:0):i.Opcode==0x6e&&!scEmpty6E.Contains(i.ByteOffset)?1:0)+2*WrapsOf(k);});
                  var configWrites=gsIns.Take(gsIns.Count-1).Count(i=>i.Opcode==0x1b5);
-                 Check(scEmpty6E.SequenceEqual(new[]{0x3F54})&&adv.ShowCount+adv.TimedShowCount==1+sc6E+sc196.Count&&adv.LineEndCount==1+sc6F&&adv.history==expectedHistory&&adv.MessageSpeed14E98==5&&adv.configSpeed==5&&adv.configWrites==configWrites,"0x7F/0x1B5(0)/0x6E/0x6F/0x1B5(local0):speed restored to first-run5,"+configWrites+" config writes (one per 0x1B5),history "+expectedHistory+" entries while 5939C>=0;SC0000 "+sc6E+" non-empty 0x6E ("+adv.ShowCount+" immediate shows incl. GSMES),"+sc6F+" 0x6F and "+sc196.Count+" 0x196 base+ruby pairs;empty 0x6E@3F54 draws nothing");
-                 Check(adv.NativeField564==10&&adv.SecondaryRebuildCount==1&&adv.SecondaryFontSize==8&&adv.SecondaryFontHeight==-8&&adv.SecondaryFontWidth==-4&&adv.Native355CC==-4&&adv.Native355D0==4&&adv.Native355D4==8,"SYSTEM4 0x9B0 0x197(8) identical secondary 44EFE0 rebuild (355CC/355D0/355D4=-4/4/8) and 0x9BC 0x8B(10) line spacing text+564 over 58C10 6");
+                 Check(scEmpty6E.FirstOrDefault()==0x3F54&&adv.ShowCount+adv.TimedShowCount==1+sc6E+sc196.Count&&adv.LineEndCount==1+sc6F+advText!.WrapCount&&adv.history==expectedHistory&&adv.MessageSpeed14E98==5&&adv.configSpeed==5&&adv.configWrites==configWrites,"0x7F/0x1B5(0)/0x6E/0x6F/0x1B5(local0):speed restored to first-run5,"+configWrites+" config writes (one per 0x1B5),history "+expectedHistory+" entries while 5939C>=0;SC0000 "+sc6E+" non-empty 0x6E ("+adv.ShowCount+" immediate shows incl. GSMES),"+sc6F+" 0x6F and "+sc196.Count+" 0x196 base+ruby pairs;empty 0x6E@3F54 draws nothing");
+                 Check(adv.NativeField564==10&&secondaryAtField==1&&adv.SecondaryRebuildCount>=secondaryAtField&&adv.SecondaryFontSize==8&&adv.SecondaryFontHeight==-8&&adv.SecondaryFontWidth==-4&&adv.Native355CC==-4&&adv.Native355D0==4&&adv.Native355D4==8,"SYSTEM4 0x9B0 0x197(8) identical secondary 44EFE0 rebuild (355CC/355D0/355D4=-4/4/8) and 0x9BC 0x8B(10) line spacing text+564 over 58C10 6");
                  Check(hoverOk&&pressOk&&releaseOk,"Sys4InputSnapshot hover/press/release of authored item0 (Start)");
                  Check(fadeAlphas.Count==79&&fadeDeviation.Take(3).All(v=>v<=1)&&fadeDeviation[3]==0&&target20During!=null&&target20During.SequenceEqual(new[]{1024,576}),"authentic 0x24(1,80) mode3 white fade:79 frames within 8-bit quantization of the independent target1-to-white blend");
-                 var gsOrder=gsTail.ToList();int At(string k)=>gsOrder.IndexOf(k);
+                 Check(gsTail.Length==gsInsAll.Count,"offset trace and instruction trace advance in lockstep");var gsOrder=gsTail.Take(gsIns.Count).ToList();int At(string k)=>gsOrder.IndexOf(k);
                  Check(At("898:6E")>0&&At("8AC:6F")>At("898:6E")&&At("1014:1B5")>At("8AC:6F")&&At("67AC:24")>At("1014:1B5")&&At("6864:1F9")>At("67AC:24")&&At("69A8:3")>At("6864:1F9")&&At("6AE0:1F8")>At("69A8:3")&&At("6BB8:2")>At("6AE0:1F8"),"authored order GSMES text,0x24 fade,image17839,UNITECH,target1 capture,GAMESTART exit");
                  var sysSet=new HashSet<Sys4Instruction>(script.Instructions,ReferenceEqualityComparer.Instance);var scSet=new HashSet<Sys4Instruction>(vm.ExternalScriptResolver!(109).Script.Instructions,ReferenceEqualityComparer.Instance);
                  var qual=Enumerable.Range(0,gsOrder.Count).Select(k=>(sysSet.Contains(gsIns[k])?"SYSTEM4:":scSet.Contains(gsIns[k])?"SC0000:":"")+gsOrder[k]).ToList();int Q(string k)=>qual.IndexOf(k);var loop=Q("SYSTEM4:125C:75");
-                 Check(loop>At("6BB8:2")&&qual[loop+1]=="SYSTEM4:1268:76"&&qual[loop+2]=="SYSTEM4:1274:77"&&!qual.Contains("SYSTEM4:12B8:1A5")&&!qual.Contains("SYSTEM4:12D0:197")&&Q("SYSTEM4:13E0:3")>loop&&Q("SC0000:27A8:55")>Q("SYSTEM4:13E0:3")&&Q("SC0000:84074:1F9")>Q("SC0000:27A8:55")&&Q("SC0000:34E4:6E")>Q("SC0000:84074:1F9")&&qual.Skip(Q("SC0000:34E4:6E")).Take(4).SequenceEqual(new[]{"SC0000:34E4:6E","SC0000:34F8:6F","SC0000:3504:6E","SC0000:3518:72"})&&Q("SC0000:3F68:196")>Q("SC0000:3F54:6E")&&Q("SC0000:4B44:196")>Q("SC0000:3F68:196")&&Q("SC0000:4CF8:6E")>Q("SC0000:4B44:196")&&Q("SC0000:4EB4:1F8")>Q("SC0000:4CF8:6E")&&Q("SC0000:51B0:28")>Q("SC0000:4EB4:1F8")&&qual.LastIndexOf("SC0000:85650:223")>qual.LastIndexOf("SC0000:85574:1F8")&&qual.LastIndexOf("SC0000:82F1C:21C")>qual.LastIndexOf("SC0000:85650:223")&&qual.LastIndexOf("SC0000:6114:196")>qual.LastIndexOf("SC0000:82F1C:21C")&&qual.Skip(qual.Count-3).SequenceEqual(new[]{"SC0000:614C:196","SC0000:6168:196","SC0000:6184:6E"}),"SYSTEM4 ADV loop 0x75/0x76/0x77 (306C==2 skips set-font/0x197),call-script global4F6=109 SC0000,background FD41B=110 load,timed 0x6E/0x6F/0x6E to the first 0x72,then "+sc72+" serviced waits,0x196 ruby@3F68/4B44,double-byte dialogue from 0x6E@4CF8,authored target1 re-creation 0x1F8@4EB4,0x28 stripe transition@51B0,background helper kind1 target 0x1F8@85574,0x223 enqueue@85650,the queued type0 transition during 0x21C@82F1C,ruby@6114..6168,to the 0x6E@6184 wrap frontier");
-                 Check(gsError=="InvalidOperationException:GAMESTART stop InvalidOperand@SC0000.BIN:6184:Native ADV auto line-feed wrap path remains unrecovered."&&scenarioStop.global4F6==109&&scenarioStop.fd41b==117&&(adv.a5198&~0x4200u)==0,"honest frontier:0x6E@6184 needs the 45B710 auto line-feed wrap (57C==1 overflow),refused in the preflight before mutation");
+                 Check(loop>At("6BB8:2")&&qual[loop+1]=="SYSTEM4:1268:76"&&qual[loop+2]=="SYSTEM4:1274:77"&&!qual.Take(Q("SYSTEM4:1C08:3")).Contains("SYSTEM4:12B8:1A5")&&!qual.Take(Q("SYSTEM4:1C08:3")).Contains("SYSTEM4:12D0:197")&&Q("SYSTEM4:1C08:3")>0&&Q("SYSTEM4:13E0:3")>loop&&Q("SC0000:27A8:55")>Q("SYSTEM4:13E0:3")&&Q("SC0000:84074:1F9")>Q("SC0000:27A8:55")&&Q("SC0000:34E4:6E")>Q("SC0000:84074:1F9")&&qual.Skip(Q("SC0000:34E4:6E")).Take(4).SequenceEqual(new[]{"SC0000:34E4:6E","SC0000:34F8:6F","SC0000:3504:6E","SC0000:3518:72"})&&Q("SC0000:3F68:196")>Q("SC0000:3F54:6E")&&Q("SC0000:4B44:196")>Q("SC0000:3F68:196")&&Q("SC0000:4CF8:6E")>Q("SC0000:4B44:196")&&Q("SC0000:4EB4:1F8")>Q("SC0000:4CF8:6E")&&Q("SC0000:51B0:28")>Q("SC0000:4EB4:1F8")&&Q("SC0000:85574:1F8")>0&&qual.IndexOf("SC0000:85650:223",Q("SC0000:85574:1F8"))>0&&qual.IndexOf("SC0000:82F1C:21C",qual.IndexOf("SC0000:85650:223",Q("SC0000:85574:1F8")))>0&&qual.IndexOf("SC0000:6114:196",qual.IndexOf("SC0000:82F1C:21C",qual.IndexOf("SC0000:85650:223",Q("SC0000:85574:1F8"))))>0&&qual.IndexOf("SC0000:6184:6E",Q("SC0000:6168:196"))>0&&qual.IndexOf("SC0000:855C:1FE")>0&&qual.IndexOf("SYSTEM4:1C08:3",qual.FindLastIndex(x=>x.StartsWith("SC0000:")))>qual.FindLastIndex(x=>x.StartsWith("SC0000:")),"SYSTEM4 ADV loop 0x75/0x76/0x77 (306C==2 skips set-font/0x197),call-script global4F6=109 SC0000,background FD41B=110 load,timed 0x6E/0x6F/0x6E to the first 0x72,then "+sc72+" serviced waits,0x196 ruby@3F68/4B44,double-byte dialogue from 0x6E@4CF8,authored target1 re-creation 0x1F8@4EB4,0x28 stripe transition@51B0,background helper kind1 target 0x1F8@85574,0x223 enqueue@85650,the queued type0 transition during 0x21C@82F1C,ruby@6114..6168,wrapped dialogue from 0x6E@6184,entity rotation 0x1FE@855C,SC0000 completion and the SYSTEM4 0x1C08 mode4 call into FIELD.BIN");
+                 var fa=JsonSerializer.SerializeToElement(gsErrorAt);
+                 var insOwner=new Dictionary<Sys4Instruction,string>(ReferenceEqualityComparer.Instance);foreach(var r in closureScripts.Values)foreach(var x in r.Script.Instructions)insOwner.TryAdd(x,r.LogicalId);
+                 int FirstIn(string n)=>gsIns.FindIndex(x=>insOwner.TryGetValue(x,out var o)&&o==n);int LastIn(string n)=>gsIns.FindLastIndex(x=>insOwner.TryGetValue(x,out var o)&&o==n);
+                 var fieldOrder=new[]{"FIELD.BIN","SETMAPTEX.BIN","READICON.BIN","DRAWMAP.BIN","DRAWOBJ.BIN","DRAWMINIMAP.BIN","DRAWCH.BIN","DRAWCHP.BIN"}.Select(FirstIn).ToArray();
+                 Check(fieldOrder.All(x=>x>=0)&&fieldOrder.Zip(fieldOrder.Skip(1)).All(z=>z.First<z.Second)&&insOwner[gsIns[LastIn("SETMAPTEX.BIN")]]=="SETMAPTEX.BIN"&&gsIns[LastIn("SETMAPTEX.BIN")].Opcode==2&&gsIns[LastIn("DRAWMINIMAP.BIN")].Opcode==2&&scenarioStop.mapTex.SequenceEqual(new[]{13339,13340}),
+                   "FIELD enters SETMAPTEX (map 13339/13340 prepared),READICON,DRAWMAP,DRAWOBJ and DRAWMINIMAP (exits executed),then DRAWCH unit sprites before DRAWCHP");
+                 // First FIELD visit ends before the scenario-load boundary (SYSTEM4 0x13E0 -> SC2000).
+                 int FirstAll(string n)=>gsInsAll.FindIndex(x=>insOwner.TryGetValue(x,out var o)&&o==n);int LastAll(string n)=>gsInsAll.FindLastIndex(x=>insOwner.TryGetValue(x,out var o)&&o==n);
+                 var sc2000Start=FirstAll("SC2000.BIN");Check(sc2000Start>0&&sc2000Start>=gsIns.Count-1,"SYSTEM4 0x13E0 loads and enters SC2000.BIN at the boundary");
+                 int LastBefore(string n,int end)=>gsInsAll.FindLastIndex(end-1,end,x=>insOwner.TryGetValue(x,out var o)&&o==n);int FirstAfter(string n,int from)=>gsInsAll.FindIndex(from,x=>insOwner.TryGetValue(x,out var o)&&o==n);
+                 var fieldExit=LastBefore("FIELD.BIN",sc2000Start);Check(fieldExit>FirstIn("DRAWCHP.BIN")&&gsInsAll[fieldExit].Opcode==2&&FirstIn("ENTERMAP.BIN")>FirstIn("DRAWCHP.BIN")&&gsInsAll[LastBefore("DRAWCHP.BIN",sc2000Start)].Opcode==2,"FIELD runs DRAWCHP (direct text) and ENTERMAP to its exit and returns to SYSTEM4");
+                 // Scenario-load boundary:exactly one non-registered SCINIT event-table scenario prepared (SC2000 11543,effective ENG_Patched bytes),complete text/ruby/bank vocabulary.
+                 var loads=JsonSerializer.SerializeToElement(scenarioLoads);var ld=loads[0];
+                 Check(loads.GetArrayLength()==1&&ld.GetProperty("id").GetInt32()==11543&&ld.GetProperty("name").GetString()=="SC2000.BIN"&&ld.GetProperty("sha256").GetString()=="311F838DD8FDC4A07BEF15162939148301049CCAA35E337DE976691F77025D73"
+                   &&ld.GetProperty("refused").GetInt32()==0&&ld.GetProperty("rubyRefused").GetInt32()==0&&ld.GetProperty("directNonLiteral").GetInt32()==0&&ld.GetProperty("banks").GetArrayLength()==1&&ld.GetProperty("banks")[0].GetProperty("bank").GetUInt32()==0x322&&ld.GetProperty("banks")[0].GetProperty("end").GetUInt32()==0x16AA&&ld.GetProperty("banks")[0].GetProperty("nonLiteral").GetInt32()==0
+                   &&ld.GetProperty("pictureSites").EnumerateArray().Select(x=>x.GetInt32()).SequenceEqual(new[]{0x1B7E8,0x1C0E8}),"SYSTEM4 0x13E0 scenario-load boundary prepares SC2000 (11543;not registered):parse,194 0x6E/1 ruby,bank 0x322..0x16AA,picture routine images,objective assignments");
+                 var sc2000Exit=LastAll("SC2000.BIN");Check(gsInsAll[sc2000Exit].Opcode==2,"SC2000 runs to its exit");
+                 var aimAt=FirstAfter("AIM.BIN",sc2000Exit);var aimExit=LastAll("AIM.BIN");var mv=FirstAfter("MVSEEK.BIN",aimExit);var at=FirstAfter("ATSEEK.BIN",mv<0?0:mv);var route=FirstAfter("SETROUTE.BIN",aimExit);
+                 Check(FirstAfter("CHECKCONTRACT.BIN",sc2000Exit)>sc2000Exit&&FirstAfter("FIELD.BIN",sc2000Exit)>sc2000Exit&&aimAt>FirstAfter("FIELD.BIN",sc2000Exit)&&gsInsAll[aimExit].Opcode==2&&mv>aimExit&&at>mv&&route>at,
+                   "after SC2000:SYSTEM4 CHECKCONTRACT,FIELD map rebuild,AIM objective panel to its exit,then retained contexts MVSEEK(31)->ATSEEK(29) and SETROUTE(30)");
+                 var aimEv=JsonSerializer.SerializeToElement(aimEvents);
+                 Check(aimEv.GetArrayLength()==2&&aimEv[0].GetProperty("phase").GetString()=="press"&&aimEv[1].GetProperty("phase").GetString()=="release"&&aimEv[1].GetProperty("latchAt").GetInt32()==0x538,"AIM release only after its 50ms callback latched the Sys4InputSnapshot press (0x135@0x538)");
+                 Check(gsError==null&&fieldControllable!=null&&insOwner[gsInsAll[^1]]=="FIELD.BIN"&&gsInsAll[^1].ByteOffset==0x5284&&gsInsAll[^1].Opcode==0xc8,"canonical fresh start reaches the controllable FIELD cooperative wait 0xC8@0x5284 without VM error");
                  // Independent queued-transition end-state oracle:at completion Progress24=1 gives fallback ARGB FFFFFFFF for the second source,so slot51 equals target37 byte-for-byte
                  // (and differs from target36);0x21C releases only after the command leaves the pending window.
                  var w=JsonSerializer.SerializeToElement(q21c);
@@ -968,11 +1294,17 @@ var deviationMax=new int[4];var idleLoop=true;var idleCallbacks=new List<int>();
                  Check(timedPasses.SequenceEqual(timedLengths)&&adv.RevealedRecords==41+timedLengths.Sum()+immediateUnits&&adv.revealTimer.Duration==5&&adv.RevealAllCount==0&&adv.Native59394==0,"timed reveal:one 450AC0 record per 16ms pass and character unit (ruby records in one extra pass),"+string.Join("/",timedPasses)+" passes vs "+string.Join("/",timedLengths)+" expected");
                  // Independent 45B710 aspect1 advance oracle:each single-byte unit advances (short)313E8/2,each double-byte unit (short)313E8/1;records chain right->next x,
                  // line bottom=y+size+56C. The double-byte count equals the reached 0x6E/0x196 literals' double-byte units.
-                 var ref313E8=(int)(short)startupFont!.Current.Layout.ReferenceAdvance;var lineRows=lineAt.Select(r=>JsonSerializer.SerializeToElement(r)).ToList();var dbcsUnits=0;var dbcsLines=0;
+                 var lineFail="";var lineRows=lineAt.Select(r=>JsonSerializer.SerializeToElement(r)).ToList();var ref313E8=lineRows.Select(r=>r.GetProperty("refAdvance").GetInt32()).Distinct().Single();var dbcsUnits=0;var dbcsLines=0;
                  Check(lineRows.Count==sc6E-scImmediate&&lineRows.All(r=>{var w=r.GetProperty("widths").EnumerateArray().Select(v=>v.GetInt32()).ToList();if(r.GetProperty("literal").GetBoolean()&&!w.SequenceEqual(Widths(Lit(r.GetProperty("StopByteOffset").GetInt32()))))return false;var rec=r.GetProperty("records").EnumerateArray().Select(g=>g.EnumerateArray().Select(v=>v.GetInt32()).ToArray()).ToArray();
                    if(rec.Length!=w.Count+1)return false;dbcsUnits+=w.Count(x=>x==2);if(w.Contains(2))dbcsLines++;
-                   for(var k=0;k<w.Count;k++){var adv1=w[k]==2?ref313E8:ref313E8/2;if(rec[k][0]!=0||rec[k][3]-rec[k][1]!=adv1||rec[k+1][1]!=rec[k][3]||rec[k+1][2]!=rec[k][2]||rec[k][4]-rec[k][2]!=adv.FontSize+1)return false;}
-                   return rec[^1][3]==0&&rec[^1][4]==0;})&&dbcsUnits+0==adv.DoubleByteGlyphs&&dbcsUnits>0,"45B710 records:single-byte (short)313E8/2,double-byte (short)313E8="+ref313E8+" advance over "+lineRows.Count+" timed 0x6E lines ("+dbcsLines+" with "+dbcsUnits+" double-byte units)");
+                   // 45B710 wrap (57C==1):before a unit whose advance passes L.24 (except 8141/8142/8176) the pen moves to L.1C and down size+564.
+                   int lineSize=r.GetProperty("fontSize").GetInt32(),ex=r.GetProperty("prePen")[0].GetInt32(),ey=r.GetProperty("prePen")[1].GetInt32(),l1C=r.GetProperty("l1C").GetInt32(),l24=r.GetProperty("l24").GetInt32(),seen=0;var lit=r.GetProperty("literal").GetBoolean()?Lit(r.GetProperty("StopByteOffset").GetInt32()):null;
+                   for(var k=0;k<w.Count;k++){var adv1=w[k]==2?ref313E8:ref313E8/2;
+                    if(l24<ex+adv1){var kinsoku=false;if(lit!=null&&w[k]==2){var off=w.Take(k).Sum();kinsoku=lit[off]==0x81&&lit[off+1] is 0x41 or 0x42 or 0x76;}
+                     if(!kinsoku){ex=l1C;ey=ey+adv.NativeField564+lineSize;seen++;}}
+                    if(rec[k][0]!=0||rec[k][1]!=ex||rec[k][2]!=ey||rec[k][3]-rec[k][1]!=adv1||rec[k][4]-rec[k][2]!=lineSize+1){lineFail=r.GetProperty("StopByteOffset").GetInt32().ToString("X")+" k"+k+"/"+w.Count+" exp("+ex+","+ey+") got["+string.Join(",",rec[k])+"] l1C"+l1C+" l24"+l24+" wraps"+r.GetProperty("wraps").GetInt32();return false;}ex+=adv1;}
+                   if(seen!=r.GetProperty("wraps").GetInt32())lineFail=r.GetProperty("StopByteOffset").GetInt32().ToString("X")+" seen"+seen+" wraps"+r.GetProperty("wraps").GetInt32();
+                   return seen==r.GetProperty("wraps").GetInt32()&&rec[^1][1]==ex&&rec[^1][2]==ey&&rec[^1][3]==0&&rec[^1][4]==0;})&&dbcsUnits+0==adv.DoubleByteGlyphs&&dbcsUnits>0,"45B710 records:single-byte (short)313E8/2,double-byte (short)313E8="+ref313E8+" advance over "+lineRows.Count+" timed 0x6E lines ("+dbcsLines+" with "+dbcsUnits+" double-byte units)"+lineFail);
                  // Independent 4590D0 ruby oracle:separate GDI DC/font measures the reading on the secondary LOGFONT50C (font448);width=base rect right-start x;
                  // bc=width-cx (>0:/((len+3)>>1) unsigned,else b0=-(bc/2),bc=0);ruby record {1,sx-b0+bc,sy+50C,+cx,+cy};pen restored to (sx+11,sy) flag0;C8=-50C,CC=355DC(0).
                  var font448=startupFont!.RequireSecondaryFont448();var rubyMeasured=RubyExtentOracle.Measure(font448,new byte[]{0x20});var h50C=BitConverter.ToInt32(font448,0);
@@ -988,7 +1320,8 @@ var deviationMax=new int[4];var idleLoop=true;var idleCallbacks=new List<int>();
                   "4590D0 ruby records/retained flag4/history equal the independent secondary-font extent oracle (cx,cy)="+rubyMeasured.Cx+","+rubyMeasured.Cy);
                  // Independent 0x72 oracles. Read marks:46E410 returns the footer-table index of the active 0x71 word,i.e. its rank among SC0000's sorted 0x71 offsets.
                  var sc71Sorted=scText.Instructions.Where(i=>i.Opcode==0x71).Select(i=>(int)i.WordOffset).OrderBy(v=>v).ToList();var expectedMarks=new List<int>();var last71=-1;
-                 var drainedMarks=new List<int>();var pendingMarks=new List<int>();foreach(var i in scExec){if(i.Opcode==0x71){last71=(int)i.WordOffset;drainedMarks.AddRange(pendingMarks);pendingMarks.Clear();}if(i.Opcode==0x72){expectedMarks.Add(sc71Sorted.IndexOf(last71));pendingMarks.Add(sc71Sorted.IndexOf(last71));}}
+                 var drainedMarks=new List<int>();var pendingMarks=new List<int>();var scSetMarks=new HashSet<Sys4Instruction>(scExec,ReferenceEqualityComparer.Instance);
+                 foreach(var i in gsIns){var inSc=scSetMarks.Contains(i);if(i.Opcode==0x71){if(inSc)last71=(int)i.WordOffset;drainedMarks.AddRange(pendingMarks);pendingMarks.Clear();}if(i.Opcode==0x72&&inSc){expectedMarks.Add(sc71Sorted.IndexOf(last71));pendingMarks.Add(sc71Sorted.IndexOf(last71));}} //any later 0x71 (46FB90) drains
                  var waitFlags=msgWaits.Select(w=>JsonSerializer.SerializeToElement(w).GetProperty("a5198").GetUInt32()).ToList();
                  Check(waitFlags.All(f=>(f&~0x4200u)==0xC0000000u)&&waitFlags.Any(f=>(f&0x200u)!=0),"0x72 waits armed with only 0x80000000|0x40000000 plus the 00411A40 fall-through bits:0x200 (BGM fade) at "+waitFlags.Count(f=>(f&0x200u)!=0)+",0x4000 (voice restoration) at "+waitFlags.Count(f=>(f&0x4000u)!=0)+" wait(s)");
                  Check(msgWaits.Count==sc72&&msgClicks.Count==sc72&&clickPasses.Count==sc72&&adv.caret.NativeMessageWaitCompletions==sc72&&adv.readText.Count464==sc72&&adv.readText.DrainedCount==drainedMarks.Count&&adv.readText.Head460==drainedMarks.Count&&adv.readText.High470==drainedMarks.Count&&adv.readText.ScriptCount==1&&adv.readText.sc0000!=null&&adv.readText.sc0000.SequenceEqual(drainedMarks.Distinct().OrderBy(v=>v)),"0x72/00411390 click marks 46E410(5800C,table1) -> 46E6D0 and the next 0x71 drains 46FB90 into script109 flags:"+string.Join(",",expectedMarks));
@@ -1000,14 +1333,14 @@ var deviationMax=new int[4];var idleLoop=true;var idleCallbacks=new List<int>();
                  int cf=caretFrame-1,cols=caretLayout![11],cw=caretLayout[5]-caretLayout[3],ch=caretLayout[6]-caretLayout[4];var crect=new[]{caretLayout[3]+cw*(cf%cols),caretLayout[4]+ch*(cf/cols),caretLayout[5]+cw*(cf%cols),caretLayout[6]+ch*(cf/cols)};
                  var cx=caretFollow==1?caretLayout[0]+caretPen![1]+caretLayout[7]:caretLayout[7]+caretLayout[0];var cy=caretFollow==1?caretLayout[1]+caretPen![2]+caretLayout[8]:caretLayout[8]+caretLayout[1];
                  Check(caretRecord!=null&&(caretRecord[0]&1)==1&&caretRecord[1]==(uint)caretLayout[2]&&Enumerable.Range(0,4).All(k=>caretRecord[2+k]==(uint)crect[k])&&BitConverter.UInt32BitsToSingle(caretRecord[9])==(float)cx&&BitConverter.UInt32BitsToSingle(caretRecord[10])==(float)cy,"452730 frame"+cf+" record:source layout+3C,cell rect "+string.Join(",",crect)+",position("+cx+","+cy+") follow"+caretFollow);
-                 Check(adv.regions.Count==11&&adv.regions.ActiveRegionIndex==-1&&adv.regions.LifecycleLatch&&adv.regions.ResetCount==0&&adv.regions.OwnerScriptName=="SC0000.BIN","SC0000 0x94 region tracking (C6D4) stays live:403D20 key match and 403E20 hover return -1,C6E8=-1 so the click marks");
-                 Check(fade.Mode1FBC==8&&startupSound.Diagnostics.Count==0&&transitionReports.Count==0&&vm.RandomState==rng,"shared transition object last in 0x28 mode8;no Sound diagnostics or transition reports;RNG unchanged");
-                 File.WriteAllText(Path.Combine(output,"native-scenario506-preparation-timing.json"),JsonSerializer.Serialize(new{scope="Cold setup-time preparation wall clock (non-deterministic;outside gameplay frames)",scenarioImageMs,scenarioTextMs}));
-                 File.WriteAllText(Path.Combine(output,"native-gamestart511-scenario.json"),JsonSerializer.Serialize(new{status="PASS_SCOPED_SC0000_QUEUED_TRANSITION_TO_WRAP_FRONTIER",q21c,q223,stripeAt,ref313E8,lineAt,rubyAt,rubyMeasured=new{rubyMeasured.Cx,rubyMeasured.Cy},msgWaits,msgClicks,clickPasses,expectedMarks,drainedMarks,caretLayout,caretPen,caretFollow,caretFrame,caretRecord,scenarioTextSummary,scenarioImageSummary,scenarioImages=scenarioImageFacts,timedPasses,timedLengths,scenarioStop,gsError,gsLastDepth,adv,advAt6F,advPrepared,hoverOk,pressOk,releaseOk,gsSelection,fadeAlphas,fadeDeviation,gsCont,fadeSourceSha,target20During,fadeMode=fade.Mode1FBC,diagnostics=startupSound.Diagnostics.ToArray(),reports=transitionReports.ToArray(),rngUnchanged=vm.RandomState==rng,gsTrace=tail}));
+                 Check(regionsAtWait!=null&&regionsAtWait.SequenceEqual(new[]{11,-1,1,0,1}),"SC0000 0x94 region tracking (C6D4) stays live:403D20 key match and 403E20 hover return -1,C6E8=-1 so the click marks");
+                 var rngDraws=gsIns.Count(i=>i.Opcode==0x60);Check(fadeModeAtField==8&&startupSound.Diagnostics.Count==0&&transitionReports.Count==0&&rngAtField==rng&&(vm.RandomState==rng||rngDraws>0),"shared transition object in 0x28 mode8 at the FIELD call (later authored FIELD transitions may change it);no Sound diagnostics or transition reports;RNG unchanged through SC0000 to the FIELD call ("+rngDraws+" authored 0x60 draws after it)");
+                 File.WriteAllText(Path.Combine(output,"native-scenario506-preparation-timing.json"),JsonSerializer.Serialize(new{scope="Cold setup-time preparation wall clock (non-deterministic;outside gameplay frames)",scenarioLoadMs,scenarioImageMs,scenarioTextMs,mapImageMs,fontClosureMs,panelTextMs}));
+                 File.WriteAllText(Path.Combine(output,"native-gamestart517-scenario.json"),JsonSerializer.Serialize(new{status="PASS_SCOPED_SC2000_TO_CONTROLLABLE_FIELD",advEnd,afterLoad,scenarioLoads,aimEvents,fieldControllable,ownerRuns=OwnerRuns(),advLoadBoundaryReopens=advText!.LoadBoundaryReopenCount,secondaryAtField,fadeModeAtField,fadeModeAtStop=fade.Mode1FBC,fieldOrder,gsErrorAt,unparsableScripts,closureScripts=closureScripts.Count,recreatedOccurrences=raster.RecreatedOccurrenceCount,q21c,q223,stripeAt,ref313E8,lineAt,rubyAt,rubyMeasured=new{rubyMeasured.Cx,rubyMeasured.Cy},msgWaits,msgClicks,clickPasses,expectedMarks,drainedMarks,caretLayout,caretPen,caretFollow,caretFrame,caretRecord,scenarioTextSummary,scenarioImageSummary,scenarioImages=scenarioImageFacts,mapImageSummary,mapImages=mapImageFacts,fontClosure,panelText,timedPasses,timedLengths,scenarioStop,gsError,gsLastDepth,adv,advAt6F,advPrepared,hoverOk,pressOk,releaseOk,gsSelection,fadeAlphas,fadeDeviation,gsCont,fadeSourceSha,target20During,fadeMode=fade.Mode1FBC,diagnostics=startupSound.Diagnostics.ToArray(),reports=transitionReports.ToArray(),rngUnchanged=rngAtField==rng,rngFinal=vm.RandomState,rngDraws=gsIns.Count(i=>i.Opcode==0x60),gsTrace=tail}));
                  // Post-acceptance synthetic transcription checks on the same VM/text/layout/font owners (authentic evidence already written above).
                  var synChecks=0;void Syn(bool ok,string why){synChecks++;Check(ok,"ADV text synthetic:"+why);}
                  //The authentic stop leaves the 0x21C graphics wait (0x400) and fall-through bits pending;fixtures start from a cleared host flag word.
-                 vm.NativeHostFlagsA5198=0;
+                 vm.NativeHostFlagsA5198=0;var rngSyn=vm.RandomState;
                  Sys4Script One(uint op,params Sys4Argument[] args)=>new(script.Header,new[]{new Sys4Instruction(60,op,"adv-text-fixture",args)},64+8*args.Length);
                  Sys4VmTrace Run1(Sys4Script fixture){vm.StartRootScript(fixture,"ADV_TEXT_FIXTURE.BIN");return vm.StepFrame(1);}
                  var speedBefore=advText.MessageSpeed14E98;var writesBefore=advText.Config.MessageSpeedWriteCount;
@@ -1015,6 +1348,10 @@ var deviationMax=new int[4];var idleLoop=true;var idleCallbacks=new List<int>();
                  var t1b5=Run1(One(0x1b5,new Sys4Argument(0,7)));Syn(t1b5.FrameExecutedInstructionCount==1&&vm.EntryControlState.Progress==3&&advText.MessageSpeed14E98==7&&advText.Config.MessageSpeed==7&&advText.Config.MessageSpeedWriteCount==writesBefore+1,"0x1B5 0041D620 sets 14E98 and message_MessageSpeed");
                  var f9cBefore=gsOrder.Contains("66B0:8B");
                  var t8b=Run1(One(0x8b,new Sys4Argument(0,13)));Syn(t8b.FrameExecutedInstructionCount==1&&vm.EntryControlState.Progress==3&&vm.TextState.NativeField564==13,"0x8B 0041D390 writes VM+14E9C = text+564 line spacing");
+                 // FIELD left the font owner on a unit-panel node:return through authored-style fixture commands (0x2BD(1),0x75(22),0x1A5(global0x279) face selection rewriting the scaled lfWidth,0x75(22)) to a prepared ADV node.
+                 var fontReturn=new List<int>{startupFont!.CurrentNode};
+                 if(!gsSizedNodes.Contains(startupFont.CurrentNode))foreach(var (op,v) in new[]{(0x2bdu,1u),(0x75u,22u),(0x1a5u,0x279u),(0x75u,22u)}){var tr=Run1(One(op,op==0x1a5?new Sys4Argument(5,v):new Sys4Argument(0,v)));Syn(tr.StopReason!=Sys4VmStopReason.InvalidOperand&&startupFont.EpochCurrent,"font return fixture 0x"+op.ToString("X")+"("+v+") uses a prepared canonical edge");fontReturn.Add(startupFont.CurrentNode);}
+                 Syn(gsSizedNodes.Contains(startupFont.CurrentNode)&&startupFont.EpochCurrent,"FIELD unit-panel font state returns to the prepared ADV node by canonical edges:"+string.Join(">",fontReturn)+" vs "+string.Join(";",gsSizedNodes.Select(g=>{var x=startupFont.Graph.Node(g);var y=startupFont.Current;return g+":L"+Enumerable.Range(0,356).Where(b=>x.Layout.ReadByte(b)!=y.Layout.ReadByte(b)).Count()+"[" +string.Join(",",Enumerable.Range(0,356).Where(b=>x.Layout.ReadByte(b)!=y.Layout.ReadByte(b)).Take(12))+"]G"+Enumerable.Range(0,444).Where(b=>x.Gdi.ReadByte(b)!=y.Gdi.ReadByte(b)).Count()+"["+string.Join(",",Enumerable.Range(0,444).Where(b=>x.Gdi.ReadByte(b)!=y.Gdi.ReadByte(b)).Take(12))+"]H"+x.History.PrimaryCount+"/"+y.History.PrimaryCount+" s"+x.Size+"/"+y.Size+" w"+x.Weight+"/"+y.Weight+" a"+x.Aspect+"/"+y.Aspect;})));
                  var sec0=startupFont!.SecondaryRebuildCount;var epoch197=startupFont.EpochCurrent;var t197=Run1(One(0x197,new Sys4Argument(0,8)));
                  Syn(epoch197&&t197.StopReason!=Sys4VmStopReason.InvalidOperand&&vm.EntryControlState.Progress==3&&startupFont.SecondaryRebuildCount==sec0+1&&startupFont.Native355CC==-4&&startupFont.Native355D0==4&&startupFont.Native355D4==8&&vm.TextState.SecondaryFontHeight==-8,"0x197(8) 0041D500 identical secondary LOGFONT runs the 44EFE0 self rebuild (355CC/355D0/355D4 -4/4/8)");
                  var t197b=Run1(One(0x197,new Sys4Argument(0,9)));Syn(t197b.StopReason==Sys4VmStopReason.InvalidOperand&&startupFont.SecondaryRebuildCount==sec0+1&&startupFont.Native355D4==8&&vm.TextState.SecondaryFontSize==9&&vm.TextState.SecondaryFontHeight==-9&&vm.TextState.SecondaryFontWidth==-4,"0x197(9) writes 355D8/50C/510 first then fails closed:changed secondary GDI/TEXTMETRIC490 unprepared");
@@ -1032,7 +1369,7 @@ var deviationMax=new int[4];var idleLoop=true;var idleCallbacks=new List<int>();
                   Syn(Enumerable.Range(0,5).All(k=>l1.Glyph(count0-1+k).SequenceEqual(new[]{0,pen0[1]+adv11*k,pen0[2],pen0[1]+adv11*(k+1),pen0[2]+lb})),"appended pen records follow the independent half-width/line-bottom oracle");
                   var y0=l1.Glyph(l1.GlyphCount-1)[2];var le0=advText.LineEndCount;advText.EndLine(1,0x80000000u);var pe=l1.Glyph(l1.GlyphCount-1);
                   Syn(pe[1]==unchecked((int)l1.Word(0x1c))&&pe[2]==y0+vm.TextState.FontSize+13&&vm.TextState.NativeField564==13&&advText.LineEndCount==le0+1,"45B0A0 returns pen to L.1C and advances size+564 (13 from the synthetic 0x8B)");
-                 }else Syn(drawErr=="Native ADV text requires current prepared aspect1 font node."&&!startupFont.EpochCurrent&&l1.GlyphCount==count0&&advText.ShowCount==shows0&&advText.RevealedRecords==revealed0,"stale font epoch after the SYSTEM4 0x75 frontier fails closed without mutation");
+                 }else Syn(drawErr=="Native ADV text requires current prepared aspect1 font node."&&l1.GlyphCount==count0&&advText.ShowCount==shows0&&advText.RevealedRecords==revealed0,"font state outside the prepared ADV nodes (stale epoch or FIELD panel node) fails closed without mutation:"+drawErr);
                  // 0x196 (0041D3C0) fixtures:operand count;after the 0x197(9) fixture font448 no longer matches logical50C,so 4590D0 preflight refuses before 45B710 mutates.
                  {var gr=l1.GlyphCount;var rc=advText.RubyCalls;var rr=advText.RevealedRecords;
                   Syn(Run1(One(0x196,new Sys4Argument(0,1))).StopReason==Sys4VmStopReason.InvalidOperand&&l1.GlyphCount==gr,"malformed display-furigana operand count rejects");
@@ -1042,10 +1379,24 @@ var deviationMax=new int[4];var idleLoop=true;var idleCallbacks=new List<int>();
                  {var synReset71=Run1(One(0x71,new Sys4Argument(0,1)));Syn(synReset71.StopReason==Sys4VmStopReason.StepLimit&&l1.GlyphCount==1,"0x71(1) fixture resets layout1 to a single pen record:"+synReset71.StopReason+":"+synReset71.StopLabel);}
                  var count1=l1.GlyphCount;var shows1=advText.ShowCount;
                  var preflight=new List<string>();
-                 foreach(var (label,text,expected) in new[]{("unprepared glyph","~~~","Native ADV glyph packet unprepared."),("full-width blank","　","Native ADV glyph packet unprepared."),("auto line-feed wrap",new string('e',80),"Native ADV auto line-feed wrap path remains unrecovered.")}){
+                 foreach(var (label,text,expected) in new[]{("unprepared glyph","~~~","Native ADV glyph packet unprepared."),("full-width blank","　","Native ADV glyph packet unprepared.")}){
                   string? refusal=null;var penBefore=l1.Glyph(l1.GlyphCount-1).ToArray();try{advText.ShowImmediate(1,text,0x80000000u);}catch(NotSupportedException e){refusal=e.Message;}preflight.Add(label+":"+refusal);
                   Syn(nodeOk&&refusal==expected&&l1.GlyphCount==count1&&advText.ShowCount==shows1&&l1.Glyph(l1.GlyphCount-1).SequenceEqual(penBefore),label+" text: current-epoch 45B710 preflight refuses before any glyph/pen mutation:"+refusal);
                  }
+                 // Script-load boundary reopen (append-only):one reopen per sealed idle owner,a second reopen refuses,reseal refuses further preparation,packet table unchanged.
+                 {var packets0=advText.PreparedPacketCount;var reopens0=advText.LoadBoundaryReopenCount;string? twice=null,afterSeal=null;
+                  advText.ReopenAtLoadBoundary();try{advText.ReopenAtLoadBoundary();}catch(InvalidOperationException e){twice=e.Message;}advText.Seal();
+                  try{advText.PrepareText(gsSizedNodes[0],"A");}catch(InvalidOperationException e){afterSeal=e.Message;}
+                  Syn(advText.LoadBoundaryReopenCount==reopens0+1&&twice=="Sealed idle ADV owner required at a script-load boundary."&&afterSeal=="Inactive ADV text preparation required."&&advText.PreparedPacketCount==packets0,"script-load boundary reopen:once per sealed idle owner,second reopen and post-reseal preparation refuse,no packet change");}
+                 // Cached-image HasVariant is a pure query:a prepared SC0000 picture answers true for its key/mode only;an unprepared id answers false.
+                 if(startupLoader!=null&&scenarioImageFacts.Count>0){var known=JsonSerializer.SerializeToElement(scenarioImageFacts)[0].GetProperty("resource").GetInt32();
+                  Syn(startupLoader.HasVariant(known,0u,false)&&!startupLoader.HasVariant(known,0u,true)&&!startupLoader.HasVariant(known,1u,false)&&!startupLoader.HasVariant(-7,0u,false)&&startupLoader.HasVariant(known,0u,false),"HasVariant answers prepared key/mode variants only and is repeatable");}
+                 // 45B710 wrap fixture (57C==1):80 single-byte units from the reset pen wrap where pen.x+313E8/2 passes L.24,onto L.1C and size+564 lower.
+                 if(nodeOk){var gw=l1.GlyphCount;var w0=advText.WrapCount;var adv11=(short)startupFont.Current.Layout.ReferenceAdvance/2;var pw=l1.Glyph(gw-1);int wx=pw[1],wy=pw[2],wraps=0;
+                  string? wErr=null;try{advText.ShowImmediate(1,new string('e',80),0x80000000u);}catch(NotSupportedException e){wErr=e.Message;}
+                  var okWrap=wErr==null&&l1.GlyphCount==gw+80;
+                  for(var k=0;okWrap&&k<80;k++){if((int)l1.Word(0x24)<wx+adv11){wx=(int)l1.Word(0x1c);wy+=vm.TextState.NativeField564+vm.TextState.FontSize;wraps++;}var g=l1.Glyph(gw-1+k);okWrap=g[1]==wx&&g[2]==wy&&g[3]==wx+adv11;wx+=adv11;}
+                  Syn(okWrap&&wraps>0&&advText.WrapCount==w0+wraps,"45B710 auto line-feed wrap:80 units wrap "+wraps+"x onto L.1C/size+564 as the independent pen oracle predicts:"+wErr);}
                  // Double-byte immediate fixture:with 45C560 centring gated on (catalog index>=0,pitch bit0 clear) an opener refuses (313D8 unrecovered) without mutation;
                  // otherwise one 313E8-wide record,no per-glyph 52320 rebuild,one more double-byte glyph.
                  if(nodeOk){var gd=l1.GlyphCount;var rb=advText.SameNodeRebuilds;var db0=advText.DoubleByteGlyphs;var px=l1.Glyph(gd-1)[1];string? dErr=null;
@@ -1100,8 +1451,8 @@ var deviationMax=new int[4];var idleLoop=true;var idleCallbacks=new List<int>();
                  var emptyBefore=advText.RevealedRecords;var countE=l1.GlyphCount;advText.ShowImmediate(1,"",0x80000000u);Syn(l1.GlyphCount==countE&&advText.RevealedRecords==emptyBefore,"empty text:45B710 returns0 and reveal adds nothing");
                  var lateRejected=false;try{advText.PrepareText(gsSizedNodes[0],"Z");}catch(InvalidOperationException){lateRejected=true;}Syn(lateRejected,"sealed owner rejects gameplay-time glyph preparation");
                  var dupRejected=false;try{vm.AttachNativeAdvText(advText);}catch(InvalidOperationException){dupRejected=true;}Syn(dupRejected,"second ADV text owner attachment rejected");
-                 Syn(vm.RandomState==rng,"synthetic checks leave RNG unchanged");
-                 File.WriteAllText(Path.Combine(output,"native-adv-text506-synthetic.json"),JsonSerializer.Serialize(new{status="PASS",checks=synChecks,nodeOk,drawErr,preflight,authentic8BAt66B0=f9cBefore,scope="Post-acceptance single-instruction fixtures on the same VM/text/layout/font owners after the SC0000 frontier:0x7F/0x1B5/0x8B(text+564) semantics,0x197 identical/changed secondary rebuild,malformed rejection,current-epoch immediate draw and EndLine oracle,isolated preflight refusals (unprepared glyph/DBCS/auto line-feed) before mutation,timed 0x6E/004070A0 per-pass reveal,click completion and 59394 latch,0x72 caret arming/cadence/cell oracle and root-fixture read-mark refusal,read-text database search/enqueue/growth/compaction/mark semantics,empty text,sealing;no native pixel parity claim"}));
+                 Syn(vm.RandomState==rngSyn,"synthetic checks leave RNG unchanged");
+                 File.WriteAllText(Path.Combine(output,"native-adv-text506-synthetic.json"),JsonSerializer.Serialize(new{status="PASS",checks=synChecks,nodeOk,fontReturn,drawErr,preflight,authentic8BAt66B0=f9cBefore,scope="Post-acceptance single-instruction fixtures on the same VM/text/layout/font owners after the SC0000 frontier:0x7F/0x1B5/0x8B(text+564) semantics,0x197 identical/changed secondary rebuild,malformed rejection,current-epoch immediate draw and EndLine oracle,isolated preflight refusals (unprepared glyph/DBCS/auto line-feed) before mutation,timed 0x6E/004070A0 per-pass reveal,click completion and 59394 latch,0x72 caret arming/cadence/cell oracle and root-fixture read-mark refusal,read-text database search/enqueue/growth/compaction/mark semantics,empty text,sealing;no native pixel parity claim"}));
                  return;
                 }
                 var hoverPath=new[]{"6244:71","6630:75","663C:76","6648:77","6654:5B","6670:A0","66F0:51","670C:8F","7864:55","7878:55","788C:55","78A0:5A","78BC:5F","78D8:56","78F4:A0","79EC:51","7A08:5A","7A24:A0","7A7C:77","7A88:78","7A94:1A4","7AA8:5","6718:3","3C:7F","48:1B5","54:5A","70:A0","898:6E"};

@@ -16,8 +16,10 @@ internal sealed class Sys4PreparedNativeSurfaceCreation:ISys4PreparedNativeSurfa
     private sealed class Binding
     {
         internal readonly int Slot;internal Sys4PreparedRecordRasterHost.PreparedSourcePayload? Payload;
+        internal (int Slot,int Width,int Height,int Kind)? OccurrenceRecipe;
         internal Binding(int slot)=>Slot=slot;
     }
+    internal int RecycledOccurrenceCount {get;private set;}
     internal Sys4PreparedNativeSurfaceCreation(Sys4NativeSurfaceGeometryRegistry sources,Sys4PreparedRecordRasterHost host,Sys4PreparedTargetRaster raster,Sys4PreparedNativeSurfaceWriter writer,Sys4PreparedNativeRenderTargets? targets=null)
     {
         if(!host.IsOwnedBySources(sources)||!writer.IsOwnedBy(sources,host,raster))throw new ArgumentException("Created source producer requires same table/physical/writer owners.");
@@ -46,12 +48,21 @@ internal sealed class Sys4PreparedNativeSurfaceCreation:ISys4PreparedNativeSurfa
         var payload=host.PrepareSourcePayload(key,raster.PreparedSource(key),Math.Max(width,height));
         if(!occurrences.TryGetValue(recipe,out var queue)){queue=new Queue<Sys4PreparedRecordRasterHost.PreparedSourcePayload>();occurrences.Add(recipe,queue);}queue.Enqueue(payload);PreparedOccurrenceCount++;
     }
+    internal bool HasOccurrenceRecipe(int slot,int width,int height,int kind)=>occurrences.ContainsKey((slot,width,height,kind))||prepared.ContainsKey((slot,width,height,kind));
     public bool IsOwnedBy(Sys4NativeSurfaceGeometryRegistry owner)=>ReferenceEquals(owner,sources);
     internal bool IsOwnedBy(Sys4NativeSurfaceGeometryRegistry owner,Sys4PreparedRecordRasterHost physical,Sys4PreparedTargetRaster device,Sys4PreparedNativeRenderTargets targetOwner)=>ReferenceEquals(owner,sources)&&ReferenceEquals(physical,host)&&ReferenceEquals(device,raster)&&ReferenceEquals(targetOwner,targets);
     public Sys4NativeCreatedSurface Construct(int slot,bool divided)
     {
         if(divided)throw new NotSupportedException("Native divided created source remains required.");
-        Sys4NativeCreatedSurface? source=null;source=new Sys4NativeCreatedSurface(()=>host.RetireSourceBinding(slot,source!.Geometry)){BackendBinding=new Binding(slot)};return source;
+        //A retired fresh occurrence is physically re-created (0047D980 releases then CreateTexture's a driver-fresh texture of
+        //the same recipe) and returns to its recipe pool;only the key/token identity is reused,never previous texture bytes.
+        Sys4NativeCreatedSurface? source=null;var binding=new Binding(slot);
+        source=new Sys4NativeCreatedSurface(()=>
+        {
+            var retired=host.RetireSourceBinding(slot,source!.Geometry);
+            if(retired&&binding.OccurrenceRecipe is {} recipe&&binding.Payload is {} payload)
+            {raster.RecreateRetiredOccurrence(payload.Key,payload.Token);occurrences[recipe].Enqueue(payload);binding.Payload=null;RecycledOccurrenceCount++;}
+        }){BackendBinding=binding};return source;
     }
     public int Initialize(Sys4NativeCreatedSurface source,int width,int height,int kind)
     {
@@ -60,7 +71,7 @@ internal sealed class Sys4PreparedNativeSurfaceCreation:ISys4PreparedNativeSurfa
         var recipe=(binding.Slot,width,height,kind);Sys4PreparedRecordRasterHost.PreparedSourcePayload payload;
         if(occurrences.TryGetValue(recipe,out var queue)){
             if(queue.Count==0)throw new NotSupportedException($"Fresh native allocation occurrence pool exhausted; no reusable fallback (slot{recipe.Item1} {recipe.Item2}x{recipe.Item3} kind{recipe.Item4}).");
-            payload=queue.Dequeue();ConsumedOccurrenceCount++;
+            payload=queue.Dequeue();ConsumedOccurrenceCount++;binding.OccurrenceRecipe=recipe;
         }
         else if(!prepared.TryGetValue(recipe,out payload!))throw new NotSupportedException($"Reached native created slot/dimensions were not prepared (slot{recipe.Item1} {recipe.Item2}x{recipe.Item3} kind{recipe.Item4}).");
         host.RequirePayload(payload);if(kind==0)raster.ResetCreatedContent(payload.Key,payload.Token);else raster.ResetCreatedRenderTargetContent(payload.Key,payload.Token);binding.Payload=payload;return 0;

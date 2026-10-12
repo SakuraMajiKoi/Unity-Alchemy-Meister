@@ -262,6 +262,20 @@ Progress510: native 0x223 (004215B0/004862B0) now enqueues on the canonical owne
 
 Progress511: the 47DAC0 blend selection now follows native (blend2 copy only on a selected kind1 target,otherwise sprite Begin defaults;window override for all values);the type0 queue host composites into created (0047D980) destinations via cold per-occurrence owners. The SC0000 0x223 queued fallback transition completes during the 0x21C wait@82F1C with slot51 equal to target37;the route continues to FD41B=117 and stops at the 0x6E@6184 auto line-feed wrap. Evidence:Tools/Artifacts/CombatC3Animated/NativeBlend511Acceptance.json;contracts:Doc/CombatNativeGraphicsWait.md Progress511. Factory off/C3 open/C4 gated.
 
+Progress512: 45B710 now wraps lines natively (57C==1,kinsoku 8141/8142/8176,459640/454E90 line close,4163D0,45B0A0) and retired fresh occurrences are physically re-created through a new native raster entry (release then driver CreateTexture,content unspecified). The SC0000 route continues through wrapped dialogue and repeated background loads (FD41B=125,50 waits) to the 0x1FE set-entity-axis-angle@855C frontier. Evidence:Tools/Artifacts/CombatC3Animated/NativeWrap512Acceptance.json;contracts:Doc/NativeAdvText.md Progress512. Factory off/C3 open/C4 gated.
+
+Progress513: cold rotation-command preparation lets SC0000's entity setup run;SC0000 now completes (229 lines,142 waits) and SYSTEM4 enters FIELD.BIN through a cold authored-call-table script closure. The route stops at SETMAPTEX.BIN 0x1F9@0x58,whose FIELD map-texture image is not cold-prepared. Evidence:Tools/Artifacts/CombatC3Animated/NativeEntity513Acceptance.json;contracts:Doc/NativeAdvText.md Progress513. Factory off/C3 open/C4 gated.
+
+Progress514: FIELD map setup now runs SETMAPTEX,READICON,DRAWMAP,DRAWOBJ and DRAWMINIMAP on a cold vocabulary taken from authored literal writes (258 images,76 minimap sizes) with the canonical 0x207 copier;the route stops at DRAWCH.BIN 0x1F9@0x188 (unit sprite from table 0x538C4 column7,filled by SETCH/SETEN row copies). Evidence:Tools/Artifacts/CombatC3Animated/NativeMap514Acceptance.json;contracts:Doc/NativeAdvText.md Progress514. Factory off/C3 open/C4 gated.
+
+Progress515: DRAWCH unit sprites (208 ids,key 0xFF00),38 literal kind0 creations,a canonical FIELD font closure (3192 nodes) and 129 DRAWCHP portraits are prepared cold;the route stops at DRAWCHP.BIN 0x204@0x784 (unit-name direct text). Unity Tier2 is blocked by a recorded warm-copy harness stall. Evidence:Tools/Artifacts/CombatC3Animated/NativeSprite515Acceptance.json;contracts:Doc/NativeAdvText.md Progress515. Factory off/C3 open/C4 gated.
+
+Progress516: DRAWCHP direct text (1641 authored panel strings,1188 glyph packets,870 profiles),kind1/2 literal target creations and a 4096-quad sprite capacity let FIELD run to its exit;SYSTEM4 then calls the next scheduled scenario 11543 (not a registered scene),which is not yet prepared. Unity Tier2 passes again after isolating the batch run from the Editor import worker. Evidence:Tools/Artifacts/CombatC3Animated/NativeText516Acceptance.json;contracts:Doc/NativeAdvText.md Progress516. Factory off/C3 open/C4 gated.
+
+Progress517: SYSTEM4 0x13E0 prepares the scheduled non-registered scenario SC2000 (11543) at the call (parse,ADV glyphs via an append-only sealed-owner reopen,string bank 0x322,pictures,objective strings);SC2000 runs to its exit,FIELD rebuilds the map,AIM draws its objective panel (direct text resolved for all 26 cold consumers) and is dismissed by an in-player press released after its callback latch;MVSEEK/ATSEEK/SETROUTE run and the canonical fresh start reaches the controllable FIELD wait 0xC8@0x5284. Six opcode-contract requests (0x24F/0x250/0x234/0x227/0x027/0x22E) are open in Doc/AgentCoordination. Evidence:Tools/Artifacts/CombatC3Animated/NativeScenario517Acceptance.json;contracts:Doc/NativeAdvText.md Progress517. Factory off/C3 open/C4 gated.
+
+Progress518: the parser decodes 0x24F/0x250/0x234/0x227/0x027/0x22E framing from the coordination responses (independently re-checked over the whole corpus;all 246 event-table scenarios parse);executing them still stops UnsupportedOpcode. The 517 route is unchanged. Evidence:Tools/Artifacts/CombatC3Animated/NativeScenario518Acceptance.json. Factory off/C3 open/C4 gated.
+
 Remaining gates, in dependency order:
 
 1. Authentic startup and ownership: complete required SYSTEM4/title/bootstrap path, native source initialization/load routing, window/device/target/matrix setup, font/catalog/raw state/cache and configuration provenance. Fixture font roots and opt-in cleanup profiles cannot replace reached native initialization.
@@ -275,7 +289,7 @@ Postcombat high-priority queue remains graphics/jaggedness, window/fullscreen/re
 
 Current user test optional: existing Ported Game/Build/KamidoriPort.exe, Load Data, known leftward action, verify instant complete forecast, then RMB instant FIELD return. Existing-build regression only; no corrected C3 comparison build or fresh native-timing acceptance save exists yet.
 
-Next actionable step: recover the 45B710 auto line-feed wrap (57C==1 overflow:mid-line 454E90/459640 history,4590D0 ruby split at 45BC1A,45B0A0 line end and 4647D0 overflow flags) on the canonical ADV owners for SC0000 0x6E@6184,then continue SC0000 toward GameSession and the first battle. Existing timing/state/RNG/input gates remain binding.
+Next actionable step: consume the 0x251 (and 0x2DA) renderer-command records on the canonical raster per the native 00422FF0/00486B90 contract (AIM objective panel motion),then drive the first FIELD map interaction from the controllable 0xC8@0x5284 wait toward the first battle. Integrate coordination responses for the six open opcode requests when published. Existing timing/state/RNG/input gates remain binding.
 
 
 ### Historical C3 joined native record control331 — 2026-10-08

@@ -145,11 +145,13 @@ internal sealed class Sys4PreparedNativeDirectText:ISys4PreparedNativeTextComman
         if(extentMode==1)extent=(flags&0x10000)!=0?unchecked(Extent(0x20)*2):Extent(0x8140);
         length=Sys4NativeNumericText.Format(value,width,flags,extent,ref x,output,scratch);return true;
     }
+    // Opaque diagnostic of the last refused draw: 1 unprepared string,2 reentry,3 sources busy,4 stale font selection,5 texture write refused.
+    internal int LastDrawFailure{get;private set;}
     public bool DrawText(int slot,int x,int y,string text)
     {
         if(!sources.TryReadTextSource(slot,out var geometry))return false;
         if(geometry==null||text.Length==0||text[0]=='\0')return true;
-        if(!strings.TryGetValue(text,out var bytes))return false;var length=Array.IndexOf(bytes,(byte)0);if(length<0)length=bytes.Length;
+        if(!strings.TryGetValue(text,out var bytes)){LastDrawFailure=1;return false;}var length=Array.IndexOf(bytes,(byte)0);if(length<0)length=bytes.Length;
         return Draw(slot,geometry,x,y,bytes,length);
     }
     public bool DrawAnsi(int slot,int x,int y,byte[] bytes,int length)
@@ -160,7 +162,7 @@ internal sealed class Sys4PreparedNativeDirectText:ISys4PreparedNativeTextComman
     }
     private bool Draw(int slot,Sys4NativeSurfaceGeometry geometry,int x,int y,byte[] bytes,int length)
     {
-        if(drawing||!sources.SourceSetupAllowed||!Current())return false;
+        if(drawing||!sources.SourceSetupAllowed||!Current()){LastDrawFailure=drawing?2:!sources.SourceSetupAllowed?3:4;return false;}
         writer.RequireTextBinding(slot,geometry);Preflight(bytes,length);
         Sys4PreparedNativeTextEllipse? ellipse=null;
         if(effect==3&&!ellipses.TryGetValue(EllipseKey(vm.TextState.LayoutFirst,vm.TextState.LayoutSecond),out ellipse))throw new NotSupportedException("Native direct ellipse remains unprepared.");
@@ -168,7 +170,7 @@ internal sealed class Sys4PreparedNativeDirectText:ISys4PreparedNativeTextComman
         try
         {
             shared.Native35598=0;if(geometry.Width==0||geometry.Height==0)return true;
-            if(!sources.BeginTextureWriteForCommand(slot,out _))return false;
+            if(!sources.BeginTextureWriteForCommand(slot,out _)){LastDrawFailure=5;return false;}
             try
             {
                 var baseline=unchecked(y+baselineAscent);var temporary=false;var bounds=geometry.Bounds;

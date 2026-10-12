@@ -78,6 +78,31 @@ internal sealed class Sys4PreparedNativeFontGraph
   var known=previous.CopyRecordKnownness();if(kind==2){Array.Fill(known,true,28,ansi.Length+1);Array.Fill(known,true,88,ansi.Length+2);Array.Fill(known,true,208,ansi.Length+1);}
   var next=nodes.Count;nodes.Add(new Sys4PreparedNativeFontNode(layout,gdi,history,face,size,weight,aspect,index,pitch,primaryHistory,known));edges.Add(key,next);return next;
  }
+ // Same verified rebuild as PrepareTransition;when the resulting node is byte-identical (raw layout,GDI metrics,both family histories,scalars,
+ // record knownness) to an already prepared node,the edge targets that node (generalizes the self-edge proof so repeated authored sequences close).
+ internal int PrepareCanonicalTransition(int from,int kind,int size,int weight,int aspect,string face)
+ {
+  var key=new Sys4NativeFontTransitionKey(from,kind,size,weight,aspect,face);if(edges.TryGetValue(key,out var found))return found;
+  var next=PrepareTransition(from,kind,size,weight,aspect,face);if(next!=nodes.Count-1)return next;
+  for(var n=0;n<next;n++)if(SameContent(nodes[n],nodes[next])){nodes.RemoveAt(next);edges[key]=n;CanonicalMergeCount++;return n;}
+  return next;
+ }
+ internal int CanonicalMergeCount {get;private set;}
+ private static bool SameContent(Sys4PreparedNativeFontNode a,Sys4PreparedNativeFontNode b)
+ {
+  if(a.Size!=b.Size||a.Weight!=b.Weight||a.Aspect!=b.Aspect||a.CatalogIndex!=b.CatalogIndex||a.CatalogPitch!=b.CatalogPitch||!string.Equals(a.Face,b.Face,StringComparison.Ordinal))return false;
+  for(var n=0;n<356;n++)if(a.Layout.ReadByte(n)!=b.Layout.ReadByte(n))return false;
+  for(var n=0;n<444;n++)if(a.Gdi.ReadByte(n)!=b.Gdi.ReadByte(n))return false;
+  if(!a.CopyRecordKnownness().AsSpan().SequenceEqual(b.CopyRecordKnownness()))return false;
+  return SameHistory(a.History,b.History)&&SameHistory(a.PrimaryHistory,b.PrimaryHistory);
+ }
+ private static bool SameHistory(Sys4PreparedNativeFontFamilyHistory a,Sys4PreparedNativeFontFamilyHistory b)
+ {
+  if(a.PrimaryCount!=b.PrimaryCount||a.RotatedCount!=b.RotatedCount)return false;
+  for(var n=0;n<a.PrimaryCount;n++)if(!a.CopyPrimary(n).AsSpan().SequenceEqual(b.CopyPrimary(n)))return false;
+  for(var n=0;n<a.RotatedCount;n++)if(!a.CopyRotated(n).AsSpan().SequenceEqual(b.CopyRotated(n)))return false;
+  return true;
+ }
  internal void PrepareRepeatedRebuild(int at)=>PrepareSelfTransition(at,0);
  // 163D0 re-selecting the node's own size (kind1) when it is proven not to change raw/GDI state.
  internal void PrepareRepeatedSizeRebuild(int at)=>PrepareSelfTransition(at,1);
@@ -181,6 +206,9 @@ internal sealed class Sys4PreparedNativeFontSession:ISys4PreparedNativeFontSelec
   var at=id*4+nativeEffect;if(textProfiles[at]!=null)throw new InvalidOperationException("Prepared native text profile already bound.");textProfiles[at]=profile;
  }
  internal void SealTextProfiles(){if(changing||!sources.SourceSetupAllowed)throw new InvalidOperationException("Inactive native text preparation required.");textProfilesSealed=true;}
+ // Opaque diagnostic: a profile is registered for the live node/effect (no state change).
+ internal bool HasCurrentTextProfile=>CurrentText!=null;
+ internal int CurrentTextDrawFailure=>CurrentText?.LastDrawFailure??-1;
  private Sys4PreparedNativeDirectText? CurrentText=>textProfilesSealed&&EpochCurrent&&(uint)vm.TextState.NativeField55C<=3?textProfiles[CurrentNode*4+vm.TextState.NativeField55C]:null;
  public bool DrawText(int slot,int x,int y,string text)
  {if(!sources.TryReadTextSource(slot,out var geometry))return false;if(geometry==null||text.Length==0||text[0]=='\0')return true;var producer=CurrentText;return producer!=null&&producer.DrawText(slot,x,y,text);}
@@ -213,6 +241,9 @@ internal sealed class Sys4PreparedNativeFontSession:ISys4PreparedNativeFontSelec
   finally{changing=false;}
  }
  public bool SetSizeAndRebuild(int requestedSize)=>Change(1,requestedSize,Current.Face);
+ //Query only:a prepared 4163D0 size-set edge from the current node back to itself (no mutation).
+ internal bool HasSelfSizeEdge(int requestedSize)=>!changing&&EpochCurrent&&
+  graph.TryNext(new Sys4NativeFontTransitionKey(CurrentNode,1,requestedSize,vm.TextState.FontWeight,vm.TextState.NativeField313D0,Current.Face),out var next)&&next==CurrentNode;
  public bool Rebuild()=>Change(0,vm.TextState.FontSize,Current.Face);
  public bool SelectFaceAndRebuild(string selected)=>Change(2,vm.TextState.FontSize,selected);
 }

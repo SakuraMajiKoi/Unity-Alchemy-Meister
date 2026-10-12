@@ -202,3 +202,187 @@ Evidence manifest: `Tools/Artifacts/CombatC3Animated/NativeDbcs508Acceptance.jso
   - **Frontier:** canonical `0x28` transition @0x51B0, which fails closed.
 - **Fail-closed:** openers under centring (313D8), 0x8140, truncated lead bytes, trail-0 keys, aspect 0/2, the 548 = 0 producer and the GDI device. ADV draw `NotSupportedException`s in 0x6E/0x6F/0x196 now stop as `InvalidOperand` (Progress507).
 
+## Progress512: 45B710 auto line-feed wrap and physical re-creation of fresh occurrences
+
+Evidence manifest: `Tools/Artifacts/CombatC3Animated/NativeWrap512Acceptance.json`. Research: `NativeRuby507Funcs/function-0045b710.txt` @0045B9A4..0045BCA7 and `NativeWrap512Funcs` (004163D0, 004647D0, 00459640), re-read by the primary.
+
+- **Wrap trigger:** before each unit, `4647D0(pen.x + (short)313E8/(3−nb), pen.y + (short)313EA)` (aspect 1) returns the overflow bits:
+  - Bit 1 with 57C (AutoLineFeed) = 1 wraps, unless the unit is 8141/8142/8176 (、。」), which keep drawing past the edge.
+  - Bit 2 without bit 1 is the 407AB0 error (fail-closed).
+- **Wrap sequence (0045BA18..0045BCA7):**
+  1. The line so far (start pointer up to the current unit) is copied.
+  2. While flags ≥ 0, 459640 logs history with rect start/rec[n−2].right,bottom; then 454E90 retains it with the same arguments as the tail.
+  3. A non-NULL reading takes a proportional split into 4590D0. This stays fail-closed: a wrap with ruby is refused in the preflight.
+  4. `4163D0(313D4)` performs the 0x75 same-size setter: 313D4/4D0/18E54 writes, the 452080 calibration (aspect ≠ 0) and the 52320 rebuild. The port requires a prepared self edge in the preflight.
+  5. `45B0A0(slot, flags)` moves the pen to L.1C and down size+564, with history flags|8.
+  6. The line restarts at the new pen, and the current unit is then drawn there.
+
+  The tail history/retained entries use the last line's start and text. A wrap can occur before the first unit when the pen is already at the edge.
+- **Fresh occurrences (0x1F8/004862B0 re-creation):** when a created slot is retired, the occurrence is physically re-created through the new native `sys4_target_recreate_created_render_target`, then returned to its recipe pool. Kind-0 sources use `prepare_created_source` instead.
+  - The re-create releases the old texture, then `CreateTexture`s a driver-fresh texture of the same size and format, as 0047D980 does.
+  - Content is unspecified (new ContentVersion). A still-selected target is refused.
+  - Previous texture bytes are never deliberately reused. Raster DLL `TargetRaster512`. The Unity Occurrences322 fixture asserts the re-creation path; the earlier no-reuse exhaustion expectation is superseded, with failure e628baa38a5a27472218ac03 retained.
+- **Authentic route:**
+  - One wrap @0x6184.
+  - 19 physical re-creations across repeated background-helper loads.
+  - Seven ruby lines; the empty 0x196 @0x6590 draws nothing.
+  - 50 waits; background FD41B = 125.
+  - **Frontier:** `0x1FE` set-entity-axis-angle @0x855C, not routed on the canonical owners.
+
+## Progress513: SC0000 completion and FIELD.BIN entry
+
+Evidence manifest: `Tools/Artifacts/CombatC3Animated/NativeEntity513Acceptance.json`.
+
+- **Rotation preparation:** the startup route's record registry now prepares the 0x1FE/0x21F rotation commands cold (`PrepareRotationCommands`, NativeRotationMath223). SC0000's entity setup (0x219/0x217/0x1FF/0x1FE) runs on the canonical raw-record owners.
+- **SC0000 completion:** 229 timed lines, 142 native 0x72 waits (all marks drained, the last one by a later 0x71) and seven ruby lines. Control returns to SYSTEM4, whose global-0 mode dispatch calls FIELD.BIN (17735) with a literal call-script at 0x1C08. RNG is unchanged up to that call; 102 authored 0x60 draws follow it.
+- **Cold script closure:** literal call-script targets, plus authored call tables.
+  - A table is recognised by a 0x61/0x12C index-int-pointer whose register feeds an opcode-3 call within three instructions. Literal 0x55 writes of .BIN resource ids into [base, base+4096) join the closure, iterated to a fixpoint. Examples: CALCCC 3D4260 and FIELD 3D4180.
+  - 178 scripts are parsed. Script 870 contains opcode 0x24F, which the parser does not yet decode, so it stays unprepared (fail-closed if reached).
+  - The seed is only the reached SYSTEM4 0x1C08 site; other SYSTEM4 mode targets, including collection paths, are not seeded.
+- **Frontier:** SETMAPTEX.BIN (17553) `0x1F9` @0x58 loads a map texture whose id comes from global 0x140414 (slot 62, key local 7). The FIELD map-texture vocabulary is not cold-prepared, so it fails closed. The probe's continuation budget was raised to 80000 passes.
+
+## Progress514: FIELD map vocabulary to the DRAWCH frontier
+
+Evidence manifest: `Tools/Artifacts/CombatC3Animated/NativeMap514Acceptance.json`.
+
+The cold image and created-slot vocabulary comes only from authored literal writes in the prepared script closure. Each consumer's load site is checked against effective bytes: SETMAPTEX against ENG_Patched SHA 5C9175DC…; READICON and DRAWMINIMAP against ALF_ORIGINAL identities, because no patched listing exists. All imagery is opaque (dimensions/hashes only).
+
+| Consumer | Image or slot source | Prepared vocabulary |
+|---|---|---|
+| SETMAPTEX.BIN (17553) | Global 0x140414/0x140415 → slots 62/63 | All literal 0x55 writes (STINIT family) |
+| SETMAPTEX.BIN | Literals 13360/17566 → slots 64/65 | The two literals |
+| SETMAPTEX.BIN | Layer loop over 0x140432 entries 1..19 → slots 82+i; a negative entry selects alternate 0x2A3629[i] | Literal writes to the entries and the alternates; extent ends at the next indexed base, 0x2A363E |
+| SETMAPTEX.BIN, `0x249` divided | 0x2A363E[0x1404AA[k]], slot counter from 102 | Literal OBINIT writes; extent ends at the next indexed base, 0x2A36A2 |
+| READICON.BIN (17496) | 0x2D3018/0x2B10BC, stride 17, column FD42D → slot FD437 | Column-6 literal writes (EBINIT/ITINIT). Every prepared caller (SETMAPTEX, DRAWCHP) authors FD42D = 6; key −1; reload skipped when 0x216 reports the same resource. |
+| DRAWMINIMAP.BIN (17523) | Creates kind-0 slots 66/67/68 at (32+10·W)×(32+10·H) from globals 0x4287/0x4288 | Every literal W write is immediately followed by its literal H write (MPINIT): 76 sizes × 3 slots of fresh occurrences |
+
+- **Prepared totals:** 258 images, 36 of them divided; 61.9M pixels. Setup cost is about 1.4 s and is recorded separately as non-deterministic setup time.
+- **Append namespaces:** ids with a nonzero high byte (`$1$`/`$2$`/`$3$` scripts) are not in the closure and stay unprepared.
+- **Copier:** the canonical startup owner now attaches its private writer as the `0x207` copier (DRAWMINIMAP copies from slot 64).
+- **Route:** FIELD runs SETMAPTEX → READICON → DRAWMAP → DRAWOBJ → DRAWMINIMAP, with both exits executed. RNG shows 102 authored draws; text and ADV state are unchanged from 513.
+- **Frontier:** DRAWCH.BIN (17493) `0x1F9`@0x188 loads a unit sprite from 0x538C4[unit][7] (stride 15) into slot 142+unit with key 0xFF00. Column 7 is filled by SETCH/SETEN row copies from master tables, not by literals, so it fails closed until that dataflow is recovered.
+- **Correction:** the first final run (NativeMap514Final) reused a stale probe binary; its repeat difference is recorded as failure 8b14a116761e89f52193f705. NativeMap514Final2 ran on the rebuilt binary. An `--advance` rerun into the already used Advance514 directory refused its existing save evidence (failure 63de27d72dd93f7d7433a98d, harness misuse); the gate passed in the fresh Advance514b directory.
+
+## Progress515: unit sprites, canonical font closure and portraits to the DRAWCHP direct-text frontier
+
+Evidence manifest: `Tools/Artifacts/CombatC3Animated/NativeSprite515Acceptance.json`.
+
+**Unit sprites (DRAWCH.BIN 17493).** The sprite id is 0x538C4[0x2A9B89][7] (stride 15), loaded into slot 142+unit with literal key 0xFF00 (packed 0xFF00FF00).
+- 0x538C4 rows are filled only by:
+  - SETCH: element copy from 0x2D3018[0x642C9[..]] or 0x2B10BC[0x2A9B8B] (stride 17, same column);
+  - SETEN: a 15-cell `0x1B0` block between 0x2B10BC and 0x538C4 rows.
+- No literal write targets 0x538C4.
+- The `0x1B0` operand order is still unresolved: the docs say source first, and the native handler hasn't been checked. Either reading leaves column 7 sourced only from master column 7.
+- Vocabulary: the literal column-7 writes of 0x2D3018/0x2B10BC (ITINIT/EBINIT), 208 base-namespace ids.
+- Identities checked against ALF_ORIGINAL: DRAWCH 0130F35A…, SETCH 830B36B0…, SETEN 95D63C44….
+- The dataflow came from a read-only subagent trace and was re-verified by the primary agent (literal counts 316/49/21/6 and 23/3).
+
+**Portraits (DRAWCHP.BIN 13362).** `0x249`@0x418 loads divided 0x538C4[0x428B][local1] into slot 69 with key −1.
+- local1 ∈ {0,1,2} comes from literal moves @0x284/0x2DC/0x2FC, selected by HP ratio.
+- Vocabulary: master columns 0..2 (129 divided images). DRAWCHP is checked against its ENG_Patched identity BFFFA178….
+
+**Literal creations.** Every all-literal kind-0 `0x1F8` recipe in the prepared closure without a pool gets one fresh occurrence: 38 recipes, including DRAWCHP slot 71 at 1024×576.
+- `Sys4PreparedNativeSurfaceCreation.HasOccurrenceRecipe` is a pure query, so existing pools and recycle counts are unchanged.
+
+**Canonical font closure.** `Sys4PreparedNativeFontGraph.PrepareCanonicalTransition` runs the same verified rebuild as `PrepareTransition`. When the result is byte-identical to an existing node, the edge targets that node. Compared content:
+- raw layout (356 bytes) and GDI metrics (444 bytes);
+- both family histories;
+- size, weight, aspect, catalog index and pitch;
+- record knownness.
+
+This generalizes the existing self-edge proof.
+- **Operations closed over**, from the reached ADV sized nodes:
+  - literal `0x75` sizes in the prepared closure {8,12,14,16,18,20,22,24,26,28,32};
+  - `0x2BD` weights {0,700};
+  - authored `0x2DB` aspects (none in the effective closure);
+  - catalog-present configured faces for `0x1A5` (one);
+  - plain kind-0 colour/`0x78` rebuilds.
+- **Result:** 3192 nodes after 41,492 byte-identical merges. Setup cost is about 12 s, recorded as non-deterministic setup time.
+- **Exclusions:** SELFONT.BIN@0x2E68 (the config font chooser) selects an enumerated local face string. It cannot be cold-prepared and fails closed if reached.
+- **Gating:** DRAWCHP gates its font block on `306C != 8` and then writes `306C = 8` (@0xE4/0x154). The run takes that path, so the stop-state 306C is 8.
+
+**Font return to ADV.** After DRAWCHP's face selection at size 16, the scaled record's lfWidth (layout byte 64) and two GDI metric words differ from the pre-FIELD ADV node. That difference is real native state, not a deduplication artefact. A later size change keeps it; a `0x1A5` face selection at size 22 rewrites it.
+- The synthetic prelude returns through `0x2BD(1)`, `0x75(22)`, `0x1A5(global 0x279)`, `0x75(22)` to the prepared ADV node 12. The existing ADV synthetics then run unchanged.
+- The SC0000 line oracle now captures font size and reference advance per line instead of reading end state.
+
+**Rejected change.** A `0x75` pre-mutation guard (`CanSetSize`) contradicted the established Editor contract: an unprepared size keeps native store-then-rebuild order and leaves a terminal, unaccepted epoch. Unity failure 9316169bb87afa832a37365b; the guard was reverted.
+
+**Frontier:** DRAWCHP.BIN `0x204`@0x784 draws the unit name (global-string table 0x2E9F[0x53BB2[unit]]) into slot 71. The canonical startup route has no prepared direct-text owner attached yet.
+- That owner needs per-node/effect text profiles, format-5 glyph packets for the authored name/class string vocabulary (tables 0x2E9F, 0x4228, 0x5998, plus literals), and `0x205` numeric extents.
+
+## Progress516: FIELD unit-panel direct text and FIELD completion to the next-scenario frontier
+
+Evidence manifest: `Tools/Artifacts/CombatC3Animated/NativeText516Acceptance.json`.
+
+**Direct-text owner (DRAWCHP 0x204/0x205).** The canonical font session is now attached as the VM's prepared text producer.
+- **String vocabulary:** every literal `0x192` set-string into the authored panel tables, plus DRAWCHP's literal `0x204` operands. Opaque in evidence: count and SHA-256 only.
+  - Tables: 0x2E9F (indexed by 0x53BB2), 0x4228 (0x53C48) and 0x5998 (0x546A2).
+  - Extents end at the next string-bank base: 0x3287, 0x49F8 and 0x5D80.
+  - A read-only inventory found no non-literal writers into these tables; the primary agent checked the bases and extents against the index.
+- **Numeric glyphs:** the `0x205` alphabet is the formatter's complete output set (Sys4NativeNumericText): half-width `0..9 - + #` or their full-width forms.
+- **Packets:** format 5, one per raw/catalog/reference signature and character.
+- **Profiles:** one per prepared font node at a DRAWCHP `0x75` size {14,16,20}, effect 1 (DRAWCHP's `0x78(1)`).
+- **Totals:** 1641 strings, 99 characters, 12 signatures, 1188 packets and 870 profiles, sealed before the run. Setup cost is recorded as non-deterministic setup time.
+
+**Kind-1/2 literal creations.** All-literal `0x1F8` recipes of kind 1/2 (e.g. DRAWCHP slot 70 at 64×256, kind 1) follow the SC0000 helper target recipe: opening-profile opaque capability, selected native target and sprite selected-destination setup. That adds 4 target recipes (42 literal recipes in total).
+
+**Sprite capacity.** The canonical host's CPU quad preallocation rises from 16 to 4096. This is not a native constant:
+- D3DX sprite batches grow, and the native submit chunks at 4096 quads.
+- So any capacity at least the per-Begin quad count is equivalent.
+- Exceeding 4096 fails closed.
+
+**FIELD completion.** FIELD runs DRAWCHP (direct text, then `0x20D/0x20E/0x222/0x2DA/0x23B`) and ENTERMAP, executes its exit, and returns to SYSTEM4.
+- DRAWCHP's `306C = 8` sends the next ADV loop pass through set-font/`0x197`: the secondary rebuild count is 2 after FIELD, 1 at the FIELD call.
+- The SC0000-era end-state checks now snapshot at the SYSTEM4 0x1C08 FIELD call: secondary rebuild count, transition mode 8 and RNG.
+
+**Frontier.** SYSTEM4 0xBC8 sets 0x4F6 = 0x1372DD[0xFEC10]; 0x13E0 then calls scenario 11543, which the cold closure doesn't hold.
+- The opaque registered-scene catalog (46 scenes) is read at the stop, and 11543 is not registered.
+- SCINIT authors 4158 literal writes into the event-to-scenario table, 246 distinct scenario scripts in all.
+- Holding them requires a scenario-loading preparation strategy: parse plus per-scenario text glyphs at the authored call boundary. It must keep registered scenes behind the established guard and never prepare their text.
+
+**Unity.** UnityQueueHost515Frame4 passed on the current runtime sources (no runtime change since) after the batch harness set the Editor's desired import-worker count to 0 for the owned run (user setting restored).
+- An import worker still started in that run, so the isolation's causal effect is unproven. Earlier stalls: failures 65e67edb1c605915a3e489bf and ee8bc022dab421a798e6464a.
+
+**Quarantine note.** The string-table inventory subagent disclosed that its first passes parsed opcode bytes of quarantined listings (CGMODE/HMODE/ROOM/SETROOM) and briefly copied CGINIT listing bytes to scratch before deleting them. Nothing from them was printed or summarised, and its final results exclude those scripts. This is recorded as a protocol deviation.
+
+
+## Progress517: scenario-load boundary, SC2000 and the controllable FIELD wait
+
+Evidence manifest: `Tools/Artifacts/CombatC3Animated/NativeScenario517Acceptance.json`. Static inventory: `Tools/Artifacts/CombatC3Animated/ScenarioInventory517/scenario-event-inventory.json` (later inventory runs `517b`..`517e` add AIM/FIELD operand dumps and the 0x27B..0x280 corpus references).
+
+**Scenario-load boundary.** SYSTEM4 0x13E0 `call-script global4F6` reaches the loader 0040E6B0, which parses the callee synchronously at the call. The port prepares the scheduled scenario at that same call, before the VM continues:
+- **Eligibility:** a literal SCINIT event-table entry (0x55 writes into 0x1372DD..0x3D4180: 4158 writes, 246 scenarios) that is not a registered scene. The opaque catalog (46 scenes) is read at the call. Registered scenes are never parsed for text, prepared or shown; anything else fails closed as before.
+- **Parse and closure:** the scenario plus its literal call-script targets and authored call tables, to a fixpoint (parse-only).
+- **ADV text:** 0x6E/0x196 glyph packets at the reached ADV nodes, the live font node at the boundary, and every node the sealed canonical graph reaches from them under the scenario's own literal 0x75 sizes, 0x2BD weights and (if authored) 0x1A5 faces.
+- **String banks:** a 0x6E drawing through a pointer bound by 0x61/0x12C into a type-5 bank gets every literal 0x192 assignment into that bank, up to the next indexed type-5 base. SC2000 draws 0x322 + [306D]·5 + [306F]: 0x322..0x16AA, 308 literal writes, no non-literal writers.
+- **Pictures:** the authored routine (0x1F9 global FD41B, slot FD437, key local0 = −1) is checked at each site; literal FD41B ids are prepared unless the cache already holds that key/mode variant.
+- **Direct text:** the scenario's literal 0x192 assignments to globals or banks drawn by cold 0x204 consumers join the direct-text vocabulary. Example: SC2000 assigns the AIM objective strings 0x27B..0x280.
+
+**Runtime contracts added.**
+- `Sys4NativeAdvText.ReopenAtLoadBoundary()`: only a sealed owner with idle sources may reopen, and the caller reseals before the VM continues. Packets and ruby extents are append-only: existing ids, records and extents are unchanged. Glyph packets are a port artifact (native GDI rasterizes on demand), so no native semantics change.
+- `Sys4PreparedCachedImageLoader.HasVariant` is a pure query.
+- Opaque diagnostics: the unprepared ADV draw unit (node and byte width), `Sys4PreparedNativeDirectText.LastDrawFailure` codes and `HasCurrentTextProfile`.
+- Synthetics: one reopen per sealed owner; a second reopen and post-reseal preparation both refuse; no packet change; `HasVariant` is pure.
+
+**Direct-text vocabulary for all cold consumers.** The DRAWCHP-only rule now covers every 0x204 consumer in the cold closure (26 scripts, AIM.BIN among them). Each drawn string operand is resolved through its reaching assignments (0x192 is plain assignment):
+- a literal;
+- a global's literal assignments, including assignments made through bank-bound string pointers (FIELD@0x18D8 copies 0x249F[stage·6+k] into 0x27B+k);
+- a pointer bank;
+- a local string's assignments within the same script.
+
+The union over-approximates. Unresolved sources stay recorded and fail closed at draw time (AIM: 0 unresolved). Totals: 5091 strings, 267 characters, 12282 packets, 6412 profiles.
+
+**Route.** After SC2000 (11543, ENG_Patched SHA-256 311F838D…) runs to its exit, SYSTEM4 runs CHECKCONTRACT and FIELD rebuilds the map (MPINIT, STINIT, SETOBJ, the minimap, SETSTAGEFLAG, DRAWCHP, RENDERMAP/SETROOM/CALCOCC/DRAWMAP/DRAWOBJ). FIELD then calls AIM.BIN. AIM's objective panel draws, and AIM polls (0xCD, 0xA0, 0xC8(1)) its 50 ms 0xCC callback, which reads 0x108 buttons.
+- **Dismissal:** an in-player `Sys4InputSnapshot` press is applied at the first poll. The release is applied only after the callback's latch instruction (0x135@0x538) has executed, so the wait is never auto-skipped.
+- **After AIM:** AIM exits, and FIELD activates the retained contexts MVSEEK (31) then ATSEEK (29) and SETROUTE (30). It reaches the controllable FIELD cooperative wait `0xC8@0x5284`, the same endpoint as the legacy 2026-08-28 evidence, now from a canonical fresh start.
+
+**Evidence scoping.** SC0000/first-FIELD assertions read an ADV counter snapshot taken read-only at the load boundary (the 516 stop state). Their list evidence is trimmed to the boundary. The full post-boundary evidence is reported separately (`advEnd`, `afterLoad`, `ownerRuns`).
+
+**Open.**
+- The 0x251 renderer-command records (AIM panel motion; native 00422FF0/486B90) are stored but not consumed by the canonical raster.
+- 0x2DA follows the same pattern on the canonical route.
+- 27 event-table scenarios do not parse: opcodes 0x24F/0x250/0x234/0x227/0x027/0x22E. Native contracts were requested from the research workstream: `claude-request-d5ef49b0a4664ffc989797d98c398b6e`, `-d03d16852f2b45c696977bfd57b42dc1`, `-95cbc4af5c0e44fc82d3e56f329809bf`, `-25c40a3f529d4a0abdf8d43e1c90ef12`, `-5740cb95e83c403a9daa3c9d68da69f4`, `-c5b07ac330fa4b7fa7cb0f12e1bda0ac`.
+- Boundary preparation is synchronous at the call: SC2000 takes about 0.9 s, recorded as loading cost, not gameplay frames.
+- Scenario image memory is never released.
+- FIELD presentation is not compared to native, and there is no GameSession/Unity production integration.
+- First battle not reached.
