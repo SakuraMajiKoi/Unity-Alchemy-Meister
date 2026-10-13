@@ -233,6 +233,48 @@ API HRESULT sys4_target_fade(Context* c,std::uint64_t destination,std::uint64_t 
   const HRESULT ended=effectMethod<EffectCall>(effect,67)(effect);check(work);check(ended);
  });
 }
+// Native type3 queue shader branch (00489314..0048944D): technique ZoomBlur (mode1:CenterU/CenterV/Length) or SlideBlur
+// (mode0:Angle/Width/Height/Length) of the prepared auxiliary effect, Tex0 = source, full destination quad (481FF0),
+// Begin(0) and the native loop over every returned pass with BeginPass/CommitChanges/EndPass. The effect declares no blend
+// state, so ambient device state is left as current apart from the native ZENABLE/ZWRITEENABLE false->true toggles.
+API int sys4_target_blur_abi(){return 1;}
+static HRESULT blur(Context* c,std::uint64_t destination,std::uint64_t source,std::uint64_t effectKey,const char* technique,const char* const* names,const float* values,int count){
+ if(!c||destination==source)return E_INVALIDARG;
+ return guarded([&](){
+  auto& in=c->target(source);auto& out=c->target(destination);
+  auto found=c->effects.find(effectKey);if(found==c->effects.end()||!c->scene.active||!in.texture.p)throw Failure{E_INVALIDARG};
+  auto* device=c->device.p;auto* effect=found->second->object.p;
+  c->select(out);
+  check(effectMethod<EffectHandle>(effect,58)(effect,technique));
+  for(int i=0;i<count;i++)check(effectMethod<EffectFloat>(effect,30)(effect,names[i],values[i]));
+  check(effectMethod<EffectTexture>(effect,52)(effect,"Tex0",in.texture.p));
+  UINT passes=0;check(effectMethod<EffectBegin>(effect,63)(effect,&passes,0));
+  HRESULT work=S_OK;bool inPass=false;
+  try{
+   for(UINT pass=0;pass<passes;pass++){
+    check(effectMethod<EffectPass>(effect,64)(effect,pass));inPass=true;
+    check(effectMethod<EffectCall>(effect,65)(effect));
+    const float right=static_cast<float>(static_cast<double>(out.width)-0.5),bottom=static_cast<float>(static_cast<double>(out.height)-0.5);
+    const FadeVertex vertices[]={{-.5f,-.5f,0,1,0xffffffff,0,0,0,0},{right,-.5f,0,1,0xffffffff,1,0,1,0},
+     {-.5f,bottom,0,1,0xffffffff,0,1,0,1},{right,bottom,0,1,0xffffffff,1,1,1,1}};
+    check(device->SetFVF(0x244));check(device->SetRenderState(D3DRS_ZENABLE,FALSE));check(device->SetRenderState(D3DRS_ZWRITEENABLE,FALSE));
+    HRESULT draw=device->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP,2,vertices,sizeof(FadeVertex));
+    check(device->SetRenderState(D3DRS_ZENABLE,TRUE));check(device->SetRenderState(D3DRS_ZWRITEENABLE,TRUE));check(draw);
+    check(effectMethod<EffectCall>(effect,66)(effect));inPass=false;
+   }
+  }catch(Failure error){work=error.result;}
+  if(inPass)effectMethod<EffectCall>(effect,66)(effect);
+  const HRESULT ended=effectMethod<EffectCall>(effect,67)(effect);check(work);check(ended);
+ });
+}
+API HRESULT sys4_target_zoom_blur(Context* c,std::uint64_t destination,std::uint64_t source,std::uint64_t effectKey,float centerU,float centerV,float length){
+ static const char* const names[]={"CenterU","CenterV","Length"};const float values[]={centerU,centerV,length};
+ return blur(c,destination,source,effectKey,"ZoomBlur",names,values,3);
+}
+API HRESULT sys4_target_slide_blur(Context* c,std::uint64_t destination,std::uint64_t source,std::uint64_t effectKey,float angle,float width,float height,float length){
+ static const char* const names[]={"Angle","Width","Height","Length"};const float values[]={angle,width,height,length};
+ return blur(c,destination,source,effectKey,"SlideBlur",names,values,4);
+}
 API HRESULT sys4_target_fade_state(Context* c,std::uint32_t* flags){
  if(!c||!flags)return E_POINTER;
  return guarded([&](){

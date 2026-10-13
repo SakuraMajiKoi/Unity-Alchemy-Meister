@@ -20,6 +20,12 @@ internal sealed class Sys4PreparedNativeSurfaceCreation:ISys4PreparedNativeSurfa
         internal Binding(int slot)=>Slot=slot;
     }
     internal int RecycledOccurrenceCount {get;private set;}
+    // Native 0047D980 allocates synchronously at the reached 0x1F8. A kind0 recipe whose dimensions are only known at run time (e.g. BUNKI's
+    // text-sized slot from measured extents) cannot be cold-prepared; with this explicit owner policy it gets one fresh occurrence at the call,
+    // only while the physical host is idle (no draw/manager pass). Never reuses previous texture bytes;kind1/2 stay fail-closed.
+    private Func<ulong>? onDemandKind0Keys;
+    internal int OnDemandAllocationCount {get;private set;}
+    internal void EnableOnDemandKind0(Func<ulong> keys){if(onDemandKind0Keys!=null||keys==null)throw new InvalidOperationException("On-demand kind0 policy requires one explicit key owner.");onDemandKind0Keys=keys;}
     internal Sys4PreparedNativeSurfaceCreation(Sys4NativeSurfaceGeometryRegistry sources,Sys4PreparedRecordRasterHost host,Sys4PreparedTargetRaster raster,Sys4PreparedNativeSurfaceWriter writer,Sys4PreparedNativeRenderTargets? targets=null)
     {
         if(!host.IsOwnedBySources(sources)||!writer.IsOwnedBy(sources,host,raster))throw new ArgumentException("Created source producer requires same table/physical/writer owners.");
@@ -70,10 +76,19 @@ internal sealed class Sys4PreparedNativeSurfaceCreation:ISys4PreparedNativeSurfa
         if(source.BackendBinding is not Binding binding)throw new NotSupportedException("Reached native created source has no prepared owner.");
         var recipe=(binding.Slot,width,height,kind);Sys4PreparedRecordRasterHost.PreparedSourcePayload payload;
         if(occurrences.TryGetValue(recipe,out var queue)){
-            if(queue.Count==0)throw new NotSupportedException($"Fresh native allocation occurrence pool exhausted; no reusable fallback (slot{recipe.Item1} {recipe.Item2}x{recipe.Item3} kind{recipe.Item4}).");
-            payload=queue.Dequeue();ConsumedOccurrenceCount++;binding.OccurrenceRecipe=recipe;
+            if(queue.Count==0&&(kind!=0||onDemandKind0Keys==null))throw new NotSupportedException($"Fresh native allocation occurrence pool exhausted; no reusable fallback (slot{recipe.Item1} {recipe.Item2}x{recipe.Item3} kind{recipe.Item4}).");
+            if(queue.Count==0){var key=onDemandKind0Keys!();host.RequireInactivePreparation(raster);if(raster.HasPreparedSource(key))throw new InvalidOperationException("On-demand created source physical key already owned.");
+                raster.PrepareCreatedSource(key,width,height);payload=host.PrepareSourcePayload(key,raster.PreparedSource(key),Math.Max(width,height));OnDemandAllocationCount++;}
+            else payload=queue.Dequeue();
+            ConsumedOccurrenceCount++;binding.OccurrenceRecipe=recipe;
         }
-        else if(!prepared.TryGetValue(recipe,out payload!))throw new NotSupportedException($"Reached native created slot/dimensions were not prepared (slot{recipe.Item1} {recipe.Item2}x{recipe.Item3} kind{recipe.Item4}).");
+        else if(!prepared.TryGetValue(recipe,out payload!))
+        {
+            if(kind!=0||onDemandKind0Keys==null||width<=0||height<=0)throw new NotSupportedException($"Reached native created slot/dimensions were not prepared (slot{recipe.Item1} {recipe.Item2}x{recipe.Item3} kind{recipe.Item4}).");
+            var key=onDemandKind0Keys();host.RequireInactivePreparation(raster);if(raster.HasPreparedSource(key))throw new InvalidOperationException("On-demand created source physical key already owned.");
+            raster.PrepareCreatedSource(key,width,height);payload=host.PrepareSourcePayload(key,raster.PreparedSource(key),Math.Max(width,height));
+            occurrences.Add(recipe,new Queue<Sys4PreparedRecordRasterHost.PreparedSourcePayload>());binding.OccurrenceRecipe=recipe;OnDemandAllocationCount++;ConsumedOccurrenceCount++;
+        }
         host.RequirePayload(payload);if(kind==0)raster.ResetCreatedContent(payload.Key,payload.Token);else raster.ResetCreatedRenderTargetContent(payload.Key,payload.Token);binding.Payload=payload;return 0;
     }
     public void Bind(int slot,Sys4NativeCreatedSurface source)

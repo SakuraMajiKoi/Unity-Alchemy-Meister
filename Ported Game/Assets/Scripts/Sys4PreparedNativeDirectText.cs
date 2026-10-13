@@ -89,16 +89,28 @@ internal sealed class Sys4PreparedNativeDirectText:ISys4PreparedNativeTextComman
         }
         baselineAscent=aspect==1?referenceAscent:baseFont.Ascent;
         styleEpoch=vm.TextState.StyleChangeCount;faceEpoch=vm.TextState.FontFaceSetCount;weightEpoch=vm.TextState.FontWeightSetCount;effectEpoch=vm.TextState.NativeField55CSetCount;aspectEpoch=vm.TextState.NativeField313D0SetCount;
-        for(var n=1;n<=shared.PacketCount;n++)
+        SelectPackets(raw);
+        if(requested<1||requested>4096||familyIndex<1||familyIndex>4094||selectedPackets.Count==0||
+            !(fontSession==null?Current():fontSession.KnowsTextProfile(fontNode,effect,raw,requested,aspect,weight,face)))
+            throw new ArgumentException("Captured direct profile must match current logical/native font and existing history.");
+    }
+    private int scannedPackets;
+    private void SelectPackets(byte[] raw)
+    {
+        for(var n=scannedPackets+1;n<=shared.PacketCount;n++)
         {
             var packet=shared.Packet(n);
             var matches=packet.MatchesBase(raw,requested,aspect,0);
             if(matches&&fontSession!=null){var node=fontSession.PreparedNode(fontNode);matches=packet.MatchesQuery(raw,requested,aspect,0,node.CatalogIndex,node.CatalogPitch,unchecked((uint)node.Layout.ReadIntReferenceBox()));}
             if(matches)selectedPackets[packet.Character]=n;
         }
-        if(requested<1||requested>4096||familyIndex<1||familyIndex>4094||selectedPackets.Count==0||
-            !(fontSession==null?Current():fontSession.KnowsTextProfile(fontNode,effect,raw,requested,aspect,weight,face)))
-            throw new ArgumentException("Captured direct profile must match current logical/native font and existing history.");
+        scannedPackets=shared.PacketCount;
+    }
+    // Script-load boundary: select packets appended to the shared pool since the last scan (same matching rule; existing selections unchanged).
+    internal void SelectAppendedPackets()
+    {
+        if(drawing||!sources.SourceSetupAllowed)throw new InvalidOperationException("Inactive direct text owner required to select appended packets.");
+        SelectPackets(baseFont.CopySelectedLogFont());
     }
     public bool IsOwnedBy(Sys4Vm owner,Sys4NativeSurfaceGeometryRegistry table)=>ReferenceEquals(owner,vm)&&ReferenceEquals(table,sources);
     internal bool IsBoundToFontSession(Sys4PreparedNativeFontSession owner,int node,int nativeEffect)=>ReferenceEquals(owner,fontSession)&&fontNode==node&&effect==nativeEffect;

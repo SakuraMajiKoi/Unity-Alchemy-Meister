@@ -11,6 +11,17 @@ static class ScenarioEventInventory
  const uint TableBase=0x1372DD;
  public static void Run(LegacyGameVfs vfs,string output)
  {
+  // Optional opaque reference scan:KAMI_REFS="ids|*:loHex:hiHex" lists every instruction with a type-5/8/14 bank operand in [lo,hi) (or any type-5 operand there).
+  if(Environment.GetEnvironmentVariable("KAMI_REFS") is string refs){var q=refs.Split(':');var lo=Convert.ToUInt32(q[1],16);var hi=Convert.ToUInt32(q[2],16);var ids=q[0]=="*"?Enumerable.Range(0,0x10000):q[0].Split(',').Select(int.Parse);var hits=new List<object>();
+   foreach(var rid in ids){VfsEntry e;try{e=vfs.ResolveNumeric(rid);}catch(Exception x)when(x is IOException or InvalidDataException or KeyNotFoundException or ArgumentException or InvalidOperationException){continue;}
+    if(!e.LogicalId.EndsWith(".BIN",StringComparison.OrdinalIgnoreCase))continue;Sys4Script sc;try{sc=Sys4ScriptParser.Parse(e.ReadAllBytes());}catch(Sys4FormatException){continue;}
+    var ins=sc.Instructions;for(var k=0;k<ins.Count;k++)if(ins[k].Arguments.Any(a=>a.Type==5&&a.RawValue>=lo&&a.RawValue<hi))hits.Add(new{rid,e.LogicalId,ins[k].ByteOffset,ins[k].Opcode,args=ins[k].Arguments.Select(a=>new long[]{a.Type,unchecked((int)a.RawValue)}).ToArray(),next=k+1<ins.Count?new{ins[k+1].ByteOffset,ins[k+1].Opcode,args=ins[k+1].Arguments.Select(a=>new long[]{a.Type,unchecked((int)a.RawValue)}).ToArray()}:null});}
+   File.WriteAllText(Path.Combine(output,"refs.json"),JsonSerializer.Serialize(hits,new JsonSerializerOptions{WriteIndented=true}));return;}
+  // Optional opaque window dump:KAMI_DUMP="resource:fromHex:toHex[;...]" writes script-window.json and returns (no full inventory).
+  if(Environment.GetEnvironmentVariable("KAMI_DUMP") is string dump){var windows=new List<object>();
+   foreach(var spec in dump.Split(';')){var q=spec.Split(':');var id=int.Parse(q[0]);var lo=Convert.ToInt32(q[1],16);var hi=Convert.ToInt32(q[2],16);var e=vfs.ResolveNumeric(id);var sc=Sys4ScriptParser.Parse(e.ReadAllBytes());
+    windows.Add(new{id,e.LogicalId,sha256=Convert.ToHexString(SHA256.HashData(e.ReadAllBytes())),ins=sc.Instructions.Where(i=>i.ByteOffset>=lo&&i.ByteOffset<=hi).Select(i=>new{i.ByteOffset,i.Opcode,args=i.Arguments.Select(a=>new long[]{a.Type,unchecked((int)a.RawValue)}).ToArray()}).ToArray()});}
+   File.WriteAllText(Path.Combine(output,"script-window.json"),JsonSerializer.Serialize(windows,new JsonSerializerOptions{WriteIndented=true}));return;}
   var sys4=Sys4ScriptParser.Parse(vfs.ReadAllBytes("SYSTEM4.BIN"));
   var scinitEntry=vfs.Resolve("SCINIT.BIN");var scinit=Sys4ScriptParser.Parse(scinitEntry.ReadAllBytes());
   object Args(Sys4Instruction i)=>i.Arguments.Select(a=>new long[]{a.Type,unchecked((int)a.RawValue)}).ToArray();
@@ -48,14 +59,14 @@ static class ScenarioEventInventory
   var fieldWindow=field.Instructions.Where(i=>i.ByteOffset>=0x1780&&i.ByteOffset<=0x1A40).Select(i=>new{i.ByteOffset,i.Opcode,args=Args(i)}).ToArray();
   // Framing518:independent whole-corpus re-check of the coordination-supplied framing (parse success,site counts vs ledger effective calls,
   // operand tag patterns) and fail-closed execution of each opcode on a fresh VM (no worker semantics).
-  var framingOps=new uint[]{0x24F,0x250,0x234,0x227,0x27,0x22E};var framingSites=framingOps.ToDictionary(o=>o,o=>new List<object>());var tagPatterns=framingOps.ToDictionary(o=>o,o=>new SortedSet<string>());var corpusUnparsable=new List<object>();int corpusParsed=0;
+  var framingOps=new uint[]{0x24F,0x250,0x234,0x227,0x27,0x22E,0xFA,0x147,0x137,0x241};var framingSites=framingOps.ToDictionary(o=>o,o=>new List<object>());var tagPatterns=framingOps.ToDictionary(o=>o,o=>new SortedSet<string>());var corpusUnparsable=new List<object>();int corpusParsed=0;
   for(var rid=0;rid<0x10000;rid++){VfsEntry e;try{e=vfs.ResolveNumeric(rid);}catch(Exception x)when(x is IOException or InvalidDataException or KeyNotFoundException or ArgumentException or InvalidOperationException){continue;}
    if(!e.LogicalId.EndsWith(".BIN",StringComparison.OrdinalIgnoreCase))continue;Sys4Script sc;try{sc=Sys4ScriptParser.Parse(e.ReadAllBytes());corpusParsed++;}catch(Sys4FormatException x){corpusUnparsable.Add(new{rid,e.LogicalId,x.Message});continue;}
    foreach(var i in sc.Instructions)if(framingSites.TryGetValue(i.Opcode,out var list)){list.Add(new{rid,e.LogicalId,i.ByteOffset});tagPatterns[i.Opcode].Add(string.Join("/",i.Arguments.Select(x=>x.Type)));}}
   var execution=framingOps.Select(o=>{var ins=new Sys4Instruction(Sys4Header.Size,o,"framing-"+o.ToString("X"),Enumerable.Range(0,Sys4StartupOpcodeCatalog.TryGet(o,out var d)?d.ArgumentCount:0).Select(_=>new Sys4Argument(0,0)).ToArray());
    var vm=new Sys4Vm();vm.StartRootScript(new Sys4Script(sys4.Header,new[]{ins},Sys4Header.Size+4+8*ins.Arguments.Count),"FRAMING518.BIN");var t=vm.StepFrame(1);return new{opcode=o,stop=t.StopReason.ToString(),t.StopOpcode};}).ToArray();
   var framing518=new{corpusParsed,corpusUnparsable,sites=framingOps.Select(o=>new{opcode=o,count=framingSites[o].Count,tags=tagPatterns[o].ToArray(),scripts=framingSites[o].Select(x=>JsonSerializer.SerializeToElement(x).GetProperty("LogicalId").GetString()).Distinct().Count()}).ToArray(),execution};
-  File.WriteAllText(Path.Combine(output,"framing518.json"),JsonSerializer.Serialize(framing518,new JsonSerializerOptions{WriteIndented=true}));
+  File.WriteAllText(Path.Combine(output,"framing521.json"),JsonSerializer.Serialize(framing518,new JsonSerializerOptions{WriteIndented=true}));
   var result=new{scope="Static read-only SCINIT event table inventory (effective VFS bytes);opaque metadata only",scinit=new{scinitEntry.LogicalId,source=scinitEntry.SourceKind.ToString(),sha256=Convert.ToHexString(SHA256.HashData(scinitEntry.ReadAllBytes()))},
    sysBC8,tableBase=TableBase,nextBase,tableWrites=tableWrites.Length,literalWrites=literalWrites.Length,nonLiteral,distinct=scenarios.Length,unparsable,refs27B,fieldWindow,aim=new{sha256=Convert.ToHexString(SHA256.HashData(vfs.ResolveNumeric(17524).ReadAllBytes())),name=vfs.ResolveNumeric(17524).LogicalId,instructions=aim.Instructions.Count,aimText,aimHead=aim.Instructions.Where(i=>i.ByteOffset<0x800).Select(i=>new{i.ByteOffset,i.Opcode,args=Args(i)}).ToArray()},target11543=target,scenarios=rows};
   File.WriteAllText(Path.Combine(output,"scenario-event-inventory.json"),JsonSerializer.Serialize(result,new JsonSerializerOptions{WriteIndented=true}));

@@ -318,6 +318,11 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
         Check(sys4_target_prepare_auxiliary(context,key,bytes,bytes.Length));effects[key]=new EffectToken(3);
     }
     internal void SelectTarget(ulong key){Ready();PreparedTarget(key);Check(sys4_target_select(context,key));TrackSelection(key);}
+    // Native type3 queue shader branch:ZoomBlur (mode1) / SlideBlur (mode0) of the prepared auxiliary effect into the destination target.
+    internal void ZoomBlur(ulong destination,ulong source,ulong effect,float centerU,float centerV,float length)
+    {Ready();if(PreparedTarget(source).Backbuffer)throw new InvalidOperationException("Actual backbuffer is not a sampled source texture.");if(PreparedEffect(effect).Level!=3)throw new InvalidOperationException("ZoomBlur requires the prepared auxiliary effect.");RequireOuterScene();Check(sys4_target_zoom_blur(context,destination,source,effect,centerU,centerV,length));TrackSelection(destination);MarkTargetWritten(destination,false);}
+    internal void SlideBlur(ulong destination,ulong source,ulong effect,float angle,float width,float height,float length)
+    {Ready();if(PreparedTarget(source).Backbuffer)throw new InvalidOperationException("Actual backbuffer is not a sampled source texture.");if(PreparedEffect(effect).Level!=3)throw new InvalidOperationException("SlideBlur requires the prepared auxiliary effect.");RequireOuterScene();Check(sys4_target_slide_blur(context,destination,source,effect,angle,width,height,length));TrackSelection(destination);MarkTargetWritten(destination,false);}
     internal void Fade(ulong destination,ulong first,ulong second,ulong effect,float progress)
     {Ready();if(PreparedTarget(first).Backbuffer||PreparedTarget(second).Backbuffer)throw new InvalidOperationException("Actual backbuffer is not a sampled source texture.");RequireOuterScene();Check(sys4_target_fade(context,destination,first,second,effect,progress));TrackSelection(destination);MarkTargetWritten(destination,false);}
     internal uint FadeState()
@@ -396,6 +401,8 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_prepare_auxiliary(IntPtr context,ulong key,byte[] bytes,int length);
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_select(IntPtr context,ulong key);
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_fade(IntPtr context,ulong destination,ulong first,ulong second,ulong effect,float progress);
+    [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_zoom_blur(IntPtr context,ulong destination,ulong source,ulong effect,float centerU,float centerV,float length);
+    [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_slide_blur(IntPtr context,ulong destination,ulong source,ulong effect,float angle,float width,float height,float length);
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_fade_state(IntPtr context,out uint flags);
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern void sys4_target_destroy(IntPtr context);
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_begin(IntPtr context);

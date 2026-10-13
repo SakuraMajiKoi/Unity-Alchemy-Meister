@@ -1980,6 +1980,66 @@
         "acceptance": "open"
       },
       "blockers": "Worker semantics for the six opcodes;0x0FA/0x147/0x137 framing (requests open);0x251/0x2DA consumption;map interaction;GameSession integration;first battle;user acceptance open."
+    },
+    {
+      "id": "First map interaction and tutorial to the next controllable FIELD wait",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeField519Acceptance.json",
+      "sha256": "88ec462995dcc746770f164476cd56f1ee5b8cecc10c741ede7354b4d4455166",
+      "scope": "Managed net8 canonical startup VM (native Sound slice under diagnostic mute) from GAMESTART Start through SC0000,FIELD,SC2000 and AIM (517/518) to the controllable FIELD wait 0xC8@0x5284;then the first map interaction:two in-player clicks on the live FIELD 0x12E table entry directly below the unit cell (entry 23 at (472,328)+80x80,verified by FIELD own hit result),each released after a 0x108 button read;FIELD exits to SC2500,prepared at the SYSTEM4 0x13E0 scenario-load boundary (choice strings assigned through bank-bound pointers join the direct-text vocabulary;appended glyph packets reselected by existing profiles;effect3 direct ellipses from the authored CHECKCONFIG edge radii);BUNKI allocates its text-sized kind0 slot on demand at the native 0x1F8 (idle host,fresh texture),draws the choice and row0 is chosen through its own hit test (cursor minus BUNKI window origin locals 0/1);SC2500 completes,FIELD moves the unit (column-8 unit sprites from master column8,key -1),local call tables (MVRTN local7[local2]) pull the RTN_M00x movement routines into the cold closure and the automatic enemy phase runs MVRTN/RTN_M00x and STAGEROUND back to the next controllable FIELD wait. Twice byte-identical;--advance PASS;Unity Tier2 PASS (UnityQueueHost519Frame2,after one recorded LOGO/movie single-pass frame spike in UnityQueueHost519Frame).",
+      "stages": {
+        "native": "FIELD/BUNKI hit tables and callbacks read from authored script state;0x12E/0x108/0x109 handlers per existing evidence;0047D980 synchronous allocation",
+        "oracle": "Scripts own 0x12E hit results verify every click point;legacy 2026-08-28..31 route endpoints (SC2500,BUNKI,enemy phase) match",
+        "managed": "Second controllable FIELD wait twice byte-identical;synthetics PASS;--advance PASS",
+        "unity": "UnityQueueHost519Frame2 Tier2 PASS (one recorded spike rerun)",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "0x251/0x2DA consumption;first battle (Wilfred engage via SELACT/CALCCC/BTL);GameSession integration;persistence and audible user acceptance open."
+    },
+    {
+      "id": "Turn-2 actor selection to the SELBOMB frontier and remaining parser framing",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeBattle520Acceptance.json",
+      "sha256": "7912d4aadf3f5d49b1a36f1aec11143fa9f4ad8a2986a6dbe2072db613aa05e2",
+      "scope": "Parser decodes 0x0FA(0)/0x147(6)/0x137(1) framing from coordination responses (codex-response-10467389/f9c1c632/63a0be47),independently re-checked by a whole-corpus parse (541 parsed;only CALLBACK_LOAD stops at 0x241,request open;0x147 tags 9/9/9/12/12/0 match the reader order);execution of all nine coordination-framed opcodes stops UnsupportedOpcode. The 519 canonical route (tutorial,BUNKI,enemy phase) reaches the turn-2 controllable FIELD wait,where one in-player click on the actor own live table cell (entry 22,verified by FIELD 0x12E;actor/foes from the G53C16/G60CE0/G60D12/G60CAE participant layout) opens SELBOMB.BIN; honest frontier:SELBOMB 0xA3@0x2174 reads its branch label through operand tag 12,unsupported by the managed string reader (urgent request claude-request-d8e310ce). Twice byte-identical;--advance PASS;Unity Tier2 PASS (UnityQueueHost520Frame).",
+      "stages": {
+        "native": "Coordination framing for 0x0FA/0x147/0x137 (Codex static byte evidence);FIELD hit table and participant layout from authored state and Codex AI research",
+        "oracle": "Whole-corpus parse consistency;FIELD 0x12E verifies the actor cell click",
+        "managed": "Route to SELBOMB frontier twice byte-identical;synthetics PASS;--advance PASS",
+        "unity": "UnityQueueHost520Frame Tier2 PASS",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "SELBOMB 0xA3 tag-12 string operand (urgent request);first battle;0x251/0x2DA consumption;GameSession integration;persistence and audible user acceptance open."
+    },
+    {
+      "id": "Type3 graphics queue model and complete corpus framing",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeQueue521Acceptance.json",
+      "sha256": "4b34b05790ef436b8a157a3dd8bad273c16882e873e33535a0b35273f4f69522",
+      "scope": "Parser decodes 0x241 (5 pairs;codex-response-8ee96e51) parse-only:the whole 542-script base corpus now parses (CALLBACK_LOAD 0x241 tags 12/12/12/0/9 and its 0x137 site agree with the responses);all ten coordination-framed opcodes execute UnsupportedOpcode. New pure managed type3 graphics-queue model (Sys4NativeQueueType3) from codex-response-09296c1b/-a5446bbd:0x251 486B90 (mode1) and 0x250 4869E0 (mode0) producer field maps with in-place duplicate edits,lazy start from B56C,signed wrapped end,completion/force endpoint selection with duration cleared,native component order 3,0,1,2;the 557C30 conversion is a fail-closed seam accepting only exactly representable x87 intermediates. 342 synthetic checks pass,including all 84 research exact-binary instruction projections (independent equation implementation). Not wired into the canonical route (draw path/557C30/blend state pending). 520 route regression twice byte-identical;--advance PASS;Unity Tier2 PASS (UnityQueueHost521Frame).",
+      "stages": {
+        "native": "Type3 producer/consumer timing and 0x241 framing from research static byte evidence (codex responses)",
+        "oracle": "84 research exact-binary instruction projections replayed by an independent equation model;whole-corpus parse",
+        "managed": "342 type3 checks PASS;520 route regression twice byte-identical;--advance PASS",
+        "unity": "UnityQueueHost521Frame Tier2 PASS",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Type3 draw path/557C30/blend state;SELBOMB tag-12 string operand;first battle;GameSession integration;persistence and audible user acceptance open."
+    },
+    {
+      "id": "Type3 ZoomBlur/SlideBlur draw path",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeBlur522Acceptance.json",
+      "sha256": "0c6f2ec03e3be2784dff8cd8d0267409cf0b0895f0c96082e3b9297e2e2dad6e",
+      "scope": "Target raster gains the native type3 shader branch (sys4_target_zoom_blur/slide_blur, ABI blur1):technique ZoomBlur (CenterU/CenterV/Length) or SlideBlur (Angle/Width/Height/Length) of the identity-pinned user-supplied RCDATA203 auxiliary effect compiled by the installed D3DX24 runtime,Tex0=source,Begin(0) and the native loop over every returned pass,destination-sized FVF244 quad with -0.5 offsets,ambient blend state untouched apart from the native Z toggles (codex-response-e21d4466/75d0e7cb);managed ZoomBlur/SlideBlur wrappers. Functional GPU checks PASS (Length0 reproduces the source exactly for both techniques,Length>0 blurs deterministically,feedback and non-auxiliary effects rejected);no native pixel oracle,so not parity. Type3 model 342 checks PASS. Not yet consumed by the canonical route. 520 route regression twice byte-identical on the rebuilt plugin;--advance PASS;Unity Tier2 PASS (UnityQueueHost522Frame).",
+      "stages": {
+        "native": "Shader branch technique/parameter bindings and pass loop from research static byte evidence;effect bytes are the identity-pinned user-supplied RCDATA203",
+        "oracle": "Functional GPU checks only (no native pixel oracle)",
+        "managed": "Blur 7 checks and type3 342 checks PASS;520 route regression twice byte-identical;--advance PASS",
+        "unity": "UnityQueueHost522Frame Tier2 PASS on the rebuilt plugin",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Canonical type3 consumer (range capture/557C30/draw state);fallback 481200;SELBOMB tag-12 string operand;first battle;GameSession integration;user acceptance open."
     }
   ],
   "decisions": "Fresh native-timing save preference is resolved (2026-10-08); no additional decision identified in current baseline. Mandatory original-versus-port C3 comparison remains outstanding until an agent-verified corrected build exists.",

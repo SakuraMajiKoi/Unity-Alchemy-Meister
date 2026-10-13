@@ -347,6 +347,9 @@ internal static class Sys4StartupOpcodeCatalog
             // from coordination responses codex-response-dc2b799e/e726868b/c525d2f0/01908dad/4abbbeba/ff12d0d1 and re-checked
             // against every effective SCINIT event-table scenario (ScenarioInventory518). Workers stay unrecovered:execution fails closed.
             0x24F => 10, 0x250 => 10, 0x234 => 5, 0x227 => 6, 0x27 => 4, 0x22E => 6,
+            // codex-response-10467389/f9c1c632/63a0be47 (wrappers 417560/42A9F0/41F980),re-checked by whole-corpus parse (ScenarioInventory520).
+            0xFA => 0, 0x147 => 6, 0x137 => 1,
+            0x241 => 5, // codex-response-8ee96e51 (handler 422610;CALLBACK_LOAD@0x5DC tags 12/12/12/0/9),parse-only.
             // Resource109 (SC0000) literal call-script closure framing, native catalog arity matched
             // against all 64 identical-SHA Readable listings (Audit-NativeScenarioClosure504).
             0x32 => 10, 0x19E => 2, 0x1A0 => 9, 0x1A1 => 2, 0x1AB => 2, 0x1AC => 3, 0x1AE => 3, 0x1AF => 3,
