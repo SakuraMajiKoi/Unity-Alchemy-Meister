@@ -1,6 +1,7 @@
 #nullable enable
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Kamidori.Vfs;
 namespace Kamidori.Scripting
 {
@@ -81,6 +82,11 @@ internal sealed class Sys4NativeAdvText
     //4590D0 inputs prepared cold: GetTextExtentPoint32A on font448 (secondary LOGFONT50C) per single-byte reading character.
     private readonly Dictionary<byte,(int Cx,int Cy)> rubyExtents=new Dictionary<byte,(int,int)>();
     private byte[]? rubyFont448;
+    // 662: whole-reading 448 extents (key: reading bytes as Latin-1), font355C8 record, its nonblank GGO glyphs and tmAscent.
+    private readonly Dictionary<string,(int Cx,int Cy)> rubyStrings=new Dictionary<string,(int,int)>();
+    private byte[]? rubyFont355C8;private int rubyAscent355C8;
+    private readonly Dictionary<byte,Sys4PreparedNativeFont.Glyph> rubyGlyphs=new Dictionary<byte,Sys4PreparedNativeFont.Glyph>();
+    private static string RubyKey(byte[] reading,int length){var c=new char[length];for(var at=0;at<length;at++)c[at]=(char)reading[at];return new string(c);}
     internal int PreparedRubyExtents=>rubyExtents.Count;
     internal int RubyCalls {get;private set;}
     internal int RubyGlyphs {get;private set;}
@@ -158,9 +164,24 @@ internal sealed class Sys4NativeAdvText
             if(Lead(raw))throw new NotSupportedException("Native ruby double-byte reading remains unrecovered.");
             var ch=RubySingle(raw);if(!rubyExtents.ContainsKey(ch)&&!wanted.Contains(ch))wanted.Add(ch);
         }
-        rubyFont448=record;if(wanted.Count==0)return;
-        var prepared=Sys4PreparedNativeFont.Prepare(record,wanted.ToArray(),new[]{0});
-        foreach(var ch in wanted){var e=prepared.GetGlyph(ch,0).TextExtent;rubyExtents.Add((byte)ch,(e.Width,e.Height));}
+        rubyFont448=record;
+        if(wanted.Count!=0)
+        {
+            var prepared=Sys4PreparedNativeFont.Prepare(record,wanted.ToArray(),new[]{0});
+            foreach(var ch in wanted){var e=prepared.GetGlyph(ch,0).TextExtent;rubyExtents.Add((byte)ch,(e.Width,e.Height));}
+        }
+        //662: 4590D0 cx = GetTextExtentPoint32A(whole reading) on font448; each nonblank character draws through
+        //45EB30->45E4E0 (D3D) as a plain GGO glyph on font355C8 (31478=1 skips 51B70 and centring).
+        var length=RubyLength(bytes);if(length==0)return;
+        var mapped=new byte[length];for(var at=0;at<length;at++)mapped[at]=RubySingle(bytes[at]);
+        if(length>1){var key=RubyKey(mapped,length);if(!rubyStrings.ContainsKey(key))rubyStrings.Add(key,Sys4PreparedNativeFont.MeasureAnsi(record,mapped));}
+        var nonblank=mapped.Where(c=>c!=0x20).Distinct().Where(c=>!rubyGlyphs.ContainsKey(c)).Select(c=>(uint)c).ToArray();
+        if(nonblank.Length==0)return;
+        var record355C8=font.RubyFont355C8Record();
+        if(rubyFont355C8!=null&&!rubyFont355C8.AsSpan().SequenceEqual(record355C8))throw new NotSupportedException("Native ruby font355C8 changed during preparation.");
+        var glyphs=Sys4PreparedNativeFont.Prepare(record355C8,nonblank,new[]{shared.Format});
+        foreach(var c in nonblank)rubyGlyphs.Add((byte)c,glyphs.GetGlyph(c,shared.Format));
+        rubyFont355C8=record355C8;rubyAscent355C8=glyphs.Ascent;
     }
     //4590D0 single-byte class: printable20..7E and A0..DF keep the byte;other non-lead bytes draw as20.
     private static byte RubySingle(byte b)=>b>=0x20&&b<0x7f||b>=0xa0&&b<=0xdf?b:(byte)0x20;
@@ -263,6 +284,10 @@ internal sealed class Sys4NativeAdvText
         var cellY=(short)node.Layout.ReferenceCellIncY;
         var lineBottom=unchecked(size+(text55C!=0?vm.TextState.LayoutSecond:0));
         //Preflight before any mutation: packets, wrap/overflow flags (4647D0).
+        //Vertical overflow (bit2 without bit1, 0045B9DC..0045C013): native formats the engine warning
+        //StringCchPrintfA(owner+8,0x400,57D254,fullText) and logs it via [owner+4]->4766D0 (hook or WriteFile,
+        //no dialog), then breaks the unit loop: this and later units are not drawn; the normal tail runs.
+        var drawLimit=length;
         {
             var last=layout.Glyph(layout.GlyphCount-1);var x=last[1];var y=last[2];
             var right=unchecked((int)layout.Word(0x24));var bottom=unchecked((int)layout.Word(0x28));
@@ -270,11 +295,8 @@ internal sealed class Sys4NativeAdvText
             for(var at=0;at<length;at++)
             {
                 var ch=Unit(bytes,length,ref at,out var nb);var unitAdvance=nb==2?wideAdvance:advance;
-                if(ch!=0x20&&!packetIds.ContainsKey((nodeId,ch))){UnpreparedNode=nodeId;UnpreparedUnitBytes=nb;throw new NotSupportedException("Native ADV glyph packet unprepared.");}
-                if(nb==2&&node.CatalogIndex>=0&&(node.CatalogPitch&1)==0&&CentringClass(ch)==1)
-                    throw new NotSupportedException("Native ADV opening-bracket 45C560==1 alignment (313D8) remains unrecovered.");
                 var f=(right<unchecked(x+unitAdvance)?1:0)|((bottom<unchecked(y+cellY)?1:0)<<1);
-                if((f&1)==0){if((f&2)!=0)throw new NotSupportedException("Native ADV vertical overflow error 407AB0 policy remains unrecovered.");}
+                if((f&1)==0){if((f&2)!=0){drawLimit=at-(nb-1);VerticalOverflowBreaks++;break;}}
                 else if(Wraps(ch))
                 {
                     //0045B9E4:57C==1 and not 8141/8142/8176:the line so far is closed and 45B0A0 moves the pen (aspect1:size+564).
@@ -282,6 +304,10 @@ internal sealed class Sys4NativeAdvText
                     if(!font.HasSelfSizeEdge(size))throw new NotSupportedException("Native ADV wrap 4163D0 same-size rebuild requires a proven self edge.");
                     x=unchecked((int)layout.Word(0x1c));y=unchecked(y+vm.TextState.NativeField564+vm.TextState.FontSize);wraps++;
                 }
+                //Only units native actually draws need packets/alignment (the overflowing unit is never drawn).
+                if(ch!=0x20&&!packetIds.ContainsKey((nodeId,ch))){UnpreparedNode=nodeId;UnpreparedUnitBytes=nb;throw new NotSupportedException("Native ADV glyph packet unprepared.");}
+                if(nb==2&&node.CatalogIndex>=0&&(node.CatalogPitch&1)==0&&CentringClass(ch)==1)
+                    throw new NotSupportedException("Native ADV opening-bracket 45C560==1 alignment (313D8) remains unrecovered.");
                 x=unchecked(x+unitAdvance);drawn++;
             }
             if(reading!=null)
@@ -294,7 +320,7 @@ internal sealed class Sys4NativeAdvText
         layout.Snapshot(vm.TextState.FontFace,size,text55C,vm.TextState.PrimaryColorBgr,unchecked((uint)Native558),vm.TextState.SecondaryColorBgr,vm.TextState.FontWeight,vm.TextState.LayoutFirst,vm.TextState.LayoutSecond);
         var n=layout.GlyphCount-1;var startX=layout.GlyphWord(n,1);var startY=layout.GlyphWord(n,2);
         reveal574=n;layout.Set(0x84,n);var lineStart=0;
-        for(var at=0;at<length;at++)
+        for(var at=0;at<drawLimit;at++)
         {
             var unitStart=at;
             var ch=Unit(bytes,length,ref at,out var nb);var unitAdvance=nb==2?wideAdvance:advance;
@@ -354,6 +380,8 @@ internal sealed class Sys4NativeAdvText
         return 1;
     }
     internal int WrapCount {get;private set;}
+    //Host diagnostic count of native vertical-overflow breaks (the native engine log write is not reproduced).
+    internal int VerticalOverflowBreaks {get;private set;}
     //0045B9E4..0045BA12:wrap only when 57C (AutoLineFeed)==1 and the unit is not 8141/8142/8176 (、。」).
     private bool Wraps(ushort ch)=>Config.AutoLineFeed==1&&ch is not (0x8141 or 0x8142 or 0x8176);
     //45B710 unit:lead byte (not20..7E,not A0..DF,>=80) pairs with the next byte as lead<<8|trail.
@@ -374,11 +402,18 @@ internal sealed class Sys4NativeAdvText
         if(font.Graph.SourceB61C!=0)throw new NotSupportedException("Native ruby B61C!=0 (extents on font355C8) remains unrecovered.");
         var length=RubyLength(reading);
         if(length==0)throw new NotSupportedException("Native empty ruby reading (zero-length GetTextExtentPoint32A) remains unrecovered.");
-        if(length!=1)throw new NotSupportedException("Native multi-character ruby string extent remains unprepared.");
-        if(Lead(reading[0]))throw new NotSupportedException("Native ruby double-byte reading remains unrecovered.");
-        var ch=RubySingle(reading[0]);
-        if(!rubyExtents.ContainsKey(ch))throw new NotSupportedException("Native ruby extent unprepared.");
-        if(ch!=0x20)throw new NotSupportedException("Native ruby nonblank 45E4E0 glyph on font355C8 remains unrecovered.");
+        var mapped=new byte[length];
+        for(var at=0;at<length;at++)
+        {
+            if(Lead(reading[at]))throw new NotSupportedException("Native ruby double-byte reading remains unrecovered.");
+            var ch=mapped[at]=RubySingle(reading[at]);
+            if(!rubyExtents.ContainsKey(ch))throw new NotSupportedException("Native ruby extent unprepared.");
+            if(ch==0x20)continue;
+            if(!rubyGlyphs.TryGetValue(ch,out var glyph))throw new NotSupportedException("Native ruby font355C8 glyph unprepared.");
+            if(!glyph.HasBitmap)throw new NotSupportedException("Native ruby zero-bitmap 45E4E0 glyph policy remains unrecovered.");
+            if(rubyFont355C8==null||!font.RubyFont355C8Current(rubyFont355C8))throw new NotSupportedException("Native ruby font355C8 differs from the reached 355D4/355D0.");
+        }
+        if(length>1&&!rubyStrings.ContainsKey(RubyKey(mapped,length)))throw new NotSupportedException("Native multi-character ruby string extent remains unprepared.");
     }
     // 4590D0 (D3D 9D738==1): 31478=1 and font448 selected for its duration;layout+C8=-50C,+CC=355DC.
     private void Ruby(int slot,Sys4NativeAdvLayouts.Layout layout,byte[] reading,uint flags,int width,int start)
@@ -386,7 +421,8 @@ internal sealed class Sys4NativeAdvText
         var height50C=vm.TextState.SecondaryFontHeight;var size=unchecked(-height50C);
         layout.Set(0xc8,size);layout.Set(0xcc,font.Native355DC);
         var length=RubyLength(reading);
-        var cx=rubyExtents[RubySingle(reading[0])].Cx; //Whole string = its single character (length1 preflight).
+        var mapped=new byte[length];for(var at=0;at<length;at++)mapped[at]=RubySingle(reading[at]);
+        var cx=length==1?rubyExtents[mapped[0]].Cx:rubyStrings[RubyKey(mapped,length)].Cx; //GetTextExtentPoint32A(whole reading) on font448.
         var bc=unchecked(width-cx);var b0=0;
         if(bc<1){b0=-(bc/2);bc=0;}else bc=unchecked((int)((uint)bc/(uint)((length+3)>>1)));
         LastRubyB0=b0;LastRubyBc=bc;
@@ -400,7 +436,7 @@ internal sealed class Sys4NativeAdvText
             pen[3]=unchecked(pen[1]+extent.Cx);pen[4]=unchecked(pen[2]+extent.Cy);
             //Font355C8 selected,GetTextMetricsA,45EB30(slot+14,...)->45E4E0. A blank only measures (BlankExtentMode
             //404DA0) into its local pen and locks/unlocks the target;B61C==0 reselects font448.
-            RubyBlank(unchecked(slot+20));
+            if(ch==0x20)RubyBlank(unchecked(slot+20));else RubyGlyph(unchecked(slot+20),pen[1],pen[2],rubyGlyphs[ch]);
             var chText=Sys4TextEncoding.ShiftJis.GetString(new[]{ch});
             if(unchecked((int)flags)>=0)
                 layouts.AddTextHistory(slot,flags|4,pen[1],pen[2],pen[3],pen[4],size,0,vm.TextState.PrimaryColorBgr,vm.TextState.SecondaryColorBgr,unchecked((uint)Native558),chText); //457A10.
@@ -410,6 +446,27 @@ internal sealed class Sys4NativeAdvText
         }
         var last=layout.Glyph(layout.GlyphCount-1);last[1]=saveX;last[2]=saveY;last[0]=0;
         RubyCalls++;
+    }
+    // 45EB30 (D3D) -> 45E4E0(slot+14, ftol(x*355E0+0.5), trunc(y*355E4)[-56C when 355E8==0&&55C==3], 510 (unread), tmAscent355C8, ch):
+    // 47BA80 geometry (zero size returns), 47E580 lock (failure returns), y+=ascent, GGO on the selected font355C8, then
+    // 45CFF0 at (x, y) in colour +550 once (31478=1: no 51B70 calibration, no centring), 47E600 unlock.
+    internal int RubyNonblankGlyphs {get;private set;}
+    private void RubyGlyph(int source,int penX,int penY,Sys4PreparedNativeFont.Glyph glyph)
+    {
+        if(!sources.TryReadTextSource(source,out var geometry)||geometry==null)throw new NotSupportedException("Native ADV ruby source absent.");
+        writer.RequireTextBinding(source,geometry);
+        if(geometry.Width==0||geometry.Height==0)return;
+        var x=Ftol((double)(font.Graph.ScaleX*(float)penX)+0.5);
+        var y=Ftol((double)(font.Graph.ScaleY*(float)penY));
+        if(Native355E8==0&&EffectiveEffect==3)y=unchecked(y-vm.TextState.LayoutSecond);
+        if(!sources.BeginTextureWriteForCommand(source,out _))return;
+        try
+        {
+            var baseline=unchecked(y+rubyAscent355C8);
+            writer.DrawGlyph(source,geometry,new Sys4NativeGlyphPacket(shared.Format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,x,baseline,geometry.Bounds),glyph.Bitmap,vm.TextState.PrimaryColorBgr);
+            RubyNonblankGlyphs++;
+        }
+        finally{if(!sources.EndTextureWriteForCommand(source))throw new InvalidOperationException("Native ADV ruby texture unlock failed.");}
     }
     // 45E4E0 for a lone blank: 47BA80 geometry (zero size returns), 47E580 lock (failure returns), 47E600 unlock.
     private void RubyBlank(int source)

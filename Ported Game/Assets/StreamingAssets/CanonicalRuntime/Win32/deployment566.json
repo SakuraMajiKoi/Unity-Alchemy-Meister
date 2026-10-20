@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "scope": "New separate runtime package of owned movie547/codec worker489/public BSD codec384 plus Microsoft/Vorbis/Ogg notices. Byte-identical verified builds, no original executable fragments or game assets. Shipping179 and existing MovieRuntime unchanged. Package identity only; execution/first-battle/default/native acceptance separate.",
+  "files": [
+    {
+      "name": "movie_graph_probe.exe",
+      "sha256": "1457c48ceac1caa09812a5f9d09c28991ecb4347ac1c8b3da36fed43a4a5c1cb"
+    },
+    {
+      "name": "kamidori_ogg_codec_worker489.exe",
+      "sha256": "e09309c56d34c91c454fae988559ce840792ce21934446e330cf24ae98d74f0b"
+    },
+    {
+      "name": "ogg_codec_candidate382.dll",
+      "sha256": "665e4826467e0fa9ef06c85325bda2969014aae62d17ad4b6f8900d2aec2cf97"
+    },
+    {
+      "name": "Microsoft-LICENSE.txt",
+      "sha256": "3645a237b872306e4955bc2ce75783537bd7123bcb57332f8819e4cfbcf50b45"
+    },
+    {
+      "name": "Vorbis-COPYING.txt",
+      "sha256": "85ecc32fd3e0ba175d476a738be0c1806a3f9b46353b2244553f6d3644522633"
+    },
+    {
+      "name": "Ogg-COPYING.txt",
+      "sha256": "67f8c51f45535639ff1731cc52db377c2ab2f27f67850e080a40aa111305c93d"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+"""Build once and run focused synthetic scenario-stage diagnostics and guard regression."""
+from pathlib import Path
+import subprocess,json,hashlib,time,sys
+r=Path.cwd();out=r/'Tools/Artifacts/CombatC3Animated'/sys.argv[1];out.mkdir()
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def save(name,obj):
+    with (out/name).open('x',encoding='utf-8') as f:json.dump(obj,f,indent=2);f.write('\n')
+sources=sorted(set([*(r/'Ported Game/Assets/Scripts').glob('*.cs'),*(r/'Ported Game/Assets/Scripts/DevelopmentFixtures').glob('*.cs'),*(r/'Tools/Probes/CombatBoundaryProbe').glob('*.cs'),*(r/'Ported Game/Assets/Editor').glob('*.cs'),r/'Tools/Probes/CombatBoundaryProbe/CombatBoundaryProbe.csproj',Path(__file__).resolve()]))
+sources.append(r/'Ported Game/Assets/Plugins/x86_64/sys4_rotation_math.dll')
+pins=[dict(path=p.relative_to(r).as_posix(),sha256=sha(p)) for p in sources]
+save('intent.json',dict(scope='611numeric registry with exact order/revision/scratch/copied+record state, supplied same-manager source and explicit ABI preparation; no source/physical graph/save activation.',changed=['Private registry restore constructor preserves selected Surfaces and new CopiedRecord identity without inserting/dirtying; capture rejectsdrawing/faulted/pass/source-lock/budget beforebytes. Source owner predicate adds no behavior change.'],reason='610per-record packet permits numeric registry pairing; focused fixed bytes, functional copy/erase, newhost identity, fault/refusal/lock and bounded parse tests. Tests reuse same-runtime owned synthetic source; CPU rotation helper ABI only. No original executable, GPU/audio/Unity or route;607/608/609/610/selected562guard regressions same frozen binary.',sources=pins,timeoutSeconds=180))
+sdk='C:/Program Files/dotnet/dotnet.exe';cwd=r/'Tools/Probes/NativeMovieTimingProbe';stages=[]
+def run(name,cmd,timeout):
+    start=time.perf_counter();p=subprocess.run(cmd,cwd=cwd,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=timeout)
+    (out/(name+'.stdout.log')).write_bytes(p.stdout);(out/(name+'.stderr.log')).write_bytes(p.stderr)
+    stages.append(dict(stage=name,exit=p.returncode,seconds=time.perf_counter()-start,command=cmd))
+    if p.returncode:save('execution.json',dict(status='FAIL',stages=stages));raise RuntimeError(p.stdout.decode('utf-8',errors='replace')+p.stderr.decode('utf-8',errors='replace'))
+    return p.stdout.decode('utf-8').strip()
+assert run('sdk',[sdk,'--version'],30)=='8.0.403'
+run('build',[sdk,'build',str(r/'Tools/Probes/CombatBoundaryProbe/CombatBoundaryProbe.csproj'),'-c','Release','-o',str(out/'Build'),'-p:BaseIntermediateOutputPath='+str(out/'Obj')+'/', '-p:DefaultItemExcludes=**/obj/**','-p:UseSharedCompilation=false','-nodeReuse:false'],180)
+assembly=out/'Build/CombatBoundaryProbe.dll';assert assembly.is_file();(out/'Result').mkdir()
+status=run('test',[sdk,str(assembly),str(r),str(out/'Result'),'--registry-checkpoint611'],120)
+(out/'Regression').mkdir()
+run('regression',[sdk,str(assembly),str(r),str(out/'Regression'),'--canonical-budget562-regression'],120)
+(out/'GuardRegression').mkdir()
+run('guard-regression',[sdk,str(assembly),str(r),str(out/'GuardRegression'),'--canonical-guard567'],120)
+(out/'GraphicsRegression').mkdir()
+run('graphics-regression',[sdk,str(assembly),str(r),str(out/'GraphicsRegression'),'--graphics-checkpoint607'],120)
+(out/'QueueRegression').mkdir()
+run('queue-regression',[sdk,str(assembly),str(r),str(out/'QueueRegression'),'--queue-checkpoint608'],120)
+(out/'ViewRegression').mkdir()
+run('view-regression',[sdk,str(assembly),str(r),str(out/'ViewRegression'),'--view-checkpoint609'],120)
+(out/'RecordRegression').mkdir()
+run('record-regression',[sdk,str(assembly),str(r),str(out/'RecordRegression'),'--record-checkpoint610'],120)
+assert all(sha(r/x['path'])==x['sha256'] for x in pins)
+save('execution.json',dict(status='PASS',sdk='8.0.403',stages=stages,assemblySha256=sha(assembly),sourcePinsStable=True))
+print(status)
+
+
+
+

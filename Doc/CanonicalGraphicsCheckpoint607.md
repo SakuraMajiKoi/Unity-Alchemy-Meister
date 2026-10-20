@@ -1,0 +1,15 @@
+# Quiescent graphics-wait component607
+
+The new internal workspace packet captures a transition owner and its graphics-wait manager as one paired component. Four native-word aliases occur once in the packet; the restored manager refers to the restored transition owner. All fourteen diagnostic/producer counters, elapsed ticks, native control flags, suppression, optional current request and its twelve properties, manager clocks, dirty and pending latches are preserved. This is an owned workspace format, not native save compatibility.
+
+Capture rejects a foreign transition owner or active manager pass before writing bytes. Restore validates the version, strict boolean markers and two manager latches before publishing a fresh pair. It preserves raw signed words and arbitrary request payload bits without inventing native opcode/resource validation. The containing checkpoint must enforce total extent, checksum, identity, resource compatibility and a globally quiescent capture boundary. An inactive manager alone does not prove every external owner is idle.
+
+The fixed layout is103bytes without a request,145with one. The independent fixture constructs bytes at explicit offsets, verifies every field, both directions of alias mutation including force, inclusive deadline continuation, pending finite records, failed device begin, animated/immediate/striped completion, foreign/active owner refusal, invalid flags/version/latches and every truncation. It does not rely solely on two serializer instances agreeing.
+
+Frozen .NET8.0.403 build `faa76ff64e2d6d5d3c6938079d5c4669497d7403b3e397eab375c06cab40138c` passed190 focused checks,13existing guard/lifetime checks and selected562 session/window/publication/clock/callback regressions. The earlier607A passed186 checks; B adds four force-alias assertions after independent review identified that coverage gap. Production packet code was unchanged between those runs. No graphics/audio/Unity process or game route was needed by the new component fixture; selected562 retains its documented owned-window and authorized numeric BTL scope.
+
+Delegation: the existing Luna reviewer independently inventoried alias/lifetime dependencies and checked byte layout and assertion coverage. The primary checked those findings, implemented the component and ran serialized frozen-build tests. Review agreement is scoped source review, not native save proof.
+
+There is no GameSession or save-service consumer. Full VM execution position, timer/journal cursor, source/raster epochs and contents, raw records, configured view, transition queue, font/cache, movie and audio owners remain unpaired. The canonical-save guard stays closed; no acceptance checkpoint is created. C3 remains open/C4 gated, and all failed gameplay frame/native/manual gates are unchanged. No user test of this internal packet is requested.
+
+Next: version the numeric surface-transition command owner while preserving its manager identity, lazy start, traversal preparation and failure/capture boundaries; physical resources and complete checkpoint integration remain separate gates.

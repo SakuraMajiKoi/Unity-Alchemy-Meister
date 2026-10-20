@@ -1,0 +1,146 @@
+#if UNITY_5_3_OR_NEWER
+#nullable enable
+using System;
+using System.Collections.Generic;
+using Kamidori.Scripting;
+using UnityEngine;
+
+namespace Kamidori.Runtime
+{
+// Production-side consumer of an explicitly prepared canonical GameSession.
+// Bootstrap supplies window-local input and owns authentic startup preparation;
+// this component never creates a VM, loads a checkpoint or injects legacy input.
+internal sealed class Sys4CanonicalUnityView : MonoBehaviour
+{
+    private GameSession? session;
+    private Sys4CanonicalUnityPresenter? presenter;
+    private Func<Sys4InputSnapshot>? capture;
+    private Action? sampleHostInput;
+    private Action<GameTickResult>? stopped;
+    private Action<Sys4CanonicalUnityView>? observed;
+    private bool running;
+    private bool retirementStarted,retired;
+    private Exception? retirementFailure;
+    private static readonly List<Sys4CanonicalUnityView> failedRetirements=new();
+    internal bool IsRunning=>running;
+    internal bool DevelopmentInitializing{get;set;}
+    internal int HostUpdates {get;private set;}
+    internal int UpdateAttempts {get;private set;}
+    internal bool LastUpdateFailed {get;private set;}
+    internal GameTickResult? LastTick {get;private set;}
+    internal double LastUpdateMilliseconds {get;private set;}
+    internal double MaximumUpdateMilliseconds {get;private set;}
+    internal double LastVmMilliseconds {get;private set;}
+    internal double LastFrameMilliseconds {get;private set;}
+    internal Sys4CanonicalFrameHost.GatedResult? LastFrameGate {get;private set;}
+    internal bool RetirementCompleted=>retired;
+    internal Exception? RetirementFailure=>retirementFailure;
+
+    // Ownership transfers only after validation. Input capture is borrowed;
+    // GameSession's explicit owner boundary retires native input/audio/device.
+    internal void Attach(GameSession prepared,Sys4CanonicalUnityPresenter publication,
+        Func<Sys4InputSnapshot> captureInput,Action<GameTickResult> onStopped,
+        Action<Sys4CanonicalUnityView>? onUpdated=null,Action? sampleInput=null)
+    {
+        if(retirementStarted)throw new InvalidOperationException("Unity canonical view retirement has already started.");
+        if(session!=null)throw new InvalidOperationException("Unity canonical view already owns a session.");
+        if(prepared==null||!prepared.HasCanonicalSession)throw new InvalidOperationException("An active canonical GameSession is required.");
+        if(publication==null)throw new ArgumentNullException(nameof(publication));
+        if(captureInput==null)throw new ArgumentNullException(nameof(captureInput));
+        if(onStopped==null)throw new ArgumentNullException(nameof(onStopped));
+        session=prepared;presenter=publication;capture=captureInput;sampleHostInput=sampleInput;stopped=onStopped;observed=onUpdated;running=true;
+    }
+    private void Update()
+    {
+        if(!running)return;
+        var started=System.Diagnostics.Stopwatch.GetTimestamp();
+        // Snapshot the borrowed diagnostic observer for this entered Update.
+        // A stopped callback may release the view before finally executes.
+        var observe=observed;UpdateAttempts++;LastTick=null;LastFrameGate=null;LastUpdateFailed=false;
+        Exception? updateFailure=null;
+        try
+        {
+            LastVmMilliseconds=LastFrameMilliseconds=0;
+            // Sample window-local pointer/wheel each host Update, including VM
+            // budget continuations. Capture consumes buffered wheel only when
+            // the canonical owner admits a new input ordinal.
+            sampleHostInput?.Invoke();
+            var tick=session!.Tick(session.CanonicalWorkPending?default:capture!());LastTick=tick;HostUpdates++;
+            var vmDone=System.Diagnostics.Stopwatch.GetTimestamp();
+            LastVmMilliseconds=(vmDone-started)*1000.0/System.Diagnostics.Stopwatch.Frequency;
+            // A budget refusal performs no VM pass and cannot re-present the old
+            // pass. Otherwise use the exact GameSession frame boundary proved555.
+            if(tick.Status!=GameTickStatus.FrameLimitReached&&!session.CanonicalWorkPending&&
+                tick.Trace.StopReason is Sys4VmStopReason.Waiting or Sys4VmStopReason.StepLimit or Sys4VmStopReason.Completed)
+            {
+                LastFrameGate=session.PresentCanonicalFrame();
+                LastFrameMilliseconds=(System.Diagnostics.Stopwatch.GetTimestamp()-vmDone)*1000.0/System.Diagnostics.Stopwatch.Frequency;
+            }
+            if(tick.Status!=GameTickStatus.Advanced){running=false;stopped!(tick);}
+        }
+        catch(Exception failure){updateFailure=failure;running=false;LastUpdateFailed=true;throw;}
+        finally
+        {
+            LastUpdateMilliseconds=(System.Diagnostics.Stopwatch.GetTimestamp()-started)*1000.0/System.Diagnostics.Stopwatch.Frequency;
+            MaximumUpdateMilliseconds=Math.Max(MaximumUpdateMilliseconds,LastUpdateMilliseconds);
+            // Metadata only after complete timing; callers must not treat this
+            // as ownership of resources or native timing/pixel acceptance.
+            try{observe?.Invoke(this);}
+            catch(Exception diagnosticFailure)
+            {
+                running=false;LastUpdateFailed=true;
+                if(updateFailure!=null)throw new AggregateException("Canonical Update and diagnostic observer both failed.",updateFailure,diagnosticFailure);
+                throw;
+            }
+        }
+    }
+    private void OnGUI()
+    {
+        if(session==null)return;
+        var prior=GUI.color;
+        try
+        {
+            GUI.color=Color.white;
+            GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.blackTexture,ScaleMode.StretchToFill,false);
+            if(DevelopmentInitializing){GUI.Label(new Rect(20,20,500,40),"Preparing FIELD development session…");return;}
+            var frame=presenter!.CurrentFrame;if(frame==null)return;
+            var scale=Mathf.Min((float)Screen.width/frame.width,(float)Screen.height/frame.height);
+            var width=frame.width*scale;var height=frame.height*scale;
+            GUI.DrawTexture(new Rect((Screen.width-width)*0.5f,(Screen.height-height)*0.5f,width,height),frame,ScaleMode.StretchToFill,false);
+        }
+        finally{GUI.color=prior;}
+    }
+    internal void Release()
+    {
+        running=false;if(session==null)return;
+        if(retirementStarted)
+        {
+            if(retirementFailure!=null)throw new InvalidOperationException("Unity canonical view retirement previously failed; ownership remains retained.",retirementFailure);
+            if(!retired)throw new InvalidOperationException("Unity canonical view retirement is still in progress.");
+            return;
+        }
+        retirementStarted=true;
+        try
+        {
+            session.EndCanonicalSession(); // a failed owner remains attached/rooted.
+            presenter!.Dispose();session=null;presenter=null;capture=null;sampleHostInput=null;stopped=null;observed=null;retired=true;
+        }
+        catch(Exception failure)
+        {
+            retirementFailure=failure;failedRetirements.Add(this);throw;
+        }
+    }
+    private void OnDestroy()
+    {
+        if(retirementFailure!=null)return; // already retained; never retry teardown.
+        try{Release();}
+        catch(Exception e)
+        {
+            // Keep failed ownership reachable rather than abandon live native
+            // callbacks/resources after Unity destroys this component.
+            failedRetirements.Add(this);Debug.LogException(e);
+        }
+    }
+}
+}
+#endif

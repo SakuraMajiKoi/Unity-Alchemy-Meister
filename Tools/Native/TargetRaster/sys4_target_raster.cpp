@@ -161,6 +161,9 @@ API HRESULT sys4_target_prepare_backbuffer(Context* c,std::uint64_t key,UINT* wi
  });
 }
 API HRESULT sys4_target_present_default(Context* c){return c?c->device.p->Present(nullptr,nullptr,nullptr,nullptr):E_POINTER;}
+// 537: host warm-up outside frames. Moves each managed-pool source texture into video memory now (IDirect3DResource9::PreLoad), instead of at its first
+// draw inside a frame. No pixels, draw state, selection or native-visible owner changes; render-target sources are DEFAULT pool (PreLoad has no effect).
+API HRESULT sys4_target_preload_sources(Context* c,int* count){if(!c||!count)return E_POINTER;return guarded([&](){int n=0;for(auto& s:c->sources)for(auto& child:s.second->children)if(child->texture.p){child->texture.p->PreLoad();n++;}*count=n;});}
 //477C20: adapter0/device454/adapter-format41C/usage0/TEXTURE3/X8R8G8B8(22).
 // Caller supplies captured41C; negative capability HRESULT means464=0,
 // not initialization failure. Device/caps queries remain setup work only.

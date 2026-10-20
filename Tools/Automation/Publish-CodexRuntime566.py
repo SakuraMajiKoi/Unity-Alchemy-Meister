@@ -1,0 +1,44 @@
+"""Publish runtime package/shared FirstBattle loading proof, never active gameplay acceptance."""
+from pathlib import Path
+import datetime,hashlib,json,subprocess,sys,uuid
+r=Path.cwd();a=r/'Tools/Artifacts/CombatC3Animated';out=a/'CodexRuntime566Publication';out.mkdir()
+def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def save(p,x):
+    with p.open('x',encoding='utf-8') as f:json.dump(x,f,indent=2);f.write('\n')
+def pin(p,scope):return dict(path=p.relative_to(r).as_posix(),sha256=sha(p),scope=scope)
+def run(args,name):
+    p=subprocess.run([sys.executable,*map(str,args)],stdout=subprocess.PIPE,stderr=subprocess.PIPE);(out/name).write_bytes(p.stdout+p.stderr)
+    if p.returncode:raise RuntimeError(p.stdout.decode('utf-8',errors='replace')+p.stderr.decode('utf-8',errors='replace'))
+    return p.stdout.decode('utf-8')
+ud=a/'CodexRuntime566UnityA';rep=read(ud/'canonical-prepare-unity566.json');identity=read(ud/'identity.json');plan=read(r/'Tools/Artifacts/Workflow/Plans/codex-runtime-566-unity.json')
+assert rep['status']==identity['status']=='PASS' and rep['checks']==14 and rep['retired'] and rep['borrowedWindowSurvived'] and rep['nativeWindowProcedureRestored']
+assert rep['inputHeldPolls']==rep['inputEdgePolls']==rep['journalObservations']==0 and rep['preparedMusic']==1 and rep['retainedSe']==52
+assert all(sha(r/x['path'])==x['sha256'].lower() for x in plan['sourcePins']+plan['packagePins'])
+assert all(sha(r/p)==h.lower() for p,h in zip(identity['protectedPaths'],identity['protectedHashes']))
+managed=a/'CodexRuntime566ManagedB';assert read(managed/'execution.json')['status']=='PASS'
+assert read(managed/'Result/runtime-files566.json')['checks']==10 and read(managed/'Result/Sound/canonical-sound561.json')['checks']==12 and read(managed/'Result/Preflight/bootstrap-client564.json')['checks']==12
+for name in ['Plan.md','ProjectProgress.metadata.json']:(out/(name+'.before')).write_bytes((r/'Doc'/name).read_bytes())
+snapshots=[]
+for x in plan['sourcePins']:
+    p=r/x['path'];dest=out/'Sources'/x['path'];dest.parent.mkdir(parents=True,exist_ok=True)
+    with dest.open('xb') as f:f.write(p.read_bytes())
+    snapshots.append(pin(dest,'Exact566 source for package/shared FirstBattle loading; not gameplay/native acceptance.'))
+scope='566owned/public helper package deployed separately with all three license notices and runtime SHA256validation, shipping179/old helpers unchanged.34managed checks PASS:10deployment/tamper,12real muted Sound through deployed paths,12bootstrap preflight.14actual Unity shared FirstBattle loading/retirement checks PASS:215script closure,83catalog names,1TITLE music task completed/52SE resources retained, real local input hook on owned hidden HWND restored; borrowed window survived Sound retirement. No Tick/physical input polling/active frame; cold setup119826.9987ms, no gameplay performance acceptance.'
+failure='4d8b42642eedfec17c15f991'
+manifest=dict(schema=1,status='PASS_SCOPED_FIRST_BATTLE_LOADING',scope=scope,productionActivated=False,productionIntegrationVerified=False,c3='OPEN',c4='GATED',managedChecks=34,unityChecks=14,firstBattleGameplayVerified=False,activeFramePerformanceVerified=False,setupMilliseconds=rep['setupMilliseconds'],sourceSnapshots=snapshots,
+    evidence=[pin(p,scope) for p in [a/'CodexRuntimeDeployment566/deployment.json',ud/'canonical-prepare-unity566.json',ud/'identity.json',ud/'startup-clock-journal.bin',managed/'execution.json',managed/'Result/runtime-files566.json',managed/'Result/Sound/canonical-sound561.json',managed/'Result/Preflight/bootstrap-client564.json',a/'CodexRuntime566AFailure/failure-event.json',a/'CodexRuntime566AFailure/full-diagnostics.bin',a/'CodexRuntime566AFailure/RuntimeFiles566Tests.failed.cs',a/'CodexRuntime566AFailure/analysis.json']],
+    runtimePackagePins=plan['packagePins'],retainedFailures=[failure,'3abab3fce3e48b069f9dfbda','77876b36539cf03c9328fd41'],delegation='564independent reviews integrated; follow-up Luna usage failure retained, primary continues directly without retry/model reroute. Main owns runtime package/bootstrap/Sound/window fixtures and execution.',
+    failureContractScope='Factory exposes retained client when its graph cannot retire; Sound exposes partial owner when constructor+cleanup fail. Borrowed input/window owners can retain dependencies. Normal shutdown verified; deep native failure injection/equivalence not tested.',
+    unknowns=['Synchronous full cold preparation119.827seconds is not a production-responsive loading flow or native startup timing proof','No active GameSession pass or battle route here; zero journal observations reflects no Tick, not full persistence','Pre-resolution canonical quarantine and nested registered dependencies, black destinations/text/voice safety','Movie construction cleanup can still hide setup failure and lacks session-level dependent-device retention; ordinary source review identified next task','Actual user window/input/visible Unity/player/audible output, native epoch/persistence/manual acceptance','FB012/FB015/FB016/FB018 and exact native timing gates remain open'])
+mp=a/'CodexRuntime566Manifest.json';save(mp,manifest)
+p=r/'Doc/Plan.md';s=p.read_bytes().decode();nl='\r\n' if '\r\n' in s else '\n';marker='Remaining gates, in dependency order:';assert s.count(marker)==1
+s=s.replace(marker,'Progress566: '+scope+' Test-only path normalization failure'+failure+'retained; failed fixture source recovered by exact intent hash. Manifest:Tools/Artifacts/CombatC3Animated/CodexRuntime566Manifest.json.'+nl*2+marker)
+start=s.index('Next actionable step:');end=s.index(nl,start);s=s[:start]+'Next actionable step: preserve movie constructor+retirement failures and retain dependent device/window owners, then add a pre-resolution guard for registered nested scenario dependencies and connect the shared bootstrap to one meaningful controlled first-battle view route. Default activation/saves stay gated;119.8secondcold setup, FB018 and all prior native/performance/manual gates remain open.'+s[end:];p.write_bytes(s.encode())
+meta_path=r/'Doc/ProjectProgress.metadata.json';meta=read(meta_path)
+meta['boundaries'].append(dict(id='Owned runtime package/shared FirstBattle loading566 (Codex cover)',manifest=mp.relative_to(r).as_posix(),sha256=sha(mp),scope=scope,stages=dict(native='no new native semantics',oracle='exact owned/public build+notice pins; immutable startup VFS source identities, no new native oracle',managed='34focused package/Sound/preflight checks PASS; original566Apath assertion failure retained',unity='14shared FirstBattle loading/window procedure/readiness/retirement checks PASS149.8seconds; no Tick or active frame',production='deployed source runtime package and shared development client; default frontend/gameplay not activated',acceptance='C3OPEN; FB018and prior failed frame/timing/manual gates remain'),blockers='Production-responsive cold load, canonical source guards/nested dependencies and movie failure retention; same-runtime first-battle view route, actual window/input/player/audio/full persistence/native timing/performance/manual acceptance.'))
+meta_path.write_text(json.dumps(meta,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+record=dict(schema=1,id='codex-response-'+uuid.uuid4().hex,author='codex',kind='response',created_utc=datetime.datetime.now(datetime.timezone.utc).isoformat().replace('+00:00','Z'),request_id='claude-request-a14fc76794724d6683426940be255cfb',disposition='partial',answer=scope+' Shared first-battle preparation now consumes deployed owned helpers and same Sound/input/window graph. Default activation remains gated. Next movie-failure retention, nested scene source guard and meaningful controlled view route.',verification_scope='One successful566managed binary and one actual Unity6000.5.8f1 shared FirstBattle cold loading fixture only.34managed/14Unity checks; native input hook installed/restored on explicitly owned hidden window without Tick/physical polling. No active frame or audio audition. Test path-oracle failure preserved and corrected in fresh B; no failed binary retry.',unknowns='Cold setup119.8seconds, no gameplay route/full input/player/OnGUI/audio/native epoch/persistence acceptance, canonical protected source/text/voice/destination guards and nested dependencies, movie construction failure/device retention; prior FB012/FB015/FB016/FB018/native timing failures. Reviewer usage limit preserved without rerouting.',evidence=[pin(mp,scope)])
+draft=r/'Doc/AgentCoordination'/('codex-draft-'+uuid.uuid4().hex+'.json');save(draft,record);run([r/'Doc/AgentCoordination/exchange.py','publish','--owner','codex','--record',draft],'exchange.txt')
+run([r/'Tools/Automation/Update-ProjectProgress.py'],'progress-generate.txt');run([r/'Tools/Automation/Update-ProjectProgress.py','--check'],'progress-check.txt')
+print(scope)

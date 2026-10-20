@@ -133,12 +133,19 @@ public sealed class TitleScreen : MonoBehaviour
     private int _loggedConfigurationActivationPlayCount;
     private string _loggedConfigurationScript = "";
     private LegacyGamepadDevice? _legacyGamepad;
+    private Sys4CanonicalUnityActivation? _canonicalActivation;
+    internal bool HasLegacyFrontendOwners=>_session!=null||_audioPresenter!=null||_legacyGamepad!=null||_vfs!=null||AssetsLoaded||_preTitlePlayer!=null;
+    internal Sys4CanonicalUnityActivation? CanonicalActivation=>_canonicalActivation;
+    internal bool HasActiveCanonicalGame=>_canonicalActivation?.Game?.HasCanonicalSession==true;
 
     public IReadOnlyList<string> ButtonLabels => Buttons.Select(button => button.Label).ToArray();
     public int ActivationCount => _activationCount;
     public string LastActivated => _lastActivated;
     public bool AssetsLoaded => _background != null && _sprites != null && _disclaimer != null;
-    public GameScreen CurrentScreen => _session?.Screen ?? GameScreen.Title;
+    // Canonical also identifies a selected failed/retired frontend. Active
+    // session ownership is reported separately; this sentinel never starts legacy.
+    public GameScreen CurrentScreen => _canonicalActivation?.Game?.Screen ??
+        (Sys4CanonicalFrontendSelection.CanonicalSelected?GameScreen.Canonical:_session?.Screen??GameScreen.Title);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Bootstrap()
@@ -150,9 +157,27 @@ public sealed class TitleScreen : MonoBehaviour
 
     private void Awake()
     {
+        Application.runInBackground = true;
+        try
+        {
+            if(Sys4CanonicalFrontendSelection.TrySelect(out var prepare,HasArgument("--canonical-frontend576-probe")))
+            {
+                _canonicalActivation=gameObject.AddComponent<Sys4CanonicalUnityActivation>();
+                // The process-lifetime selection is the authoritative gate,
+                // already latched before preparation. No callback side effect
+                // can restore legacy startup, input, audio or GUI on failure.
+                _canonicalActivation.Initialize(()=>{},prepare!,()=>{});
+                return;
+            }
+        }
+        catch(Exception exception)
+        {
+            _loadError=exception.Message;Debug.LogException(exception);
+            if(Sys4CanonicalFrontendSelection.CanonicalSelected)return;
+            throw;
+        }
         if(HasArgument("--combat-animated-probe")||HasArgument("--combat-compact-probe"))
             AudioListener.volume=0; // Owned C3 tests mute title and gameplay from startup.
-        Application.runInBackground = true;
         try
         {
             _vfs = Legacy.TitleAssetResolver.CreateVfs();
@@ -174,7 +199,7 @@ public sealed class TitleScreen : MonoBehaviour
             _messageUi = AgfDecoder.Decode(messageUiEntry.ReadAllBytes(), messageUiEntry.LogicalId);
             var choiceUiEntry = _vfs.ResolveNumeric(ChoiceUiSourceOrdinal);
             _choiceUi = AgfDecoder.Decode(choiceUiEntry.ReadAllBytes(), choiceUiEntry.LogicalId);
-            Debug.Log($"VFS_READY root={_vfs.GameDataRoot} archives={_vfs.ArchiveCount} entries={_vfs.ArchiveEntryCount} unique_ids={_vfs.UniqueArchiveEntryCount}");
+            Debug.Log($"VFS_READY root={_vfs.GameDataRoot} archives={_vfs.ArchiveCount} entries={_vfs.ArchiveEntryCount} unique_ids={_vfs.UniqueArchiveEntryCount} {_vfs.LayerSummary}");
             Debug.Log($"TITLE_ASSETS_LOADED background={_background.width}x{_background.height} source={backgroundEntry.Provenance} sprites={_sprites.width}x{_sprites.height} source={spriteEntry.Provenance}");
             Debug.Log($"PRETITLE_DISCLAIMER_LOADED logical={DisclaimerLogicalId} size={_disclaimer.width}x{_disclaimer.height} source={_vfs.Resolve(DisclaimerLogicalId).Provenance}");
             Debug.Log($"FIELD_UI_ASSET_LOADED ordinal=0x{FieldUiSourceOrdinal:X} logical={fieldUiEntry.LogicalId} size={_fieldUi.width}x{_fieldUi.height} source={fieldUiEntry.Provenance}");
@@ -245,6 +270,7 @@ public sealed class TitleScreen : MonoBehaviour
 
     private void Update()
     {
+        if(Sys4CanonicalFrontendSelection.CanonicalSelected)return;
         if(_workspaceLoadInProgress)return;
         if (_preTitle.Stage != PreTitleStage.Title)
         {
@@ -556,6 +582,7 @@ public sealed class TitleScreen : MonoBehaviour
 
     private void OnGUI()
     {
+        if(Sys4CanonicalFrontendSelection.CanonicalSelected)return;
         GUI.color = Color.white;
         GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.blackTexture, ScaleMode.StretchToFill);
         if (!AssetsLoaded)

@@ -1,0 +1,26 @@
+"""Publish verified manual preview packaging correction; no runtime/tool launch."""
+from pathlib import Path
+import datetime,hashlib,json,subprocess,sys,uuid
+r=Path.cwd();a=r/'Tools/Artifacts/CombatC3Animated';out=a/'CodexParty629Publication';manifest=a/'CodexParty629Manifest.json'
+def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def save(p,d):
+ with p.open('x',encoding='utf-8') as f:json.dump(d,f,indent=2,ensure_ascii=False);f.write('\n')
+def pin(p,scope):return dict(path=p.relative_to(r).as_posix(),sha256=sha(p),scope=scope)
+def cmd(args,name):
+ p=subprocess.run([sys.executable,*map(str,args)],capture_output=True);(out/name).write_bytes(p.stdout+p.stderr)
+ if p.returncode:raise RuntimeError((p.stdout+p.stderr).decode(errors='replace'))
+ return p.stdout
+receipt=out/'preflight.json';save(receipt,dict(status='PASS',exit=0,command='Tools/Automation/Open-CanonicalPartyEntry629.ps1 -VerifyOnly',playerLaunched=False,output='Verified initial Party preview admission only; GUI/manual, interactions and performance gates remain open.',source=pin(r/'Tools/Automation/Open-CanonicalPartyEntry629.ps1','Exact admission code run read-only'),manifest=pin(manifest,'Exact proof pins admitted'),scope='Primary executed read-only preflight successfully; not physical GUI/user acceptance'))
+text=(a/'CodexParty628Publication/exchange.txt').read_text(encoding='utf-8').strip();old=read(Path(text));assert old['author']=='codex' and old['kind']=='response'
+request=old['request_id'];assert request=='claude-request-a14fc76794724d6683426940be255cfb'
+def publish(kind,fields,name):
+ record=dict(schema=1,id='codex-'+kind+'-'+uuid.uuid4().hex,author='codex',kind=kind,created_utc=datetime.datetime.now(datetime.timezone.utc).isoformat().replace('+00:00','Z'),evidence=[pin(manifest,'Corrected strict manual preview proof packaging; exact628Hfunctional evidence with raw timing FAIL unchanged'),pin(receipt,'Actual read-only admission exit0, no player launch')],**fields)
+ draft=r/'Doc/AgentCoordination'/('codex-draft-'+uuid.uuid4().hex+'.json');save(draft,record);cmd([r/'Doc/AgentCoordination/exchange.py','publish','--owner','codex','--record',draft],name)
+publish('resolution',dict(request_id=request,action='correct',targets=[old['id']],supersedes=[],note='Withdraw superseded628current-preview-readiness answer: launcher preflight correctly refused an omitted direct report pin. Native/source/GPU/retirement findings and failed timing evidence remain unchanged.629adds the missing pin/new launcher and passes the same strict read-only admission; no guard removed, runtime changed or Unity replay.'),'correction.txt')
+scope=read(manifest)['scope']+' Actual629VerifyOnly admission PASS exit0 without player launch. User must run the required initial visual entry check before deep interactions; this is not full Party completion.'
+publish('response',dict(request_id=request,answer=scope,verification_scope='Unchanged exact628Hruntime/player/source and retained actual frame/diagnostics reused through immutable628manifest; corrected629direct evidence pins, launcher and successful read-only preflight. No new native/Unity/performance acceptance.',unknowns='GUI/physical visual entry confirmation, complete Party actions/return/live-input integration and final user acceptance remain open; Save/Load disabled and later menus queued.',disposition='partial'),'exchange.txt')
+for leaf in ('Plan.md','ProjectProgress.metadata.json'):(out/(leaf+'.before')).write_bytes((r/'Doc'/leaf).read_bytes())
+p=r/'Doc/Plan.md';s=p.read_text(encoding='utf-8');s=s.replace('exact628H preview (Tools/Automation/Open-CanonicalPartyEntry628.cmd)','exact628H preview through corrected629launcher (Tools/Automation/Open-CanonicalPartyEntry629.cmd)');marker='Remaining gates, in dependency order:';assert s.count(marker)==1;p.write_text(s.replace(marker,'Progress629: '+scope+' Manifest:'+manifest.relative_to(r).as_posix()+'.\n\n'+marker),encoding='utf-8')
+p=r/'Doc/ProjectProgress.metadata.json';d=read(p);d['boundaries'].append(dict(id='Party manual preview packaging629 (Codex cover)',manifest=manifest.relative_to(r).as_posix(),sha256=sha(manifest),scope=scope,stages=dict(native='Unchanged628source/native evidence reused',oracle='628primary layout review against user screenshot, no exact-state/native parity',managed='Read-only629strict evidence/binary admission PASS exit0; no runtime changed',unity='Unchanged628Hfunctional entry/GPU/retirement evidence; overall raw270.1192ms FAIL retained',production='Same exact628Hdevelopment provider/build; no new activation',acceptance='Required initial manual entry confirmation pending; fullPartyOPEN C3OPEN C4gated saving CLOSED'),blockers='Mandatory initial visual/GUI entry user confirmation precedes deep Party interaction batches; all formal gates unchanged'));p.write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+cmd([r/'Tools/Automation/Update-ProjectProgress.py'],'progress.txt');cmd([r/'Tools/Automation/Update-ProjectProgress.py','--check'],'progress-check.txt');print(json.dumps(dict(status='PUBLISHED_SCOPED',manifest=manifest.relative_to(r).as_posix(),preflight='PASS_NO_LAUNCH',runtime='UNCHANGED628H',acceptance='OPEN')))

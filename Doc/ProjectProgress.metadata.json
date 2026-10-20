@@ -605,7 +605,7 @@
       "id": "Native CRT SSE initialization and owned host feature observation",
       "manifest": "Tools/Artifacts/CombatC3Animated/NativeCrtContext394Acceptance.json",
       "sha256": "460eb241d084bcf7076bb32847018ed9f38fe19c9a0b84bea86ce912b8061bfc",
-      "scope": "Static native CRT initializer55E2EA queries Kernel32!IsProcessorFeaturePresent(10), stores rawBOOL5CE844 and returns0. cinit\u2192initTermE table574448..574464 includes initializer cell574454. Initial zero has PE loader virtual-tail provenance, not raw file bytes. Fresh owned x86/x64 API observations twice each return1 on this host; no original initializer/process/global observation or execution. Protected files unchanged. Canonical startup, actual context/later writers/coefficients/full PCM/audio/persistence/Unity/production/C3 remain open.",
+      "scope": "Static native CRT initializer55E2EA queries Kernel32!IsProcessorFeaturePresent(10), stores rawBOOL5CE844 and returns0. cinit→initTermE table574448..574464 includes initializer cell574454. Initial zero has PE loader virtual-tail provenance, not raw file bytes. Fresh owned x86/x64 API observations twice each return1 on this host; no original initializer/process/global observation or execution. Protected files unchanged. Canonical startup, actual context/later writers/coefficients/full PCM/audio/persistence/Unity/production/C3 remain open.",
       "stages": {
         "native": "static5-instruction initializer/import/cinit-table and PE zero-fill provenance",
         "oracle": "fresh owned x86/x64 Windows API observation twice each, rawBOOL1 on this host",
@@ -1358,7 +1358,7 @@
       "scope": "Same exact freshly built476 native leaves now run in host scope after sandbox HRESULT8876086A. Native CreateDevice with hidden HAL/software D3D;actual native event worker/real gates/thread and refill context spy. No actual codec/refill/audio/full native bootstrap/Unity/production/C3.",
       "stages": {
         "native": "Raw/Ghidra95instruction two-leaf audit;actual private native device/worker execute with typed owned APIs",
-        "oracle": "Real hidden D3D HAL/software CW53\u219224;actual worker53 callbacks from both creators24/53,104callbacks/run twice;creator/counter/event/retirement checks",
+        "oracle": "Real hidden D3D HAL/software CW53→24;actual worker53 callbacks from both creators24/53,104callbacks/run twice;creator/counter/event/retirement checks",
         "managed": "not exercised",
         "unity": "not exercised",
         "production": "not integrated",
@@ -1610,7 +1610,7 @@
       "id": "Native PCM channel11 route",
       "manifest": "Tools/Artifacts/CombatC3Animated/NativeSoundRoutes496Acceptance.json",
       "sha256": "799ce67d63a5ea6310775dcc5d1d6772acf5b754bda62b8d2dfbaceaeffc2da0",
-      "scope": "Native WavePCM 004901F0 family (real winmm via custom I/O procedure) on every SE*.WAV equals winmm memory-file oracle and independent chunk walk,0x2000 chunking/final status0/rewind/close. Native SE manager 00489FB0/0048A0B0/0048A0E0/0048A1A0/0048A1D0 behind Sys4AudioState 0xB4/B5/BA/B6 forwarding:authentic startup sound0x3443 channel2 load/start/query/unload,unbound/enable414 returns,unknown-header close/reject. Corrected PCM494 (0044EAB0 ECX=resource manager): authored SYS4INI PCM word36\u21920044EAB0 plain catalog\u2192BGM036 via0048AF80/0048AAE0 on physical channel11 with explicit diagnostic mute (attenuation requests recorded);main-thread PC24 prefill and 0048A570 worker CW027F refill full ring equal independently sequenced offline decode,twice in Unity editor Mono. Not audible,no title script,persistence or gameplay.",
+      "scope": "Native WavePCM 004901F0 family (real winmm via custom I/O procedure) on every SE*.WAV equals winmm memory-file oracle and independent chunk walk,0x2000 chunking/final status0/rewind/close. Native SE manager 00489FB0/0048A0B0/0048A0E0/0048A1A0/0048A1D0 behind Sys4AudioState 0xB4/B5/BA/B6 forwarding:authentic startup sound0x3443 channel2 load/start/query/unload,unbound/enable414 returns,unknown-header close/reject. Corrected PCM494 (0044EAB0 ECX=resource manager): authored SYS4INI PCM word36→0044EAB0 plain catalog→BGM036 via0048AF80/0048AAE0 on physical channel11 with explicit diagnostic mute (attenuation requests recorded);main-thread PC24 prefill and 0048A570 worker CW027F refill full ring equal independently sequenced offline decode,twice in Unity editor Mono. Not audible,no title script,persistence or gameplay.",
       "stages": {
         "native": "0046DF70/0044EAB0/0048AF80/0048AAE0 exports",
         "oracle": "Offline main24-prefill/worker53 decode sequence",
@@ -1625,7 +1625,7 @@
       "id": "Native SE manager and opcodes",
       "manifest": "Tools/Artifacts/CombatC3Animated/NativeSoundRoutes496Acceptance.json",
       "sha256": "799ce67d63a5ea6310775dcc5d1d6772acf5b754bda62b8d2dfbaceaeffc2da0",
-      "scope": "Native WavePCM 004901F0 family (real winmm via custom I/O procedure) on every SE*.WAV equals winmm memory-file oracle and independent chunk walk,0x2000 chunking/final status0/rewind/close. Native SE manager 00489FB0/0048A0B0/0048A0E0/0048A1A0/0048A1D0 behind Sys4AudioState 0xB4/B5/BA/B6 forwarding:authentic startup sound0x3443 channel2 load/start/query/unload,unbound/enable414 returns,unknown-header close/reject. Corrected PCM494 (0044EAB0 ECX=resource manager): authored SYS4INI PCM word36\u21920044EAB0 plain catalog\u2192BGM036 via0048AF80/0048AAE0 on physical channel11 with explicit diagnostic mute (attenuation requests recorded);main-thread PC24 prefill and 0048A570 worker CW027F refill full ring equal independently sequenced offline decode,twice in Unity editor Mono. Not audible,no title script,persistence or gameplay.",
+      "scope": "Native WavePCM 004901F0 family (real winmm via custom I/O procedure) on every SE*.WAV equals winmm memory-file oracle and independent chunk walk,0x2000 chunking/final status0/rewind/close. Native SE manager 00489FB0/0048A0B0/0048A0E0/0048A1A0/0048A1D0 behind Sys4AudioState 0xB4/B5/BA/B6 forwarding:authentic startup sound0x3443 channel2 load/start/query/unload,unbound/enable414 returns,unknown-header close/reject. Corrected PCM494 (0044EAB0 ECX=resource manager): authored SYS4INI PCM word36→0044EAB0 plain catalog→BGM036 via0048AF80/0048AAE0 on physical channel11 with explicit diagnostic mute (attenuation requests recorded);main-thread PC24 prefill and 0048A570 worker CW027F refill full ring equal independently sequenced offline decode,twice in Unity editor Mono. Not audible,no title script,persistence or gameplay.",
       "stages": {
         "native": "00489FB0/0048A0B0/0048A0E0/A1A0/A1D0 and 0xB4/B5/B6/BA handler exports",
         "oracle": "Native call/identity order",
@@ -1640,7 +1640,7 @@
       "id": "Native WavePCM RIFF decoder",
       "manifest": "Tools/Artifacts/CombatC3Animated/NativeSoundRoutes496Acceptance.json",
       "sha256": "799ce67d63a5ea6310775dcc5d1d6772acf5b754bda62b8d2dfbaceaeffc2da0",
-      "scope": "Native WavePCM 004901F0 family (real winmm via custom I/O procedure) on every SE*.WAV equals winmm memory-file oracle and independent chunk walk,0x2000 chunking/final status0/rewind/close. Native SE manager 00489FB0/0048A0B0/0048A0E0/0048A1A0/0048A1D0 behind Sys4AudioState 0xB4/B5/BA/B6 forwarding:authentic startup sound0x3443 channel2 load/start/query/unload,unbound/enable414 returns,unknown-header close/reject. Corrected PCM494 (0044EAB0 ECX=resource manager): authored SYS4INI PCM word36\u21920044EAB0 plain catalog\u2192BGM036 via0048AF80/0048AAE0 on physical channel11 with explicit diagnostic mute (attenuation requests recorded);main-thread PC24 prefill and 0048A570 worker CW027F refill full ring equal independently sequenced offline decode,twice in Unity editor Mono. Not audible,no title script,persistence or gameplay.",
+      "scope": "Native WavePCM 004901F0 family (real winmm via custom I/O procedure) on every SE*.WAV equals winmm memory-file oracle and independent chunk walk,0x2000 chunking/final status0/rewind/close. Native SE manager 00489FB0/0048A0B0/0048A0E0/0048A1A0/0048A1D0 behind Sys4AudioState 0xB4/B5/BA/B6 forwarding:authentic startup sound0x3443 channel2 load/start/query/unload,unbound/enable414 returns,unknown-header close/reject. Corrected PCM494 (0044EAB0 ECX=resource manager): authored SYS4INI PCM word36→0044EAB0 plain catalog→BGM036 via0048AF80/0048AAE0 on physical channel11 with explicit diagnostic mute (attenuation requests recorded);main-thread PC24 prefill and 0048A570 worker CW027F refill full ring equal independently sequenced offline decode,twice in Unity editor Mono. Not audible,no title script,persistence or gameplay.",
       "stages": {
         "native": "004901F0 vtable00583268 methods/reset/destructor exports",
         "oracle": "Real winmm native-handle oracle and independent chunk walk",
@@ -1658,7 +1658,7 @@
       "scope": "Managed net8 canonical startup VM (TestAdvStartup) with native 00415A20 Sound slice under diagnostic mute:first-run stored sound:Music from authored NOSETMUSIC3 selects PCM backend2 (other selectors reject);physical Sound boot result1;TITLE 0xB4@220 loads SE020.WAV on channel1;B9(36) starts PCM BGM on channel11 (worker refill);execution reaches call label_819 and set-texture 0x1F9 image17746 at byte8380,which fails closed on the unprepared cached image source. Twice,identical;RNG unchanged;no diagnostics.",
       "stages": {
         "native": "00471270 defaults/00473B5A NOSETMUSIC/00469DB0 selector/00415A20 bind order disassembly",
-        "oracle": "Authored TITLE bytecode path 220\u2192240\u2192292\u21928352\u21928380 and native selector dispatch",
+        "oracle": "Authored TITLE bytecode path 220→240→292→8352→8380 and native selector dispatch",
         "managed": "SE020 ch1 load,BGM036 ch11 start,frontier rejection;twice identical",
         "unity": "not rerun (new shared file only)",
         "production": "not integrated",
@@ -2040,10 +2040,1750 @@
         "acceptance": "open"
       },
       "blockers": "Canonical type3 consumer (range capture/557C30/draw state);fallback 481200;SELBOMB tag-12 string operand;first battle;GameSession integration;user acceptance open."
+    },
+    {
+      "id": "SELBOMB native operand text and FIELD drag frontier",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeSelect523Acceptance.json",
+      "sha256": "ad1f47aede87f5860beff00a15b86b5278b42590a2a49bca1973a5ac05df4753",
+      "scope": "The generic native string operand reader (418FF0 tags 0/3/6/9/12;425750 shared stages) is integrated for 0xA2/0xA3/0x1A5/0x192:integer operands become signed decimal expanded by 4181F0 into two-byte CP932 text (codex-response-eafc54ad/c5b6b631;withdrawn 0d8b4fe1 not relied on);float and error tags stay fail-closed. Pure-stage synthetic 4277 checks PASS (research byte table,independent oracle,all 255 width bytes). Canonical route as 520,then SELBOMB 0xA3@0x2174 resolves its tag-12 key (1) to the A2-stored label (byte 0x2188),the SELBOMB command menu waits at 0xC8@0x8C0,its type-0 row is clicked through its own 0x12E (entry 8),FIELD returns to its selection wait with the view centred on the actor and every enemy-adjacent cell clipped under the HUD,and FIELD own drag scroll (press,>2px held move) starts;honest frontier 0x086(17475)@FIELD 0xCD44 (claude-request-96a72473). Twice byte-identical;--advance PASS;Unity Tier2 PASS (UnityQueueHost523Frame).",
+      "stages": {
+        "native": "418FF0 tag routes,558502 signed decimal and 4181F0 width map from research static byte evidence (R8/R9/R10);SELBOMB/FIELD control flow from authentic bytes",
+        "oracle": "Research byte table and an independent standard-library decimal/full-width oracle",
+        "managed": "Operand text 4277 checks PASS;canonical route twice byte-identical to the 0x086 frontier;--advance PASS",
+        "unity": "UnityQueueHost523Frame Tier2 PASS",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "0x086 drag-start cursor opcode (claude-request-96a72473);approach/engage/forecast/BTL;type3 consumer;GameSession integration;user acceptance open."
+    },
+    {
+      "id": "FIELD keyboard approach past the drag frontier",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeFieldKeys526Manifest.json",
+      "sha256": "6a5ac9c9cb5b2e7ce705a9d65b8860a3bddd32e20ae56e078aa95641375d8de8",
+      "scope": "Canonical route as 523 to the FIELD selection wait (every enemy-adjacent entry clipped), then FIELD own keyboard path instead of the 0x086 drag: native virtual keys through Sys4NativeDeviceInput (00465F70 defaults arrows->0..3,Enter->4) held until FIELD own 0xFF/0x100 dispatch of its 0xFB joy callbacks;its free cell cursor (locals 0x2F77/0x2F78) and geometric step 0x1B91 scroll the view;Enter on entry 24 (2,3) passes 0x483B (mode 0:nonzero low nibble of the 27-wide map local 0x40CD;cells from 0x4B68->0x467F/0x48F0) and the actor moves from (2,1) without executing 0x086;FIELD then raises SC3000 (11685,third scenario load,0 refused),CHECKCONTRACT,MPINIT/STINIT stage re-init,the enemy phase (MVRTN/CALCSCOPE/ATSEEK/MVSEEK/RTN_M001/M002/M005/M006) and STAGEROUND,and returns to its controllable selection wait 0xC8@0x5284 (bounded 3000 passes after the move). Twice byte-identical;523 drag route regression on the same binary byte-identical to 525;Unity Tier2 PASS (UnityQueueHost526Frame). Host-clock journal resource bound raised 100000->4000000 (per-frame observations exhausted it after the move). No battle yet.",
+      "stages": {
+        "native": "FIELD keyboard/joy-callback/cursor/0x483B control flow from authentic patched FIELD bytes;native key binding defaults 00465F70;0x086 contract partial (C-016)",
+        "oracle": "none independent (route evidence only)",
+        "managed": "Canonical route twice byte-identical through the keyboard move,SC3000,enemy phase and STAGEROUND to the next FIELD wait;523 regression identical",
+        "unity": "UnityQueueHost526Frame Tier2 PASS",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "First battle not reached (next player turn to drive);0x086 worker 0048D710 (C-016);type3 consumer;GameSession integration;user acceptance open."
+    },
+    {
+      "id": "Keyboard player turns to the first battle entry",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeFieldTurns527Manifest.json",
+      "sha256": "ce337647ee0de45ff37b7daadd76882999b6f45ca36bcd19a6a31416957ddd49",
+      "scope": "527: the 526 route continued by keyboard through later player turns: Space/Enter actor selection (FIELD 0x1A8C/0x24DF, lock local 0x2F5A), moves judged by the settled participant cell, MES.BIN dismissal by Enter (lock local 7), SELBOMB command focus local 0x3F9 to row 8 + Enter (lock 0x3FB), BUNKI row choices with a repeat-site rule (SC4000 0xCC3 continues on row 1), attack by Enter on an attackable enemy cell (FIELD 0x3205 -> SELACT), SELACT Engage click on its own 0x12E option 0 (count = last argument local 1). Scenario loads SC2000/SC2500/SC3000/SC3500/SC4000 prepared, 0 refused. The canonical route reaches BTL.BIN without 0x086 and stops honestly at BTL 0x1F9@0x3E0C (literal resource 13363, slot 43): battle image source not prepared. Native 0x193 (operand2+operand3, progress 7; C-019 confirms order/no separator). Probe text planner prepares 0x193 combinations and pointer bank assignments. Twice identical except the live host-clock journal size (first acceptance attempt differed by 5 observations; retained). 526 and 523 regressions on the same binary PASS; Unity Tier2 PASS (UnityQueueHost527Frame). No Unity player frames for the route; no battle content executed beyond its first image load.",
+      "stages": {
+        "native": "FIELD/MES/SELBOMB/SELACT/BUNKI input and control flow from authentic script bytes;0x193 from Codex export + C-019;0x086 still partial (C-016/C-018)",
+        "oracle": "none independent (route evidence only)",
+        "managed": "Canonical route twice identical (except live clock journal size) from New Game to BTL.BIN entry;0x193 10 checks;526/523 regressions PASS",
+        "unity": "UnityQueueHost527Frame Tier2 PASS",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "BTL battle image/resource preparation (next frontier);0x192 progress;0x086;type3 consumer;GameSession integration;user acceptance open."
+    },
+    {
+      "id": "First battle on the canonical route to the FIELD return",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeBattle528Manifest.json",
+      "sha256": "7c3a72f48fc227b9580ca3fb018ccae2833e13ccb9a1bbb2e2e7cbf0621465b9",
+      "scope": "528: the 527 keyboard route continued through the first battle to the FIELD return. BTL battle images prepared cold (four literal sites, battlers from master columns 11-14, column 9 divided, column 15 plain; authored operands checked). VM 0x236 destination check through ISys4NativeDirectMovieRuntime (the WorkspaceMovieJournal wrapper had been rejected). BTANINIT current-unit movie sources (8, same as the legacy Load-Data list) prepared once at BTL entry, one source at a time. Movie host work waited out in wall time without frames, owned-clock advance or route passes (native Run blocks the host). Nine battle 0x236 movies all reach EOF; REWARD dismissed by Enter (lock local 0x269); ADDEXP/ADDITEM; SC4500 (sixth scenario load, 0 refused); FIELD 0xC8@0x5284. Twice identical except the excluded live-timing fields (battle pass counts from the live movie backend, owned-clock offset, clock journal size; reported in live-timing-repeats.json; first attempt retained as failed); the scenario and 523 route records differ only in battle-time instruction counts and post-battle SC4500 message-click pass numbers (checked path by path). 0x192 progress 5 before operand resolution (C-019). Text preparation 285 s -> 80 s with identical output. 526 (second attempt, after the 526 script got the separate live clock comparison; first attempt retained) and 523 regressions on the same binary PASS; Unity Tier2 PASS (UnityQueueHost528Frame).",
+      "stages": {
+        "native": "BTL/REWARD/BTANINIT control flow and operands from authentic script bytes;movie runtime contracts reused (CombatC3Timing);0x192 progress from C-019",
+        "oracle": "structural only: legacy checkpoint route (8 movie sources, nine 0x236 movies, REWARD/ADDITEM, FIELD return); numbers not compared (different RNG/state)",
+        "managed": "Canonical route twice identical (except live-timing fields) from New Game through the first battle to FIELD 0xC8@0x5284;526/523 regressions PASS",
+        "unity": "UnityQueueHost528Frame Tier2 PASS",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Battle visual/timing phases vs native video;live movie cadence;GameSession integration;0x086;type3 consumer;user acceptance open."
+    },
+    {
+      "id": "Gate-3 runtime builder chain",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeBuilder529Manifest.json",
+      "sha256": "00b0670fb0d35a523276ec1462abe6a52c54c40787dc1867614c8e80aff42f5d",
+      "scope": "529: C3 gate-3 owner chain steps 4-8 are shared runtime builders: device stack, movie stack (battle-entry movie preparation, blocked-host-pass rule), first-battle cold resources (shared host-key cursor), script closure, FIELD/BTL image planner, fonts (injected font-link catalog inputs), direct text, ADV text and scenario-load boundary. The probe is a client that injects the seams and writes evidence; authored-recipe checks became runtime fail-closed preconditions, effective-script identity pins and Readable-BIN comparisons stay in the probe. Each slice was proven equivalent to the previous one (Compare-RouteRun.py: deterministic files identical, every fixed trace run identical, live movie timing classified), with every assertion-count change accounted for. The 528 acceptance (two fresh repeats), the 523 regression, the 526 regression (second attempt) and Unity Tier 2 pass on the final build.",
+      "stages": {
+        "native": "unchanged contracts; recipes from authored script bytes (as 528)",
+        "oracle": "none independent (route equivalence to the published 528 evidence)",
+        "managed": "builder chain equivalent slice by slice; 528 acceptance, 526/523 regressions PASS on the final build",
+        "unity": "Unity Tier2 PASS for every new runtime file (failures retained)",
+        "production": "not integrated (no GameSession client yet)",
+        "acceptance": "open"
+      },
+      "blockers": "GameSession client with live seams; whole-game preparation policy; battle phases vs native video; movie editor-test frame outliers; user acceptance open."
+    },
+    {
+      "id": "Gate-3 frame host and session orchestrator",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeSession531Manifest.json",
+      "sha256": "73b6df5086fcfbf3fa3228a29daa4827c6228628141577795ca5df1018411383",
+      "scope": "530/531: the per-frame host operations (blocked host pass, gated 00411A40 frame, modal 0x20F frame) are runtime code (Sys4CanonicalFrameHost), and one orchestrator (Sys4CanonicalSession) builds the whole canonical session from an options record and a seams record (range host, clock journal, input, sound, offscreen owners, constructor random, font-link inputs, movie helper, present hooks, observers injected; modal movie sources derived from the authored LOGO/OP 0x20F sites). The probe is a single client. Route equivalence: 530 fully equivalent to 529; 531 equivalent with exactly -5 probe assertions moved to runtime preconditions. The 528 acceptance (second attempt), 526 (second attempt) and 523 regressions, the startup-mode scripts (337 x12 modes, 334, 336, 351, 360, 361, 497) and Unity Tier 2 pass on the final build.",
+      "stages": {
+        "native": "unchanged contracts (00411A40 frame gate, 0x20F modal path as recorded)",
+        "oracle": "none independent (route equivalence)",
+        "managed": "frame host and orchestrator equivalent to 529; 528 acceptance, 526/523 and startup-mode regressions PASS",
+        "unity": "Unity Tier2 PASS (failure retained)",
+        "production": "not integrated (no GameSession client yet)",
+        "acceptance": "open"
+      },
+      "blockers": "GameSession client with live seams; frame-procedure open items; movie frame overruns; user acceptance open."
+    },
+    {
+      "id": "Unified native frame procedure",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeUnifiedFrame532Manifest.json",
+      "sha256": "366d7000581078f6d01fd3f69c5cdaf03033a0b18d2e0fba00886d1b8291a963",
+      "scope": "532: one native frame operation (Sys4CanonicalFrameHost.NativeFrame): blocked while movie host work is pending (no frame, no clock advance), otherwise the gated 00411A40 frame with the movie runtime new-picture/copy-interlock signals. Opening graphics wait: gated frame byte-identical to the former forced frames (354/356, independent fade pixels). LOGO modal: the gate draws exactly once per newly published picture (former forced redraw per pass retired). Adopted for the opening, both modal movies and the continuation; the first-battle route stays equivalent to 531; the 528 acceptance, 526/523 regressions, startup-mode scripts and Unity Tier 2 pass.",
+      "stages": {
+        "native": "00411A40 frame gate predicates (existing reconstruction) with movie new-picture/interlock signals",
+        "oracle": "independent fade-pixel oracle (opening); modal draws vs publications",
+        "managed": "route equivalent to 531; startup and route regressions PASS",
+        "unity": "Unity Tier2 PASS",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "GameSession client with live seams; StepLimit-in-frame; recorded live clocks; movie frame stalls; user acceptance open."
+    },
+    {
+      "id": "Unity canonical session driver",
+      "manifest": "Tools/Artifacts/CombatC3Animated/UnityCanonicalSession533Manifest.json",
+      "sha256": "9be065fd287ff7c982e6269d0dfb5b3cb5c0dfec2986b24ee526de242fc3e0d7",
+      "scope": "533 step 1: the Unity editor (6000.5.8f1, batchmode) builds the canonical session through Sys4CanonicalSession (LOGO modal profile) and drives it from EditorApplication.update with one uniform frame (VM pass 250000 + NativeFrame) on a live recorded clock to LOGO modal EOF. Same pass sequence as the probe (89236 to the 21C wait, zero-instruction polls and completion, 5 instructions to the 20F entry), same movie payload and Load/Run/Eof, RNG unchanged, no active source preparation; the modal draws exactly once per new picture. Tier 2 import-worker guard corrected (Unity rejects 0; 1 accepted), four clean repeats.",
+      "stages": {
+        "native": "authored LOGO pass sequence and movie identity equal the probe evidence (360)",
+        "oracle": "probe 360 evidence (entry/resume offsets, payload, Load/Run/Eof, first-pass instructions)",
+        "managed": "probe route unchanged (no runtime source change)",
+        "unity": "Unity editor batchmode drives the shared session to LOGO modal EOF; Tier2 PASS x4",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Player build with game-owned frames/Player.log; OP/TITLE/GAMESTART/route from Unity; live seams (input, audio, movie helper identity); StepLimit-in-frame; user acceptance open."
+    },
+    {
+      "id": "Unity canonical session driver (OP)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/UnityCanonicalSessionOp533Manifest.json",
+      "sha256": "b7f90d6e1ce164ab7b619d045484b72b27adbed6a5857f0415d9c5ec39553371",
+      "scope": "533 step 2: the Unity editor driver continues the canonical session past LOGO EOF through OP on the same uniform frame (VM pass + NativeFrame, live recorded clock). LOGO cleanup + OP entry in 8 instructions to the OP 20F barrier; an owned left click at the first new OP picture reaches the native consuming input and ends the OP by cancellation/EOF; OP resources, offsets, payload, Load/Run/Eof=2 and the twelfth prepared lifetime equal the 361 probe evidence. While the modal flag is set every new picture draws; the picture published together with EOF meets a cleared flag and the gate does not prepare. LOGO profile rerun on the same source passes.",
+      "stages": {
+        "native": "authored LOGO/OP pass sequence, owned click cancellation and movie identities equal the probe evidence (360/361)",
+        "oracle": "probe 360/361 evidence",
+        "managed": "probe route unchanged (no runtime source change)",
+        "unity": "Unity editor batchmode drives the shared session through OP EOF",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "TITLE/GAMESTART/route from Unity; player build with game-owned frames/Player.log; live seams; StepLimit-in-frame; user acceptance open."
+    },
+    {
+      "id": "TITLE frames on the unified native frame",
+      "manifest": "Tools/Artifacts/CombatC3Animated/NativeTitleGate534Manifest.json",
+      "sha256": "03e813f59ca5fff7ac08a14f3c725e18a2fe2c3ac15514e2c33c70eaac1c159b",
+      "scope": "534: the TITLE fade, idle, New Game selection and release-wait frames run through the unified native frame (Sys4CanonicalFrameHost.NativeFrame) with the same clock steps; the forced range frame is retired from the route probe. Exploration on one binary: every deterministic output through GAMESTART and the FIELD frontier is byte-identical to the forced reference, with all TITLE pixel oracles (image 17747 at 500 ms, stable idle, exact 0x20C capture). The gate draws the 9 fade samples and leaves the 32 clean idle/selection frames undrawn. Adopted; the 528 acceptance and 526/523 regressions pass on the adopted binary.",
+      "stages": {
+        "native": "00411A40 frame gate predicates (existing reconstruction)",
+        "oracle": "TITLE pixel oracles (prepared image 17747, idle stability, 0x20C capture) and byte-identical forced reference",
+        "managed": "route equivalent to 532; 528 acceptance and 526/523 regressions PASS",
+        "unity": "not exercised (no runtime change)",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Unity driver through TITLE/GAMESTART; recorded live clocks at TITLE; GAMESTART transition frames; user acceptance open."
+    },
+    {
+      "id": "Prepared Ogg first-buffer streams",
+      "manifest": "Tools/Artifacts/CombatC3Animated/OggPreparedStreams535Manifest.json",
+      "sha256": "6ff755aead5f6a0e492c2604d0ea8d0e81277a1aa6caf06d277dd8ccf28e9b75",
+      "scope": "535: TITLE entry pass 145-181 ms -> 17-18 ms in the Unity driver. Pre-started owned codec worker at Sound boot (native loads its codec at boot); verified prepared first-buffer streams (background recording of the exact load/start decode, live calls answered from the transcript only on exact match incl. input bytes, adoption of the prepared worker, rebuild on mismatch), byte-identical to unprepared decoding in four cases (adoption, rebuild at first input, rebuild after claim, adoption then live input); host warm-ups (dry replay, COM interop stubs); one lock for owned process starts (fixes an inherited-pipe teardown hang). The Unity TITLE profile passes with the TITLE entry load boundary reported apart; probe route outputs unchanged; 528 acceptance, 526/523, 497 and Unity Tier 2 pass.",
+      "stages": {
+        "native": "0048AF80 load / 0048BD20 start / 48BB00 buffer order reproduced by the preparation; codec calls unchanged",
+        "oracle": "byte-identical unprepared decode (4 cases)",
+        "managed": "probe route unchanged; 528/526/523/497 PASS",
+        "unity": "Unity driver TITLE profile PASS (entry boundary apart); Tier2 PASS",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "TITLE entry load boundary 17-18 ms; BGM preparation for later sites; player build; user acceptance open."
+    },
+    {
+      "id": "Unity canonical session through GAMESTART",
+      "manifest": "Tools/Artifacts/CombatC3Animated/UnityCanonicalSessionGamestart536Manifest.json",
+      "sha256": "3eac1e6f2b7fed98ed807a651e8bd1e67f116b69ce83b2b379d182cf9874753c",
+      "scope": "536: the Unity editor driver runs the canonical session from LOGO through OP, TITLE, the authored New Game selection (in-player Sys4InputSnapshot), the GAMESTART release pass to native 0x25(1,2,30)@0xAC8, the live cross-fade (alphas 1..225, 18 presents, final frame = target2) and the GAMESTART idle sleep(1)@0xC34 loop, matching probe 499/500. Frame gate 33 ms with every frame over 16.67 ms ledgered (user decision 2026-10-14). 0x107 reads operand 2 first (codex-response-6a08892b); probe outputs unchanged; 528/526/523/497 and Unity Tier 2 pass on one build.",
+      "stages": {
+        "native": "probe 499/500 order, transition timing and pixels reproduced",
+        "oracle": "probe artifacts (NativeSelect523With536Binary transition record)",
+        "managed": "probe route unchanged; 528/526/523/497 PASS",
+        "unity": "Unity driver gamestart/title/op PASS; Tier2 PASS",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "GAMESTART Start to first battle in the Unity driver; player build; ledgered frames FB-001/FB-002; user acceptance open."
+    },
+    {
+      "id": "Unity canonical session to first FIELD wait",
+      "manifest": "Tools/Artifacts/CombatC3Animated/UnityCanonicalSessionField537Manifest.json",
+      "sha256": "5003df0752e31f2f0aa4381781ab916f8e388e319b00df7b76f110affc6f56db",
+      "scope": "537: the Unity editor driver runs the canonical session from LOGO through New Game, GAMESTART Start, the authored 0x24(1,80) white fade, the opening scenario (164 message waits equal to the probe sites, owned clicks), the AIM objective panel and ENTERMAP to the first controllable FIELD wait 0xC8@0x5284, below the 33 ms gate with every frame over 16.67 ms ledgered (scenario load as loading boundary). Verified record-composition cache (1,078,641 hits identical), prepared first starts of the SC0000 BGMs, managed-pool texture preload at build and scenario loads; probe outputs unchanged; 528/526/523/497 and Unity Tier 2 pass on one build.",
+      "stages": {
+        "native": "probe 523 message-wait sites, AIM latch and FIELD wait reproduced",
+        "oracle": "probe artifact native-gamestart523-select.json; composition cache verified against recomputation",
+        "managed": "probe route unchanged vs 536; 528/526/523/497 PASS",
+        "unity": "Unity driver field/gamestart/title/op PASS; Tier2 PASS",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "FIELD move to the first battle in the Unity driver; player build; ledgered frames FB-001/2/4/6/7; user acceptance open."
+    },
+    {
+      "id": "Unity canonical session through the first battle",
+      "manifest": "Tools/Artifacts/CombatC3Animated/UnityCanonicalSessionBattle538Manifest.json",
+      "sha256": "e5dae42e5b54bd673b80f781d1f72e990e5b5999b67d19926fcf34bfae85e8a8",
+      "scope": "538: the Unity editor driver runs the canonical session from LOGO to the first controllable FIELD wait and on through the probe 528 route: tutorial move, BUNKI choices, SELBOMB menus, keyboard approach and three keyboard turns, MES, SELACT Engage, the first battle (8 movie sources prepared at BTL entry, 11 movie runs to EOF), REWARD and the FIELD selection wait after it; 261 message waits, scenario loads, BUNKI rounds, turn targets and the first BTL stop equal the probe run. Displayed frames below the 33 ms gate (longest 25.3 ms) with every pass over 16.67 ms ledgered; managed instruction tap (native integer kernel kept), sprite batching (probe route equivalent incl. presented-frame hashes), battle BGM prepared from G4FDC4; 528/526/523/497, Unity Tier 2 and the op/title/gamestart/field profiles pass on one build.",
+      "stages": {
+        "native": "probe 528 route decisions, battle entry stop and FIELD return reproduced",
+        "oracle": "probe artifacts NativeBattle537Acceptance field-turns527.json and native-gamestart523-select.json",
+        "managed": "probe routes equivalent vs 537 with sprite batching; 528/526/523/497 PASS",
+        "unity": "Unity driver battle/field/gamestart/title/op PASS; Tier2 PASS",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Player build; battle visual/timing phases vs native video (gate 5); persistence (gate 4); ledgered FB-001/2/4/6/8/9/10/11; user acceptance open."
+    },
+    {
+      "id": "Unity battle presentation timing against native video",
+      "manifest": "Tools/Artifacts/CombatC3Animated/UnityBattleTimeline540Manifest.json",
+      "sha256": "62874942bbf949d089125a5b51d0361b204a7f81a9258604f70ce48ef7766437",
+      "scope": "539/540: battle presentation timing against the native video from actual presented frames (game-owned backbuffer capture, every native decoded frame at actual PTS): Crossed Swords, dim, status delay, intro wait/entrances and first exchange overlap the native intervals; delayed attack movies start on time after the timed-branch Sleep(0) host-pass fix (Sys4Vm) and the driver pacing fix; PCM prepared-byte retention; exact sprite transform speedup; Unity battle timing run below the 33 ms gate (25.3 ms) with every pass over 16.67 ms ledgered.",
+      "stages": {
+        "native": "reference video decoded at actual PTS; authored BTL durations (0x239 1000 ms, 0x202 300 ms, entrances 400+500/100+800, 0xD5 exchange timeline)",
+        "oracle": "NativeBattleDense539 labelled event intervals; native timed-manager evidence Doc/CombatMovieTimedCallbacks.md",
+        "managed": "battle528 probe route equivalent incl. presented-frame hashes; sprite transform 4096-case native oracle",
+        "unity": "capture 539F; battle timing 540 PASS 25.3 ms",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Exchange phases vs a same-participant native reference; HP-bar intermediate frames; animation-off/forecast-cancel; FB-012/FB-008 stalls; user comparison."
+    },
+    {
+      "id": "Battle movies prepared ahead of BTL entry",
+      "manifest": "Tools/Artifacts/CombatC3Animated/BattleMoviePreparation541Manifest.json",
+      "sha256": "22f06438c77cdf25090e94b5dcfbc65ce86dbd03a7e977054aa688aa3dff939c",
+      "scope": "541: the canonical session prepares the battle movie sources ahead of BTL entry: a bounded queue (3 sources in flight) started speculatively from the globals CALCDMG writes for the forecast (host poll on FIELD passes; reads only). BTL entry adopts the prepared sources: entry wait 15.3 s -> 2 ms, 8/8 sources prepared ahead; route decisions, battle stop, 11 movie EOFs, REWARD and FIELD return unchanged; displayed frames below 33 ms (longest 28.4 ms, ENTERMAP).",
+      "stages": {
+        "native": "BTL entry semantics unchanged (host cache only)",
+        "oracle": "probe route unaffected (does not use Sys4CanonicalMovieStack)",
+        "managed": "n/a",
+        "unity": "UnityCanonicalSessionBattle541A PASS",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Production host call site; per-source retirement; user comparison."
+    },
+    {
+      "id": "First battle presentation and HP-bar timing against native video",
+      "manifest": "Tools/Artifacts/CombatC3Animated/BattleHpTimeline542Manifest.json",
+      "sha256": "7e07fc7edfa65595f6a5c4709ab28f1f32cf8f4eb391964d19bc9eec660c0eeb",
+      "scope": "542: native-versus-port timing of the whole first battle presentation from actual presented frames: swords, dim, status delay, intro wait, entrances, first/counter/second exchange durations and the HP-bar intermediate animation of each exchange (6/1/6 steps; strike-to-first-step delay and drain span) all overlap the native actual-PTS intervals at both recordings' frame resolution; same-build Unity battle capture PASS (26.6 ms).",
+      "stages": {
+        "native": "reference video, every decoded frame at actual PTS (NativeBattleDense542)",
+        "oracle": "labelled native event intervals (native-phases.json)",
+        "managed": "n/a",
+        "unity": "UnityBattleCapture542A PASS",
+        "production": "not integrated",
+        "acceptance": "open (user comparison required)"
+      },
+      "blockers": "Animation-off and forecast-cancel routes; FB-012; user native-versus-port comparison."
+    },
+    {
+      "id": "Forecast cancel on the canonical session",
+      "manifest": "Tools/Artifacts/CombatC3Animated/ForecastCancel543Manifest.json",
+      "sha256": "45500848ba590baa1c421ee67ce649e6cef988c75fb415d15bc4c9c5409eba03",
+      "scope": "543: Unity battlecancel profile: the probe 528 route (message waits, scenario loads, completed turns equal to the probe prefix) to the first SELACT forecast; SELACT reads 0x108 bit 2 press/release and takes its authored cancel path (G428A bit0 clear, G60CAE[actor]==1; SE 13380); no engage, no BTL; the FIELD selection wait 0xC8@0x5284 returns and holds 64 passes; displayed frames below 33 ms. Literal sound-effect bytes are read at setup (53 SEs, 52 in-frame hits).",
+      "stages": {
+        "native": "authored SELACT cancel path (label_49B) and FIELD selection wait",
+        "oracle": "probe 528 route prefix (NativeBattle537Acceptance)",
+        "managed": "n/a",
+        "unity": "UnityCanonicalSessionBattleCancel543D PASS",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Re-engage after cancel; animation-off route; user comparison."
+    },
+    {
+      "id": "Animation-off route on the canonical session",
+      "manifest": "Tools/Artifacts/CombatC3Animated/BattleOff544Manifest.json",
+      "sha256": "9ade30998bffe1b70a9aef5e17198813f32bf9cafa526fefa8b52c77bbc518c4",
+      "scope": "544: combat animations off through the authored option: TITLE item3 -> CONFIG.BIN -> CONFIG1 item 11 sets G321D bit0 (0x135@0x17D4) and stores it (0x1A2@0x17E8); right-button exit returns to TITLE. The probe 528 route then enters BTL with the bit set; BTL@0x3054 takes the compact branch (no battle movie runs), REWARD is dismissed and the FIELD selection wait 0xC8@0x5284 holds 64 passes; displayed frames below 33 ms, all over 16.67 ms ledgered. Against the animations-off reference at actual PTS, 5 of 6 compact-presentation durations overlap; first hit -> counter is at least 4 ms longer in the port.",
+      "stages": {
+        "native": "authored CONFIG1 item 11 setter/store; BTL@0x3054 compact branch; animations-off reference video at actual PTS (NativeBattleOffDense544)",
+        "oracle": "probe 528 route decisions (NativeBattle537Acceptance); labelled compact-presentation events",
+        "managed": "n/a",
+        "unity": "UnityCanonicalSessionConfig544C PASS; UnityCanonicalSessionBattleOff544E PASS",
+        "production": "not integrated",
+        "acceptance": "open (user comparison required)"
+      },
+      "blockers": "First hit -> counter timing difference; 30 Hz editor host cadence; user native-versus-port comparison."
+    },
+    {
+      "id": "Canonical capture cost diagnosis (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexCaptureTiming545Manifest.json",
+      "sha256": "95193e9536ae8c8c5ea3599f350598ac8f5f0b2391eeb0f330ec61121f186896",
+      "scope": "545 Codex C020 implementation cover: capture diagnostic cost reduced with exact-tested Windows CNG SHA256 and equivalent RGB band sums; no live clock/VM/input/render routing or pacing change. 545H compact route and frame ledger pass, median capture9.03ms versus545D25.54ms; original hit1-to-counter now overlaps native, but counter-to-hit2 remains DIFFERENT. No native timing or production acceptance.",
+      "stages": {
+        "native": "no new engine contract",
+        "oracle": "SHA256 .NET8 equivalence and existing native video intervals only",
+        "managed": "62 hash cases/249 checks;73 band cases/1278 checks scoped pass",
+        "unity": "545G synthetic57checks;545H route/ledger pass, timing DIFFERENT",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Counter-to-hit2 timing/event-anchor/queue review, FB012 telemetry, FB006, production/player/persistence/regression and mandatory user comparison."
+    },
+    {
+      "id": "Actual editor cadence with native timing unresolved (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexFramePacing546Manifest.json",
+      "sha256": "8477842147b2864f1bd9dd96aefdc76d8e9a6ac976e44f1c8dccdcbcf4eac818",
+      "scope": "546 Codex cover: one actual60Hz editor deadline per callback, skipped missed slots and immediate unpaced rebase; no fabricated time or extra VM ticks. Focused .NET/Unity proof and546C route/ledger pass; actual pass-start median16.6666ms. Native compact timing remains DIFFERENT at dim/cards and counter/hit2; cadence alone is insufficient.",
+      "stages": {
+        "native": "no new engine contract",
+        "oracle": "actual timestamp/known deadline checks; existing native video intervals",
+        "managed": "546A41checks38actualtimestamps scoped pass",
+        "unity": "546B258syntheticchecks;546C route/ledger pass, timing DIFFERENT",
+        "production": "not integrated",
+        "acceptance": "open"
+      },
+      "blockers": "Effective BTL identity/authored compact event clocks, FB012 split telemetry, FB006 and remaining production/player/persistence/regression/user gates."
+    },
+    {
+      "id": "Movie split telemetry transport proof (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexMovieTiming547Manifest.json",
+      "sha256": "29af60c9d886ee5f45bd1471114f5c16407ad370175731322e38fcb524046885",
+      "scope": "547 Codex C020 cover: KMB5 optional split timing implemented without adding/reordering COM calls; KMB1..4 unknownness retained.183 synthetic parser checks and39 actual muted KMB4/KMB5 control/retirement checks pass. Future editor fixture selects newly built helper; Unity/game timing not yet measured.",
+      "stages": {
+        "native": "no new engine contract; existing DirectShow call order retained",
+        "oracle": "synthetic packet boundaries/knownness and actual ordinary retained graph",
+        "managed": "183 parser checks; frozen runtime build98warnings/0errors;39 actual transport checks",
+        "unity": "new fixture selection not yet executed",
+        "production": "not activated",
+        "acceptance": "open"
+      },
+      "blockers": "Actual battle split telemetry/queue and clock correlation, compact schedule/input markers, FB006 and remaining C3 gates."
+    },
+    {
+      "id": "Actual movie split with failed active frame (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexMovieTiming548Manifest.json",
+      "sha256": "3d5a0637a22f262690fce0899f07fccfcd9c7ed293c9351b151eae9a20767737",
+      "scope": "548 actual Unity animated run reached FIELD but FAILED hard frame gate86.5473ms (soundload69.2009ms). Useful diagnostics retained: exact parsed BTL identity,241pre-dispatch numeric schedule points,9battle Run/ack split samples. No native timeline comparison or gameplay acceptance.",
+      "stages": {
+        "native": "no new engine contract",
+        "oracle": "49observer/365mode/15ledger scoped checks; older native A0 truth rule reused",
+        "managed": "current compilation99warnings0errors",
+        "unity": "548Cactual split captured; hardframe86.5473msFAIL",
+        "production": "not activated",
+        "acceptance": "failed/open"
+      },
+      "blockers": "FB015sound-load operation/adoption cause, FB012event-clock endpoints, compact timing, FB006 and remaining production/persistence/player/manual gates."
+    },
+    {
+      "id": "Sound-load identity diagnostics (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexSoundLoad549Manifest.json",
+      "sha256": "d00f6b35d9892d334766013b190fe68ad53940e9740904df13e0dd953430ff6a",
+      "scope": "549 opt-in per-load diagnostics: Unity route/frame ledgerPASS26.2388ms,69sound loads, source/protected pins stable. BTL BGM32 load6.0507ms/all19tasks complete; no-transcript outcome belongs to later BGM14return.54886.5473ms failure/cause remain open; current native timeline REVIEW_REQUIRED.",
+      "stages": {
+        "native": "no new engine contract",
+        "oracle": "9held-task metadata checks; existing fixedPTS comparator",
+        "managed": "current build; observation only, no fix",
+        "unity": "549BcompilePASS;549Croute/ledgerPASS; native timelineREVIEW_REQUIRED",
+        "production": "not activated",
+        "acceptance": "open;548failure retained"
+      },
+      "blockers": "Expose completion of the selected BGM preparation and join it at the existing BTL loading boundary; retain exact replay/fallback/order/bytes and measure readiness. Keep548failure cause open; no third diagnostic replay without this concrete contract change. C3 open/C4 gated."
+    },
+    {
+      "id": "Selected battle music completion (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexMusicReady550Manifest.json",
+      "sha256": "ff78aab37aee27affc38aef523199b9257530955723d800eb93746e4e43e6db5",
+      "scope": "550 selected-BGM readiness completion:11checks/build/UnitycompilePASS;compact route and ledgerPASS26.7804ms,244captures/FIELDreturn;623.6232ms entry loading wait. Four media byte-equivalence cases PASS. Native timing DIFFERENT at3intervals, no parity/production/user acceptance;548cause still unknown.",
+      "stages": {
+        "native": "no new native contract",
+        "oracle": "11completion checks; fixed nativePTS reports3differences",
+        "managed": "build and4real media replay/fallback cases PASS",
+        "unity": "compile and compact route/frame ledger PASS; timing DIFFERENT",
+        "production": "not activated",
+        "acceptance": "open"
+      },
+      "blockers": "Move eligible authored literal battle-BGM candidates into cold preparation before live.Start and reuse only exact pending/unclaimed owned tasks with matching source identity. Preserve dynamic fallback, clock/order/state and byte replay; test before one justified compact replay. Do not retune native thresholds or authored durations."
+    },
+    {
+      "id": "Cold selected battle music (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexColdMusic551Manifest.json",
+      "sha256": "36a8ee9dbab04e5b7e9b9e2b41be8c0d58e6f08145628ffb51ebd70b75fdb3df",
+      "scope": "551cold authored literal BGM candidates and exact task reuse:12focused checks plus11completion/9readiness/49parsed-input checks, UnitycompilePASS, compact route/ledgerPASS27.0104ms/242captures/FIELDreturn. SelectedBGM32 alreadyready/reused, entrywait0.0068ms;4realmedia byte casesPASS. Fixed native comparator FAILED counter extraction; native timing unaccepted,548cause unknown.",
+      "stages": {
+        "native": "no new native contract",
+        "oracle": "literal/task fixtures; native event extractor failed",
+        "managed": "build and4realmedia byte cases PASS",
+        "unity": "compile/compact route ledger PASS27.0104ms; native timing unavailable",
+        "production": "not activated",
+        "acceptance": "open"
+      },
+      "blockers": "Prioritize reproduced positive-delay sampling boundary552: preserve native pre-sleep elapsed for callback selection and correct manager-specific sleep/journal/replay contract before another live route. Inspect actual timed-point dispatch choices and full host ordering; retain comparator failure and use independent phase evidence before any extractor revision."
+    },
+    {
+      "id": "Timed positive-delay sampling gap (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexTimedDelay552Manifest.json",
+      "sha256": "0ce751e06ce539846e1d233ba989e406df2b8ddd22bcec6a643a5f18c6d01489",
+      "scope": "552retained native short-positive-delay source-order gap plus9current551VM synthetic-clock checks reproduce wake33 selecting overdue where pre-sleep native equation selects on-time. Source-derived arithmetic, not native/live execution or visible mismatch cause. Journal lacks manager10..49ms sleep purpose; caller listing truncation retained.",
+      "stages": {
+        "native": "retained manager instruction source-order review",
+        "oracle": "root-authored ordinary arithmetic, not independent native execution",
+        "managed": "9current VM synthetic-clock checks reproduce discrepancy",
+        "unity": "no corrected implementation or Unity proof",
+        "production": "not activated",
+        "acceptance": "open"
+      },
+      "blockers": "Prioritize reproduced positive-delay sampling boundary552: preserve native pre-sleep elapsed for callback selection and correct manager-specific sleep/journal/replay contract before another live route. Inspect actual timed-point dispatch choices and full host ordering; retain comparator failure and use independent phase evidence before any extractor revision."
+    },
+    {
+      "id": "Recorded timed manager correction (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexTimedManager553Manifest.json",
+      "sha256": "d5634fc3263fe98fb1a712dac09b034fe40c62a5c2b387f1a42bd6476d5b84dd",
+      "scope": "553recorded-clock D5 manager correction: native short-positive sleep retains pre-sleep elapsed, far delay pollsSleep1, dispatchSleep0 yields host pass; explicit bounded journal tag28.32focused manager/replay checks and842existing clock/callback regression checks PASS; actualUnitycompilePASS21.996seconds. No corrected live run or native timing acceptance yet; legacy synthetic profile unchanged, historical failures retained.",
+      "stages": {
+        "native": "retained normal manager source order only",
+        "oracle": "supplied recorded clock simulates oversleep",
+        "managed": "32focused+842existing clock/callback checks PASS",
+        "unity": "releasecompilePASS; live pending",
+        "production": "not activated",
+        "acceptance": "open"
+      },
+      "blockers": "Run one changed-source compact553F development integration; retain native extractor/548failures; full C3/native/player/user/profile/persistence gates remain."
+    },
+    {
+      "id": "Recorded timed manager live failure (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexTimedManager553FFailureManifest.json",
+      "sha256": "aa13364e3849d9f14d0d5652e3a35d6a54a23b0f152c73b966dc7c2aded13649",
+      "scope": "553Factual compact route returned toFIELD/246captures and real media byte checks pass, but HARD FRAME GATE FAIL1372.5894ms atpass20629/script17535/C8@58C. MainCPU21.185ms,613globalcodec exchanges,GC1; cause unknown. SelectedBGMready/reused0.007ms retained. No native comparison/acceptance; no unchanged replay.",
+      "stages": {
+        "native": "no new native acceptance",
+        "oracle": "native comparator not admitted for failed run",
+        "managed": "553focused32and842regressions retained",
+        "unity": "FAIL1372.5894ms; route FIELD/byte checks are separate observations",
+        "production": "not activated",
+        "acceptance": "open"
+      },
+      "blockers": "Investigate serious outlier in bounded focused fixtures; prioritize functional canonical GameSession integration. Preserve all timing/FB012/33ms/manual gates; no repeated full-route interval tuning."
+    },
+    {
+      "id": "Bounded audio outlier investigation (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexAudioStall554Manifest.json",
+      "sha256": "bfa0d22aa93f822ffe20f3717664c783a0f1fb620a959d74317bf33101983825",
+      "scope": "554bounded553Fstall investigation:96real in-memory BGM014refills plus2starts at24/53precision, and600actual muted Sound/SE heartbeats plus1cold start. No operation repeated the1.372second outlier. Active heartbeat max6.5243ms; cold Sound start150.6741ms; largest memory refill37.5753ms. Nonreproduction is workload-scoped, not a cause/harmlessness claim. FB016/548/FB012 and33ms/native acceptance remain open; functional GameSession integration proceeds.",
+      "stages": {
+        "native": "no new native contract",
+        "oracle": "none; bounded compatibility profiles",
+        "managed": "96refills/600muted heartbeats completed, no1.37s recurrence",
+        "unity": "no new Unity/frame acceptance;553Ffailure retained",
+        "production": "GameSession integration in progress",
+        "acceptance": "open"
+      },
+      "blockers": "553Foutlier cause/recurrence outside focused workload unknown. Native timing/performance gates stay open; focus functional GameSession adoption with existing owners."
+    },
+    {
+      "id": "Canonical GameSession focused connection555 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexCanonicalGame555Manifest.json",
+      "sha256": "1c2e311136688055770db5466add5760a8a3ef72ff3932f25036d8c5514ef339",
+      "scope": "555 focused GameSession connection PASS:27managed adoption/input-history/identity/budget/guard/retirement checks, actual Unity compile and21.38second LOGO client. Same canonical VM/VFS/frame/movie graph,824input ordinals/passes/frame calls, joined movie/device retirement PASS; active frame max8.4547ms/no over-target frames. Inert LOGO input and fixture bootstrap are explicit; no production frontend/live-input/save/first-battle/native acceptance.",
+      "stages": {
+        "native": "no new native acceptance",
+        "oracle": "555numeric supplied-owner contracts, real existing LOGO EOF/frame checks",
+        "managed": "27focused adoption and guard checks PASS",
+        "unity": "compile and real GameSession LOGO client PASS;824passes/8.4547ms/retirement",
+        "production": "runtime GameSession consumes canonical graph; default frontend/live input/bootstrap/save not activated",
+        "acceptance": "C3 and all formal gates open"
+      },
+      "blockers": "Window-local live input and production bootstrap/presentation/audio, full owner persistence, formal first-battle/timing/performance/manual gates. FB012/FB016 unchanged."
+    },
+    {
+      "id": "Canonical window input production seam556 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexCanonicalInput556Manifest.json",
+      "sha256": "0491b6fdd6132981bc2af30e15a90c875e1598cc2dbfc9857b1b66c3b59b49ad",
+      "scope": "556 canonical input seam PASS:244managed checks (18new,80window,27GameSession,119journal),9Unity Mono numeric native callback/replay checks, same-VM824pass real LOGO GameSession client max8.3636ms/zero over-target frames and joined retirement. Builder accepts existing window device host; bindings reach same sampled device; pointer/wheel snapshots exclude duplicate legacy actions. Injected API only; physical input and default production frontend remain unactivated.",
+      "stages": {
+        "native": "no native contract promotion",
+        "oracle": "existing window/device contracts; supplied numeric callback expectation",
+        "managed": "244focused checks PASS",
+        "unity": "9injected input dispatch/replay checks and real canonical LOGO GameSession client PASS",
+        "production": "canonical builder now accepts native window owner; physical capture/frontend not activated",
+        "acceptance": "C3/formal gates open"
+      },
+      "blockers": "Visible Unity backbuffer consumer, authentic production bootstrap/catalog/seed/helper deployment, physical input/cursor, audible audio, versioned saves and same-build first-battle/native timing/performance/manual acceptance."
+    },
+    {
+      "id": "Canonical Unity backbuffer publication557 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexCanonicalFrontend557Manifest.json",
+      "sha256": "8a76483fcf608b8bcc0ef9788b9ba2507ca148f1121349d2a5fa144202f38f6c",
+      "scope": "557 canonical Unity backbuffer publication PASS:65managed checks (20new publication/failure/lifetime,18input,27GameSession),6independent2x3GPU checks and3full viewport checks/2359296bytes.553canonical presented frames become complete double-buffered Unity textures after native Present success, same VM823passes. Full capture/flip/upload included: active max24.9453ms;4over-target passes ledgered (3FB017,1FB002). Not a shipping frontend or native/player acceptance.",
+      "stages": {
+        "native": "no native contract promotion",
+        "oracle": "independent authored2x3RGBA plus actual canonical pre-Present source bytes",
+        "managed": "65focused checks PASS",
+        "unity": "6pattern/3viewport/9input checks and real canonical GameSession LOGO client PASS; full work max24.9453ms,4target overruns ledgered",
+        "production": "runtime Unity texture consumer exists; default frontend/bootstrap not activated",
+        "acceptance": "all C3/formal gates open"
+      },
+      "blockers": "Actual frontend driver/visible cadence, authentic boot/catalog/constructor/helper deployment, purpose-correct live timing host, audible audio, physical input/cursor and complete versioned owner saves."
+    },
+    {
+      "id": "Purpose-correct canonical live clock558 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexLiveClock558Manifest.json",
+      "sha256": "0283fbe0a6d8ead4ef8233e2912204fc99db6bdf35dcdabe2c380ce4803d9cd3",
+      "scope": "558 live canonical clock adapter PASS:888managed checks (14new live-host,32timed manager,842journal/VM/short/callback regressions) and8actual Unity Mono worker/journal checks. Journal routes modal0 and timed-manager0..49 to separate synchronous callbacks; authored0..9 sleeps retain existing async worker. Default callbacks, numeric tags, serialized replay and resume preserved. Existing live host now creates recorded journal after Ready; explicit worker retirement verified. Synchronous sleep callbacks injected in focused tests; no gameplay cadence/production acceptance.",
+      "stages": {
+        "native": "reuse retained timing purposes; no native promotion",
+        "oracle": "purpose dispatch and replay invariants; real worker readiness/retirement",
+        "managed": "888focused and affected regression checks PASS",
+        "unity": "8actual Mono live-host/journal/worker checks PASS;20.5second fixture, no game route",
+        "production": "host can create correct recorded journal; default frontend/bootstrap still off",
+        "acceptance": "all C3/formal gates open"
+      },
+      "blockers": "Unity frontend update/bootstrap connection, authentic catalog/constructor input/helper deploy, audible output, physical input/cursor, all-owner versioned persistence and native first-battle/timing/performance/manual acceptance."
+    },
+    {
+      "id": "Actual Unity frontend driver559 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexCanonicalView559Manifest.json",
+      "sha256": "e947fbe4eb1a18c69120f77ad251f7025d353d8f6192746c5bb67725379df100",
+      "scope": "559 actual Unity frontend driver PASS14checks: engine Update (runInEditMode/queued player loop, no reflection/SendMessage) drives adopted GameSession and real presented Unity texture through existing Tick/frame APIs. One input/pass/frame, terminal stop, budget refusal without stale re-present, no duplicate legacy actions, explicit/destroy retirement once. Numeric VM and supplied frame owner; canonical GPU graph proof557reused separately, no OnGUI/player/native cadence/bootstrap acceptance.",
+      "stages": {
+        "native": "no native semantic promotion",
+        "oracle": "numeric state, one-pass/input/frame/stop and resource ownership invariants",
+        "managed": "reuse unchanged555/556/557/558core contracts only in pinned scopes",
+        "unity": "14actual engine Update/lifetime checks PASS20.8second fixture; supplied frame owner, real Unity texture",
+        "production": "runtime frontend consumer exists; actual canonical bootstrap/default frontend still off",
+        "acceptance": "C3/formal gates open"
+      },
+      "blockers": "Authentic boot/catalog/constructor/helper/audio and view attached to actual graph, OnGUI/player/display boundaries, physical input/cursor/guards, full versioned owner persistence and same-build first-battle/native timing/performance/manual acceptance."
+    },
+    {
+      "id": "Live canonical font catalog inputs560 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexCatalogInput560Manifest.json",
+      "sha256": "29d31998a63b1ae08de68159d8532cd77a10d087feb0297463a1f32778f0015a",
+      "scope": "560 live catalog input PASS:2195managed checks (16new,2172device/settings,7single-value parser); actual read-only FontLink32ANSI capture83names/74blocked/3checker IDs matches retained351snapshot. Canonical Unity real font/GDI/GameSession graph now consumes live inputs instead of JSON under opt-in560profile;823passes/553Unity texture publications, full viewport2359296bytes exact. Active max21.1649ms;5target overruns ledgered. No native failure-path generalization/default startup acceptance.",
+      "stages": {
+        "native": "reuse351supported profile; unsupported failures explicitly reject",
+        "oracle": "retained independent351metadata capture plus parser/provider ownership invariants",
+        "managed": "2195checks PASS",
+        "unity": "live catalog through actual font/GDI/canonical GameSession/Unity texture graph PASS; full viewport byte copy,5target overruns ledgered",
+        "production": "live catalog input service available; opt-in fixture only, default bootstrap not activated",
+        "acceptance": "all C3/formal gates open"
+      },
+      "blockers": "Exact production input provenance/versioning, constructor/clock epoch, sound/helper deploy, real graph/view attachment, protected source guards, full persistence and player/native timing/performance/manual acceptance."
+    },
+    {
+      "id": "Shared runtime first-run Sound561 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexCanonicalSound561Manifest.json",
+      "sha256": "dbdf484bfc4c006947f6a31ec42d5aa6dcb95444225494ddfe3983be0b495dd0",
+      "scope": "561 shared runtime Sound PASS:32managed checks (12new muted Sound/window/readiness,11completion,9readiness) and9actual Unity Mono checks. Existing Editor Sound orchestration lifted to Sys4CanonicalSoundHost; thin Editor wrapper inherits the same graph. Explicit current-process borrowed game window versus owned hidden fixture, mute/precision inputs, exact BGM32prepared task reuse/join and SE020load/start, notification health and normal retirement verified. No new codec/audio stack, audible/player or native failure/destructor acceptance.",
+      "stages": {
+        "native": "reuse established supported normal first-run contracts; full native failures/destructor unknown",
+        "oracle": "selected exact task ownership/readiness and explicit borrowed/owned window/resource invariants",
+        "managed": "32focused checks PASS with actual muted native Sound",
+        "unity": "9actual Mono shared owner/Editor wrapper/muted playback/retirement checks PASS22.2seconds; no game route",
+        "production": "shared runtime Sound now available; bootstrap/default audible frontend not activated",
+        "acceptance": "all C3/formal gates open"
+      },
+      "blockers": "Constructor/clock/input source provenance, deployable helper/codec, real bootstrap/view attachment, full preferences/persistence/guards, physical/player/audio/native timing/performance/manual acceptance."
+    },
+    {
+      "id": "Canonical instruction-budget atomicity562 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexAtomicBudget562Manifest.json",
+      "sha256": "237adb2021c6904a130a801396b470cbd0fa51a0138171b4ac741274d522e190",
+      "scope": "562 blocking budget atomicity defect reproduced/corrected:7pre-fix contract gaps;1246distinct managed checks and16actual engine Update checks PASS. Canonical budget continuations retain one input/snapshot/ordinal and native manager pass; partial/error frames withheld. Canonical GameSession explicitly opts in; old native/save-policy defaults preserved. Real canonical LOGO/font/movie/Unity texture graph PASS823passes, zero generic budget chunks, max28.5298ms/two target overruns ledgered. No production/native cadence/first-battle acceptance.",
+      "stages": {
+        "native": "no native opcode promotion; authored host yields preserved",
+        "oracle": "before7contract gaps vs after0, permanent StepLimit/input/clock/publication invariants; legacy default witness",
+        "managed": "1246distinct affected checks PASS; currentCLI compile/12atomic checks and separate20metadata path fix",
+        "unity": "16actual engine Update checks, real canonical LOGO823passes/GPU viewport/retirement PASS; zero generic budget chunks, max28.5298ms/two target overruns ledgered",
+        "production": "atomic canonical consumer ready; bootstrap/default frontend still off",
+        "acceptance": "C3 and every formal timing/performance/manual gate open"
+      },
+      "blockers": "Production bootstrap/helper/source/clock/input provenance and actual graph/view attachment, physical/cursor/audio/protected guards, full owner persistence and first-battle/player/native/visible-frame/user acceptance."
+    },
+    {
+      "id": "Shared runtime bootstrap input recipe563 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexBootstrap563Manifest.json",
+      "sha256": "08a4933256c25342822531010f7baa9d976731edba0c1db8b225af2a0fe26a37",
+      "scope": "563 shared runtime bootstrap inputs PASS16managed data checks and actual canonical Unity graph823passes/zero budget chunks. Existing SYSTEM4/S4IC/OP/TITLE selection factored from Editor into runtime; same VFS buffers hashed before parse, detached settings, authored literal call IDs retained. Unity now records exact parsed SYSTEM4/S4IC identities matching retained proof. Full GPU viewport2359296bytes/retirement PASS; active max17.8354ms, one target overrun ledgered. No default production/clock/seed/native acceptance.",
+      "stages": {
+        "native": "no new semantics; reuse authored360–364startup call recipe",
+        "oracle": "exact current VFS buffers/source hashes and ReadableSYSTEM4identity; detached inputs/order",
+        "managed": "16focused data/recipe checks PASS; two failed fixture builds retained",
+        "unity": "actual same canonical graph823passes/zero budget chunks/full GPU viewport/retirement PASS37.7seconds; one target overrun ledgered",
+        "production": "runtime input recipe now shared; actual bootstrap/default frontend not activated",
+        "acceptance": "all C3/formal gates open"
+      },
+      "blockers": "Constructor/clock/input/helper deployment provenance, complete runtime bootstrap/view/Sound attachment, physical/cursor/audio/player/guards, all-owner persistence and first-battle/native/performance/manual acceptance."
+    },
+    {
+      "id": "Shared runtime bootstrap564 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexBootstrap564Manifest.json",
+      "sha256": "720ac5a92fca04b0d5edf35444f6af2d9b5c60af6268a906d55f4b0f6b783cb1",
+      "scope": "564 shared runtime bootstrap functional evidence:24managed preflight/save checks;10actual engine/native graph checks plus3full GPU viewport checks, one complete publication/retirement. Live timeGetTime constructor sample/journal and FontLink catalog, exact parsed inputs; pure input/setup range/origin0 projection/Tools helper remain explicit. First active Update96.1789ms FAILS33ms, FB018; no production/native timing acceptance.",
+      "stages": {
+        "native": "no new native semantics",
+        "oracle": "immutable source identities, input epoch witness and whole-viewport equality; no new original-game oracle",
+        "managed": "24preflight/save checks PASS",
+        "unity": "13functional checks PASS;96.1789ms hardFAIL",
+        "production": "shared development client; default activation and first-battle runtime remain gated",
+        "acceptance": "C3OPEN; failed frame gate retained"
+      },
+      "blockers": "FB018 firstUpdate cost, FB012/FB015/FB016/native timing, protected pre-resolution guards, helper deployment/window/input, Sound/first-battle and full persistence/player/manual acceptance."
+    },
+    {
+      "id": "Shared runtime bootstrap565 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexBootstrap565Manifest.json",
+      "sha256": "04026e8be4df0c66521a3f5289fd2a44ad2e1facf86d2523cc15b6ab6b25a471",
+      "scope": "565FB018 first complete active Update reproduced93.5904ms: VM69.4624/frame24.1262/capture11.5563/upload1.3768/nativePresent0.3934ms. Explicit hard gateFAIL retained; whole-frame/source/provenance/retirement checks still pass. Shared Sound query ordinal0bug corrected to actual session ordinal:8new attach/record/replay checks plus1218Sound regressions,24preflight/save and affected562canonical budget/input/clock suite PASS. No new first-battle/default/native acceptance.",
+      "stages": {
+        "native": "no new native semantics",
+        "oracle": "immutable source identities, input epoch witness and whole-viewport equality; no new original-game oracle",
+        "managed": "8new ordinal+1218Sound+24preflight/save and affected562suite PASS",
+        "unity": "13functional checks PASS;93.5904ms hardFAIL with phase attribution",
+        "production": "shared development client; default activation and first-battle runtime remain gated",
+        "acceptance": "C3OPEN; failed frame gate retained"
+      },
+      "blockers": "FB018 firstUpdate cost, FB012/FB015/FB016/native timing, protected pre-resolution guards, helper deployment/window/input, Sound/first-battle and full persistence/player/manual acceptance."
+    },
+    {
+      "id": "Owned runtime package/shared FirstBattle loading566 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexRuntime566Manifest.json",
+      "sha256": "d5cd514da6f95298d6d08fa8f914ae1fa4a76b1c5991eada863673ad0b95c615",
+      "scope": "566owned/public helper package deployed separately with all three license notices and runtime SHA256validation, shipping179/old helpers unchanged.34managed checks PASS:10deployment/tamper,12real muted Sound through deployed paths,12bootstrap preflight.14actual Unity shared FirstBattle loading/retirement checks PASS:215script closure,83catalog names,1TITLE music task completed/52SE resources retained, real local input hook on owned hidden HWND restored; borrowed window survived Sound retirement. No Tick/physical input polling/active frame; cold setup119826.9987ms, no gameplay performance acceptance.",
+      "stages": {
+        "native": "no new native semantics",
+        "oracle": "exact owned/public build+notice pins; immutable startup VFS source identities, no new native oracle",
+        "managed": "34focused package/Sound/preflight checks PASS; original566Apath assertion failure retained",
+        "unity": "14shared FirstBattle loading/window procedure/readiness/retirement checks PASS149.8seconds; no Tick or active frame",
+        "production": "deployed source runtime package and shared development client; default frontend/gameplay not activated",
+        "acceptance": "C3OPEN; FB018and prior failed frame/timing/manual gates remain"
+      },
+      "blockers": "Production-responsive cold load, canonical source guards/nested dependencies and movie failure retention; same-runtime first-battle view route, actual window/input/player/audio/full persistence/native timing/performance/manual acceptance."
+    },
+    {
+      "id": "Canonical scenario-source guard/movie failure567 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexGuard567Manifest.json",
+      "sha256": "03e8925323b9535be8774044bfb54042e2755ccba26a968f55602c7e8540bbe9",
+      "scope": "567known registered nested scenario dependencies now reject before VFS metadata/byte access, including before cached/unparsable checks, using maintained opaque Replay metadata snapshot after before-load hook. Movie construction preserves setup+cleanup errors and partial runtime; session refuses dependent-device disposal and retry while movie retirement is unproved.13shared synthetic checks PASS.NET and Unity Mono;24preflight/save and affected562canonical budget/input/clock suite PASS. No protected payload, actual native failure or gameplay/performance acceptance.",
+      "stages": {
+        "native": "no new native semantics or actual failure injection",
+        "oracle": "synthetic opaque registry/own bytes, explicit exception identity and dependent lifetime witnesses",
+        "managed": "13new checks plus24preflight/save and affected562canonical suite PASS",
+        "unity": "13same pure contract checks in actual Mono, no native render/failure/gameplay gate",
+        "production": "nested-source admission and failure retention now shared runtime; default frontend/full quarantine gated",
+        "acceptance": "C3OPEN; all existing failed frame/timing/manual gates remain"
+      },
+      "blockers": "Cold/cached script admission, full protected source/destination/text/voice guards; shared first-battle view route, responsive cold loading, native failure/window/input/player/audio/persistence/timing/performance/manual acceptance."
+    },
+    {
+      "id": "Opaque registry/cold closure metadata568 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexRegistry568Manifest.json",
+      "sha256": "fff18487a7d98b9cde1c734a94f5ef14b1c98b401ca884418bf920b837cced2b",
+      "scope": "568opaque SPINIT metadata: effective Base equals immutable Readable/conversion hash; Base93instructions=92literal global assignments+return,46distinct registered IDs. Three non-effective Readable Append initializers are also straight-literal, adding6raw candidates; conservative union52. Guarded CPU-only canonical closure walk admitted205scripts/zero known registered overlap, then refused one raw registered ID before VFS. This is a partial cold/cached admission counterexample, not permission to resolve it or accepted complete closure. No StepFrame/device/font/CG/voice/protected scene payload.",
+      "stages": {
+        "native": "no new opcode semantics or bank/context proof",
+        "oracle": "effective Base/Readable/conversion hashes and maintained opaque registry geometry",
+        "managed": "straight-literal metadata projection; partial guarded closure stops before one protected candidate; corrected fixture prerequisites, not acceptance",
+        "unity": "not applicable to metadata/CPU-only audit; no fresh rendering/native host proof",
+        "production": "global cold/cached guard not yet wired; default activation stays gated",
+        "acceptance": "C3OPEN; guarded refusal preserved as partial"
+      },
+      "blockers": "Source-pinned registry admission before cold/cached VFS and explicit deferred preparation contract; full image/text/voice/destination guards, responsive loading/shared first-battle view/native/performance/persistence/manual acceptance."
+    },
+    {
+      "id": "Guarded source admission/shared FirstBattle bootstrap569 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexAdmission569Manifest.json",
+      "sha256": "88d9c9ec2eda588a453f69e215dbabd204b2a93f844f4bf9719736dc3b18f5d8",
+      "scope": "569source-derived current Base46registered IDs/46logical aliases reject before asset resolution, including numeric second-alias/cache/noncanonical spellings; unsupported Append access is explicit. Cold preparation defers unavailable registered sources, never skips VM opcodes; actual runtime/cached entries always demand admission.21CPU checks plus24preflight/save and affected562suite PASS.16actual Unity shared guarded FirstBattle loading/retirement checks PASS:213script closure, two cold deferrals, same facade across GameSession/native/Sound/font/movie owners,1TITLE music task/48retainedSE, owned window procedure restored. No Tick/protected scene payload/active frame; cold setup115545.8072ms, all acceptance gates open.",
+      "stages": {
+        "native": "no new native opcode/bank/context proof",
+        "oracle": "effective Base/Readable identity, source catalogue-only aliases, fake IO prohibition and real guarded loading",
+        "managed": "21new admission+24preflight/save and affected562canonical suite PASS; count-oracle failure retained",
+        "unity": "16guarded shared FirstBattle loading/window/readiness/retirement checks PASS142.5seconds; no Tick/frame",
+        "production": "same guarded facade in runtime client/GameSession and native owners; default frontend and gameplay not activated",
+        "acceptance": "C3OPEN; all timing/frame/persistence/manual gates remain"
+      },
+      "blockers": "Meaningful shared GameSession/view first-battle route and complete presentation; responsive cold loading, full image/text/voice/destination safety, Append/native query context, native epoch/input/window/player/audio/persistence/performance/manual acceptance."
+    },
+    {
+      "id": "Shared guarded GameSession first-battle570 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexBootstrap570ManifestR2.json",
+      "sha256": "2c71dc15c17d7f03f965f5e07a1d949852f63563b1cbd5d3092e50bc91bdd5ff",
+      "scope": "570same guarded shared bootstrap/GameSession executes canonical fresh startup, FIELD, Engage,11movie runs/11EOF, rewards and controllable FIELD return held64passes;27821inputs/ordinals/frame calls, same VM, zero generic budget chunks, joined movie/device/Sound/timing retirement. Actual constructor/native journal/live catalog/deployed helpers. Functional integration observed, run remains FAIL: seven raw active33ms gates, maximum146.0418ms;75over-target observations retained/ledgered. Cold setup118534.7701ms. Not default frontend/player/native/audio/persistence/manual acceptance.",
+      "stages": {
+        "native": "no new native opcode/timing acceptance",
+        "oracle": "existing route structural checks and actual journal metadata independent audit; acceptanceFAILretained",
+        "managed": "16new actualVM/snapshot+21admission+24preflight/save and selected562suite PASS",
+        "unity": "functional first-battle/FIELD return observed609.3seconds,27,821sameGameSessionpasses; FAILseven33ms gates/75over-target",
+        "production": "shared bootstrap/guardedVFS/GameSession owns complete route; default frontend/Update/player activation not accepted",
+        "acceptance": "C3OPEN/C4gated; all failed frame/native/manual/persistence gates retained; initial74/75ledger omission corrected with FB020, seven hard failures unchanged"
+      },
+      "blockers": "Recurring SC0000Sound starts, BTLload gate, correct shared sleep telemetry, responsive loading, production view/player/input/audio/full quarantine/persistence/native/manual acceptance."
+    },
+    {
+      "id": "Shared eligible literal music preparation571 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexLoopMusic571Manifest.json",
+      "sha256": "b14870ff8b39e01c0e9dd4c04c4240ae627df54afe5b060f245a3ecdb5ac600f",
+      "scope": "571shared guarded bootstrap restores established literal B7/BFloop1music preparation for SC0000/cold closure and actual admitted scenario root/Added closure before VM execution. Exact unclaimed task reuse, consumed-task replenishment, failure retention/native fallback; Sound retains retirement ownership.17focused checks PASS including actual muted SC0000music5/3/14 transcript adoptions, zero rebuilds;16route/21admission/24preflight-save and selected562regressions PASS.17actual Unity loading/retirement checks PASS,16completed loop music tasks, no Tick/polls/clock observations. Cold setup125492.4309ms. Gameplay performance not retested;570Csevenfailed raw33ms gates and all earlier timing/fidelity/native/manual gates remain open.",
+      "stages": {
+        "native": "no new native opcode/audio/timing acceptance",
+        "oracle": "existing eligible preparation contract, independent source boundary/task review; guarded SC0000literal metadata and exact real PCM adoption",
+        "managed": "17new task/native muted Sound+16route/21admission/24preflight-save/selected562regressions PASS; A build failure retained",
+        "unity": "17loading/retirement checks,16completed loop tasks; no Tick/gameplay/native frame acceptance",
+        "production": "shared bootstrap cold/dynamic scenario literal preparation wired; default frontend/actual view activation not accepted",
+        "acceptance": "C3OPEN; all570raw failed gates/older failures/native/save/manual boundaries remain"
+      },
+      "blockers": "Actual view/player/window/input/audio/full quarantine/native epoch/producer persistence and mandatory acceptance; gameplay146msresolution not yet measured, BTLload and sleep attribution remain."
+    },
+    {
+      "id": "Guarded FirstBattle actual view/TITLE572 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexFirstBattleView572Manifest.json",
+      "sha256": "04ca4575c7c6e73c743444227ca5fedd05dc06e10a012faac778f4219e845d2d",
+      "scope": "572guarded shared FirstBattle client/Sound/deployed helpers/native clock through actual Unity view Update to TITLE24idle/item0hover, no entry selected.16graph/input/ownership checks and3GPU checks/2359296bytes PASS;3183inputs/ordinals/Updates,1278publications, complete texture and joined retirement. Run remains FAILfirst raw Update84.8715ms; three observed target overruns retained/FB021. Cold setup126883.2699ms. Poll-based timing coverage incomplete; no default/player/OnGUI/physical/audible/native/save/manual acceptance.",
+      "stages": {
+        "native": "no new native pixels/timing/input acceptance",
+        "oracle": "full2,359,296byte GPU transport comparison; no original/native golden",
+        "managed": "unchanged571runtime dependencies scoped; new Editor fixture compiles in actual pinned Unity",
+        "unity": "16graph/3GPUchecks scoped PASS; raw Update84.8715FAIL, timing observation coverage unproved",
+        "production": "same guarded full profile and actual view composed to safe TITLE hover; default/player/visible/audio/native activation not accepted",
+        "acceptance": "C3OPEN; FB021and all prior gates/failures retained"
+      },
+      "blockers": "Per-Update timing coverage, raw first publication/frame/performance gates, actual view beyond TITLE, default/player/window/cursor/audio/full quarantine/native/save/manual acceptance."
+    },
+    {
+      "id": "Actual view observation573 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexViewObservation573Manifest.json",
+      "sha256": "451b70c4eba5d2bc56d5050d0456f3dbb8d210979eb74cf429de123f99e97f11",
+      "scope": "573actual Unity view observation:43checks/6phases/11rows PASS; one callback per entered Update, normal budget continuation/complete publication, refusal, release during stop, capture/observer/combined failure and inert teardown. Existing559 four-argument Attach regression16checks PASS. Updated572synchronous collector compiled but full profile not rerun; earlier timing coverage and all failed frames remain open.",
+      "stages": {
+        "native": "no new native contract",
+        "oracle": "independent bounded source review, not native oracle",
+        "managed": "actual Unity compile; numeric VM supplied fixture",
+        "unity": "43new checks/6phases/11rows and16existing regression checks PASS; expected exception logs retained",
+        "production": "optional actual view diagnostic observer; default frontend/player not activated",
+        "acceptance": "C3OPEN; all historical frame/native/manual gates retained"
+      },
+      "blockers": "Default/player/bootstrap lifetime/input/audio/guards/save/native/manual acceptance; updated572full-profile timing collector not exercised."
+    },
+    {
+      "id": "Canonical Unity activation lifetime574 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexActivation574Manifest.json",
+      "sha256": "4894b1be06e24e42965cb047d6fc1086841119b3fd66d44331de10e253d7ac0b",
+      "scope": "574explicit canonical Unity activation/lifetime seam:66checks/6phases PASS,9actual Updates/3inputs/3complete publications in terminal cases; one-shot authority before preparation, view/native/client/borrowed retirement ordering, failure retention/no retry or automatic fallback. Existing573regression43checks/11rows PASS on same binary. Failed A destruction fixture and B wrapper identity rejection retained. No TitleScreen/default/player/native/bootstrap-performance acceptance.",
+      "stages": {
+        "native": "no new native semantics",
+        "oracle": "bounded independent source/dependency review, callback atomicity obligation retained",
+        "managed": "numeric VM/fake canonical owner; runtime compiled in pinned Unity",
+        "unity": "66activation and43existing view regression checks PASS; A/B failures preserved",
+        "production": "explicit activation owner exists; no TitleScreen/default/native host installed",
+        "acceptance": "C3OPEN; all raw frame/native/save/manual gates retained"
+      },
+      "blockers": "Frontend single authority wiring and callback atomicity; supported window/input/audio/guard/persistence/native/manual acceptance."
+    },
+    {
+      "id": "Shared runtime Unity bootstrap factory575 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexUnityBootstrap575Manifest.json",
+      "sha256": "e08ae8b3c2f989d9a8fd442075b64acb6ef3011a012c88d905b96ee291516a0d",
+      "scope": "575shared runtime bootstrap/presenter/activation factory reaches first complete LOGO publication and joined retirement:15integration+3GPUchecks/2359296bytes PASS, one exact observed Update/input/ordinal/publication and original hook pair.18managed composition/fault/refusal+24preflight/save checks and selected562regressions PASS;66actual Unity activation regression checks PASS. Overall LOGO run remains FAIL98.6703ms raw Update (VM74.9171/frame23.7517), FB018 retained. No TitleScreen/default/player/native/audio/save/manual acceptance.",
+      "stages": {
+        "native": "no new native semantics",
+        "oracle": "bounded independent source design/ownership review; pure callback fault cutoffs",
+        "managed": "18new+24preflight/save and selected562regressions PASS",
+        "unity": "15graph/3GPU and66activation checks scoped PASS; raw98.6703ms overallFAIL",
+        "production": "runtime composition factory exists, default frontend/player/window/audio not activated",
+        "acceptance": "C3OPEN; FB018and all prior gates preserved"
+      },
+      "blockers": "Frontend single authority selection and actual window/native input/audible Sound, full guards/persistence/native/manual acceptance; recurring first-publication frame gate."
+    },
+    {
+      "id": "Actual player frontend authority576 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexFrontend576Manifest.json",
+      "sha256": "fb03009a396d5897cf304f113bab9efa27bb22d8a32f16be9d042dde82e603c5",
+      "scope": "576actual TitleScreen provider selection before legacy startup, Update/OnGUI gate and persistent canonical authority: one isolated release build/three fresh hidden players PASS34normal/13factory-failure/11missing-provider checks. Normal3Updates/1input/1complete synthetic publication and single retirement; no legacy VFS/session/assets/gamepad/audio/pretitle owners in any case. Selected failed/retired screen explicitly separate from active Game. Source/settings/original/save/shipping pins unchanged. A compile and B guard refusals retained; no default legacy/native/window/audio/performance/save/manual acceptance.",
+      "stages": {
+        "native": "no native semantics or pixels verified",
+        "oracle": "bounded independent gate/path/failure review; initial gaps corrected",
+        "managed": "numeric fake canonical owner/real Unity texture, current runtime player compile",
+        "unity": "one fresh release build/three fresh processes:34+13+11checks PASS; source/settings protected pins unchanged",
+        "production": "actual TitleScreen explicit provider gate integrated; no default/native provider installed",
+        "acceptance": "C3OPEN; default legacy/native/window/audio/save/manual and all raw frame gates retained"
+      },
+      "blockers": "Shared native factory actual frontend composition, default legacy regression, real window/input/audio/full guards/save/native/manual acceptance; fixture result writer failure termination."
+    },
+    {
+      "id": "Actual player native frontend577 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexFrontend577Manifest.json",
+      "sha256": "373d1cfe8a24514f32790dccf75b4bfb5a62eb9184f937cea301c27ff33d6593",
+      "scope": "577actual player TitleScreen selects shared native LOGO bootstrap/GameSession/Unity view:23integration checks and full2359296byte game-owned GPU comparison PASS, one exact observed Update/input/publication, actual clock journal and joined native graph/presenter/client/borrowed retirement. Three numeric frontend regressions34/13/11checks PASS on same binary. Overall runFAILraw90.9177ms (VM68.7067/frame22.2096), FB022 retained; no default/native window/input/audio/firstbattle/save/manual acceptance.",
+      "stages": {
+        "native": "no new original native semantics/pixels/timing acceptance",
+        "oracle": "bounded independent player/helper/VFS/lifetime review; full internal GPU transport equality",
+        "managed": "unchanged575native factory dependencies reused; current player compile",
+        "unity": "actual release player native LOGO23checks/2359296GPUbytes and58numeric checks scoped PASS; overall raw90.9177FAIL",
+        "production": "actual frontend composes shared native LOGO factory under explicit fixture provider; default/window/input/audio inactive",
+        "acceptance": "C3OPEN; FB022and all earlier timing/frame/native/save/manual gates preserved"
+      },
+      "blockers": "Full-profile actual-player route/window/input/audio/full guards/producer saves/default legacy/native/manual acceptance; failure-knownness and recurring first-publication gate."
+    },
+    {
+      "id": "Sound task retirement578 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexOggRetirement578Manifest.json",
+      "sha256": "2c61e10567cfac428296fa56e98faf16b28a1a646c96f65b937e054b7e27e761",
+      "scope": "578 host Sound retirement defect repaired: pending tasks retain dependencies, faults/cancellation/cleanup failures stay visible while settled successful siblings retire, failed/pending Take tasks retain pool ownership, new allocation rejected after close.26focused+22existing task metadata+24preflight/save+17healthy muted Sound checks and selected562regressions PASS. No Unity/full-profile/native timing acceptance; all failures/gates preserved.",
+      "stages": {
+        "native": "no new native semantics or timing proof",
+        "oracle": "independent bounded Luna lifetime/order review plus framework timeout/task oracle",
+        "managed": "26lifetime+22taskmetadata+24preflight/save+17healthy muted Sound and selected562regressions PASS",
+        "unity": "not run on578source",
+        "production": "shared Sound/pool/stream ownership corrected; no default activation",
+        "acceptance": "C3OPEN C4gated; all failed native/frame gates preserved"
+      },
+      "blockers": "Actual full-profile standalone integration; retained incomplete failure ownership; native/default/window/input/audio/save/manual acceptance."
+    },
+    {
+      "id": "Actual FirstBattle-profile frontend579 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexFrontend579Manifest.json",
+      "sha256": "e159d41d10a35020394d017ec433959e6822f1f13c5a2a2385553de2acc43125",
+      "scope": "579actual standalone TitleScreen/shared FirstBattle-profile bootstrap through first complete LOGO: 30checks/full2359296GPUbytes functional, 213closure/46registered IDs/46aliases, 16loop tasks, startup music1/SE48; real muted Sound ready and joined retirement PASS. Three numeric frontend regressions PASS. Overall FAIL rawUpdate99.9565ms; setup134575.5021ms separate. No battle/default/native window/physical input/audible Sound/save/native/manual acceptance.",
+      "stages": {
+        "native": "no new native semantics/timing acceptance",
+        "oracle": "bounded independent Luna source lifetime/deadline review plus internal GPU transport check",
+        "managed": "578frozen focused/healthy muted Sound proofs reused within exact unchanged owner source pins",
+        "unity": "actual release player fullprofile first safe LOGO/native Sound ready and joined retirement functional; raw gate FAIL",
+        "production": "same graph/GameSession/frontend under explicit fullprofile fixture provider; default/nativewindow/input/audible acceptance open",
+        "acceptance": "C3OPEN C4gated; all failed samples preserved"
+      },
+      "blockers": "View OnDestroy failure retry repair; actual battle/frontend/default/window/input/audio/producer saves/native/manual gates."
+    },
+    {
+      "id": "Unity view one-shot retirement580 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexRetirement580Manifest.json",
+      "sha256": "fa4f2586fdee312dc2688451a481d38dd964719a7b593ad9eb2acc629cd1a1f8",
+      "scope": "580View retirement retry reproduced in actual Unity (owner called2afterfailure), repaired with one-shot cached failure/retained resources and no destruction retry.86focused actualUnity lifecycle checks+43Update observer regressions PASS;13updated551candidate/task checks+26lifetime/22metadata/24preflight-save/selected562managed regressions PASS. Original failed run preserved; no fullprofile/default/native/timing acceptance on changed View.",
+      "stages": {
+        "native": "no new native semantics/timing proof",
+        "oracle": "independent Luna lifecycle counterexample and actual failure reproduction; final bounded repair review",
+        "managed": "13candidate/task+26lifetime+22metadata+24preflight-save and selected562PASS",
+        "unity": "86actual numeric lifetime+43Update observation PASS; original attempts2failure retained",
+        "production": "shared UnityView failed teardown latched; fullprofile/default integration not rerun",
+        "acceptance": "C3OPEN C4gated;57999.9565and all failed samples preserved"
+      },
+      "blockers": "Actual safeTITLE frontend path on repaired View; native/default/window/input/audio/save/manual gates."
+    },
+    {
+      "id": "Actual TITLEattempt581Afailed (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexFrontend581FailureAManifest.json",
+      "sha256": "0a660ae6af3c89913a9793e79cad1e7b5ec5e6847ba88dfcf33de0782af19065",
+      "scope": "581Aactual frontend TITLE attempt failed in LOGO beforeOP,10001observations at source10000pass ceiling.213closure and17Sound preparations ready; no TITLE/GPU/retirement proof. Six over-target rows retained incl81.3976ms hardFAIL. Early failure counters/defaults unobserved; terminal snapshot and one-shot failure cleanup require correction.",
+      "stages": {
+        "native": "no new native semantics/timing proof",
+        "oracle": "source-supported10000pass ceiling diagnosis; exact terminal trace missing",
+        "managed": "unchanged580owner/task proofs scoped only",
+        "unity": "actual player failed beforeOP/TITLE, no GPU or explicit retirement; raw81.3976FAIL",
+        "production": "fixture attempt only; no route/default acceptance",
+        "acceptance": "C3OPEN C4gated; all old and new failures retained"
+      },
+      "blockers": "Failure diagnostics/one-shotcleanup and bounded hostpass fixture correction; TITLE/frontend/native/default/save/manual gates."
+    },
+    {
+      "id": "Frontend581Bcompile failure (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexFrontend581FailureBManifest.json",
+      "sha256": "2940cdde99854246efc89a8db3980c787ba2f1c2235347ad400433171d33cee7",
+      "scope": "581Bfresh Unity compile failed CS0266 on nullable trace offset; no player executed, no new native/frame/cleanup proof. Full logs/current source preserved before fix.581Araw81.3976ms/FB024and all earlier failures remain open; planned200khostpass/90s/nativepacing/33ms contracts unchanged.",
+      "stages": {
+        "native": "not executed",
+        "oracle": "prior bounded source review did not catch nullable diagnostics type",
+        "managed": "Unitycompilefailed; no player",
+        "unity": "not executed",
+        "production": "no integration acceptance",
+        "acceptance": "C3OPEN C4gated; all failures retained"
+      },
+      "blockers": "Nullable trace offset diagnostic fix then focused failure fixture before nativeTitleintegration."
+    },
+    {
+      "id": "Frontend581Ccompile failure (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexFrontend581FailureCManifest.json",
+      "sha256": "e08f1b78cea8d087ff5c389ac2dfaec92f9bb3ca676da1edffe2b3e5c2f0c34e",
+      "scope": "Correction to earlier581Bdiagnosis: nullable field is ActiveScriptId, not StopByteOffset; original Bclaim retained and superseded here.581Cfresh Unity compile failed CS0266 on nullable script ID and mistaken offset coalescing; no player executed, no new native/frame/cleanup proof. Full logs/current source preserved before fix.581Araw81.3976ms/FB024and all earlier failures remain open; planned200khostpass/90s/nativepacing/33ms contracts unchanged.",
+      "stages": {
+        "native": "not executed",
+        "oracle": "prior bounded source review did not catch nullable diagnostics type",
+        "managed": "Unitycompilefailed; no player",
+        "unity": "not executed",
+        "production": "no integration acceptance",
+        "acceptance": "C3OPEN C4gated; all failures retained"
+      },
+      "blockers": "Nullable trace offset diagnostic fix then focused failure fixture before nativeTitleintegration."
+    },
+    {
+      "id": "Actual safe TITLE frontend581 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexFrontend581Manifest.json",
+      "sha256": "08d04f59fc7f152bcd88a2a79f0f64078d4373343549d5ffb4e5a906fb534734",
+      "scope": "581actual standalone selected frontend/shared FirstBattle profile through safe TITLE readiness and item0hover (allbuttonsUP/no selection): state/lifetime checks and full2359296GPUbytes functional, 213closure/46registered IDs/46aliases, 16loop tasks, startup music1/SE48; real muted Sound ready and joined retirement PASS. Native route 64475Updates/64475inputs/1117publications/64475observations. Three numeric frontend regressions and expected synthetic input-failure cleanup contract PASS (raw injected FAIL preserved). Overall FAIL rawMaxUpdate81.1624ms, hard-failing rows2; setup128710.672ms separate. No battle/default/native window/physical input/audible Sound/save/native/manual acceptance.",
+      "stages": {
+        "native": "no new native semantics/timing acceptance",
+        "oracle": "bounded independent Luna source synchronous controller/lifetime review plus internal GPU transport check",
+        "managed": "578frozen focused/healthy muted Sound proofs reused within exact unchanged owner source pins",
+        "unity": "actual release player fullprofile safe TITLEhover/native Sound ready and joined retirement functional; raw gate FAIL",
+        "production": "same graph/GameSession/frontend under explicit fullprofile fixture provider; default/nativewindow/input/audible acceptance open",
+        "acceptance": "C3OPEN C4gated; all failed samples preserved"
+      },
+      "blockers": "Actual battle/frontend/default/window/input/audio/producer saves/native/manual gates."
+    },
+    {
+      "id": "Shared pure route/input582 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexRouteInput582Manifest.json",
+      "sha256": "7d34189c1ae06f61025012005437b2ce38159e973a70f667519ac29ccc4d5749",
+      "scope": "582three pure route helpers centralized in shared runtime DevelopmentFixtures; optional deferred pointer sink forwards10FIELD writes/all3nested table drivers while preserving immediate Editor defaults and device-edge delivery.19managed next-input/journal checks+16route classifier/handoff checks+selected562regressions PASS;3actual Unity runtime assembly checks+86numeric lifetime checks PASS. Acompile/Bfixture failures preserved. No new actual standalone route/default/native/timing acceptance;581raw81.1624/45.3803and all older failures remain open.",
+      "stages": {
+        "native": "no new native semantics/timing/opcode promotion",
+        "oracle": "bounded independent source write/route extraction review; stale namespace miss and wrong fixture assumption preserved",
+        "managed": "19input/journal+16route classifier and selected562PASS",
+        "unity": "3runtime assembly identity+86numeric lifetime PASS; no actual route execution",
+        "production": "runtime-available dev fixture helpers; no default activation or new gameplay proof",
+        "acceptance": "C3OPEN C4gated;581and all failed frame gates preserved"
+      },
+      "blockers": "Deferred startup/battle actualfrontend integration; native/default/window/input/audio/producer save/manual gates."
+    },
+    {
+      "id": "Pure startup controller583 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexStartup583Manifest.json",
+      "sha256": "452c332c6a0709de0281dc15390cd2424e8386464bf995bb1f19cd701d23ddba",
+      "scope": "583pure startup fixture from verified TITLEhover through staged press/release/exact GAMESTART transition and64idle boundaries. Independent review reproduced final flagclear frame401 guard bypass; original source/failurea5ff0c49aeb4c74e923c0562 retained, corrected order passes25synthetic controller+19numeric input+16routehandoff and selected562regressions on frozen build. No actualfrontend/native/timing acceptance; all previous failed frame gates remain open.",
+      "stages": {
+        "native": "no promotion",
+        "oracle": "independent source guard counterexample reproduced; failure retained",
+        "managed": "25synthetic controller+19numeric input+16route and selected562PASS",
+        "unity": "new controller not wired/executed yet",
+        "production": "shared explicit dev fixture only",
+        "acceptance": "C3OPEN C4gated, failed timings preserved"
+      },
+      "blockers": "Actual frontend startup/firstbattle and all default/native/physical/audio/save/manual gates"
+    },
+    {
+      "id": "Actual GAMESTART menu frontend584 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexFrontend584Manifest.json",
+      "sha256": "d42c502aa5b0eeb844dfca745f1b571db9a9ee0ecd9c19c5b8a3d60c86b11f26",
+      "scope": "584actual selected frontend/shared FirstBattle-profile sameVM advances TITLEitem0 staged press/release through exact GAMESTARTtransition and64authored menu idle boundaries; two exact next-journal snapshots at ordinals[58242, 60724], 83311Updates/inputs/observations,2359296GPUbytes equal, nativeclock retained and Sound/native/presenter/client joined retirement. Stops before Start selection; overallFAIL rawMax92.1594ms with14over-target rows retained FB024. Every earlier failed timing/native/default/save/manual gate remains open.",
+      "stages": {
+        "native": "no semantics/timing/opcode promotion",
+        "oracle": "independent bounded Luna source review and internal GPU transport comparison; paced phase12 oracle open",
+        "managed": "58325synthetic/58219numeric/57016route and selected562reused within scope",
+        "unity": "actual frozen release player menu/nativeclock/GPU/input/retirement functional; raw gate FAIL",
+        "production": "same owners under explicit development provider only; no default activation",
+        "acceptance": "C3OPEN C4gated, all failed samples preserved"
+      },
+      "blockers": "Full route/default/native physical/audio/save/manual, exact timing gates and prior raw failures"
+    },
+    {
+      "id": "Pure GameStart controller585 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexGameStart585Manifest.json",
+      "sha256": "9f582d68d346cafe979506609de66caadeae08ab195a9b21378c8af123878065",
+      "scope": "585pure GAMESTARTStart controller from sameVM completed583: exclusive37item geometry, one-shot explicit same-session creation capability before staged hover/press/release, callback latches and exact0x24@67AC stop; failures latch unavailable.35synthetic controller+26startup+19numeric input+16route and selected562PASS.583clear flags now required on every idle, not only final. No new actualplayer/realcreator/native/timing acceptance;584raw92.1594/34.6192failures and all earlier gates preserved.",
+      "stages": {
+        "native": "no new semantics or opcode promotion",
+        "oracle": "prior bounded source dependency review reused; reviewer exhausted, no fresh code review",
+        "managed": "35GameStart+26startup+19numeric input+16route and selected562PASS",
+        "unity": "no new Start/controller execution; prior584menu scope retained",
+        "production": "runtime shared development fixture only",
+        "acceptance": "C3OPEN C4gated, all failed timings preserved"
+      },
+      "blockers": "Actual Start/fade/message/AIM/FIELD/battle and default/native/audio/window/save/manual gates"
+    },
+    {
+      "id": "Pure FIELD arrival controller586 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexFieldArrival586Manifest.json",
+      "sha256": "b9ed597369780436d8c38ab94057ef130408407a702688d78c69b396c14087f4",
+      "scope": "586shared pure Start-fade/message/AIM-to-FIELD controller; distinct staged pointer/native device edges, exact prepared135instruction observer without diagnostic kernel-disable hook, detach on completion/failure/dispose.29FIELD+35GameStart+26startup+19numeric input+16route and selected562PASS. CompileAfixture ByteLength mistake retained7b4081a1b80e88b3629cfae7, corrected to directly checked InstructionDataEnd. No realroute/Unity/native/timing promotion; all previous failed raw/native/default/save/manual gates open.",
+      "stages": {
+        "native": "no new semantics/timing/opcode promotion",
+        "oracle": "prior bounded dependency review; no fresh review after usage limit",
+        "managed": "29FIELD+35GameStart+26startup+19numeric input+16route and selected562PASS; actual synthetic managed135event identity/unsubscribe",
+        "unity": "new FIELD controller not integrated/executed yet",
+        "production": "shared explicit development fixture only",
+        "acceptance": "C3OPEN C4gated, every failed raw/native gate preserved"
+      },
+      "blockers": "Actual composed frontend Start/fade/message/AIM/FIELD/battle integration; No fresh independent586review: reviewer exhausted, no reroute; Default/native window/physical input/audible Sound/producer save/native/manual and all failed timing gates"
+    },
+    {
+      "id": "Composed first-battle controller587 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexFirstBattle587Manifest.json",
+      "sha256": "7f0fcf45a95ff797b37260872e9d33bd459b1ddecad24dc0f490cffa853e774f",
+      "scope": "587shared firstbattle composition reuses583/585/586 and existing FIELD/battle route, sameVM/native device/closure/creation policy/staged input; common message state and observer cleanup.10composed-boundary+29FIELD+35GameStart+26startup+19numeric input+16route and selected562PASS. Afixture wrongly counted native mouse edge bitmask, corrected to source-proven1u; failure9ae67ff0eaa7fb58b944cbfd retained. Managed tests stop at first FIELD/tutorial sink, not fullbattle. Actualfrontend fullroute/native/default/timing/save/manual gates and every previous failure remain open.",
+      "stages": {
+        "native": "no new semantics/timing/opcode promotion",
+        "oracle": "source-driven reuse, primary validation; reviewer unavailable",
+        "managed": "10composition+29FIELD+35GameStart+26startup+19numeric input+16route and selected562PASS",
+        "unity": "composed fullroute not yet executed",
+        "production": "runtime shared development fixture only",
+        "acceptance": "C3OPEN C4gated, all failed timing gates retained"
+      },
+      "blockers": "Actual selected frontend complete firstbattle/FIELD return with same owners and staged input; No fresh independent587review due explicit reviewer usage limit; Default/native window/physical input/audible Sound/producer persistence/native/manual and every failed timing gate"
+    },
+    {
+      "id": "Actual composed firstbattle frontend588 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexFrontend588Manifest.json",
+      "sha256": "ec24053fafdf6ecff376b8f4db008d747be0e5506af05c65a9bc0e302dbcd815",
+      "scope": "588actual explicit selected frontend composed587firstbattle attempt: overallFAIL, functionalFullRoute=False, reachedStage=Failed, FIELDreached=False, battleStart=-1, FIELDreturn=-1, FIELDidle=0, movies=2/2. Updates=92144, inputs=92144, observers=92144; rawMax104.7556ms,17over-target rows preserved FB025. NativeRetired=True, SoundRetired=True, failureCleanupAttempted=True/completed=True. Earlier failures/native/default/save/manual gates stay open; no opcode promotion.",
+      "stages": {
+        "native": "no new semantics/timing/opcode promotion",
+        "oracle": "prior source dependencies reused, no new independent review after usage limit",
+        "managed": "58710composition and29/35/26/19/16controller/numeric tests+selected562reused within scope",
+        "unity": "actual frozen standalone attempt; functionalFullRoute=False raw/result=FAIL",
+        "production": "same owners under explicit dev provider only; no default activation",
+        "acceptance": "C3OPEN C4gated, every failed native/raw sample retained"
+      },
+      "blockers": "Failed-prefix dependency if any; native visuals/timing/fullframe/state/RNG/save/replay/default/physical/audio/manual and prior gates"
+    },
+    {
+      "id": "GAMESTART release callback guard589 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexRelease589Manifest.json",
+      "sha256": "fd512b92a4f749bbf91c0e033c2ab66ef7650010dcaab17fb07d2a0ef52fc1f5",
+      "scope": "589source-backed unpaced release guard correction: unchanged callback-count authoredC34waits consume explicit4000callback bound separately from16postcallback transition passes; exact transition/release latches remain.17wait counterexample reproduced old failure6db9aa4175937e6f445b4d33; corrected10composition+29FIELD+39GameStart+26startup+19numericinput+16route and selected562PASS. Actual588callback history unknown,104.7556ms/all17rows and failed prefix preserved0d195e9dc770cdcc6ad1d929. Unity-only callback/failure-journal diagnostics added after test, unexecuted here; exact tested frontend recovered from pinned588snapshot. Native/default/save/manual and all timing gates open.",
+      "stages": {
+        "native": "no new semantics or timing promotion",
+        "oracle": "source-based callback hypothesis, actual588counters unobserved; synthetic guard falsified",
+        "managed": "10composition+29FIELD+39GameStart+26startup+19numericinput+16route and selected562PASS",
+        "unity": "corrected release/new callback/journal diagnostics not executed yet",
+        "production": "explicit fixture guard policy only; no default activation",
+        "acceptance": "C3OPEN C4gated, failed588prefix/raw and all previous gates preserved"
+      },
+      "blockers": "Actual corrected Start/FIELD/battle progression; Posttest Unity-only failure journal and callback telemetry unexecuted; old588actual callback history remains unknown; Native/default/window/physical/audible/save/replay/manual and all failed timing gates"
+    },
+    {
+      "id": "Actual composed firstbattle frontend590 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexFrontend590Manifest.json",
+      "sha256": "fdba68703668c1c03fc1adec555b539d970de74e255a840c18b7dd0aa88da51a",
+      "scope": "590corrected release-callback actual composed587firstbattle attempt: overallFAIL, functionalFullRoute=False, stage=Failed, FIELD=False, battleStart=-1, return=-1, FIELDidle=0, movies=2/2. Updates=156667, inputs=156667, observations=156667; rawMax92.1046ms/29rows FB025. Callback mark/count=6/7, release callback/transition waits=32/0. Retired native/Sound=True/True, failure cleanup=True. Focused nativeLOGO expected observer fault independently proves journal write/readback and once retirement; rawFAIL88.8337ms retained FB026. Every original failed raw/native/default/save/manual gate remains open.",
+      "stages": {
+        "native": "no new semantics/timing/opcode promotion",
+        "oracle": "prior source dependencies reused, no new independent review after usage limit",
+        "managed": "58710composition and29/35/26/19/16controller/numeric tests+selected562reused within scope",
+        "unity": "actual frozen standalone attempt; functionalFullRoute=False raw/result=FAIL",
+        "production": "same owners under explicit dev provider only; no default activation",
+        "acceptance": "C3OPEN C4gated, every failed native/raw sample retained"
+      },
+      "blockers": "Failed-prefix dependency if any; native visuals/timing/fullframe/state/RNG/save/replay/default/physical/audio/manual and prior gates"
+    },
+    {
+      "id": "Passive narrative wait accounting591 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexPassiveWait591Manifest.json",
+      "sha256": "8c74e2c6ee059d5c9f6e96ff4ff7a1bb4e672d9227d23fd25604f3ed29625e8a",
+      "scope": "591explicit unpaced route accounting excludes five zero-instruction passive narrative wait labels from progress/wait guards, while VM/presentation/clock/journal/input decisions continue unchanged. Message waits and instruction-bearing/completion passes remain counted; historical shared helper defaults retain old bounds. Aold40001textpoll failure629b3f5766bd2e61e60fe511/Bmissed FIELDguard failurea08ab2127e94dc8632f28634 preserved; corrected11composition+48FIELD+39GameStart+26startup+23numeric input+16route and selected562PASS. Unity-only fullroute1mhost diagnostic cap chosen as quarter of unchanged4mjournal ceiling versus590observed3.67records/input, no completion guarantee. Actual590release passed32callback waits then56messages before capped continuation;92.1046ms/29rows, focused native88.8337ms and every earlier failure stay open. No new actualroute/native/default/save/manual acceptance.",
+      "stages": {
+        "native": "no opcode semantics/timing promotion",
+        "oracle": "primary source review of actual pending returns; no fresh independent reviewer",
+        "managed": "11composition+48FIELD+39GameStart+26startup+23numeric input+16route and selected562PASS; original failures retained",
+        "unity": "new passive accounting/profile not executed yet,590prefix remains failed",
+        "production": "explicit controller accounting only, historical defaults unchanged; GameSession/journal implementations unchanged",
+        "acceptance": "C3OPEN C4gated, all prior raw/native failures retained"
+      },
+      "blockers": "Actual corrected firstbattle/FIELD return and new1mhost profile; Native intermediate visuals/timing/state/RNG/producer save/replay/default/window/physical/audible/manual and all failed frame gates; No fresh independent591review due recorded usage limit"
+    },
+    {
+      "id": "Actual composed firstbattle frontend592 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexFrontend592Manifest.json",
+      "sha256": "dd13cb242fb78e5296dafa26e7a8113c259dcbc3997257170c34f30e8db1e395",
+      "scope": "592passive route accounting actual composed587firstbattle attempt: overallFAIL, functionalFullRoute=False, stage=Failed, FIELD=True, battleStart=-1, return=-1, FIELDidle=0, movies=2/2. Updates=392392, inputs=392392, observations=392392; passiveNarrativePolls=52081, explicit1mhost diagnostic cap, rawMax1641.5511ms/210rows FB025. Callback mark/count=6/7, waits=33/0. Retired native/Sound=True/True, failure cleanup=True. Focused nativeLOGO expected fault journal/readback/once-retirement contract remains scoped; rawFAIL79.1036ms retained FB026. Every earlier failed raw/native/default/save/manual gate remains open.",
+      "stages": {
+        "native": "no new semantics/timing/opcode promotion",
+        "oracle": "prior source dependencies reused, later bounded read-only591passive-accounting review after same reviewer reset; no actual592independent verification",
+        "managed": "591C11composition and48/39/26/23/16controller/numeric tests+selected562reused within scope",
+        "unity": "actual frozen standalone attempt; functionalFullRoute=False raw/result=FAIL",
+        "production": "same owners under explicit dev provider only; no default activation",
+        "acceptance": "C3OPEN C4gated, every failed native/raw sample retained"
+      },
+      "blockers": "Failed-prefix dependency if any; native visuals/timing/fullframe/state/RNG/save/replay/default/physical/audio/manual and prior gates"
+    },
+    {
+      "id": "Staged tutorial/BUNKI input ordering593 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexInputOrdering593Manifest.json",
+      "sha256": "2563886d7a1a2f199c2f21558c5806589b27c978cc6d4bc23eee10b9aa37d76b",
+      "scope": "593fixes reproduced same-pass tutorial/BUNKI staged-input collision by finishing tutorial release/observed reread before BUNKI establishes a fresh hit mark; frontend rejects duplicate eligible input indices. ManagedF11/48/39/26/46/16 and selected562PASS, actual player guard/complete route unverified. Actual592reachedFIELD thenBUNKIstage2failure0232830f4b9ea018857c5119; 1641.5511ms and every raw/native failure retained. Five new failed fixture attempts retained separately; no default/native/save/manual acceptance.",
+      "stages": {
+        "native": "no opcode/timing promotion",
+        "oracle": "bounded independent Luna source-order/deadlock review, source-only",
+        "managed": "F11/48/39/26/46/16 and selected562PASS; old collision falsifierE retained",
+        "unity": "593guard/order unexecuted; actual592reachedFIELD thenBUNKI failure,1641.5511ms remains failed",
+        "production": "fixture controller ordering; same GameSession/native owner, no default activation",
+        "acceptance": "C3OPEN C4gated, all prior failure/performance/native/manual gates retained"
+      },
+      "blockers": "Corrected actual BUNKI/firstbattle/FIELD return and Unity-only collision guard; Exact592staged cursor values/collision causation and1641.5511ms cause; no shared553Fcausation claimed; General budget-continuation staged input delivery, native input journal/window lifetime/gamepad/default/physical/audible/save/replay/state/RNG/manual/native timing/fullframe"
+    },
+    {
+      "id": "Actual composed firstbattle frontend594 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexFrontend594Manifest.json",
+      "sha256": "5be7165496518363fb4c67268f46a0661e5a2a2d331c66b09f1bc35af6c83ad3",
+      "scope": "594corrected tutorial release/BUNKI staging actual composed587firstbattle attempt: overallFAIL, functionalFullRoute=False, stage=Failed, FIELD=True, battleStart=-1, return=-1, FIELDidle=0, movies=2/2. Updates=545650, inputs=545650, observations=545650; passiveNarrativePolls=75392, explicit1mhost diagnostic cap, rawMax1647.6278ms/76rows FB025. Callback mark/count=6/7, waits=34/0. Retired native/Sound=True/True, failure cleanup=True. Focused nativeLOGO expected fault journal/readback/once-retirement contract remains scoped; rawFAIL90.9067ms retained FB026. Every earlier failed raw/native/default/save/manual gate remains open.",
+      "stages": {
+        "native": "no new semantics/timing/opcode promotion",
+        "oracle": "prior source dependencies reused, later bounded read-only591passive-accounting review after same reviewer reset; no actual594independent verification",
+        "managed": "593F11composition and48/39/26/46/16controller/numeric tests+selected562reused within scope",
+        "unity": "actual frozen standalone attempt; functionalFullRoute=False raw/result=FAIL",
+        "production": "same owners under explicit dev provider only; no default activation",
+        "acceptance": "C3OPEN C4gated, every failed native/raw sample retained"
+      },
+      "blockers": "Failed-prefix dependency if any; native visuals/timing/fullframe/state/RNG/save/replay/default/physical/audio/manual and prior gates"
+    },
+    {
+      "id": "Canonical input journal review correction594",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexInputJournalReview594Manifest.json",
+      "sha256": "653318bd2b6a8ed8bebdf282d218dca648ece290c15168c479dfa2d1a92e05e1",
+      "scope": "Primary and same Luna reviewer correct overbroad593missing-journal claim: canonical native poll recorder/replayer already exists. Two session replay attach sites omit separate replay binding owner; source-only dependency, no new tests or runtime acceptance.",
+      "stages": {
+        "native": "no new native evidence",
+        "oracle": "primary discovered omitted journal; reviewer acknowledged/rechecked source dependency",
+        "managed": "no new test for review correction",
+        "unity": "no new input replay/physical proof",
+        "production": "no activation change",
+        "acceptance": "C3OPEN C4gated"
+      },
+      "blockers": "Replay binding owner/session path, HWND lifetime/physical/gamepad/default/save/load/replay/native/manual acceptance"
+    },
+    {
+      "id": "BUNKI initial readiness retention595 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexBunkiReadiness595Manifest.json",
+      "sha256": "0ef026742e0dc1d6518c9efb40c0b0067e3194aa867d3c149c4f2e7cf7a79e12",
+      "scope": "595retains original firstBUNKI stage0 observation mark while tutorial release/readback completes; no round0input emitted at priming. Move waits for tutorial5, press requires fresh postmove exact hit.595Aone-shot query falsifier376761f82c3579f6efb52b2e retained; C11/48/39/26/77/16 and selected562PASS. Actual594failedBUNKIstage1/noMove with unique ordinals,e32b7bc689eb8874bcf27804; repeated11543@1077241641.5511/1647.6278ms remains serious FB027 alongside all FB025rows. Corrected actual route/native/default/save/manual acceptance remains open.",
+      "stages": {
+        "native": "existing effective BUNKI numeric metadata only, no opcode/timing promotion",
+        "oracle": "bounded Luna source review;593no-deadlock assessment falsified by actual594 and preserved",
+        "managed": "595C11/48/39/26/77/16 and selected562PASS; Aone-shot readiness failure retained",
+        "unity": "595unexecuted;594unique ordinals butBUNKIstage1failed and1647.6278ms hardFAIL",
+        "production": "fixture readiness ordering, same native VM/input owners; no default activation",
+        "acceptance": "C3OPEN C4gated; recurring VMstall FB027 and all prior raw/native gates retained"
+      },
+      "blockers": "Corrected actual BUNKI/battle/FIELDreturn and Unity input guard; Script attribution of global opcode readiness marker; native table producer/lifetime and complete native acceptance; Recurring11543@107724VMstall cause; producer save/replay bindings/window/gamepad/default/physical/audible/state/RNG/fullframe/native/manual"
+    },
+    {
+      "id": "Actual composed firstbattle frontend596 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexFrontend596Manifest.json",
+      "sha256": "c7f0240253f581318f061569db032b84be9505f8099de6f4d124b68a4e9a165b",
+      "scope": "596retained firstBUNKI readiness actual composed587firstbattle attempt: overallFAIL, functionalFullRoute=True, stage=Complete, FIELD=True, battleStart=8114, return=8633, FIELDidle=64, movies=11/11. Updates=847411, inputs=847411, observations=847411; passiveNarrativePolls=68610, explicit1mhost diagnostic cap, rawMax16552.9716ms/202rows FB025. Callback mark/count=6/7, waits=33/0. Retired native/Sound=True/True, failure cleanup=False. Focused nativeLOGO expected fault journal/readback/once-retirement contract remains scoped; rawFAIL78.6603ms retained FB026. Every earlier failed raw/native/default/save/manual gate remains open.",
+      "stages": {
+        "native": "no new semantics/timing/opcode promotion",
+        "oracle": "bounded Luna early-firstBUNKI/local-state gate and numeric diagnostic review, source-only; prior delayed-mark review and missed Host API failure retained",
+        "managed": "595C11composition and48/39/26/77/16controller/numeric tests+selected562reused within scope",
+        "unity": "actual frozen standalone attempt; functionalFullRoute=True raw/result=FAIL",
+        "production": "same owners under explicit dev provider only; no default activation",
+        "acceptance": "C3OPEN C4gated, every failed native/raw sample retained"
+      },
+      "blockers": "Failed-prefix dependency if any; native visuals/timing/fullframe/state/RNG/save/replay/default/physical/audio/manual and prior gates"
+    },
+    {
+      "id": "Shared movie candidate preparation597 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexBattlePump597Manifest.json",
+      "sha256": "8d76b6ca64b2923a70888f86738e4e0e21de6737f97341c71e7ee3deb43152d6",
+      "scope": "597shared GameSession owner integrates existing bounded guarded movie candidate queue after a complete drawing or non-drawing frame procedure, once per VM pass, following authored FIELD wait and outsideBTL.27policy+29GameSession+12atomic checks and selected562PASS; no actual helper/Unity/stall improvement claim.596functional fullroute remains rawFAIL16.55s/202rows, FB027/FB028 and C3OPEN/C4gated.",
+      "stages": {
+        "native": "no new opcode/native timing promotion",
+        "oracle": "bounded readonly source review; method and actual graph limits retained",
+        "managed": "27policy/29GameSession/12atomic and selected562PASS",
+        "unity": "unexecuted;596rawFAIL preserved",
+        "production": "shared canonical owner hook under explicit development provider; default not activated",
+        "acceptance": "C3OPEN C4gated; failed raw/helper/save/native/manual gates preserved"
+      },
+      "blockers": "Actual helper queue readiness, full owner/frame composition and performance after597; FB028 battle-entry cause and FB027 recurring scenario preparation; Complete native audiovisual/state/RNG/producer save/replay/default/window/physical/audible/manual acceptance"
+    },
+    {
+      "id": "Canonical replay input binding composition598 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexReplayBinding598Manifest.json",
+      "sha256": "c039437318c336b851530b2822ad10469593003a92d380adfb3a154632cb1496",
+      "scope": "598canonical session both input attach sites preserve selected binding-state owner during replay while journal supplies native poll values without hardware polling.24owned binding/journal/ordinal checks+27movie-pump eligibility and selected562PASS. Full producer save/restore/replay/default/physical/Unity/native acceptance remains open;596functional route remains rawFAIL and597helper integration unproved.",
+      "stages": {
+        "native": "no opcode/journal format or native promotion",
+        "oracle": "source review plus direct ordinal oracle; full graph limits retained",
+        "managed": "24binding+27pump and selected562PASS",
+        "unity": "unexecuted;596FAIL retained",
+        "production": "shared canonical attach seam; no default replay activation",
+        "acceptance": "C3OPEN C4gated"
+      },
+      "blockers": "Full canonical producer/clock/input/audio/resource save/restore/replay lifetime and equality; Actual597movie queue/helper/frame integration and FB027/FB028 causes; Native visuals/timing/state/RNG/default/window/physical/audible/manual acceptance"
+    },
+    {
+      "id": "Combined shared owner frontend599 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexFrontend599Manifest.json",
+      "sha256": "3f25cf20a813a7f59a4c8e46e3505aa6dc9f31213b3e4b418794c84500a805e2",
+      "scope": "599combined shared GameSession movie queue and native input attach integration attempt: queueAdoptionVerified=True, functional=True, overall=FAIL, stage=Complete, movies=11/11, FIELDidle=64, updates=709580, inputs=709580, speculativeSets=1, queued=8, rawMax=1556.9271ms/207rows. All failed raw/native/default/save/physical/audible/manual gates remain open. C3OPEN/C4gated.",
+      "stages": {
+        "native": "no opcode/native timing promotion",
+        "oracle": "bounded Luna owner/guard/callback scope reviews checked by primary; actual measurement primary-owned",
+        "managed": "597B/598A retained scoped tests on their exact frozen builds",
+        "unity": "actual frozen combined player: FAIL functional=True",
+        "production": "same shared GameSession graph under explicit dev selection; no default activation",
+        "acceptance": "C3OPEN C4gated; all failures retained"
+      },
+      "blockers": "Whole rendered-frame/native audiovisual/state/RNG/default/window/physical/manual acceptance; Full producer input/audio/clock/resource capture/restore/replay; Music-only versus movie subcost unmeasured; total includes music, per-source values cumulative; exact movie pool retirement count unexposed; All prior failed samples including FB012/FB027/FB028 remain preserved, no common cause or accepted timing inferred"
+    },
+    {
+      "id": "Pure native input component persistence601 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexDeviceCheckpoint601Manifest.json",
+      "sha256": "06d823a9de85ff002c6a31e84dcce340ac7b56a5282641d056723ac1818881f3",
+      "scope": "601pure keyboard/mouse owner workspace packetv1 captures bindings/held/queued/suppression/swap/policy and validates fresh restore; external joystick capture rejected.51independent component+400087flagged-input+24replay-binding and selected562PASS. Quiescent live window/joystick/full producer checkpoint and canonical save admission remain unresolved; no activation/gate waiver.",
+      "stages": {
+        "native": "no opcode/native-save/timing promotion",
+        "oracle": "independent readonly state/layout/poll sequence review and fixed expected masks",
+        "managed": "51component+400087flagged+24binding and selected562PASS",
+        "unity": "not executed for new unused pure component;599retained separate",
+        "production": "internal component API only, no consuming canonical checkpoint owner or save activation",
+        "acceptance": "C3OPEN C4gated; no acceptance checkpoint"
+      },
+      "blockers": "Full canonical producer state capture/restore, checksum/extent/resource/capability/epoch pairing and equality; Quiescent actual window/message input and external joystick state; Actual fullframe/native visuals/timing/state/RNG/default/physical/audible/manual acceptance and prior failed samples"
+    },
+    {
+      "id": "Focused direct selected music602 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexSelectedMusic602Manifest.json",
+      "sha256": "90b18ad4fba971eeb3d7b660b630173d30381454f351018e8601fee19b384552",
+      "scope": "602actual isolated guarded muted Sound fresh direct BGM32loop1task:8checksPASS, one ready transcript/adoption, zero rebuild and joined stream/pool/bank/hidden-window retirement. Setup/preparation/start measured separately; no inference that music caused599614ms, no candidate/fullroute/gameplay/native/audible acceptance.",
+      "stages": {
+        "native": "no new semantics/timing promotion",
+        "oracle": "bounded source review and actual task/adoption counters, not independent decoder oracle",
+        "managed": "8actual Sound fixture checks; no unrelated regression chain run",
+        "unity": "no new Unity run; existing561Unity proof separate",
+        "production": "existing Sound direct-selected path, no production changes since601",
+        "acceptance": "C3OPEN C4gated; gameplay/native/audio/manual failures unchanged"
+      },
+      "blockers": "599exact entry selected ID and music-only cost attribution; Shared candidate/ordinary-loop dedup/claimed/fault/fallback composition not yet installed; Fullframe/native/default/physical/audible/state/RNG/producer checkpoint/manual acceptance"
+    },
+    {
+      "id": "Shared battle music candidate composition603 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexBattleMusic603Manifest.json",
+      "sha256": "b58a30cda4816460b3b900fc298ef6817ed3e28cd9ad5b78b325f61ee3110610",
+      "scope": "603shared FirstBattle cold FIELD literal candidates8/32/31and ordinary B7/BF loops use one coordinator/Sound task cache.17pure+actual guarded muted Sound overlap/reuse/adoption/replenishment/fault/fallback checks and selected562PASS. Original runnerbadflagFAIL4538a90710dd63089b0aedf2retained; only missing571regression recovered17PASS on same frozen build. Full BootstrapClient Unity/frame/native acceptance pending; no gate waiver.",
+      "stages": {
+        "native": "no new native/opcode/timing promotion",
+        "oracle": "bounded independent source/cache contract review; actual isolated task identity evidence",
+        "managed": "17newcomposition + selected562PASS;17existing571remaining stage recovered, badflagFAIL retained",
+        "unity": "603unexecuted;599functional/rawFAIL remains scoped separately",
+        "production": "cold bootstrap/source/Sound task composition installed; actual full owner path pending",
+        "acceptance": "C3OPEN C4gated; all failures preserved"
+      },
+      "blockers": "Actual603FirstBattle BootstrapClient Unity cold readiness/retirement integration; Fullframe/native audiovisual/default/physical/audible/state/RNG/producer checkpoint/manual acceptance; FB027scenario cost and FB028remaining entry cost; no music-only599causality proved"
+    },
+    {
+      "id": "Bounded actual cold bootstrap604 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexBootstrap604Manifest.json",
+      "sha256": "7282c05f0c9eeb307320a7a3410d1ab6cf63f03ffd05c9875511dcc1ab0bd01e",
+      "scope": "604bounded actual Unity FirstBattle bootstrap functional through firstLOGOframe and joined retirement, no fullbattle. FIELD candidates[8, 32, 31] observed ordinal0; loopPrepared18, streams19/19, failed0, per-ID metadata unknown. RawFAIL91.0752ms FB023; prefix rawFAIL81.9637ms FB026 retained. C3OPEN/C4gated; no native/default/save/physical/audible/manual acceptance.",
+      "stages": {
+        "native": "no new native/opcode promotion",
+        "oracle": "bounded readonly Luna scope and source review checked by primary; per-ID task proof603separate",
+        "managed": "603focused tests/recovered regressions reused by frozen identity",
+        "unity": "actual fresh frozen firstLOGObootstrap functional; rawFAIL",
+        "production": "same shared cold bootstrap/Sound/GameSession/View graph, explicit dev selection only",
+        "acceptance": "C3OPEN C4gated; all failures retained"
+      },
+      "blockers": "Corrected603fullbattle under new cold task composition not run;603isolated exact task/adoption proof remains separate; Whole rendered-frame/native audiovisual/state/RNG/default/window/physical/audible/manual acceptance; Complete canonical producer checkpoint/restore equality;601only pure component; Every prior failed sample including FB012/FB027/FB028 retained; no source/cause promotion"
+    },
+    {
+      "id": "Focused scenario stage diagnostics606 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexScenarioStages606Manifest.json",
+      "sha256": "1a7c4e9ce742f19fd075b9bdc9a507b6b2444c3f69033d411a54b1012f74b3e4",
+      "scope": "606numeric scenario stage diagnostics retain original partial inner preparedMs and outerMs=null.30focused same-VM/font/source/range/layout synthetic checks,13guard/lifetime and selected562regressions PASS on frozen .NET8.0.403. Guard-before-VFS, local callback order, failure identity/partial closure and later load recovery verified; no real stage-cost attribution or Unity/gameplay acceptance. Two earlier fixture/environment failures retained.",
+      "stages": {
+        "native": "no opcode/native-save/timing promotion",
+        "oracle": "source ownership and timer-scope review; independent fixed closure/order expectations",
+        "managed": "30focused+13guard/lifetime and selected562PASS; hidden ownedD3D/font construction only",
+        "unity": "not executed606;604retained separate",
+        "production": "numeric diagnostics integrated, existing guards/order retained; real-stage attribution unmeasured",
+        "acceptance": "C3OPEN C4gated canonical save admission CLOSED"
+      },
+      "blockers": "Actual scenario stage cause and fullframe timing/native visual/audible/manual acceptance; all raw FB failures retained; Session preload/music callback timings and frontend serialization not yet executed by Unity606; Full producer/resource/clock/input/audio checkpoint, live quiescence and restored equality"
+    },
+    {
+      "id": "Quiescent graphics-wait component persistence607 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexGraphicsCheckpoint607Manifest.json",
+      "sha256": "3b4fcc1caa9812f57d5320084e724d97e53184db62da681345f063533404073d",
+      "scope": "607quiescent transition+graphics-wait workspace packet preserves all fields and four aliases once; fresh paired restore only.190fixed byte/field/alias/deadline/tick/refusal/malformed checks,13guard/lifetime and selected562PASS. No VM/save consumer, global quiescence, physical resource or native save acceptance. Canonical save guard CLOSED.",
+      "stages": {
+        "native": "no native format/opcode promotion",
+        "oracle": "independent explicit packet and next-step numeric expectations; Luna alias/layout review",
+        "managed": "190component+13guard/lifetime and selected562PASS",
+        "unity": "not required for unused pure component; no rendered/performance proof",
+        "production": "internal component only; no checkpoint consumer/activation",
+        "acceptance": "C3OPEN C4gated canonical save admission CLOSED"
+      },
+      "blockers": "Complete producer/VM/timer/journal/source/raster/font/queue/movie/audio checkpoint and restored equality; Global quiescence, checksum/extent/source/capability validation in enclosing checkpoint; Actual fullframe/native visuals/timing/default audible/physical/manual acceptance and all prior failed samples"
+    },
+    {
+      "id": "Numeric transition queue component persistence608 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexQueueCheckpoint608Manifest.json",
+      "sha256": "ebfb3a329954c3c8470d0c92db615d3b2b5b5469ee0679f86a7daf1056f65ab3",
+      "scope": "608numeric queue workspace packet preserves all9command words, signed order, lazy starts and prepared traversal presence; fresh manager-coupled restore avoids targets/dirty mutation. Enqueue depth refuses callback capture while retaining failures/nesting.122focused+280existing queue+190graphics+13guard/lifetime and selected562PASS. No physical graph, full checkpoint or save activation.",
+      "stages": {
+        "native": "no native format/opcode promotion",
+        "oracle": "explicit byte/field/deadline expectations and readonly field/lifetime review",
+        "managed": "122new+280existing queue+190graphics+13guard and selected562PASS",
+        "unity": "not executed; pure numeric packet has no active consumer or physical resource proof",
+        "production": "component only; enqueue depth tracks lifetime without changing target/commit order",
+        "acceptance": "C3OPEN C4gated canonical save admission CLOSED"
+      },
+      "blockers": "Whole-session quiescence and complete VM/timer/journal/source/raster/record/font/movie/audio checkpoint restored equality; Physical target/source/shader/record capabilities and identity/extent/checksum pairing; All prior raw frame/native visual/timing/audible/physical/manual failures and acceptance gates"
+    },
+    {
+      "id": "Configured-view component persistence609 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexViewCheckpoint609Manifest.json",
+      "sha256": "d39bc92a46991e4b41a54f69a8f7c0d766eadebcc046bb2c3df45277ac2812ca",
+      "scope": "609fixed945byte configured-view packet preserves signed range,185raw and48prepared words, including stale output at zero range/reset and lazy origins. Fresh manager-coupled restore avoids constructor/setter mutation.1210explicit bit/timeline/refusal/truncation checks, existing pure view/VM/raw-record suites,607/608 and selected562/guard regressions PASS. No physical graph, full VM checkpoint or canonical-save activation.",
+      "stages": {
+        "native": "no native format/opcode promotion",
+        "oracle": "fixed byte fields and literal finite matrix midpoint/endpoint expectations; source review",
+        "managed": "1210new; per-suite existing view/VM results pinned,607/608 and selected562/guardPASS",
+        "unity": "not executed for unused numeric packet; no physical/rendered/timing proof",
+        "production": "internal component only; no GameSession save/restore consumer",
+        "acceptance": "C3OPEN C4gated canonical save admission CLOSED"
+      },
+      "blockers": "Whole-session barrier, complete VM/timer/journal/source/raster/record/font/movie/audio graph and restored equality; Physical window/B5D0/target/device capability and source/extent/checksum pairing; All prior failed raw frame/native visual/timing/audible/physical/manual acceptance gates"
+    },
+    {
+      "id": "Complete per-record managed component persistence610 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexRecordCheckpoint610Manifest.json",
+      "sha256": "072bd5a999b3f8343cc04d89f00a7c001aa129c0e6a485e07c86e4e85b86440e",
+      "scope": "610per-record1235byte component preserves raw185,finite48,ambient48,readiness/ARGB/rectangle and rotation scratch/raw-bit primitives.1560explicit byte/IEEE/literal finite+ambient continuation/refusal/truncation checks,253existing matrix and607/608/609/selected562/guard regressions PASS. Registry copied-draw/fault/order/revision/source/static-math/host dependencies remain open; canonical-save admission CLOSED.",
+      "stages": {
+        "native": "no native opcode/save promotion",
+        "oracle": "explicit bit layout and literal finite/ambient timelines; independent state/lifetime review",
+        "managed": "1560new+253matrix,607/608/609 and selected562/guardPASS",
+        "unity": "not executed for unused component; no physical/rendered/performance proof",
+        "production": "internal per-record packet only, no full registry/VM/save consumer",
+        "acceptance": "C3OPEN C4gated canonical save admission CLOSED"
+      },
+      "blockers": "Registry order/revision/copied draw/fault lifetime and static rotation capability pairing; Whole-session barrier and complete source/raster/window/font/VM/timer/journal/movie/audio graph restored equality; All previous raw frame/native visual/timing/audible/physical/manual acceptance gates"
+    },
+    {
+      "id": "Numeric registry component persistence611 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexRegistryCheckpoint611Manifest.json",
+      "sha256": "7832b8bc2c20e3b397a53bf609245d4c20349b2bc6c570867fce1332a6dbffae",
+      "scope": "611numeric registry packet preserves signed order/revision, both scratch185arrays, copied record and stored610record states, explicit same-manager source owner.5430fixed byte/functional copied publication/fault/lock/owner/budget/format/truncation checks plus607/608/609/610/selected562guard regressions PASS. RotationABI prepared afterparse; no crossprocess source/physical graph/host/VM/save restoration. Canonical save guard CLOSED.",
+      "stages": {
+        "native": "no native format/opcode promotion",
+        "oracle": "fixed root/nested layout and signed revision/order/copyback/fault expectations, independent review",
+        "managed": "5430new,607/608/609/610 and selected562guardPASS; CPU helper ABI only",
+        "unity": "not executed; physical graph/hosts not restored",
+        "production": "internal numeric registry only; explicit supplied sources, no VM/save consumer",
+        "acceptance": "C3OPEN C4gated canonical save admission CLOSED"
+      },
+      "blockers": "Cross-process source/resource/physical/host reconstruction and complete VM/timer/journal/font/movie/audio producer equality; Whole-session owning-thread barrier and enclosing identity/checksum/extent/capability validation; Unavailable helper failure not injected; all prior failed fullframe/native visual/timing/audible/manual acceptance gates"
+    },
+    {
+      "id": "Focused real scenario preparation612 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexScenarioPreparation612Manifest.json",
+      "sha256": "c3a1a2f15e90bef8da88b6ef2c02c662924b78b0f114d6b8d449704f7d5fc98e",
+      "scope": "612guarded real11543 cold-context preparation twice and joined retirement verified36checks; first method919.6212ms/closure664.7799ms vs repeat34.3681ms. OverallFAIL raw firstLOGO GameSessionTick+Present65.8377ms retained FB029. Context differs from authentic11543, no599cause/native/Unity/save/frame acceptance.",
+      "stages": {
+        "native": "no native opcode/timing promotion",
+        "oracle": "numeric scopes/source review; authentic context unproved",
+        "managed": "36real preparation checks; overall rawFAIL",
+        "unity": "not run612;604/599separate",
+        "production": "606stage fields exercised with guarded real resources, no default/save activation",
+        "acceptance": "C3OPEN C4gated rawFAIL"
+      },
+      "blockers": "Cold node10/globals/direct-bank context differs from authentic11543; no599cause attribution; Closure includes parser/VFS/guards/call-table traversal; subcause unisolated; Raw65.8377ms failure and all previous fullframe/native visual/audio/window/input/save/manual gates open; No full canonical source/resource/VM/clock/audio checkpoint or default activation"
+    },
+    {
+      "id": "Scenario literal-write traversal613 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexLiteralCallWrites613Manifest.json",
+      "sha256": "bb2b7329f05c4676ad0fe65fcf9ecc8d0972c98eed3c86c36a1c32a578c40634",
+      "scope": "613production ADV per-load immutable-script literal-write index preserves current closure snapshot, order/duplicates/uint bounds and source guards.146old-predicate/fixed queue differential and40same-owner synthetic closure/VFS/callback/failure checks,13guard and selected562regressions PASS. No runtime speed/native/Unity/save/frame acceptance claim.",
+      "stages": {
+        "native": "no native opcode promotion",
+        "oracle": "original traversal differential and fixed boundary/order/VFS expectations; independent source review",
+        "managed": "146differential+40scenario+13guard+selected562PASS",
+        "unity": "not executed; no visual/frame gate closure",
+        "production": "local traversal integrated in shared ADV owner; not default activation or save",
+        "acceptance": "C3OPEN C4gated; all prior failed samples retained"
+      },
+      "blockers": "Live cost benefit unmeasured;612cold diagnostic context not authentic599phase or causal attribution; Native fullframe/timing/visual/audible/input/manual acceptance and existing performance failures open; Full producer/resource/physical/clock/VM checkpoint remains incomplete; canonical-save admission closed"
+    },
+    {
+      "id": "Focused post-index preparation614 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexScenarioPreparation614Manifest.json",
+      "sha256": "0f56e7a8fdecd8c52568966db636c445fb7ad0adbfa0bf994a6d5baeae01659a",
+      "scope": "614guarded cold-context scenario11543 preparations and joined retirement verified36checks after613literal index. Method166.8338/36.0163ms, closure34.5341/0.0067ms. OverallFAIL_RAW_FRAME, firstLOGOcomponent64.6840ms retained independently. Same diagnostic profile, no authentic599cause/native/Unity/save/frame acceptance.",
+      "stages": {
+        "native": "no native opcode/timing promotion",
+        "oracle": "613old-predicate/fixed VFS proofs; authentic context unproved",
+        "managed": "36real preparation checks; raw status preserved",
+        "unity": "not executed",
+        "production": "613index exercised in guarded shared owner; no default/save activation",
+        "acceptance": "C3OPEN C4gated; failures retained"
+      },
+      "blockers": "Cold context differs from authentic599scenario entry; cross-run timing is not controlled causal attribution; FirstLOGO and all retained fullframe/native visual/audio/input/save/manual gates remain open; Full source/device/font/movie/audio/VM/clock producer restoration and canonical save admission remain incomplete"
+    },
+    {
+      "id": "Integer frame storage615 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexIntegerCheckpoint615Manifest.json",
+      "sha256": "cf1affc288dac51287cd910bd02f4a146ea815ee65ddf045870b635cac613a87",
+      "scope": "615internal integer-frame storage packet preserves both dense/sparse cells with insertion order/raw presence/capacity, paired dense/sparse uint pointers and all256return-stack words/depth.3694fixed layout/format/budget/truncation/managed-continuation checks plus13guard and selected562PASS. No active VM/context alias graph/PC/native-kernel/Unity/save restoration or acceptance.",
+      "stages": {
+        "native": "no native format/opcode promotion",
+        "oracle": "fixed byte offsets plus independent dictionary/order/raw-tail and continuation expectations",
+        "managed": "3694new+13guard+selected562PASS",
+        "unity": "not executed; internal storage only",
+        "production": "internal fresh owner codec, no VM or save consumer",
+        "acceptance": "C3OPEN C4gated save admission CLOSED"
+      },
+      "blockers": "Full active/suspended external/native-context owner alias graph, script/PC/RNG/text/timer/callback continuation restore; Capture barrier outside StepFrame/retained native pins and direct mutators; source/device/font/movie/audio reconstruction; All retained firstLOGO/fullframe/native timing/visual/audio/input/manual acceptance gates"
+    },
+    {
+      "id": "Integer owner identity graph616 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexIntegerOwnerCheckpoint616Manifest.json",
+      "sha256": "6bdf51ebd523405708492983540cdf95094a538c224efd4d667a1ac0f740f7b4",
+      "scope": "616integer identity graph preserves shared active/suspended/native-context owners with615raw storage, nullable active context and top-first caller order. CorrectedB4701graph+3694storage+88operand+13guard and selected562PASS. Atomic StepFrame/capture exclusion, retained-pin refusal and complete staging prevent writer reentry tearing; other mutators require external single-thread ownership. Prebuild defect and Atest-stack-overflow retained. No VM/adoption/full checkpoint/native/Unity/frame acceptance.",
+      "stages": {
+        "native": "no native format/opcode promotion; owned ABI availability/pin-only check",
+        "oracle": "fixed layout/alias/caller order and exact writer reentry counterexample, failed reviews retained",
+        "managed": "B4701graph+3694storage+88operand+13guard+selected562PASS",
+        "unity": "not executed; no current frame/native acceptance",
+        "production": "internal graph capture/read; StepFrame lifetime scope only, no VM adoption/save consumer",
+        "acceptance": "C3OPEN C4gated canonical save guard CLOSED"
+      },
+      "blockers": "Float/string/pointer/entry-control and full script/PC/call/RNG/callback/clock/input/text/audio/physical producers remain outside packet; Other direct mutators and pin APIs require external ownership; no whole-session/frame barrier or VM restoration; All prior firstLOGO/fullframe/native visual/timing/audio/manual gates and both616failed records retained"
+    },
+    {
+      "id": "Paired VM value owner graph617 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexValueOwnerCheckpoint617Manifest.json",
+      "sha256": "13e2ac749847f49be38b21d9edddbf442a415bea136a12b6c384a73bc86efdf1",
+      "scope": "617combined integer/float/string/string-pointer owner graph captures one staged cut with exact rawIEEE/nullableUTF16, dictionary enumeration, references and caller/context pairing.3511new+4701graph+3694storage+88operand+13guard and selected562PASS. Aliased active/suspended native-context fixtures, explicit budgets and direct setter reentry verified. No PC/control/preferences/RNG/physical/producer/VM restoration/save/Unity/native acceptance.",
+      "stages": {
+        "native": "no native format/opcode promotion",
+        "oracle": "fixed offsets plus independent IEEE/UTF16/null/alias/order/staging expectations; source review",
+        "managed": "3511new+4701graph+3694storage+88operand+13guard+selected562PASS",
+        "unity": "not run; cross-runtime Dictionary ordering unverified",
+        "production": "internal paired value-owner capture/read only; no executable VM adoption/save consumer",
+        "acceptance": "C3OPEN C4gated save admission CLOSED"
+      },
+      "blockers": "Entry control, script/PC/call metadata, auxiliary preference/current-data/named-branch/RNG/callback/timer/text/input/audio state remain outside packet; Source/device/font/movie/resource reconstruction, full owning-thread/session barrier and uninterrupted restore/replay/retirement equality; Cross-runtime enumeration and all retained firstLOGO/fullframe/native visual/timing/audio/manual gates"
+    },
+    {
+      "id": "Retained exact parse provenance618; gameplay priority (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexScriptIdentity618Manifest.json",
+      "sha256": "e07f145ca716db0d0fe4fc088761455071aa3d35ddd5538cf54cbead4a16ecfb",
+      "scope": "618already-running provenance work retained: correctedB12catalog/49dynamic-owner/18bootstrap metadata/12preflight/146literal/13guard+selected562PASS, canonical-save guard unchanged. Exact parse-reference/hash catalog covers named root/resolver/dynamic admitted scripts, no payload/reread. AcompileFAIL retained. User2026-10-18 parks arbitrary checkpoint expansion: persistent gameplay reconstruction now, saving disabled. No VM restore/native/Unity/performance acceptance.",
+      "stages": {
+        "native": "no native format/opcode promotion",
+        "oracle": "exact owned bytes/provenance/ref identity and guard-before-VFS expectations; source review",
+        "managed": "B12catalog+49scenario+18inputs+12preflight+146literal+13guard+selected562PASS",
+        "unity": "not executed; real owner hidden D3D scoped only",
+        "production": "successful active-source parse metadata catalog, no restore/save activation; serialization expansion parked",
+        "acceptance": "C3OPEN C4gated saving CLOSED; gameplay reconstruction prioritized"
+      },
+      "blockers": "General gameplay state/transactions/menus and later story/workshop/day/party/equipment interactions require authored/native verification; Catalog is not all prep-only parses or executable restore; existing checkpoint evidence preserved and further arbitrary coverage parked; All prior native/fullframe/performance/audio/visual/input/manual gates remain open; native save boundaries/minimum persistent state deferred"
+    },
+    {
+      "id": "Persistent gameplay inventory619 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexGameplayInventory619Manifest.json",
+      "sha256": "a3e47d1f34cbef6e02907e216d3284c6647516afdf3278034251b5fef4017466",
+      "scope": "619gameplay first: bounded systems audit plus canonical same-VM inventory read API and entire effective ADDITEM transaction. CorrectedB1011synthetic checks/13guard/selected562PASS; callback publication review defect retained. Quantity/overflow/flag/current-data semantics pinned without duplicate state or host grant. Saving remains disabled; arbitrary checkpoint expansion parked. No native/Unity/performance/route acceptance.",
+      "stages": {
+        "native": "existing operand/current-data contracts reused, no promotion",
+        "oracle": "source-derived signed32 equations/branch counterexamples, failed reviews preserved",
+        "managed": "B1011synthetic transaction/API+13guard+selected562PASS",
+        "unity": "not executed; no presentation/input changes",
+        "production": "GameSession reads authoritative canonical quantity bank, no parallel model/writer",
+        "acceptance": "C3OPEN C4gated saving CLOSED gameplay priority"
+      },
+      "blockers": "Real-startup599inventory delta oracle and gameplay UI/equipment/crafting/recruitment/day/workshop integration remain open; Acquisition/linked flag labels/lifetimes and full native gameplay acceptance not established by synthetic states; All native/Unity/performance/audio/visual/input/user gates retained; actual save boundaries/minimum state later"
+    },
+    {
+      "id": "Authored recipe discovery620 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexGameplayRecipe620Manifest.json",
+      "sha256": "9c3f42b2370eb7c3cbe9a15e8aff8b2af173aadb8b7a7316a7e1b4b20980d786",
+      "scope": "620gameplay reconstruction: same canonical VM whole CHECKRECIPE discovery and ADDITEM synthetic shared-flag interaction; production raw recipe read shares quantity admission, no duplicate state/scheduler.390recipe+1011inventory+13guard+selected562PASS. Frozen prerequisite snapshot requires later scan; actual ALINITrecipe3flag8005 distinguished from synthetic624join. Saving disabled; no full crafting/native/Unity/performance acceptance.",
+      "stages": {
+        "native": "scoped existing A0/1B0/1A2contracts reused, no opcode promotion",
+        "oracle": "independent numeric gates/prerequisite snapshot/actual ALINIT flag vs synthetic shared wiring",
+        "managed": "390recipe+1011inventory+13guard+selected562PASS",
+        "unity": "not executed; no presentation/input changes",
+        "production": "GameSession recipe flag directly reads canonical VM with shared fail-closed publication",
+        "acceptance": "C3OPEN C4gated saving CLOSED; full crafting/workshop acceptance open"
+      },
+      "blockers": "Actual workshop entry/startup recipe state/crafting validation and ingredient/resource/output transaction remain open; Synthetic item624sharedflag fixture does not establish shipped recipe dependence; actual eventflag8004writer/entry still unknown; Equipment menu/template-to-participant initialization, recruitment/days/debts/furniture and all native/Unity/performance/user gates remain open"
+    },
+    {
+      "id": "Canonical item assignment accounting621 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexGameplayAssignments621Manifest.json",
+      "sha256": "e30789130355e00a8667985ff3f88fd6f8cbdecbf65881228b8a0c74ceb64590",
+      "scope": "621gameplay reconstruction: whole effective SETEQUIP assignment rebuild and canonical raw assignment-count reader, separate free stock; one authoritative VM. CorrectedB72174checks/18synthetic cases+390recipe+1011inventory+13guard+selected562PASS. FailedAtestbudget assumption retained. FELLOW commit/source join identified; GAMESTARTdirect recipeflag writer corrected. Saving disabled; no menu/native/Unity/performance acceptance.",
+      "stages": {
+        "native": "existing6C/A0/12C/arithmetic scoped evidence reused; no promotion",
+        "oracle": "independent array equation and source review, masks/clear bounds/linked contributions; failed Atest preserved",
+        "managed": "B72174assignment+390recipe+1011inventory+13guard+selected562PASS",
+        "unity": "not executed; source numeric read API only, no presentation/input changes",
+        "production": "GameSession directly reads canonical assignment bank, no duplicated state or host writer",
+        "acceptance": "C3OPEN C4gated saving CLOSED; equipment menu/initialization still open"
+      },
+      "blockers": "Actual FELLOW eligibility/refund/lockeditem/menu transaction and roster-to-participant revision/initialization remain open; GAMESTARTG320C actual branch provenance and real workshop/crafting/recipe initialization not accepted by synthetic tests; Recruitment/statistics/days/upkeep/debts/furniture and all native/Unity/performance/audio/input/user gates preserved"
+    },
+    {
+      "id": "Equipment ownership composition622 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexGameplayEquipment622Manifest.json",
+      "sha256": "f81d76d07b2a5c114ecb2f3422b7b0301233d67cd499be6a278ccaca0ec0b7bd",
+      "scope": "622gameplay reconstruction: same canonical VM prevalidated equipment ownership composition, actual nested whole ADDSTOCKnonoverflow call→exact FELLOW numeric commit fragment→whole SETEQUIP rebuild.426checks/24cases+72174assignment+390recipe+1011inventory+13guard+selected562PASS. Per-item free+assigned conservation and no false new-grant effects. No host writer/state duplication/checkpoint expansion. Saving disabled; real menu/failure/derived revision/native/Unity acceptance open.",
+      "stages": {
+        "native": "existing scoped integer/control/call/pointer contracts reused; no promotion",
+        "oracle": "source-derived item conservation, nested call ownership and incremental/rebuilt count equality",
+        "managed": "426equipment+72174assignment+390recipe+1011inventory+13guard+selected562PASS",
+        "unity": "not executed; numeric fixture/source-only integration",
+        "production": "existing canonical VM and GameSession stock/assignment readers reused; no new host writer",
+        "acceptance": "C3OPEN C4gated saving CLOSED; menu/full transaction/revision open"
+      },
+      "blockers": "Actual FELLOW selection/locked-item/overflow/SBUNKIcancel and native immediate-publication/derived-revision caller remain open; Focused numeric fragment and explicit synthetic preconditions do not prove actual menu interaction or canonical startup state; Recruitment/story/day/upkeep/debt/furniture and all native/Unity/performance/audio/input/user gates retained"
+    },
+    {
+      "id": "Canonical Party entry frontier623 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexParty623Manifest.json",
+      "sha256": "9ac57d4e2cabea96c2f7ce21e5dfe8331d98fa2877786a1a84ff2c80ab45c48a",
+      "scope": "623 ordered FIELD menus starts Party/SelectUnit. Frozen managed source/geometry/lifetime and startup/gameplay/owner regressions PASS; one actual startup→firstFIELD→live Party10→FELLOW frontier attempted with same canonical VM/GameSession/Unity owners. Actual result FAIL, functional=False, Party frontier=False. No full Party/physical input/native parity/user acceptance or save/load; C3OPEN C4gated.",
+      "stages": {
+        "native": "Existing scoped contracts reused, no promotion",
+        "oracle": "Exact source guard/live rectangle and independent bounded read-only review",
+        "managed": "16 Party source/geometry/lifetime checks plus startup and gameplay/owner/guard regressions PASS",
+        "unity": "Actual frozen player FAIL; functional=False, entry=False",
+        "production": "Explicit development provider only; default remains unchanged; same canonical owner graph",
+        "acceptance": "PartyOPEN C3OPEN C4gated saving CLOSED"
+      },
+      "blockers": "Complete Party/UI/input/return/user acceptance and all formal gates remain open"
+    },
+    {
+      "id": "Corrected Party entry/preview624 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexParty624Manifest.json",
+      "sha256": "22cddf9d55a1aacc78ed557fdedb5248dae076ae3a21459d85ba816e663d5fd4",
+      "scope": "624 corrected empty-poll accounting and bounded frozen-Party preview.19focused controller checks preserve4000active bound; ordered FIELD menus starts Party/SelectUnit. Frozen managed source/geometry/lifetime/poll-bound and startup/gameplay/owner regressions PASS; one actual startup→firstFIELD→live Party10→FELLOW frontier attempted with same canonical VM/GameSession/Unity owners. Actual result FAIL, functional=False, Party frontier=False. No full Party/physical input/native parity/user acceptance or save/load; C3OPEN C4gated.",
+      "stages": {
+        "native": "Existing scoped contracts reused, no promotion",
+        "oracle": "Exact source guard/live rectangle and independent bounded read-only review",
+        "managed": "19 Party source/geometry/lifetime checks plus startup and gameplay/owner/guard regressions PASS",
+        "unity": "Actual frozen player FAIL; functional=False, entry=False",
+        "production": "Explicit development provider only; default remains unchanged; same canonical owner graph",
+        "acceptance": "PartyOPEN C3OPEN C4gated saving CLOSED"
+      },
+      "blockers": "Complete Party/UI/input/return/user acceptance and all formal gates remain open"
+    },
+    {
+      "id": "Party first-frame image admission625 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexParty625Manifest.json",
+      "sha256": "fd35da18328fe4e2a76fd2341211621b31aebe90383ef9fe6eda22453a77abe4",
+      "scope": "625 shared inactive guarded Party image admission: literalUI source17479 and ordinary variants of the existing map portrait facts.10source-plan+13syntheticD3Downer+19controller and selected regressions PASS; ordered FIELD menus starts Party/SelectUnit. Frozen managed source/geometry/lifetime/poll-bound and startup/gameplay/owner regressions PASS; one actual startup→firstFIELD→live Party10→FELLOW frontier attempted with same canonical VM/GameSession/Unity owners. Actual result FAIL, functional=False, Party frontier=False. No full Party/physical input/native parity/user acceptance or save/load; C3OPEN C4gated.",
+      "stages": {
+        "native": "Existing scoped contracts reused, no promotion",
+        "oracle": "Exact source guard/live rectangle and independent bounded read-only review",
+        "managed": "10 authored source-plan+13 synthetic owned D3D variant/cache+19 controller and selected regressions PASS",
+        "unity": "Actual frozen player FAIL; functional=False, entry=False",
+        "production": "Explicit development provider only; default remains unchanged; same canonical owner graph",
+        "acceptance": "PartyOPEN C3OPEN C4gated saving CLOSED"
+      },
+      "blockers": "Complete Party/UI/input/return/user acceptance and all formal gates remain open"
+    },
+    {
+      "id": "Complete Party direct-image cohorts626 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexParty626Manifest.json",
+      "sha256": "b4348f0f55e6a2d61c71f0a1a10b64487dee0d67a17e9e52b9a57e00fcdf900f",
+      "scope": "626 complete direct FELLOWimage cohorts: UI, ordinary portraits, rostercol4, item2000bank and skill1000bank; all6direct load sites.1244source/oracle/guardedHEADER+1249whole-cohort syntheticD3Downer and selected regressions PASS; ordered FIELD menus starts Party/SelectUnit. Frozen managed source/geometry/lifetime/poll-bound and startup/gameplay/owner regressions PASS; one actual startup→firstFIELD→live Party10→FELLOW frontier attempted with same canonical VM/GameSession/Unity owners. Actual result FAIL, functional=True, Party frontier=True. No full Party/physical input/native parity/user acceptance or save/load; C3OPEN C4gated.",
+      "stages": {
+        "native": "Existing scoped contracts reused, no promotion",
+        "oracle": "Exact source guard/live rectangle and independent bounded read-only review",
+        "managed": "1244 complete-cohort source/oracle/header checks+1249 whole-cohort syntheticD3Downer+19controller and selected regressions PASS",
+        "unity": "Actual frozen player FAIL; functional=True, entry=True",
+        "production": "Explicit development provider only; default remains unchanged; same canonical owner graph",
+        "acceptance": "PartyOPEN C3OPEN C4gated saving CLOSED"
+      },
+      "blockers": "Complete Party/UI/input/return/user acceptance and all formal gates remain open"
+    },
+    {
+      "id": "Party actual frame observation627 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexParty627Manifest.json",
+      "sha256": "93fec4ad1d75169df3fe2818251949911733d4deeb3428e7c5623039a014ea4d",
+      "scope": "627 Party readiness investigation retains actual per-Update native frame gate; gate-only readiness falsified by explicit20C publication path.11focused observation checks and selected startup/gameplay/owner/guard regressions PASS. Sandbox buildF exit198 retained; authorized buildG uses existing license. Actual Unity status=FAIL, authoredEntry=True, nativeDrew=False, GPUbytes=0. GUI preview/display and complete Party/manual acceptance remain open. Saving/loading disabled; C3OPEN C4gated; unchanged raw33ms failures preserved.",
+      "stages": {
+        "native": "Existing frame-gate contract reused without promotion",
+        "oracle": "User screenshot layout; no matched state/pixel golden",
+        "managed": "11focused observations+selected regressions PASS",
+        "unity": "Actual frozen player FAIL; newDrew=False",
+        "production": "Same owner graph and scheduling; explicit development provider only",
+        "acceptance": "PartyOPEN C3OPEN C4gated saving CLOSED"
+      },
+      "blockers": "Complete presentation, GUI/manual entry, interactions/return and all formal gates remain open"
+    },
+    {
+      "id": "Party actual frame publication628 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexParty628Manifest.json",
+      "sha256": "c956edd9bff7e1a2a179509f84a4e39ce4bcc748577b0ad7f92a5fbc0b5d660a",
+      "scope": "628 Party readiness observes exact authored FELLOW20C and successful post-command publication at the input loop.14source/observation+15actual synthetic VM20C+3723native frame-gate+27range-pass checks and selected regressions PASS. Sandbox buildF exit198 retained; authorized buildsG/H use existing license. Actual Unity status=FAIL, authoredEntry=True, explicitPresentation=True, GPUbytes=2359296. GUI preview/display and complete Party/manual acceptance remain open. Saving/loading disabled; C3OPEN C4gated; unchanged raw33ms failures preserved.",
+      "stages": {
+        "native": "Existing frame-gate contract reused without promotion",
+        "oracle": "User screenshot layout; no matched state/pixel golden",
+        "managed": "14source/observation+15VM20C+3723gate+27range checks and selected regressions PASS",
+        "unity": "Actual frozen player FAIL; explicitPresentation=True",
+        "production": "Same owner graph and scheduling; explicit development provider only",
+        "acceptance": "PartyOPEN C3OPEN C4gated saving CLOSED"
+      },
+      "blockers": "Complete presentation, GUI/manual entry, interactions/return and all formal gates remain open"
+    },
+    {
+      "id": "Party manual preview packaging629 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexParty629Manifest.json",
+      "sha256": "a11c00a7413571ad456fcc1eb9d6fda88eb6bc139b629c6138c2a63b35fee96a",
+      "scope": "629 manual entry preview packaging correction: add required direct628Hreport pin without changing runtime/build or dropping a guard. Actual Party layout/GPU/retirement verified on628H; overall270.1192ms FAIL/46rows/FB035 unchanged. GUI/manual entry and full Party functionality remain open. Actual629VerifyOnly admission PASS exit0 without player launch. User must run the required initial visual entry check before deep interactions; this is not full Party completion.",
+      "stages": {
+        "native": "Unchanged628source/native evidence reused",
+        "oracle": "628primary layout review against user screenshot, no exact-state/native parity",
+        "managed": "Read-only629strict evidence/binary admission PASS exit0; no runtime changed",
+        "unity": "Unchanged628Hfunctional entry/GPU/retirement evidence; overall raw270.1192ms FAIL retained",
+        "production": "Same exact628Hdevelopment provider/build; no new activation",
+        "acceptance": "Required initial manual entry confirmation pending; fullPartyOPEN C3OPEN C4gated saving CLOSED"
+      },
+      "blockers": "Mandatory initial visual/GUI entry user confirmation precedes deep Party interaction batches; all formal gates unchanged"
+    },
+    {
+      "id": "Selected-state test and user-build policy630 (Codex cover)",
+      "manifest": "Tools/Artifacts/Workflow/CodexResumePolicy630/manifest.json",
+      "sha256": "2b0132c3d14e22744ad3a3eedaeb4c2f37d5d41414e643e2345cd584248885bc",
+      "scope": "User-directed630resume-first policy: routine gameplay tests must use selected compatible save states; user tests require verified persistent locally controllable Unity builds resumed from that state. Retired629timed/frozen preview withdrawn. Existing checkpoint targets combat-map FIELD, but canonical restore/live-input remains a bounded integration dependency. No runtime/save mutation or new acceptance; failed evidence and formal gates preserved.",
+      "stages": {
+        "native": "No new native research/acceptance",
+        "oracle": "Existing SaveFormat FIELD checkpoint boundary and canonical owner guard inspected",
+        "managed": "Policy/source consistency and unchanged read-only checkpoint identity verified; no runtime tests",
+        "unity": "No Unity run; current timed preview withdrawn",
+        "production": "No runtime changes; bounded selected-state resume/input integration required",
+        "acceptance": "No new playable user build offered; PartyOPEN C3OPEN C4gated saving CLOSED"
+      },
+      "blockers": "Canonical selected-state restoration/live input must be safely integrated before next persistent Party user test; no fresh-opening fallback or general serialization expansion"
+    },
+    {
+      "id": "Selected-state infrastructure631–633 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexSelectedResume633Manifest.json",
+      "sha256": "f12a7e9d629e2157a1a31a173ee99e0a9dc6f2903882d9c15e4a940ff5a1e679",
+      "scope": "631–633 selected-state resume work: production-matched compatibility FIELD restore1452.2663ms headless/1829.3123ms actualUnity; same selected file unchanged. Canonical persistent lifetime and owned live-input sampling seams implemented;1014focused lifetime/pointer plus17checkpoint/root checks and scoped regressions PASS; actual Unity numeric continuation/lifetime/input/cleanup and real selected-state restoration PASS. Isolated build save-root corrected and decoder separated from session mutation. Legacy Party still stops at233@842C; canonical reconstruction/interactive gameplay user build remains OPEN. Existing300/331cold reconstruction recovered for reuse, not live acceptance. No opening playback or general serialization/writer, saving disabled; C3OPEN/C4gated and all prior failures preserved.",
+      "stages": {
+        "native": "Existing contracts/cold300–331reconstruction only; live adoption not proved",
+        "oracle": "Pinned selected checkpoint/source outcomes and negative admission checks",
+        "managed": "1014lifetime/pointer+17admission/root+established input/owner/guard/restore regressions PASS; source snapshots retained",
+        "unity": "Actual numeric owner/input/lifetime/cleanup and real selected-state compatibility restore PASS; no rendered map/physical input/canonical resume proof",
+        "production": "Runtime seams/decoder/root fix integrated; default activation unchanged; no new gameplay user build",
+        "acceptance": "Canonical resumeOPEN PartyOPEN C3OPEN C4gated saving CLOSED"
+      },
+      "blockers": "Complete native producer/clock/callback/source/device reconstruction on same restored gameplay VM; old233legacy frontier and all formal gates retained"
+    },
+    {
+      "id": "Selected FIELD compatibility reconstruction634-638 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexSelectedReconstruction638Manifest.json",
+      "sha256": "efdb92f935c37da31a27b7ea2cc730cfae676371dd805789f48e275598517c36",
+      "scope": "634 graphics attempt failed before replay and was not retried.635 cold record/view/control reconstruction passes159342checks/18637commands/295records;636actual selected VM passes input-promotion/idle-clock guards.637-638explicit compatibility timer phase and same-VM metadata-only presentation attachment pass58checks; preserves32ms remaining and uses real normalized clock; saving explicitly refused. Frozen638shared562/guard567/interactive632/cold635regressions PASS. Corrected oracle and compiler failure retained. No rendered/source-manager reconstruction, native historical timing, canonical GameSession authority transfer, Unity or persistent gameplay user build acceptance. C3OPEN/C4gated; existing failures unchanged.",
+      "stages": {
+        "native": "Existing native contracts only; compatibility phase is explicitly not recovered native history",
+        "oracle": "Raw299/control330 inventories/fullVM comparison; corrected real clock oracle, superseded raw-clock fixture retained",
+        "managed": "635/636 and final638 focused58 plus scoped shared/input/guard/record regressions PASS",
+        "unity": "Not run;634native D3D device setup failed before replay",
+        "production": "Explicit opt-in VM/timer attachment and saving refusal; default startup unchanged; no gameplay authority transfer",
+        "acceptance": "Gameplay resumeOPEN PartyOPEN C3OPEN C4gated saving CLOSED"
+      },
+      "blockers": "Live source/font/target/manager/view/queue ownership, runtime reconstruction factory, rendered controllable-ready evidence and persistent user build"
+    },
+    {
+      "id": "Runtime compatibility source capture639-640 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexCompatibilitySources640Manifest.json",
+      "sha256": "be9da9311fa6c950b942b2b7cb4415f7b3f073d353e61050437c0f71c9c9bcc6",
+      "scope": "639-640 runtime-owned source capture on the actual selected FIELD VM, with integer resolution, division edges, labelled current-profile port clocks and effective-byte instruction provenance.37746checks PASS for7547commands/144image loads/14scripts/11anonymous roots; bounded/operand/late/ambiguous/unresolved/detachment refusals verified. Independent reflection oracle uses explicit production500profile. Historical300order/operands identical, but5406instruction ordinals and6925port-clock observations differ; old chronology is not adopted.639A failure retained. Frozen640timer/metadata/shared562regressions PASS. No physical source/font/target/manager reconstruction, native timestamps, Unity, canonical authority transfer or persistent user build acceptance; saving disabled/C3OPEN.",
+      "stages": {
+        "native": "Existing contracts only; port-clock observations never promoted to native timestamps",
+        "oracle": "Independent reflection-based production500inventory and historical profile comparison; failed old chronology assertion retained",
+        "managed": "Final640B37746checks plus timer/metadata/shared562regressions PASS; frozen sources",
+        "unity": "Not run for source capture/provenance",
+        "production": "Runtime preparation services integrated, default activation unchanged; not a completed/renderable producer graph",
+        "acceptance": "Canonical gameplay resumeOPEN PartyOPEN C3OPEN saving CLOSED"
+      },
+      "blockers": "Image/font/text/target and manager/view/queue reconstruction on sameVM, physical ownership proof, canonical GameSession transfer and persistent rendered user build"
+    },
+    {
+      "id": "Canonical FIELD development fast-start642-648 (Codex cover)",
+      "manifest": "Tools/Artifacts/CombatC3Animated/CodexFieldFastStart648Manifest.json",
+      "sha256": "ba8ce9df32c49cee13206c436cba3560d29c4238e5dda618602162356677cd31",
+      "scope": "642-648 canonical FIELD development strategy/source integration: legacy checkpoint compatibility/replay is parked, authored canonical startup driver and persistent local-input/Sound/presentation provider added, development-to-live clock continuity and unbounded user lifetime, deterministic1069Party/Status source preparation, pre-effect Save/Load input/admission guards and read-only semantic FIELD report.647A314focused checks PASS;648Boffline Unity-API type check PASS(0errors/110warnings). Actual6000.5.8f1Editor build646Afailed before compilation(exit198:no valid license), no player produced. Reference/fast state equality, rendered vocabulary equality/performance, real input/audio, Party interactions/return and user build remainOPEN. Existing C3/performance failures remain failed; saving/loading disabled; shipping and legacy saves unchanged.",
+      "stages": {
+        "native": "Existing authored route/source contracts retained; no new native acceptance",
+        "oracle": "Independent read-only dependencies/reference/resource and integration reviews; full reference capture pending",
+        "managed": "647A314focused checks PASS;648Boffline full runtime Unity API typecheckPASS; failed attempts retained",
+        "unity": "646AEditor exit198beforecompile: no valid license; no player output/run",
+        "production": "Opt-in canonical source integration only; default/shipping unchanged; local input/Sound/rendered handoff unverified",
+        "acceptance": "Canonical FIELD user buildOPEN PartyOPEN C3OPEN save/loadCLOSED"
+      },
+      "blockers": "Unity license restoration, fresh development build, paired semantic FIELD comparison, rendered vocabulary proof, focused Party/Status/items/category/return and persistent user test"
+    },
+    {
+      "id": "Unity licensing/context safeguard649-650 (Codex cover)",
+      "manifest": "Tools/Artifacts/Frontend576/CodexUnityContext650Manifest.json",
+      "sha256": "5f54bd674b740516764020c23236e93eec1fd4b69507e323c206ba40a71eeb33",
+      "scope": "649-650 licensing diagnosis corrected: active supported CLI license exists despite signedInfalse; restricted WMI checks fail, approved normal-user checks/builds succeed without activation/account changes. Original646Aexit198retained; sandbox causal contribution plausible, not isolated from changed Hub/client session. Guard refuses restricted-context launch, checks active license read-only, classifies failures/no retries and requires fresh Editor success marker/output/source/protected pins.21synthetic checks PASS; real restricted preflight launches no Editor. Actual6000.5.8f1development builds649B/650APASS, protected/shipping/legacy saves unchanged. Hidden batch window failures retained; own-process unique-client fallback plus ordinary hidden player reached canonical FIELD in165.3262s(setup72.7967s), local-input/clock handoff accepted. Physical interaction/user-close, paired reference equality, complete graph/Sound proof and fast startup remainOPEN; saving/loading disabled; C3/frame failures unchanged.",
+      "stages": {
+        "native": "No new native fidelity acceptance; existing source/owner contracts retained",
+        "oracle": "Independent log/guard/window review; context comparison supports correction, exact original licensing cause not isolated",
+        "managed": "21guard classifier/preflight checks PASS; actual restricted-context refusal before Editor launch",
+        "unity": "649B103.5623s/650A33.7341s real development builds PASS;650PilotBFIELD_READY165.3262s with setup72.7967s",
+        "production": "Compiled opt-in normal-window canonical owners reached FIELD and attached local input; no physical input/normal-close proof",
+        "acceptance": "License build blockerRESOLVED; reference comparisonOPEN PartyOPEN user testOPEN C3OPEN save/loadCLOSED"
+      },
+      "blockers": "Paired FIELD semantics/ownership/readiness comparison; loading/reveal cost; Party character/items/Status/category/return; persistent user lifecycle and frame gates"
+    },
+    {
+      "id": "Canonical FIELD reference and Party development integration652 (Codex cover)",
+      "manifest": "Tools/Artifacts/Frontend576/CodexCanonicalField652Manifest.json",
+      "sha256": "d9590a333c754649f2fa5cc9e4e78ab995cbadcb52da3cd35ab14b87a2945406",
+      "scope": "652A/B real development builds PASS; 360focused checks PASS. Corrected normal-timing reference and accelerated FIELD match104472global rows/RNG and ten semantic checks; pixel hashes differ, complete graphs/lifetime/native timing unproved. Actual652BParty diagnostic passed entry, Status/return, eight categories and FIELD return; local-input handoff99.0709s, outer114.2191s, still slow. Persistent exact-build launcher prepared, normal-context admission PASS; physical entry/SelectUnit/user close mandatory. Save/load disabled, legacy compatibility parked, C3/performance failures unchanged.",
+      "stages": {
+        "native": "No new native acceptance; observed semantic match only",
+        "oracle": "Independent read-only driver/geometry/publication/runner/launcher review; actual reference state",
+        "managed": "360focused checks PASS",
+        "unity": "652A39.3046s/652B31.4997s builds PASS; reference ready; Party/Status/eight-category/FIELD return PASS",
+        "production": "Canonical owner opt-in profile handed off local input; persistent launcher admitted",
+        "acceptance": "Mandatory user entry/SelectUnit/manual close OPEN; full Party OPEN; pixel/lifetime/performance/C3 OPEN"
+      },
+      "blockers": "Required major-system entry confirmation; full character/items/equipment contracts and interactions; measured setup cost; complete visual/ownership/native acceptance"
+    },
+    {
+      "id": "Actual user Party freeze and guard repair653 (Codex cover)",
+      "manifest": "Tools/Artifacts/Frontend576/CodexPartyGuard653Manifest.json",
+      "sha256": "a1bc764b3cad17805496bbdc8e1f89aa3a27466cfffe7b51ed4d2bcde98cbe69",
+      "scope": "653corrects actual652user Party freeze: Save/Load guard strictly read authored unwritten FIELD insets0..3. Sparse regression reproduced exact failure;368focused checksPASS after narrow zero-default repair, strict remaining geometry and unchanged save backups. Guard now active during staged menu diagnostics; actual653Party/Status/eight-category/FIELD returnPASS with 30confirm-down samples (not click count). Reference104472globals/RNG/readiness match; pixels/full graphs/native/C3/performance remainOPEN. Exact corrected persistent build admitted; physical Party/SelectUnit/manual-close recheck mandatory.",
+      "stages": {
+        "native": "Reuse FIELD integer-read and authored-copy provenance; no new native acceptance",
+        "oracle": "Independent read-only geometry/guard integration audit; actual user logs",
+        "managed": "Exact pre-fix exception reproduced;368focused checks PASS after repair",
+        "unity": "653Aactual build PASS; guarded Party/Status/eight-category/FIELD return PASS",
+        "production": "Same guard exercised before staged menu and user input; corrected exact-build launcher admitted",
+        "acceptance": "652user FAIL retained;653manual recheck OPEN; full Party/native/C3/performance OPEN"
+      },
+      "blockers": "Physical Party/SelectUnit entry and normal close; full item/equipment actions; pixel/resource/lifetime/loading/performance limits unchanged"
+    },
+    {
+      "id": "Party actions/helper657 and user-requested Claude handoff",
+      "manifest": "Tools/Artifacts/Frontend576/CodexPartyHandoff657Manifest.json",
+      "sha256": "eafab6946366d0f6d88bbca98c02e4261f1e4c8db6d54b752436d09ae589e72b",
+      "scope": "User confirms653Party entry.654/655actual weapon/skill UI diagnostics FAIL at missing feedback pool then old helper video-only preparation/retirement; preserved. New source-derived Party movie cohort and native video-only/null-audio/framing correction implemented.953focused action/guard/equipment checks,93whole eligibility/use checks and21fresh x86helper valid-media transport checks PASS; x86/x64compilePASS. Helper657NOTdeployed/Unity-integrated. Root launcher remains653. Claude handoff next: isolated pinned runtime selection→one fresh build→same-VM authored action/Status/pool reuse diagnostic. Full Party/native/pixel/lifetime/performance/C3 remainOPEN; saving/loadingdisabled.",
+      "stages": {
+        "native": "Source/contract evidence and21owned transport checks; no original-engine/native-game acceptance",
+        "oracle": "Independent read-only action/CP/item/resource/lifetime/video-only/framing reviews",
+        "managed": "953action/source/guard/ownership plus93whole-helper checks PASS",
+        "unity": "654A/655AbuildPASS; both actual action attemptsFAIL preserved; new657helper not integrated",
+        "production": "653entry USER CONFIRMED; canonical source/movie preparation implemented; new helper deployment pending",
+        "acceptance": "Entry gate confirmed only; fullParty/item-use/newUnityactions/pixel/lifetime/performance/native/C3 OPEN"
+      },
+      "blockers": "NextClaude integration dependency: separate657runtime deployment/admission then focused actual action and source197pool/Status reuse proof; no global blocker"
     }
   ],
   "decisions": "Fresh native-timing save preference is resolved (2026-10-08); no additional decision identified in current baseline. Mandatory original-versus-port C3 comparison remains outstanding until an agent-verified corrected build exists.",
-  "delegation": "Explicit gpt-6-luna focused-context read-only policy review completed in this workflow session. All required policy clauses were confirmed; no native/runtime verification or edits by the subagent. Cost benefit remains unmeasured; future delegation stays conditional. Recheck model availability each session. Focused gpt-6-luna read-only360/363 and native title audio reviews completed; primary verified referenced native exports. Review found sound pair codec gap, corrected and tested; no agent tests/edits or independent physical audio acceptance. Focused read-only gpt-6-luna367-370 reviews: primary verified retirement hazard/empty PCM profile guard and corrected both; no subagent tests or production acceptance.",
+  "delegation": "Explicit gpt-6-luna focused-context read-only policy review completed in this workflow session. All required policy clauses were confirmed; no native/runtime verification or edits by the subagent. Cost benefit remains unmeasured; future delegation stays conditional. Recheck model availability each session. Focused gpt-6-luna read-only360/363 and native title audio reviews completed; primary verified referenced native exports. Review found sound pair codec gap, corrected and tested; no agent tests/edits or independent physical audio acceptance. Focused read-only gpt-6-luna367-370 reviews: primary verified retirement hazard/empty PCM profile guard and corrected both; no subagent tests or production acceptance.2026-10-16 durable substantial-milestone delegation policy: three explicit Luna read-only bootstrap reviews, isolated save test delegated then primary-integrated; follow-up guard reviewer usage-limited, preserved with no model reroute. Benefit/cost unmeasured.",
   "test_evidence": [
     {
       "path": "Tools/Artifacts/CombatC3Animated/NativeDirect358Unity/native-font-gpu-tests.json",

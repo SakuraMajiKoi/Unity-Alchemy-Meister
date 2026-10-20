@@ -17,7 +17,8 @@ public enum GameScreen
     Title,
     Configuration,
     EushullyRoom,
-    PrologueReady
+    PrologueReady,
+    Canonical
 }
 
 public enum WorkspaceHostEventKind : byte
@@ -404,6 +405,87 @@ public sealed class PrologueReadyInfo
 public sealed class GameSession
 {
     private readonly IReadOnlyVfs _vfs;
+    private ICanonicalGameSessionOwner? _canonicalOwner;
+    private Sys4VmTrace? _canonicalTrace;
+    private int _canonicalSteps;
+    private bool _canonicalInteractiveLifetime;
+    internal bool CanonicalInteractiveLifetime=>_canonicalInteractiveLifetime;
+    private bool _canonicalWorkPending;
+    private bool _canonicalStepInProgress;
+    private bool _canonicalStepFailed;
+    internal bool CanonicalWorkPending=>_canonicalWorkPending;
+    internal int CanonicalContinuationCount {get;private set;}
+    public bool HasCanonicalSession=>_canonicalOwner!=null;
+    public Sys4Vm? ActiveVm=>_canonicalOwner?.Vm??Prologue?.Vm;
+    // Vanilla GAMESTART iterates item IDs [0,2000); REWARD reads this same
+    // quantity bank and ADDITEM is its authored mutation owner. See
+    // Doc/GameplayReconstruction619.md. No cache, legacy fallback or host grant.
+    public bool TryReadCanonicalItemQuantity(int itemId,out int quantity)
+    {
+        if(itemId<0||itemId>=2000)throw new ArgumentOutOfRangeException(nameof(itemId));
+        return TryReadCanonicalGameplayInteger(0x7EA4Fu+(uint)itemId,out quantity);
+    }
+    // CHECKRECIPE scans [0,2000), publishes G8115F[id]=1, and preserves
+    // already-known entries. Raw value/presence is retained; see gameplay620.
+    public bool TryReadCanonicalRecipeFlag(int recipeId,out int flag)
+    {
+        if(recipeId<0||recipeId>=2000)throw new ArgumentOutOfRangeException(nameof(recipeId));
+        return TryReadCanonicalGameplayInteger(0x8115Fu+(uint)recipeId,out flag);
+    }
+    // SETEQUIP rebuilds this 2000-entry assignment bank from roster slots
+    // and acquired category-2 linked entries. It is distinct from free stock.
+    public bool TryReadCanonicalItemAssignmentCount(int itemId,out int count)
+    {
+        if(itemId<0||itemId>=2000)throw new ArgumentOutOfRangeException(nameof(itemId));
+        return TryReadCanonicalGameplayInteger(0x318D48u+(uint)itemId,out count);
+    }
+    private bool TryReadCanonicalGameplayInteger(uint address,out int value)
+    {
+        value=0;
+        if(_canonicalOwner==null)return false;
+        var vm=_canonicalOwner.Vm;
+        if(_canonicalStepInProgress||_canonicalStepFailed||_canonicalWorkPending||vm.RenderState.AtomicUpdateDepth!=0||vm.NativeHostField635D8!=0)
+            throw new InvalidOperationException("Canonical gameplay transaction is incomplete.");
+        if(_canonicalTrace!=null&&_canonicalTrace.StopReason is not (Sys4VmStopReason.Waiting or Sys4VmStopReason.StepLimit or Sys4VmStopReason.Completed))
+            throw new InvalidOperationException("A failed canonical pass cannot publish gameplay state.");
+        return vm.TryGetGlobalInteger(address,out value);
+    }
+    internal int NativeInputOrdinal=>_hostInputOrdinal;
+    internal void AttachCanonicalOwner(ICanonicalGameSessionOwner owner)
+    {
+        if(owner==null)throw new ArgumentNullException(nameof(owner));
+        if(_canonicalOwner!=null||Prologue!=null||Configuration!=null||EushullyRoom!=null||_nativePresentation!=null)
+            throw new InvalidOperationException("Canonical adoption requires an inactive GameSession.");
+        if(_hostInputOrdinal!=0||_recordedInputs.Count!=0||_recordedHostEvents.Count!=0)
+            throw new InvalidOperationException("Canonical adoption requires a fresh input/journal epoch.");
+        if(!ReferenceEquals(owner.Vfs,_vfs))throw new InvalidOperationException("Canonical owner must use this session's VFS.");
+        owner.Vm.EnableCanonicalInstructionContinuations(); // legacy/native save-policy profiles remain unchanged.
+        _canonicalOwner=owner;_canonicalTrace=null;_canonicalSteps=0;_canonicalInteractiveLifetime=false;_canonicalWorkPending=false;_canonicalStepInProgress=false;_canonicalStepFailed=false;CanonicalContinuationCount=0;Screen=GameScreen.Canonical;
+    }
+    // A normal user session has no diagnostic host-pass deadline. Selection is
+    // explicit and before execution; it cannot hide a failed/exhausted test run.
+    internal void UseInteractiveCanonicalLifetime()
+    {
+        if(_canonicalOwner==null||_canonicalSteps!=0||_canonicalStepInProgress||_canonicalStepFailed)
+            throw new InvalidOperationException("Interactive lifetime requires an unstarted canonical owner.");
+        _canonicalInteractiveLifetime=true;
+    }
+    internal Sys4CanonicalFrameHost.GatedResult? PresentCanonicalFrame()
+    {
+        if(_canonicalOwner==null)throw new InvalidOperationException("No canonical session.");
+        if(_canonicalWorkPending)throw new InvalidOperationException("Canonical instruction work is incomplete; partial presentation is unavailable.");
+        if(_canonicalTrace!=null&&_canonicalTrace.StopReason is not (Sys4VmStopReason.Waiting or Sys4VmStopReason.StepLimit or Sys4VmStopReason.Completed))
+            throw new InvalidOperationException("A failed/terminated canonical pass cannot publish another frame.");
+        return _canonicalOwner.PresentFrame();
+    }
+    internal void EndCanonicalSession()
+    {
+        if(_canonicalOwner==null)return;
+        _canonicalOwner.Dispose(); // retain the failed owner if retirement is not proven.
+        _canonicalOwner=null;_canonicalInteractiveLifetime=false;_canonicalWorkPending=false;Screen=GameScreen.Title;
+    }
+    private void RequireLegacySessionEntry()
+    {if(_canonicalOwner!=null)throw new InvalidOperationException("Canonical script scheduling owns this session; legacy entry is unavailable.");}
     private WorkspaceStartupConfiguration? _replayStartupConfiguration;
     internal WorkspaceStartupConfiguration? StartupConfiguration { get; private set; }
     private readonly Dictionary<(VfsSourceKind,string,long,int,long,long),LegacyImageDimensions> _textureDimensions = new();
@@ -411,6 +493,12 @@ public sealed class GameSession
     private readonly List<Sys4InputSnapshot> _recordedInputs = new();
     private readonly List<WorkspaceHostEvent> _recordedHostEvents = new();
     private bool _recordInputHistory = true;
+    internal void StopRecordingCanonicalDevelopmentInputs()
+    {
+        if(_canonicalOwner==null||!_canonicalInteractiveLifetime||_canonicalWorkPending||_canonicalStepInProgress||_canonicalStepFailed)
+            throw new InvalidOperationException("Development input recording can stop only at a complete interactive canonical boundary.");
+        _recordInputHistory=false;
+    }
     internal bool TrackNativeInputBanks {get;set;}
     internal Func<Sys4Vm,bool,WorkspaceNativePresentationBindings>? NativePresentationFactory {get;set;}
     private WorkspaceNativePresentationRuntime? _nativePresentation;
@@ -422,6 +510,9 @@ public sealed class GameSession
     internal Action<Sys4Vm>? PreparedPrologueVmObserver {get;set;}
     internal void ValidateNativeSavePolicy()
     {
+        if(_canonicalOwner!=null)throw new InvalidOperationException("Canonical owner checkpoint/versioning is not yet integrated; saving is unavailable.");
+        if(Prologue!.Vm.TimerState.UsesCompatibilityCallbackPhase)
+            throw new InvalidOperationException("Development compatibility callback phase has no verified save policy; saving is unavailable.");
         Prologue!.Vm.AudioState.ValidateNativeSoundSave();
         if(Prologue!.Vm.TimerState.NativeClockEnabled&&_nativePresentation==null)
             throw new InvalidOperationException("Recorded native timing requires a versioned workspace save journal; activation is not integrated.");
@@ -466,6 +557,7 @@ public sealed class GameSession
     public Func<Sys4Vm,ISys4MovieRuntime>? MovieRuntimeFactory { get; set; }
     public void AttachMovieRuntime(ISys4MovieRuntime backend)
     {
+        RequireLegacySessionEntry();
         var vm=Prologue?.Vm??throw new InvalidOperationException("Movie runtime requires an active game.");
         vm.MovieRuntime=MovieJournal.Record(vm,_vfs,backend,
             vm.MovieRuntime==null?0:WorkspaceMovieJournal.UpdateOrdinal(vm.MovieRuntime));
@@ -597,6 +689,7 @@ public sealed class GameSession
 
     public EushullyRoomInfo StartEushullyRoom()
     {
+        RequireLegacySessionEntry();
         var entry = _vfs.Resolve("ROOM.BIN");
         var document = Sys4ScriptParser.Parse(entry.ReadAllBytes());
         var speakerNames = Sys4SpeakerNameResolver.ExtractNameCatalog(
@@ -664,6 +757,7 @@ public sealed class GameSession
     public ConfigurationInfo StartConfiguration(int currentBgmSoundId = 0, int currentBgmLoopMode = 0,
         int nativeField898 = 0)
     {
+        RequireLegacySessionEntry();
         var entry = _vfs.Resolve("CONFIG.BIN");
         var document = Sys4ScriptParser.Parse(entry.ReadAllBytes());
         var externalScripts = new Dictionary<int, Sys4ResolvedScript>();
@@ -748,6 +842,7 @@ public sealed class GameSession
 
     public PrologueReadyInfo StartNewGame()
     {
+        RequireLegacySessionEntry();
         _nativePresentation?.Dispose();_nativePresentation=null;_hostInputOrdinal=0;
         if (_recordInputHistory)
         {
@@ -892,6 +987,7 @@ public sealed class GameSession
 
     public void ReturnToTitle()
     {
+        if(_canonicalOwner!=null){EndCanonicalSession();return;}
         _nativePresentation?.Dispose();_nativePresentation=null;
         if (Configuration != null)
             CaptureConfigurationState(Configuration.Vm);
@@ -926,6 +1022,19 @@ public sealed class GameSession
 
     public Sys4VmTrace StepFrame(int stepLimit = 100000)
     {
+        if(_canonicalOwner!=null)
+        {
+            if(_canonicalStepInProgress)throw new InvalidOperationException("Canonical step is already executing.");
+            _canonicalStepInProgress=true;
+            try
+            {
+                var trace=_canonicalOwner.StepFrame(stepLimit);_canonicalTrace=trace;
+                _canonicalWorkPending=Sys4CanonicalFrameHost.IsInstructionBudgetPass(trace);
+                _canonicalSteps++;_canonicalStepFailed=false;return trace;
+            }
+            catch{_canonicalStepFailed=true;throw;}
+            finally{_canonicalStepInProgress=false;}
+        }
         if (Prologue == null)
             throw new InvalidOperationException("No active startup VM context.");
         return Prologue.StepFrame(stepLimit);
@@ -933,6 +1042,21 @@ public sealed class GameSession
 
     public GameTickResult Tick(Sys4InputSnapshot input)
     {
+        if(_canonicalOwner!=null)
+        {
+            if(!_canonicalInteractiveLifetime&&_canonicalSteps>=FrameLimit)
+                return new GameTickResult(GameTickStatus.FrameLimitReached,_canonicalTrace!,"canonical host pass budget reached");
+            if(!_canonicalWorkPending)
+            {
+                if(_recordInputHistory)_recordedInputs.Add(input);
+                _hostInputOrdinal++;_canonicalOwner.ApplyInput(input);
+            }
+            else CanonicalContinuationCount++;
+            var canonicalTrace=StepFrame(InstructionLimitPerFrame);
+            var advanced=canonicalTrace.StopReason is Sys4VmStopReason.Waiting or Sys4VmStopReason.StepLimit;
+            return new GameTickResult(advanced?GameTickStatus.Advanced:GameTickStatus.Terminal,canonicalTrace,
+                advanced?"canonical host pass completed":$"canonical VM stopped with {canonicalTrace.StopReason}");
+        }
         if (Prologue == null)
             throw new InvalidOperationException("No active startup VM context.");
         if (_recordInputHistory)
@@ -1037,6 +1161,7 @@ public sealed class GameSession
 
     public void ApplyHostEvent(WorkspaceHostEventKind kind)
     {
+        RequireLegacySessionEntry();
         if (Prologue == null)
             throw new InvalidOperationException("Host event requires an active game.");
         var vm = Prologue.Vm;
@@ -1087,6 +1212,7 @@ public sealed class GameSession
         IReadOnlyList<WorkspaceHostEvent> hostEvents,WorkspaceStartupConfiguration? configuration,
         WorkspaceMovieJournal? movies,WorkspaceHostClockJournal? hostClock,out string error)
     {
+        if(_canonicalOwner!=null){error="Canonical owner checkpoint restoration is not yet integrated.";return false;}
         if (inputs == null)
             throw new ArgumentNullException(nameof(inputs));
         if (hostEvents == null)

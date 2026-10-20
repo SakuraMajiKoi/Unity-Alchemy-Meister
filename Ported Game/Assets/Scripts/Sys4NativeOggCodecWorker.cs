@@ -33,6 +33,12 @@ internal sealed class Sys4NativeOggCodecWorker : ISys4NativeOggDecodeCodec, ISys
     private bool retired, failed, timedOut;
     private Sys4NativePcmPrecision precision;
     internal int? RetiredOwnerCount { get; private set; }
+    // Diagnostic transport accounting across all workers (count and Stopwatch ticks of completed exchanges); measurement only, no behaviour depends on it.
+    private static long exchangeCount, exchangeTicks;
+    internal static long ExchangeCount => Interlocked.Read(ref exchangeCount);
+    internal static long ExchangeTicks => Interlocked.Read(ref exchangeTicks);
+    // Per-operation split of the same accounting (index = transport operation ID, 0..63).
+    internal static readonly long[] OperationCount = new long[64], OperationTicks = new long[64];
 
     internal static Sys4NativeOggCodecWorker Start(string worker, string workerSha256, string codec, int bits, Action<string> diagnostic)
         => new Sys4NativeOggCodecWorker(worker, workerSha256, codec, null, bits, diagnostic);
@@ -57,7 +63,7 @@ internal sealed class Sys4NativeOggCodecWorker : ISys4NativeOggDecodeCodec, ISys
             WorkingDirectory = Path.GetDirectoryName(worker) ?? string.Empty,
             RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true
         };
-        process = Process.Start(start) ?? throw new InvalidOperationException("Owned worker failed to start.");
+        process = Sys4OwnedProcessStart.Start(start) ?? throw new InvalidOperationException("Owned worker failed to start.");
         stderr = process.StandardError.ReadToEndAsync();
         writer = new BinaryWriter(process.StandardInput.BaseStream, Encoding.UTF8, true);
         reader = new BinaryReader(process.StandardOutput.BaseStream, Encoding.UTF8, true);
@@ -115,7 +121,7 @@ internal sealed class Sys4NativeOggCodecWorker : ISys4NativeOggDecodeCodec, ISys
             int status; byte[] data;
             try
             {
-                int request = ++sequence;
+                int request = ++sequence; long began = Stopwatch.GetTimestamp();
                 watchdog.Change(SafetyTimeoutMs, Timeout.Infinite);
                 writer.Write(Magic); writer.Write(Version); writer.Write(request); writer.Write(operation); writer.Write(argument); writer.Write(payload.Length); writer.Write(payload); writer.Flush();
                 if (reader.ReadInt32() != Magic || reader.ReadInt32() != Version || reader.ReadInt32() != request) throw new InvalidDataException("Owned response identity mismatch.");
@@ -123,6 +129,8 @@ internal sealed class Sys4NativeOggCodecWorker : ISys4NativeOggDecodeCodec, ISys
                 if (size < 0 || size > Maximum || status < 0 || status > 2) throw new InvalidDataException("Owned response capability invalid.");
                 data = reader.ReadBytes(size); if (data.Length != size) throw new EndOfStreamException();
                 watchdog.Change(Timeout.Infinite, Timeout.Infinite);
+                var spent = Stopwatch.GetTimestamp() - began; Interlocked.Increment(ref exchangeCount); Interlocked.Add(ref exchangeTicks, spent);
+                if ((uint)operation < 64u) { Interlocked.Increment(ref OperationCount[operation]); Interlocked.Add(ref OperationTicks[operation], spent); }
                 if (timedOut) throw new TimeoutException("Owned worker response timeout.");
             }
             catch
@@ -224,6 +232,10 @@ internal sealed class Sys4NativeOggCodecWorker : ISys4NativeOggDecodeCodec, ISys
     public void ReportCorruptPage() => diagnostic("corrupt");
     public void ReportClipping() => diagnostic("clip");
     internal void TerminateOwnedWorkerForTest() { lock (gate) { RequireAlive(); Abort(); } }
+    // The managed input reservation ReserveInput4096 returns (no transport call), for a caller that filled another reservation first (prepared-stream adoption, 535).
+    internal byte[] InputScratch => scratch;
+    // Retires an owned worker whose codec state is intentionally abandoned (a prepared stream never adopted, 535): terminate the owned process, then release.
+    internal void Discard() { lock (gate) { if (retired) return; if (!failed) Abort(); } Dispose(); }
 
     public void Dispose()
     {

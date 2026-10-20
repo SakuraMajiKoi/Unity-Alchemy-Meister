@@ -250,6 +250,7 @@ internal sealed class Sys4NativeSurfaceGeometryRegistry
         sources[id]=null;sourceRetirement[id]=null;return true;
     }
     internal Sys4NativeSurfaceGeometryRegistry(Sys4NativeGraphicsWaitState manager)=>this.manager=manager;
+    internal bool IsOwnedBy(Sys4NativeGraphicsWaitState owner)=>ReferenceEquals(manager,owner);
     internal Sys4NativeSurfaceGeometry CaptureForSetup(int id,int width,int height,Sys4NativeSourceRectangle bounds)
     {
         if((uint)id>=SourceCount||!SourceSetupAllowed)throw new InvalidOperationException("Source geometry capture requires valid inactive manager setup.");

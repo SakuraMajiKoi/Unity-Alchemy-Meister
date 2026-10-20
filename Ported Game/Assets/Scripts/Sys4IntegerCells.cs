@@ -8,7 +8,7 @@ namespace Kamidori.Scripting
 {
 // Authoritative cells, not a cache of a second integer store. Capacity and
 // fast-range cap affect allocation only; every uint address remains valid.
-internal sealed class Sys4IntegerCells : IEnumerable<KeyValuePair<uint, int>>
+internal sealed partial class Sys4IntegerCells : IEnumerable<KeyValuePair<uint, int>>
 {
     private const uint FastRange = 1u << 24;
     private int[] _values = Array.Empty<int>();

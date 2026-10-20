@@ -8,7 +8,7 @@ namespace Kamidori.Scripting
 {
 // One authoritative pointer store. Small indices avoid hashing; unrestricted
 // uint indices retain sparse fallback. Capacity is an allocation choice only.
-internal sealed class Sys4IntegerPointers
+internal sealed partial class Sys4IntegerPointers
 {
     private const uint FastRange=4096;
     [StructLayout(LayoutKind.Sequential)]

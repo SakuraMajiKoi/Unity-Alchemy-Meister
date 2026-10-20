@@ -27,6 +27,25 @@ public sealed class WorkspaceSaveInfo
     }
 }
 
+// Validated read-only input to development bootstrap. Decoding does not create,
+// mutate or replace a GameSession, and is not canonical-owner restoration.
+internal sealed class WorkspaceCheckpoint
+{
+    internal readonly string Path,ActiveScript,MessageText;
+    internal readonly int Version,StopOffset,PendingCount,AcknowledgementCount;
+    internal readonly uint StopOpcode;
+    internal readonly IReadOnlyList<Sys4InputSnapshot> Inputs;
+    internal readonly IReadOnlyList<WorkspaceHostEvent> HostEvents;
+    internal readonly WorkspaceStartupConfiguration? Configuration;
+    internal readonly WorkspaceMovieJournal? Movies;
+    internal readonly WorkspaceHostClockJournal? Clock;
+    internal WorkspaceCheckpoint(string path,int version,string activeScript,uint opcode,int offset,int pending,int acknowledged,
+        string text,IReadOnlyList<Sys4InputSnapshot> inputs,IReadOnlyList<WorkspaceHostEvent> events,
+        WorkspaceStartupConfiguration? configuration,WorkspaceMovieJournal? movies,WorkspaceHostClockJournal? clock)
+    {Path=path;Version=version;ActiveScript=activeScript;StopOpcode=opcode;StopOffset=offset;PendingCount=pending;AcknowledgementCount=acknowledged;
+        MessageText=text;Inputs=inputs;HostEvents=events;Configuration=configuration;Movies=movies;Clock=clock;}
+}
+
 public static class WorkspaceSaveService
 {
     private static readonly byte[] FileMagic = Encoding.ASCII.GetBytes("KAMIPORTSAVE");
@@ -81,6 +100,12 @@ public static class WorkspaceSaveService
 
     public static WorkspaceSaveInfo Load(GameSession session, IReadOnlyVfs vfs, string path)
     {
+        var checkpoint=ReadCheckpoint(vfs,path);
+        return RestoreValidatedCheckpoint(session,vfs,checkpoint);
+    }
+
+    internal static WorkspaceCheckpoint ReadCheckpoint(IReadOnlyVfs vfs,string path)
+    {
         path = RequireWorkspaceSavePath(path);
         var bytes = File.ReadAllBytes(path);
         using var stream = new MemoryStream(bytes, false);
@@ -107,10 +132,11 @@ public static class WorkspaceSaveService
         WorkspaceStartupConfiguration? startupConfiguration=null;
         WorkspaceMovieJournal? movieJournal=null;
         WorkspaceHostClockJournal? hostClock=null;
+        int version;
         using (var payloadStream = new MemoryStream(payload, false))
         using (var payloadReader = new BinaryReader(payloadStream, Encoding.UTF8, false))
         {
-            var version = payloadReader.ReadInt32();
+            version = payloadReader.ReadInt32();
             if (version is not (1 or 2 or 3 or FormatVersion or NativeFormatVersion))
                 throw new InvalidDataException("Workspace save version is unsupported.");
             var startupHash = payloadReader.ReadBytes(32);
@@ -137,7 +163,16 @@ public static class WorkspaceSaveService
                 throw new InvalidDataException("Workspace save has trailing payload data.");
         }
 
-        if (!session.TryRestoreRecordedInputs(inputs, hostEvents,startupConfiguration,movieJournal,hostClock,out var replayError) || session.Prologue == null)
+        return new WorkspaceCheckpoint(path,version,activeScript,stopOpcode,stopOffset,pendingCount,acknowledgementCount,
+            messageText,inputs,hostEvents,startupConfiguration,movieJournal,hostClock);
+    }
+
+    private static WorkspaceSaveInfo RestoreValidatedCheckpoint(GameSession session,IReadOnlyVfs vfs,WorkspaceCheckpoint checkpoint)
+    {
+        var inputs=checkpoint.Inputs;var hostEvents=checkpoint.HostEvents;var hostClock=checkpoint.Clock;
+        var activeScript=checkpoint.ActiveScript;var stopOpcode=checkpoint.StopOpcode;var stopOffset=checkpoint.StopOffset;
+        var pendingCount=checkpoint.PendingCount;var acknowledgementCount=checkpoint.AcknowledgementCount;var messageText=checkpoint.MessageText;
+        if (!session.TryRestoreRecordedInputs(inputs, hostEvents,checkpoint.Configuration,checkpoint.Movies,hostClock,out var replayError) || session.Prologue == null)
             throw new InvalidDataException($"Workspace save replay failed: {replayError}");
         var vm = session.Prologue.Vm;
         var trace = session.Prologue.VmTrace;
@@ -159,7 +194,7 @@ public static class WorkspaceSaveService
         }
         try{if(hostClock!=null)session.ResumeNativePresentation();}
         catch{session.ReturnToTitle();throw;}
-        return new WorkspaceSaveInfo(path, inputs.Count, pendingCount, messageText);
+        return new WorkspaceSaveInfo(checkpoint.Path, inputs.Count, pendingCount, messageText);
     }
 
     private static byte[] BuildPayload(GameSession session, IReadOnlyVfs vfs)

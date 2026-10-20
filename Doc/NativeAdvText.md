@@ -298,7 +298,7 @@ This generalizes the existing self-edge proof.
   - catalog-present configured faces for `0x1A5` (one);
   - plain kind-0 colour/`0x78` rebuilds.
 - **Result:** 3192 nodes after 41,492 byte-identical merges. Setup cost is about 12 s, recorded as non-deterministic setup time.
-- **Exclusions:** SELFONT.BIN@0x2E68 (the config font chooser) selects an enumerated local face string. It cannot be cold-prepared and fails closed if reached.
+- **Exclusions:** SELFONT.BIN@0x2E68 (the config font chooser) selects an enumerated local face string. It cannot be cold-prepared. In the FIELD development player, 664 prepares it at selection time ([CanonicalFontSelection664](CanonicalFontSelection664.md)); elsewhere it fails closed if reached.
 - **Gating:** DRAWCHP gates its font block on `306C != 8` and then writes `306C = 8` (@0xE4/0x154). The run takes that path, so the stop-state 306C is 8.
 
 **Font return to ADV.** After DRAWCHP's face selection at size 16, the scaled record's lfWidth (layout byte 64) and two GDI metric words differ from the pre-FIELD ADV node. That difference is real native state, not a deduplication artefact. A later size change keeps it; a `0x1A5` face selection at size 22 rewrites it.
@@ -386,3 +386,14 @@ The union over-approximates. Unresolved sources stay recorded and fail closed at
 - Scenario image memory is never released.
 - FIELD presentation is not compared to native, and there is no GameSession/Unity production integration.
 - First battle not reached.
+
+## Progress658 (Claude): current window, window origin and vertical overflow
+
+Static evidence only (read-only capstone disassembly of `age.exe` SHA-256 `977923a7…`, no execution): `Tools/Artifacts/CombatC3Animated/ClaudeAdvOverflow658Static/` (`disasm*.txt`, script `disasm_report.py`). Dispatch table base VM `+0x9F700` (registration at 004149E4; cross-checked `0x8B`→41D390 at slot `+0x9F92C`).
+
+- **`0x80(v)` = handler 0041CE30:** context progress 3, operand 1 via 4198D0, stored at VM `+0x14E04` = text `+0x4CC`, the current ADV layout used when a text opcode passes slot 0. Layout reinitialization (458E6D) writes 1. The port previously stored the value as `NativeInterfaceMode` only and kept `CurrentSlot` constant 1; `NativeInterfaceMode` now reads/writes `Sys4NativeAdvLayouts.CurrentSlot` once the canonical owner is attached. FELLOW authors `0x80 7` at entry (byte 0x144) and `0x80 1` in its exit block (0x10E4C); CONFIG authors `0x80 7`.
+- **`0x198(slot,x,y)` = handler 0041D560:** context progress 7, operands read 3,2,1, then text 44F6B0: `layout[slot or current]` (null-checked) `+0xC=x`, `+0x10=y`, the window origin. It is not an input pointer surface; the legacy `InputState` record is kept only as proof metadata. FELLOW `0x198(7,323,480)` places window 7 (SYSTEM4 `0x70 7`: 420×105, `0x79` pen 10,11) on the Party description bar.
+- **Vertical overflow (4647D0 bit2 without bit1), 45B9DC→45C013:** `StringCchPrintfA(text+8, 0x400, 57D254 "警告：文字がウインドウ内に収まりません\r\n[%s]\r\n", fullText)` then `[text+4]->4766D0`: optional hook `[+0x410]` when `[+0x420]` (constructed 0), else 431C00 `WriteFile` on the logger handle (constructed `INVALID_HANDLE_VALUE`). No dialog was found. The unit loop then breaks: this and later units are not drawn; the normal tail (3147C reselect, 459640/454E90 with text from the current line start to the string end, ruby, 35598=0, return 1) runs. Port: preflight records the break point (packet/bracket checks now apply only to drawn units) and draws up to it; the engine log write is not reproduced (`VerticalOverflowBreaks` host counter only).
+- **Not modelled / unknown:** context progress writes of `0x80`/`0x198`; hook installers outside the logger's own methods; the 1024-byte `text+8` scratch message contents.
+
+Verification: Unity FieldDevelopment 658F authored Party action diagnostic `PARTY_READY` (skill restore, second Status and FIELD return); the skill/item/clothing descriptions render in the description bar and the earlier stray text in window 1 is gone (frames inspected once: `party-skill-restored` `43be7e47…`, `field-return` `faaea8f5…`, `party-clothing-refusal-message` `f0a91fa8…`). The 506 synthetic preflight fixtures could not run: the legacy 523 route fails earlier at its FIELD drag driver with `advOverflowBreaks=0` (failure `7a43a56399d20dcceab3c209`, unrelated drift). No native pixel parity claim.

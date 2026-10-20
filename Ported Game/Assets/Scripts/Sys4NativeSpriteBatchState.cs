@@ -28,6 +28,10 @@ internal sealed class Sys4NativeSpriteBatchState
     private void RequireUsable(){if(faulted)throw new InvalidOperationException("Native sprite batch requires retirement after failed preparation/submission.");}
     private void TransformPending()
     {
+        var timed=System.Diagnostics.Stopwatch.GetTimestamp();try{TransformPendingCore();}finally{Sys4RecordDrawTiming.Add(6,timed);}
+    }
+    private void TransformPendingCore()
+    {
         if(!identity&&queued>transformed)
         {
             try{Sys4NativeSpriteTransformMath.TransformCoordinatesRange(matrix,vertices,transformed*24,(queued-transformed)*4,threshold);}

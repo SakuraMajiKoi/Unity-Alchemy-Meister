@@ -11,7 +11,10 @@ public enum VfsSourceKind
     Mod,
     Remaster,
     OriginalLoose,
-    OriginalArchive
+    OriginalArchive,
+    Patch,          // external Ported Game/Patch/<name> folder
+    AppendLoose,    // loose file in an external Ported Game/Append/<name> folder
+    AppendArchive   // entry of a mounted append index (S4AC .AAI)
 }
 
 public sealed class VfsEntry
@@ -63,12 +66,23 @@ public interface IReadOnlyVfs
     byte[] ReadAllBytes(string logicalId);
 }
 
-public sealed class LegacyGameVfs : IReadOnlyVfs
+// Catalogue-only queries never resolve overrides or open an asset. Canonical
+// source admission uses this to identify logical aliases before asset lookup.
+public interface IReadOnlyVfsResourceCatalog
+{
+    string GetNumericLogicalId(int sourceId);
+    bool HasActiveAppendLayers { get; }
+}
+
+public sealed class LegacyGameVfs : IReadOnlyVfs, IReadOnlyVfsResourceCatalog
 {
     private readonly System.Collections.Concurrent.ConcurrentDictionary<(string Root,string Relative),string> _safePaths=new();
     private readonly string _gameDataRoot;
-    private readonly string _modsRoot;
+    private readonly IReadOnlyList<VfsLayer> _layers;
     private readonly string _remasterRoot;
+    private readonly bool _builtInPatch;
+    private readonly bool _gateAppendNames;
+    private readonly Dictionary<int, Sys4AppendMount> _mounts = new();
     private readonly IReadOnlyDictionary<string, Sys4Entry> _archiveEntries;
     private readonly IReadOnlyList<Sys4Entry> _archiveEntriesByOrdinal;
     private readonly IReadOnlyList<string> _archives;
@@ -78,12 +92,51 @@ public sealed class LegacyGameVfs : IReadOnlyVfs
     public int ArchiveCount => _archives.Count;
     public int ArchiveEntryCount => _archiveEntryCount;
     public int UniqueArchiveEntryCount => _archiveEntries.Count;
+    public bool HasActiveAppendLayers => _mounts.Count!=0 || System.Linq.Enumerable.Any(_layers,l=>l.Kind==VfsLayerKind.Append);
+    public string GetNumericLogicalId(int sourceId)
+    {
+        if(sourceId<0||sourceId>=_archiveEntriesByOrdinal.Count)throw new FileNotFoundException("Numeric resource is outside the base catalogue.");
+        return Normalize(_archiveEntriesByOrdinal[sourceId].Name);
+    }
 
+    // Enabled layers: Append, Patch and Mod entries in priority order inside each kind (first wins).
+    public IReadOnlyList<VfsLayer> Layers => _layers;
+    public string LayerSummary
+    {
+        get
+        {
+            string Kind(VfsLayerKind kind) => string.Join(",", System.Linq.Enumerable.Select(System.Linq.Enumerable.Where(_layers, l => l.Kind == kind), l => l.Id));
+            return $"append=[{Kind(VfsLayerKind.Append)}] patch=[{Kind(VfsLayerKind.Patch)}] mods=[{Kind(VfsLayerKind.Mod)}]";
+        }
+    }
+
+    // Flat single mods root (logical files directly inside it): the historical layout used by probes and tests. Equivalent to
+    // one mod layer plus the built-in patch, with no append mounts and no append-name gating (loose $n$ files still resolve).
     public LegacyGameVfs(string gameDataRoot, string modsRoot, string remasterRoot)
+        : this(gameDataRoot, new[] { new VfsLayer("", VfsLayerKind.Mod, false, modsRoot), new VfsLayer(PortLayerConfiguration.BuiltInPatchName, VfsLayerKind.Patch, true, gameDataRoot) },
+            remasterRoot, gateAppendNames: false) { }
+
+    // Configured layout (PortLayerConfiguration.ActiveLayers). Lookup order for a logical name:
+    //   Mods (list order) -> Remaster -> Patch (list order) -> Append (list order: external loose files, then its mounts) ->
+    //   base-install loose files -> SYS4INI archives.
+    // With gateAppendNames, a `$n$` name resolves only while an enabled append mounts namespace n, so disabling an append also
+    // hides every patch or mod file for it.
+    public LegacyGameVfs(string gameDataRoot, IReadOnlyList<VfsLayer> layers, string remasterRoot, bool gateAppendNames = true)
     {
         _gameDataRoot = Path.GetFullPath(gameDataRoot);
-        _modsRoot = Path.GetFullPath(modsRoot);
+        _layers = layers;
         _remasterRoot = Path.GetFullPath(remasterRoot);
+        _gateAppendNames = gateAppendNames;
+        foreach (var layer in layers)
+        {
+            if (layer.Kind == VfsLayerKind.Patch && layer.BuiltIn) _builtInPatch = true;
+            foreach (var mount in layer.Mounts)
+            {
+                if (_mounts.ContainsKey(mount.Namespace))
+                    throw new InvalidDataException($"Append namespace {mount.Namespace} is mounted twice ({mount.IndexPath}).");
+                _mounts[mount.Namespace] = mount;
+            }
+        }
 
         var indexPath = Path.Combine(_gameDataRoot, "SYS4INI.BIN");
         if (!File.Exists(indexPath))
@@ -108,12 +161,12 @@ public sealed class LegacyGameVfs : IReadOnlyVfs
     public bool TryResolve(string logicalId, out VfsEntry entry)
     {
         var normalized = Normalize(logicalId);
-        if (TryResolveLoose(normalized, out entry))
+        if (TryResolveOverrides(normalized, out entry))
             return true;
 
         if (_archiveEntries.TryGetValue(normalized, out var archived))
         {
-            entry = ResolveArchiveEntry(normalized, archived);
+            entry = ResolveArchiveEntry(normalized, archived, _gameDataRoot, _archives, VfsSourceKind.OriginalArchive);
             return true;
         }
 
@@ -135,39 +188,93 @@ public sealed class LegacyGameVfs : IReadOnlyVfs
             throw new FileNotFoundException($"VFS numeric source ID outside archive table: 0x{sourceId:X}");
         var archived = _archiveEntriesByOrdinal[sourceId];
         var normalized = Normalize(archived.Name);
-        return TryResolveLoose(normalized, out var loose)
+        return TryResolveOverrides(normalized, out var loose)
             ? loose
-            : ResolveArchiveEntry(normalized, archived);
+            : ResolveArchiveEntry(normalized, archived, _gameDataRoot, _archives, VfsSourceKind.OriginalArchive);
+    }
+
+    // Native namespaced ID (resolver 0044EAB0): top byte = mount namespace, low 24 bits = local entry index; namespace 0 is the
+    // base table. Name overrides above the mount still win, as for ResolveNumeric; otherwise the exact local entry is used.
+    public VfsEntry ResolveNamespaced(uint id)
+    {
+        var ns = (int)(id >> 24); var local = (int)(id & 0x00FFFFFFu);
+        if (ns == 0) return ResolveNumeric(local);
+        if (!_mounts.TryGetValue(ns, out var mount))
+            throw new FileNotFoundException($"VFS namespaced ID 0x{id:X8}: append namespace {ns} is not mounted.");
+        var mounted = mount.EntryAt(local);
+        var normalized = Normalize(mounted.Name);
+        if (TryResolveOverrides(normalized, out var entry) && entry.SourceKind != VfsSourceKind.AppendArchive)
+            return entry;
+        return ResolveArchiveEntry(normalized, mounted, mount.Directory, mount.Archives, VfsSourceKind.AppendArchive);
     }
 
     public byte[] ReadAllBytes(string logicalId) => Resolve(logicalId).ReadAllBytes();
 
-    private bool TryResolveLoose(string normalized, out VfsEntry entry)
+    // `$n$NAME` names belong to append namespace n (APPENDnn.AAI entry names carry the prefix); 0 for every other name.
+    public static int AppendNamespaceOf(string name)
     {
-        if (TryLoose(_modsRoot, normalized, VfsSourceKind.Mod, out entry) ||
-            TryLoose(_remasterRoot, normalized, VfsSourceKind.Remaster, out entry))
-            return true;
-        foreach (var relativePath in OriginalLooseCandidates(normalized))
-            if (TryLoose(_gameDataRoot, relativePath, VfsSourceKind.OriginalLoose, out entry, normalized))
+        if (name.Length < 4 || name[0] != '$') return 0;
+        var close = name.IndexOf('$', 1);
+        if (close < 2 || close > 4) return 0;
+        var value = 0;
+        for (var i = 1; i < close; i++) { if (name[i] < '0' || name[i] > '9') return 0; value = value * 10 + name[i] - '0'; }
+        return value is >= 1 and <= 255 ? value : 0;
+    }
+
+    // Every layer except the SYS4INI archive table.
+    private bool TryResolveOverrides(string normalized, out VfsEntry entry)
+    {
+        entry = null!;
+        var ns = AppendNamespaceOf(normalized);
+        if (_gateAppendNames && ns > 0 && !_mounts.ContainsKey(ns))
+            return false;
+        foreach (var layer in _layers)
+            if (layer.Kind == VfsLayerKind.Mod && TryLoose(layer.Root, normalized, VfsSourceKind.Mod, out entry))
                 return true;
+        if (TryLoose(_remasterRoot, normalized, VfsSourceKind.Remaster, out entry))
+            return true;
+        foreach (var layer in _layers)
+            if (layer.Kind == VfsLayerKind.Patch)
+                foreach (var relativePath in PatchCandidates(normalized))
+                    if (TryLoose(layer.Root, relativePath, layer.BuiltIn ? VfsSourceKind.OriginalLoose : VfsSourceKind.Patch, out entry, normalized))
+                        return true;
+        foreach (var layer in _layers)
+        {
+            if (layer.Kind != VfsLayerKind.Append) continue;
+            if (!layer.BuiltIn && TryLoose(layer.Root, normalized, VfsSourceKind.AppendLoose, out entry))
+                return true;
+            foreach (var mount in layer.Mounts)
+                if (mount.TryGet(normalized, out var mounted))
+                {
+                    entry = ResolveArchiveEntry(normalized, mounted, mount.Directory, mount.Archives, VfsSourceKind.AppendArchive);
+                    return true;
+                }
+        }
+        // Built-in patch disabled: base-install loose files only. The built-in patch is patch/, *.aroduc, $n$ files and root
+        // files that replace a base archive entry (PortLayerConfiguration.BuiltInPatchFiles); files such as SYS4RK.BIN remain.
+        if (!_builtInPatch && !_archiveEntries.ContainsKey(normalized) && ns == 0 && normalized.IndexOf('/') < 0 &&
+            !normalized.EndsWith(".aroduc", StringComparison.OrdinalIgnoreCase) &&
+            TryLoose(_gameDataRoot, normalized, VfsSourceKind.OriginalLoose, out entry, normalized))
+            return true;
         entry = null!;
         return false;
     }
 
-    private VfsEntry ResolveArchiveEntry(string normalized, Sys4Entry archived)
+    private VfsEntry ResolveArchiveEntry(string normalized, Sys4Entry archived, string directory, IReadOnlyList<string> archives, VfsSourceKind kind)
     {
-        var archivePath = CachedSafePath(_gameDataRoot, _archives[archived.ArchiveIndex]);
+        var archivePath = CachedSafePath(directory, archives[archived.ArchiveIndex]);
         var file=FreshFileStamp(archivePath);
         if (!file.Exists)
             throw new FileNotFoundException($"Archive for {normalized} is missing.", archivePath);
         var archiveLength = file.Length;
         if (archived.Offset < 0 || archived.Length < 0 || archived.Offset + archived.Length > archiveLength)
             throw new InvalidDataException($"Archive range outside file for {normalized}.");
-        return new VfsEntry(normalized, VfsSourceKind.OriginalArchive, archivePath, archived.Offset, archived.Length,
+        return new VfsEntry(normalized, kind, archivePath, archived.Offset, archived.Length,
             (archiveLength,file.LastWriteTicks));
     }
 
-    private static IEnumerable<string> OriginalLooseCandidates(string normalized)
+    // Patch folders (built-in and external) use the installed patch layout.
+    private static IEnumerable<string> PatchCandidates(string normalized)
     {
         yield return $"patch/{normalized}.aroduc";
         yield return $"patch/{normalized}";
@@ -226,7 +333,7 @@ public sealed class LegacyGameVfs : IReadOnlyVfs
     private string CachedSafePath(string root,string relativePath)
         => _safePaths.GetOrAdd((root,relativePath),key=>SafePath(key.Root,key.Relative));
 
-    private static string Normalize(string logicalId)
+    internal static string Normalize(string logicalId)
     {
         if (string.IsNullOrWhiteSpace(logicalId))
             throw new ArgumentException("VFS logical ID cannot be empty.", nameof(logicalId));

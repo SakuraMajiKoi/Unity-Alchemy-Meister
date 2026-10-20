@@ -188,9 +188,11 @@ public sealed class Sys4InputState
 
     public void ApplyConfiguredCursor()
     {
-        // Native opcode 0x87 calls SetCursor(engine+0x408), then mirrors that
-        // handle at +0x40C. Unity owns OS cursor presentation; retain exact VM
-        // request identity for its presenter without invoking global desktop APIs.
+        // Native opcode 0x87 calls helper 0048D110 on cursor owner R=VM+0xA4748:
+        // SetCursor(R+0x408), reload R+0x408, mirror it to R+0x40C (VM+0xA4B50/
+        // A4B54; codex-response-3031e227 corrects the earlier "engine+0x408").
+        // Unity owns OS cursor presentation; retain exact VM request identity for
+        // its presenter without invoking global desktop APIs.
         ConfiguredCursorApplyCount++;
     }
 

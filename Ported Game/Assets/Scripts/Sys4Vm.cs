@@ -309,6 +309,16 @@ public sealed partial class Sys4Vm
     internal void AttachRecordedNativePresentation(ISys4RecordedHostClock clock,ISys4NativeFlaggedInputHost input,
         ISys4NativeBgmFadeBackend bgm,Func<bool> voiceEnded,ISys4NativeGraphicsOwnerHost graphics,
         Sys4NativeSurfaceTransitionQueue queue,Action<int> prepareTarget,Sys4NativeRangeRenderPass range)
+        =>AttachNativePresentation(clock,input,bgm,voiceEnded,graphics,queue,prepareTarget,range,false);
+    // Development resume only. Same ownership/idle guards; timer provenance and
+    // saving refusal remain distinct from authentic recorded-startup activation.
+    internal void AttachCompatibilityNativePresentation(ISys4RecordedHostClock clock,ISys4NativeFlaggedInputHost input,
+        ISys4NativeBgmFadeBackend bgm,Func<bool> voiceEnded,ISys4NativeGraphicsOwnerHost graphics,
+        Sys4NativeSurfaceTransitionQueue queue,Action<int> prepareTarget,Sys4NativeRangeRenderPass range)
+        =>AttachNativePresentation(clock,input,bgm,voiceEnded,graphics,queue,prepareTarget,range,true);
+    private void AttachNativePresentation(ISys4RecordedHostClock clock,ISys4NativeFlaggedInputHost input,
+        ISys4NativeBgmFadeBackend bgm,Func<bool> voiceEnded,ISys4NativeGraphicsOwnerHost graphics,
+        Sys4NativeSurfaceTransitionQueue queue,Action<int> prepareTarget,Sys4NativeRangeRenderPass range,bool compatibilityCallbackPhase)
     {
         if(input==null)throw new ArgumentNullException(nameof(input));
         if(bgm==null)throw new ArgumentNullException(nameof(bgm));
@@ -319,7 +329,8 @@ public sealed partial class Sys4Vm
         if(range==null)throw new ArgumentNullException(nameof(range));
         ValidateNativePresentationOwners(graphics,queue,range);
         TimerState.ValidateNativeClockOrigin(clock);
-        TimerState.AttachNativeClock(clock);
+        if(compatibilityCallbackPhase)TimerState.AttachCompatibilityClockFromLegacyCallbackPhase(clock);
+        else TimerState.AttachNativeClock(clock);
         AttachNativeInputHost(input);
         AttachNativeGraphicsWaitHost(graphics);
         AttachNativeSurfaceTransitionQueue(queue,prepareTarget);
@@ -535,6 +546,16 @@ public sealed partial class Sys4Vm
     private IReadOnlyDictionary<int, Sys4Instruction>? _instructionsByOffset;
     private int _instructionPointer;
     private bool _movieInstructionContinuation;
+    private bool _nativeInstructionBudgetContinuation;
+    private bool _canonicalInstructionBudgetMode,_lastStopWasInstructionBudget;
+    internal void EnableCanonicalInstructionContinuations()
+    {
+        if(_lastStopWasInstructionBudget)throw new InvalidOperationException("Canonical adoption requires a complete host-pass boundary.");
+        _canonicalInstructionBudgetMode=true;
+    }
+    // 539: the Sleep(0) the timed-branch manager (004085D0) requests after a record dispatch ends the native host pass (00411A40 runs the movie scan and that
+    // manager in one pass; Doc/CombatMovieTimedCallbacks.md), so the next pass services the movie bank: it is not a research-budget instruction continuation.
+    private bool _timedBranchHostPassYield;
     private int _cumulativeExecuted;
     private bool _completed;
     private int? _activeScriptId;
@@ -620,6 +641,28 @@ public sealed partial class Sys4Vm
 
     public event Action<Sys4VmInstructionEvent>? BeforeInstruction;
     public event Action<Sys4VmInstructionEvent>? AfterInstruction;
+    // Host observation of every instruction the managed path executes (owner script, instruction). Unlike BeforeInstruction it does not disable the native integer
+    // kernel: kernel runs execute only pure integer instructions (no host, wait, input or entry-control effect) and are not reported here.
+    internal event Action<Sys4Script,Sys4Instruction>? ManagedInstruction;
+    // The opcodes the native integer kernel may execute (ManagedInstruction does not report them while the kernel is enabled).
+    internal static bool IsNativeIntegerKernelOpcode(uint opcode)=>opcode is >=0x50 and <=0x5F or 0x61 or 0x62 or 0x12C or 0x8C or 0xA0 or 0x8F or 0x5;
+    // Scripts whose every instruction a host must observe on ManagedInstruction (e.g. a script entry that is itself an integer opcode): the kernel never runs inside them.
+    private readonly HashSet<Sys4Script> _managedObservedScripts=new();
+    internal void ObserveScriptOnManagedPath(Sys4Script script)=>_managedObservedScripts.Add(script);
+    // 665 development-only authored branch redirect (Doc/DebugFieldMap665.md): the next time `script` reaches byte `from`, execution continues at
+    // authored byte `to` instead, once. Both offsets must be existing instructions and `from` must stay on the managed path (never a native
+    // integer kernel opcode), so the redirect cannot be stepped over. Default sessions never arm it.
+    private (Sys4Script Script,int From,int To)? _developmentRedirect;
+    internal int DevelopmentRedirectsTaken{get;private set;}
+    internal bool DevelopmentRedirectArmed=>_developmentRedirect!=null;
+    internal void ArmDevelopmentBranchRedirect(Sys4Script script,int from,int to)
+    {
+        if(script==null)throw new ArgumentNullException(nameof(script));
+        if(_developmentRedirect!=null)throw new InvalidOperationException("A development branch redirect is already armed.");
+        if(!script.TryGetInstruction(from,out var source)||!script.TryGetInstruction(to,out _))throw new InvalidOperationException("Development branch redirect offsets must be authored instructions.");
+        if(IsNativeIntegerKernelOpcode(source.Opcode))throw new InvalidOperationException("Development branch redirect source must stay on the managed path.");
+        _developmentRedirect=(script,from,to);
+    }
     internal bool UseNativeIntegerKernel { get; set; } = true;
     private int[]? _nativeIntegerInsertionWords;
     private Sys4NativeIntegerKernel.Pins? _nativeIntegerPins;
@@ -786,9 +829,18 @@ public sealed partial class Sys4Vm
     public int NativeField59390WriteCount { get; private set; }
     public int ReadTextSkipQueryCount { get; private set; }
     public int NativeFlag1000ClearCount { get; private set; }
-    public int NativeInterfaceMode { get; private set; }
+    // Native 0x80 handler 0041CE30 stores its operand at VM+0x14E04, the text
+    // engine's current ADV layout (text+0x4CC). Once the canonical ADV owner is
+    // attached that owner holds the single field; before, only this value exists.
+    public int NativeInterfaceMode
+    {
+        get => nativeAdvLayouts?.CurrentSlot ?? nativeInterfaceModeDetached;
+        private set { if (nativeAdvLayouts != null) nativeAdvLayouts.CurrentSlot = value; else nativeInterfaceModeDetached = value; }
+    }
+    private int nativeInterfaceModeDetached;
     public int NativeInterfaceModeWriteCount { get; private set; }
     public int CurrentCallDepth => _returnStack.Count;
+    internal bool IsExecutingScript(Sys4Script script)=>ReferenceEquals(_activeScript,script);
     public bool InteractiveMessageWaits { get; set; }
 
     public bool TryGetLocalInteger(uint index, out int value) => _localIntegers.TryGetValue(index, out value);
@@ -884,6 +936,8 @@ public sealed partial class Sys4Vm
         if(_nativeInputCallbacks!=null)
         {_nativeInputSlot=0;DisposeNativeContextRecord(0);}
         _movieInstructionContinuation=false;
+        _nativeInstructionBudgetContinuation=false;
+        _lastStopWasInstructionBudget=false;
         _activeScript = script;
         _instructionsByOffset = IndexInstructions(script);
         _instructionPointer = script.Instructions.Count == 0 ? Sys4Header.Size : script.Instructions[0].ByteOffset;
@@ -930,6 +984,7 @@ public sealed partial class Sys4Vm
 
     public Sys4VmTrace StepFrame(int stepLimit = 100000)
     {
+        using var captureExecution=EnterIntegerCaptureExecution();
         if(ProfileFrameCosts){_profileBegin=System.Diagnostics.Stopwatch.GetTimestamp();_profileLoop=0;}
         if (_activeScript == null || _instructionsByOffset == null)
             throw new InvalidOperationException("VM must be started before StepFrame.");
@@ -943,6 +998,10 @@ public sealed partial class Sys4Vm
         if(nativeModalMovies?.Active==true&&PollNativeModalMovies(0) is {} modalCancelWait)return modalCancelWait;
         var nativeTimingEnabled=TimerState.NativeClockEnabled;
         var nativeSkipPolicy=_nativeCancelMesSkipOnClick!=null;
+        // An execution-budget chunk is still the same native host pass.
+        // Resume its instructions without re-polling managers/input/audio or aging time.
+        if(!_nativeInstructionBudgetContinuation)
+        {
         if(nativeTimingEnabled&&BeginRecordedTimingPass() is {} pendingShort)return pendingShort;
         if(_nativeVoiceEnded!=null)
             AudioState.PollNativeBgm(_nativeVoiceEnded,VoiceTextPlaybackState.NativeField72094,
@@ -993,6 +1052,8 @@ public sealed partial class Sys4Vm
             return Trace(_activeScript, frameExecuted, Sys4VmStopReason.Completed, 0,
                 _instructionPointer, "completed");
 
+        }
+
         while (frameExecuted < stepLimit)
         {
             if(ProfileFrameCosts&&_profileLoop==0)_profileLoop=System.Diagnostics.Stopwatch.GetTimestamp();
@@ -1006,6 +1067,8 @@ public sealed partial class Sys4Vm
             if (!_activeScript.TryGetInstruction(_instructionPointer, out var instruction))
                 return Trace(_activeScript, frameExecuted, Sys4VmStopReason.MissingInstruction, 0,
                     _instructionPointer, "missing");
+            if(_developmentRedirect is {} redirect&&ReferenceEquals(_activeScript,redirect.Script)&&_instructionPointer==redirect.From)
+            {_instructionPointer=redirect.To;_developmentRedirect=null;DevelopmentRedirectsTaken++;continue;}
 
             // These integer instructions change no host/wait/entry-control manager.
             // Observed/probed execution and every side-effecting service stay on the
@@ -1013,7 +1076,8 @@ public sealed partial class Sys4Vm
             if(!nativeSkipInstruction&&UseNativeIntegerKernel&&BeforeInstruction==null&&AfterInstruction==null&&
                 !GlobalIntegerWriteProbeIndex.HasValue&&!TimerState.HasYieldRequest&&
                 !TransitionState.IsBlocking&&!TextState.MessageAcknowledgementPending&&
-                (instruction.Opcode is >=0x50 and <=0x5F or 0x61 or 0x62 or 0x12C or 0x8C or 0xA0 or 0x8F or 0x5)&&
+                IsNativeIntegerKernelOpcode(instruction.Opcode)&&
+                (_managedObservedScripts.Count==0||!_managedObservedScripts.Contains(_activeScript))&&
                 _activeScript.IntegerProgram is { } integerProgram&&Sys4NativeIntegerKernel.Available)
             {
                 var executed=Sys4NativeIntegerKernel.Run(integerProgram,_globalIntegers,_localIntegers,
@@ -1039,6 +1103,7 @@ public sealed partial class Sys4Vm
                 }
             }
 
+            ManagedInstruction?.Invoke(_activeScript,instruction);
             BeforeInstruction?.Invoke(new Sys4VmInstructionEvent(instruction, _cumulativeExecuted, TbState,
                 CurrentDataRestoreCount, JumpCount, ConditionalBranchCount));
 
@@ -1386,8 +1451,12 @@ public sealed partial class Sys4Vm
                 instruction.ByteOffset,"native-short-sleep-pending");
         }
         if(!TimerState.NativeSleepPending)
-            return Trace(_activeScript!,executed,Sys4VmStopReason.StepLimit,instruction.Opcode,
+        {
+            var completed=Trace(_activeScript!,executed,Sys4VmStopReason.StepLimit,instruction.Opcode,
                 instruction.ByteOffset,"native-short-sleep-completed");
+            if(_timedBranchHostPassYield)_movieInstructionContinuation=false; // native host pass boundary (see field)
+            _timedBranchHostPassYield=false;return completed;
+        }
         _nativeSleepByteOffset=instruction.ByteOffset;
         TransitionState.SetNativeControlFlag(1);
         return Trace(_activeScript!,executed,Sys4VmStopReason.Waiting,instruction.Opcode,
@@ -1633,6 +1702,8 @@ public sealed partial class Sys4Vm
             return TryTextPresentationInstruction(instruction, out error);
         if (instruction.Opcode == 0x12E)
             return TryHitTestRectangles(instruction, out error);
+        if (instruction.Opcode == 0x1A0)
+            return TrySaveSlotListingInstruction(instruction, out error);
         if (instruction.Opcode == 0x12F)
             return TrySortIndicesByPairKey(instruction, out error);
         if (instruction.Opcode == 0xA1)
@@ -1651,6 +1722,10 @@ public sealed partial class Sys4Vm
             return TryRecoveredNativeInstruction(instruction, out error);
         if (instruction.Opcode == 0x192)
             return TryAssignString(script, instruction, out error);
+        if (instruction.Opcode == 0x193)
+            return TryConcatStrings(script, instruction, out error);
+        if (instruction.Opcode == 0x147)
+            return TryPolygonHitInstruction(instruction, out error);
         if (instruction.Opcode is 0x194 or 0x195)
             return TryCompareStrings(script, instruction, out error);
         if (instruction.Opcode is 0x19B or 0x19C)
@@ -1820,8 +1895,11 @@ public sealed partial class Sys4Vm
         return true;
     }
 
-    // Native 0x0041D560 evaluates (surface, width, height), then passes the
-    // tuple unchanged to 0x0044F6B0. CONFIG2 authors (7, 0x29A, 0x18F).
+    // Native 0x0041D560 evaluates operands 3,2,1, then passes the tuple
+    // unchanged to text 0x0044F6B0, which writes the ADV layout origin words
+    // +0xC/+0x10 of (slot or current) - a window position, not a pointer
+    // surface (658 static evidence). CONFIG2 authors (7, 0x29A, 0x18F); FELLOW
+    // (7, 323, 480). The InputState record is kept as legacy proof metadata.
     private bool TryConfigurePointerSurfaceInstruction(Sys4Instruction instruction, out string? error)
     {
         error = null;
@@ -1837,6 +1915,7 @@ public sealed partial class Sys4Vm
         var height = Read(instruction.Argument(2), out error);
         if (error != null) return false;
         InputState.ConfigurePointerSurface(id, width, height);
+        nativeAdvLayouts?.SetPosition(id, width, height);
         return true;
     }
 
@@ -3300,12 +3379,24 @@ public sealed partial class Sys4Vm
             return false;
         }
         EntryControlState.SetProgress(5);
-        var selector = Read(instruction.Argument(0), out error);
+        // Native 0x107 handler 41F530 reads operand 2 before operand 1 (codex-response-6a08892b); the other two keep their recorded order.
+        var valueFirst = instruction.Opcode == 0x107;
+        int selector = 0, value = 0;
+        if (valueFirst)
+        {
+            value = Read(instruction.Argument(1), out error);
+            if (error != null)
+                return false;
+        }
+        selector = Read(instruction.Argument(0), out error);
         if (error != null)
             return false;
-        var value = Read(instruction.Argument(1), out error);
-        if (error != null)
-            return false;
+        if (!valueFirst)
+        {
+            value = Read(instruction.Argument(1), out error);
+            if (error != null)
+                return false;
+        }
         var accepted = instruction.Opcode switch
         {
             0x107 => InputState.TrySetNativeBinding(selector, value),
@@ -3524,7 +3615,7 @@ public sealed partial class Sys4Vm
         }
         RenderState.MovieState.EnsureOwner(surface); // Allocation precedes destination/resource evaluation.
         if (!RenderState.TryGetTexture(surface, out _) &&
-            !(MovieRuntime is Kamidori.Runtime.Sys4PreparedBattleMovieRuntime prepared &&
+            !(MovieRuntime is ISys4NativeDirectMovieRuntime prepared && // raw prepared runtime or its recording journal (same canonical-destination rule)
                 prepared.OwnsCanonicalDestination(this,_nativeRangeRenderPass?.NativeRecordRegistry?.Surfaces,surface)))
         { error = "Movie destination surface is absent."; return false; }
         var resource = Read(instruction.Argument(0), out error);
@@ -4311,6 +4402,38 @@ public sealed partial class Sys4Vm
         return output.IsGlobal!=keys.IsGlobal||outputEnd<=keys.Index||keysEnd<=output.Index;
     }
 
+    // 663: read-only listing owner for 0x1A0; absent means the opcode stays unavailable (fails closed).
+    internal ISys4NativeSaveListing? NativeSaveListing { get; private set; }
+    internal void AttachNativeSaveListing(ISys4NativeSaveListing owner)
+    {
+        if (owner == null || NativeSaveListing != null)
+            throw new InvalidOperationException("Native save listing requires a fresh explicit owner.");
+        NativeSaveListing = owner;
+    }
+
+    // 0x1A0 handler 00428900: progress 0x13, root (0040B680), slot operand 2, read-only open. Missing file:
+    // status operand 1 = 1, the seven field outputs (3..9) are not written.
+    private bool TrySaveSlotListingInstruction(Sys4Instruction instruction, out string? error)
+    {
+        error = null;
+        if (instruction.ArgumentCount != 9)
+        {
+            error = $"save slot listing expects 9 arguments, got {instruction.ArgumentCount}";
+            return false;
+        }
+        if (NativeSaveListing == null)
+        {
+            error = "save slot listing has no read-only owner attached";
+            return false;
+        }
+        EntryControlState.SetProgress(0x13);
+        var slot = Read(instruction.Argument(1), out error);
+        if (error != null)
+            return false;
+        var status = NativeSaveListing.ReadSlotStatus(slot);
+        return TryWrite(instruction.Argument(0), status, ref error);
+    }
+
     private bool TryHitTestRectangles(Sys4Instruction instruction, out string? error)
     {
         error = null;
@@ -4425,7 +4548,9 @@ public sealed partial class Sys4Vm
         var stringArgument = instruction.Opcode == 0x1A5
             ? instruction.Argument(0)
             : instruction.Argument(1);
-        var value = ReadString(script, stringArgument, out error);
+        var value = instruction.Opcode == 0x1A5
+            ? ReadOperandText(script, stringArgument, out error)
+            : ReadString(script, stringArgument, out error);
         if (error != null)
             return false;
         if (instruction.Opcode == 0x1A5)
@@ -4716,6 +4841,37 @@ public sealed partial class Sys4Vm
         }
     }
 
+    // Generic native string operand reader 418FF0 (A2/A3/1A5) and the shared tag stages of the 425750
+    // object resolver (192): integer tags 0/3/6/9/12 become signed decimal expanded by 4181F0 into
+    // two-byte CP932 text (codex-response-eafc54ad/c5b6b631). Float tags 1/4/10 (407AB0 "%lf") and the
+    // native error tags 7/13/>14 stay fail-closed; 425750's 8003/8005/8009/800B vector forms are unrecovered.
+    private string ReadOperandText(Sys4Script script, Sys4Argument argument, out string? error)
+    {
+        error = null;
+        switch (argument.Type)
+        {
+            case 0: case 3: case 6: case 9: case 12:
+                var value = argument.Type switch
+                {
+                    0 => unchecked((int)argument.RawValue),
+                    3 => _globalIntegers.ValueOrZero(argument.RawValue),
+                    9 => _localIntegers.ValueOrZero(argument.RawValue),
+                    6 => ReadIntegerPointer(argument, _globalIntegerPointers, out error),
+                    _ => ReadIntegerPointer(argument, _localIntegerPointers, out error)
+                };
+                if (error != null) return "";
+                OperandIntegerTextCount++;
+                return Sys4NativeOperandText.IntegerText(value);
+            case 2: case 5: case 8: case 11: case 14:
+                return ReadString(script, argument, out error);
+            default:
+                error = $"unsupported native operand text type 0x{argument.Type:X}";
+                return "";
+        }
+    }
+
+    public int OperandIntegerTextCount { get; private set; }
+
     private string ReadStringPointer(Sys4Argument argument,
         IReadOnlyDictionary<uint, Sys4StringAddress> pointers, out string? error)
     {
@@ -4738,13 +4894,42 @@ public sealed partial class Sys4Vm
             return false;
         }
 
-        var value = ReadString(script, instruction.Argument(1), out error);
+        // Native 0042C950 writes progress 5 to VM+0x58014+0x78*frame before resolving operand 2 (C-019, codex-response-632baa08/0c3db451).
+        EntryControlState.SetProgress(5);
+        var value = ReadOperandText(script, instruction.Argument(1), out error);
         if (error != null || !TryResolveStringAddress(instruction.Argument(0), out var destination, out error))
             return false;
         WriteStringAddress(destination, value);
         StringAssignmentCount++;
         return true;
     }
+
+    // Native 0x193 (handler 0042CA00, Codex exhaustive export opcode-193.txt): progress 7 at VM+0x58014+0x78*frame, then the shared
+    // string-operand resolver 00425750 for operand 3 and THEN operand 2, 00425D90(&tmp, operand2, operand3), and the same operand-1
+    // writer 0042C600 that 0x192 uses. 00425D90 is not exported; operand2 + operand3 (byte concatenation) is inferred from its call
+    // shape and confirmed by the authentic FIELD 0x78EF site (name + " captured!"). Operand kinds outside the proven 425750 routes
+    // fail closed exactly as for 0x192. See Doc/NativeOpcodeEvidence.md "String concatenation (0x193)".
+    private bool TryConcatStrings(Sys4Script script, Sys4Instruction instruction, out string? error)
+    {
+        error = null;
+        if (instruction.ArgumentCount != 3)
+        {
+            error = $"concat expects 3 arguments, got {instruction.ArgumentCount}";
+            return false;
+        }
+        EntryControlState.SetProgress(7);
+        var right = ReadOperandText(script, instruction.Argument(2), out error);
+        if (error != null)
+            return false;
+        var left = ReadOperandText(script, instruction.Argument(1), out error);
+        if (error != null || !TryResolveStringAddress(instruction.Argument(0), out var destination, out error))
+            return false;
+        WriteStringAddress(destination, left + right);
+        StringConcatenationCount++;
+        return true;
+    }
+
+    public int StringConcatenationCount { get; private set; }
 
     private bool TryCompareStrings(Sys4Script script, Sys4Instruction instruction,
         out string? error)
@@ -4971,7 +5156,7 @@ public sealed partial class Sys4Vm
         var value = Read(instruction.Argument(1), out error);
         if (error != null)
             return false;
-        var key = ReadString(script, instruction.Argument(0), out error);
+        var key = ReadOperandText(script, instruction.Argument(0), out error);
         if (error != null)
             return false;
         _namedBranchOffsets[key] = value;
@@ -4991,7 +5176,7 @@ public sealed partial class Sys4Vm
         }
 
         EntryControlState.SetProgress(5);
-        var key = ReadString(script, instruction.Argument(0), out error);
+        var key = ReadOperandText(script, instruction.Argument(0), out error);
         if (error != null)
             return false;
         var targetWordOffset = _namedBranchOffsets.TryGetValue(key, out var mapped)
@@ -5012,11 +5197,15 @@ public sealed partial class Sys4Vm
         return true;
     }
 
+    // A 0xD5 timed-branch wait is in progress (native 004085D0 manager; between records it yields with Sleep(0)/Sleep(1), not a frame). Host pacing query (539).
+    internal bool TimedBranchWaitActive => _timedBranchScript != null;
+
     private void ResetTimedBranchScheduler()
     {
         _timedBranchScript = null;
         _timedBranchWaitByteOffset = -1;
         _timedBranchClockOrigin = 0;
+        _timedBranchHostPassYield = false;
     }
 
     private bool TryWaitTimedBranch(Sys4Instruction instruction, out int? nextInstructionPointer,
@@ -5065,18 +5254,21 @@ public sealed partial class Sys4Vm
         var delay = unchecked(record.Timestamp - (int)elapsed);
         if (delay >= 50)
         {
-            // Native polls this manager with Sleep(1) until the record enters its final
-            // 50 ms window. One Unity StepFrame is a rendered frame, not a 1 ms engine
-            // manager pass, so schedule the equivalent remaining interval atomically.
-            TimerState.RequestSleep((int)Math.Min(delay, int.MaxValue));
+            // Native manager returns after Sleep1; it does not schedule a C8 deadline for the whole delay.
+            if(TimerState.NativeClockEnabled){TimerState.SleepNativeTimedBranch(1,true);_timedBranchHostPassYield=true;}
+            else TimerState.RequestSleep((int)Math.Min(delay, int.MaxValue));
             nextInstructionPointer = instruction.ByteOffset;
             return true;
         }
         if (delay > 0)
         {
-            TimerState.RequestSleep((int)delay);
-            nextInstructionPointer = instruction.ByteOffset;
-            return true;
+            if(TimerState.NativeClockEnabled)TimerState.SleepNativeTimedBranch(delay,false);
+            else{
+                // Legacy synthetic-clock compatibility retains its existing scheduled reentry.
+                TimerState.RequestSleep(delay);
+                nextInstructionPointer = instruction.ByteOffset;
+                return true;
+            }
         }
 
         TransitionState.ClearNativeControlFlag(0x40u);
@@ -5084,7 +5276,9 @@ public sealed partial class Sys4Vm
                                   unchecked(TextState.TimedBranches[recordIndex + 1].Timestamp - (int)elapsed) < 0;
         var targetWordOffset = nextRecordIsOverdue ? record.OverdueTarget : record.OnTimeTarget;
         TextState.NativeField63984++;
-        TimerState.RequestSleep(0);
+        if(TimerState.NativeClockEnabled)TimerState.SleepNativeTimedBranch(0,true);
+        else TimerState.RequestSleep(0);
+        _timedBranchHostPassYield=true;
         if (targetWordOffset == -1)
         {
             nextInstructionPointer = instruction.ByteOffset;
@@ -6051,6 +6245,8 @@ public sealed partial class Sys4Vm
         int offset, string label)
     {
         _movieInstructionContinuation=reason==Sys4VmStopReason.StepLimit;
+        _lastStopWasInstructionBudget=reason==Sys4VmStopReason.StepLimit&&label=="step-limit";
+        _nativeInstructionBudgetContinuation=_canonicalInstructionBudgetMode&&TimerState.NativeClockEnabled&&_lastStopWasInstructionBudget;
         if(ProfileFrameCosts)
         {
             var end=System.Diagnostics.Stopwatch.GetTimestamp();

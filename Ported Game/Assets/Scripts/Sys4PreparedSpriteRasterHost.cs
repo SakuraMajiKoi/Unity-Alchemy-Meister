@@ -92,7 +92,7 @@ internal sealed class Sys4PreparedSpriteRasterHost:ISys4PreparedSpriteBatchSink,
     {
         if(child==null||!(child.Texture is Binding binding)||!ReferenceEquals(binding.Owner,this)||!ReferenceEquals(binding.Child,child))throw new InvalidOperationException("Foreign or forged prepared sprite child.");
         raster.RequireSource(binding.Source,binding.Token);if(useSelectedTarget)ValidateActiveDestination();else raster.RequireTarget(target,targetToken);
-        child.Geometry.FillQuadNoCenter(quad,0,rectangle,x,y,z,argb);batch.DrawPreparedQuad(binding,quad,0);
+        var timed=System.Diagnostics.Stopwatch.GetTimestamp();child.Geometry.FillQuadNoCenter(quad,0,rectangle,x,y,z,argb);batch.DrawPreparedQuad(binding,quad,0);Sys4RecordDrawTiming.Add(7,timed);
     }
     public void Submit(object texture,uint[] vertices,int wordOffset,int quadCount)
     {

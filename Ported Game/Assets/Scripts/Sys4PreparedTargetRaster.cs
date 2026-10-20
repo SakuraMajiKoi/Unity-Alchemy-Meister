@@ -80,12 +80,12 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
         else created=sys4_target_create(out context);
         if(created<0)throw new InvalidOperationException($"Prepared target initialization stage{sys4_target_initialization_stage()} HRESULT0x{unchecked((uint)created):X8}.");
         nativeDepthPrepared=parameters.HasValue;
-        CreationFlags=sys4_target_device_flags(context);
+        CreationFlags=sys4_target_device_flags(Native);
     }
     internal Sys4NativeDeviceParameters CaptureNativeParametersForSetup()
-    {Ready();if(explicitSceneDepth!=0)throw new InvalidOperationException("Native device parameters require inactive preparation.");Check(sys4_target_native_parameters(context,out var result));return result;}
+    {Ready();if(explicitSceneDepth!=0)throw new InvalidOperationException("Native device parameters require inactive preparation.");Check(sys4_target_native_parameters(Native,out var result));return result;}
     internal Sys4NativeWindowSize CaptureAdapterDisplayForSetup(out uint format)
-    {Ready();if(explicitSceneDepth!=0)throw new InvalidOperationException("Adapter display requires inactive preparation.");Check(sys4_target_adapter_display(context,out var width,out var height,out format));return new Sys4NativeWindowSize(checked((int)width),checked((int)height));}
+    {Ready();if(explicitSceneDepth!=0)throw new InvalidOperationException("Adapter display requires inactive preparation.");Check(sys4_target_adapter_display(Native,out var width,out var height,out format));return new Sys4NativeWindowSize(checked((int)width),checked((int)height));}
     private void Ready()
     {if(context==IntPtr.Zero||thread!=Thread.CurrentThread.ManagedThreadId)throw new InvalidOperationException("Prepared target raster requires its live owning thread.");}
     private static void Check(int result)
@@ -95,23 +95,25 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
     {
         Ready();if(explicitSceneDepth!=0||targets.ContainsKey(key)||sources.ContainsKey(key))throw new InvalidOperationException("Backbuffer preparation requires fresh inactive physical key.");
         if(sys4_target_backbuffer_abi()!=1)throw new InvalidOperationException("Backbuffer extension ABI mismatch.");
-        Check(sys4_target_prepare_backbuffer(context,key,out var width,out var height,out var format));
+        Check(sys4_target_prepare_backbuffer(Native,key,out var width,out var height,out var format));
         var token=new TargetToken(checked((int)width),checked((int)height),null,true,format);targets.Add(key,token);return token;
     }
-    internal int PresentDeviceBackbuffer(){Ready();return sys4_target_present_default(context);}
+    internal int PresentDeviceBackbuffer(){Ready();return sys4_target_present_default(Native);}
+    // 537 host warm-up (outside frames): managed-pool source textures to video memory before their first in-frame draw. Returns the textures preloaded.
+    internal int PreloadSourcesForSetup(){Ready();if(explicitSceneDepth!=0)throw new InvalidOperationException("Source preload requires inactive preparation.");Check(sys4_target_preload_sources(Native,out var count));return count;}
     internal uint CaptureDeviceDisplayFormatForSetup()
-    {Ready();if(explicitSceneDepth!=0)throw new InvalidOperationException("Device profile queries require inactive preparation.");Check(sys4_target_device_display_format(context,out var format));return format;}
+    {Ready();if(explicitSceneDepth!=0)throw new InvalidOperationException("Device profile queries require inactive preparation.");Check(sys4_target_device_display_format(Native,out var format));return format;}
     internal Sys4NativeDeviceProfile CaptureNativeDeviceProfileForSetup(uint adapterFormat41C)
     {
         Ready();if(explicitSceneDepth!=0)throw new InvalidOperationException("Device profile queries require inactive preparation.");
         if(sys4_target_native_device_profile_abi()!=1)throw new InvalidOperationException("Native device profile extension ABI mismatch.");
-        Check(sys4_target_native_device_profile(context,adapterFormat41C,out var shaderVersion,out var deviceType,out var opaqueResult));
+        Check(sys4_target_native_device_profile(Native,adapterFormat41C,out var shaderVersion,out var deviceType,out var opaqueResult));
         return new Sys4NativeDeviceProfile(shaderVersion,adapterFormat41C,deviceType,opaqueResult);
     }
     internal void PrepareSource(ulong key,int width,int height,int edge,byte[] rgba)
     {
         Ready();if(sources.TryGetValue(key,out var alias)&&alias.RenderTargetAlias)throw new InvalidOperationException("Render-target source cannot be replaced by ordinary preparation.");if(sources.TryGetValue(key,out var existing)&&existing.WriteLocked)throw new InvalidOperationException("Locked source cannot be replaced.");
-        Check(sys4_target_prepare_source(context,key,width,height,edge,rgba,rgba.Length));
+        Check(sys4_target_prepare_source(Native,key,width,height,edge,rgba,rgba.Length));
         sources[key]=new SourceToken(width,height,edge);SourcePreparationCount++;
     }
     internal void PrepareMutableSource(ulong key,int width,int height,byte[] capturedRgba)
@@ -123,7 +125,7 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
     {
         Ready();if(sys4_target_created_source_abi()!=1)throw new InvalidOperationException("Prepared created-source extension ABI mismatch.");
         if(sources.TryGetValue(key,out var old)&&(old.WriteLocked||old.RenderTargetAlias))throw new InvalidOperationException("Locked source cannot be replaced.");
-        Check(sys4_target_prepare_created_source(context,key,width,height));var token=new SourceToken(width,height,0);token.MarkMutable();token.ResetCreatedContent();sources[key]=token;SourcePreparationCount++;
+        Check(sys4_target_prepare_created_source(Native,key,width,height));var token=new SourceToken(width,height,0);token.MarkMutable();token.ResetCreatedContent();sources[key]=token;SourcePreparationCount++;
     }
     internal void ResetCreatedContent(ulong key,SourceToken token){RequireMutable(key,token,false);token.ResetCreatedContent();}
     //0047D980 re-creation of a retired fresh occurrence at command time:release the physical texture and allocate a
@@ -137,12 +139,12 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
             var target=PreparedTarget(key);
             if(!ReferenceEquals(target.AliasSource,source))throw new InvalidOperationException("Created target/source alias owner mismatch.");
             if(IsTargetSelected(key,target))throw new NotSupportedException("Re-creating a still-selected native target requires a retained texture lease.");
-            Check(sys4_target_recreate_created_render_target(context,key));
+            Check(sys4_target_recreate_created_render_target(Native,key));
         }
         else
         {
             if(sys4_target_created_source_abi()!=1)throw new InvalidOperationException("Prepared created-source extension ABI mismatch.");
-            Check(sys4_target_prepare_created_source(context,key,source.Width,source.Height));
+            Check(sys4_target_prepare_created_source(Native,key,source.Width,source.Height));
         }
         source.ResetCreatedContent();RecreatedOccurrenceCount++;
     }
@@ -153,13 +155,13 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
         if(!token.Mutable||token.Edge!=0||token.WriteLocked!=locked)throw new InvalidOperationException("Private ordinary source lock ownership required.");
     }
     internal int BeginSourceWrite(ulong key,SourceToken token)
-    {RequireMutable(key,token,false);Check(sys4_target_lock_source(context,key,out var pitch));token.BeginWrite();return pitch;}
+    {RequireMutable(key,token,false);Check(Sys4RasterTiming.Timed(0,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_lock_source(Native,key,out var pitch)));token.BeginWrite();return pitch;}
     internal void ZeroSourceRows(ulong key,SourceToken token,int physicalHeight)
     {
         RequireMutable(key,token,true);
         if(physicalHeight!=token.Height||sys4_target_source_zero_rows_abi()!=1)
             throw new ArgumentException("Native ADV clear requires exact physical height and zero-row ABI");
-        Check(sys4_target_zero_source_rows(context,key,physicalHeight));token.MarkWritten();token.DefineFullContent();
+        Check(Sys4RasterTiming.Timed(1,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_zero_source_rows(Native,key,physicalHeight)));token.MarkWritten();token.DefineFullContent();
     }
     private static void RequireWriteRectangle(SourceToken token,int x,int y,int width,int height)
     {
@@ -171,30 +173,30 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
         RequireMutable(key,token,true);RequireWriteRectangle(token,x,y,width,height);
         if(rgba==null||(long)width*height*4!=rgba.Length)throw new ArgumentException("Source write requires exact rectangle RGBA bytes.");
         if(width==0||height==0)return;
-        Check(sys4_target_write_source_rgba(context,key,x,y,width,height,rgba,rgba.Length));token.MarkWritten();
+        Check(Sys4RasterTiming.Timed(2,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_write_source_rgba(Native,key,x,y,width,height,rgba,rgba.Length)));token.MarkWritten();
         if(x==0&&y==0&&width==token.Width&&height==token.Height)token.DefineFullContent();
     }
     internal void FillSourceRgb(ulong key,SourceToken token,int x,int y,int width,int height,uint rgb,int alpha)
     {
         RequireMutable(key,token,true);RequireWriteRectangle(token,x,y,width,height);if(width==0||height==0)return;
-        Check(sys4_target_fill_source(context,key,x,y,width,height,rgb,alpha));token.MarkWritten();
+        Check(Sys4RasterTiming.Timed(3,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_fill_source(Native,key,x,y,width,height,rgb,alpha)));token.MarkWritten();
         if(alpha>=0&&x==0&&y==0&&width==token.Width&&height==token.Height)token.DefineFullContent();
     }
     internal void EndSourceWrite(ulong key,SourceToken token)
-    {RequireMutable(key,token,true);Check(sys4_target_unlock_source(context,key));token.EndWrite();}
+    {RequireMutable(key,token,true);Check(sys4_target_unlock_source(Native,key));token.EndWrite();}
     internal void DrawSourceGlyph(ulong key,SourceToken token,Sys4NativeGlyphPacket packet,byte[] bitmap,uint colorRef)
     {
         // Native glyph composition reads/writes actual allocation bytes in its
         // clipped footprint. Unwritten contents need not be fully initialized.
         RequireMutable(key,token,true);
         if(bitmap==null||GlyphPacketBytes!=48||sys4_target_source_glyph_abi()!=1)throw new ArgumentException("Prepared native glyph byte ABI/bitmap required.");
-        Check(sys4_target_source_glyph(context,key,ref packet,bitmap,bitmap.Length,colorRef,out var written));if(written!=0)token.MarkWritten();
+        Check(Sys4RasterTiming.Timed(4,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_source_glyph(Native,key,ref packet,bitmap,bitmap.Length,colorRef,out var written)));if(written!=0)token.MarkWritten();
     }
     internal void ReadSource(ulong key,SourceToken token,byte[] rgba)
     {
         Ready();RequireSource(key,token);if(token.WriteLocked)throw new InvalidOperationException("Source read cannot cross active write.");
         token.RequireDefined();
-        Check(sys4_target_read_source(context,key,rgba,rgba.Length));
+        Check(Sys4RasterTiming.Timed(5,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_read_source(Native,key,rgba,rgba.Length)));
     }
     // Diagnostic allocation snapshot only. Undefined bytes may be compared for
     // preservation, never adopted as initialized source contents or save data.
@@ -202,7 +204,7 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
     {
         if(explicitSceneDepth!=0)throw new InvalidOperationException("Allocation diagnostics require inactive scene preparation.");
         RequireMutable(key,token,false);
-        Check(sys4_target_read_source(context,key,rgba,rgba.Length));
+        Check(Sys4RasterTiming.Timed(5,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_read_source(Native,key,rgba,rgba.Length)));
     }
     internal void CopySourceToPrivate(ulong destination,SourceToken output,ulong source,SourceToken input)
     {
@@ -210,7 +212,7 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
         if(destination==source||input.WriteLocked||input.Mutable||input.Edge>0&&input.Edge<Math.Max(input.Width,input.Height)||input.Width!=output.Width||input.Height!=output.Height)
             throw new ArgumentException("Private source copy requires distinct immutable ordinary input and matching dimensions.");
         if(sys4_target_source_copy_abi()!=1)throw new InvalidOperationException("Prepared source copy extension ABI mismatch.");
-        input.RequireDefined();Check(sys4_target_copy_source(context,destination,source));output.BeginWrite();output.MarkWritten();output.DefineFullContent();output.EndWrite();
+        input.RequireDefined();Check(Sys4RasterTiming.Timed(6,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_copy_source(Native,destination,source)));output.BeginWrite();output.MarkWritten();output.DefineFullContent();output.EndWrite();
     }
     internal void CopySourceRectangle(ulong destination,SourceToken output,ulong source,SourceToken input,Sys4NativeSourceRectangle from,Sys4NativeSourceRectangle to,bool diagnosticReference=false)
     {
@@ -221,7 +223,7 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
         var complete=to.Left==0&&to.Top==0&&to.Right==output.Width&&to.Bottom==output.Height;
         // Native4975D8 writes only the clipped destination rectangle. It does
         // not read or initialize untouched bytes, even in a fresh allocation.
-        Check(diagnosticReference?sys4_target_copy_source_rect_reference(context,destination,source,in from,in to):sys4_target_copy_source_rect(context,destination,source,in from,in to));
+        Check(diagnosticReference?Sys4RasterTiming.Timed(8,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_copy_source_rect_reference(Native,destination,source,in from,in to)):Sys4RasterTiming.Timed(7,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_copy_source_rect(Native,destination,source,in from,in to)));
         output.BeginWrite();output.MarkWritten();if(complete)output.DefineFullContent();output.EndWrite();
     }
     internal void CopyMovieRgb24(ulong key,SourceToken token,byte[] rgba,int sampleWidth,int sampleHeight,Sys4NativeSourceRectangle bounds)
@@ -235,7 +237,7 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
         var complete=left==0&&top==0&&right==token.Width&&bottom==token.Height;
         if(!complete)token.RequireDefined();
         BeginSourceWrite(key,token);
-        try{Check(sys4_target_copy_movie_rgb24(context,key,rgba,rgba.Length,sampleWidth,sampleHeight,left,top,right,bottom));token.MarkWritten();if(complete)token.DefineFullContent();}
+        try{Check(Sys4RasterTiming.Timed(9,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_copy_movie_rgb24(Native,key,rgba,rgba.Length,sampleWidth,sampleHeight,left,top,right,bottom)));token.MarkWritten();if(complete)token.DefineFullContent();}
         finally{EndSourceWrite(key,token);}
     }
     internal SourceToken PreparedSource(ulong key)
@@ -246,7 +248,7 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
     internal void PrepareNativeDepth(int width,int height)
     {
         Ready();if(nativeDepthPrepared)throw new InvalidOperationException("Shared native D16 depth already prepared.");
-        RequireCreatedRenderTargetAbi();Check(sys4_target_prepare_native_depth(context,width,height));nativeDepthPrepared=true;
+        RequireCreatedRenderTargetAbi();Check(sys4_target_prepare_native_depth(Native,width,height));nativeDepthPrepared=true;
     }
     private static void RequireCreatedRenderTargetAbi()
     {if(sys4_target_created_render_target_abi()!=1)throw new InvalidOperationException("Created render-target extension ABI mismatch.");}
@@ -256,7 +258,7 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
         Ready();RequireCreatedRenderTargetAbi();
         if(kind!=1&&kind!=2)throw new ArgumentOutOfRangeException(nameof(kind));
         if(sources.ContainsKey(key)||targets.ContainsKey(key))throw new InvalidOperationException("Created target/source key already owned.");
-        Check(sys4_target_prepare_created_render_target(context,key,width,height,kind,opaqueCapability464?1:0));
+        Check(sys4_target_prepare_created_render_target(Native,key,width,height,kind,opaqueCapability464?1:0));
         var source=new SourceToken(width,height,0);source.AttachRenderTarget(kind,kind==2&&opaqueCapability464);source.ResetCreatedContent();
         sources.Add(key,source);targets.Add(key,new TargetToken(width,height,source));SourcePreparationCount++;
     }
@@ -270,12 +272,12 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
     private void MarkTargetWritten(ulong key,bool fullClear)
     {PreparedTarget(key).AliasSource?.MarkTargetWritten(fullClear);}
     internal void SelectNativeTarget(ulong key,TargetToken token)
-    {Ready();RequireTarget(key,token);Check(sys4_target_select_native(context,key));TrackSelection(key);}
+    {Ready();RequireTarget(key,token);Check(Sys4RasterTiming.Timed(10,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_select_native(Native,key)));TrackSelection(key);}
     internal void CaptureSelectedProjectionForSetup(ulong key,TargetToken target,uint[] projection)
     {
         Ready();RequireTarget(key,target);if(explicitSceneDepth!=0)throw new InvalidOperationException("Viewport/projection capture requires inactive scene.");
         if(projection==null||projection.Length!=16)throw new ArgumentException("Sixteen prepared projection words required.");
-        Check(sys4_target_selected_viewport(context,key,out var x,out var y,out var width,out var height));
+        Check(sys4_target_selected_viewport(Native,key,out var x,out var y,out var width,out var height));
         Sys4NativeSpriteGeometry.ProjectionForBegin16(projection,x,y,width,height);
     }
     internal (ulong Key,TargetToken Token) RequireSelectedTarget()
@@ -286,10 +288,10 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
     internal void ClearNative(ulong key,TargetToken target)
     {
         Ready();RequireTarget(key,target);if(!nativeDepthPrepared)throw new InvalidOperationException("Native color/depth clear requires shared D16 owner.");
-        Check(sys4_target_clear_native(context,key));target.AliasSource?.MarkTargetWritten(true);
+        Check(Sys4RasterTiming.Timed(11,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_clear_native(Native,key)));target.AliasSource?.MarkTargetWritten(true);
     }
     internal void PrepareTarget(ulong key,int width,int height)
-    {Ready();if(targets.TryGetValue(key,out var previous)&&(previous.AliasSource!=null||previous.Backbuffer))throw new InvalidOperationException("Native target/source or backbuffer owner cannot be replaced independently.");Check(sys4_target_prepare(context,key,width,height));targets[key]=new TargetToken(width,height);}
+    {Ready();if(targets.TryGetValue(key,out var previous)&&(previous.AliasSource!=null||previous.Backbuffer))throw new InvalidOperationException("Native target/source or backbuffer owner cannot be replaced independently.");Check(sys4_target_prepare(Native,key,width,height));targets[key]=new TargetToken(width,height);}
     internal TargetToken PreparedTarget(ulong key)
     {Ready();if(!targets.TryGetValue(key,out var token))throw new InvalidOperationException("Prepared target missing.");return token;}
     internal void RequireTarget(ulong key,TargetToken token)
@@ -302,7 +304,7 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
         using(var hash=SHA256.Create())
             if(BitConverter.ToString(hash.ComputeHash(bytes)).Replace("-","")!=expected)
                 throw new InvalidOperationException("Prepared Fade resource identity mismatch.");
-        Check(sys4_target_prepare_fade(context,key,bytes,bytes.Length));
+        Check(sys4_target_prepare_fade(Native,key,bytes,bytes.Length));
         effects[key]=new EffectToken(level);
     }
     internal EffectToken PreparedEffect(ulong key)
@@ -315,30 +317,30 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
         using(var hash=SHA256.Create())
             if(BitConverter.ToString(hash.ComputeHash(bytes)).Replace("-","")!="0EC494F035F7A6678B0B8AEA1EC25A3ED8B4967B6084B8E4469A3E94EC5847BD")
                 throw new InvalidOperationException("Prepared auxiliary resource identity mismatch.");
-        Check(sys4_target_prepare_auxiliary(context,key,bytes,bytes.Length));effects[key]=new EffectToken(3);
+        Check(sys4_target_prepare_auxiliary(Native,key,bytes,bytes.Length));effects[key]=new EffectToken(3);
     }
-    internal void SelectTarget(ulong key){Ready();PreparedTarget(key);Check(sys4_target_select(context,key));TrackSelection(key);}
+    internal void SelectTarget(ulong key){Ready();PreparedTarget(key);Check(Sys4RasterTiming.Timed(12,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_select(Native,key)));TrackSelection(key);}
     // Native type3 queue shader branch:ZoomBlur (mode1) / SlideBlur (mode0) of the prepared auxiliary effect into the destination target.
     internal void ZoomBlur(ulong destination,ulong source,ulong effect,float centerU,float centerV,float length)
-    {Ready();if(PreparedTarget(source).Backbuffer)throw new InvalidOperationException("Actual backbuffer is not a sampled source texture.");if(PreparedEffect(effect).Level!=3)throw new InvalidOperationException("ZoomBlur requires the prepared auxiliary effect.");RequireOuterScene();Check(sys4_target_zoom_blur(context,destination,source,effect,centerU,centerV,length));TrackSelection(destination);MarkTargetWritten(destination,false);}
+    {Ready();if(PreparedTarget(source).Backbuffer)throw new InvalidOperationException("Actual backbuffer is not a sampled source texture.");if(PreparedEffect(effect).Level!=3)throw new InvalidOperationException("ZoomBlur requires the prepared auxiliary effect.");RequireOuterScene();Check(Sys4RasterTiming.Timed(22,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_zoom_blur(Native,destination,source,effect,centerU,centerV,length)));TrackSelection(destination);MarkTargetWritten(destination,false);}
     internal void SlideBlur(ulong destination,ulong source,ulong effect,float angle,float width,float height,float length)
-    {Ready();if(PreparedTarget(source).Backbuffer)throw new InvalidOperationException("Actual backbuffer is not a sampled source texture.");if(PreparedEffect(effect).Level!=3)throw new InvalidOperationException("SlideBlur requires the prepared auxiliary effect.");RequireOuterScene();Check(sys4_target_slide_blur(context,destination,source,effect,angle,width,height,length));TrackSelection(destination);MarkTargetWritten(destination,false);}
+    {Ready();if(PreparedTarget(source).Backbuffer)throw new InvalidOperationException("Actual backbuffer is not a sampled source texture.");if(PreparedEffect(effect).Level!=3)throw new InvalidOperationException("SlideBlur requires the prepared auxiliary effect.");RequireOuterScene();Check(Sys4RasterTiming.Timed(21,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_slide_blur(Native,destination,source,effect,angle,width,height,length)));TrackSelection(destination);MarkTargetWritten(destination,false);}
     internal void Fade(ulong destination,ulong first,ulong second,ulong effect,float progress)
-    {Ready();if(PreparedTarget(first).Backbuffer||PreparedTarget(second).Backbuffer)throw new InvalidOperationException("Actual backbuffer is not a sampled source texture.");RequireOuterScene();Check(sys4_target_fade(context,destination,first,second,effect,progress));TrackSelection(destination);MarkTargetWritten(destination,false);}
+    {Ready();if(PreparedTarget(first).Backbuffer||PreparedTarget(second).Backbuffer)throw new InvalidOperationException("Actual backbuffer is not a sampled source texture.");RequireOuterScene();Check(Sys4RasterTiming.Timed(20,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_fade(Native,destination,first,second,effect,progress)));TrackSelection(destination);MarkTargetWritten(destination,false);}
     internal uint FadeState()
-    {Ready();Check(sys4_target_fade_state(context,out var flags));return flags;}
-    internal void Clear(ulong key){Ready();Check(sys4_target_clear(context,key));TrackSelection(key);MarkTargetWritten(key,true);}
-    internal int BeginScene(){Ready();var result=sys4_target_begin(context);if(result>=0)explicitSceneDepth=unchecked(explicitSceneDepth+1);return result;}
-    internal int EndScene(){Ready();var result=sys4_target_end(context);if(result==0&&explicitSceneDepth>0)explicitSceneDepth--;return result;}
+    {Ready();Check(sys4_target_fade_state(Native,out var flags));return flags;}
+    internal void Clear(ulong key){Ready();Check(Sys4RasterTiming.Timed(13,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_clear(Native,key)));TrackSelection(key);MarkTargetWritten(key,true);}
+    internal int BeginScene(){Ready();var result=Sys4RasterTiming.Timed(14,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_begin(Native));if(result>=0)explicitSceneDepth=unchecked(explicitSceneDepth+1);return result;}
+    internal int EndScene(){Ready();var result=Sys4RasterTiming.Timed(15,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_end(Native));if(result==0&&explicitSceneDepth>0)explicitSceneDepth--;return result;}
     internal void RequireOuterScene()
     {Ready();if(explicitSceneDepth<=0)throw new InvalidOperationException("Prepared callback requires successful owned outer scene.");}
-    internal void Render(ulong key,Draw[] draws){Ready();foreach(var draw in draws){var token=PreparedSource(draw.Source);token.RequireDefined();if(token.WriteLocked)throw new InvalidOperationException("Source draw cannot cross active write.");}Check(sys4_target_draw(context,key,draws,draws.Length));TrackSelection(key);MarkTargetWritten(key,false);}
+    internal void Render(ulong key,Draw[] draws){Ready();foreach(var draw in draws){var token=PreparedSource(draw.Source);token.RequireDefined();if(token.WriteLocked)throw new InvalidOperationException("Source draw cannot cross active write.");}Check(Sys4RasterTiming.Timed(16,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_draw(Native,key,draws,draws.Length)));TrackSelection(key);MarkTargetWritten(key,false);}
     internal void RenderTarget(ulong destination,ulong source,Draw[] draws)
-    {Ready();var input=PreparedTarget(source);if(input.Backbuffer)throw new InvalidOperationException("Actual backbuffer is not a sampled source texture.");input.AliasSource?.RequireDefined();Check(sys4_target_draw_target(context,destination,source,draws,draws.Length));TrackSelection(destination);MarkTargetWritten(destination,false);}
+    {Ready();var input=PreparedTarget(source);if(input.Backbuffer)throw new InvalidOperationException("Actual backbuffer is not a sampled source texture.");input.AliasSource?.RequireDefined();Check(Sys4RasterTiming.Timed(17,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_draw_target(Native,destination,source,draws,draws.Length)));TrackSelection(destination);MarkTargetWritten(destination,false);}
     internal void PrepareSpriteVertices()
-    {Ready();if(sys4_target_sprite_vertices_abi()!=1)throw new InvalidOperationException("Prepared native sprite extension ABI mismatch.");Check(sys4_target_prepare_sprite_vertices(context));}
+    {Ready();if(sys4_target_sprite_vertices_abi()!=1)throw new InvalidOperationException("Prepared native sprite extension ABI mismatch.");Check(sys4_target_prepare_sprite_vertices(Native));}
     internal (int Width,int Height) SourceChildDimensions(ulong source,SourceToken token,int tile)
-    {Ready();RequireSource(source,token);Check(sys4_target_source_child_dimensions(context,source,tile,out var width,out var height));return(width,height);}
+    {Ready();RequireSource(source,token);Check(sys4_target_source_child_dimensions(Native,source,tile,out var width,out var height));return(width,height);}
     internal void RenderSpriteVertices(ulong destination,TargetToken target,ulong source,SourceToken token,int tile,
         uint[] vertices,int wordOffset,int quadCount,uint[] projection,int blend)
     {
@@ -348,11 +350,38 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
         //knownness remains unchanged and full read/save guards stay explicit.
         if(token.WriteLocked)throw new InvalidOperationException("Source draw cannot cross active write.");
         if(vertices==null||projection==null||projection.Length!=16)throw new ArgumentException("Prepared native sprite packet and16 projection words required.");
-        Check(sys4_target_draw_sprite_vertices(context,destination,source,tile,vertices,vertices.Length,wordOffset,quadCount,projection,blend));
+        if(wordOffset<0||quadCount<0||wordOffset>vertices.Length||quadCount>(vertices.Length-wordOffset)/24)throw new ArgumentException("Prepared native sprite packet range.");
+        if(!BatchSprites||quadCount>SpriteBatchQuads)
+            Check(Sys4RasterTiming.Timed(18,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_draw_sprite_vertices(Native,destination,source,tile,vertices,vertices.Length,wordOffset,quadCount,projection,blend)));
+        else if(quadCount>0)
+        {
+            // 538: consecutive packets with the same destination, source child, projection and blend are submitted as one native call (one state capture/apply,
+            // one indexed draw). The native call draws its quads in order with the same state as separate calls, so pixels are unchanged; every other native
+            // call (Native) flushes the pending packet first, so the device sees the same operation order.
+            if(pendingQuads>0&&!(pendingDestination==destination&&pendingSource==source&&pendingTile==tile&&pendingBlend==blend&&pendingQuads+quadCount<=SpriteBatchQuads&&SameProjection(projection)))FlushSprites();
+            if(pendingQuads==0){pendingDestination=destination;pendingSource=source;pendingTile=tile;pendingBlend=blend;Array.Copy(projection,pendingProjection,16);}
+            Array.Copy(vertices,wordOffset,pendingVertices,pendingQuads*24,quadCount*24);pendingQuads+=quadCount;SpritePackets++;
+        }
         TrackSelection(destination);target.AliasSource?.MarkTargetWritten(false);
     }
-    internal void Read(ulong key,byte[] rgba){Ready();Check(sys4_target_read(context,key,rgba,rgba.Length));}
-    public void Dispose(){if(context==IntPtr.Zero)return;Ready();sys4_target_destroy(context);context=IntPtr.Zero;}
+    // 538 sprite batching (default on; false restores one native call per packet).
+    internal static bool BatchSprites=true;internal static long SpritePackets,SpriteBatches;
+    private const int SpriteBatchQuads=4096; // the native call's index capacity per draw (sys4_target_prepare_sprite_vertices)
+    private ulong pendingDestination,pendingSource;private int pendingTile,pendingBlend,pendingQuads;
+    private readonly uint[] pendingVertices=new uint[SpriteBatchQuads*24],pendingProjection=new uint[16];
+    private bool SameProjection(uint[] projection){for(var k=0;k<16;k++)if(projection[k]!=pendingProjection[k])return false;return true;}
+    private IntPtr Native{get{FlushSprites();return context;}}
+    internal void FlushSprites()
+    {
+        if(pendingQuads==0)return;var timed=System.Diagnostics.Stopwatch.GetTimestamp();try{FlushSpritesCore();}finally{Sys4RecordDrawTiming.Add(8,timed);}
+    }
+    private void FlushSpritesCore()
+    {
+        var quads=pendingQuads;pendingQuads=0;SpriteBatches++;
+        Check(Sys4RasterTiming.Timed(18,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_draw_sprite_vertices(context,pendingDestination,pendingSource,pendingTile,pendingVertices,quads*24,0,quads,pendingProjection,pendingBlend)));
+    }
+    internal void Read(ulong key,byte[] rgba){Ready();Check(Sys4RasterTiming.Timed(19,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_read(Native,key,rgba,rgba.Length)));}
+    public void Dispose(){if(context==IntPtr.Zero)return;Ready();sys4_target_destroy(Native);context=IntPtr.Zero;}
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_raster_abi();
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_backbuffer_abi();
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_prepare_backbuffer(IntPtr context,ulong key,out uint width,out uint height,out uint format);
@@ -413,5 +442,15 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_draw(IntPtr context,ulong key,[In]Draw[] draws,int count);
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_draw_target(IntPtr context,ulong destination,ulong source,[In]Draw[] draws,int count);
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_read(IntPtr context,ulong key,[Out]byte[] rgba,int length);
+    [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_preload_sources(IntPtr context,out int count);
 }
+
+// Diagnostic only (537): wall time and calls of each native raster entry point, read by the Unity canonical session driver around slow frames.
+internal static class Sys4RasterTiming
+{
+    internal static readonly string[] Names={"lock_source","zero_source_rows","write_source_rgba","fill_source","source_glyph","read_source","copy_source","copy_source_rect","copy_source_rect_reference","copy_movie_rgb24","select_native","clear_native","select","clear","begin","end","draw","draw_target","draw_sprite_vertices","read","fade","slide_blur","zoom_blur"};
+    internal static readonly long[] Ticks=new long[Names.Length],Calls=new long[Names.Length];
+    internal static int Timed(int slot,long start,int result){Ticks[slot]+=System.Diagnostics.Stopwatch.GetTimestamp()-start;Calls[slot]++;return result;}
+}
+
 }

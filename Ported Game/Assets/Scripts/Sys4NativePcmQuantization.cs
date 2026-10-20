@@ -9,6 +9,8 @@ internal enum Sys4NativePcmPrecision { Single24, Double53, Extended64 }
 // truncate then signed16 clip. Does not infer decoder or thread FPU state.
 internal static class Sys4NativePcmQuantization
 {
+    // Diagnostic accounting (Stopwatch ticks spent in Convert); measurement only (535).
+    internal static long ConvertTicks;
     internal static int Integral(float sample, Sys4NativePcmPrecision precision)
     {
         // A float's24 significant bits times integer32767 has at most39 bits;
@@ -27,6 +29,13 @@ internal static class Sys4NativePcmQuantization
     }
 
     internal static int Convert(float[][] channels, int availableFrames,
+        Sys4NativePcmPrecision precision, byte[] destination, out bool clipped)
+    {
+        var began = System.Diagnostics.Stopwatch.GetTimestamp();
+        try { return ConvertCore(channels, availableFrames, precision, destination, out clipped); }
+        finally { System.Threading.Interlocked.Add(ref ConvertTicks, System.Diagnostics.Stopwatch.GetTimestamp() - began); }
+    }
+    private static int ConvertCore(float[][] channels, int availableFrames,
         Sys4NativePcmPrecision precision, byte[] destination, out bool clipped)
     {
         Integral(0, precision); // Empty buffers still require a known profile.

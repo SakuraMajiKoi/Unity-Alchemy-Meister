@@ -21,7 +21,7 @@ internal static class NativePrefixOwnershipInventory
         vm.TextState.LayoutFirst,vm.TextState.LayoutSecond,vm.TextState.PrimaryColorBgr,vm.TextState.SecondaryColorBgr,
         faceSha256=StringDigest(vm.TextState.FontFace),faceLength=vm.TextState.FontFace.Length,
         vm.FontCatalogReadCount,vm.FontIndexQueryCount,catalogCount=vm.FontCatalog.Count};
-    internal static void Run(IReadOnlyVfs vfs,string output)
+    internal static void Run(IReadOnlyVfs vfs,string output,int? instructionLimitPerFrame=null)
     {
         var events=new List<object>();var sourceEvents=0;var fontEvents=0;var textEvents=0;var managerEvents=0;
         var scripts=new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -36,6 +36,7 @@ internal static class NativePrefixOwnershipInventory
         }
 
         var session=new GameSession(vfs){InteractiveMessageWaits=true,TrackNativeInputBanks=true};
+        if(instructionLimitPerFrame.HasValue)session.InstructionLimitPerFrame=instructionLimitPerFrame.Value;
         session.PreparedPrologueVmObserver=vm=>{
             vm.BeforeInstruction+=item=>{
                 var i=item.Instruction;if(!Source(i.Opcode)&&!Font(i.Opcode)&&!Text(i.Opcode)&&!Manager(i.Opcode))return;
@@ -52,6 +53,7 @@ internal static class NativePrefixOwnershipInventory
                 scripts.Add(name);
                 events.Add(new{boundary="before",script=name,offset=i.ByteOffset,opcode=i.Opcode,item.ExecutedInstructionCount,
                     legacyClockObservationOnly=vm.TimerState.VirtualTimeMilliseconds,
+                    divisionEdge=vm.RenderState.TiledSurfaceEdgeLength,
                     arguments=i.Arguments.Select(a=>new{type=a.Type,raw=a.RawValue,integer=MovieEntryReview.Integer(vm,a).Value,
                         floatWord=a.Type==1?unchecked((int)a.RawValue):a.Type==4?BitConverter.SingleToInt32Bits(vm.TryGetGlobalFloat(a.RawValue,out var g)?g:0f):
                             a.Type==10?BitConverter.SingleToInt32Bits(vm.TryGetLocalFloat(a.RawValue,out var l)?l:0f):(int?)null}).ToArray()});
@@ -94,7 +96,7 @@ internal static class NativePrefixOwnershipInventory
             manifest.Add(new{script=name,sha256=Digest(vfs.ReadAllBytes(name))});
         }
         var packet=JsonSerializer.SerializeToUtf8Bytes(new{
-            status="INVENTORIED",inputs=session.RecordedInputs.Count,rng=vm.RandomState,
+            status="INVENTORIED",inputs=session.RecordedInputs.Count,rng=vm.RandomState,instructionLimitPerFrame=session.InstructionLimitPerFrame,
             sourceEvents,fontEvents,textEvents,managerEvents,eventCount=events.Count,
             scripts=manifest,resources,events,
             finalSources=vm.RenderState.Textures.Select(t=>new{t.Id,t.Width,t.Height,t.Kind,t.SourceId,t.ColorKey,t.LoadMode,t.NativeMovieStatus,t.NativeResourceId}).ToArray(),

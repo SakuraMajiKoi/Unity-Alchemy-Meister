@@ -57,6 +57,18 @@ internal sealed class Sys4NativePcmBgmBackend : ISys4NativeBgmFadeBackend
     public void Stop() => sound?.StopChannel(11);
     public void Start(int soundId, int loopMode) => LastStartResult = StartOwned(soundId, loopMode);
 
+    // Side-effect-free resolution of a flat sound ID exactly as StartOwned performs it (535 prepared streams); null where StartOwned would not load a plain resource.
+    internal Sys4NativePcmResource? ResolveForPreparation(int soundId)
+    {
+        if (sound == null || catalog == null) return null;
+        var selection = unchecked((uint)soundId);
+        if ((selection & 0xff000000u) != 0 || selection < 2 || tables.FlatCount <= selection - 2) return null;
+        var temporaryMode = 0; var word = tables.ReadFlatWord(selection - 2);
+        var resource = catalog.Resolve(MusicControl408, word, ref temporaryMode) as Sys4NativePcmResource;
+        if (resource != null && catalog is Sys4NativeVfsPcmCatalog vfsCatalog) vfsCatalog.Retain(word, resource); // 539: the later in-frame resolve reuses these bytes
+        return resource;
+    }
+
     internal int StartOwned(int soundId, int mode)
     {
         // Successful absent-owner return is not a playback observation.

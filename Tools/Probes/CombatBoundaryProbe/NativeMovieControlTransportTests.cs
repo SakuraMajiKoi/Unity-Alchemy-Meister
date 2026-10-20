@@ -28,16 +28,32 @@ internal static class NativeMovieControlTransportTests
                 Check(stop==0.9970056,"fresh native StopTime differs from decoder duration estimate");
                 var seek=await bridge.SeekNativeSecondsAsync(key,0.250123456789);
                 Check(seek.Hresult>=0,"native fractional seek accepted");
+                Check(runtime ? seek.Timing!=null&&seek.Timing.RunMilliseconds==null&&seek.Timing.PostCurrentMilliseconds==null : seek.Timing==null,
+                    "KMB5 unexecuted calls absent; legacy timing remains unknown");
                 var query=await bridge.ControlAsync(key,0);
                 Check(Math.Abs(query.Current-0.250123456789)<=1.00001e-7,"double payload preserved through binary transport to native100ns position");
+                Check(runtime ? query.Timing!=null&&query.Timing.RunMilliseconds==null&&query.Timing.PostCurrentMilliseconds.HasValue&&query.Timing.PostStopMilliseconds.HasValue&&query.Timing.PostRateMilliseconds.HasValue : query.Timing==null,
+                    "KMB5 completed query split and legacy unknownness");
                 var negative=await bridge.SeekNativeSecondsAsync(key,-0.001);
                 Check(negative.Hresult==unchecked((int)0x80070057),"negative native seek HRESULT preserved without clamp or transport fault");
                 var fresh=await bridge.QueryNativeStopSecondsAsync(key);
                 Check((await bridge.SeekNativeSecondsAsync(key,fresh-0.001)).Hresult>=0,"exact native stop-minus0.001 seek accepted");
                 query=await bridge.ControlAsync(key,0);
                 Check(Math.Abs(query.Current-(fresh-0.001))<=1.00001e-7,"effect position is actual native query, not host duration fabrication");
-                Check((await bridge.RunNativeAsync(key,4)).Hresult>=0&&(await bridge.RunNativeAsync(key,6)).Hresult>=0,
+                var firstRun=await bridge.RunNativeAsync(key,4);
+                Check(firstRun.Hresult>=0&&(await bridge.RunNativeAsync(key,6)).Hresult>=0,
                     "retained graph accepts repeated native Run without Stop/Seek/Pause replacement");
+                Check(runtime ? firstRun.Timing!=null&&firstRun.Timing.RunMilliseconds.HasValue&&firstRun.Timing.MuteMilliseconds.HasValue&&firstRun.Timing.PostCurrentMilliseconds==null&&firstRun.Timing.PostStopMilliseconds==null&&firstRun.Timing.PostRateMilliseconds==null : firstRun.Timing==null,
+                    "KMB5 native Run split excludes unexecuted postqueries; legacy unknown");
+                var gain=await bridge.ControlAsync(key,9);
+                Check(gain.Hresult>=0&&gain.AttenuationAfter==-10000&&!gain.AudioAttempted,"audio-query packet retains muted ordinary graph");
+                Check(runtime ? gain.Timing!=null&&gain.Timing.PostCurrentMilliseconds.HasValue : gain.Timing==null,"timing/audio payload alignment across KMB4 and KMB5");
+                if(runtime)
+                {
+                    gain=await bridge.ControlAsync(key,11,-10000);
+                    Check(gain.Hresult>=0&&gain.AudioAttempted&&gain.AttenuationAfter==-10000&&gain.Timing!=null&&gain.Timing.RunMilliseconds==null&&gain.Timing.PostRateMilliseconds.HasValue,
+                        "runtime gain stays muted with aligned split telemetry");
+                }
                 Check(bridge.PlaybackPass==initialPass,"native commands do not invent playback-pass/source epochs");
                 var rejected=false;
                 try{await bridge.ControlAsync(key,3);}catch(InvalidOperationException){rejected=true;}
@@ -75,7 +91,7 @@ internal static class NativeMovieControlTransportTests
         Check(Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(media)))==hash,"original media unchanged");
         File.WriteAllText(Path.Combine(output,"result.json"),JsonSerializer.Serialize(new{
             status="PASS",checks,workerSha256=Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(executable))),summaries,
-            scope="actual KMB4 request/reply and native NewSegment transport; double seek/fresh StopTime/repeated Run/backward playing seek; muted owned graph only; historical KMB1-3 parser retained",
+            scope="actual retained KMB4 controls and KMB5 runtime timing/audio/NewSegment transport; native command order retained; muted ordinary graph only; no game/native timing acceptance",
             productionActivated=false,nativeVisualParity=false
         },new JsonSerializerOptions{WriteIndented=true}));
         File.WriteAllText(Path.Combine(output,"result.txt"),$"PASS: {checks} actual managed/native transport checks; protected approved source unchanged.\n");

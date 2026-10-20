@@ -1,0 +1,115 @@
+#nullable enable
+using System;
+using System.Collections.Generic;
+
+namespace Kamidori.Scripting
+{
+
+// C3 gate-3 owner chain, slice 2 (Doc/ProductionActivationInventory.md step 4): the canonical device and target stack on top of
+// Sys4CanonicalSessionCore, in the construction order the canonical startup route proves:
+// owned 1024x576 window/device parameters -> target raster with the device backbuffer and its selected projection -> sprite raster host ->
+// record raster host -> private surface writer/copier -> render targets bound to the backbuffer -> surface creation -> device profile ->
+// created render-target source 70002 -> scratch bootstrap (70036/70037/70038) with selected destinations -> type0 queue host and worker ->
+// prepared range host -> range pass -> target transition. Host-specific evidence hooks (frame readback before Present, timing,
+// transition reports) are injected; the native Present itself is owned here. No fixture behaviour lives here.
+internal sealed class Sys4CanonicalDeviceStack : IDisposable
+{
+    internal const int Width = 1024, Height = 576;
+    internal const ulong BackbufferKey = 1, CreatedSourceKey = 70002, Scratch36 = 70036, Scratch37 = 70037, Scratch38 = 70038;
+
+    internal Sys4PreparedTargetRaster Raster { get; }
+    internal Sys4PreparedTargetRaster.TargetToken InitialTarget { get; }
+    internal uint[] Projection { get; }
+    internal Sys4PreparedSpriteRasterHost Sprite { get; }
+    internal Sys4PreparedRecordRasterHost Host { get; }
+    internal Sys4PreparedNativeSurfaceWriter Writer { get; }
+    internal Sys4PreparedNativeRenderTargets Targets { get; }
+    internal Sys4PreparedNativeSurfaceCreation Creator { get; }
+    internal Sys4NativeDeviceProfile Profile { get; }
+    internal Sys4PreparedType0QueueHost QueueHost { get; }
+    internal Sys4NativeDeviceSceneState Device { get; }
+    internal Sys4NativeType0QueueWorker Worker { get; }
+    internal Sys4PreparedRangeRenderHost RangeHost { get; }
+    internal Sys4NativeRangeRenderPass Range { get; }
+    internal Sys4NativeTargetTransition Transition { get; }
+
+    // Evidence/timing hooks around the owned native Present (both optional): readback runs before Present, presented receives its elapsed ticks.
+    internal sealed class PresentHooks
+    {
+        internal Action? BeforePresent;
+        internal Action<long, long>? Presented; // (beforePresentTicks, presentTicks)
+    }
+
+    private Sys4CanonicalDeviceStack(Sys4PreparedTargetRaster raster, Sys4PreparedTargetRaster.TargetToken initialTarget, uint[] projection, Sys4PreparedSpriteRasterHost sprite,
+        Sys4PreparedRecordRasterHost host, Sys4PreparedNativeSurfaceWriter writer, Sys4PreparedNativeRenderTargets targets, Sys4PreparedNativeSurfaceCreation creator,
+        Sys4NativeDeviceProfile profile, Sys4PreparedType0QueueHost queueHost, Sys4NativeDeviceSceneState device, Sys4NativeType0QueueWorker worker,
+        Sys4PreparedRangeRenderHost rangeHost, Sys4NativeRangeRenderPass range, Sys4NativeTargetTransition transition)
+    {
+        Raster = raster; InitialTarget = initialTarget; Projection = projection; Sprite = sprite; Host = host; Writer = writer; Targets = targets; Creator = creator;
+        Profile = profile; QueueHost = queueHost; Device = device; Worker = worker; RangeHost = rangeHost; Range = range; Transition = transition;
+    }
+
+    // Owned virtual-window profile (1024x576, native preference defaults 1,1,1,0,0,0, single precision): display selection is never consulted.
+    internal static Sys4NativeDeviceParameters QueryParameters()
+    {
+        using var query = new Sys4PreparedTargetRaster();
+        var adapter = query.CaptureAdapterDisplayForSetup(out var adapterFormat);
+        var window = Sys4NativeWindowInitialization.Initialize(Width, Height, new Sys4NativeWindowPreferences(1, 1, 1, 0, 0, 0), Sys4NativeWindowPrecision.Single24, () => adapter,
+            _ => throw new InvalidOperationException("Owned virtual-window profile bypasses display selection"));
+        return new Sys4NativeDeviceParameters(window, adapter, adapterFormat, 0);
+    }
+
+    internal static Sys4CanonicalDeviceStack Create(Sys4CanonicalSessionCore core, Sys4NativeDeviceParameters parameters, Action<string> transitionReports, PresentHooks? hooks = null)
+    {
+        if (core == null) throw new ArgumentNullException(nameof(core));
+        if (transitionReports == null) throw new ArgumentNullException(nameof(transitionReports));
+        var vm = core.Vm; var manager = core.Manager; var registry = core.Registry; var sources = registry.Surfaces; var view = core.View; var queue = core.Queue; var state = core.ViewState;
+        var identity = new uint[16]; for (var n = 0; n < 16; n++) identity[n] = n % 5 == 0 ? 0x3f800000u : 0;
+        var raster = new Sys4PreparedTargetRaster(parameters, 1, 0);
+        try
+        {
+            var projection = (uint[])identity.Clone();
+            var initialTarget = raster.PrepareDeviceBackbufferForSetup(1); raster.SelectNativeTarget(BackbufferKey, initialTarget); raster.CaptureSelectedProjectionForSetup(1, initialTarget, projection);
+            // Host CPU quad preallocation only: native D3DX sprite batches grow and the native submit chunks at 4096 quads, so any capacity >= the per-Begin quad count is
+            // equivalent; FIELD map/object frames exceed the opening's 16. Exceeding 4096 fails closed.
+            var sprite = new Sys4PreparedSpriteRasterHost(raster, 1, initialTarget, projection, 4096, 10, identity, true);
+            sprite.PrepareSelectedDestinationForSetup(BackbufferKey, initialTarget);
+            Sys4PreparedNativeRenderTargets? targets = null;
+            var host = new Sys4PreparedRecordRasterHost(registry, manager, view, sprite, _ => new Sys4NativeSpriteDrawFacts(1,
+                targets!.SelectedSourceId ?? throw new InvalidOperationException("Opening target ownership lost"), 0, 0, false, false, new Sys4NativeWindowGeometry(1, 0, 0, 0, 1, 1), identity, identity, identity, identity));
+            var writer = new Sys4PreparedNativeSurfaceWriter(sources, host, raster); sources.PrepareWriter(writer); sources.PrepareCopier(writer); // same private writer owns 0x207 copies
+            targets = new Sys4PreparedNativeRenderTargets(sources, host, raster); targets.BindBackbufferForSetup(1, initialTarget);
+            var creator = new Sys4PreparedNativeSurfaceCreation(sources, host, raster, writer, targets); sources.PrepareCreator(creator);
+            if (initialTarget.Width != Width || initialTarget.Height != Height) throw new InvalidOperationException("Canonical device requires the owned 1024x576 backbuffer.");
+            var profile = raster.CaptureNativeDeviceProfileForSetup(raster.CaptureDeviceDisplayFormatForSetup());
+            if (!profile.OpaqueCapability464 || initialTarget.BackbufferFormat != 22) throw new InvalidOperationException("Canonical device requires the native X8 backbuffer format and opaque capability.");
+            raster.PrepareCreatedRenderTargetSource32(CreatedSourceKey, Width, Height, 2, profile.OpaqueCapability464);
+            var plan = new Sys4NativeTargetBootstrap(profile, 0, Width, Height, initialTarget.Width, initialTarget.Height, 0);
+            new Sys4PreparedNativeScratchBootstrap(sources, host, raster, targets, creator, plan, profile.OpaqueCapability464, Scratch36, Scratch37, Scratch38).Initialize();
+            foreach (var targetKey in new[] { Scratch36, Scratch37 }) { var token = raster.PreparedTarget(targetKey); raster.SelectNativeTarget(targetKey, token); sprite.PrepareSelectedDestinationForSetup(targetKey, token); }
+            targets.SelectCurrent(-1);
+            var outer = new uint[48]; for (var n = 0; n < 48; n++) outer[n] = n % 16 % 5 == 0 ? 0x3f800000u : 0;
+            var initialization = new Sys4NativeQueueInitialization(0, false); var matrix = new Sys4NativeOuterMatrixState(outer, new uint[48], 0, 0, 0);
+            var targetMap = new Dictionary<int, ulong> { { -1, BackbufferKey }, { 36, Scratch36 }, { 37, Scratch37 } };
+            var queueHost = new Sys4PreparedType0QueueHost(raster, queue, initialization, matrix, targetMap, new Dictionary<int, ulong>(), -1, 0, 0, 0, (id, configured) => host.DrawForQueue(id, configured), state, manager, registry, targets);
+            var device = new Sys4NativeDeviceSceneState(0, 0, 0);
+            var worker = new Sys4NativeType0QueueWorker(vm.RenderState, registry, queue, device, manager, queueHost);
+            var rangeHost = new Sys4PreparedRangeRenderHost(queueHost, worker, queue, initialization, manager, 1, 0, 0, registry, host,
+                () => throw new InvalidOperationException("Unprepared opening overlay"), () => throw new InvalidOperationException("Unprepared window38 publication"),
+                () =>
+                {
+                    var t0 = System.Diagnostics.Stopwatch.GetTimestamp(); hooks?.BeforePresent?.Invoke(); var t1 = System.Diagnostics.Stopwatch.GetTimestamp();
+                    if (raster.PresentDeviceBackbuffer() < 0) throw new InvalidOperationException("Owned canonical Present failed");
+                    hooks?.Presented?.Invoke(t1 - t0, System.Diagnostics.Stopwatch.GetTimestamp() - t1);
+                }, view);
+            var range = new Sys4NativeRangeRenderPass(vm.RenderState, registry, device, manager, rangeHost);
+            var transition = new Sys4NativeTargetTransition(new Sys4PreparedTargetTransitionHost(range, rangeHost, device, host, 1, transitionReports), Width, Height);
+            return new Sys4CanonicalDeviceStack(raster, initialTarget, projection, sprite, host, writer, targets, creator, profile, queueHost, device, worker, rangeHost, range, transition);
+        }
+        catch { raster.Dispose(); throw; }
+    }
+
+    public void Dispose() => Raster.Dispose();
+}
+
+}

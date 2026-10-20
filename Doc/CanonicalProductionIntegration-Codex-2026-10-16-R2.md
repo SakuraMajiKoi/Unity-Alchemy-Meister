@@ -1,0 +1,24 @@
+# Functional production integration evidence, revision2
+
+The user's2026-10-16 functional-completeness priority governs work order. [Plan](Plan.md) and [ProjectProgress](ProjectProgress.md) retain authoritative status. C3 is open; C4 and default canonical startup remain gated. Shipping179/protected saves are unchanged.
+
+The [earlier555–559 overview](CanonicalProductionIntegration-Codex-2026-10-16.md) remains immutable supporting evidence. Subsequent boundaries:
+
+| Boundary | Verified evidence | Remaining scope |
+|---|---|---|
+| Live font input560 | [Manifest](../Tools/Artifacts/CombatC3Animated/CodexCatalogInput560Manifest.json):2195managed checks; current read-only FontLink32metadata83names/74blocked/3checkers; actual canonical font/GDI/texture graph | Unsupported provider failures reject the supported profile; full native failure behavior and persisted input provenance are unproved |
+| Shared runtime Sound561 | [Manifest](../Tools/Artifacts/CombatC3Animated/CodexCanonicalSound561Manifest.json):32managed/9Unity checks; same Editor/runtime graph, muted BGM32/SE020, ready task reuse and owned/borrowed window retirement | First-run/no-stored-preference profile; master-volume reapply, deep failures/destructor and audible acceptance remain open |
+| Atomic instruction budgets562 | [Manifest](../Tools/Artifacts/CombatC3Animated/CodexAtomicBudget562Manifest.json):7pre-fix gaps;1246distinct managed/16engine Update checks, real823pass canonical graph regression | Canonical opt-in holds input/manager pass and withholds partial frames; older policies unchanged. Budget-work visible latency is not aggregated, so formal timing fixture rejects runs containing generic budget chunks |
+| Shared startup input recipe563 | [Manifest](../Tools/Artifacts/CombatC3Animated/CodexBootstrap563Manifest.json):16managed data checks; actual canonical graph823passes; exact parsed root input identities and full2359296-byte viewport copy | Managed full OP/TITLE selection is data proof; Unity LOGO exercises root/settings only. Complete runtime bootstrap/window/constructor/clock/helper provenance and view attachment remain |
+
+562corrects a blocking functional contract defect, rather than tuning an isolated event interval: an exhausted instruction budget previously allowed partial publication and another input/manager pass. The new canonical consumer resumes the same work without another snapshot/ordinal/prefix, and publishes only at a genuine boundary. Native authored waits/yields remain separate. Its canonical graph test contained zero generic budget chunks. This does not identify the cause of any previous timing mismatch or stall.
+
+All new target overruns are ledgered. The latest563fixture active maximum17.8354ms has one FB-002observation. Earlier557/560/562overruns remain, as do FB-012/FB-015/FB-016. The553F1372.5894ms failure is not resolved by554bounded nonreproduction or later unrelated passes. No full battle replay was used solely for interval optimization; no exact timing or performance gate was weakened.
+
+Test/evidence failures also remain:557Bpre-frame verifier placement;561/562generic result-path collisions, with original stdout and lost-JSON limitations preserved;563A/Btest-only VFS constructor mismatch and failed default-text-encoding recovery. No failed/stale binary executed. Tiny metadata fixtures were repeated in isolated folders on the exact successful binary; lost reports were never reconstructed. The corrected current CLI compiles, and future generic reports use separate destinations.
+
+Next implementation milestone: compose one runtime first-battle bootstrap client from563inputs,560catalog,561Sound,558timing and556input, then attach the same graph to559view. Record actual constructor/clock/window/input/helper capability provenance; current LOGO fixture still uses explicit fixture constructor/clock seams and is not authentic production startup. Validate focused startup/first complete publication and retirement before a meaningful production first-battle run.
+
+Keep canonical saves rejected before writes until full producer/input/audio/resource/clock versioning and reconstruction are proved. Bind pre-resolution protected-source/navigation guards before default activation. Physical input/cursor, visible OnGUI/player/display cadence, audible output, exact native timing, representative gameplay performance and mandatory user acceptance remain separate gates.
+
+Request responses remain partial when these distinct producer, host, lifetime, failure, persistence and acceptance boundaries remain open. C020covers the full takeover plus eventual return review; a local API or fixture cannot close it. C-015/C-017remain accepted. Other native string/cursor/queue contracts retain their own unknowns and restricted boundaries. No native opcode verification count was promoted by these integration changes.

@@ -1,0 +1,21 @@
+"""Create fresh590runner/plan from pinned preceding588profile; no tests here."""
+from pathlib import Path
+import hashlib,json
+r=Path.cwd();source=r/'Tools/Automation/Test-CanonicalFrontend588.ps1';target=r/'Tools/Automation/Test-CanonicalFrontend590.ps1'
+s=source.read_text(encoding='utf-8-sig').replace('Test-CanonicalFrontend588.ps1','Test-CanonicalFrontend590.ps1')
+s=s.replace("'update-failure','native-firstbattle-route'","'update-failure','native-observer-failure','native-firstbattle-route'")
+s=s.replace("$(if($mode -eq 'update-failure'){1}else{0})","$(if($mode -in @('update-failure','native-observer-failure')){1}else{0})")
+anchor="}elseif($report.status -ne 'PASS'";assert s.count(anchor)==1
+branch="""}elseif($mode -eq 'native-observer-failure'){
+            if($report.status -ne 'FAIL' -or $report.routeFailure -ne 'EXPECTED native observer failure589 after completed native Update' -or -not $report.failureJournalAttempted -or -not $report.failureJournalWritten -or $report.failureJournalFailure -ne '' -or -not $report.nativeRetired -or -not $report.failureRetirementAttempted -or -not $report.failureCleanupCompleted -or $report.cleanupFailure -ne '' -or $report.activeGameAfterRetirement -ne $false -or $report.attempts -ne 1 -or $report.observations -ne 1 -or $report.updates -ne 1 -or $report.inputs -ne 1 -or $report.inputOrdinal -ne 1 -or $report.inputCaptures -ne 1 -or $report.publications -ne 1 -or $report.borrowed -ne 1 -or $report.lastUpdateFailed -ne $true){throw 'Focused native observer failure/journal/retirement contract failed'}
+            if(-not (Test-Path -LiteralPath (Join-Path $case 'native-clock-failure589.bin')) -or (Get-Item -LiteralPath (Join-Path $case 'native-clock-failure589.bin')).Length -le 0){throw 'Native failure journal missing'}
+        }elseif($report.status -ne 'PASS'"""
+s=s.replace(anchor,branch).replace("scope='588actual", "scope='590corrected release-callback guard plus focused native failure journal/readback/once-retirement before actual")
+with target.open('x',encoding='utf-8') as f:f.write(s)
+old=json.loads((r/'Tools/Artifacts/Workflow/codex-frontend-588-player-A.json').read_text());old['milestone']='590-release-callback-and-actual-firstbattle'
+old['changed'].extend(['588failed before FIELD,92,144observations and104.7556ms/17rows retained; failure0d195e9dc770cdcc6ad1d929/FB025','589synthetic17unchanged-callback C34boundaries reproduced old release guard; fixed separate4000callback wait/16postcallback bound, old paced gate not redefined','Add actual callback/mark/wait counters, original route exception and nativeclock prefix capture/readback before retirement; capture errors separately retain and never prevent cleanup','One focused owned nativeLOGO observer failure verifies actual journal/readback/cleanup before fullprofile; raw expected FAIL and any >16.67rows remain retained'])
+old['reusableEvidence'].append('589managedB10composition+29FIELD+39GameStart+26startup+19numeric input+16route and selected562PASS; Unity-only diagnostics not tested by that build. Actual588callback history remains unknown, not inferred from synthetic test.')
+stage=old['stages'][0];stage['name']='build-and-player-release-callback';stage['command']=['pwsh','-NoProfile','-File','Tools/Automation/Test-CanonicalFrontend590.ps1','-ArtifactDirectory','Tools/Artifacts/Frontend576/CodexFrontend590PlayerA'];stage['reason']='Concrete controller guard correction after588failure; focused synthetic falsifier passed before one corrected functional integration, no unchanged/timing-only replay. Same fresh binary checks native prefix failure journal/readback/once-retirement before expensive fullprofile.';stage['reaches']+=' New native-observer-failure case throws only after one actual nativeLOGO Update, then requires exact1Update/input/publication/observation, nativeclock prefix write/readback and once retirement before continuing.'
+old['sourcePins']=[dict(path=source.relative_to(r).as_posix(),sha256=hashlib.sha256(source.read_bytes()).hexdigest())]
+with (r/'Tools/Artifacts/Workflow/codex-frontend-590-player-A.json').open('x',encoding='utf-8') as f:json.dump(old,f,indent=2);f.write('\n')
+print('Created590runner/plan; no build/player execution')

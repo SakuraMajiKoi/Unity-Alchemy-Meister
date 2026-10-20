@@ -9,7 +9,7 @@ internal interface ISys4PreparedNativeRecordDrawHost
     bool Draw(int id);
 }
 //484B40 ensure and4864E0 copied raw ownership. Actual setter/draw producer remains required.
-internal sealed class Sys4NativeRecordRegistry
+internal sealed partial class Sys4NativeRecordRegistry
 {
     private readonly Sys4NativeGraphicsWaitState manager;
     private readonly Dictionary<int,Sys4NativeRecordMatrices> records=new Dictionary<int,Sys4NativeRecordMatrices>();

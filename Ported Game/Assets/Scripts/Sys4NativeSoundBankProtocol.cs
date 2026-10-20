@@ -50,8 +50,16 @@ internal sealed class Sys4NativeSoundBankProtocol : ISys4NativeSoundPlayingQuery
     private readonly Action<int, int> reportUnavailable;
     private readonly Func<int, int, int> applyVolume;
     internal int Disabled538 { get; set; }
-    // 0048A620 constructor-known: master530=10000, per-channel53C=0. Writers unassessed.
-    internal int Master530 { get; } = 10000;
+    // 0048A620 constructor-known: master530=10000, per-channel53C=0. Writer 0048B2B0 below (662).
+    internal int Master530 { get; private set; } = 10000;
+    // 0048B2B0 (trusted Ghidra 662 export): store +530, then 0048ACD0(i,+4FC[i]) for i=0..12 ascending; returns 1.
+    // No disabled/index precheck of its own; 0048ACD0 applies those per channel.
+    internal int SetMasterVolume(int master)
+    {
+        Master530 = master;
+        for (var channel = 0; channel < ChannelCount; channel++) applyVolume(channel, baseVolumes[channel]);
+        return 1;
+    }
     private readonly int[] gainBypass53C = new int[ChannelCount];
     internal int ReadGainBypass(int channel) { RequireCaptured(channel); return gainBypass53C[channel]; }
     internal bool Control408Present { get; set; }
@@ -107,7 +115,17 @@ internal sealed class Sys4NativeSoundBankProtocol : ISys4NativeSoundPlayingQuery
 
     //0048AAE0 uses unsigned bounds; unlike signed wrappers, negative is a
     // diagnosed invalid index. Disabled bypass precedes even index access.
+    // Diagnostic accounting (Stopwatch ticks in Load and Start across channels); measurement only (535).
+    internal static long LoadTicks, StartTicks;
+    internal static readonly long[] LoadPartTicks = new long[6]; // CreateChannel, decoder Initialize, SetPrimaryFormat, PrepareBuffer, CreateDecoder, post-load volume
+    private static void Part(int part, long began) => System.Threading.Interlocked.Add(ref LoadPartTicks[part], System.Diagnostics.Stopwatch.GetTimestamp() - began);
     internal int Start(int channel, int mode)
+    {
+        var began = System.Diagnostics.Stopwatch.GetTimestamp();
+        try { return StartCore(channel, mode); }
+        finally { System.Threading.Interlocked.Add(ref StartTicks, System.Diagnostics.Stopwatch.GetTimestamp() - began); }
+    }
+    private int StartCore(int channel, int mode)
     {
         if (Disabled538 != 0) return 1;
         if ((uint)channel >= ChannelCount) { reportInvalid(channel, true); return 0; }
@@ -163,6 +181,12 @@ internal sealed class Sys4NativeSoundBankProtocol : ISys4NativeSoundPlayingQuery
     // no inferred codec, primary buffer, allocation or readiness is supplied.
     internal int Load(int channel, Sys4NativeResourceCursor resource, ISys4NativeSoundLoadFactory factory)
     {
+        var began = System.Diagnostics.Stopwatch.GetTimestamp();
+        try { return LoadCore(channel, resource, factory); }
+        finally { System.Threading.Interlocked.Add(ref LoadTicks, System.Diagnostics.Stopwatch.GetTimestamp() - began); }
+    }
+    private int LoadCore(int channel, Sys4NativeResourceCursor resource, ISys4NativeSoundLoadFactory factory)
+    {
         if (resource == null) throw new ArgumentNullException(nameof(resource));
         if (factory == null) throw new ArgumentNullException(nameof(factory));
         if (Disabled538 != 0) { resource.Close(); return 1; }
@@ -180,7 +204,9 @@ internal sealed class Sys4NativeSoundBankProtocol : ISys4NativeSoundPlayingQuery
                         throw new NotSupportedException("Native Sound replacement destruction owner is uncaptured.");
                     old.Destroy();
                 }
+                var partAt = System.Diagnostics.Stopwatch.GetTimestamp();
                 var replacement = factory.CreateChannel(channel, gates[channel]);
+                Part(0, partAt);
                 channels[channel] = replacement;
                 var signature = resource.ReadKnownHeader();
                 // Authored native RIFF, OggS, AOGG little-endian markers.
@@ -188,23 +214,31 @@ internal sealed class Sys4NativeSoundBankProtocol : ISys4NativeSoundPlayingQuery
                     factory.ReportUnknownHeader(signature);
                 else
                 {
+                    partAt = System.Diagnostics.Stopwatch.GetTimestamp();
                     var decoder = factory.CreateDecoder(signature);
+                    Part(4, partAt);
                     if (replacement == null)
                         throw new NotSupportedException("Native Sound load dereferences an uncaptured null channel allocation.");
                     replacement.AdoptDecoder(decoder);
                     if (decoder == null)
                         throw new NotSupportedException("Native Sound load dereferences an uncaptured null decoder allocation.");
+                    partAt = System.Diagnostics.Stopwatch.GetTimestamp();
                     var format = decoder.Initialize(resource);
+                    Part(1, partAt);
                     if (format == null) factory.ReportDecoderFailure();
                     else
                     {
                         if (PrimaryFormatSet414 == 0)
                         {
                             PrimaryFormatSet414 = 1;
+                            partAt = System.Diagnostics.Stopwatch.GetTimestamp();
                             var result = factory.SetPrimaryFormat(format);
+                            Part(2, partAt);
                             if (result != 0) factory.ReportPrimaryFormatFailure(result);
                         }
+                        partAt = System.Diagnostics.Stopwatch.GetTimestamp();
                         succeeded = replacement.PrepareBuffer(format) != 0;
+                        Part(3, partAt);
                     }
                 }
             }
@@ -212,7 +246,9 @@ internal sealed class Sys4NativeSoundBankProtocol : ISys4NativeSoundPlayingQuery
         }
         if (!succeeded) { Unload(channel); return 0; }
         // Native applies gain after releasing gate/counter and ignores result.
+        var volumeAt = System.Diagnostics.Stopwatch.GetTimestamp();
         applyVolume(channel, baseVolumes[channel]);
+        Part(5, volumeAt);
         return 1;
     }
     public int Query(int channel)

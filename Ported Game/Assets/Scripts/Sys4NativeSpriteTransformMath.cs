@@ -9,6 +9,19 @@ internal static class Sys4NativeSpriteTransformMath
 {
     [DllImport("sys4_sprite_math",CallingConvention=CallingConvention.Cdecl)]private static extern int Sys4SpriteMathAbi();
     [DllImport("sys4_sprite_math",CallingConvention=CallingConvention.Cdecl)]private static extern int Sys4SpriteReciprocalEstimate(float value,out float output);
+    [ThreadStatic]private static float[]? matrixScratch;
+    // 540: rcpss is a pure function of its input bits on this CPU, so the last hardware result is reused for the same input bits (sprite W repeats per quad);
+    // every distinct input still comes from the native instruction.
+    [ThreadStatic]private static bool reciprocalCached;[ThreadStatic]private static int reciprocalInput;[ThreadStatic]private static float reciprocalOutput;
+    internal static long ReciprocalCalls,ReciprocalReused;
+    private static float ReciprocalEstimate(float w)
+    {
+        var bits=BitConverter.SingleToInt32Bits(w);
+        if(reciprocalCached&&bits==reciprocalInput){ReciprocalReused++;return reciprocalOutput;}
+        var status=Sys4SpriteReciprocalEstimate(w,out var estimate);
+        if(status!=0)throw new InvalidOperationException("Native sprite reciprocal hardware failed: "+status);
+        ReciprocalCalls++;reciprocalCached=true;reciprocalInput=bits;reciprocalOutput=estimate;return estimate;
+    }
     internal static void Prepare()
     {
         if(Sys4SpriteMathAbi()!=1)throw new InvalidOperationException("Native sprite math ABI mismatch.");
@@ -28,10 +41,11 @@ internal static class Sys4NativeSpriteTransformMath
     private static uint Raw(float value)=>unchecked((uint)BitConverter.SingleToInt32Bits(value));
     private static float Add(float a,float b)=>Single((double)a+b);
     private static float Multiply(float a,float b)=>Single((double)a*b);
-    private static float Sum(uint[] m,float x,float y,float z,int column,bool bulk)
+    // 540: the matrix words are read (and domain-checked) once per call into m; Single is idempotent on its own output, so every product/sum is unchanged.
+    private static float Sum(float[] m,float x,float y,float z,int column,bool bulk)
     {
-        var first=Add(Multiply(x,Read(m,column)),Multiply(y,Read(m,4+column)));
-        var third=Multiply(z,Read(m,8+column));var last=Read(m,12+column);
+        var first=Add(Multiply(x,m[column]),Multiply(y,m[4+column]));
+        var third=Multiply(z,m[8+column]);var last=m[12+column];
         return bulk?Add(Add(first,third),last):Add(first,Add(third,last));
     }
     internal static void TransformCoordinates(uint[] matrix,uint[] vertices,int count,int bulkThreshold,
@@ -46,18 +60,19 @@ internal static class Sys4NativeSpriteTransformMath
             estimates!=null&&(estimates.Length<count||ReferenceEquals(estimates,vertices)||ReferenceEquals(estimates,matrix)||ReferenceEquals(estimates,denominators)))
             throw new ArgumentException("Native sprite array requires16 matrix words, stride24 vertices and explicit10/12 bulk threshold.");
         var bulkCount=count>bulkThreshold?count&~3:0;
+        if(count==0)return;
+        var m=matrixScratch??=new float[16];for(var k=0;k<16;k++)m[k]=Read(matrix,k);
         for(var n=0;n<count;n++)
         {
             var at=vertexWordOffset+6*n;
             var x=Read(vertices,at);var y=Read(vertices,at+1);var z=Read(vertices,at+2);var bulk=n<bulkCount;
-            var w=Sum(matrix,x,y,z,3,bulk);
+            var w=Sum(m,x,y,z,3,bulk);
             if(w==0)throw new NotSupportedException("Native sprite zero W requires separate recovery.");
-            var status=Sys4SpriteReciprocalEstimate(w,out var estimate);
-            if(status!=0)throw new InvalidOperationException("Native sprite reciprocal hardware failed: "+status);
+            var estimate=ReciprocalEstimate(w);
             var product=Multiply(Multiply(estimate,w),estimate);
             var reciprocal=Single((double)Add(estimate,estimate)-product);
             if(denominators!=null)denominators[n]=Raw(w);if(estimates!=null)estimates[n]=Raw(estimate);
-            for(var column=0;column<3;column++)vertices[at+column]=Raw(Multiply(Sum(matrix,x,y,z,column,bulk),reciprocal));
+            for(var column=0;column<3;column++)vertices[at+column]=Raw(Multiply(Sum(m,x,y,z,column,bulk),reciprocal));
         }
     }
 }

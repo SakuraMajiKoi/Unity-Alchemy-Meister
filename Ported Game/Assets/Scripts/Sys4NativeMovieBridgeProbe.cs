@@ -17,12 +17,13 @@ public sealed class Sys4NativeMovieBridgeProbe
     {
         public readonly long PlaybackPass;public readonly int Hresult;
         public readonly double Current,Stop,Rate,WorkerMilliseconds;
+        internal readonly Sys4MovieControlTiming? Timing;
         public readonly int? AttenuationBefore,AttenuationAfter,AttenuationRestored;
         public readonly int AudioQueryHresult,AudioRestoreHresult;
         public readonly bool AudioAttempted;
         internal ControlReply(long pass,int hr,double current,double stop,double rate,double milliseconds,
-            int? before=null,int? after=null,int? restored=null,int audioQueryHr=0,int audioRestoreHr=0,bool attempted=false)
-        {PlaybackPass=pass;Hresult=hr;Current=current;Stop=stop;Rate=rate;WorkerMilliseconds=milliseconds;
+            int? before=null,int? after=null,int? restored=null,int audioQueryHr=0,int audioRestoreHr=0,bool attempted=false,Sys4MovieControlTiming? timing=null)
+        {PlaybackPass=pass;Hresult=hr;Current=current;Stop=stop;Rate=rate;WorkerMilliseconds=milliseconds;Timing=timing;
             AttenuationBefore=before;AttenuationAfter=after;AttenuationRestored=restored;AudioQueryHresult=audioQueryHr;AudioRestoreHresult=audioRestoreHr;AudioAttempted=attempted;}
     }
     private readonly object gate=new object();
@@ -58,7 +59,7 @@ public sealed class Sys4NativeMovieBridgeProbe
         if(observeFrames!=0){observedFrames=new byte[observeFrames][];observedSequences=new long[observeFrames];observedTicks=new long[observeFrames];}
         var mode=runtime?(systemClock?"--bridge-runtime-system":"--bridge-runtime"):controls?"--bridge-controls":"--bridge";
         var info=new ProcessStartInfo {FileName=executable,Arguments=$"{mode} {key.Width} {key.Height} {key.SurfaceGeneration}",UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true};
-        process=Process.Start(info)??throw new InvalidOperationException("Native bridge did not start.");
+        process=Kamidori.Scripting.Sys4OwnedProcessStart.Start(info)??throw new InvalidOperationException("Native bridge did not start.");
         stderr=process.StandardError.ReadToEndAsync();
         // Pipe reads are blocking for the worker lifetime. A dedicated reader
         // must not consume the thread-pool slots needed by parallel preparation
@@ -121,8 +122,8 @@ public sealed class Sys4NativeMovieBridgeProbe
         try
         {
             using var input=new BinaryReader(process.StandardOutput.BaseStream);
-            var magic=input.ReadUInt32();var segments=controls&&magic==0x34424D4Bu;
-            var wallTime=controls&&(magic==0x33424D4Bu||segments&&inlineControlContinuations);
+            var magic=input.ReadUInt32();var splitTiming=controls&&magic==0x35424D4Bu;var segments=controls&&(magic==0x34424D4Bu||splitTiming);
+            var wallTime=controls&&(magic==0x33424D4Bu||splitTiming||segments&&inlineControlContinuations);
             if(!wallTime&&!segments&&magic!=(controls?0x32424D4Bu:0x31424D4Bu))throw new InvalidDataException("Native research protocol differs.");
             lock(gate)nativeSegmentProtocol=segments;
             while(true)
@@ -172,9 +173,10 @@ public sealed class Sys4NativeMovieBridgeProbe
                     var id=input.ReadInt64();var pass=input.ReadInt64();var command=input.ReadInt32();var hr=input.ReadInt32();
                     var currentHr=input.ReadInt32();var stopHr=input.ReadInt32();var rateHr=input.ReadInt32();
                     var c=input.ReadDouble();var s=input.ReadDouble();var r=input.ReadDouble();var milliseconds=input.ReadDouble();
+                    var timing=Sys4MovieControlTiming.Read(input,splitTiming);
                     int? before=null,after=null,restored=null;var audioQueryHr=0;var audioRestoreHr=0;var attempted=false;
                     if(kind==6){audioQueryHr=input.ReadInt32();audioRestoreHr=input.ReadInt32();before=input.ReadInt32();after=input.ReadInt32();restored=input.ReadInt32();attempted=input.ReadInt32()!=0;}
-                    if(kind==6&&command==8&&!attempted){before=after=restored=null;}
+                    if(kind==6&&!attempted&&(command==8||audioQueryHr==unchecked((int)0x80004001))){before=after=restored=null;}
                     TaskCompletionSource<ControlReply> completion;
                     Exception? completionError=null;var canceled=false;
                     lock(gate)
@@ -196,7 +198,7 @@ public sealed class Sys4NativeMovieBridgeProbe
                     // without a thread-pool/frame hop. Never invoke under gate.
                     if(canceled)completion.TrySetCanceled();
                     else if(completionError!=null)completion.TrySetException(completionError);
-                    else completion.TrySetResult(new ControlReply(pass,hr,c,s,r,milliseconds,before,after,restored,audioQueryHr,audioRestoreHr,attempted));
+                    else completion.TrySetResult(new ControlReply(pass,hr,c,s,r,milliseconds,before,after,restored,audioQueryHr,audioRestoreHr,attempted,timing));
                 }
                 else if(kind==4){var calls=input.ReadInt32();lock(gate){runCalls=calls;retired=true;requests.Clear();}break;}
                 else throw new InvalidDataException("Unknown native record.");

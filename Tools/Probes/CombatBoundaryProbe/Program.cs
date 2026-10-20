@@ -8,10 +8,102 @@ using Kamidori.Vfs;
 try
 {
 ProbeProcessSafety.Initialize();
+if(args.Length==4&&args[2]=="--movie-video657"){await MovieVideo657Tests.RunAsync(args[0],args[1],args[3]);return;}
+if(args.Length==3&&args[2]=="--party-text658"){PartyText658Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--mission659"){Mission659Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--info660"){Info660Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--controls661"){Controls661Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--config662-inventory"){Config662Inventory.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--sound-settings662"){SoundSettings662Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--debug-field665"){DebugField665Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--font-selection664"){FontSelection664Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--save663"){Save663Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--config662"){Config662Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--ruby662"){Ruby662Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--party-item-use656"){PartyItemUse656Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--party-actions654"){PartyActions654Tests.Run(args[0],args[1]);PartyInteractive644Tests.Run(args[0],args[1]);DevelopmentInput647Tests.Run(args[0],args[1]);GameplayEquipment622Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--party-smoke652"){PartyInteractive644Tests.Run(args[0],args[1]);DevelopmentTiming643Tests.Run(args[1]);DevelopmentInput647Tests.Run(args[0],args[1]);DevelopmentReveal651Tests.Run(args[1]);PartySmoke652Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--development-reveal651"){PartyInteractive644Tests.Run(args[0],args[1]);DevelopmentTiming643Tests.Run(args[1]);DevelopmentInput647Tests.Run(args[0],args[1]);DevelopmentReveal651Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--development-input647"){PartyInteractive644Tests.Run(args[0],args[1]);DevelopmentTiming643Tests.Run(args[1]);DevelopmentInput647Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--party-interactive644"){PartyInteractive644Tests.Run(args[0],args[1]);DevelopmentTiming643Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--development-timing643"){DevelopmentTiming643Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--compatibility-sources639"){CompatibilitySources639Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--compatibility-timer637"){CompatibilityTimer637Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--selected-boundary636"){SelectedBoundary636Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--selected-record635"){SelectedRecord635Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--checkpoint-read633"){CheckpointRead633Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--interactive632"){InteractiveSession632Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--saved-field631-restore"){SavedField631Tests.Run(args[0],args[1],false);return;}
+if(args.Length==3&&args[2]=="--saved-field631"){SavedField631Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--party-presentation628"){PartyPresentation628Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--party-presentation627"){PartyPresentation627Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--party-entry-images626-physical"){PartyEntryImages626Tests.Physical(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--party-entry-images626"){PartyEntryImages626Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--party-images625-physical"){PartyImages625Tests.Physical(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--party-images625"){PartyImages625Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--party-entry623"){PartyEntry623Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--gameplay-equipment622"){GameplayEquipment622Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--gameplay-assignments621"){GameplayAssignments621Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--gameplay-recipe620"){GameplayRecipe620Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--gameplay-inventory619"){GameplayInventory619Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--script-identity618"){ScriptIdentityCatalog618Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--value-owner-checkpoint617"){ValueOwnerCheckpoint617Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--integer-owner-checkpoint616"){IntegerOwnerCheckpoint616Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--integer-checkpoint615"){IntegerFrameCheckpoint615Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--literal-call-writes613"){LiteralCallWrites613Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--scenario-preparation612"){ScenarioPreparation612Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--registry-checkpoint611"){RegistryCheckpoint611Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--record-checkpoint610"){RecordCheckpoint610Tests.Run(args[1]);RecordCheckpoint610Tests.ExistingRegressions(Path.Combine(args[1],"ExistingRecord"));return;}
+if(args.Length==3&&args[2]=="--view-checkpoint609"){ViewCheckpoint609Tests.Run(args[1]);ViewCheckpoint609Tests.ExistingRegressions(Path.Combine(args[1],"ExistingView"));return;}
+if(args.Length==3&&args[2]=="--queue-checkpoint608"){QueueCheckpoint608Tests.Run(args[1]);QueueCheckpoint608Tests.ExistingRegressions(Path.Combine(args[1],"ExistingQueue"));return;}
+if(args.Length==3&&args[2]=="--graphics-checkpoint607"){GraphicsWaitCheckpoint607Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--scenario-stages606"){CanonicalScenarioStages606Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--battle-music603"){CanonicalBattleMusic603Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--selected-music602"){CanonicalSelectedMusic602Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--device-checkpoint601"){CanonicalDeviceCheckpoint601Tests.Run(args[1]);NativeFlaggedInputTests.Run(args[1]);CanonicalReplayBinding598Tests.Run(Path.Combine(args[1],"ReplayBinding"));return;}
+if(args.Length==3&&args[2]=="--replay-binding598"){CanonicalReplayBinding598Tests.Run(args[1]);CanonicalBattlePump597Tests.Run(Path.Combine(args[1],"MoviePump"));return;}
+if(args.Length==3&&args[2]=="--battle-pump597"){CanonicalBattlePump597Tests.Run(args[1]);CanonicalGameSession555Tests.Run(Path.Combine(args[1],"GameSession"));CanonicalBudget562Tests.Run(Path.Combine(args[1],"Budget"),false);return;}
+if(args.Length==3&&args[2]=="--firstbattle587"){CanonicalFirstBattle587Tests.Run(args[1]);CanonicalFieldArrival586Tests.Run(args[1]);CanonicalGameStart585Tests.Run(args[1]);CanonicalStartup583Tests.Run(args[1]);CanonicalRouteInput582Tests.Run(args[1]);CanonicalRoute570Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--field-arrival586"){CanonicalFieldArrival586Tests.Run(args[1]);CanonicalGameStart585Tests.Run(args[1]);CanonicalStartup583Tests.Run(args[1]);CanonicalRouteInput582Tests.Run(args[1]);CanonicalRoute570Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--gamestart585"){CanonicalGameStart585Tests.Run(args[1]);CanonicalStartup583Tests.Run(args[1]);CanonicalRouteInput582Tests.Run(args[1]);CanonicalRoute570Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--startup583"){CanonicalStartup583Tests.Run(args[1]);CanonicalRouteInput582Tests.Run(args[1]);CanonicalRoute570Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--route-input582"){CanonicalRouteInput582Tests.Run(args[1]);CanonicalRoute570Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--ogg-retirement578"){OggRetirement578Tests.Run(args[1]);OggPreparationReadiness549Tests.Run(Path.Combine(args[1],"readiness"));OggPreparationCompletion550Tests.Run(Path.Combine(args[1],"completion"));BootstrapClient564Tests.Run(args[1]);CanonicalSave564Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--canonical-loop-music571"){CanonicalLoopMusic571Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--canonical-route570"){CanonicalRoute570Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--bootstrap-client564"){BootstrapClient564Tests.Run(args[1]);CanonicalSave564Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--canonical-publication575"){CanonicalPublication575Tests.Run(args[1]);BootstrapClient564Tests.Run(args[1]);CanonicalSave564Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--bootstrap-sound565"){BootstrapSoundOrdinal565Tests.Run(args[1]);NativeSoundPlayingQueryTests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--canonical-runtime566"){var deployed=RuntimeFiles566Tests.Run(args[0],args[1]);var soundScope=Path.Combine(args[1],"Sound");Directory.CreateDirectory(soundScope);CanonicalSound561Tests.Run(args[0],soundScope,deployed);var preflightScope=Path.Combine(args[1],"Preflight");Directory.CreateDirectory(preflightScope);BootstrapClient564Tests.Run(preflightScope);return;}
+if(args.Length==3&&args[2]=="--canonical-guard567"){CanonicalGuardLifetime567Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--canonical-registry568-audit"){CanonicalRegistry568Audit.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--canonical-admission569"){CanonicalAdmission569Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--bootstrap-inputs563"){BootstrapInputs563Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--canonical-budget562-regression"){CanonicalBudget562Tests.Run(args[1],false);var gameScope562=Path.Combine(args[1],"GameSession");Directory.CreateDirectory(gameScope562);CanonicalGameSession555Tests.Run(gameScope562);CanonicalWindowInput556Tests.Run(args[1]);NativeOwnedWindowInputTests.Run(args[1]);CanonicalFramePublication557Tests.Run(args[1]);LiveClock558Tests.Run(args[1]);TimedManager553Tests.Run(args[1]);var budgetVfs=new LegacyGameVfs(Path.Combine(args[0],"Ported Game/Original Game"),Path.Combine(args[0],"Ported Game/Mods"),Path.Combine(args[0],"Ported Game/Remaster"));var budgetHeader=Sys4Header.Parse(budgetVfs.ReadAllBytes("BTL.BIN"));HostClockJournalTests.Run(args[1]);RecordedNativeWaitTests.Run(budgetHeader,args[1]);RecordedNativeCallbackTests.Run(budgetHeader,args[1]);CooperativeShortSleepTests.Run(budgetHeader,args[1]);TimedCallbackContractTests.Run(args[0],budgetVfs,args[1]);NativeInputCallbackVmTests.Run(budgetHeader,args[1]);NativeHostCallbackVmTests.Run(budgetHeader,args[1]);return;}
+if(args.Length==3&&args[2] is "--canonical-budget562-before" or "--canonical-budget562"){CanonicalBudget562Tests.Run(args[1],args[2].EndsWith("before"));return;}
+if(args.Length==3&&args[2]=="--canonical-sound561"){CanonicalSound561Tests.Run(args[0],args[1]);args[2]="--sound-metadata561";}
+if(args.Length==3&&args[2]=="--sound-metadata561"){var completed=Path.Combine(args[1],"completion");var readiness=Path.Combine(args[1],"readiness");Directory.CreateDirectory(completed);Directory.CreateDirectory(readiness);OggPreparationCompletion550Tests.Run(completed);OggPreparationReadiness549Tests.Run(readiness);return;}
+if(args.Length==3&&args[2]=="--catalog-input560"){CatalogInput560Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--live-clock558"){LiveClock558Tests.Run(args[1]);TimedManager553Tests.Run(args[1]);Directory.CreateDirectory(args[1]);var liveVfs=new LegacyGameVfs(Path.Combine(args[0],"Ported Game/Original Game"),Path.Combine(args[0],"Ported Game/Mods"),Path.Combine(args[0],"Ported Game/Remaster"));var liveHeader=Sys4Header.Parse(liveVfs.ReadAllBytes("BTL.BIN"));HostClockJournalTests.Run(args[1]);RecordedNativeWaitTests.Run(liveHeader,args[1]);RecordedNativeCallbackTests.Run(liveHeader,args[1]);CooperativeShortSleepTests.Run(liveHeader,args[1]);TimedCallbackContractTests.Run(args[0],liveVfs,args[1]);return;}
+if(args.Length==3&&args[2]=="--canonical-frame557"){CanonicalFramePublication557Tests.Run(args[1]);CanonicalWindowInput556Tests.Run(args[1]);CanonicalGameSession555Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--canonical-input556"){CanonicalWindowInput556Tests.Run(args[1]);NativeOwnedWindowInputTests.Run(args[1]);CanonicalGameSession555Tests.Run(args[1]);HostClockJournalTests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--canonical-game555"){CanonicalGameSession555Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2] is "--audio-stall554-memory" or "--audio-stall554-heartbeat"){AudioStall554Tests.Run(args[0],args[1],args[2].EndsWith("heartbeat"));return;}
+if(args.Length==3&&args[2]=="--timed-manager553-regression"){Directory.CreateDirectory(args[1]);var timingVfs=new LegacyGameVfs(Path.Combine(args[0],"Ported Game/Original Game"),Path.Combine(args[0],"Ported Game/Mods"),Path.Combine(args[0],"Ported Game/Remaster"));var timingHeader=Sys4Header.Parse(timingVfs.ReadAllBytes("BTL.BIN"));HostClockJournalTests.Run(args[1]);RecordedNativeWaitTests.Run(timingHeader,args[1]);RecordedNativeCallbackTests.Run(timingHeader,args[1]);CooperativeShortSleepTests.Run(timingHeader,args[1]);TimedCallbackContractTests.Run(args[0],timingVfs,args[1]);return;}
+if(args.Length==3&&args[2]=="--timed-manager553"){TimedManager553Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--cold-music551"){BattleMusicCandidates551Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--ogg-completion550"){OggPreparationCompletion550Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--ogg-readiness549"){OggPreparationReadiness549Tests.Run(args[1]);return;}
+if(args.Length==3&&args[2]=="--parsed-input548"){CanonicalParsedInput548Tests.Run(args[1]);return;}
 if(args.Length==4&&args[3]=="--candidate-ogg382"){CandidateOggCodecTests382.Run(args[1],args[2]);return;}
 if(args.Length==4&&args[3]=="--candidate-signal384"){CandidateOggCodecTests382.Run(args[1],args[2]);CandidateOggCodecTests382.RunSignal384(args[1],args[2]);return;}
 if(args.Length==3&&args[2]=="--native-startup-modal360"){NativeJoinedRawBinding.TestAdvStartup(args[0],args[1],true,true,true,true,true,true,true,true,true,true,true,true,true,true);return;}
 if(args.Length==3&&args[2]=="--native-startup-op361"){NativeJoinedRawBinding.TestAdvStartup(args[0],args[1],true,true,true,true,true,true,true,true,true,true,true,true,true,true,true);return;}
+// 526: the 523 route with FIELD's keyboard approach instead of the drag, bounded 3000 passes after the accepted move.
+// 527: 526 plus later player turns by keyboard until the first BTL.BIN instruction (exploration; 60000 passes after the last move).
+if(args.Length==6&&args[2]=="--native-field-turns527"){NativeJoinedRawBinding.FieldKeyboardApproach=true;NativeJoinedRawBinding.MultiTurnKeys=true;NativeJoinedRawBinding.KeyRouteStopAfterPasses=60000;args[2]="--native-startup-title364";}
+if(args.Length==6&&args[2]=="--native-field-keys526"){NativeJoinedRawBinding.FieldKeyboardApproach=true;NativeJoinedRawBinding.KeyRouteStopAfterPasses=3000;args[2]="--native-startup-title364";}
+if(args.Length==6&&args[2]=="--native-title-gate534"){NativeJoinedRawBinding.TitleViaGate=true;try{NativeJoinedRawBinding.TestAdvStartup(args[0],args[1],true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,(vfs,settings)=>new NativeStartupSound(vfs,settings,args[3],args[4],args[5]),true);}finally{NativeJoinedRawBinding.WriteTitleGate(args[1]);}return;}
 if(args.Length==6&&args[2]=="--native-startup-title364"){NativeJoinedRawBinding.TestAdvStartup(args[0],args[1],true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,(vfs,settings)=>new NativeStartupSound(vfs,settings,args[3],args[4],args[5]),true);return;}
 if(args.Length==6&&args[2]=="--native-startup-title363"){NativeJoinedRawBinding.TestAdvStartup(args[0],args[1],true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,(vfs,settings)=>new NativeStartupSound(vfs,settings,args[3],args[4],args[5]));return;}
 if(args.Length==3&&args[2]=="--native-startup-title362"){NativeJoinedRawBinding.TestAdvStartup(args[0],args[1],true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true);return;}
@@ -33,6 +125,9 @@ if(args.Length==3&&args[2]=="--native-pcm-quantization370"){NativePcmQuantizatio
 if(args.Length==3&&args[2]=="--native-direct-movie-run357"){Directory.CreateDirectory(args[1]);PreparedNativeMovieLifecycleTests.RunDirectStart357(args[1]);return;}
 if(args.Length==3&&args[2]=="--native-session-bindings355"){Directory.CreateDirectory(args[1]);NativeSessionSaveTests.RunFreshBindings(new LegacyGameVfs(Path.Combine(args[0],"Ported Game/Original Game"),Path.Combine(args[0],"Ported Game/Mods"),Path.Combine(args[0],"Ported Game/Remaster")),args[1]);return;}
 if(args.Length==3&&args[2]=="--native-startup-opening-resume356"){NativeJoinedRawBinding.TestAdvStartup(args[0],args[1],true,true,true,true,true,true,true,true,true,true,true,true,true);return;}
+if(args.Length==3&&args[2]=="--native-modal-gate532"){NativeJoinedRawBinding.ModalViaGate=true;NativeJoinedRawBinding.TestAdvStartup(args[0],args[1],true,true,true,true,true,true,true,true,true,true,true,true,true,true);NativeJoinedRawBinding.WriteModalGate(args[1]);return;}
+if(args.Length==3&&args[2]=="--native-opening-gate532-resume"){NativeJoinedRawBinding.OpeningViaGate=true;NativeJoinedRawBinding.TestAdvStartup(args[0],args[1],true,true,true,true,true,true,true,true,true,true,true,true,true);return;}
+if(args.Length==3&&args[2]=="--native-opening-gate532"){NativeJoinedRawBinding.OpeningViaGate=true;NativeJoinedRawBinding.TestAdvStartup(args[0],args[1],true,true,true,true,true,true,true,true,true,true,true,true);return;}
 if(args.Length==3&&args[2]=="--native-startup-opening-manager354"){NativeJoinedRawBinding.TestAdvStartup(args[0],args[1],true,true,true,true,true,true,true,true,true,true,true,true);return;}
 if(args.Length==3&&args[2]=="--native-startup-opening353"){NativeJoinedRawBinding.TestAdvStartup(args[0],args[1],true,true,true,true,true,true,true,true,true,true,true);return;}
 if(args.Length==3&&args[2]=="--native-startup-entry352"){NativeJoinedRawBinding.TestAdvStartup(args[0],args[1],true,true,true,true,true,true,true,true,true,true);return;}
@@ -48,6 +143,12 @@ if(args.Length==3&&args[2]=="--native-adv-startup334"){NativeJoinedRawBinding.Te
 if(args.Length==3&&args[2]=="--native-adv-reset336"){NativeJoinedRawBinding.TestAdvStartup(args[0],args[1],true);return;}
 if(args.Length==3&&args[2]=="--native-startup-images337"){NativeJoinedRawBinding.TestAdvStartup(args[0],args[1],true,true);return;}
 if(args.Length==3&&args[2]=="--native-startup-parser333"){NativeStartupParserRecovery.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--native-concat193"){Directory.CreateDirectory(args[1]);var concatVfs=new LegacyGameVfs(Path.Combine(args[0],"Ported Game/Original Game"),Path.Combine(args[0],"Ported Game/Mods"),Path.Combine(args[0],"Ported Game/Remaster"));NativeConcatTests.Run(Sys4Header.Parse(concatVfs.ReadAllBytes("BTL.BIN")),args[1]);return;}
+if(args.Length==3&&args[2]=="--mod-system"){Directory.CreateDirectory(args[1]);ModSystemTests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--vfs-loose-inventory"){Directory.CreateDirectory(args[1]);VfsLooseInventory.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--append-inventory"){Directory.CreateDirectory(args[1]);AppendInventory.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--layer-config"){var home=Path.GetFullPath(args[0]);try{var layerVfs=new LegacyGameVfs(PortLayerConfiguration.GameDataDirectory(home),PortLayerConfiguration.Load(home).ActiveLayers(home,PortLayerConfiguration.GameDataDirectory(home)),Path.Combine(home,"Remaster"));Console.WriteLine("LOADS "+layerVfs.LayerSummary);}catch(Exception ex){Console.WriteLine("REFUSES "+ex.GetType().Name+": "+ex.Message);}return;}
+if(args.Length==3&&args[2]=="--native-polygon-hit"){Directory.CreateDirectory(args[1]);var polygonVfs=new LegacyGameVfs(Path.Combine(args[0],"Ported Game/Original Game"),Path.Combine(args[0],"Ported Game/Mods"),Path.Combine(args[0],"Ported Game/Remaster"));NativePolygonHitTests.Run(Sys4Header.Parse(polygonVfs.ReadAllBytes("BTL.BIN")),args[1]);return;}
 if(args.Length==3&&args[2]=="--native-transient-cleanup332"){Directory.CreateDirectory(args[1]);var cleanupVfs=new LegacyGameVfs(Path.Combine(args[0],"Ported Game/Original Game"),Path.Combine(args[0],"Ported Game/Mods"),Path.Combine(args[0],"Ported Game/Remaster"));NativeJoinedRawBinding.TestTransientCleanup(Sys4Header.Parse(cleanupVfs.ReadAllBytes("BTL.BIN")),args[1]);return;}
 if(args.Length==3&&args[2]=="--native-source-preparation312"){NativeReachedSourcePreparation.Run(args[0],args[1]);return;}
 if(args.Length==3&&args[2]=="--native-source-physical313"){NativeReachedSourcePhysicalPreparation.Run(args[0],args[1]);return;}
@@ -127,7 +228,7 @@ var nativePrefixInventory=args.Length==3&&args[2]=="--native-prefix-inventory";
 var nativeRecordMatrices=args.Length==3&&args[2]=="--native-record-matrices";
 var nativeRotation=args.Length==3&&args[2] is "--native-rotation-math" or "--native-finite-rotation";
 var nativeRecordLocal=args.Length==4&&args[2]=="--native-record-local-output";
-if (!fontSizeTransition&&!decoratedGlyphCache&&!directGlyph&&!directTextAdvance&&!fontHistory&&!completeFontLayout&&!fontGlobal&&!fontAspect&&!fontBootstrap&&!fontCatalog&&!fontRebuild&&!fontLayout&&!textEllipse&&!fontMetrics&&!numericText&&!nativeFont&&!glyphRaster&&!recordRaster&&!spritePosition&&!recordRegistry&&!spriteConnection&&!spriteVertices&&!dividedSource&&!spriteBatch&&!spriteGeometry&&!spriteTransform&&!spriteClip&&!nativeAmbient&&!ambientPivot&&!nativeRecordLocal&&!nativeRotation&&!nativeRecordMatrices&&!windowInitialization&&!windowGeometry&&!nativeViewPrefix&&!nativePrefixInventory&&!windowPivot&&!queueDevice&&!nativeViewHost&&!matrixMath&&!matrixBlend&&!nativeViewSites&&!nativeMovieWait&&!nativeMovieControls&&!queueProgress&&!queueFallback&&!queueFade&&!queueHost&&(args.Length is < 2 or > 3 || args.Length == 3 && args[2] is not ("--advance" or "--cancel" or "--surface-scan" or "--engage" or "--compact-engage" or "--timed" or "--exchange-review" or "--exchange-fixture" or "--animation-review" or "--movie-plan" or "--animated-engage" or "--movie-catalog" or "--prepared-target-raster" or "--prepared-target-sampling" or "--scenario-inventory" or "--native-queue-type3" or "--prepared-queue-blur")))
+if (!fontSizeTransition&&!decoratedGlyphCache&&!directGlyph&&!directTextAdvance&&!fontHistory&&!completeFontLayout&&!fontGlobal&&!fontAspect&&!fontBootstrap&&!fontCatalog&&!fontRebuild&&!fontLayout&&!textEllipse&&!fontMetrics&&!numericText&&!nativeFont&&!glyphRaster&&!recordRaster&&!spritePosition&&!recordRegistry&&!spriteConnection&&!spriteVertices&&!dividedSource&&!spriteBatch&&!spriteGeometry&&!spriteTransform&&!spriteClip&&!nativeAmbient&&!ambientPivot&&!nativeRecordLocal&&!nativeRotation&&!nativeRecordMatrices&&!windowInitialization&&!windowGeometry&&!nativeViewPrefix&&!nativePrefixInventory&&!windowPivot&&!queueDevice&&!nativeViewHost&&!matrixMath&&!matrixBlend&&!nativeViewSites&&!nativeMovieWait&&!nativeMovieControls&&!queueProgress&&!queueFallback&&!queueFade&&!queueHost&&(args.Length is < 2 or > 3 || args.Length == 3 && args[2] is not ("--advance" or "--cancel" or "--surface-scan" or "--engage" or "--compact-engage" or "--timed" or "--exchange-review" or "--exchange-fixture" or "--animation-review" or "--movie-plan" or "--animated-engage" or "--movie-catalog" or "--prepared-target-raster" or "--prepared-target-sampling" or "--scenario-inventory" or "--native-queue-type3" or "--prepared-queue-blur" or "--native-operand-text")))
     throw new ArgumentException("Usage: CombatBoundaryProbe <workspace-root> <artifact-directory> [--advance|--cancel|--surface-scan|--engage|--timed]");
 var advance = args.Length == 3;
 var cancel = args.Length == 3 && args[2] == "--cancel";
@@ -145,6 +246,7 @@ var vfs = new LegacyGameVfs(Path.Combine(root, "Ported Game", "Original Game"),
 if(args.Length==3&&args[2]=="--scenario-inventory"){ScenarioEventInventory.Run(vfs,output);return;}
 if(args.Length==3&&args[2]=="--native-queue-type3"){NativeQueueType3Tests.Run(root,output);return;}
 if(args.Length==3&&args[2]=="--prepared-queue-blur"){PreparedQueueBlurTests.Run(output);return;}
+if(args.Length==3&&args[2]=="--native-operand-text"){NativeOperandTextTests.Run(output);return;}
 if(queueDevice){TargetDeviceCreationTests.RunAfterOracle(root,args[3]);return;}
 if(windowInitialization){NativeWindowInitializationTests.Run(vfs,output);NativeWindowInitializationTests.Run(vfs,output,Sys4NativeWindowPrecision.Double53);NativeWindowGeometryTests.Run(Path.Combine(root,"Tools/Artifacts/CombatC3Animated/NativeWindowPrecision219/x86"),output,Sys4NativeWindowPrecision.Double53);return;}
 if(nativePrefixInventory){NativePrefixOwnershipInventory.Run(vfs,output);return;}

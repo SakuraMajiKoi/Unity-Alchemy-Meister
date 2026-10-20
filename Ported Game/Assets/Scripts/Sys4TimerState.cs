@@ -10,6 +10,30 @@ public sealed class Sys4TimerState
     internal bool HasYieldRequest => _yieldRequested;
     private ulong _nextCallbackTimeMilliseconds;
     internal uint NativeCallbackOrigin=>_nativeCallbackOrigin;
+    internal ISys4RecordedHostClock? RecordedClock=>_nativeClock;
+    // Sticky provenance for development resume. This is observed legacy-port
+    // phase remapping, never a recovered historical native clock origin.
+    internal bool UsesCompatibilityCallbackPhase {get;private set;}
+    internal void AttachCompatibilityClockFromLegacyCallbackPhase(ISys4RecordedHostClock clock)
+    {
+        if(_nativeClock!=null)throw new System.InvalidOperationException("Compatibility clock already attached.");
+        ValidateNativeClockOrigin(clock);
+        // Restrict the bridge to a witnessed registered timer in the native
+        // positive signed elapsed domain. Other histories need their own proof.
+        if(CallbackRegistrationCount==0||CallbackTargetWordOffset<0||CallbackDuration>int.MaxValue||
+            _nextCallbackTimeMilliseconds<CallbackDuration)
+            throw new System.InvalidOperationException("Compatibility callback phase is unavailable.");
+        var legacyOrigin=_nextCallbackTimeMilliseconds-CallbackDuration;
+        if(VirtualTimeMilliseconds<legacyOrigin||VirtualTimeMilliseconds-legacyOrigin>int.MaxValue)
+            throw new System.InvalidOperationException("Compatibility callback elapsed domain is unsupported.");
+        AttachNativeClock(clock);
+        // The recorded-clock contract returns normalized virtual DWORD time
+        // (WorkspaceHostClockJournal.Clock.Observe), not raw host timeGetTime.
+        // Preserve the port deadline at attachment. Sampling then subtracting
+        // the old elapsed interval would incorrectly postpone it by setup time.
+        UsesCompatibilityCallbackPhase=true;
+        _nativeCallbackOrigin=unchecked((uint)legacyOrigin);
+    }
     internal bool NativeClockEnabled{[MethodImpl(MethodImplOptions.AggressiveInlining)]get=>_nativeClock!=null;}
     internal bool IsNativeClock(ISys4RecordedHostClock clock)=>ReferenceEquals(_nativeClock,clock);
     internal void AttachNativeClock(ISys4RecordedHostClock clock)
@@ -37,6 +61,16 @@ public sealed class Sys4TimerState
     internal void BeginNativeHostPass()
     {if(_nativeClock!=null)Observe(Sys4ClockOperation.Manager);}
     internal uint ObserveNativeManager()=>Observe(Sys4ClockOperation.Manager);
+    // 004085D0: Sleep1 for a far record, Sleep(delay<50) before dispatch, Sleep0 after dispatch.
+    // Sleep itself does not observe the clock; caller retains its pre-sleep elapsed sample.
+    internal void SleepNativeTimedBranch(int milliseconds,bool yield)
+    {
+        if(_nativeClock==null||NativeSleepPending||NativeShortSleepPending||milliseconds is <0 or >=50)
+            throw new System.InvalidOperationException("Timed manager sleep requires an idle recorded clock and duration0..49.");
+        _nativeClock.Sleep(Sys4ClockOperation.TimedBranchSleep,milliseconds);
+        LastSleepDuration=(uint)milliseconds;SleepRequestCount++;
+        if(yield)_yieldRequested=true;
+    }
     internal void SleepNativeModalZero()
     {
         if(_nativeClock==null||NativeSleepPending||NativeShortSleepPending)

@@ -22,16 +22,21 @@ public static class TitleAssetResolver
         }
 
         throw new DirectoryNotFoundException(
-            "Kamidori data not found. Populate 'Ported Game/Original Game' or pass --game-data <directory>.");
+            "Kamidori data not found. Populate 'Ported Game/Original Game/Kamidori' or pass --game-data <directory>.");
     }
 
     public static LegacyGameVfs CreateVfs()
     {
         var contentRoot = ResolveContentRoot();
-        return new LegacyGameVfs(
-            ResolveGameDataDirectory(),
-            ArgumentValue("--mods") ?? Path.Combine(contentRoot, "Mods"),
-            ArgumentValue("--remaster") ?? Path.Combine(contentRoot, "Remaster"));
+        var remaster = ArgumentValue("--remaster") ?? Path.Combine(contentRoot, "Remaster");
+        // An explicit --mods keeps the historical flat mods root; otherwise Ported Game/config.ini selects the Append, Patch
+        // and Mods layers that load (PortLayerConfiguration).
+        var flatMods = ArgumentValue("--mods");
+        var gameData = ResolveGameDataDirectory();
+        if (flatMods != null)
+            return new LegacyGameVfs(gameData, flatMods, remaster);
+        var configuration = PortLayerConfiguration.Load(contentRoot);
+        return new LegacyGameVfs(gameData, configuration.ActiveLayers(contentRoot, gameData), remaster);
     }
 
     public static Texture2D LoadBmp(IReadOnlyVfs vfs, string logicalId) =>
@@ -54,13 +59,13 @@ public static class TitleAssetResolver
         if (!string.IsNullOrWhiteSpace(environmentPath))
             yield return Path.GetFullPath(environmentPath);
 
-        yield return Path.Combine(ResolveContentRoot(), "Original Game");
-        yield return Path.GetFullPath(Path.Combine(Environment.CurrentDirectory, "Original Game"));
+        // One subfolder per game inside Original Game; this port loads Original Game/Kamidori.
+        yield return PortLayerConfiguration.GameDataDirectory(ResolveContentRoot());
+        yield return PortLayerConfiguration.GameDataDirectory(Path.GetFullPath(Environment.CurrentDirectory));
     }
 
-    public static string ResolveContentRoot() => Application.dataPath.EndsWith("_Data", StringComparison.OrdinalIgnoreCase)
-        ? Path.GetFullPath(Path.Combine(Application.dataPath, "..", ".."))
-        : Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
+    public static string ResolveContentRoot() =>
+        Kamidori.Runtime.WorkspaceContentRoot.Resolve(Application.dataPath,File.Exists);
 
     public static string ResolveWorkspaceSaveDirectory() =>
         Path.Combine(ResolveContentRoot(), "Saves");

@@ -15,13 +15,15 @@ internal sealed class Sys4NativeTimingHost
     private readonly TaskCompletionSource<bool> ready=new(TaskCreationOptions.RunContinuationsAsynchronously);
     private readonly TaskCompletionSource<bool> retired=new(TaskCreationOptions.RunContinuationsAsynchronously);
     private readonly Thread worker;
+    private readonly Action<int> blockingSleep;
     private readonly object gate=new();
     private volatile bool retiring;
     private volatile bool completed=true;
     private uint duration;
     internal Task Ready=>ready.Task;
-    internal Sys4NativeTimingHost()
+    internal Sys4NativeTimingHost(Action<int>? blockingSleep=null)
     {
+        this.blockingSleep=blockingSleep??Thread.Sleep;
         worker=new Thread(Run){IsBackground=true,Name="SYS4 authored short sleeps"};
         try{worker.Start();}catch{request.Dispose();throw;}
     }
@@ -49,7 +51,28 @@ internal sealed class Sys4NativeTimingHost
     {
         if(milliseconds is <1 or >4)throw new ArgumentOutOfRangeException(nameof(milliseconds));
         if(retiring)throw new InvalidOperationException("Native timing host is retiring.");
-        Thread.Sleep((int)milliseconds);
+        blockingSleep((int)milliseconds);
+    }
+    internal void SleepModal(uint milliseconds)
+    {
+        if(milliseconds!=0)throw new ArgumentOutOfRangeException(nameof(milliseconds));
+        if(retiring)throw new InvalidOperationException("Native timing host is retiring.");
+        blockingSleep(0);
+    }
+    internal void SleepTimedBranch(uint milliseconds)
+    {
+        if(milliseconds>=50)throw new ArgumentOutOfRangeException(nameof(milliseconds));
+        if(retiring)throw new InvalidOperationException("Native timing host is retiring.");
+        blockingSleep((int)milliseconds);
+    }
+    // Loading joins Ready before creating the live journal. Each existing
+    // purpose keeps its own operation; modal/manager sleeps never occupy the
+    // asynchronous authored-short-sleep worker or fabricate a clock sample.
+    internal (WorkspaceHostClockJournal Journal,WorkspaceHostClockJournal.Clock Clock) Record(int input,ulong virtualOrigin)
+    {
+        if(retiring||!ready.Task.IsCompleted)throw new InvalidOperationException("Native timing host is not ready.");
+        ready.Task.GetAwaiter().GetResult();
+        return WorkspaceHostClockJournal.Record(input,virtualOrigin,Sample,StartShortSleep,ShortSleepCompleted,SleepTail,SleepModal,SleepTimedBranch);
     }
     internal Task RetireAsync()
     {

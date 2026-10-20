@@ -5,6 +5,7 @@ struct MovieControlReply {
     MovieControlRequest request{};LONG operationResult=S_OK,currentResult=S_OK,stopResult=S_OK,rateResult=S_OK;
     double current=0,stop=0,rate=0,stopCurrent=0,workerMs=0;
     // Numeric research telemetry only; deliberately absent from KMB2 ABI.
+    bool runTimingMeasured=false,postQueriesMeasured=false;
     double muteMs=0,runBeginMs=0,runEndMs=0,runMs=0;
     double postCurrentMs=0,postStopMs=0,postRateMs=0;
     double stateMs=0;OAFilterState graphState=State_Stopped;

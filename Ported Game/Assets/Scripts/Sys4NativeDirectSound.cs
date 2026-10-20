@@ -46,6 +46,16 @@ internal static class Sys4DirectSoundCom
         if (self == IntPtr.Zero) throw new NotSupportedException("Native Sound COM owner is absent.");
         return Marshal.GetDelegateForFunctionPointer<T>(Marshal.ReadIntPtr(Marshal.ReadIntPtr(self), index * IntPtr.Size));
     }
+    // Host setup warm-up (535): generates the interop stub of every COM slot delegate type once, over a valid function pointer of a live owner, without invoking any.
+    // The first call per delegate type otherwise generates its stub inside the first Sound load of a VM pass. No COM method runs, so no device state changes.
+    internal static int WarmInteropStubs(IntPtr owner)
+    {
+        if (owner == IntPtr.Zero) throw new NotSupportedException("Native Sound COM owner is absent.");
+        var function = Marshal.ReadIntPtr(Marshal.ReadIntPtr(owner), 0); var count = 0;
+        foreach (var type in typeof(Sys4DirectSoundCom).GetNestedTypes(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic))
+            if (typeof(Delegate).IsAssignableFrom(type) && !type.ContainsGenericParameters) { Marshal.GetDelegateForFunctionPointer(function, type); count++; }
+        return count;
+    }
     internal static void ReleaseOwned(ref IntPtr owner)
     {
         if (owner == IntPtr.Zero) return;
@@ -276,6 +286,8 @@ internal sealed class Sys4NativeDirectSoundBank : IDisposable
 // back on Unlock, so bytes refill does not write keep their physical contents.
 internal sealed class Sys4NativeDirectSoundChannel : ISys4NativeSoundChannelDevice
 {
+    // Diagnostic accounting (Stopwatch ticks in Prepare and in Lock+Unlock across channels); measurement only (535).
+    internal static long PrepareTicks, LockTicks;
     private readonly Sys4NativeDirectSoundBank bank;
     private readonly int channel;
     private readonly IntPtr[] handles;
@@ -298,6 +310,12 @@ internal sealed class Sys4NativeDirectSoundChannel : ISys4NativeSoundChannelDevi
     internal int RingBytes => staging.Length;
 
     public int Prepare(object format, int bufferBytes)
+    {
+        var began = System.Diagnostics.Stopwatch.GetTimestamp();
+        try { return PrepareCore(format, bufferBytes); }
+        finally { System.Threading.Interlocked.Add(ref PrepareTicks, System.Diagnostics.Stopwatch.GetTimestamp() - began); }
+    }
+    private int PrepareCore(object format, int bufferBytes)
     {
         RequireLive();
         if (bufferBytes <= 0) throw new NotSupportedException("Uncaptured Sound ring size.");
@@ -344,6 +362,12 @@ internal sealed class Sys4NativeDirectSoundChannel : ISys4NativeSoundChannelDevi
 
     public int Lock(int offset, int count, out Sys4NativeSoundBufferLock regions)
     {
+        var began = System.Diagnostics.Stopwatch.GetTimestamp();
+        try { return LockCore(offset, count, out regions); }
+        finally { System.Threading.Interlocked.Add(ref LockTicks, System.Diagnostics.Stopwatch.GetTimestamp() - began); }
+    }
+    private int LockCore(int offset, int count, out Sys4NativeSoundBufferLock regions)
+    {
         if (lockedOffset >= 0) throw new NotSupportedException("Nested Sound buffer lock is uncaptured.");
         regions = default;
         int result = Sys4DirectSoundCom.Slot<Sys4DirectSoundCom.Lock>(buffer, Sys4DirectSoundCom.SlotLock)(buffer, unchecked((uint)offset), unchecked((uint)count), out var first, out var firstBytes, out var secondPointer, out var secondBytes, 0);
@@ -362,6 +386,12 @@ internal sealed class Sys4NativeDirectSoundChannel : ISys4NativeSoundChannelDevi
     }
 
     public int Unlock(Sys4NativeSoundBufferLock regions)
+    {
+        var began = System.Diagnostics.Stopwatch.GetTimestamp();
+        try { return UnlockCore(regions); }
+        finally { System.Threading.Interlocked.Add(ref LockTicks, System.Diagnostics.Stopwatch.GetTimestamp() - began); }
+    }
+    private int UnlockCore(Sys4NativeSoundBufferLock regions)
     {
         if (lockedOffset < 0 || regions.First != staging || regions.Offset != lockedOffset) throw new NotSupportedException("Sound unlock does not match its lock.");
         if (lockedFirstBytes != 0) Marshal.Copy(staging, lockedOffset, lockedFirst, (int)lockedFirstBytes);

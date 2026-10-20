@@ -49,6 +49,14 @@ public sealed class Sys4AudioState
             throw new System.InvalidOperationException("Native SE requires a fresh explicit owner.");
         nativeSe=owner;
     }
+    private ISys4NativeSoundSettings? nativeSettings;
+    // 662: canonical 0xC6/0x1BA native setting dispatch on the shared Sound owner.
+    internal void AttachNativeSoundSettings(ISys4NativeSoundSettings owner)
+    {
+        if(owner==null||nativeSettings!=null)
+            throw new System.InvalidOperationException("Native sound settings require a fresh explicit owner.");
+        nativeSettings=owner;
+    }
     internal void ValidateNativeSoundSave()
     {
         if(nativeSoundPlaying!=null||nativeSe!=null)
@@ -147,9 +155,13 @@ public sealed class Sys4AudioState
     {
         if (unchecked((uint)bank) >= _nativeVolumeBanks.Length)
             return false;
+        // 0041E760: per-bank native setter (movie propagation precedes the bank1 music setter).
+        nativeSettings?.SetVolume(bank, value);
         // PCM0046DEA0 routes the normal base setter to Sound channel11.
         // This deliberately applies physical gain as well; fade-only updates
         // use the distinct backend ApplyPhysicalVolume operation.
+        // Canonical music base (direct or journal-bound): 00469DF0 sets the paired backend, then the current one.
+        if(bank==1&&_nativeBgmBackend is ISys4NativePairedMusicVolume {HasPairedVolume:true} paired)paired.SetPairedVolume(value);
         if(bank==1&&_nativeBgmBackend!=null)_nativeBgmBackend.SetBaseAndPhysicalVolume(value);
         _nativeVolumeBanks[bank] = value;
         VolumeBankWriteCount++;
@@ -165,8 +177,9 @@ public sealed class Sys4AudioState
         }
         // PCM0046DF00 reads stored Sound+528, never the last ducked gain.
         // Keep the observation in the attached ordered backend journal.
-        value = bank==1&&_nativeBgmBackend!=null
-            ?_nativeBgmBackend.ReadStoredBaseVolume():_nativeVolumeBanks[bank];
+        // 663B: with canonical settings, a known stored sound_Volume1 answers (0xC5 reads the stored configuration).
+        value = bank==1&&nativeSettings?.StoredMusicVolume is int stored?stored
+            :bank==1&&_nativeBgmBackend!=null?_nativeBgmBackend.ReadStoredBaseVolume():_nativeVolumeBanks[bank];
         return true;
     }
 
@@ -174,9 +187,20 @@ public sealed class Sys4AudioState
     {
         if (bank is < 1 or > 4)
             return false;
+        // 663B: before the first Music Off, keep the PCM stored base as the stored sound_Volume1 stand-in.
+        if(bank==1&&value==0&&nativeSettings is {StoredMusicVolume:null,StoredMusic:>=0}&&_nativeBgmBackend!=null)
+            nativeSettings.CaptureMusicVolume(_nativeBgmBackend.ReadStoredBaseVolume());
+        nativeSettings?.SetEnabled(bank, value); // 0041E910.
         _nativeEnableBanks[bank] = value;
         EnableBankWriteCount++;
         return true;
+    }
+
+    // Stored sound_Music selector (movie category1 enable is selector>=0), canonical settings only.
+    internal bool TryGetNativeStoredMusic(out int value)
+    {
+        value = nativeSettings?.StoredMusic ?? 0;
+        return nativeSettings != null;
     }
 
     public bool TryGetNativeEnableBank(int bank, out int value)
@@ -186,7 +210,7 @@ public sealed class Sys4AudioState
             value = 0;
             return false;
         }
-        value = _nativeEnableBanks[bank];
+        value = bank == 1 && nativeSettings != null ? nativeSettings.QueryMusicEnabled() : _nativeEnableBanks[bank];
         return true;
     }
 

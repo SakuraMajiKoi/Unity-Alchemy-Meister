@@ -940,7 +940,7 @@ Later startup proof corrects the earlier consumer-only inference. Engine input i
 CONFIG2 helper `0x7CC8` maps `global[0x3224]`: `1` performs character-color table lookup; `0` retains static secondary `0x545454`; `-1` changes secondary to white, effect to `1`, and displacement pair to zero. Other modes use effect `3` and pair `(1,1)`. Foreground proof produces distinct screenshots/hashes for all modes. SELFONT selection is also closed: row 49 and row 50 create the same authored list at different vertical anchors, write the selected installed face into their respective global strings, and return through the script call stack. Both row Default callbacks restore patched-script faces. Confidence: high for CONFIG2 effect modes, native sampling, physical cancel/selection, separate anchors, and Default restoration. Effect `2`, unused by this CONFIG2 route, remains unclaimed beyond its observed extra primary pass.
 ## Configured cursor application (`0x087`)
 
-Native handler `0x00416B80` has zero operands. It writes one to active-context progress field `engine + 0x58014 + context*0x78`, calls `0x0048D110`, and conditionally calls `0x0048C7D0` when `engine+0x462C != 0`. Helper `0x0048D110` invokes Win32 `SetCursor` with configured handle `engine+0x408`, then mirrors that handle to `engine+0x40C`. Conditional helper resets native cursor/window constraints and dispatches host operations `0x22/0x23`.
+Native handler `0x00416B80` has zero operands. It writes one to active-context progress field `engine + 0x58014 + context*0x78`, calls `0x0048D110`, and conditionally calls `0x0048C7D0` when `engine+0x462C != 0`. Helper `0x0048D110` invokes Win32 `SetCursor` with configured handle `engine+0x408`, then mirrors that handle to `engine+0x40C`. **Correction (2026-10-13, `codex-response-3031e227`):** the handler prepares cursor owner R = VM+0xA4748 for the helper. The fields are R+0x408/R+0x40C, i.e. VM+0xA4B50/VM+0xA4B54, not VM-root offsets. The helper reloads R+0x408 after SetCursor and mirrors the reloaded word; it does not store SetCursor's returned handle. The conditional `0x0048C7D0` runs on VM+0x1C38 when `[VM+0x462C] != 0`; the managed handler does not model that condition yet (see 0x086 below). Conditional helper resets native cursor/window constraints and dispatches host operations `0x22/0x23`.
 
 Managed VM sets progress one and records `ConfiguredCursorApplyCount`; Unity presentation may consume that request, but automated tests must never call global desktop cursor APIs. Synthetic proof executes one request. Authentic CGMODE full-display cancel crosses `0x087 @ 0x488C`, removes layer `0x15F90`, and restores Gallery shell. Exact suite passes under `Ported Game/TestArtifacts/gallery-full-display-087/`. Native evidence: `Tools/Artifacts/OpcodeBatch/native-active-census-gap/opcode-087.txt` and `Tools/Artifacts/OpcodeBatch/native-gallery-087/`.
 ## C3 canonical digit245 correction — 2026-10-06
@@ -1180,3 +1180,57 @@ Progress358: prepared canonical backend now exposes direct689C0 Run with explici
 
 Progress359: constructor-empty legacy56E5C modal branch now has an internal owned service preserving captured pre-EOF local768, consuming-input poll, removal only of bit10, ascending0..999 cancellation and one native Sleep0. Partial cancellation acknowledgments retain flags/input/cursor until completion; final bank presence clears/reasserts2000 independently of9F6EC or playing state. Unknown legacy owner rejects before mutation. Backend cancellation tests scheduled/retained flags&5==4, queries fresh StopTime then seeks exact double stop, with no effect mute, stop-minus0.001, extra Run or invented EOF; retirement joins submitted work. Forty-one state/input checks and two real muted MVB010 cancellation/EOF cases PASS in fresh full .NET twice and pinned Unity, zero active uploads/grids. Modal host/render maxima1.9406/2.4391ms .NET,2.0567ms Unity; async acknowledgment gaps separately scoped. Static control batch confirms210 uses69330 graph teardown then surface clear, distinct from69350 forced effects;211 saves current, Stop, resumes through seek plus Run43C. Controls/VM20F/replay remain unsupported. Readable LOGO/OP and OpenMaid consulted; Kamidori numeric evidence authoritative, no Accept/Cancel approximation. Shipping/checkpoints/GPU unchanged; factory off, no native timing synthesis/save/video/gameplay acceptance. Evidence:Tools/Artifacts/CombatC3Animated/NativeModal359Acceptance.json.
 
+
+## Point-in-polygon `0x147` (2026-10-13)
+
+Native contract: Codex responses `0efa1bda`, `c5d05f0e` and `d0ecf44d` to request `claude-request-5c96917a`.
+- Six operands, progress marker 13.
+- Reads N2 (x) and N3 (y) as integers, then N4/N5 as tag-12 local pointers to the encoded X/Y cell arrays, then N6 (count).
+- Allocates `8*N6` bytes unsigned; an overflowing request asks for `FFFFFFFF`.
+- Decodes the points, then calls `CreatePolygonRgn(points, N6, 2 = WINDING)`.
+- On success, `PtInRegion` normalised to 0/1 is written to N1 (encoded tag 9), then `DeleteObject`, then the buffer is freed.
+- A NULL region goes to diagnostic `004034E0` and then writes N1 = 0.
+
+Managed: `Sys4Vm.PolygonHit.cs` calls the same GDI functions, so boundary rules come from the OS API, not a reimplementation. It refuses to run (InvalidOperand) on:
+- a NULL region, because the diagnostic is unrecovered;
+- an allocation request that overflows (every negative count);
+- operand tags other than the proven ones (pointer tag 12 for N4/N5, tag 9 for N1).
+
+Synthetic full-VM checks: `Tools/Artifacts/CombatC3Animated/NativePolygonHit524/native-polygon-hit-tests.json` (10 PASS, interior and exterior points, convex and concave). Edge results are recorded but not asserted: left/top inside, right/bottom outside.
+
+Authentic sites: STUDIO.BIN and ARRANGE.BIN only, not on the canonical first-battle route, so there is no authentic-site runtime proof yet.
+
+## String concatenation (`0x193`) — 2026-10-13
+
+**Source.** Codex's exhaustive numeric export of handler `0x0042CA00` (`Doc/Game Systems/Opcodes/ExhaustivePass/Audit1/fresh-export/opcode-193.txt`; dispatch slot `0x9FD4C`).
+
+**Handler steps:**
+1. Write progress **7** to `VM+0x58014+0x78*[VM+0x57FA0]`.
+2. Resolve operand **3**, then operand **2**, through the shared string-operand resolver `0x00425750`.
+3. Call `0x00425D90(&tmp, operand2, operand3)`.
+4. Pass `tmp` to the operand-1 string writer `0x0042C600`, the same writer `0x192` uses.
+5. Release the three `std::string` temporaries (SSO capacity test at `+0x14` against 16, free via `0x00556960`).
+
+**Later scoped primary evidence (reviewed 2026-10-15).** The original missing-export/inference statement is superseded by the selected normal helper/caller joins in [StringHandlerInlineCleanupJoins](<Game Systems/Opcodes/StringHandlerInlineCleanupJoins-Codex-2026-10-13.md>) and [StringNormalPrefixDispatchJoins](<Game Systems/Opcodes/StringNormalPrefixDispatchJoins-Codex-2026-10-14.md>). The936 profile-expanded prepared caller states establish ordinary192/193 progress, operand order, short concat/writer and inline temporary cleanup under their supplied banks/callees/ABI. Selected short193 cases produce left bytes followed by the right first-NUL extent with no separator. This is conditional byte-state evidence, not complete string/allocator/lifetime/error/native-player fidelity; do not generalize it to unlimited length or allocation failure.
+
+**Managed handler.** `Sys4Vm.TryConcatStrings` reads both sources with the 0x192 operand-text route (integer operands become signed decimal CP932 full-width text) and writes through the 0x192 destination resolver. Operand kinds outside the proven routes fail closed.
+- **Synthetic tests:** `Tools/Artifacts/CombatC3Animated/NativeConcat193Tests/native-concat193-tests.json`, probe mode `--native-concat193`, 10 checks. They cover:
+  - progress 7;
+  - operand 3 resolved before operand 2, shown by the order of unbound-pointer errors;
+  - integer and signed text;
+  - a destination aliasing both sources;
+  - empty unset strings;
+  - fail-closed destination and arity.
+
+**Implementation reconciliation (C-019).** Current `TryAssignString` writes progress5 before reading operand2; `TryConcatStrings` writes7, resolves3 then2 and writes destination1. The earlier statement that managed192 omits progress is stale. This source review is not a new runtime test or native verification promotion.
+
+**Still open (C-013/C-019):** legal stream/bank/scratch producers and epochs, full caller/callee/return contracts, remaining operand forms, longer storage/allocation/free/failure behavior and canonical byte-string/lifetime publication. Existing parked investigations remain excluded. Reuse the936 proof rather than repeat smaller fixture projections. The runtime193 comment still describes the original inference; reconcile that comment at the next source-edit boundary, preserving the tested frozen build until its run completes.
+
+## ADV current window `0x80` and window origin `0x198` (Claude658, 2026-10-19)
+
+Static evidence (read-only capstone over `age.exe` `977923a7…`; dispatch registration 004149E4, table base VM `+0x9F700`, cross-check `0x8B`→41D390): `Tools/Artifacts/CombatC3Animated/ClaudeAdvOverflow658Static/`.
+
+- `0x80(v)` → 0041CE30: progress 3; operand 1 (4198D0); VM `+0x14E04` = text `+0x4CC` current ADV layout. Port: `NativeInterfaceMode` delegates to `Sys4NativeAdvLayouts.CurrentSlot` once the canonical ADV owner is attached. Progress write not modelled.
+- `0x198(slot,x,y)` → 0041D560: progress 7; operands 3,2,1; text 44F6B0 writes layout `+0xC/+0x10` (window origin) of slot or current, null-checked. Port: applies `SetPosition` when attached; prior "pointer surface" reading superseded (legacy `InputState` record kept as metadata). Progress write not modelled.
+- Authentic sites: FELLOW `0x80 7`@0x144, `0x198(7,323,480)`@0x150, `0x80 1`@0x10E4C (exit); CONFIG2 `0x80 7`, `0x198(7,0x29A,0x18F)`.
+- Integration: Unity 658F Party action diagnostic places descriptions in the Party bar. Research `OpcodeIndex` row for `0x198` (“purpose unresolved”) belongs to the research workstream and is not edited here.

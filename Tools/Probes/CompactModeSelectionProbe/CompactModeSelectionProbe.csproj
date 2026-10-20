@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CombatBoundaryProbe"><HintPath>$(VerifiedRuntimeAssembly)</HintPath><Private>true</Private></Reference>
+    <None Include="$(VerifiedRuntimeDirectory)/sys4_integer_kernel.dll" Link="sys4_integer_kernel.dll" CopyToOutputDirectory="Always" />
+  </ItemGroup>
+</Project>

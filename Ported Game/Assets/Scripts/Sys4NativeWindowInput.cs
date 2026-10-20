@@ -23,7 +23,7 @@ internal interface ISys4OwnedWindowApi
 // Capture only messages delivered to an explicitly supplied window owned by
 // this process. No global hooks, input injection, window search or desktop capture.
 // This internal owner remains unactivated until the recorded session policy joins.
-internal sealed class Sys4NativeWindowInput : ISys4NativeDeviceInputHost,IDisposable
+internal sealed class Sys4NativeWindowInput : ISys4NativeDeviceInputHost,ISys4NativeDeviceBindingHost,IDisposable
 {
     private static readonly Dictionary<IntPtr,Sys4NativeWindowInput> owners=new();
     private readonly IntPtr window,previous,procedurePointer;
@@ -116,6 +116,13 @@ internal sealed class Sys4NativeWindowInput : ISys4NativeDeviceInputHost,IDispos
         CaptureMouse(focused);
     }
     private bool ReadKeyHeld(int key)=>(unchecked((ushort)api.KeyState(key))&0xFF00)!=0;
+    // The journal must bind configuration writes to the same device sampled by
+    // this window owner; a separate pure-device seam would bypass live polling.
+    public bool BindingsAvailable { get { RequireAvailable();return device.BindingsAvailable; } }
+    public bool TryBindScanCode(int action,int scan,out string? error)
+    {RequireAvailable();return device.TryBindScanCode(action,scan,out error);}
+    public bool TryBindMouse(int action,int index,out string? error)
+    {RequireAvailable();return device.TryBindMouse(action,index,out error);}
     public uint ReadHeldActionMask(){CaptureLevels();return device.ReadHeldActionMask();}
     public uint ReadFlaggedActionMask(){CaptureLevels();return device.ReadFlaggedActionMask();}
     public uint ReadConsumingActionMask(){RequireAvailable();return device.ReadConsumingActionMask();}

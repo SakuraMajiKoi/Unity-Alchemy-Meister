@@ -1,0 +1,11 @@
+# Scenario preparation timer scope correction605
+
+Correct the wording in the immutable596publication scope and its whole-call interpretation: preparedMs/Milliseconds is a **partial inner interval**. It does not exclude all source-guard work, and it is not the whole PrepareScenario method, outer callbacks or VM Update. All numeric samples, functional results, failed frame gates and original records remain unchanged.
+
+The stopwatch starts after event-scenario membership, protected-scene lookup, before-load hook, source-guard registry snapshot and initial DemandUnregistered. It includes subsequent guard checks/resolution during script closure traversal, closure/call-table scans, font-node traversal, text/ruby/string-bank/direct preparation and image preparation. The value is assigned before ScenarioLoaded, so session texture preload, bootstrap scenario-music preparation and external observation remain outside it. Source snapshots and exact classification are retained under CodexScenarioTimer605Review/review.json.
+
+596inner1400.5275ms versus VM1417.9435ms and599inner1516.4034ms versus VM1532.2105ms still show that the measured inner interval dominates those VM Updates. They do not isolate a parser/font/image/guard subcause or prove every other part of the enclosing method is small. Other scenario measurements with larger residual work stay unexplained. No FB012/553F common cause is inferred; FB027/FB028 and all raw/native gates remain open.
+
+Next measurement can retain the original field unchanged and add separate named admission, closure, font/text/direct, image, session preload and music intervals at existing synchronous boundaries. That adds no VFS read/parse/VM clock sample and must not weaken guard rechecks, mutate future script state or label callback time as decoder cost. Validate scope with focused numeric/failure fixtures before combining it into a meaningful integration run. Repeated closure scans and resource operations visible in source are candidates to measure, not established bottlenecks.
+
+Delegation: bounded same Luna timer/source review, primary independent source inspection and correction. No execution/assets/native/restricted operations or source edits. This document does not change the native inventory, acceptance or checkpoint policy. C3OPEN/C4gated; no user test of this internal scope review is requested.

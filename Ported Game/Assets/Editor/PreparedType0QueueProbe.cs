@@ -29,8 +29,13 @@ public static class PreparedType0QueueProbe
     {
         //Timing isolation:the Editor prewarms an out-of-process import worker whose domain reload overlapped the warm timing loops
         //(failures 65e67edb1c605915a3e489bf/ee8bc022dab421a798e6464a). This owned batch run needs no imports;restore the user's setting afterwards.
+        //Unity 6000.5 rejects 0 ("Failed to set desired worker count 0", every log since this guard existed), and forcing the unchanged default then spawned workers 1/2
+        //right before the timing loops (2026-10-14 failures). Keep exactly the one worker the initial refresh already started, and fail closed if Unity does not accept it.
         var desiredWorkers=UnityEditor.AssetDatabase.DesiredWorkerCount;
-        UnityEditor.AssetDatabase.DesiredWorkerCount=0;UnityEditor.AssetDatabase.ForceToDesiredWorkerCount();
+        UnityEditor.AssetDatabase.DesiredWorkerCount=1;
+        if(UnityEditor.AssetDatabase.DesiredWorkerCount!=1)throw new InvalidOperationException("Import worker isolation not accepted: desired="+UnityEditor.AssetDatabase.DesiredWorkerCount);
+        UnityEditor.AssetDatabase.ForceToDesiredWorkerCount();
+        Debug.Log("Import worker isolation: desired 1 (was "+desiredWorkers+")");
         try{RunOwnedIsolated(rangePass,framePass);}
         finally{UnityEditor.AssetDatabase.DesiredWorkerCount=desiredWorkers;}
     }

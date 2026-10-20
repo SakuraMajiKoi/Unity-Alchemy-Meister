@@ -93,7 +93,8 @@ internal sealed class Sys4NativeAdvLayouts
     private readonly Layout[] layouts=new Layout[10]; //44EE10 ten0xE0 allocations.
     private readonly List<(int Slot,int RecordIndex)> history=new List<(int,int)>();
     private readonly bool[] groupStart=new bool[10];
-    internal int CurrentSlot {get;}=1; //58C10 after native layout reinitialization.
+    //Text+4CC (VM+14E04): 1 after native layout reinitialization (458E6D); 0x80 (41CE30) writes it.
+    internal int CurrentSlot {get;set;}=1;
     internal int HistoryCount=>history.Count;
     private int historyCursor,historySelection;
     private bool cursorKnown;
@@ -181,6 +182,8 @@ internal sealed class Sys4NativeAdvLayouts
     }
     internal void SetDeferredCursor(int slot,int x,int y)
     {var layout=Require(slot);layout.Set(0x1c,x);layout.Set(0x20,y);} //44F650 only these two words.
+    internal void SetPosition(int slot,int x,int y)
+    {var layout=Require(slot);layout.Set(0xc,x);layout.Set(0x10,y);} //44F6B0 (0x198): window origin words only.
     internal void SetOverflowBounds(int slot,int right,int bottom)
     {var layout=Require(slot);layout.Set(0x24,right);layout.Set(0x28,bottom);} //44F680; no clear/history/glyph mutation.
 }

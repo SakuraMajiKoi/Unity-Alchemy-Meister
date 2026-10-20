@@ -64,6 +64,24 @@ static NumericTap* insertTap(IGraphBuilder* graph,IBaseFilter* renderer,const GU
     const auto second=SUCCEEDED(first)?graph->ConnectDirect(tap->GetPin(1),input.value,&type):first;
     FreeMediaType(type);require(first,"ObserverInputConnect");require(second,"ObserverOutputConnect");return tap;
 }
+// Only a fully rendered, connected video graph can omit the audio owner.
+// Missing the expected renderer alone never proves that audio is absent.
+static bool verifiedVideoOnlyGraph(IGraphBuilder* graph,HRESULT renderResult) {
+    if(renderResult!=S_OK)return false;
+    bool video=false;Owned<IEnumFilters> filters;require(graph->EnumFilters(filters.out()),"VideoOnlyFilters");
+    for(;;){Owned<IBaseFilter> filter;const auto next=filters->Next(1,filter.out(),nullptr);if(next==S_FALSE)break;require(next,"VideoOnlyNextFilter");
+        Owned<IEnumPins> pins;require(filter->EnumPins(pins.out()),"VideoOnlyPins");
+        for(;;){Owned<IPin> pin;const auto nextPin=pins->Next(1,pin.out(),nullptr);if(nextPin==S_FALSE)break;require(nextPin,"VideoOnlyNextPin");
+            PIN_DIRECTION direction;require(pin->QueryDirection(&direction),"VideoOnlyDirection");
+            AM_MEDIA_TYPE media{};const auto connected=pin->ConnectionMediaType(&media);
+            if(connected==VFW_E_NOT_CONNECTED){if(direction==PINDIR_OUTPUT)return false;continue;}
+            require(connected,"VideoOnlyConnectedType");
+            const bool audio=media.majortype==MEDIATYPE_Audio||media.majortype==MEDIATYPE_Interleaved;
+            video=video||media.majortype==MEDIATYPE_Video;FreeMediaType(media);if(audio)return false;
+        }
+    }
+    return video;
+}
 struct ClockObservation {ULONGLONG elapsed;double current,stop;LONG state;};
 #include "movie_lifecycle_probe.h"
 #include "movie_activation_probe.h"
@@ -80,26 +98,32 @@ static void sampleProbe(const std::vector<BYTE>& bytes,bool lifecycle=false,int 
     auto* custom=new ByteSource(&stream,&status);require(status,"SampleSource");
     require(custom->QueryInterface(IID_IBaseFilter,(void**)source.out()),"SampleSourceInterface");
     require(graph->AddFilter(source.value,L"NumericByteSource"),"SampleAddSource");
-    require(graph->Render(custom->GetPin(0)),"SampleRenderSource");
+    const auto renderResult=graph->Render(custom->GetPin(0));require(renderResult,"SampleRenderSource");
     Owned<IBaseFilter> audioRenderer;Owned<IEnumFilters> filters;require(graph->EnumFilters(filters.out()),"AudioEnum");
     for(;;){Owned<IBaseFilter> candidate;if(filters->Next(1,candidate.out(),nullptr)!=S_OK)break;
         CLSID clsid{};require(candidate->GetClassID(&clsid),"AudioClass");
         if(clsid==CLSID_DSoundRender){audioRenderer.value=candidate.value;audioRenderer->AddRef();break;}}
-    if(!audioRenderer.value){std::cout<<"{\"failedStoppedTopology\":[";topology(graph.value);std::cout<<"]}\n";
+    const bool videoOnly=!audioRenderer.value&&worker&&worker->runtime&&verifiedVideoOnlyGraph(graph.value,renderResult);
+    if(!audioRenderer.value&&!videoOnly){
+        // Worker stdout is a framed binary transport, never a JSON sink.
+        if(!worker){std::cout<<"{\"failedStoppedTopology\":[";topology(graph.value);std::cout<<"]}\n";}
         throw std::runtime_error("Expected DirectSound renderer absent");}
-    Owned<IBasicAudio> audio;require(audioRenderer->QueryInterface(IID_IBasicAudio,(void**)audio.out()),"AudioControl");
+    Owned<IBasicAudio> audio;if(audioRenderer.value)require(audioRenderer->QueryInterface(IID_IBasicAudio,(void**)audio.out()),"AudioControl");
     // Documented DirectShow minimum volume disables audible playback, before Run.
-    require(audio->put_Volume(-10000),"Mute");LONG volume=0;require(audio->get_Volume(&volume),"ReadMute");
-    if(volume!=-10000)throw std::runtime_error("Mute verification failed");
+    LONG volume=0;
+    if(audio.value){require(audio->put_Volume(-10000),"Mute");require(audio->get_Volume(&volume),"ReadMute");if(volume!=-10000)throw std::runtime_error("Mute verification failed");}
     Owned<IBaseFilter> videoObserver,audioObserver;
     auto* videoTap=insertTap(graph.value,sink.value,MEDIATYPE_Video,L"NumericVideoTap",videoObserver,capture?&capture->delivered:nullptr);
     if(capture)videoTap->renderedSegments=&capture->rendered;
-    auto* audioTap=insertTap(graph.value,audioRenderer.value,MEDIATYPE_Audio,L"NumericAudioTap",audioObserver);
-    Owned<IPin> pcmInput;inputPin(audioRenderer.value,pcmInput.out());
-    AM_MEDIA_TYPE pcm{};require(pcmInput->ConnectionMediaType(&pcm),"PCMType");
-    if(pcm.formattype!=FORMAT_WaveFormatEx||pcm.cbFormat<sizeof(WAVEFORMATEX)){FreeMediaType(pcm);throw std::runtime_error("PCM format differs");}
-    const WAVEFORMATEX format=*(const WAVEFORMATEX*)pcm.pbFormat;FreeMediaType(pcm);
-    if(format.wFormatTag!=WAVE_FORMAT_PCM)throw std::runtime_error("Expected PCM");
+    NumericTap* audioTap=nullptr;WAVEFORMATEX format{};
+    if(audioRenderer.value){
+        audioTap=insertTap(graph.value,audioRenderer.value,MEDIATYPE_Audio,L"NumericAudioTap",audioObserver);
+        Owned<IPin> pcmInput;inputPin(audioRenderer.value,pcmInput.out());
+        AM_MEDIA_TYPE pcm{};require(pcmInput->ConnectionMediaType(&pcm),"PCMType");
+        if(pcm.formattype!=FORMAT_WaveFormatEx||pcm.cbFormat<sizeof(WAVEFORMATEX)){FreeMediaType(pcm);throw std::runtime_error("PCM format differs");}
+        format=*(const WAVEFORMATEX*)pcm.pbFormat;FreeMediaType(pcm);
+        if(format.wFormatTag!=WAVE_FORMAT_PCM)throw std::runtime_error("Expected PCM");
+    }
     Owned<IMediaControl> control;Owned<IMediaPosition> position;Owned<IMediaEvent> events;
     require(graph->QueryInterface(IID_IMediaControl,(void**)control.out()),"SampleControl");
     require(graph->QueryInterface(IID_IMediaPosition,(void**)position.out()),"SamplePosition");
@@ -143,7 +167,7 @@ static void sampleProbe(const std::vector<BYTE>& bytes,bool lifecycle=false,int 
         require(graph->RemoveFilter(source.value),"CaptureDetachSource");return;
     }
     if(worker) {
-        worker->audioTrace=&audioTap->samples;
+        worker->audioTrace=audioTap?&audioTap->samples:nullptr;
         workerGraphLifetime(control.value,position.value,audio.value,videoTap,renderer,*worker);
         require(graph->RemoveFilter(source.value),"WorkerDetachSource");return;
     }

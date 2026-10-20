@@ -76,7 +76,7 @@ internal sealed class Sys4PreparedCachedImageLoader:ISys4PreparedNativeSurfaceLo
     public bool IsOwnedBy(Sys4NativeSurfaceGeometryRegistry owner)=>ReferenceEquals(owner,sources);
     public Sys4NativeResolvedImage Resolve(int sourceId)
     {
-        if(!images.TryGetValue(sourceId,out var image))throw new NotSupportedException("Reached image source is not prepared.");
+        if(!images.TryGetValue(sourceId,out var image))throw new NotSupportedException("Reached image source is not prepared: resource="+sourceId);
         ResolveCount++;return new Lease(this,sourceId,image);
     }
     private Lease RequireLease(Sys4NativeResolvedImage image)

@@ -114,19 +114,19 @@ internal sealed class Sys4PreparedRecordRasterHost:ISys4PreparedNativeRecordDraw
     internal bool DrawForManager(int id)
     {
         if(managerCall)throw new InvalidOperationException("Native manager record callback cannot reenter.");
-        managerCall=true;try{return registry.DrawCopied(id,this);}finally{managerCall=false;}
+        managerCall=true;var at=System.Diagnostics.Stopwatch.GetTimestamp();try{return registry.DrawCopied(id,this);}finally{managerCall=false;Sys4RecordDrawTiming.Mark(0,at);}
     }
     //4864E0 receives queue's range-derived view flag independently of89C20.
     internal bool DrawForQueue(int id,bool configuredView)
     {
         if(managerCall||queueCall)throw new InvalidOperationException("Native queue record callback cannot reenter.");
-        queueCall=true;queueConfiguredView=configuredView;
-        try{return registry.DrawCopied(id,this);}finally{queueCall=false;}
+        queueCall=true;queueConfiguredView=configuredView;var at=System.Diagnostics.Stopwatch.GetTimestamp();
+        try{return registry.DrawCopied(id,this);}finally{queueCall=false;Sys4RecordDrawTiming.Mark(0,at);}
     }
     public bool Draw(int id)
     {
         if(drawing||!registry.CopiedDrawActive||!manager.ManagerPassActive)throw new InvalidOperationException("Copied physical draw requires active captured manager without reentry.");
-        drawing=true;
+        drawing=true;var t=System.Diagnostics.Stopwatch.GetTimestamp();
         try
         {
         facts=capture(id);RequireMatrix(facts.WindowMatrix);RequireMatrix(facts.OuterScale);RequireMatrix(facts.OuterRotation);RequireMatrix(facts.OuterTranslation);
@@ -149,6 +149,7 @@ internal sealed class Sys4PreparedRecordRasterHost:ISys4PreparedNativeRecordDraw
         }
         var switchBlend=blend==1?1:blend==2&&selectedKind1?2:0;
         var effectiveBlend=facts.Outer==0&&facts.Selected<0&&facts.Window.Mode48C==1?2:switchBlend;
+            t=Sys4RecordDrawTiming.Mark(1,t); // capture, facts checks, blend
             if(!composition.Update(manager.ClockB56C))return false;
             var enabled=record.Word(0x68)!=0||(record.Word(0)&4)!=0;
             for(var n=0;n<16;n++)channel[n]=composition.MatrixWord(n);
@@ -159,6 +160,7 @@ internal sealed class Sys4PreparedRecordRasterHost:ISys4PreparedNativeRecordDraw
                 Sys4NativeMatrixMath.MultiplySse(matrix,channel,scratch,0,newScratch);
                 Array.Copy(matrix,channel,16);enabled=true;
             }
+            t=Sys4RecordDrawTiming.Mark(2,t); // composition update, channel, view multiply
             //47DAC0 returns false before clipping if the source binding is absent.
             if(!sources.TryGetValue(sourceId,out var source))return false;
             if(source.Geometry!=null&&!registry.Surfaces.IsCurrent(sourceId,source.Geometry))throw new InvalidOperationException("Copied source geometry retired/replaced.");
@@ -166,6 +168,7 @@ internal sealed class Sys4PreparedRecordRasterHost:ISys4PreparedNativeRecordDraw
             var window=facts.Window;var ox=window.Flag488!=0?0:window.Offset490;var oy=window.Flag488!=0?0:window.Offset494;
             var rectangle=new Sys4NativeSourceRectangle(unchecked((int)record.PreparedRectangleWord(0)),unchecked((int)record.PreparedRectangleWord(1)),unchecked((int)record.PreparedRectangleWord(2)),unchecked((int)record.PreparedRectangleWord(3)));
             var clipped=Sys4NativeSpriteClip.Clip(rectangle,source.Geometry?.Bounds??source.Bounds,F(record.Word(0x24)),F(record.Word(0x28)),F(record.Word(0x2c)),facts.Expand,ox,oy);
+            t=Sys4RecordDrawTiming.Mark(3,t); // source lookup, clip
             if(!clipped.Drawable)return true;
             Identity(matrix);
             if(facts.OuterMatrixEnabled!=0){Append(facts.OuterScale);Append(facts.OuterRotation);Append(facts.OuterTranslation);}
@@ -178,9 +181,10 @@ internal sealed class Sys4PreparedRecordRasterHost:ISys4PreparedNativeRecordDraw
                 Sys4NativeMatrixMath.MultiplySse(newScratch,matrix,scratch,0,multiplyScratch);Array.Copy(newScratch,matrix,16);
             }
             var position=Sys4NativeSpritePosition.AdjustNoCenter(unchecked((uint)BitConverter.SingleToInt32Bits(clipped.X)),unchecked((uint)BitConverter.SingleToInt32Bits(clipped.Y)),record.Word(0x2c),sourceId,facts.Outer,facts.Selected,window);
+            t=Sys4RecordDrawTiming.Mark(4,t); // matrix appends, position
             sprite.SetTransform(matrix);sprite.Begin16(effectiveBlend);
             source.Divided.Draw(clipped.Rectangle,F(position.X),F(position.Y),F(position.Z),record.PreparedArgb,sprite);
-            sprite.End();return true;
+            sprite.End();Sys4RecordDrawTiming.Mark(5,t);return true; // sprite transform, begin, draw, end (native submit)
         }
         finally{drawing=false;}
     }
@@ -245,4 +249,16 @@ internal sealed class Sys4PreparedRecordRasterHost:ISys4PreparedNativeRecordDraw
         finally{drawing=false;}
     }
 }
+
+// Diagnostic only (537): wall time per stage of the copied record draw, read by the Unity canonical session driver around slow frames.
+// Stage 0 is the whole registry dispatch per record (DrawForManager/DrawForQueue); stages 1..5 split Draw.
+internal static class Sys4RecordDrawTiming
+{
+    // 540: transform/fill/flush split the sprite stage (sprite coordinate transform, quad fill, batched native submit); measurement only.
+    internal static readonly string[] Names={"dispatch","facts","composition","clip","matrix","sprite","transform","fill","flush"};
+    internal static readonly long[] Ticks=new long[9],Calls=new long[9];
+    internal static void Add(int stage,long since){Ticks[stage]+=System.Diagnostics.Stopwatch.GetTimestamp()-since;Calls[stage]++;}
+    internal static long Mark(int stage,long since){var now=System.Diagnostics.Stopwatch.GetTimestamp();Ticks[stage]+=now-since;Calls[stage]++;return now;}
+}
+
 }

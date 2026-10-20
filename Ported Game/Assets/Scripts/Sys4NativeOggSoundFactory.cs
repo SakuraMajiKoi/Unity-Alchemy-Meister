@@ -76,11 +76,14 @@ internal sealed class Sys4NativeOggSoundFactory : ISys4NativeSoundLoadFactory
         if (signature == 0x46464952u) { var wave = new Sys4NativeWavePcm(diagnostic); device.Decoder = wave; return wave; } //004901F0.
         if (signature != 0x5367674fu) throw new NotSupportedException("AOGG Sound decoder family is not implemented.");
         var length = ResourceLength ?? throw new NotSupportedException("Sound resource length provenance is absent.");
-        var transport = codec();
-        var decoder = new Decoder(new Sys4NativeOggInitialization(transport, length), transport, bank);
+        var decoder = CreateOggDecoder(codec(), length, bank);
         device.Decoder = decoder;
         return decoder;
     }
+
+    // The OggS decoder exactly as a load constructs it (also used by prepared-stream recording, 535, so both run the same wrapper and x87 context selection).
+    internal static ISys4NativeSoundOwnedDecoder CreateOggDecoder(ISys4NativeOggDecodeCodec transport, Func<int> length, Sys4NativeDirectSoundBank bank)
+        => new Decoder(new Sys4NativeOggInitialization(transport, length), transport, bank);
 
     public int SetPrimaryFormat(object format) => bank.SetPrimaryFormat(format);
     public void ReportPrimaryFormatFailure(int result) => diagnostic("Sound:PrimaryFormat:" + result.ToString("X8"));

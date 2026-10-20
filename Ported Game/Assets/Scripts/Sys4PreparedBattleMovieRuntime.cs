@@ -42,7 +42,8 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
         internal int Flags;
         internal long Sequence=-1;
         internal int Ordinal;
-        internal double SubmittedWall,RunMilliseconds;
+        internal double SubmittedWall,RunMilliseconds,RunAcknowledgementMilliseconds;
+        internal Sys4MovieControlTiming? RunTiming;
         internal uint ScheduledClock,SubmittedClock;
         internal bool TimingRecorded;
         internal long TimingOrder;
@@ -74,10 +75,11 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
         get
         {
             var entries=new List<(long Order,string Text)>(audioEvidence);
+            string N(double? value)=>value?.ToString("0.###",System.Globalization.CultureInfo.InvariantCulture)??"unknown";
             foreach(var playback in timingHistory)
                 if(playback.TimingRecorded)
                     entries.Add((playback.TimingOrder,
-                        $"movie_timing=load{playback.Ordinal}:resource{playback.Prepared.Key.ResourceId}:surface{playback.PublicationKey.SurfaceId}:system_clock{systemClock}:scheduled_clock{playback.ScheduledClock}:start_clock{playback.OnsetStart}:delay{playback.OnsetDelay}:submitted_clock{playback.SubmittedClock}:submit_ms{playback.SubmittedWall:0.###}:first_render_ms{playback.FirstRenderedWall:0.###}:run_worker_ms{playback.RunMilliseconds:0.###}"));
+                        $"movie_timing=load{playback.Ordinal}:resource{playback.Prepared.Key.ResourceId}:surface{playback.PublicationKey.SurfaceId}:system_clock{systemClock}:scheduled_clock{playback.ScheduledClock}:start_clock{playback.OnsetStart}:delay{playback.OnsetDelay}:submitted_clock{playback.SubmittedClock}:submit_ms{playback.SubmittedWall:0.###}:first_render_ms{playback.FirstRenderedWall:0.###}:run_worker_ms{playback.RunMilliseconds:0.###}:run_ack_ms{playback.RunAcknowledgementMilliseconds:0.###}:run_ms{N(playback.RunTiming?.RunMilliseconds)}:run_mute_ms{N(playback.RunTiming?.MuteMilliseconds)}:run_post_current_ms{N(playback.RunTiming?.PostCurrentMilliseconds)}:run_post_stop_ms{N(playback.RunTiming?.PostStopMilliseconds)}:run_post_rate_ms{N(playback.RunTiming?.PostRateMilliseconds)}"));
             entries.Sort((a,b)=>a.Order.CompareTo(b.Order));
             var lines=new List<string>(entries.Count);foreach(var entry in entries)lines.Add(entry.Text);
             return lines;
@@ -114,7 +116,12 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
     public int RunCount => legacyRunCount+Volatile.Read(ref nativeRunCount);
     public int EofCount {get;private set;}
     public int PublishedFrameCount {get;private set;}
+    // Read-only diagnostic of which HasPendingHostWork term holds (no state change).
+    internal string PendingHostWorkReason=>string.Join(",",new[]{directStart!=null?"directStart":null,modalCancellation is {IsCompleted:false}?"modalCancellation":null,nativeEffectCursor>=0?"effectCursor"+nativeEffectCursor:null,
+        nativeWaitPass?.Active==true?"waitPassActive":null,managerWork!=null?"managerWork":null}.Concat(playbacks.Where(p=>p.Value.Lifecycle.IsCurrent&&(p.Value.Lifecycle.Starting||p.Value.Lifecycle.NativeEffectsPending)).Select(p=>"slot"+p.Key+(p.Value.Lifecycle.Starting?":starting":"")+(p.Value.Lifecycle.NativeEffectsPending?":effects":""))).Where(x=>x!=null));
     public bool HasPendingHostWork => directStart!=null||modalCancellation is {IsCompleted:false}||nativeEffectCursor>=0||nativeWaitPass?.Active==true||managerWork!=null || playbacks.Values.Any(p=>p.Lifecycle.IsCurrent&&(p.Lifecycle.Starting||p.Lifecycle.NativeEffectsPending));
+    // Read-only: current playbacks in the ctx+56E60 movie bank that native sound-setting propagation would visit (662).
+    internal int CurrentPlaybackCount=>playbacks.Values.Count(p=>p.Lifecycle.IsCurrent);
     public bool DeferInstructionContinuation=>true;
     public Sys4PreparedBattleMovieRuntime(Sys4Vm vm,IReadOnlyVfs vfs,string executable,bool muteResearch=false,bool systemClock=false,
         Func<uint>? managerClock=null)
@@ -207,6 +214,10 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
         var catalog=new Sys4BattleMovieCatalog(Sys4ScriptParser.Parse(vfs.ReadAllBytes("BTANINIT.BIN")));
         return PrepareSourcesAsync(catalog.CurrentUnitSources(vm));
     }
+    // 541: per-source readiness (the leases of one source), so a host waits for exactly the sources a battle needs, not every pool in flight.
+    internal bool HasPool(Sys4BattleMovieCatalog.Source source)=>pools.ContainsKey((source.ResourceId,source.Width,source.Height));
+    internal Task SourceReady(Sys4BattleMovieCatalog.Source source)
+        =>pools.TryGetValue((source.ResourceId,source.Width,source.Height),out var leases)?Task.WhenAll(leases.Select(p=>p.Ready)):throw new InvalidOperationException("Movie source has no prepared pool.");
     internal Task PrepareSourcesAsync(IReadOnlyList<Sys4BattleMovieCatalog.Source> sources)
     {
         if(retiring)throw new InvalidOperationException("Movie runtime retired.");
@@ -334,7 +345,8 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
         playback.SubmittedClock=unchecked((uint)vm.TimerState.VirtualTimeMilliseconds);
         var reply=await (nativeWaitPass!=null?playback.Prepared.Bridge.RunNativeAsync(playback.Prepared.Key,playback.Flags):
             playback.Prepared.Bridge.ControlAsync(playback.Prepared.Key,3,playback.Flags)).ConfigureAwait(false);
-        playback.RunMilliseconds=reply.WorkerMilliseconds;
+        playback.RunAcknowledgementMilliseconds=1000.0*System.Diagnostics.Stopwatch.GetTimestamp()/System.Diagnostics.Stopwatch.Frequency-playback.SubmittedWall;
+        playback.RunMilliseconds=reply.WorkerMilliseconds;playback.RunTiming=reply.Timing;
         if(nativeWaitPass!=null)Interlocked.Increment(ref nativeRunCount);
         return reply.Hresult;
     }
@@ -361,6 +373,7 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
         int Bank(int category){audio.TryGetNativeVolumeBank(category,out var value);return value;}
         int Enable(string name)
         {
+            if(name=="sound.Music"&&audio.TryGetNativeStoredMusic(out var storedMusic))return storedMusic; // Sys4MovieAudioPolicy compares the stored selector >=0.
             var category=name=="sound.Music"?1:name=="sound.SE"?2:name=="sound.Voice"?3:4;
             audio.TryGetNativeEnableBank(category,out var value);return value;
         }

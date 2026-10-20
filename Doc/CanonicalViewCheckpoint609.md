@@ -1,0 +1,13 @@
+# Configured-view component609
+
+The new internal945-byte workspace packet preserves signed range fields, all185raw record words and all48prepared output words. Restore creates a fresh view linked to the selected inactive manager through a private constructor, avoiding Reset and setters. It neither dirties the manager nor changes its pending latch. Float words remain opaque bits, including signed zero and NaN payloads; parsing does not imply native-valid geometry.
+
+Prepared output is independent state: a zero range returns before recomputation, and Reset changes the raw record/range while retaining prepared matrices. Rebuilding those48words from the current raw record would lose that state. Lazy finite origin word34 also retains its zero sentinel until the actual captured pass.
+
+Frozen .NET8.0.403 build `bb533b17a6762d2575c5015bb269656fa8e1c62ff9a0b517ab89fa2838cb2c01` passed1210focused checks. Fixed byte offsets verify every word, and literal expected midpoint/endpoint values verify continuation beyond serializer agreement. Tests cover paired607manager restoration, pending/dirty behavior, lazy zero-clock starts, manager force, stale output at zero range and after Reset, foreign/active manager refusal and every truncation. Existing pure configured-view, prepared composition, VM/raw-record/prefix/command/lifecycle suites,607graphics,608queue and selected562/guard regressions also pass on that exact build; the manifest lists individual scopes/counts. These are numeric/captured-worker proofs, not physical renderer or native visual evidence.
+
+Delegation: bounded Luna dependency and independent layout/callback review; primary implementation, explicit byte/timeline assertions, frozen build and serialized execution. No concrete defect found in the final review; trailing extent remains the containing checkpoint's responsibility. Review agreement grants no broader acceptance.
+
+Capture requires the completed whole-session pass on the owning thread. Local inactive-manager checks provide no general concurrency barrier. Physical window, retained B5D0, target/raster/device ownership and complete VM/timer/journal/source/font/movie/audio state remain external. There is no GameSession/save-service consumer or acceptance checkpoint. Canonical-save admission stays closed, C3 open/C4 gated, and all failed frame/native/user gates remain intact. No user test of this internal component is requested.
+
+Next: audit raw registry ownership, stable record order, copied draw state and faulted/in-flight lifetime before choosing the smallest valid producer checkpoint boundary. Preserve unidentified physical/cached dependencies rather than reconstructing them from pixels or defaults.

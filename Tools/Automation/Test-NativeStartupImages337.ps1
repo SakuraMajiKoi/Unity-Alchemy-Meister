@@ -1,4 +1,8 @@
 param([Parameter(Mandatory=$true)][string]$ArtifactDirectory,[switch]$FontStartup,[switch]$DeviceBindings,[switch]$Background,[switch]$ScriptPreloads,[switch]$SharedCanvas,[switch]$Init2Frontier,[switch]$BootCatalog,[switch]$InitialRootRun,[switch]$Opening,[switch]$OpeningManager,[switch]$OpeningResume)
+# 2026-10-14 (gate-3 milestones 529/531): authored-recipe assertions moved from the probe into runtime fail-closed preconditions (Sys4CanonicalColdResources/Fonts/Session).
+# They still execute, but no longer count in the probe's 'checks'. Floors lowered by exactly the moved count per path, verified against prior evidence:
+# images 38->23 (-15: 9 layout definitions, 3 key recipe, 3 SYSTEM4 image sites); font 34->16 (-18: +2 font profile, +1 fresh catalog);
+# bindings 300->282 (-18, observed 305->287); background 1179677->1179658 (-19: +1 background precondition). Status/executed/stop pins unchanged.
 $ErrorActionPreference='Stop'
 if($OpeningResume){$OpeningManager=$true};if($OpeningManager){$Opening=$true}
 $root=(Get-Location).Path
@@ -52,18 +56,18 @@ foreach($repeat in 0..1){
   continue
  }
  if($Background){
-  if($r.status -ne 'PASS_SCOPED_NATIVE_PRIVATE_BACKGROUND' -or $r.executed -ne 12153 -or $r.stopReason -ne 'UnsupportedOpcode' -or $r.stopOpcode -ne 6 -or $r.stopOffset -ne 2080 -or $r.pixels -ne 1179648 -or $r.occurrences -ne 2 -or $r.rebuilds -ne 4 -or $r.checks -lt 1179677 -or $r.activeUploadDelta -ne 0 -or -not $r.rngUnchanged){throw 'Incomplete private background proof or changed exact context-load frontier'}
+  if($r.status -ne 'PASS_SCOPED_NATIVE_PRIVATE_BACKGROUND' -or $r.executed -ne 12153 -or $r.stopReason -ne 'UnsupportedOpcode' -or $r.stopOpcode -ne 6 -or $r.stopOffset -ne 2080 -or $r.pixels -ne 1179648 -or $r.occurrences -ne 2 -or $r.rebuilds -ne 4 -or $r.checks -lt 1179658 -or $r.activeUploadDelta -ne 0 -or -not $r.rngUnchanged){throw 'Incomplete private background proof or changed exact context-load frontier'}
   continue
  }
  if($DeviceBindings){
-  if($r.status -ne 'PASS_SCOPED_NATIVE_DEVICE_BINDINGS' -or $r.executed -ne 12151 -or $r.stopReason -ne 'UnsupportedOpcode' -or $r.stopOpcode -ne 602 -or $r.stopOffset -ne 2056 -or $r.rebuilds -ne 4 -or $r.checks -lt 300 -or $r.activeUploadDelta -ne 0 -or -not $r.rngUnchanged){throw 'Incomplete binding owner proof or changed exact background frontier'}
+  if($r.status -ne 'PASS_SCOPED_NATIVE_DEVICE_BINDINGS' -or $r.executed -ne 12151 -or $r.stopReason -ne 'UnsupportedOpcode' -or $r.stopOpcode -ne 602 -or $r.stopOffset -ne 2056 -or $r.rebuilds -ne 4 -or $r.checks -lt 282 -or $r.activeUploadDelta -ne 0 -or -not $r.rngUnchanged){throw 'Incomplete binding owner proof or changed exact background frontier'}
   continue
  }
  if($FontStartup){
-  if($r.status -ne 'PASS_SCOPED_STARTUP_FONT_JOIN' -or $r.executed -ne 12136 -or $r.stopReason -ne 'UnsupportedOpcode' -or $r.stopOpcode -ne 268 -or $r.stopOffset -ne 1756 -or $r.rebuilds -ne 4 -or $r.catalogIndex -ne -1 -or $r.knownBytes -ne 157 -or $r.checks -lt 34 -or $r.activeUploadDelta -ne 0 -or -not $r.rngUnchanged){throw 'Incomplete font/startup owner proof or changed exact keyboard frontier'}
+  if($r.status -ne 'PASS_SCOPED_STARTUP_FONT_JOIN' -or $r.executed -ne 12136 -or $r.stopReason -ne 'UnsupportedOpcode' -or $r.stopOpcode -ne 268 -or $r.stopOffset -ne 1756 -or $r.rebuilds -ne 4 -or $r.catalogIndex -ne -1 -or $r.knownBytes -ne 157 -or $r.checks -lt 16 -or $r.activeUploadDelta -ne 0 -or -not $r.rngUnchanged){throw 'Incomplete font/startup owner proof or changed exact keyboard frontier'}
   continue
  }
- if($r.status -ne 'PASS_STARTUP_IMAGE_PREPARATION_SCOPE' -or $r.images -ne 3 -or $r.loaded -ne 1 -or $r.executed -ne 28 -or $r.stopReason -ne 'UnsupportedOpcode' -or $r.stopOpcode -ne 120 -or $r.stopOffset -ne 804 -or $r.checks -lt 38 -or $r.activeUploadDelta -ne 0 -or -not $r.rngUnchanged){throw 'Incomplete startup image/indicator proof or changed exact font frontier'}
+ if($r.status -ne 'PASS_STARTUP_IMAGE_PREPARATION_SCOPE' -or $r.images -ne 3 -or $r.loaded -ne 1 -or $r.executed -ne 28 -or $r.stopReason -ne 'UnsupportedOpcode' -or $r.stopOpcode -ne 120 -or $r.stopOffset -ne 804 -or $r.checks -lt 23 -or $r.activeUploadDelta -ne 0 -or -not $r.rngUnchanged){throw 'Incomplete startup image/indicator proof or changed exact font frontier'}
 }
 if((Get-FileHash (Join-Path $out "repeat-0/$name")).Hash -ne (Get-FileHash (Join-Path $out "repeat-1/$name")).Hash){throw 'Fresh startup owner replay differs'}
 'PASS: native startup image preparation/load scope; frontier retained numerically, production/timing/save/gameplay open.'

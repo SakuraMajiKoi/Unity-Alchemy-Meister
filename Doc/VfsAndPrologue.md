@@ -8,10 +8,12 @@ First coding-layer foundation completed on 2026-08-15. Unity now resolves stable
 
 For logical ID such as `GAMESTART.BIN` or `SO005.AGF`:
 
-1. `Ported Game/Mods/<logical-id>`
+1. `Ported Game/Mods/<folder>/<logical-id>` for each Mods layer enabled in `Ported Game/config.ini`, in list order (see [ModSystem](ModSystem.md)); the probes and an explicit `--mods <dir>` keep the historical flat `Mods/<logical-id>` root
 2. `Ported Game/Remaster/<logical-id>`
-3. translated/original loose candidates under `Ported Game/Original Game/`, with `patch/*.aroduc`, `patch/*`, root `*.aroduc`, then root file
-4. indexed range inside original ALF archive from `SYS4INI.BIN`
+3. Patch layers in list order, each with `patch/<id>.aroduc`, `patch/<id>`, `<id>.aroduc`, then `<id>`: the built-in `Original:Patch` (the loose files of `Ported Game/Original Game/Kamidori/`) and external `Ported Game/Patch/<folder>/`
+4. Append layers in list order: external `Ported Game/Append/<folder>/` loose files, then each layer's mounted `.AAI` indexes (built-in `Original:APPENDnn`)
+5. base-install loose files that shadow no archive entry (only while `Original:Patch` is off; otherwise step 3 covers them)
+6. indexed range inside original ALF archive from `SYS4INI.BIN`
 
 Every result reports source kind, path, archive offset, and length. Inputs are opened read-only with shared-read access. Logical IDs reject path traversal. Archive ranges are checked against source file length before reading.
 

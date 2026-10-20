@@ -5,7 +5,7 @@ namespace Kamidori.Scripting
 {
 // Kamidori004079B0/00407A30/00489C40. This is the graphics manager's
 // retained state, not a duration inferred from a battle or a host frame.
-internal sealed class Sys4NativeGraphicsWaitState
+internal sealed partial class Sys4NativeGraphicsWaitState
 {
     private readonly Sys4TransitionState owner;
     // Embedded graphics owner begins at host+4A884: B578/B580/B584/B588

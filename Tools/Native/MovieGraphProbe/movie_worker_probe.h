@@ -25,12 +25,13 @@ static void controlledWorkerLifetime(IMediaControl* control,IMediaPosition* posi
             if(request.generation!=worker.controls->generation){reply.operationResult=E_INVALIDARG;reply.workerMs=preciseMilliseconds()-started;worker.controls->Publish(reply);continue;}
             auto current=[&]{reply.order.push_back(1);reply.currentResult=position->get_CurrentPosition(&reply.current);};
             auto stop=[&]{reply.order.push_back(2);reply.stopResult=position->get_StopTime(&reply.stop);};
-            auto run=[&]{const auto muteAt=preciseMilliseconds();LONG volume=0;require(audio->get_Volume(&volume),"ControlledRunMute");if(!worker.runtime&&volume!=-10000)throw std::runtime_error("Controlled graph unmuted");
+            auto run=[&]{const auto muteAt=preciseMilliseconds();LONG volume=0;if(audio){require(audio->get_Volume(&volume),"ControlledRunMute");if(!worker.runtime&&volume!=-10000)throw std::runtime_error("Controlled graph unmuted");}
+                else if(!worker.runtime)throw std::runtime_error("Research audio owner absent");
                 reply.muteMs=preciseMilliseconds()-muteAt;
                 reply.renderedBefore=worker.controls->capture?worker.controls->capture->rendered.Count():0;
                 reply.audioBefore=worker.audioTrace?worker.audioTrace->Count():0;
                 reply.order.push_back(5);worker.phase=2;++worker.runCalls;reply.runBeginMs=preciseMilliseconds();const auto hr=control->Run();
-                reply.runEndMs=preciseMilliseconds();reply.runMs=reply.runEndMs-reply.runBeginMs;worker.phase=SUCCEEDED(hr)?3:1;return hr;};
+                reply.runEndMs=preciseMilliseconds();reply.runMs=reply.runEndMs-reply.runBeginMs;reply.runTimingMeasured=true;worker.phase=SUCCEEDED(hr)?3:1;return hr;};
             auto beginPass=[&]{const auto pass=++worker.controls->playbackPass;
                 if(worker.controls->capture){worker.controls->capture->delivered.BeginPass(pass);worker.controls->capture->rendered.BeginPass(pass);}};
             switch(request.kind) {
@@ -68,6 +69,7 @@ static void controlledWorkerLifetime(IMediaControl* control,IMediaPosition* posi
                     if(ready)worker.phase=1;}
                 break;
             case 8: // Stopped attenuation experiment; never a production mute policy.
+                if(!audio){reply.operationResult=reply.audioQueryResult=reply.audioRestoreResult=E_NOTIMPL;break;}
                 {OAFilterState state;reply.order.push_back(8);reply.operationResult=control->GetState(0,&state);
                     if(FAILED(reply.operationResult))break;
                     if(request.operand!=-10000&&state!=State_Stopped){reply.operationResult=E_ACCESSDENIED;break;}
@@ -83,11 +85,13 @@ static void controlledWorkerLifetime(IMediaControl* control,IMediaPosition* posi
                     require(restored,"AudioControlRestoredQuery");if(reply.attenuationRestored!=-10000)throw std::runtime_error("Audio control mute restoration differs");
                 }break;
             case 9:
+                if(!audio){reply.operationResult=reply.audioQueryResult=reply.audioRestoreResult=E_NOTIMPL;break;}
                 reply.order.push_back(9);reply.audioQueryResult=audio->get_Volume(&reply.attenuationAfter);
                 reply.attenuationBefore=reply.attenuationRestored=reply.attenuationAfter;
                 reply.audioRestoreResult=S_FALSE;reply.operationResult=reply.audioQueryResult;break;
             case 11: // Runtime persistent IBasicAudio gain, no research restoration.
                 if(!worker.runtime){reply.operationResult=E_ACCESSDENIED;break;}
+                if(!audio){reply.operationResult=reply.audioQueryResult=reply.audioRestoreResult=E_NOTIMPL;break;}
                 reply.audioAttempted=true;
                 reply.audioQueryResult=audio->get_Volume(&reply.attenuationBefore);
                 reply.operationResult=audio->put_Volume(request.operand);
@@ -102,7 +106,7 @@ static void controlledWorkerLifetime(IMediaControl* control,IMediaPosition* posi
             if(request.kind<12||request.kind>14){
                 auto queryAt=preciseMilliseconds();current();reply.postCurrentMs=preciseMilliseconds()-queryAt;
                 queryAt=preciseMilliseconds();stop();reply.postStopMs=preciseMilliseconds()-queryAt;
-                queryAt=preciseMilliseconds();reply.order.push_back(7);reply.rateResult=position->get_Rate(&reply.rate);reply.postRateMs=preciseMilliseconds()-queryAt;
+                queryAt=preciseMilliseconds();reply.order.push_back(7);reply.rateResult=position->get_Rate(&reply.rate);reply.postRateMs=preciseMilliseconds()-queryAt;reply.postQueriesMeasured=true;
                 worker.current=reply.current;worker.stop=reply.stop;++worker.clockQueries;
             }else if(request.kind==14){worker.stop=reply.stop;}
             //12/13 replies acknowledge the exact native command only. Do not
@@ -149,8 +153,8 @@ public:
 };
 static void workerGraphLifetime(IMediaControl* control,IMediaPosition* position,IBasicAudio* audio,
     NumericTap* videoTap,MetadataRenderer* renderer,MovieWorkerProbe& worker) {
-    LONG volume=0;require(audio->get_Volume(&volume),"WorkerMute");
-    if(volume!=-10000)throw std::runtime_error("Worker not muted");
+    LONG volume=0;if(audio){require(audio->get_Volume(&volume),"WorkerMute");if(volume!=-10000)throw std::runtime_error("Worker not muted");}
+    else if(!worker.runtime)throw std::runtime_error("Research audio owner absent");
     require(position->put_CurrentPosition(0),"WorkerSeek");require(control->Pause(),"WorkerPause");
     const double preparedAt=preciseMilliseconds();bool ready=false;
     while(preciseMilliseconds()-preparedAt<5000) {

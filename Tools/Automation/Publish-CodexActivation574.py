@@ -1,0 +1,46 @@
+"""One-shot scoped lifecycle publication, retaining failed fixture/wrapper attempts."""
+from pathlib import Path
+import datetime,hashlib,json,subprocess,sys,uuid
+r=Path.cwd();a=r/'Tools/Artifacts/CombatC3Animated';run=a/'CodexActivation574UnityC';reg=a/'CodexActivation574ViewRegressionB';out=a/'CodexActivation574Publication';out.mkdir()
+def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def save(p,x):
+    with p.open('x',encoding='utf-8') as f:json.dump(x,f,indent=2,ensure_ascii=False);f.write('\n')
+def pin(p,scope):return dict(path=p.relative_to(r).as_posix(),sha256=sha(p),scope=scope)
+def cmd(args,name):
+    p=subprocess.run([sys.executable,*map(str,args)],stdout=subprocess.PIPE,stderr=subprocess.PIPE);(out/name).write_bytes(p.stdout+p.stderr)
+    if p.returncode:raise RuntimeError((p.stdout+p.stderr).decode('utf-8',errors='replace'))
+rep=read(run/'canonical-activation574.json');old=read(reg/'canonical-view-observation573.json');plan=read(r/'Tools/Artifacts/Workflow/Plans/codex-activation-574-unity-C.json')
+assert rep['status']=='PASS' and (rep['checks'],rep['phases'],rep['updates'],rep['inputs'],rep['publications'],len(rep['expectedFailures']))==(66,6,9,3,3,12)
+assert old['status']=='PASS' and old['checks']==43 and len(old['rows'])==11
+snapshots=[]
+items={x['path']:x for x in plan['sourcePins']}
+for directory in [run,reg]:
+    ident=read(directory/'identity.json');assert ident['status']=='PASS' and ident['exit']==0 and ident['unity']=='6000.5.8f1'
+    for x in ident['sources']:items[x['path']]=x
+    assert all(sha(r/p)==h.lower() for p,h in zip(ident['protectedPaths'],ident['protectedHashes']))
+    assert all(sha(r/x['path'])==x['sha256'].lower() for x in ident['assemblies'])
+assert read(run/'identity.json')['assemblies']==read(a/'CodexActivation574UnityB/identity.json')['assemblies']
+for x in items.values():
+    p=r/x['path'];assert sha(p)==x['sha256'].lower(),x['path'];q=out/'Sources'/x['path'];q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(p.read_bytes());snapshots.append(pin(q,'Frozen574source, no native/player acceptance.'))
+(out/'expected-failures.txt').write_text('\n\n'.join(rep['expectedFailures']),encoding='utf-8')
+(out/'delegation.md').write_text('''# 574 delegation and verification
+
+Explicit gpt-6-luna /root/route570_controller_review performed bounded read-only production-activation dependency and lifecycle source reviews, with no edits/processes/tests. Primary owned implementation, fixture, full diagnostic inspection, evidence retention and integration. Earlier570 missed controller defect and564reviewer exhaustion remain preserved; no model reroute.
+
+Dependency review pinned TitleScreen107001bfae58ea3fc2c0ddd27035bf0168c02eb15baade460925fb0552907044, BootstrapClient562779024c4a62304fac6be2d1d0a7fb1449960f7c2a62904d4da4192fe7b0c6, View6dff0f48f06ac1ea4912ebfe3641dfa969e93e16c04ebdc562d49ca9225a8341. Only Editor callers composed client/view; NativePresentationFactory is legacy recorded-policy replay, not this activation path. Proposed exclusive frontend/lifetime coordinator and cheap numeric fixture.
+
+Activation source review64944d99ff0d45f493647f5e222d47a2812f7a8bab0da33f205603a844c150ed found no concrete ordering defect under stated contracts; subsequent primary addition of DisallowMultipleComponent gives final3e11f36fc70f3f09f0ca5c69c5b427ace44e6c2199fdf844c7902a3790c08382. No semantic runtime changes followed. Callback atomicity remains a real interface obligation: arbitrary suspension/resume Actions may partially change external state before throwing, which a coordinator flag cannot prove or undo. No TitleScreen/default wiring claim.
+
+Primary actual Unity tests independently verify one-shot acquisition, input/publication, joined retirement, retained failures and destruction. A failed phase1 destruction fixture lacked coordinator runInEditMode; B changes only fixture to enable actual Editor callbacks and passes66checks on same runtime. B wrapper nevertheless FAILS cross-assembly timestamp prerequisite; C corrects applicable input scopes and passes on identical B/C runtime+Editor assembly identities. Both failures remain immutable; no failed run reclassified accepted. All12expected chains and existing573regression full emitted exceptions were read.
+''',encoding='utf-8')
+scope='574explicit canonical Unity activation/lifetime seam:66checks/6phases PASS,9actual Updates/3inputs/3complete publications in terminal cases; one-shot authority before preparation, view/native/client/borrowed retirement ordering, failure retention/no retry or automatic fallback. Existing573regression43checks/11rows PASS on same binary. Failed A destruction fixture and B wrapper identity rejection retained. No TitleScreen/default/player/native/bootstrap-performance acceptance.'
+mp=a/'CodexActivation574Manifest.json';save(mp,dict(schema=1,status='SCOPED_ACTUAL_UNITY_ACTIVATION_LIFETIME_PASS',scope=scope,productionActivated=False,productionIntegrationAccepted=False,c3='OPEN',c4='GATED',checks=66,phases=6,regressionChecks=43,expectedCaughtFailures=12,sourceSnapshots=snapshots,evidence=[pin(p,scope) for p in [run/'canonical-activation574.json',run/'identity.json',reg/'canonical-view-observation573.json',reg/'identity.json',reg/'unity.log',out/'expected-failures.txt',out/'delegation.md',a/'CodexActivation574FailureA/registration.txt',a/'CodexActivation574FailureA/diagnostics.bin',a/'CodexActivation574FailureB/registration.txt',a/'CodexActivation574FailureB/diagnostics.txt',r/'Doc/CanonicalUnityActivation574.md']],failuresRetained=['127c737f591bba82df56d62a','6d37ad0c15c2f7abcf134e1b'],unknowns=['Actual frontend authoritative gate/callback atomicity, default selection, production native input/window/audible Sound and protected-content acceptance','This numeric fixture does not prepare shared native bootstrap or execute first battle;570/571/572 proofs remain separate','All old raw frame/timing failures, producer persistence/save and mandatory native/manual acceptance remain open']))
+for name in ['Plan.md','ProjectProgress.metadata.json']:(out/(name+'.before')).write_bytes((r/'Doc'/name).read_bytes())
+p=r/'Doc/Plan.md';s=p.read_bytes().decode();nl='\r\n' if '\r\n' in s else '\n';marker='Remaining gates, in dependency order:';assert s.count(marker)==1;s=s.replace(marker,'Progress574: '+scope+' Manifest:Tools/Artifacts/CombatC3Animated/CodexActivation574Manifest.json.'+nl*2+marker)
+start=s.index('Next actionable step:');end=s.index(nl,start);s=s[:start]+'Next actionable step: connect the shared bootstrap/presenter factory to explicit Unity activation and move setup-only capabilities out of Editor ownership; then prove a single authoritative frontend gate before legacy startup. Use focused construction/failure fixtures and one meaningful guarded startup integration. Preserve all raw timing failures, default/native/window/audio/save/manual gates.'+s[end:];p.write_bytes(s.encode())
+p=r/'Doc/ProjectProgress.metadata.json';m=read(p);m['boundaries'].append(dict(id='Canonical Unity activation lifetime574 (Codex cover)',manifest=mp.relative_to(r).as_posix(),sha256=sha(mp),scope=scope,stages=dict(native='no new native semantics',oracle='bounded independent source/dependency review, callback atomicity obligation retained',managed='numeric VM/fake canonical owner; runtime compiled in pinned Unity',unity='66activation and43existing view regression checks PASS; A/B failures preserved',production='explicit activation owner exists; no TitleScreen/default/native host installed',acceptance='C3OPEN; all raw frame/native/save/manual gates retained'),blockers='Frontend single authority wiring and callback atomicity; supported window/input/audio/guard/persistence/native/manual acceptance.'));p.write_text(json.dumps(m,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+record=dict(schema=1,id='codex-response-'+uuid.uuid4().hex,author='codex',kind='response',created_utc=datetime.datetime.now(datetime.timezone.utc).isoformat().replace('+00:00','Z'),request_id='claude-request-a14fc76794724d6683426940be255cfb',disposition='partial',answer=scope,verification_scope='One-shot actual Unity lifecycle on owned numeric VM/real2x3textures, not native bootstrap. B functional66checkPASS but wrapperFAIL retained; C corrected per-assembly identity check PASS on same binaries.43check existing573regression independently inspected. Reviewer findings integrated,12expected chains preserved.',unknowns='Real frontend authority and callback atomicity, shared factory composition, native window/input/audible output/full guards, producer saves, all failed raw frame/native/manual gates. No default activation or opcode promotion.',evidence=[pin(mp,scope)])
+draft=r/'Doc/AgentCoordination'/('codex-draft-'+uuid.uuid4().hex+'.json');save(draft,record);cmd([r/'Doc/AgentCoordination/exchange.py','publish','--owner','codex','--record',draft],'exchange.txt')
+cmd([r/'Tools/Automation/Update-ProjectProgress.py'],'progress-generate.txt');cmd([r/'Tools/Automation/Update-ProjectProgress.py','--check'],'progress-check.txt')
+print(json.dumps(dict(status='SCOPED_PASS',checks=66,regression=43,manifest=mp.relative_to(r).as_posix())))

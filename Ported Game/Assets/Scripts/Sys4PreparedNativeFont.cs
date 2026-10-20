@@ -134,6 +134,38 @@ public sealed class Sys4PreparedNativeFont
         return new Sys4PreparedNativeFont(profile, metric, prepared, calls);
     }
 
+    /// <summary>GetTextExtentPoint32A of an exact single-byte ANSI string on the selected LOGFONTA (4590D0 whole-reading extent);
+    /// same DPI-unaware DISPLAY information DC as <see cref="Prepare"/>. Preparation only.</summary>
+    public static (int Width, int Height) MeasureAnsi(byte[] selectedLogFont, byte[] ansi)
+    {
+        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) throw new PlatformNotSupportedException();
+        if (selectedLogFont == null || selectedLogFont.Length != 60 || Array.IndexOf(selectedLogFont, (byte)0, 28, 32) < 0)
+            throw new ArgumentException("Native LOGFONTA requires 60 bytes and a terminated 32-byte face.");
+        if (ansi == null || ansi.Length == 0 || Array.IndexOf(ansi, (byte)0) >= 0) throw new ArgumentException("Explicit nonempty NUL-free ANSI string required.");
+        var previousDpi = SetThreadDpiAwarenessContext(new IntPtr(-1));
+        if (previousDpi == IntPtr.Zero) throw new InvalidOperationException("Native DPI-unaware GDI preparation context unavailable.");
+        IntPtr dc = IntPtr.Zero, font = IntPtr.Zero, previous = IntPtr.Zero;
+        try
+        {
+            dc = CreateICA("DISPLAY", IntPtr.Zero, IntPtr.Zero, IntPtr.Zero);
+            if (dc == IntPtr.Zero) throw new InvalidOperationException("Native DISPLAY information DC creation failed.");
+            font = CreateFontIndirectA((byte[])selectedLogFont.Clone());
+            if (font == IntPtr.Zero) throw new InvalidOperationException("Native selected ANSI font creation failed.");
+            previous = SelectObject(dc, font);
+            if (previous == IntPtr.Zero || previous == new IntPtr(-1)) throw new InvalidOperationException("Native selected ANSI font binding failed.");
+            var extent = new byte[8];
+            if (!GetTextExtentPoint32A(dc, ansi, ansi.Length, extent)) throw new InvalidOperationException("Native ANSI string extent query failed.");
+            return (BitConverter.ToInt32(extent, 0), BitConverter.ToInt32(extent, 4));
+        }
+        finally
+        {
+            if (previous != IntPtr.Zero && previous != new IntPtr(-1)) SelectObject(dc, previous);
+            if (font != IntPtr.Zero) DeleteObject(font);
+            if (dc != IntPtr.Zero) DeleteDC(dc);
+            if (SetThreadDpiAwarenessContext(previousDpi) == IntPtr.Zero) throw new InvalidOperationException("Native GDI preparation could not restore caller DPI context.");
+        }
+    }
+
     [StructLayout(LayoutKind.Sequential)] private struct Matrix { public int M11, M12, M21, M22; }
     [DllImport("user32.dll", ExactSpelling = true)] private static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);
     [DllImport("gdi32.dll", ExactSpelling = true, CharSet = CharSet.Ansi)]

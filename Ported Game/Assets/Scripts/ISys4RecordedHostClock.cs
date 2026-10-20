@@ -5,7 +5,7 @@ namespace Kamidori.Scripting
 // switch; a host must provide observations and actual authored sleep requests.
 internal enum Sys4ClockOperation : byte
 { Manager, SleepOrigin, SystemClock, ClockSample, InputTimer, ShortSleep, CompletionTail, WaitCompletion,
-  ModalSleep=25 } //25 preserves existing WorkspaceHostClockJournal purpose0..24.
+  ModalSleep=25, TimedBranchSleep=28 } //25 preserves existing WorkspaceHostClockJournal purpose0..24.
 internal interface ISys4RecordedHostClock
 {
     ulong Time { get; }

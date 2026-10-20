@@ -1,0 +1,15 @@
+# Per-record component610 and registry boundary
+
+The raw-registry audit found a boundary that raw185-word copies alone cannot satisfy. Registry order is its signed ordered-ID list, not dictionary enumeration. Structural revision, copied record identity, rotation setup and physical Surfaces ownership matter. Copied-draw callback failures or raw mutation permanently fault the registry; capture must refuse drawing/faulted state rather than restore it as healthy. Old draw/range/type0 hosts would still refer to old copied objects after restore. These dependencies remain open.
+
+The new per-record internal1235-byte packet first preserves the complete managed record owner:185raw words,48finite prepared words,48ambient words, readiness markers, rectangle4, ARGB, rotation scratch16 and five float primitives as raw bits. Readiness remains guarded even when stale storage is nonzero. The structural implication ambient-ready requires finite-ready follows existing method sequencing and is validated. No cached output is recomputed, and no native-valid resource/state claim follows from accepting opaque words.
+
+Restore creates a fresh record linked to the selected inactive manager without setters or manager latch changes. Capture requires the caller's healthy-registry/completed-session barrier; the record itself cannot see its parent's copied-draw or fault state. Static rotation math preparation, source bindings, registry order/revision, physical draw hosts and the complete VM checkpoint are outside this packet. No canonical-save consumer is installed.
+
+Frozen .NET8.0.403 build `afc2c5c2b79b482233e60583a198c103f22ec7ea14514942c05f398a98b3d6b6` passed1560focused checks and253existing raw matrix checks. Fixed offsets verify every exposed word and byte-exact scratch/primitive output, including signaling/quiet NaN and signed-zero payloads. Literal finite midpoint/endpoint and ambient color/translation midpoint/peak assertions check continued behavior after paired607manager restore. Stale unavailable outputs, foreign/active refusal, invalid readiness and all truncations are covered.607/608/609 and selected562/guard regressions pass on that exact build. The larger native ambient/rotation oracle suites were not rerun; this packet's new ambient proof is the named literal fixture.
+
+Delegation: bounded Luna registry/state/lifetime audit and independent final packet/layout review; primary independently inspected field consumers and implemented/tested the format. No concrete final defect found. Reviewer agreement is provisional scoped source review, with no process execution delegated.
+
+Canonical-save admission stays closed, C3 open/C4 gated; no acceptance checkpoint or native save format is created. All failed active-frame/native/user gates remain unchanged. No user test of this internal state component is requested.
+
+Next: join healthy raw-registry order/revision/copied-record state to an explicitly supplied same-manager source owner, with fail-closed copied-draw/fault checks and explicit rotation capability preparation. Do not substitute a blank source table for restored physical ownership.

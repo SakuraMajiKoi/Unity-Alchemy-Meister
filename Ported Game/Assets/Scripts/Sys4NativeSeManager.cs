@@ -24,6 +24,7 @@ internal sealed class Sys4NativeSeManager : ISys4NativeSeOwner
     private object? context410;
     internal int Enabled414 { get; set; } = 1; // 00489FB0; later writers unassessed.
     internal bool Bound => sound408 != null && resources40C != null;
+    internal bool SoundBound408 => sound408 != null; // engine+14424 as tested by 00408460.
 
     //0048A0B0: +408=sound, +40C=resource manager, +410=context.
     internal void Bind(object? context, ISys4NativePcmSound? sound, ISys4NativePcmCatalog? resources)

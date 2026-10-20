@@ -1,0 +1,114 @@
+#nullable enable
+using System;
+using Kamidori.Scripting;
+namespace Kamidori.Runtime
+{
+// Stable recorded-device identity across authored automation and window input.
+// Save/Load are unavailable in this development profile, before authored entry, unless the
+// read-only listing guard (663) is enabled: then FIELD Save/Load may enter SAVE17529, and inside
+// SAVE only page tabs, cancel and right click reach the script (no slot or mode selection).
+internal sealed class Sys4CanonicalDevelopmentInput:ISys4NativeDeviceInputHost,ISys4NativeDeviceBindingHost
+{
+    private readonly Sys4NativeDeviceInput device;
+    private ISys4NativeDeviceInputHost source;
+    private Sys4Vm? vm;private Sys4Script? field;private Sys4Script? save;
+    private bool deniedGesture,live,fieldGuard;
+    internal int GuardConfirmations{get;private set;}
+    internal int DeniedGestures{get;private set;} // gestures newly denied (FIELD Save/Load or SAVE row/mode)
+    private int pointerX=Sys4InputState.UnavailableCoordinate,pointerY=Sys4InputState.UnavailableCoordinate;
+    internal Sys4CanonicalDevelopmentInput(Sys4NativeDeviceInput device){this.device=device;source=device;}
+    internal void AttachLive(ISys4NativeDeviceInputHost window,Sys4Vm vm,Sys4Script field)
+    {if(live)throw new InvalidOperationException("Development input handoff is one-shot.");EnableFieldGuard(vm,field);source=window;live=true;}
+    // Activate at the authored FIELD boundary, before diagnostic menu input as
+    // well as before user input. No synthetic geometry/state is introduced.
+    internal void EnableFieldGuard(Sys4Vm owner,Sys4Script script)
+    {
+        if(owner==null||script==null)throw new ArgumentNullException("FIELD guard owner required.");
+        if(fieldGuard&&(!ReferenceEquals(vm,owner)||!ReferenceEquals(field,script)))throw new InvalidOperationException("FIELD guard owner cannot change.");
+        vm=owner;field=script;fieldGuard=true;
+    }
+    // 663: SAVE.BIN 0x12E at 0xCB8 (operand order as Sys4Vm.TryHitTestRectangles): result L147, insets base L7,
+    // cursor L143/L144, rectangles L6F+4i, X origins L0B+i, Y origins L3D+i, count L137 (36). Entries 0..9 rows, 10..30 page tabs, 31..34 modes, 35 cancel.
+    internal const int SaveRows=10,SaveFirstPage=10,SaveLastPage=30,SaveCancel=35;
+    internal void EnableSaveListing(Sys4Script script)
+    {
+        if(script==null)throw new ArgumentNullException(nameof(script));
+        if(save!=null&&!ReferenceEquals(save,script))throw new InvalidOperationException("SAVE guard script cannot change.");
+        save=script;
+    }
+    internal bool SaveListingEnabled=>save!=null;
+    internal static bool SaveEntryAllowed(int hit)=>hit==-1||hit>=SaveFirstPage&&hit<=SaveLastPage||hit==SaveCancel;
+    private bool InSave()=>save!=null&&fieldGuard&&vm!.IsExecutingScript(save);
+    // Authored unwritten-zero cells (native integer reads give 0): insets L7..L10 and each rectangle's left/top
+    // (L6F+4i, L6F+4i+2; SAVE setup 0x2F0..0x830 writes only +1/+3). Any other missing cell denies the gesture:
+    // fail closed without stopping the player.
+    internal const int SaveGeometryUnavailable=-2;
+    internal static bool SaveUnwrittenZero(uint i)=>i>=7&&i<=10||i>=0x6F&&i<0x6F+4*36&&(i-0x6F)%2==0;
+    internal int SaveHit()
+    {
+        var missing=false;
+        int L(uint i){if(vm!.TryGetLocalInteger(i,out var v))return v;if(!SaveUnwrittenZero(i))missing=true;return 0;}
+        var count=L(0x137);
+        if(missing||count<=SaveCancel)return SaveGeometryUnavailable;
+        for(var i=0;i<count;i++)
+        {
+            uint r=(uint)(0x6F+4*i);var x=pointerX-L((uint)(0x0B+i));var y=pointerY-L((uint)(0x3D+i));
+            var inside=x>=L(r)-L(8)&&x<=L(r+1)-L(7)&&y>=L(r+2)-L(10)&&y<=L(r+3)-L(9);
+            if(missing)return SaveGeometryUnavailable;
+            if(inside)return i;
+        }
+        return -1;
+    }
+    // Pointer hit and the script's current selection L14A must both be a page tab, cancel or nothing.
+    private bool DeniedSave()=>InSave()&&(!SaveEntryAllowed(SaveHit())||vm!.TryGetLocalInteger(0x14A,out var selected)&&!SaveEntryAllowed(selected));
+    private bool DeniedFocus()=>save==null&&fieldGuard&&vm!.IsExecutingScript(field!)&&vm.TryGetLocalInteger(0x2F57,out var focus)&&(focus==13||focus==14);
+    private bool DeniedPointer()
+    {
+        if(DeniedSave())return true;
+        if(save!=null||!fieldGuard||!vm!.IsExecutingScript(field!))return false;
+        // FIELD12E bounds base0: only0..3 are authored unwritten-zero insets.
+        // Save/Load origins and rectangles are explicitly copied by opcode64.
+        int L(uint i)=>vm.TryGetLocalInteger(i,out var v)?v:i<=3?0:throw new InvalidOperationException("Development FIELD Save/Load table unavailable: "+i.ToString("X"));
+        if(L(0x2EE4)<=14)throw new InvalidOperationException("Development FIELD menu table incomplete.");
+        for(uint i=13;i<=14;i++)
+        {uint r=0xFA4+4*i;var x=pointerX-L(4+i);var y=pointerY-L(0x7D4+i);if(x>=L(r)-L(1)&&x<=L(r+1)-L(0)&&y>=L(r+2)-L(3)&&y<=L(r+3)-L(2))return true;}
+        return false;
+    }
+    // Inside SAVE only cancel/right (actions 5,6), neutral (10) and an allowed confirm (4) pass; other
+    // keyboard/joystick actions (directional selection) are dropped: no slot can be selected or applied.
+    private const uint SaveAllowedActions=(1u<<4)|(1u<<5)|(1u<<6)|(1u<<10);
+    private uint Filter(uint value,bool raw=false)
+    {
+        if(!raw&&InSave())value&=SaveAllowedActions;
+        var bit=raw?1u:0x10u;
+        if((value&bit)!=0&&!deniedGesture&&(DeniedFocus()||DeniedPointer())){deniedGesture=true;DeniedGestures++;}
+        return deniedGesture?(raw?0:value&~bit):value;
+    }
+    internal Sys4InputSnapshot Observe(Sys4InputSnapshot value)
+    {
+        pointerX=value.CursorX;pointerY=value.CursorY;
+        var confirmDown=value.SwapMouseButtons?value.PhysicalRightButtonDown:value.PhysicalLeftButtonDown;
+        if(fieldGuard&&confirmDown)GuardConfirmations++;
+        if(confirmDown&&!deniedGesture&&(DeniedFocus()||DeniedPointer())){deniedGesture=true;DeniedGestures++;}
+        if(!deniedGesture)
+            return InSave()&&((value.HeldActionMask|value.TriggeredActionMask)&~SaveAllowedActions)!=0
+                ?new Sys4InputSnapshot(value.IsAvailable,value.PhysicalLeftButtonDown,value.PhysicalRightButtonDown,value.SwapMouseButtons,
+                    value.CursorX,value.CursorY,value.HeldActionMask&SaveAllowedActions,value.TriggeredActionMask&SaveAllowedActions,value.WheelDelta)
+                :value;
+        // Release is consumed too. Rearm only on a later wholly released sample.
+        var filtered=new Sys4InputSnapshot(value.IsAvailable,false,false,value.SwapMouseButtons,
+            Sys4InputState.UnavailableCoordinate,Sys4InputState.UnavailableCoordinate,value.HeldActionMask&~0x10u,value.TriggeredActionMask&~0x10u,value.WheelDelta);
+        if(!value.PhysicalLeftButtonDown&&!value.PhysicalRightButtonDown&&(source.ReadHeldActionMask()&0x10)==0){source.ConsumeEdges();deniedGesture=false;}
+        return filtered;
+    }
+    public uint ReadHeldActionMask()=>Filter(source.ReadHeldActionMask());
+    public uint ReadFlaggedActionMask()=>Filter(source.ReadFlaggedActionMask());
+    public uint ReadConsumingActionMask()=>Filter(source.ReadConsumingActionMask());
+    public uint ReadRawMouseHeldMask()=>Filter(source.ReadRawMouseHeldMask(),true);
+    public void ConsumeEdges()=>source.ConsumeEdges();
+    public void SuppressNextMouseEvent()=>source.SuppressNextMouseEvent();
+    public bool BindingsAvailable=>device.BindingsAvailable;
+    public bool TryBindScanCode(int action,int scan,out string? error)=>device.TryBindScanCode(action,scan,out error);
+    public bool TryBindMouse(int action,int index,out string? error)=>device.TryBindMouse(action,index,out error);
+}
+}

@@ -109,6 +109,22 @@ internal static class Sys4IndexReader
     }
     internal static byte[]? ReadStartupValueBlob(byte[] blob,string wantedKey)
     {
+        var values=ReadStartupValuesBlob(blob,wantedKey,false);
+        return values.Count==0?null:values[0];
+    }
+    // Some native settings (VALIDFONTCHECKER) intentionally repeat. Preserve
+    // their raw byte order without weakening duplicate rejection for old readers.
+    internal static IReadOnlyList<byte[]> ReadStartupValues(byte[] data,string wantedKey)
+    {
+        if(data.Length<16||Encoding.ASCII.GetString(data,0,4)!="S4IC")
+            throw new InvalidDataException("Startup settings require an S4IC catalog.");
+        var triple=FindCompressionTriple(data);
+        return ReadStartupValuesBlob(Lzss.Decompress(data.AsSpan(triple+12,checked((int)ReadU32(data,triple+8))),checked((int)ReadU32(data,triple))),wantedKey,true);
+    }
+    internal static IReadOnlyList<byte[]> ReadStartupValuesBlob(byte[] blob,string wantedKey)
+        =>ReadStartupValuesBlob(blob,wantedKey,true);
+    private static List<byte[]> ReadStartupValuesBlob(byte[] blob,string wantedKey,bool allowRepeated)
+    {
         int cursor=0;
         uint Word()
         {
@@ -126,7 +142,7 @@ internal static class Sys4IndexReader
         var metadata=Word();Skip(metadata);var stringBytes=Word();var count=Word();
         if(stringBytes!=blob.Length-cursor||count>stringBytes/2)
             throw new InvalidDataException("Invalid SYS4 settings trailer bounds.");
-        byte[]? result=null;
+        var result=new List<byte[]>();
         int ReadEnd()
         {
             var end=Array.IndexOf(blob,(byte)0,cursor);
@@ -139,8 +155,8 @@ internal static class Sys4IndexReader
             end=ReadEnd();
             if(string.Equals(key,wantedKey,StringComparison.OrdinalIgnoreCase))
             {
-                if(result!=null)throw new InvalidDataException("Duplicate requested SYS4 startup setting.");
-                result=blob.AsSpan(cursor,end-cursor).ToArray();
+                if(!allowRepeated&&result.Count!=0)throw new InvalidDataException("Duplicate requested SYS4 startup setting.");
+                result.Add(blob.AsSpan(cursor,end-cursor).ToArray());
             }
             cursor=end+1;
         }

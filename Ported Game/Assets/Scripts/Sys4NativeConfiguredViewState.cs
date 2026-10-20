@@ -6,7 +6,7 @@ namespace Kamidori.Scripting
 // Embedded record430 and raw signed428/42C. Reached scale/translation state only.
 // Pivot/window adjustment and matrix composition must be separately prepared.
 // Opt-in typed VM binding; no production factory. Ordinary FIELD preview retains legacy policy.
-internal sealed class Sys4NativeConfiguredViewState
+internal sealed partial class Sys4NativeConfiguredViewState
 {
     private readonly Sys4NativeGraphicsWaitState manager;
     private readonly uint[] record=new uint[185];

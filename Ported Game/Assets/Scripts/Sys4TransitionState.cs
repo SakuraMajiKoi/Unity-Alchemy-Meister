@@ -40,7 +40,7 @@ public sealed class Sys4TransitionRequest
 }
 
 // Engine-neutral mirror of native full-screen transition commands. Unity presentation consumes it later.
-public sealed class Sys4TransitionState
+public sealed partial class Sys4TransitionState
 {
     public uint NativeControlFlags { get; private set; }
     public bool EffectsSuppressed { get; set; }

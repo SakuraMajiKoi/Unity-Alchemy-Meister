@@ -1,4 +1,4 @@
-// Generic KMB3 runtime transport. Blocking stdin belongs to its own thread;
+// Generic KMB5 runtime transport (split diagnostic timing; KMB4 controls mode retained). Blocking stdin belongs to its own thread;
 // frames, correlated replies and position changes wake the output owner.
 // No polling sleep, graph-clock change or game resource constants.
 class MovieBridgeNotification {
@@ -54,7 +54,7 @@ static void runRuntimeControlBridge(const std::vector<BYTE>& bytes,LONG width,LO
         if(worker.joinable())worker.join();if(input.joinable())input.join();
     };
     try{
-        const DWORD magic=0x34424D4B;bridgeValue(magic);
+        const DWORD magic=0x35424D4B;bridgeValue(magic);
         LONGLONG pass=1,nextReply=1,sequence=0;bool readySent=false;
         LONG sentPhase=-1,sentQueries=-1;double sentCurrent=0,sentStop=0;LONGLONG sentPass=0;
         while(!inputDone){
@@ -76,6 +76,8 @@ static void runRuntimeControlBridge(const std::vector<BYTE>& bytes,LONG width,LO
                 const DWORD kind=audio?6:5;bridgeValue(kind);bridgeValue(generation);bridgeValue(reply.request.id);bridgeValue(reply.playbackPass);
                 bridgeValue(reply.request.kind);bridgeValue(reply.operationResult);bridgeValue(reply.currentResult);bridgeValue(reply.stopResult);bridgeValue(reply.rateResult);
                 bridgeValue(reply.current);bridgeValue(reply.stop);bridgeValue(reply.rate);bridgeValue(reply.workerMs);
+                const DWORD timingFlags=(reply.runTimingMeasured?1u:0u)|(reply.postQueriesMeasured?2u:0u);bridgeValue(timingFlags);
+                bridgeValue(reply.runMs);bridgeValue(reply.muteMs);bridgeValue(reply.postCurrentMs);bridgeValue(reply.postStopMs);bridgeValue(reply.postRateMs);
                 if(audio){bridgeValue(reply.audioQueryResult);bridgeValue(reply.audioRestoreResult);
                     bridgeValue(reply.attenuationBefore);bridgeValue(reply.attenuationAfter);bridgeValue(reply.attenuationRestored);
                     const LONG attempted=reply.audioAttempted?1:0;bridgeValue(attempted);}

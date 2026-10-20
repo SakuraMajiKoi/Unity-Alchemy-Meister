@@ -7,7 +7,7 @@ namespace Kamidori.Scripting
 // Native223/004862B0 writes these fields into a distinct command tree.
 // Only reviewed fields are modeled: untouched native record tail is not guessed.
 // Surface allocation, raster/shader execution and session activation stay separate.
-internal sealed class Sys4NativeSurfaceTransitionQueue
+internal sealed partial class Sys4NativeSurfaceTransitionQueue
 {
     internal readonly struct Command
     {
@@ -25,6 +25,7 @@ internal sealed class Sys4NativeSurfaceTransitionQueue
 
     private readonly SortedDictionary<int,Command> commands=new SortedDictionary<int,Command>();
     private readonly Sys4NativeGraphicsWaitState? manager;
+    private int enqueueDepth;
     internal Sys4NativeSurfaceTransitionQueue(Sys4NativeGraphicsWaitState? manager=null)=>this.manager=manager;
     internal bool IsOwnedBy(Sys4TransitionState control)=>manager!=null&&manager.IsOwnedBy(control);
     internal bool IsOwnedBy(Sys4NativeGraphicsWaitState owner)=>ReferenceEquals(manager,owner);
@@ -40,10 +41,18 @@ internal sealed class Sys4NativeSurfaceTransitionQueue
     internal void Enqueue(int key,int surface,int firstA,int countA,int firstB,int countB,
         int delay,int duration,Action<int> prepareTarget)
     {
-        prepareTarget(surface);
-        if(!commands.TryGetValue(key,out _))preparedKeys=null;
-        commands[key]=new Command(key,0,delay,duration,surface,firstA,countA,firstB,countB);
-        manager?.MarkCommandCreated();
+        // The target callback precedes command commit and may reenter. Track
+        // only this lifetime for checkpoint refusal; preserve callback/order,
+        // nested mutation and exception behavior.
+        enqueueDepth++;
+        try
+        {
+            prepareTarget(surface);
+            if(!commands.TryGetValue(key,out _))preparedKeys=null;
+            commands[key]=new Command(key,0,delay,duration,surface,firstA,countA,firstB,countB);
+            manager?.MarkCommandCreated();
+        }
+        finally{enqueueDepth--;}
     }
 
     // Native worker initializes zero start before any nested target BeginScene.

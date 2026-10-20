@@ -6,6 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../../Ported Game/Assets/Scripts/DevelopmentFixtures/*.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/CanonicalGuardLifetime567Tests.cs" />
     <Compile Include="../../../Ported Game/Assets/Editor/NativeInitialRootRunTests.cs" />
     <Compile Include="../../../Ported Game/Assets/Editor/NativeScriptPreloadTests.cs" />
     <Compile Include="../../../Ported Game/Assets/Editor/NativeConstructorCodecTests.cs" />
@@ -101,6 +103,7 @@
     <Compile Include="../../../Ported Game/Assets/Editor/NativeConfiguredViewVmTests.RawRecords.cs" />
     <Compile Include="../../../Ported Game/Assets/Editor/NativeConfiguredViewVmTests.Prefix.cs" />
     <Compile Include="../../../Ported Game/Assets/Editor/NativeConfiguredViewVmTests.Commands.cs" />
+    <Compile Include="../../../Ported Game/Assets/Editor/NativeConfiguredViewVmTests.Party628.cs" />
     <Compile Include="../../../Ported Game/Assets/Editor/NativeConfiguredViewTests.cs" />
     <None Include="../../../Ported Game/Assets/Plugins/x86_64/sys4_target_raster.dll"
       Link="sys4_target_raster.dll" CopyToOutputDirectory="PreserveNewest"

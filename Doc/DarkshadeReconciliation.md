@@ -1,5 +1,7 @@
 # Darkshade documentation reconciliation
 
+> **2026-10-19 scope note:** the five inputs below now sit in `Doc/Darkshade/docs/`; four were superseded by different revisions in `Doc/Darkshade/docs/Game_Files/` (only `kamidori-scene-structures.json` is byte-identical), and a larger Darkshade drop (hand-written analyses, scripts, Memory) arrived. Those are **not reconciled yet**; this review stays valid only for the hashes listed. Trust tiers and search scope: [DocumentationAuthority](DocumentationAuthority.md).
+
 Reviewed 2026-10-11. Own documentation remains the preferred authority until independent evidence resolves a conflict or establishes a new contract. This is a documentation comparison; no original game, runtime, save, image or voice was executed or inspected. Numeric scene metadata was reviewed without displaying embedded scene text.
 
 ## Scope, counts and reliability

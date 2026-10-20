@@ -1,0 +1,39 @@
+# Canonical FIELD reference and Party development integration652
+
+The license blocker is resolved without reactivation or account changes. See [UnityBuildContext649](UnityBuildContext649.md) for the context diagnosis, read-only safeguard and its limitations.652A and652B are real6000.5.8f1development builds with fresh success markers and unchanged protected/source pins. They took39.3046s and31.4997s respectively. Existing shipping binaries and legacy saves are unchanged.
+
+## Reference observation
+
+The corrected normal-timing reference652A reached authored FIELD17735/C8@5284, resume5290, after its actual31528publication. The observation was written at212789.8618ms; the ready marker followed at212953.2542ms. The owned harness completed in227.3531s including process startup and retirement. The reference captures its pending short sleep honestly and performs no live-input or clock handoff. Normal accelerated handoff still requires an idle timer.
+
+The previous651reference reached FIELD but could not pass the incorrectly shared idle-handoff gate. It was deliberately retired at422.62s; the old harness's TIMEOUT label is inaccurate. Its cancellation note and failureee6d47f12906cd0d1e99af26preserve that distinction. The earlier650reference failed at the diagnostic four-million-observation cap; failure3134601e9c030947f112b1c0remains. Development initialization now uses the existing unrecorded observation mode, preserving delegation while refusing save/replay; default formal profiles remain recorded.
+
+Reference104472sorted global rows hash to5e58eac596188f087f8b8e4c5865ae30b445e2f4f2a593b80cca5222e37f4a35, exactly matching accelerated650/651. RNG is3451496863/1102draws/phase10/last97. Script/stop/resume, depth1/0, input callback false/queue0/slot1/pending0, BGM14/1,263timed shows,164message acknowledgments, ADV latch0, no movie pending, modal flags200,214script closure and1069Party sources match the observed accelerated boundary. This compares observable semantic state, not a complete owner-graph proof.
+
+Reference pixels hash933e7433ef0f04f13bfc29b58838978c0d7c089481e934ded694ddc7c1c211ec, while accelerated651hash8f0000ddc45dfb9ce75e9056a586d11f983c7a538dd3f8f204e3ac806d4cd7dband650hashb0d03d06b60bd35ed6205f21a5c68237adae97884ba904dcb1d411517db8bcbe differ. Their captured hashes alone do not locate the differences; no harmless-animation claim is made. Clock/publication chronology intentionally differs. Full caller/context PC graphs, per-resource lifetimes, readmarks and detailed Sound state remain unproved. Native fidelity, C3 and failed frame gates stay open.
+
+## Focused changes and verification
+
+651native timed-text acceleration stages an ordinary left edge only at the real pending reveal operation, observes native completion and releases before the separate authored message acknowledgment.164clicks reduced reported initialization/handoff from165.3262s to105624.0143ms with identical global rows/RNG. Constructor input0is a preloader/constructor input, not gameplay RNG seed0. No gameplay bank, script PC or legacy execution state is assigned.
+
+652Cfocused verification passes360checks:260Party/Status image closure,50development timing,14input guards,16native-reveal driver and20geometry/reference-admission checks. These are scoped managed checks, not rendered/native/user acceptance. The frozen sources and full outputs are in Tools/Artifacts/CombatC3Animated/CodexPartySmoke652C.
+
+652A and652B differ only in the explicit Party smoke diagnostic's global-value assertion. The initial already-selected Item category can leave sparse globals unwritten; the assertion now uses the VM's established ValueOrZero read behavior. No state is seeded. Geometry remains strict for authored count, rectangles and clicked origins; only the proven unwritten four inset cells default to zero.
+
+Preparation remains slow. Reference652A measured71584.8086ms total setup,11640.2953ms font closure and30826.1ms direct text, including26759.2225ms planner,1572.1683ms packets and2494.7092ms profiles. These stages can overlap and are not additive; loading cost is not gameplay performance acceptance. Reuse one running player for subsequent menu checks. No general disk cache, serializer or legacy reconstruction is introduced.
+
+## Delegation and evidence limits
+
+Read-only subagents independently reviewed native reveal ordering, menu/resource closure, geometry defaults, fresh-publication gates, reference-state interpretation, process runner and persistent launcher. Root owns every source edit, build, runtime execution and evidence decision. Reviews found the stale-child publication risk, sparse-zero assertion and runner failure-precedence/protected-pin/timeout-output gaps; those were corrected. No competing Unity/Ghidra/native processes were delegated. The old652reference runner is frozen separately; supplementary review finds no logged exception and unchanged build-time protected pins after that run. Forced process-tree retirement proves OS cleanup only, not normal canonical/Sound/window-input retirement.
+
+## Actual Party run and current user test
+
+652BPartyA completed authored Party entry, Status entry/right-release return, all eight category publications and authored right-release return to FIELD. It then detached the diagnostic and attached normal window-local input at99070.8906ms; total owned harness time114.2191s includes Unity startup and forced retirement. No logged exception or protected/binary pin changes occurred. All eleven game-owned PNG hashes were recorded before visual inspection. Roster, portrait, equipment summary, Status, weapon/clothing/skill entries and each selected category are visible. This is agent-driven entry/navigation evidence, not physical input, item application, equipment mutation or complete Party acceptance.
+
+652B's pre-menu FIELD matches the reference byte-for-byte across104472global rows and all ten compared semantic/readiness checks. Pixel equality fails and the previously stated graph/timing/lifetime uncertainties remain. The source delta between reference652A and target652B is limited to the explicit smoke assertion; route/provider sources are identical. The comparison admits a development user check only. It does not close native fidelity or C3.
+
+Double-click `Play Canonical FIELD Development.cmd` at the workspace root. Its verified652Bplayer uses only `--canonical-field-development`, with no report/smoke/reference flag or automatic shutdown. It remains running until the user closes it. The launcher binds Party evidence and reviewed FIELD comparison to that exact binary and refuses a competing Unity/player process. Normal-context `--check-only` admission passes without launching; restricted-context tasklist admission refused before launch and is retained separately. No foreground/global input/desktop capture is used.
+
+**User test must:** after preparation, click Party and verify the supplied original screen's structure; open Status, right-click back; try the category tabs, right-click back to FIELD; check Select Unit opens the same Party screen, then close the window yourself. Preparation remains about99seconds after native setup begins (about114seconds including Unity process startup in the owned diagnostic), with the opening hidden. Keep that session running for subsequent checks. This is still too slow and remains a loading limitation, not an accepted startup performance result. Save and Load stay disabled. Character/item mutations are not yet the requested current check.
+
+Next actionable step after required entry confirmation: verify reachable weapon/clothing/skill/item selection and equipment changes through the same canonical owners and running session; retain explicit unknowns instead of claiming goal1complete. Optimize measured setup without state transplantation. Other FIELD goals remain queued. All previous failures and formal gates remain preserved.

@@ -56,6 +56,7 @@ internal sealed class Sys4PreparedNativeDirectText:ISys4PreparedNativeTextComman
     private readonly Sys4PreparedNativeFont baseFont;
     private readonly Dictionary<uint,int> selectedPackets=new Dictionary<uint,int>();
     private readonly Dictionary<string,byte[]> strings=new Dictionary<string,byte[]>(StringComparer.Ordinal);
+    private PreparedVocabulary? preparedVocabulary;
     private readonly Dictionary<long,Sys4PreparedNativeTextEllipse> ellipses=new Dictionary<long,Sys4PreparedNativeTextEllipse>();
     private readonly byte[] scratch=new byte[32];
     private readonly string face;
@@ -124,11 +125,66 @@ internal sealed class Sys4PreparedNativeDirectText:ISys4PreparedNativeTextComman
         if(profile==null||effect!=3||drawing||!sources.SourceSetupAllowed||!CanPrepare())throw new InvalidOperationException("Inactive current ellipse owner required.");
         ellipses[EllipseKey(profile.RadiusX,profile.RadiusY)]=profile;
     }
-    internal void PrepareString(string text)
+    internal void PrepareString(string text)=>PrepareString(EncodedString.Encode(text));
+    // Same preparation from one immutable encoding shared by every profile (each profile still runs its own preflight; the bytes are only read).
+    internal void PrepareString(EncodedString encoded)
     {
         if(drawing||!sources.SourceSetupAllowed||!CanPrepare())throw new InvalidOperationException("Inactive current direct text owner required.");
-        if(strings.ContainsKey(text))return;var bytes=Sys4TextEncoding.ShiftJis.GetBytes(text);var length=Array.IndexOf(bytes,(byte)0);if(length<0)length=bytes.Length;
-        Preflight(bytes,length);strings.Add(text,bytes);
+        if(encoded==null)throw new ArgumentNullException(nameof(encoded));
+        if(strings.ContainsKey(encoded.Text)||preparedVocabulary!=null&&preparedVocabulary.Contains(encoded.Text))return;
+        Preflight(encoded.Bytes,encoded.Length);strings.Add(encoded.Text,encoded.Bytes);
+    }
+    // Shared immutable admission only, scoped to the exact native packet pool,
+    // metrics and selection. VM/node/effect owners and extension maps stay local.
+    internal sealed class PreparedVocabulary
+    {
+        private readonly Sys4PreparedNativeDirectText proof;
+        private readonly int packetGeneration;
+        private readonly Dictionary<string,byte[]> admitted;
+        internal PreparedVocabulary(Sys4PreparedNativeDirectText proof,IEnumerable<EncodedString> encoded)
+        {
+            this.proof=proof;packetGeneration=proof.shared.PacketCount;
+            var pending=new Dictionary<string,byte[]>(StringComparer.Ordinal);
+            foreach(var item in encoded)
+            {
+                if(pending.ContainsKey(item.Text))continue;
+                proof.Preflight(item.Bytes,item.Length);pending.Add(item.Text,item.Bytes);
+            }
+            admitted=pending; // publish only after the complete batch succeeds
+        }
+        internal bool Contains(string text)=>admitted.ContainsKey(text);
+        internal bool TryGet(string text,out byte[] bytes)=>admitted.TryGetValue(text,out bytes!);
+        internal bool Matches(Sys4PreparedNativeDirectText target)
+        {
+            if(!ReferenceEquals(proof.shared,target.shared)||!ReferenceEquals(proof.baseFont,target.baseFont)||packetGeneration!=target.shared.PacketCount||
+                proof.requested!=target.requested||proof.aspect!=target.aspect||proof.effect!=target.effect||proof.extentMode!=target.extentMode||
+                proof.selectedPackets.Count!=target.selectedPackets.Count)return false;
+            foreach(var item in proof.selectedPackets)
+                if(!target.selectedPackets.TryGetValue(item.Key,out var id)||id!=item.Value)return false;
+            return true;
+        }
+    }
+    internal PreparedVocabulary PrepareVocabulary(IEnumerable<EncodedString> encoded)
+    {
+        if(drawing||!sources.SourceSetupAllowed||!CanPrepare()||encoded==null)throw new InvalidOperationException("Inactive current vocabulary preparation required.");
+        return new PreparedVocabulary(this,encoded);
+    }
+    internal void UsePreparedVocabulary(PreparedVocabulary vocabulary)
+    {
+        if(drawing||!sources.SourceSetupAllowed||!CanPrepare()||preparedVocabulary!=null||vocabulary==null||!vocabulary.Matches(this))
+            throw new InvalidOperationException("Prepared vocabulary requires exact inactive packet/metrics/profile identity.");
+        preparedVocabulary=vocabulary;
+    }
+    internal sealed class EncodedString
+    {
+        internal readonly string Text;internal readonly byte[] Bytes;internal readonly int Length;
+        private EncodedString(string text,byte[] bytes,int length){Text=text;Bytes=bytes;Length=length;}
+        internal static EncodedString Encode(string text)
+        {
+            if(text==null)throw new ArgumentNullException(nameof(text));
+            var bytes=Sys4TextEncoding.ShiftJis.GetBytes(text);var length=Array.IndexOf(bytes,(byte)0);if(length<0)length=bytes.Length;
+            return new EncodedString(text,bytes,length);
+        }
     }
     private static uint Character(byte[] bytes,int length,ref int at)
     {
@@ -163,7 +219,7 @@ internal sealed class Sys4PreparedNativeDirectText:ISys4PreparedNativeTextComman
     {
         if(!sources.TryReadTextSource(slot,out var geometry))return false;
         if(geometry==null||text.Length==0||text[0]=='\0')return true;
-        if(!strings.TryGetValue(text,out var bytes)){LastDrawFailure=1;return false;}var length=Array.IndexOf(bytes,(byte)0);if(length<0)length=bytes.Length;
+        if(!strings.TryGetValue(text,out var bytes)&&!(preparedVocabulary!=null&&preparedVocabulary.TryGet(text,out bytes))){LastDrawFailure=1;return false;}var length=Array.IndexOf(bytes,(byte)0);if(length<0)length=bytes.Length;
         return Draw(slot,geometry,x,y,bytes,length);
     }
     public bool DrawAnsi(int slot,int x,int y,byte[] bytes,int length)

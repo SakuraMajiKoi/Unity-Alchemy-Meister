@@ -1,0 +1,21 @@
+"""Correct stale implementation documentation using existing scoped proof only."""
+from pathlib import Path
+import hashlib,json,uuid
+r=Path.cwd();out=r/'Doc/Game Systems/Opcodes'/('string-implementation-docs-reconcile-codex-'+uuid.uuid4().hex);out.mkdir()
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def pin(p):return dict(path=p.relative_to(r).as_posix(),sha256=sha(p))
+doc=r/'Doc/NativeOpcodeEvidence.md';before=doc.read_bytes();(out/'NativeOpcodeEvidence.before.md').write_bytes(before)
+s=before.decode('utf-8');nl='\r\n' if '\r\n' in s else '\n'
+old='**Not exported.** `0x00425D90` itself. Its role as concatenation `operand2 + operand3` is inferred from the call shape: a hidden result pointer followed by two `std::string` references. The authentic FIELD `0x78EF` site confirms the order: `local-string[0] = <name> + " captured!"`.'
+assert s.count(old)==1
+new='**Later scoped primary evidence (reviewed 2026-10-15).** The original missing-export/inference statement is superseded by the selected normal helper/caller joins in [StringHandlerInlineCleanupJoins](<Game Systems/Opcodes/StringHandlerInlineCleanupJoins-Codex-2026-10-13.md>) and [StringNormalPrefixDispatchJoins](<Game Systems/Opcodes/StringNormalPrefixDispatchJoins-Codex-2026-10-14.md>). The936 profile-expanded prepared caller states establish ordinary192/193 progress, operand order, short concat/writer and inline temporary cleanup under their supplied banks/callees/ABI. Selected short193 cases produce left bytes followed by the right first-NUL extent with no separator. This is conditional byte-state evidence, not complete string/allocator/lifetime/error/native-player fidelity; do not generalize it to unlimited length or allocation failure.'
+s=s.replace(old,new)
+old='**Open (C-019):**'+nl+'- Confirm `0x00425D90`.'+nl+'- The export of `0x192` (`0x0042C950`) writes progress **5** before reading its operand. The managed `0x192` doesn\'t write progress yet, which is a documented gap left unchanged so accepted route evidence stays comparable until confirmed.'
+if s.count(old)!=1 and nl=='\r\n': old=old.replace('\r\n','\n') # this appended section has historical mixed endings
+assert s.count(old)==1
+new='**Implementation reconciliation (C-019).** Current `TrySetString` writes progress5 before reading operand2; `TryConcatStrings` writes7, resolves3 then2 and writes destination1. The earlier statement that managed192 omits progress is stale. This source review is not a new runtime test or native verification promotion.'+nl*2+'**Still open (C-013/C-019):** legal stream/bank/scratch producers and epochs, full caller/callee/return contracts, remaining operand forms, longer storage/allocation/free/failure behavior and canonical byte-string/lifetime publication. Existing parked investigations remain excluded. Reuse the936 proof rather than repeat smaller fixture projections. The runtime193 comment still describes the original inference; reconcile that comment at the next source-edit boundary, preserving the tested frozen build until its run completes.'
+s=s.replace(old,new);doc.write_bytes(s.encode('utf-8'))
+source=r/'Ported Game/Assets/Scripts/Sys4Vm.cs';b=source.read_bytes();start=b.index(b'    private bool TrySetString(');end=b.index(b'    private bool TryCompareStrings(',start);(out/'Sys4Vm.string-handlers-source-snapshot.txt').write_bytes(b[start:end])
+evidence=[doc,source,r/'Doc/Game Systems/Opcodes/StringHandlerInlineCleanupJoins-Codex-2026-10-13.md',r/'Doc/Game Systems/Opcodes/StringNormalPrefixDispatchJoins-Codex-2026-10-14.md',r/'Doc/Game Systems/Opcodes/ShortString192193HandlerSchedule-Codex-2026-10-14.md']
+with (out/'result.json').open('x',encoding='utf-8') as f:json.dump(dict(status='DOCUMENTATION_RECONCILED_NO_NEW_NATIVE_PROOF',beforeSha256=hashlib.sha256(before).hexdigest(),sources=[pin(p) for p in evidence],scope='Current managed progress/order compared with existing scoped primary documentation. Native runtime source not edited; no tests/native/player run. Native complete counts unchanged; temporary/producer/ABI/lifetime/growth/failure domains remain partial.',limits='Runtime193 stale comment is left untouched while549 source freeze is active. Do not treat short inline proof as general allocator/byte-string equivalence.'),f,indent=2)
+print(out.relative_to(r))

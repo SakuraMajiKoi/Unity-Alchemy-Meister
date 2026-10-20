@@ -32,13 +32,14 @@ internal sealed class Sys4NativeStartupSoundConfig
     }
 
     // 00469DB0 stores sound:Music at music base +408; every music operation then
-    // dispatches through [+434+4*sel]. Only the PCM backend is implemented; the
-    // MCI CD-audio (sel0, 00404100), sel1 (004663A0) and null (sel<0) backends reject.
-    internal ISys4NativeBgmFadeBackend SelectMusicBackend(ISys4NativeBgmFadeBackend pcm)
+    // dispatches through [+434+4*sel] (Sys4NativeMusicBackends). Startup supports only the PCM
+    // selector; the MCI CD-audio (sel0, 00404100) and sel1 (004663A0) backends reject. The shared
+    // null backend (sel<0) is reached later through 004083C0 Music Off.
+    internal Sys4NativeMusicBackends SelectMusicBackend(ISys4NativeBgmFadeBackend pcm)
     {
         if (pcm == null) throw new ArgumentNullException(nameof(pcm));
         if (Music != PcmMusicSelector) throw new NotSupportedException("Native music backend " + Music + " is not implemented.");
-        return pcm;
+        return new Sys4NativeMusicBackends(pcm, Music);
     }
 
     // 00415A20: SE (+14430) and voice (+14914) enables are stored value != 0.
