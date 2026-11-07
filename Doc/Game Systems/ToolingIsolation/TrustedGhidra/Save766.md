@@ -1,0 +1,9 @@
+# Data lifecycle and surface dependencies766
+
+Exactly490A22/431700/431730/431590/431D30/409AE0/413C70/40E270from765nativecalls andtheconfirmed578204slot0. Full56acceptedentry/interioradmissionretained. Reviewed765Afixednames/array/scope only. All8192byte/4096instruction/two30sdecompile/25percentCPU/2GiBjob/1GiBheap/600s/freshproject/pins/processownership/quarantinelimits retained.20safetychecksrequiredbeforelive. No arbitrarytargets/nativeexecution/assetpayload/semanticacceptance. No GameSystemsmetadata editswhilelive.
+
+766Bfixes4765A0/431B90/5731E0/573280reporter lifecycle/direct-globalconsumer fromboundedfixed-address numericPEhits. Rawalignment/callhypotheses mustbeverified;all57acceptedentry/interiorlistingschecked. Reviewed765Anames/array/scope only;alllimits/20safetychecks retained. ReviewBunderSave766. NoGameSystemsmetadata editswhilelive.
+
+766Cfixes431B60/476600reporterbase/destructor and49079A/49083Cdeviceformat helpers from766A/Bdirectcalls. All58acceptedentry/interiorlistingschecked. Reviewed765Anames/array/scope only;alllimits/20safetychecks retained. ReviewCunderSave766. NoGameSystemsmetadata editswhilelive.
+
+766Dfixes431B70reporterhandlecleanup and4907C5/49616Eformatranking/guard helpers from766Cdirectcalls. All59acceptedentry/interiorlistingschecked. Reviewed765Anames/array/scope only;alllimits/20safetychecks retained. ReviewDunderSave766. NoGameSystemsmetadata editswhilelive.

@@ -1,0 +1,3 @@
+# Diagnostic table blocks781
+
+Fixed48C120prefixplus6knownswitchcaseblocks28/30/29/29/31/29bytesfrom780pinnedtable;notnewfunctionentries. Validateall121selectorsagainst7fixeddestinations;32instructions/block,8192bytes4096instructions/function,two30sC-hashonly. Same25percentCPU/2GiBjob/1GiBheap/600s/freshattempts/input/source/ownedprocessgates.21safetychecksfirst. All68recentjobs/421historicalfull-listings/141windowsreusedfirst;fiveolddecoderbodiesnotrecollected. Numericdiagnosticinstructionsno stringdata. No originalcode/API/COM/registry/device/contentexecution,no semantic/adoption/B7grant;R19errorbranchnotautomaticnormalpathprerequisite. No metadatawriterwhileGhidralive.

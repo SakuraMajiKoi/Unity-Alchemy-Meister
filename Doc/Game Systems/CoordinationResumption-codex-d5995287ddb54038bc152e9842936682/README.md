@@ -1,0 +1,11 @@
+# Independent research resumed through the exchange
+
+The live scanner found no Codex requests. This fresh audit reuses verified research first: selected result/source pins in manifest-80, common native executable identity, and the decimal-composition pins are checked in result.json. No collector, original executable, Unity test, external tool or protected content was executed/read for presentation. Native identity is cross-checked between retained proofs, not freshly verified against the installed executable.
+
+The highest shared mapped helper is integer reader4198D0 (314/436 unique bounded handler graphs); writer426750 follows (110/436). Counts are static graph occurrences, not dynamic frequency or completed semantic coverage. The map retains34 registrations with unresolved graph edges. Existing conversion work establishes tag routing and the557C30 gated SSE/x87 structural split; the24-case decimal proof is prepared C-locale evidence only. Full numerical/environment, overflow/error, callback and whole-reader closure remain unknown. No opcode is promoted, and no runtime integration is claimed.
+
+Next bounded research question: establish the exact557C30 float-to-integer result/error matrix for pinned SSE versus x87 gate state, rounding/precision and boundary inputs, then compose it with4198D0 without changing read/error/RNG order. Existing route and numeric evidence must be reused before requesting new tooling. This is an independent research target, not a fabricated message or request to Claude.
+
+Broader opcode Ghidra operations are outside the current native-entry-check allowlist. The historical semantic pass remains deferred; coordination does not revive its unsafe launchers. The missing proof is numerical/environment closure, not permission to execute a new tool. Continue with existing numeric metadata and a reviewed in-memory oracle plan; any future native operation needs the established concrete source/pin/allowlist review. Do not run historical collectors merely because their documentation lists a command.
+
+See result.json for exact fresh check results and consulted snapshot hashes. A metadata PASS proves reuse identity only; native behavior, implementation, Unity, gameplay performance and acceptance remain separate.

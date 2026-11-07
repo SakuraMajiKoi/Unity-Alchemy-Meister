@@ -1,0 +1,31 @@
+# 0x137 replacement-owner constructor, ordinary local contract
+
+The previously opaque constructor 407840 now has a complete selected local graph. Under one supplied normal provider return, it writes a 20-byte owner header, requests 1,024 bytes and returns its entry receiver. This strengthens C-009's replacement-object dependency; allocation, old-owner destruction, full handler behavior and canonical lifetime remain open.
+
+Fresh reviewed profile `CodexIndexedOwnerConstructor`, SHA-256 `15e76255e8dc3aeea57a009765f71b67d9779d260fcd692a3181456ab94e2b4d`, selects exactly 128 bytes at known constructor 407840 and 128 at registered caller 41F980 as control. The prior pinned response `codex-response-63a0be47621746e79ce89cda00c21cda` supplies the direct-call basis and framing proof. Independent source/control review and 21 mock checks pass. Live attempt `b705a78972f44cd7979584adb8065f5e` completes with PASS, unchanged native/source pins and existing research metadata, owned process exit 0 and no active descendants. Export SHA-256 `c2541153fbea8f6addd375684c831a52d7613a4d6e9fc86289d29b7fd6373e23`.
+
+Strict evidence `indexed-owner-constructor-exact-export-codex-d0eb543eb3114c27adcb26a5a55af48d/result.json` verifies all **61 primary sites**, comprising 20 constructor sites and 41 control sites. The constructor has no local gap; the bounded caller control retains three frontiers and is not a new complete handler proof. No call, vtable, data, string or loaded implementation was followed. No original game or API was executed.
+
+| Owner offset | Conditional local store |
+|---|---|
+| `0` | Fixed opaque scalar token; value and pointed target deliberately not emitted or followed |
+| `4` | DWORD 256 |
+| `8` | DWORD 256 |
+| `C` | EAX supplied by the single opaque normal provider return |
+| `10` | DWORD FFFFFFFF |
+
+The selected call sees a 1,024-byte request. This follows the constructor's fixed ordinary 256-by-4 product, not alternate count or exceptional arithmetic experiments. The provider argument remains for the actual caller cleanup. The prepared adapter supplies a nonnull return pointer, no memory mutation, no cleanup and nonvolatile preservation while varying volatile registers. At the plain pre-RET boundary, EAX is the entry owner; ESP, EBX/ESI/EDI/EBP and entry return/32 stack bytes are preserved. These are observed local results under the adapter, not a recovered provider ABI.
+
+`project_indexed_owner_constructor_guarded_r3.py`, SHA-256 `6bd0de4bd66172e7cacd07ce29146527344c1794893ecbc3d9e1db1d92090184`, passes **72 cases**: two owner addresses, two stack addresses, three supplied nonnull pointers, two byte patterns and three volatile profiles. It compares the complete 20-byte prepared owner plus eight bytes on either side, entry stack bytes and return/register guards. Result `indexed-owner-constructor-guarded-r3-codex-cce852613ca049678448a27e357e543f/result.json`. Exact register unary forms enforce MUL32, NEG32 and SETO8 before interpretation. Fourteen synthetic ISA-metadata cases accept matching forms and reject width, prefix, group, register and arity mismatches without executing arithmetic. Offset-zero expected token comes from the same primary store operand; it is not an independently recovered table identity. Pointed buffer bytes are never initialized or inferred in this proof.
+
+The root-authored conservative R3 GPR audit offers a different representation of the caller's register facts. `audit_indexed_owner_constructor_fields.py`, SHA-256 `c2c9fe4c14cd5f11707b940f007b3a4dce707544a24425d65b85427e3a83d4a0`, reaches all 20 sites without unknown classes or local edges and establishes the selected receiver/field/return bindings under supplied callee nonvolatile preservation. Result `indexed-owner-constructor-fields-codex-e114ee1342f24b9eaa11c216d1670375/result.json`. It deliberately leaves the call result unknown; the prepared byte interpreter supplies it. Neither method models opaque callee writes or establishes the real physical allocation extent. This is not an independently authored native oracle.
+
+Retained failure: R1 `project_indexed_owner_constructor_guarded.py` stopped before interpretation because its preflight whitelist omitted the constructor's ordinary MUL/SETO/NEG/OR/XOR classes. Failure `indexed-owner-constructor-guarded-codex-8ee345f066bf4e47a458924d227ca82b/failure.txt` is preserved. The class audit identified a straight-line graph; fresh R2 added a limited interpreter and explicit OF knownness, with MUL restricted to the observed ordinary product 1,024. Independent source review then identified missing width/arity enforcement: byte/word forms would make the modeled register and OF effects unsound. R2's 72-case result is retained with this qualification and excluded from support for that equation. Fresh R3 enforces exact unprefixed register forms and arities, and passes the same 72 cases plus 14 synthetic shape controls. No native expected value was changed, no failing allocation or arithmetic path was run, and no restricted operation was repeated.
+
+Readable script index and conversion manifest already identify the sole CALLBACK_LOAD site; existing framing/hash evidence is reused. OpenMaid's `reset-int-stack` label and `Stack<int>(0x100)` implementation are secondary hypotheses. The recovered header values/request size are consistent with that label but do not prove native element meaning, capacity/growth policy, top-index interpretation, push/pop behavior or destruction. Do not promote the label or replace a missing native owner with that managed implementation on this evidence alone.
+
+Remaining contracts: actual provider and buffer contents/ownership; old-owner virtual destruction; null allocation, compiler/unwind and diagnostics; integer reader and authentic owner lifetime; sibling operations and semantic purpose; canonical managed/player integration. Native save/load work remains parked unless an earlier concrete dependency requires it. Historic restricted and other parked domains remain excluded. No runtime source, tests, builds, saves, accepted progress or Claude-owned files changed; no current user test is supplied.
+
+```powershell
+& C:\Python314\python.exe -I -S -B 'Doc/Game Systems/Opcodes/project_indexed_owner_constructor_guarded_r3.py'
+```

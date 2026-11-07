@@ -1,0 +1,11 @@
+# C-007 cached mouse-bit drain 0x00465C60
+
+[240 prepared states plus240 repeat-drain cases PASS](queued-mouse-drain-r2-codex-dd3723fd53a64ad995919dac05b79d1b/result.json). The35-row retained helper has **no API calls**; primary memory/call identity is included in the earlier nine-helper audit. Unlike held-device polling, this routine does not inspect the owner+1820 gate or sample a host clock.
+
+For signed count at input owner+F50≤0, pending word+FD8 and supplied output are untouched. For positive count, iterate slots0..count−1. Test pending bit1<<(slot&31); if present, **clear that bit in+FD8 before** ORing output bit1<<((mapping[slot]+4)&31), where mappings start at+F54. Uncovered pending bits remain for later processing. With no intervening producer update, a second valid disjoint-output invocation adds no new mapped bits.
+
+The +4 mouse/button action base matches the held-mouse helper, while event consumption differs: the cached drain clears pending transitions; held query only observes supplied API states. Held-key table mappings remain a separate direct-action representation. These differences matter in composing0x004661C0: that wrapper invokes pending-word drain, cached mouse drain and joystick processing, then its FD4 predicate handling. Do not replace all stages with one generic live pressed snapshot.
+
+Prepared counts include−1/0/1/2/4/31/32/33, pending masks, wrapping mappings and prior output masks. This explores helper-level integer control under explicitly valid synthetic memory; it does **not** establish native config permitting33 entries, object storage bounds, producer admission, constructor defaults or real aliases. Caller output atVM+A519C and input owner atVM+408 are separate recorded locations, but arbitrary helper aliases/lifetimes remain unproved. No invalid-pointer/fault experiment or actual device interaction.
+
+The first run's descriptive scope said480 while it ran240 states and contained an unused assertion; both remain preserved. R2 corrects scope and performs240 actual repeat-drain checks. No source or golden was rewritten to conceal a failure. No original/Ghidra/Win32/Unity process, strings/assets, global input or restricted operation executed. Full C-007 dispatcher/API/cache-producer/resource/failure integration remains partial.

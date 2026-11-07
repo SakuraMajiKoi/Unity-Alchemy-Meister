@@ -13233,6 +13233,28 @@
       "subsystem": "native-save-load",
       "test": "Save846 exact binary restoration controls"
     },
+    "410e02924f78a7ecc38c6eb2": {
+      "build": "944publication report",
+      "candidate_family": "ed5f9b5ca35191422a6a1c1a",
+      "cause": null,
+      "classification": "Premature report verification",
+      "normalized_signature": "ProjectProgress check raced pending regeneration",
+      "occurrences": {
+        "3d85c13a67fb13a65d6b3251": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save944/report-check-failure-B.json",
+            "sha256": "165cf853da3181caf85cb6e22dc20b435b3a13d4b7aff5750bc251939314f31e"
+          },
+          "measurements": {},
+          "raw_signature": "Progress report out of date",
+          "recorded_build": "944publication report",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "reporting",
+      "test": "944 progress report check before generator completion"
+    },
     "4111cb3ff02afad512823cd5": {
       "build": null,
       "candidate_family": "8598ebbc72cb222000f51212",
@@ -14597,6 +14619,28 @@
       "resolution": "unresolved",
       "subsystem": "performance",
       "test": "Unity933family CodexLoad933SecondA-first-restored-mixed"
+    },
+    "485bb5ef8350e8f632d517ae": {
+      "build": "CodexLoad944A",
+      "candidate_family": "8960c3e2b68648c74e21077f",
+      "cause": null,
+      "classification": "Retained setup/private cost or incomplete measurement",
+      "normalized_signature": "Unity944family CodexLoad944MapA-title-mixed:slow=42,above33=10,maximum=39372.01,partial=0,active=False",
+      "occurrences": {
+        "92e50bf29f62be50a544e08f": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save944/BudgetA/CodexLoad944MapA-title-mixed-failure.json",
+            "sha256": "9ddd8491ae0de48ad37364d0ba54e95efb08ffb622ec35ea6f815196d3460b12"
+          },
+          "measurements": {},
+          "raw_signature": "Unity944family CodexLoad944MapA-title-mixed:slow=42,above33=10,maximum=39372.01,partial=0,active=False",
+          "recorded_build": "CodexLoad944A",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "performance",
+      "test": "Unity944family CodexLoad944MapA-title-mixed"
     },
     "487c2973a22a7a8f1a994a88": {
       "build": "CodexLoad935A",
@@ -16625,6 +16669,28 @@
       "subsystem": "native-codec-owned-numeric-memory",
       "test": "NativeBookPower438"
     },
+    "5715e00ff69bbb11242331c5": {
+      "build": "CodexLoad944A",
+      "candidate_family": "1d3ef39a4fdae5d6d61993c4",
+      "cause": null,
+      "classification": "Retained active hard interval failure",
+      "normalized_signature": "Unity944family CodexLoad944CostsA-first-restored-mixed:slow=16,above33=3,maximum=33389.903,partial=0,active=True",
+      "occurrences": {
+        "43d9a343630ad1de924c756b": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save944/BudgetA/CodexLoad944CostsA-first-restored-mixed-failure.json",
+            "sha256": "6832773e9d992aa7822fdb311e97684320ac0d24f8d7f140403ac6effedcf96d"
+          },
+          "measurements": {},
+          "raw_signature": "Unity944family CodexLoad944CostsA-first-restored-mixed:slow=16,above33=3,maximum=33389.903,partial=0,active=True",
+          "recorded_build": "CodexLoad944A",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "performance",
+      "test": "Unity944family CodexLoad944CostsA-first-restored-mixed"
+    },
     "5754ef60c595cbbfbd729468": {
       "build": null,
       "candidate_family": "2cbd4bc175bac4feea02d50b",
@@ -17829,6 +17895,28 @@
       "resolution": "unresolved",
       "subsystem": "Unified708",
       "test": "CodexUnified708PlayerArenaE"
+    },
+    "5e45a92477b6a2540bec82fd": {
+      "build": "privateBudgetA after JSON retention",
+      "candidate_family": "61913fa73ed697809bda74ef",
+      "cause": null,
+      "classification": "Unsupported unmeasured value",
+      "normalized_signature": "FrameBudgetLedger null observation formatting",
+      "occurrences": {
+        "7444b53b97b10e335fa11447": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save944/PrivateBudgetA/render-failure-A.json",
+            "sha256": "db52a214c49ab6985cb6fb7ea21674d702fc0d0f317dde95aa6421140b8acedc"
+          },
+          "measurements": {},
+          "raw_signature": "TypeError: unsupported format string passed to NoneType.__format__; Frame-Budget-Ledger.py render line32.",
+          "recorded_build": "privateBudgetA after JSON retention",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "reporting",
+      "test": "944 private cost ledger Markdown render"
     },
     "5e45dff6468c7d4d7392058d": {
       "build": null,
@@ -20022,6 +20110,28 @@
       "subsystem": "performance",
       "test": "CodexLoad853TownPlayerA private precommit probe"
     },
+    "6ce9b9dac96436c9261f4eb6": {
+      "build": "frozen headless943A or944A/B;see evidence",
+      "candidate_family": "01cd697d7a0614bd80c3d73c",
+      "cause": null,
+      "classification": "Retained private hard frame or missing measurement",
+      "normalized_signature": "943A-first:above33=1,partial=0,maximum=78.8042",
+      "occurrences": {
+        "5f10e18f952a3397a7c37f2e": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save944/PrivateBudgetA/943A-first.json",
+            "sha256": "d5d971045cb3406fd002aae299e211fbbc15eb0c0970bd03dea94c2703a18751"
+          },
+          "measurements": {},
+          "raw_signature": "943A-first:exported=5,slow=1,above33=1,partial=0,maximum=78.8042",
+          "recorded_build": "frozen headless943A or944A/B;see evidence",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "performance",
+      "test": "Save943-944 943A-first"
+    },
     "6d360fc750c99b834cd356c9": {
       "build": "Save853",
       "candidate_family": "040e21593a94e277d556f7f1",
@@ -21035,6 +21145,28 @@
       "resolution": "unresolved",
       "subsystem": "Opcode707",
       "test": "CodexOpcode707PlayerArenaC"
+    },
+    "73d0fb4fa8b8a934930f6e6f": {
+      "build": "read-only Unity observer preparation",
+      "candidate_family": "a8df651331c2c2eac8ec4b7a",
+      "cause": null,
+      "classification": "Guessed source filename after empty discovery",
+      "normalized_signature": "source path guessed instead of discovery",
+      "occurrences": {
+        "412ec9ac952d4e0ad02eaeb8": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save944/source-lookup-failure-B.json",
+            "sha256": "4cc987c8529a1507dc950dcd417f4ebb6fab28101eafc8b47bbc627fa74dc253"
+          },
+          "measurements": {},
+          "raw_signature": "Get-Content could not find Ported Game/Assets/Scripts/Sys4CanonicalLoadCostRequest934.cs after filename search returned no match.",
+          "recorded_build": "read-only Unity observer preparation",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "workflow-tooling",
+      "test": "944 load-cost class source discovery"
     },
     "73f9a6a04dcc6172451c6b70": {
       "build": "none",
@@ -25653,6 +25785,28 @@
       "subsystem": "workflow",
       "test": "Save757 source lookup"
     },
+    "8cb93946c9dd9956ec8158de": {
+      "build": "frozen headless943A or944A/B;see evidence",
+      "candidate_family": "bbd1a96b1be28ee13fa49908",
+      "cause": null,
+      "classification": "Retained private hard frame or missing measurement",
+      "normalized_signature": "944B-first:above33=1,partial=0,maximum=38.6388",
+      "occurrences": {
+        "b51c328f31a3908d63ad12fb": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save944/PrivateBudgetA/944B-first.json",
+            "sha256": "0ec1df84b62c637c13fe4e3ff1ffc932b0052e4088d6c688455978659fa1d1b5"
+          },
+          "measurements": {},
+          "raw_signature": "944B-first:exported=5,slow=1,above33=1,partial=0,maximum=38.6388",
+          "recorded_build": "frozen headless943A or944A/B;see evidence",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "performance",
+      "test": "Save943-944 944B-first"
+    },
     "8cd748b0d290e89e23ae276a": {
       "build": null,
       "candidate_family": "e7e707777cecf7c1d0a7f81f",
@@ -25674,6 +25828,28 @@
       "resolution": "unresolved",
       "subsystem": "Room696",
       "test": "CodexReplay696PlayerMusicA-performance"
+    },
+    "8ce2420336c46241f482d9da": {
+      "build": "frozen944HeadlessA",
+      "candidate_family": "3906fc7cd9c2290d498bc974",
+      "cause": null,
+      "classification": "Retained build/integration failure",
+      "normalized_signature": "",
+      "occurrences": {
+        "d302f1f2e9def52b4822abc1": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save944/HeadlessA/failure.json",
+            "sha256": "67b278fc5cce7993eb4483ee8c26ad474fdba7d890670705243ca7aec9aca233"
+          },
+          "measurements": {},
+          "raw_signature": "Traceback (most recent call last):\n  File \"D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Automation\\Build-Save944.py\", line 39, in <module>\n    try:main()\n        ~~~~^^\n  File \"D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Automation\\Build-Save944.py\", line 32, in main\n    print(run(name,[SDK,str(assembly),str(ROOT),str(dest),mode],180),flush=True)\n          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Automation\\Build-Save944.py\", line 25, in run\n    raise RuntimeError(name+' failed;full emitted stdout/stderr retained in '+str(OUT)+'\\n'+('\\n'.join(errors) if errors else raw))\nRuntimeError: currentBoundary failed;full emitted stdout/stderr retained in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Artifacts\\Save944\\HeadlessA\n\nFAIL: System.IO.InvalidDataException: Captured native target is absent from its source footer.\r\n   at Kamidori.Scripting.Sys4NativeFrameCapture944.First(IReadOnlyList`1 table, Int32 word, Int32 increment) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Ported Game\\Assets\\Scripts\\Sys4NativeFrameCapture944.cs:line 22\r\n   at Kamidori.Scripting.Sys4NativeFrameCapture944.Encode(Sys4Script script, Int32 parent, UInt32 source, Nullable`1 blockWord, Nullable`1 callerResumeByte, ReadOnlySpan`1 returnsBottomFirst, Boolean cutoff) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Ported Game\\Assets\\Scripts\\Sys4NativeFrameCapture944.cs:line 40\r\n   at Kamidori.Scripting.Sys4Vm.CaptureQuiescentNativeFrames944() in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Ported Game\\Assets\\Scripts\\Sys4Vm.NativeFrameCapture944.cs:line 46\r\n   at CurrentSaveBoundary943Tests.<>c__DisplayClass0_0.<Run>g__Frames|4(Graph graph) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Probes\\CombatBoundaryProbe\\CurrentSaveBoundary943Tests.cs:line 35\r\n   at CurrentSaveBoundary943Tests.Run(Sys4NativeLoadPreparation733 preparation, Sys4NativeRestoreCaller788 caller, Snapshot730 music, Func`1 sound, Sys4CanonicalRuntimeFiles files, CatalogInputs catalog, String output, Boolean frames944) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Probes\\CombatBoundaryProbe\\CurrentSaveBoundary943Tests.cs:line 50\r\n   at RestoreSession788Tests.Run(String root, String output, Boolean calls791, Boolean preloads797, Boolean invalidGuard798, Boolean town811, Boolean ordinaryFrame824, Boolean ordinaryAction829, Boolean gameJoin831, Boolean owned832, Boolean map837, Boolean field855, Boolean workshop871, Boolean resources877, Boolean story879, Boolean storyFrame892, Boolean storyAction893, Boolean storyCanonical896, Boolean storyOwned897, String fixture907, Boolean firstFamily907, Boolean actionFamily910, Boolean stateAudit918, Boolean workshopEffect919, Boolean rosterAudit921, Boolean assignmentAudit924, Boolean fontCosts934, Boolean saveBoundary943, Boolean captureFrames944) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Probes\\CombatBoundaryProbe\\RestoreSession788Tests.cs:line 113\r\n   at Program.<Main>$(String[] args) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Probes\\CombatBoundaryProbe\\Program.cs:line 36\r\n\n",
+          "recorded_build": "frozen944HeadlessA",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-save-load",
+      "test": "944 native frame-index subset and original Town capture"
     },
     "8cf0db3c58d37b2664b224f6": {
       "build": "9c57e63877158dafd66b31e9f00bf673016de8dff2e099e4615adea4c89753a9",
@@ -28965,6 +29141,28 @@
       "subsystem": "C020 Editor route controller asynchronous callback gate",
       "test": "570B shared GameSession route release callback controller"
     },
+    "a01b89a6ca0784a76405a96e": {
+      "build": "CodexLoad944A",
+      "candidate_family": "cbf1a316ce930960e7cc7088",
+      "cause": null,
+      "classification": "Retained setup/private cost or incomplete measurement",
+      "normalized_signature": "Unity944family CodexLoad944MapA-private:slow=1,above33=1,maximum=44.221900000000005,partial=0,active=False",
+      "occurrences": {
+        "83779291e7782bb647e44dcf": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save944/BudgetA/CodexLoad944MapA-private-failure.json",
+            "sha256": "523f4cf590f9156af12cc5258ca091c78f4d0b1b0dbe16b2e21b275338480367"
+          },
+          "measurements": {},
+          "raw_signature": "Unity944family CodexLoad944MapA-private:slow=1,above33=1,maximum=44.221900000000005,partial=0,active=False",
+          "recorded_build": "CodexLoad944A",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "performance",
+      "test": "Unity944family CodexLoad944MapA-private"
+    },
     "a024fb7a7ba6f6868dbf5d2d": {
       "build": "CodexLoad916A",
       "candidate_family": "1b0f6f7a11804df4f16e3e18",
@@ -29896,6 +30094,28 @@
       "resolution": "unresolved",
       "subsystem": "C3 native LOGO failure fixture raw Update",
       "test": "596focused native observer fault raw body"
+    },
+    "a496aeb56bb2bed3463f2066": {
+      "build": "reuse-only native frame audit",
+      "candidate_family": "a15cbf844d4b8a8b2e2d1cc7",
+      "cause": null,
+      "classification": "Invalid Windows glob path",
+      "normalized_signature": "rg directory wildcard passed as literal Windows path",
+      "occurrences": {
+        "0815c865ed6b4e3d3be6dd52": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save944/correction-B.json",
+            "sha256": "9911fc8129bd5789dce33416fdafddd97bb57f7797aa07f0ab92def914108714"
+          },
+          "measurements": {},
+          "raw_signature": "rg: Ported Game/Assets/Scripts/Sys4Vm.NativeRestore*: IO error: filename/directory syntax incorrect (os error123). Corrected directory plus --glob argument.",
+          "recorded_build": "reuse-only native frame audit",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "workflow-tooling",
+      "test": "944Windows rg source discovery"
     },
     "a4bbf1cc55d195c686506727": {
       "build": null,
@@ -31786,6 +32006,28 @@
       "subsystem": "Enhance705",
       "test": "Enhance705-probe-namespace"
     },
+    "b205f67ae1b29c1236f97247": {
+      "build": "CodexLoad944A",
+      "candidate_family": "3a0b7f0dda8f938b296a5acd",
+      "cause": null,
+      "classification": "Retained setup/private cost or incomplete measurement",
+      "normalized_signature": "Unity944family CodexLoad944CostsA-title-mixed:slow=35,above33=13,maximum=38082.373,partial=0,active=False",
+      "occurrences": {
+        "f400670b599b5848b95868a9": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save944/BudgetA/CodexLoad944CostsA-title-mixed-failure.json",
+            "sha256": "742ef17fe24645bc72dc38e0052771ec7ba160983648643579108d047088f3a5"
+          },
+          "measurements": {},
+          "raw_signature": "Unity944family CodexLoad944CostsA-title-mixed:slow=35,above33=13,maximum=38082.373,partial=0,active=False",
+          "recorded_build": "CodexLoad944A",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "performance",
+      "test": "Unity944family CodexLoad944CostsA-title-mixed"
+    },
     "b21d6715b5ad1a3eda5e5fda": {
       "build": "working-source820",
       "candidate_family": "901228d26a7736507a7bfb60",
@@ -32748,6 +32990,28 @@
       "resolution": "unresolved",
       "subsystem": "native-save-load",
       "test": "Save783 ignored-artifact-discovery"
+    },
+    "b5c75dbe785700f243ea9ae6": {
+      "build": "CodexLoad944A",
+      "candidate_family": "ab8cf0a187adaf4437766211",
+      "cause": null,
+      "classification": "Retained setup/private cost or incomplete measurement",
+      "normalized_signature": "Unity944family CodexLoad944FieldA-private:slow=2,above33=1,maximum=37.7691,partial=0,active=False",
+      "occurrences": {
+        "a819178438e79f89918d4151": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save944/BudgetA/CodexLoad944FieldA-private-failure.json",
+            "sha256": "2e3131fd0271f6f69a5b680204e63b36c8d3f1a7b0d72a8e443e70bf3f09f52f"
+          },
+          "measurements": {},
+          "raw_signature": "Unity944family CodexLoad944FieldA-private:slow=2,above33=1,maximum=37.7691,partial=0,active=False",
+          "recorded_build": "CodexLoad944A",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "performance",
+      "test": "Unity944family CodexLoad944FieldA-private"
     },
     "b631fc26fd18627bb0f065f5": {
       "build": null,
@@ -33997,6 +34261,28 @@
       "resolution": "unresolved",
       "subsystem": "native-book-static-audit",
       "test": "Audit-NativeBookSetup431"
+    },
+    "bcf3db587efe364a94a50538": {
+      "build": "CodexLoad944A",
+      "candidate_family": "40b669d56b4ce3b7043a1585",
+      "cause": null,
+      "classification": "Retained setup/private cost or incomplete measurement",
+      "normalized_signature": "Unity944family CodexLoad944CostsA-post-frame-observer:slow=5,above33=4,maximum=961.4134,partial=0,active=False",
+      "occurrences": {
+        "e2b3c6cd1b120752882f368a": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save944/BudgetA/CodexLoad944CostsA-post-frame-observer-failure.json",
+            "sha256": "42f9160e43d79097c6d91e164fed14b5866473b4c9ad13f50d5dfc9aa6c63a56"
+          },
+          "measurements": {},
+          "raw_signature": "Unity944family CodexLoad944CostsA-post-frame-observer:slow=5,above33=4,maximum=961.4134,partial=0,active=False",
+          "recorded_build": "CodexLoad944A",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "performance",
+      "test": "Unity944family CodexLoad944CostsA-post-frame-observer"
     },
     "bd0015834363e07f30ea57b2": {
       "build": null,
@@ -44010,6 +44296,28 @@
       "subsystem": "Room707",
       "test": "CodexOpcode707PlayerMusicC-performance"
     },
+    "e0d975facef8eb2aeef5dfe2": {
+      "build": "frozen headless943A or944A/B;see evidence",
+      "candidate_family": "215eca534b824246ba594bcf",
+      "cause": null,
+      "classification": "Retained private hard frame or missing measurement",
+      "normalized_signature": "944A-first-unmeasured:above33=0,partial=1,maximum=None",
+      "occurrences": {
+        "2020ab402a84cbf1a01d0e8b": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save944/PrivateBudgetA/944A-first-unmeasured.json",
+            "sha256": "6bebabde552df949d49e87d1d5ecd0fca40081f038da140d21348a510688f082"
+          },
+          "measurements": {},
+          "raw_signature": "944A-first-unmeasured:exported=0,slow=0,above33=0,partial=1,maximum=None",
+          "recorded_build": "frozen headless943A or944A/B;see evidence",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "performance",
+      "test": "Save943-944 944A-first-unmeasured"
+    },
     "e0df9f4172459a5ba6b80f0f": {
       "build": null,
       "candidate_family": "a1bc657c6be2df197f86fcde",
@@ -48685,6 +48993,28 @@
       "subsystem": "workflow",
       "test": "926Title observer source lookup"
     },
+    "fcded49e81da5751b637fd41": {
+      "build": "CodexLoad944A",
+      "candidate_family": "c0f3f942200e68f5737a99e2",
+      "cause": null,
+      "classification": "Retained setup/private cost or incomplete measurement",
+      "normalized_signature": "Unity944family CodexLoad944FieldA-title-mixed:slow=29,above33=7,maximum=51908.474,partial=0,active=False",
+      "occurrences": {
+        "0b471abbb87d5727743653fb": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save944/BudgetA/CodexLoad944FieldA-title-mixed-failure.json",
+            "sha256": "559e5b1ed051174c19b22e620aa73741acb694c006f881ad37c8384c774d4f7c"
+          },
+          "measurements": {},
+          "raw_signature": "Unity944family CodexLoad944FieldA-title-mixed:slow=29,above33=7,maximum=51908.474,partial=0,active=False",
+          "recorded_build": "CodexLoad944A",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "performance",
+      "test": "Unity944family CodexLoad944FieldA-title-mixed"
+    },
     "fd17cd400ec0cc9041ec1a54": {
       "build": null,
       "candidate_family": "5f72d1bc38ec735bf4833fdb",
@@ -49241,6 +49571,28 @@
       "subsystem": "workflow/caller",
       "test": "Save736 checklist metric"
     },
+    "ffb94fa8bcf2e5f284a2c174": {
+      "build": "CodexLoad944A",
+      "candidate_family": "00dab7bb59394daac8f1758a",
+      "cause": null,
+      "classification": "Retained setup/private cost or incomplete measurement",
+      "normalized_signature": "Unity944family CodexLoad944MessageA-title-mixed:slow=35,above33=7,maximum=32672.367,partial=0,active=False",
+      "occurrences": {
+        "23273d454c8f7d6b75c1418c": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save944/BudgetA/CodexLoad944MessageA-title-mixed-failure.json",
+            "sha256": "6694434b55566617ae4b1cf00998e9d40aad3e6ae3f2b1e56323d4f48ae01cbb"
+          },
+          "measurements": {},
+          "raw_signature": "Unity944family CodexLoad944MessageA-title-mixed:slow=35,above33=7,maximum=32672.367,partial=0,active=False",
+          "recorded_build": "CodexLoad944A",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "performance",
+      "test": "Unity944family CodexLoad944MessageA-title-mixed"
+    },
     "ffc706a506e2d238559e792e": {
       "build": null,
       "candidate_family": "2562e2a1672aaba94f24be61",
@@ -49379,6 +49731,7 @@
     "07b6046535e2f629944936d8": "pinned",
     "07b9a55f6063d359b52cc741": "pinned",
     "07ca8b27501712485f571dea": "pinned",
+    "0815c865ed6b4e3d3be6dd52": "pinned",
     "081aa9f9c30ec1a38fb94dc2": "pinned",
     "081b16a61d9260c404065411": "pinned",
     "0856d48df61a28d1887fb7b5": "pinned",
@@ -49395,6 +49748,7 @@
     "0a737de57f070f54c645d13b": "pinned",
     "0acd92b6b5c6fb6987a53a1e": "pinned",
     "0b42a6fb2881273022f1e338": "pinned",
+    "0b471abbb87d5727743653fb": "pinned",
     "0b5926d44aa9adc816424509": "pinned",
     "0b762ef5698d8bd8f3e91c47": "pinned",
     "0b79bf54aeda17ab63b2006f": "pinned",
@@ -49538,6 +49892,7 @@
     "1f420246198ce6b32473c483": "pinned",
     "1f505945450324bd6e3fbb25": "pinned",
     "1f944f0948d16bfe6f7b84db": "pinned",
+    "2020ab402a84cbf1a01d0e8b": "pinned",
     "203834941e4f786cd9bda888": "pinned",
     "20558e1bdc0e5c6aba67189e": "pinned",
     "20931ef8eb5c27345f0fa23e": "pinned",
@@ -49557,6 +49912,7 @@
     "22d87733f75f8fa9757217b2": "pinned",
     "22e856c48daf7633aacda3b4": "pinned",
     "22ed038a9521f30da42b70f8": "pinned",
+    "23273d454c8f7d6b75c1418c": "pinned",
     "235be410e38550c1845de953": "pinned",
     "2386872336267b72a5f64149": "pinned",
     "23903c76ff401edf9df581d5": "pinned",
@@ -49736,6 +50092,7 @@
     "3d20d9e2d75fb2d65b327ebe": "pinned",
     "3d3b7a990526e5f54b553530": "pinned",
     "3d49c3f4813a38a171500704": "pinned",
+    "3d85c13a67fb13a65d6b3251": "pinned",
     "3d99e11a9a90570120042a34": "pinned",
     "3dab5eab920c57135e837ec9": "pinned",
     "3dc716f80f093af6074e3da1": "pinned",
@@ -49764,6 +50121,7 @@
     "40b18231f5eddb2488704ff4": "pinned",
     "40cb6e90ff84a43b4d21f0f9": "pinned",
     "411367fa3039a8a4ad150a3a": "pinned",
+    "412ec9ac952d4e0ad02eaeb8": "pinned",
     "413061d1d10b4d32ed443a7c": "pinned",
     "414274563b6b133e517f2a23": "pinned",
     "416b8aa198066f5116e57852": "pinned",
@@ -49777,6 +50135,7 @@
     "431b99a71163943730448ae9": "pinned",
     "4320ed87831b0401bbf919e8": "pinned",
     "43b2004475c069847b72a435": "pinned",
+    "43d9a343630ad1de924c756b": "pinned",
     "43e3e6e66fc6b9f6d2e0d35e": "pinned",
     "43f7a913dd9332d9ee5c2ceb": "pinned",
     "4430df3f6f2b9275e9ce1557": "pinned",
@@ -49979,6 +50338,7 @@
     "5eb836490755029d3089b2ce": "pinned",
     "5ed8cf763cb51d6ee431cdd2": "pinned",
     "5f09b0696b0c2a6c4987c470": "pinned",
+    "5f10e18f952a3397a7c37f2e": "pinned",
     "5f2a00d3a59a34a7b391ad12": "pinned",
     "5f2c7830ea087488056c96d9": "pinned",
     "5f439ae271d5bd79f86c6c10": "pinned",
@@ -50123,6 +50483,7 @@
     "74163c88785782052f21da3f": "pinned",
     "742134ad6faa480c3d462e0c": "pinned",
     "742ce9e94b26bf80fbbe82e8": "pinned",
+    "7444b53b97b10e335fa11447": "pinned",
     "745cbe37d9c251b7058ab503": "pinned",
     "746dff0c65ed04f3694f895a": "pinned",
     "7472daf47864f5ddd8e67d7c": "pinned",
@@ -50224,6 +50585,7 @@
     "83181933dc46b844c3e79368": "pinned",
     "833169457c2cd2998beca4e5": "pinned",
     "835924e88d4864f70074c5cc": "pinned",
+    "83779291e7782bb647e44dcf": "pinned",
     "8380c7cf7c02fb6d44b090c7": "pinned",
     "8395747483e1ad892203fa17": "pinned",
     "83eb9bbbeca452797b8df6aa": "pinned",
@@ -50331,6 +50693,7 @@
     "926793ee0bf4549c6090122d": "pinned",
     "92736748981aee6c07efea24": "pinned",
     "928a7b7650a41d6e01f81203": "pinned",
+    "92e50bf29f62be50a544e08f": "pinned",
     "92edcedff2c373e92469aac3": "pinned",
     "933dda0b8d5dabe2c2cca3e5": "pinned",
     "93638cea4b2bbfb2746b343c": "pinned",
@@ -50452,6 +50815,7 @@
     "a7eb47bba9f25ca4608add5e": "pinned",
     "a80dc0821d51e1ef26c8af24": "pinned",
     "a8154d8c2c6d4c5bbb336f27": "pinned",
+    "a819178438e79f89918d4151": "pinned",
     "a88eea8dfa3ed6288f535b3e": "pinned",
     "a8aced8e18354ebbee325007": "pinned",
     "a8fcafdbcef4805c017061ed": "pinned",
@@ -50535,6 +50899,7 @@
     "b490f33288f5fc321b6021b3": "pinned",
     "b4e1db1bb9c8afa985d0503d": "pinned",
     "b4f10230d59176bd2d3646d9": "pinned",
+    "b51c328f31a3908d63ad12fb": "pinned",
     "b5353dfcffab3f71c7655944": "pinned",
     "b575d9b56fb3a343118c5819": "pinned",
     "b5783fb980b707bf7c916a2d": "pinned",
@@ -50740,6 +51105,7 @@
     "d25692dd913acc42a3499e7e": "pinned",
     "d292cc79bcb01d81d234493b": "pinned",
     "d2ed03d713c1616f7ad867ff": "pinned",
+    "d302f1f2e9def52b4822abc1": "pinned",
     "d31968e274f269a1599b7c39": "pinned",
     "d336a70f4621f8198c5496c7": "pinned",
     "d34c19875b00b13b4ab4683f": "pinned",
@@ -50860,6 +51226,7 @@
     "e2806518092b94b371922059": "pinned",
     "e280f7384b5438ab5b3ff2c2": "pinned",
     "e2906c33e4a289ccb4db3b4c": "pinned",
+    "e2b3c6cd1b120752882f368a": "pinned",
     "e2be5d0ee7a576ea64bfdba4": "pinned",
     "e2e3eb91e3355131132cd9f9": "pinned",
     "e2f76306265e3ae23665fb22": "pinned",
@@ -50991,6 +51358,7 @@
     "f3b96519ee67fc6f14b1ac9a": "pinned",
     "f3c6b7a5470c67bf436ad0f7": "pinned",
     "f3f4b5e9ed89015404b3db92": "pinned",
+    "f400670b599b5848b95868a9": "pinned",
     "f4228dfd2f9958526e7becd8": "pinned",
     "f4440014cb9a68b56a278833": "pinned",
     "f4680f5e5b44d750f21cf629": "pinned",
@@ -51122,6 +51490,7 @@
     "07b6046535e2f629944936d8": "1aa6de9eabfe6137128a3f6a",
     "07b9a55f6063d359b52cc741": "a2b076cdb0b32a468db05ebb",
     "07ca8b27501712485f571dea": "348e93f61f46e411ce812943",
+    "0815c865ed6b4e3d3be6dd52": "a496aeb56bb2bed3463f2066",
     "081aa9f9c30ec1a38fb94dc2": "775fcdbea5fab5e5d2f449e5",
     "081b16a61d9260c404065411": "6a5c0729ce2226a6a02b51d9",
     "0856d48df61a28d1887fb7b5": "8b1ae03e1d4f7fbf7b2d56c7",
@@ -51138,6 +51507,7 @@
     "0a737de57f070f54c645d13b": "6e84b08916f195bd3752309b",
     "0acd92b6b5c6fb6987a53a1e": "0524341eea112f99beea2b97",
     "0b42a6fb2881273022f1e338": "150116cdfb9b2a45c75abca1",
+    "0b471abbb87d5727743653fb": "fcded49e81da5751b637fd41",
     "0b5926d44aa9adc816424509": "f52795327b76b717a9a0dcf9",
     "0b762ef5698d8bd8f3e91c47": "a2147ce03c4fc25afef031ac",
     "0b79bf54aeda17ab63b2006f": "625cec5c036e950234ae0fce",
@@ -51292,6 +51662,7 @@
     "1f420246198ce6b32473c483": "d97afe56ec5d154a4a6027e0",
     "1f505945450324bd6e3fbb25": "291ae9a3c91de6806ed3a9a3",
     "1f944f0948d16bfe6f7b84db": "beffa89f3b57842f51792f07",
+    "2020ab402a84cbf1a01d0e8b": "e0d975facef8eb2aeef5dfe2",
     "203834941e4f786cd9bda888": "52b01c683add628886cb82c1",
     "20558e1bdc0e5c6aba67189e": "0068d43194aaf911e60dbf99",
     "20931ef8eb5c27345f0fa23e": "fe21c1d4a1e6b834e0c010c5",
@@ -51311,6 +51682,7 @@
     "22d87733f75f8fa9757217b2": "e08744d14a4c225a99d74790",
     "22e856c48daf7633aacda3b4": "4b5dabdc7a550472ae664808",
     "22ed038a9521f30da42b70f8": "ed20ecafb9125ac38d0fe37d",
+    "23273d454c8f7d6b75c1418c": "ffb94fa8bcf2e5f284a2c174",
     "235be410e38550c1845de953": "0611095a0b57261c36861756",
     "2386872336267b72a5f64149": "cfdd4b654df4c7e301ecbed7",
     "23903c76ff401edf9df581d5": "c5c29c223a9c42b96f168cf3",
@@ -51497,6 +51869,7 @@
     "3d20d9e2d75fb2d65b327ebe": "bcdeee146ef25fa8eb033bff",
     "3d3b7a990526e5f54b553530": "07224540223a5a83e70e5625",
     "3d49c3f4813a38a171500704": "01996ff860407bb75d6f3ffe",
+    "3d85c13a67fb13a65d6b3251": "410e02924f78a7ecc38c6eb2",
     "3d99e11a9a90570120042a34": "8d9177916a9a757ac3e2cd14",
     "3dab5eab920c57135e837ec9": "68d4cf47ac3a54316271fc85",
     "3dc716f80f093af6074e3da1": "bfe29589fc8c1f4dfaf3941a",
@@ -51526,6 +51899,7 @@
     "40b18231f5eddb2488704ff4": "6df60d65b79ac991fd5f47ed",
     "40cb6e90ff84a43b4d21f0f9": "daba792f720e99dbd48f7c42",
     "411367fa3039a8a4ad150a3a": "a2aebe472ba918d9e8fbaa25",
+    "412ec9ac952d4e0ad02eaeb8": "73d0fb4fa8b8a934930f6e6f",
     "413061d1d10b4d32ed443a7c": "a92446da285b7119a1c23393",
     "414274563b6b133e517f2a23": "9932458f3dc80364092649ea",
     "416b8aa198066f5116e57852": "d0e9b202c1b12e0c6548cf62",
@@ -51539,6 +51913,7 @@
     "431b99a71163943730448ae9": "0ca9a484c000cfa1f604c3ff",
     "4320ed87831b0401bbf919e8": "177f376dbaca345363bd359f",
     "43b2004475c069847b72a435": "876816ff5350214708a893f2",
+    "43d9a343630ad1de924c756b": "5715e00ff69bbb11242331c5",
     "43e3e6e66fc6b9f6d2e0d35e": "e41387d41aa8c441a547a2fa",
     "43f7a913dd9332d9ee5c2ceb": "eaf3aa6c0a51db150e7563a4",
     "4430df3f6f2b9275e9ce1557": "3f030c4a09177f02adadea64",
@@ -51749,6 +52124,7 @@
     "5eb836490755029d3089b2ce": "6ab44723a138c638e8631ea5",
     "5ed8cf763cb51d6ee431cdd2": "ad202ec68082541d5db3186e",
     "5f09b0696b0c2a6c4987c470": "eaa91d3460ae26b08cb2affd",
+    "5f10e18f952a3397a7c37f2e": "6ce9b9dac96436c9261f4eb6",
     "5f1fa4477354754dc61757b6": "279b15037799f88eb7ae057d",
     "5f2a00d3a59a34a7b391ad12": "a749f02232b45a987f46a909",
     "5f2c7830ea087488056c96d9": "4ce7a74589804079d50fea55",
@@ -51898,6 +52274,7 @@
     "74163c88785782052f21da3f": "54c4cfa54049af635fe190f0",
     "742134ad6faa480c3d462e0c": "b2d7640fd2bcb3ebaed94ddb",
     "742ce9e94b26bf80fbbe82e8": "47288f87530d7dc04f16562e",
+    "7444b53b97b10e335fa11447": "5e45a92477b6a2540bec82fd",
     "745cbe37d9c251b7058ab503": "4beec65e6ce1b1aa70a8b0ab",
     "746dff0c65ed04f3694f895a": "6b86f7a06bd55783514fcd41",
     "7472daf47864f5ddd8e67d7c": "538f6758e573857dd5fc501c",
@@ -52003,6 +52380,7 @@
     "83181933dc46b844c3e79368": "10d2231fd49d129cde6f0d90",
     "833169457c2cd2998beca4e5": "6768b9dbf381fecb137f349b",
     "835924e88d4864f70074c5cc": "e3576a983351e0dd646a0786",
+    "83779291e7782bb647e44dcf": "a01b89a6ca0784a76405a96e",
     "8380c7cf7c02fb6d44b090c7": "26659b286cbb5ccaeaae3347",
     "8395747483e1ad892203fa17": "8e6a4a5d001775d704ae19b8",
     "83eb9bbbeca452797b8df6aa": "d7b82d8617726ecb13451430",
@@ -52112,6 +52490,7 @@
     "926793ee0bf4549c6090122d": "2039e9d04c7af66d4658d464",
     "92736748981aee6c07efea24": "c8911e8107b286ee3816c14f",
     "928a7b7650a41d6e01f81203": "ca99c8c465bd82d4a0857acb",
+    "92e50bf29f62be50a544e08f": "485bb5ef8350e8f632d517ae",
     "92edcedff2c373e92469aac3": "4bfe571f441d412c2e241154",
     "933dda0b8d5dabe2c2cca3e5": "34ba584d528f18c665991e2b",
     "93638cea4b2bbfb2746b343c": "c6c632418b5a3bc1c41a9b6f",
@@ -52239,6 +52618,7 @@
     "a7eb47bba9f25ca4608add5e": "022c7761362e297a580a4654",
     "a80dc0821d51e1ef26c8af24": "7c412869edacff55e1b0fdc4",
     "a8154d8c2c6d4c5bbb336f27": "1ff7fa44b09e8f2965f6c33f",
+    "a819178438e79f89918d4151": "b5c75dbe785700f243ea9ae6",
     "a863b4b2b861c48b1776b24f": "cd1971f987f81afd46ed05c0",
     "a88eea8dfa3ed6288f535b3e": "33cdd2e53ac42c8b302d6eca",
     "a8aced8e18354ebbee325007": "29642bde55d64fb6d68994a3",
@@ -52327,6 +52707,7 @@
     "b490f33288f5fc321b6021b3": "516594895ea251e7bbcdaec2",
     "b4e1db1bb9c8afa985d0503d": "5a3777257e02848094cb2576",
     "b4f10230d59176bd2d3646d9": "b9c1f83f32c70fb8a46ff190",
+    "b51c328f31a3908d63ad12fb": "8cb93946c9dd9956ec8158de",
     "b5353dfcffab3f71c7655944": "2bbffd78efad60a49ba7c856",
     "b575d9b56fb3a343118c5819": "7e57c462ce9cdd871c0145ea",
     "b5783fb980b707bf7c916a2d": "909b612b9ff949a2f5819f39",
@@ -52542,6 +52923,7 @@
     "d25692dd913acc42a3499e7e": "ebf99832f621e6ae6c57d9c0",
     "d292cc79bcb01d81d234493b": "a36f14de37559dc818c4c457",
     "d2ed03d713c1616f7ad867ff": "0c96df5672d8c113ee8ea8b7",
+    "d302f1f2e9def52b4822abc1": "8ce2420336c46241f482d9da",
     "d31968e274f269a1599b7c39": "af4a4d1152f20b49372ed151",
     "d336a70f4621f8198c5496c7": "ffe4a319fa548470f9b91172",
     "d34c19875b00b13b4ab4683f": "9a5995f510194fb92fd82ca3",
@@ -52666,6 +53048,7 @@
     "e2806518092b94b371922059": "f73d4e9ceebe11ca5f5406dc",
     "e280f7384b5438ab5b3ff2c2": "8cf0db3c58d37b2664b224f6",
     "e2906c33e4a289ccb4db3b4c": "4c6ce3d202c6309cd38eae5e",
+    "e2b3c6cd1b120752882f368a": "bcf3db587efe364a94a50538",
     "e2be5d0ee7a576ea64bfdba4": "4961854ca0942cfe100bd337",
     "e2e3eb91e3355131132cd9f9": "49972737deaec2c558a70072",
     "e2f76306265e3ae23665fb22": "37d2856bb38a7041c0f658a2",
@@ -52801,6 +53184,7 @@
     "f3b96519ee67fc6f14b1ac9a": "808b3cb826cc3a32173336cb",
     "f3c6b7a5470c67bf436ad0f7": "b3d7ca9a09bf54b365888d78",
     "f3f4b5e9ed89015404b3db92": "ffa5906022f64b001d6d0f31",
+    "f400670b599b5848b95868a9": "b205f67ae1b29c1236f97247",
     "f4228dfd2f9958526e7becd8": "c4cb3d71bc50cf1a157f32d9",
     "f4440014cb9a68b56a278833": "8233bed57b1cb315754371d7",
     "f4680f5e5b44d750f21cf629": "64a7d9f14f5d4316fc889787",

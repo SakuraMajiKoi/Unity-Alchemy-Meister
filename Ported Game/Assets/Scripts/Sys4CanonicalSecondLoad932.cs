@@ -190,6 +190,7 @@ internal sealed class Sys4CanonicalSecondLoad932:ISys4CanonicalRestoreDriver932
             Require(restored.MatchesNativeSharedSnapshot932(shared)&&history.Matches(restored.NativeReadText764)&&!ReferenceEquals(vm.NativeReadText764,restored.NativeReadText764),"whole current maps/history survive actual second first outcome");
             Require(fresh.Sound.Protocol.Master530==expectedMaster&&restored.AudioState.TryGetNativeVolumeBank(0,out int master)&&master==expectedBank&&
                 restored.NativeRestoreMessageAlphaKnown882&&restored.MessageWindowAlpha==expectedAlpha,"current master/alpha survive before second replacement");
+            if(Sys4CanonicalFrameCapture944Probe.Requested)Sys4CanonicalFrameCapture944Probe.Record(fresh,report,"before",fresh.ExpectedDays);
             boundary.RequireCallerUnchanged();live.Bind(next);boundary.RequireCallerUnchanged();
             if(report.Length!=0)using(var f=new StreamWriter(new FileStream(Path.Combine(report,"second932-before-replacement.txt"),FileMode.CreateNew)))
                 f.Write("schema=1\nfirstSlot=32\nsecondSlot=5\nmaster="+expectedMaster+"\nalpha="+expectedAlpha+"\nsharedPage="+page+"\nsharedIntegers="+vm.NativeSharedIntegerCount762+"\nsharedStrings="+vm.NativeSharedStringCount762+"\nreadTextScripts="+vm.NativeReadText764.Capture764(Budget).ScriptCount+"\nallSharedMatch=True\nindependentHistory=True\ncurrentCallerUnchanged=True\nbeforeReplacement=True\nguarded=True\nshippingSave=False\n");

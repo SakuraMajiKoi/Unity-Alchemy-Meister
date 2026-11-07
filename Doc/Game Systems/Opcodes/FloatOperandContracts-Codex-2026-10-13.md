@@ -1,0 +1,29 @@
+# Ordinary float operand reader and writer contracts
+
+Partial evidence for 0x22E inputs and 0x227 outputs, collected independently from their handlers. No opcode verification, implementation or runtime acceptance count changes.
+
+The pinned native input is `age.exe`, SHA-256 `977923a70f4170a5bb5847cef2a1f05ef1e79b45699c1204af29243be6ee84f4`. The fresh seeded export [collection](../ToolingIsolation/Attempts/08fabeac8b8d4d65bb9df89b003be51f/result.json) covers only 419C30 and 426CA0. Its [independent identity check](float-owner-export-identity-codex-111e542de6eb438f9f838f25378f7f06/result.json) checks 695 primary instruction sites, both windows and audited seed membership. The preceding numeric tag-table audit has 13 reader entries and 10 writer entries; neither has unresolved computed edges after seeding. The owned collection exited zero without timeout or remaining owned processes. Importer warnings and all prior artifacts remain retained. No native game, helper, API or Unity execution occurred.
+
+For VM base V and active frame F = u32[V+0x57FA0], the operand value cell is P = u32[V+120*F+0x57FB8] + 8*i. Its tag is u32[P-4]; its payload is u32[P]. The payload is the array index for the numeric bank routes. Array slots have stride four and no additional four-byte bias. Pointer bank routes load the slot's pointer, then access its pointee.
+
+| Tag | Ordinary reader 419C30 | Ordinary writer 426CA0 |
+|---|---|---|
+| 0 | Signed integer payload loaded with FILD | Outside this writer table |
+| 1 | Binary32 payload loaded with FLD | Outside this writer table |
+| 3 | Global encoded integer bank at V+0x57F20, decode then FILD | Convert supplied binary32 through opaque 557C30, encode, store integer slot |
+| 4 | Global binary32 bank at V+0x57F28, FLD | Store binary32 to float slot |
+| 6 | Global encoded integer pointer bank at V+0x57F38, load pointee, decode then FILD | Convert through opaque 557C30, encode, store through pointer |
+| 7 | Not assessed by this prepared reader model | Global binary32 pointer bank at V+0x57F40, store through pointer |
+| 9 | Local encoded integer bank at V+120*F+0x57FD4, decode then FILD | Convert through opaque 557C30, encode, store integer slot |
+| 10 | Local binary32 bank at V+120*F+0x57FD8, FLD | Store binary32 to float slot |
+| 12 | Local encoded integer pointer bank at V+120*F+0x57FE0, load pointee, decode then FILD | Convert through opaque 557C30, encode, store through pointer |
+
+The key is u32[V+0x593AC]. Retained integer encoding is ROL32(value,14) XOR ROR32(key,11); decoding is ROR32(ROL32(encoded,11) XOR key,25). Reader integer routes return an x87 integer load, without an intervening binary32 store on these arms. Float routes load binary32. The writer's supplied value is binary32 at its second stack argument. Thus a float output aimed at an integer destination is a conversion route, not an integer bit copy. The converter is an unresolved dependency here; this result makes no claim about its numerical or exceptional behavior.
+
+[Prepared ordinary route tests](float-operand-routes-codex-cc177e82870e4ef28b217e9b71d4b38a/result.json) pass 648 reader and 567 writer cases: three frames, bank array indices, keys and supplied values per selected tag. Operand argument position i is fixed at one; its payload J=u32[P] varies over bank indices 0, 7 and 23. No argument-position variation is claimed. The projection executes retained instruction metadata in Python, with prepared memory and distinct adjacent sentinels. Pointer slots remain pointers while their destinations receive values. Separate equations check decoded values and encoded stores. Integer reader values are exact fractions; float loads/stores use exactly representable finite binary32 fixtures. For writer integer routes only, a small-integral returning adapter supplies 557C30's result. This verifies the caller's route under that supplied result, not the helper. Writer setup begins after its SEH prologue and stops before restoration; reader return and x87 value are modeled, not a live calling-convention observation.
+
+[Field fixtures](float-operand-fields-codex-ac5309e58d404c96a693cfe976f194ac/result.json) separately check 38 exact memory references and four load/store kinds against the primary identity. They cover actual bank/key fields, indexed loads without an added bias, the separate pointer dereferences and string-record capacity displacement 0x14. String helpers and pointed strings were not followed, viewed or modeled.
+
+Review failures are retained: one independent review initially misread frame fields and SIB scaling; it retracted that map after the exact field challenge. Later reader/writer reviews also supplied conflicting offsets/biases. Those proposals were rejected against the primary references and dedicated field fixtures before publication. A model reviewer then conflated fixed operand argument position with varied bank index and alleged inconsistent fixtures; it explicitly retracted that finding after checking the payload load and byte-derived field annotations. The corrected review confirms the narrow finite-float setup and opaque adapter limit, while noting operand argument position remains fixed. No reviewer executed the model. Agreement between reviewers is not the source of these accepted field facts.
+
+Unknowns remain: converter and string-helper semantics, unmodeled tags, original x87 state and intermediate rounding at opcode callers, valid index/pointer production, scratch lifetime/reentrancy, SEH and runtime resource ownership. Matrix targets for 0x22E remain at the [verified pointer boundary](MatrixPointerBoundary-Codex-2026-10-12.md). These tests neither establish native runtime parity nor transfer implementation ownership from Claude. The [reported platform boundaries](../PlatformResearchBoundaries-Codex-2026-10-12.md) remain parked; this collection and model exclude those investigations.

@@ -1,0 +1,9 @@
+# Cache-hit return remains an unresolved dependency
+
+The cache scan's verified hit boundary is not a proved leaf return. A separate bounded local prefix/supplied-hit return audit stops at a CALL before it can prove the selected RET and saved-register restoration. That call is not followed, interpreted or assigned a purpose. The previous 1,152-case worker/cache-hit-body join deliberately supplies normal loader return and remains evidence only under that condition.
+
+`audit_cursor_loader_cache_hit_return_frame.py`, SHA-256 `171dc43a2cb6b3b4b29734099c7146ab09a72dd4ff70a9cf662b985fc1c221d2`, records `PARTIAL_CALL_CONDITIONAL_OR_UNSUPPORTED` with category CALL in `cursor-loader-hit-return-frame-codex-5f8d12eb21c847fba5907c714fff0e53/result.json`. It uses the unchanged primary-verified loader export SHA-256 `ebac922e18713b429eefc0b6b9592a93ff3025c340207cf02cd0019dfd4b971d`; no raw instruction, target, byte or whole export is emitted.
+
+The audit is symbolic, not original execution. It supplies the completed hit body's EAX, frame/ESP and survival of saved stack cells; all other segment/memory effects remain unmodeled. Therefore even a later local suffix pass would not alone close body-to-stack coherence, the callee contract, full ABI, host outcome, resource ownership or canonical startup. The partial result does not prove the call fails, returns, owns a resource or performs any particular host operation. No normal-return inference is made from graph completeness.
+
+This individual investigation is parked at the unresolved call and no target or dependency is followed. The historical restricted operations, null/reporting, acquisition and exhausted cache-growth/erase boundaries remain excluded. Unrelated compatibility work continues. No runtime, accepted opcode count, immutable input or Claude-owned file is changed.

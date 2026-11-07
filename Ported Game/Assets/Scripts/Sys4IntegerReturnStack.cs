@@ -8,7 +8,8 @@ namespace Kamidori.Scripting
 // every managed push checks that same limit before writing this owned array.
 internal sealed class Sys4IntegerReturnStack
 {
-    internal int[] NativeItems { get; } = new int[256];
+    internal const int NativeCapacity=256;
+    internal int[] NativeItems { get; } = new int[NativeCapacity];
     internal int Count { get; private set; }
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal void Push(int offset)

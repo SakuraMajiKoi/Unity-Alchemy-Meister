@@ -1,0 +1,3 @@
+# VM retirement and CRT registration dependencies771
+
+Exactly412CF0fromVMvtable5761ECslot0receiver413C40;561B7Efrom55C207;561B95/55C488from561C57;55C998from56053D. All63acceptedjobs283listingsand137olderwindowscheckedfirst. Reviewed769Cfixednames/array/scopeonly;8192bytes/4096instructions/two30sdecompile/hash-onlyC/25percentCPU/2GiBjob/1GiBheap/600s/freshproject/pins/ownedprocess/quarantinegatesunchanged. No arbitrarytarget/originalexecution/APIinvocation/contentorsemanticgrant;20safetychecksbeforelive. NoGameSystemsmetadatawriterwhilelive.

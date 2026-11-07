@@ -301,6 +301,8 @@ internal sealed class Sys4CanonicalRestoreViewDriver834:ISys4CanonicalRestoreDri
     private void Finish837(Sys4VmTrace t,int days)
     {
         var c=candidate!.Outcome.Client;var s=c.Session;
+        if(c.Preparation834.SavedMode834==Sys4CanonicalRestoreModes837.Town&&Sys4CanonicalFrameCapture944Probe.Requested)
+            Sys4CanonicalFrameCapture944Probe.Record(c,report,"after",days);
         finished=true;route?.Detach();map837?.Dispose();field855?.Dispose();workshop871?.Dispose();workshopCraft919?.Dispose();journal?.Dispose();
         WriteExecutionCosts902();
         var raw=s.RestoreFirstFrame828.ToArray();string hash;

@@ -69,7 +69,7 @@ public sealed partial class Sys4Vm
             //return counter; host-callback flags are unused by this return arm.
             callers[slot]=new Sys4ExternalFrame(context.Resolved.Script,context.Instructions,continuation,
                 context.ReturnStack,context.LocalIntegers,context.LocalFloats,context.LocalIntegerPointers,context.LocalStrings,context.LocalStringPointers,
-                context.EntryControlState,context.Resolved.NumericId,context.Resolved.LogicalId,slot,true,InteractiveMessageWaits,slot,isRestoredSource815:true);
+                context.EntryControlState,context.Resolved.NumericId,context.Resolved.LogicalId,slot,true,InteractiveMessageWaits,slot,isRestoredSource815:true,nativeCallByte944:context.SavedResumeByte717);
         }
         try
         {

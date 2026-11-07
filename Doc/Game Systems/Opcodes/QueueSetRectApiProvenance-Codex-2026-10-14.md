@@ -1,0 +1,5 @@
+# Public rectangle assignment contract
+
+Microsoft's [SetRect documentation](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setrect), updated2024-02-22 and consulted2026-10-14, defines a destination RECT pointer followed by left/top/right/bottom signed logical coordinates. The function assigns these four fields; successful return is nonzero. These coordinates have no inherent pixel or screen unit. The caller model supplies the ordinary effect and a successful stdcall bridge without executing the API or testing failure.
+
+The fixed native IAT `574340` is independently identified as SetRect in `queue-rectangle-import-codex-de57311181e64a5f9fac101411ad8f44/result.json`, using the pinned primary PE32 import reader. The selected helper request is destination `first formal pointer+8` and four zero coordinates. The adjacent saved register in the outer wrapper is not established as a second formal argument. Record purpose, native pointer producer, legal lifetime and canonical integration remain separate unknowns.

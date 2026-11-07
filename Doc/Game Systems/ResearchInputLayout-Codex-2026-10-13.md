@@ -1,0 +1,17 @@
+# C-017 game-input layout readiness
+
+Codex has no live original-game/Ghidra/Unity operation or long-running asset reader. All completed cursor metadata reads are closed; there is no Codex data-folder lock to wait for. This reports a quiet point, not a move instruction. The physical move remains Claude/user-owned as specified by C-017; Codex moves or rewrites no original input, runtime, probe or Claude record.
+
+[ResearchGameInput.py](ResearchGameInput.py) chooses `Ported Game/Original Game/Kamidori` when that directory exists, otherwise the legacy flat root. It latches one root for a reader; **no per-file fallback** that could mix old/new trees. Links/reparse roots and invalid relative file paths fail closed. Existing-but-empty Kamidori does not silently fall back. The helper only returns read paths and never creates/moves/writes game folders or launches tools.
+
+Current maintained cursor-reader siblings:
+
+- [Selected cursor/FIELD R2 audit](Opcodes/audit_cursor086_resource_identity_r2.py): pinned root helper, unchanged record/format/field checks; [18 cases PASS](Opcodes/cursor086-resource-r2-codex-7df66f97b6a94ca38b1bcb9ba907101c/result.json) on the still-flat layout.
+- [Nine-header R2 audit](Opcodes/audit_cursor_catalog_headers_r2.py): imports the reviewed R2 selected-reader source; [13 cases PASS](Opcodes/cursor-catalog-headers-r2-codex-88cc2bb9f27b4af182a98cb47430ef29/result.json). Same resource hashes/metadata as before.
+- [Six synthetic root-selection tests](input-layout-codex-91a48ae7fc924184995563ab6ce640ae/result.json): flat/preferred/same bytes, no mixed-root fallback, invalid root, traversal/aliases and nested paths. These validate the helper, not the future real move or adversarial filesystem races.
+
+Historical scripts, immutable source snapshots, profiles, evidence and their recorded paths remain unchanged. Approximately119 historical readers are not all rewritten: when a historical investigation becomes active, derive a fresh reviewed sibling using this helper and recheck exact input hashes. Do not repin old evidence or create a duplicate compatibility tree in Original Game. The new R2 commands are the current reproduction entry points for cursor input audits. After a move, a fresh read must identify the newly selected path and matching bytes; historical internal path metadata remains historical.
+
+[Trusted input pin audit](input-pin-audit-codex-16b4467f002b4d449b6b87c4e4e08e4e/result.json): **20 current/historical trusted Ghidra profiles** pin `Original Translated Game/age.exe`, SHA977923a7..., not `Ported Game/Original Game/age.exe`. X-004's current cursor launcher also reads that separate immutable input. Therefore the proposed move of **only Ported Game/Original Game contents** does not change those native input paths or require repinning. Ghidra projects/manifests retain their original input provenance. InstalledNativeWorkers.json was not found in the reviewed ToolingIsolation scope and the cursor launcher does not reference it; unrelated runtime/probe inventories are outside this audit.
+
+X-004 remains open: no independent source/control review response has arrived. The prior independent review agent's usage-limit record supplies no resumed quota, so it is not retried or replaced to bypass that limit. No cursor-worker collection is launched. The missing 0x0048D710 handle/cache/failure contract is preserved in the exchange; normal retained-evidence work continues on other dependencies. Platform-restricted operations and divide-by-zero remain parked.

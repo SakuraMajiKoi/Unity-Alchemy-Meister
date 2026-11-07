@@ -435,6 +435,26 @@ Target 16.67 ms; hard gate below 33.0 ms.
 | FB-424 | open | Unity940family CodexLoad940FieldA-private | 62.89 | 1 |
 | FB-425 | open | Unity940family CodexLoad940FieldA-title-mixed | 29100.77 | 1 |
 | FB-426 | open | Unity940family CodexLoad940FieldA-single-active | 17.38 | 1 |
+| FB-427 | open | Save943-944 943A-first | 78.80 | 1 |
+| FB-428 | open | Save943-944 943A-action | 14.64 | 1 |
+| FB-429 | open | Save943-944 944A-first-unmeasured | unmeasured | 0 measured; 1 unmeasured |
+| FB-430 | open | Save943-944 944B-first | 38.64 | 1 |
+| FB-431 | open | Save943-944 944B-action | 5.79 | 1 |
+| FB-432 | open | Unity944family CodexLoad944CostsA-private | 22.65 | 1 |
+| FB-433 | open | Unity944family CodexLoad944CostsA-title-mixed | 38082.37 | 1 |
+| FB-434 | open | Unity944family CodexLoad944CostsA-first-restored-mixed | 33389.90 | 1 |
+| FB-435 | open | Unity944family CodexLoad944CostsA-second-active | 20.64 | 1 |
+| FB-436 | open | Unity944family CodexLoad944CostsA-second-private | 23.70 | 1 |
+| FB-437 | open | Unity944family CodexLoad944CostsA-post-frame-observer | 961.41 | 1 |
+| FB-438 | open | Unity944family CodexLoad944MessageA-private | 8.66 | 1 |
+| FB-439 | open | Unity944family CodexLoad944MessageA-title-mixed | 32672.37 | 1 |
+| FB-440 | open | Unity944family CodexLoad944MessageA-single-active | 16.68 | 1 |
+| FB-441 | open | Unity944family CodexLoad944MapA-private | 44.22 | 1 |
+| FB-442 | open | Unity944family CodexLoad944MapA-title-mixed | 39372.01 | 1 |
+| FB-443 | open | Unity944family CodexLoad944MapA-single-active | 25.32 | 1 |
+| FB-444 | open | Unity944family CodexLoad944FieldA-private | 37.77 | 1 |
+| FB-445 | open | Unity944family CodexLoad944FieldA-title-mixed | 51908.47 | 1 |
+| FB-446 | open | Unity944family CodexLoad944FieldA-single-active | 30.62 | 1 |
 
 ## FB-001: TITLE entry pass: first SE and BGM loads (open)
 
@@ -7968,3 +7988,265 @@ Registered failures: `38a964979f268438688f9bc9`
 | Run | ms | Note |
 |---|---|---|
 | Tools/Artifacts/Save940/BudgetA/CodexLoad940FieldA-single-active.json | 17.375 | {"count": 3806, "slow": 3, "above33": 0, "partial": 0} |
+
+## FB-427: Save943-944 943A-first (open)
+
+**Where:** Private headless complete first-outcome/ordinary GameSession passes;first64 and every slow pass exported by probe. No actualUnity/native/2s/C3 acceptance. Metadata/report I/O may overlap this uncontrolled diagnostic run;no controlled benchmark claim.
+
+**Likely cause:** Private native first publication/setup or ordinary owner pass;attribution not established. Missing failed-run exports remain unknown.
+
+**Likely solution:** Retain every slow complete pass,fix export-before-refusal and distinguish private setup from real Unity frames;no earlier native/performance failure closure.
+
+Registered failures: `6ce9b9dac96436c9261f4eb6`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save944/PrivateBudgetA/943A-first.json | 78.804 | {"total": null, "exported": 5, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-428: Save943-944 943A-action (open)
+
+**Where:** Private headless complete first-outcome/ordinary GameSession passes;first64 and every slow pass exported by probe. No actualUnity/native/2s/C3 acceptance. Metadata/report I/O may overlap this uncontrolled diagnostic run;no controlled benchmark claim.
+
+**Likely cause:** Private native first publication/setup or ordinary owner pass;attribution not established. Missing failed-run exports remain unknown.
+
+**Likely solution:** Retain every slow complete pass,fix export-before-refusal and distinguish private setup from real Unity frames;no earlier native/performance failure closure.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save944/PrivateBudgetA/943A-action.json | 14.635 | {"total": 2824, "exported": 65, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-429: Save943-944 944A-first-unmeasured (open)
+
+**Where:** Private headless complete first-outcome/ordinary GameSession passes;first64 and every slow pass exported by probe. No actualUnity/native/2s/C3 acceptance. Metadata/report I/O may overlap this uncontrolled diagnostic run;no controlled benchmark claim.
+
+**Likely cause:** Private native first publication/setup or ordinary owner pass;attribution not established. Missing failed-run exports remain unknown.
+
+**Likely solution:** Retain every slow complete pass,fix export-before-refusal and distinguish private setup from real Unity frames;no earlier native/performance failure closure.
+
+Registered failures: `e0d975facef8eb2aeef5dfe2`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save944/PrivateBudgetA/944A-first-unmeasured.json | unmeasured | {"total": null, "exported": 0, "slow": 0, "above33": 0, "partial": 1} |
+
+## FB-430: Save943-944 944B-first (open)
+
+**Where:** Private headless complete first-outcome/ordinary GameSession passes;first64 and every slow pass exported by probe. No actualUnity/native/2s/C3 acceptance. Metadata/report I/O may overlap this uncontrolled diagnostic run;no controlled benchmark claim.
+
+**Likely cause:** Private native first publication/setup or ordinary owner pass;attribution not established. Missing failed-run exports remain unknown.
+
+**Likely solution:** Retain every slow complete pass,fix export-before-refusal and distinguish private setup from real Unity frames;no earlier native/performance failure closure.
+
+Registered failures: `8cb93946c9dd9956ec8158de`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save944/PrivateBudgetA/944B-first.json | 38.639 | {"total": 5, "exported": 5, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-431: Save943-944 944B-action (open)
+
+**Where:** Private headless complete first-outcome/ordinary GameSession passes;first64 and every slow pass exported by probe. No actualUnity/native/2s/C3 acceptance. Metadata/report I/O may overlap this uncontrolled diagnostic run;no controlled benchmark claim.
+
+**Likely cause:** Private native first publication/setup or ordinary owner pass;attribution not established. Missing failed-run exports remain unknown.
+
+**Likely solution:** Retain every slow complete pass,fix export-before-refusal and distinguish private setup from real Unity frames;no earlier native/performance failure closure.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save944/PrivateBudgetA/944B-action.json | 5.793 | {"total": 1530, "exported": 65, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-432: Unity944family CodexLoad944CostsA-private (open)
+
+**Where:** Complete private candidate passes: first64 plus every slow exported pass before replacement. Not normal active/native/2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save944/BudgetA/CodexLoad944CostsA-private.json | 22.651 | {"count": 34, "slow": 1, "above33": 0, "partial": 0} |
+
+## FB-433: Unity944family CodexLoad944CostsA-title-mixed (open)
+
+**Where:** Mixed bootstrap/Title/SAVE/confirmation journal plus explicitly labelled private first construction. Ordinary Title/SAVE intervals remain active hard-gate observations, not setup exemptions. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `b205f67ae1b29c1236f97247`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save944/BudgetA/CodexLoad944CostsA-title-mixed.json | 38082.373 | {"count": 2051, "slow": 35, "above33": 13, "partial": 0} |
+
+## FB-434: Unity944family CodexLoad944CostsA-first-restored-mixed (open)
+
+**Where:** Mixed first restored Workshop/System/SAVE UI intervals plus explicitly labelled private second-construction handoff. Do not exempt ordinary UI. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `5715e00ff69bbb11242331c5`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save944/BudgetA/CodexLoad944CostsA-first-restored-mixed.json | 33389.903 | {"count": 2025, "slow": 16, "above33": 3, "partial": 0} |
+
+## FB-435: Unity944family CodexLoad944CostsA-second-active (open)
+
+**Where:** Second restored Town normal Unity active intervals. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save944/BudgetA/CodexLoad944CostsA-second-active.json | 20.637 | {"count": 659, "slow": 2, "above33": 0, "partial": 0} |
+
+## FB-436: Unity944family CodexLoad944CostsA-second-private (open)
+
+**Where:** Second private candidate complete passes: first64 plus all slow exports. Not normal active or2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save944/BudgetA/CodexLoad944CostsA-second-private.json | 23.700 | {"count": 36, "slow": 1, "above33": 0, "partial": 0} |
+
+## FB-437: Unity944family CodexLoad944CostsA-post-frame-observer (open)
+
+**Where:** Every exported post-frame diagnostic observer interval above16.67ms;not VM/render duration and not a blanket exemption for ordinary journal stalls. Earlier runs remain unattributed.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `bcf3db587efe364a94a50538`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save944/BudgetA/CodexLoad944CostsA-post-frame-observer.json | 961.413 | {"count": 5, "slow": 5, "above33": 4, "partial": 0} |
+
+## FB-438: Unity944family CodexLoad944MessageA-private (open)
+
+**Where:** Complete private candidate passes: first64 plus every slow exported pass before replacement. Not normal active/native/2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save944/BudgetA/CodexLoad944MessageA-private.json | 8.664 | {"count": 1, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-439: Unity944family CodexLoad944MessageA-title-mixed (open)
+
+**Where:** Mixed bootstrap/Title/SAVE/confirmation journal plus explicitly labelled private first construction. Ordinary Title/SAVE intervals remain active hard-gate observations, not setup exemptions. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `ffb94fa8bcf2e5f284a2c174`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save944/BudgetA/CodexLoad944MessageA-title-mixed.json | 32672.367 | {"count": 2119, "slow": 35, "above33": 7, "partial": 0} |
+
+## FB-440: Unity944family CodexLoad944MessageA-single-active (open)
+
+**Where:** Restored guarded single-save normal Unity active intervals; no protected output. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save944/BudgetA/CodexLoad944MessageA-single-active.json | 16.678 | {"count": 188, "slow": 1, "above33": 0, "partial": 0} |
+
+## FB-441: Unity944family CodexLoad944MapA-private (open)
+
+**Where:** Complete private candidate passes: first64 plus every slow exported pass before replacement. Not normal active/native/2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `a01b89a6ca0784a76405a96e`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save944/BudgetA/CodexLoad944MapA-private.json | 44.222 | {"count": 12, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-442: Unity944family CodexLoad944MapA-title-mixed (open)
+
+**Where:** Mixed bootstrap/Title/SAVE/confirmation journal plus explicitly labelled private first construction. Ordinary Title/SAVE intervals remain active hard-gate observations, not setup exemptions. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `485bb5ef8350e8f632d517ae`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save944/BudgetA/CodexLoad944MapA-title-mixed.json | 39372.010 | {"count": 2337, "slow": 42, "above33": 10, "partial": 0} |
+
+## FB-443: Unity944family CodexLoad944MapA-single-active (open)
+
+**Where:** Restored guarded single-save normal Unity active intervals; no protected output. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save944/BudgetA/CodexLoad944MapA-single-active.json | 25.322 | {"count": 1265, "slow": 3, "above33": 0, "partial": 0} |
+
+## FB-444: Unity944family CodexLoad944FieldA-private (open)
+
+**Where:** Complete private candidate passes: first64 plus every slow exported pass before replacement. Not normal active/native/2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `b5c75dbe785700f243ea9ae6`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save944/BudgetA/CodexLoad944FieldA-private.json | 37.769 | {"count": 34, "slow": 2, "above33": 1, "partial": 0} |
+
+## FB-445: Unity944family CodexLoad944FieldA-title-mixed (open)
+
+**Where:** Mixed bootstrap/Title/SAVE/confirmation journal plus explicitly labelled private first construction. Ordinary Title/SAVE intervals remain active hard-gate observations, not setup exemptions. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `fcded49e81da5751b637fd41`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save944/BudgetA/CodexLoad944FieldA-title-mixed.json | 51908.474 | {"count": 2067, "slow": 29, "above33": 7, "partial": 0} |
+
+## FB-446: Unity944family CodexLoad944FieldA-single-active (open)
+
+**Where:** Restored guarded single-save normal Unity active intervals; no protected output. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save944/BudgetA/CodexLoad944FieldA-single-active.json | 30.620 | {"count": 1200, "slow": 3, "above33": 0, "partial": 0} |

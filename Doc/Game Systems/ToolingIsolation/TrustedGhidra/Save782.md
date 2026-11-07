@@ -1,0 +1,3 @@
+# Raw INI receiver helpers782
+
+Exactly4provenCALLtargets:44D8F0@4754A5;4749D0@472837/4728E9;4750A0@472569;474FE0@47280D. 69recentjobs/421historicalfull-listings/147numericwindowscheckedfirst;constructor44D8C0,close44D8D0/destructor44DAE0windowbodiesand44D0E0fullbodyREUSED. Fixedarray/names/scopeonlyfrom779;8192bytes4096instructions/function,two30sC-hashonly,25percentCPU/2GiBjob/1GiBheap/600s/freshattempts/pinnedinputs/ownedprocesses.20safetychecksfirst. No originalcode/file/registry/API/nativecall/contentexecution. No protectedtext/CG/voice/focus/input/capture. No metadatawriterwhileGhidralive. CollectionnotINI/effectiveconfig/sourceordering/runtime/B7/adoptiongrant.

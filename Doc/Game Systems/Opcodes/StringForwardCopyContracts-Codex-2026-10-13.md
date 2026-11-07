@@ -1,0 +1,13 @@
+# Verified generic forward byte-copy contracts
+
+The reviewed forward-seed collection38c1b285c3bf4c11b2445f1cc7b5e7dc completed PASS. Strict validation checks304 primary instructions, exactly15 audited seeds in each of two fixed windows, source/profile/input identity, repeat equality, completed owned processes and unchanged original/research metadata. Computed-jump markers remain in the immutable export; the seeded targets provide separate coverage.
+
+A byte-aware projection of the actual instructions passed448 distinct small disjoint-buffer states: both routines, fourteen lengths0..63, and all4x4 source/destination alignments. It executes observed integer, byte/word and REP operations using primary-audited numeric dispatch tables. A separate snapshot oracle checks the entire destination guard region, unchanged source, returned destination and saved registers.
+
+A justified expansion tests the unresolved overlap and larger generic-count contracts. It passed4,800 prepared states:1,760 disjoint and3,040 destination<=source overlap or same-pointer states. Lengths include every0..15 and selected16..264 boundaries. Whole768-byte buffers and guards are compared. The model supplies CRT feature flag0/1; this is not canonical CPU initialization. It explicitly leaves128 optimized-external cases uncovered, where count>=128 and source/destination alignments match. Those are not passes. Destination>source backward overlap remains a separate dependency.
+
+This strengthens ordinary append/copy call contracts without assuming the internal copy helper. Native byte units and exact forward copying are verified for the recorded generic paths and prepared ranges. It does not prove SSE/external variants, global ABI, faults, actual processor configuration, timing or native/Unity integration. No game strings or assets were decoded, and no original code, host API or failure probe was executed.
+
+Sixty primary numeric targets for forward and backward dispatch are now audited. The same-budget bidirectional profile has an independent source/control review and22 mock plus14 strict metadata checks. Its new collection is the next dependency. Optimized external copying remains outside that profile; no restricted investigation is being retried.
+
+[304-site exact identity](string-copy-forward-seeds-exact-export-codex-6235088b8b254430a5b8e0451c62a13f/result.json), [448 small states](string-copy-forward-model-codex-803182df095746329ab33044924091e1/result.json), [4,800 generic/forward-overlap states](string-copy-forward-model-r2-codex-8c90bd7d879a4144af0f904c6f618c6e/result.json). The separate erase/growth independent correction review remains usage-limited; these models do not claim to replace it.

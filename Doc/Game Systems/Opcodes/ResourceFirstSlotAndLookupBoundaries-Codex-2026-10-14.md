@@ -1,0 +1,16 @@
+# Resource first-slot caller and separate lookup dependency
+
+The resource owner's installed first-cell target `44EA80` is now a primary-verified 14-site local caller, with no unresolved static edges. [Strict collection identity](resource-slot-queue-init-exact-export-codex-afe4bb00776448da977cbee4369e519b/result.json) verifies the original bytes and approved profile/process/source/repeat metadata. The companion queue initializer is a separate 72-site window with retained edges; it does not close this caller's helper semantics.
+
+The caller first invokes `44E490` with the incoming receiver. It then tests bit zero of its argument byte. If set, it passes the receiver to `556960`, executes caller argument cleanup and returns the receiver in EAX. Both paths reach RET 4. [Twenty-four guarded fixtures](resource-first-slot-caller-codex-6c1281d56a054757a79862df9da5cca6/result.json) check two receivers, six flag words and two register profiles. The helper bridges preserve memory and nonvolatile registers while clobbering EAX; the whole 64-byte guarded object region remains unchanged under that supplied bridge. Final RET mechanics remain pending in the model. The separately verified HeapFree-success helper can inform later composition, but these fixtures do not establish the object's heap origin, lifetime or post-free validity. The cleanup helper is the next explicitly rooted dependency.
+
+A separate candidate buffer dependency, `566C56`, is a numeric lookup rather than an allocation contract. Its 16 primary-verified sites have no calls or unresolved edges. Primary-byte operand decoding establishes key addresses `5A5660 + 8*i` and adjacent value addresses `5A5664 + 8*i`, for indices zero through 21. It returns the first matching key's value, or zero on exhaustion, and reaches a plain RET with caller arguments retained. Actual global contents, initialization, type, ownership and epochs remain unknown. The earlier bounded reviewer initially left the scale unresolved; the new decoder/model proof resolves that specific question without reading pointed-to game data.
+
+[104 prepared lookup fixtures](buffer-dependency-lookup-codex-f34de96f89034f5498d60d6a8a6949f4/result.json) cover all 22 hit positions, a miss, a duplicate key, a zero key and a zero value, with two guard patterns and two register profiles. The entire 192-byte synthetic table region is checked for writes. A duplicate chooses the first match; a matching zero value and a miss both return zero. This does not identify the upstream argument as a size or prove any buffer contents, extent or successful return. No actual table data or pointer targets were inspected.
+
+Both models passed independent static source/oracle review. Reviewers did not rerun them. These are synthetic normal caller/lookup contracts, not API or original-process observations. Error, terminal and restricted routes remain parked and are not followed to complete the buffer question. No native/API/host/allocator/game/Unity execution, runtime changes or opcode acceptance occurred; the ledger remains 68/437.
+
+```powershell
+& C:\Python314\python.exe -I -S -B 'Doc/Game Systems/Opcodes/project_resource_first_slot_caller.py'
+& C:\Python314\python.exe -I -S -B 'Doc/Game Systems/Opcodes/project_buffer_dependency_lookup.py'
+```

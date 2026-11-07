@@ -1,0 +1,13 @@
+# Stage213 record15 initial setup entry
+
+[Audit](stage213-entry-01/result.json):PASS30 supplied phase/stage-flag states,15 accepted. This composes the actual FIELD initial-loop call siteABA..B97 with the complete same-frame4ACB predicate. Base STINIT stage213 numerical writes and verified base clears supply the record profile. FIELD4547's effective SHA-256 is freshly matched to immutable Readable bytes; prior [stage audit07](../Tables/stage-records-07/result.json) and the native [bit contract](../Opcodes/CheckBitContract.md) are reused by their unchanged identities/scope. No engine/runtime process runs.
+
+Record15 has mapping507,phase mask7,mode2,weight0,owner0,category2 and all required/prohibited entries0. Its initial predicate accepts raw phases0,1,2 exactly when stage flag `G4A6D[213]` is **not exactly1**. Flag0,2,−1,INT_MIN and INT_MAX all pass in the selected valid phase slots. Phases3/31 reject through the mask. This does not validate other phase indices or assign the stage flag a human label.
+
+Acceptance reads owner0, follows the weight0 branch and writes, in order: `G2A9B89=25` atB71, `G2A9B8B=507` atB7F, `G60CAE[25]=2` atB92. It reaches child SETEN4434 atB97. Rejection reachesD48 without any global write in this selected segment; incoming participant/template/category values remain unchanged. All modeled globals and this three-write order match separate equations.
+
+No executed60,08 or192 occurs before the SETEN boundary. This establishes zero fresh draws inside this acceptance/handoff segment, not before FIELD starts or inside SETEN. The complete growth profile and [98..666 selected draw traces](../Tables/FieldMeanings/Template507GrowthAndCrtStream.md) begin at a later prepared numerical boundary; they cannot be silently concatenated across SETEN's opaque name copy or callbacks.
+
+The audit excludes the surrounding29-record loop, nonzero-weight owner-list branch, SETEN child execution, post-return coordinate publication and other stage writers. Append stage records are not executed in this base-profile fixture. The current value/producer/history of G4A6D[213] and incoming thread holdrand remain unknown. Existing [post-return proof](InitialRecordCoordinatesAndZeroWeight.md) separately establishes conditional slot25,(3,1) placement and participant-cost accounting.
+
+Reproduce: `C:\Python314\python.exe -B "Doc/Game Systems/AI/audit_stage213_initial_setup_entry.py" <new-run>`. No failed run. A separate later discovery query requested nonexistent `skill-graph-01/merged-skills.json`; the actual retained file is `all_append_conditional.json`. No original bytes were read in that failed path lookup and no semantic conclusion depended on it.

@@ -1,0 +1,7 @@
+# Resource restoration763
+
+Two fixed40FAA0directcallees44EAB0and47E4F0. Reviewed761Afixednames/array/scope delta only;all20safetychecks and8192bytes/4096instructions/two30sdecompiles/25percentCPU/2GiBjob/1GiBheap/600s/freshproject/pins/quarantine/processownership limits retained. No arbitrarytargets/nativeexecution/resourcepayload/semanticadoption grant. Metadata must stay unchanged while live. Review:Tools/Artifacts/Save763/native-operation-review-A.json.
+
+763Bfixed630000jumpcontinuation/44DB20/44E510source-open callees/47B700secondaryloader. 630000isafragment,notfunction-entryproof. Reviewed763A names/array/scope only;allpreviouslimits/20safetychecks retained. ReviewBunderSave763. NoGameSystemsmetadata edits whilelive.
+
+763Bpreexecutioncorrection:630000rawsectionis768bytes,soonlythatfixedfragmentusesentry+767;othersretain8192window. OriginalBdraft/review retained underTools/Artifacts/Save763/NativeB-before-window-correction. Prior8192mappedstatementwithdrawn.21safetychecksrequiredaftercorrection;allotherbounds/ownership/quarantine unchanged. NoBnativejobpreviouslylaunched.

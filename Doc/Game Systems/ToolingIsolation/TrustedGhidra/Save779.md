@@ -1,0 +1,3 @@
+# Audio wrapper/decoder receivers779
+
+Exactly7proven776/777directCALLtargets:48C070@48B429,48BAB0@48BB17,48BA50@48AD60/48AD8D,4901F0@48B0F6/46D840@48B121/46CC50@48B150,48C120@48BB8B/48BBE5/48BCB5. All67acceptedjobs302listings/141numericwindowscheckedfirst;44ED50alreadyacceptedandREUSED,oldfade144evidencereusedwithoutnativepromotion. Primaryreviewsfixednames/array/scopeonlyfrom777;8192bytes4096instructions/function/two30sC-hashonly/25percentCPU/2GiBjob/1GiBheap/600s/freshattempts.20safetychecksrequired;no metadatawriterwhileGhidralive. No nativeAPI/device/COM/registry/original/media/contentexecutionorsemantic/adoption/B7grant. ErrorbranchhelpersnotautomaticallysuccessfulB7prerequisites.

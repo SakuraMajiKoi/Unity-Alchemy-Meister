@@ -1,0 +1,15 @@
+# Constructor reseeding precedes global-bank allocation
+
+Verified static native caller order for pinned `age.exe` SHA-256 `977923a70f4170a5bb5847cef2a1f05ef1e79b45699c1204af29243be6ee84f4`. [Fresh caller evidence](constructor-bank-order-01/result.json) checks 14 instruction sites; it does not execute startup or prove every intervening helper's RNG behavior.
+
+Owner `48F110` allocates the VM, calls constructor `413E50` at `48F2AE`, and publishes its returned pointer to `5C9BC8` at `48F2BA`. The constructor's seed recipe performs CRT setters at `414170` and `414263`; the latter follows the key-building draws and eight additional paired draws. The earlier [constructor/RNG investigation](audit_pe_rng.py) and [bank allocation projection](../Opcodes/GlobalIntegerZeroAndAllocationRng.md) remain separate pinned dependencies.
+
+After other helper calls, including `48F395 -> 48D7A0`, `48F3A6` calls `409D50` on that same VM with the engine filename metadata `SYS4INI.BIN`. A nonzero return skips the fallback. A zero return instead reaches `48F3BB`, calling `409D50` on the same owner with `SYS3INI.BIN`. These filenames and the installed header scalar are independently verified in [configured-count research](../Opcodes/GlobalCountBounds/spec.md) and [primary native review](../Opcodes/configured-count-review-01/result.json). The installed catalog configures 4,014,849 cells; export uses that exclusive count while storage initialization includes one extra cell. This does not establish script validity for the extra index.
+
+Within an allocation pass, `40A1C5` draws padding once. `40A1E3` draws a preferred address for every allocation attempt; null allocation retries only the address draw. A pass with F failed attempts consumes F+2 direct CRT draws. The pass loop at `40A433` returns to the padding draw for the next bank. Those draws occur after constructor completion along this caller route and must be represented in a fresh-start stream model. They have no opcode60 phase-counter increment in the selected native region.
+
+Unknowns: RNG effects of intervening constructors/helpers, the bank-count predicate, invocation thread, later reseeding, failure/retry counts during actual startup, and the complete route-wide join to script opcode60. Static site ordering cannot supply a universal draw ordinal. A failed SYS4INI attempt also must not be presumed to consume a complete successful allocation sequence before SYS3INI fallback; the failure exit depends on where setup stops.
+
+Reproduce: `C:\Python314\python.exe -B "Doc/Game Systems/RNG/audit_constructor_bank_order.py" constructor-bank-order-NEW` and `C:\Python314\python.exe -B "Doc/Game Systems/Opcodes/audit_configured_count_review.py" configured-count-review-NEW`, using unused artifact directory names. No original/Unity process or reference write is required.
+
+Next research target: recover the transitive numerical RNG effects between `414263` and the first bank-padding draw, retaining OS/allocation-dependent branches and thread identity as explicit boundaries.

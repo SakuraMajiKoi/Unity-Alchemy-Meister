@@ -1,0 +1,3 @@
+# Public constant stack exchange
+
+Intel's [2016 volume 2A](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-vol-2a-manual.pdf), order253666-060US, section3-408, consulted2026-10-14, defines FXCH as exchanging the top stack register with the selected stack register. The narrow model permits exchange only between its already known +0/+1 constants with valid prepared slots. It executes no hardware instruction or exceptional-state test. Integer flags stay unchanged; x87 condition/status environment is not modeled or claimed preserved. This extends the exact-constant model without enabling arithmetic or arbitrary conversion.

@@ -1,0 +1,23 @@
+# Registered 0x089 caller before its unknown consumer
+
+The primary-backed `0x089` caller supplies a consumer on `VM+0x14938`; this differs from the previously verified cursor and window owner offsets. Its local instructions do not establish a positive writer for the constraint word `VM+0x462C`. The opaque consumer could have indirect effects, so neither absence of a local store nor address proximity closes C-018.
+
+The caller sets the current frame's progress word to **9**, then evaluates integer operand **3**, integer operand **2**, raw string operand **4**, and integer operand **1**, in that order. Before calling `44F490`, the four stack arguments are **operand 1, borrowed raw operand 4, operand 2, operand 3**; the receiver is `VM+0x14938`. A string pointer here is an opaque supplied return, with no dereference, content inspection or lifetime inference.
+
+The retained catalog gives arity 4 and zero effective calls for `0x089`, and arity 6 and zero calls for `0x08A`. Those are retained inventory observations, not current effective-VFS absence, semantic proof or grounds for calling either opcode irrelevant. Primary constructor registration was independently checked in `cursor-neighbor08908a-registration-codex-a77b6f8ad3e3483384578073c355deb4/result.json`. The consulted Readable BIN conversion indexes provide no authentic retained sites for these rows; current VFS and authored-site proof remain open. The bounded OpenMaid C# catalog search provided no accepted native semantics. No external code was copied into runtime.
+
+The reviewed `CodexCursorNeighbors08908A` profile passed 21 synthetic workflow checks. Fresh attempt `ac5c7dc6848b420cab758d274afe5eb4` finished successfully with no active owned processes, unchanged original/tool/research metadata and no original execution. `cursor-neighbors08908a-exact-export-codex-8f901b21f2664fa4bd9e2a36cdcf1d08/result.json` checks all **83 primary instruction sites**: 27 in the `0x089` window and 56 in `0x08A`, with no unresolved numeric edges. Source identity and bounded graph closure do not prove callee semantics or production fidelity.
+
+`project_opcode089_guarded_preconsumer_r2.py` passed **216 prepared fixtures** in `opcode089-guarded-preconsumer-r2-codex-d4fe440450d140d7800dd931a7c9f999/result.json`. Axes: two VM bases, three frames, three byte patterns, three supplied volatile-register profiles and four opaque operand tuples. The model checks the reader sequence and progress before every callback, the argument permutation, saved ESI and the full prepared 104-byte caller-stack image. Sparse guards cover the frame index/progress, constraint word, window owner and consumer owner. Only the progress word changes within those guarded VM regions before the unknown consumer.
+
+Reader return values, ordinary `RET4` bridges and ECX/EDX clobbers are supplied contracts. Bridges omit physical native CALL return-slot writes. The guarded state is sparse and does not prove a complete VM memory footprint. Execution stops **before** `44F490`; its argument cleanup, return, receiver ownership, indirect writes and purpose remain unknown. Actual reader semantics, bank/stream producers, raw pointer lifetime, full caller ABI, canonical startup and Unity publication also remain open. `0x08A` currently has verified registration and numeric source identity plus the same consumer lead; its constructor/cleanup and complete caller semantics remain unverified.
+
+Independent source-only review by `/root/string_prefix_dispatch_review` checked the equation, 216-case product and R2 stack correction. It did not execute fixtures or inspect native results/bytes/arrays. Root owns fixture execution and primary-byte verification; the model and review share the pinned CPU, so this is not an independent decoder. R1's narrower stack checks and the single-case diagnostic are retained; R2 adds the explicit whole prepared stack equation without overwriting them.
+
+Reproduce the prepared check with:
+
+```powershell
+& C:\Python314\python.exe -I -S -B 'Doc/Game Systems/Opcodes/project_opcode089_guarded_preconsumer_r2.py'
+```
+
+Next permitted native dependency is the primary-backed direct consumer `44F490`, through a separately reviewed fixed-window profile. No automatic target following or new seeds are authorized. The earlier restricted operations, reporter, matrix target provenance, acquisition, exceptional arithmetic and exhausted investigations remain excluded. No native game, host cursor, API, FPU, error or protected-payload operation was executed. Runtime, shared acceptance counts, Claude files and originals remain unchanged; no build or current user test is supplied.

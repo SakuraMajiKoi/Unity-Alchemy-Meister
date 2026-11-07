@@ -1,0 +1,11 @@
+# Cursor buffer global: image-load provenance and store candidate
+
+The missing DWORD5CD5E0 is inside section2's virtual extent but outside its file-backed extent. The fixed scalar/header query records section virtual base5B5000, virtual size106496 and raw size76800. There is no stored file word to read at this address. Microsoft documents zero padding when a PE image section's virtual extent exceeds its raw data. Applying that documented rule to the pinned section metadata implies four initial image bytes of zero at5CD5E0. This is an image-loading inference, not an observed process value or a canonical post-startup invariant. [Microsoft PE format](https://learn.microsoft.com/en-us/windows/win32/debug/pe-format).
+
+A selected raw MOV-store scan passes12 synthetic fixtures and finds one candidate568B2F targeting5CD5E0 from register index0. No instruction boundary, register value, width/prefix interpretation, caller/reachability or initialization/retirement contract is established. Dynamic/indirect, non-MOV, other-width and prefixed writes remain outside the scan; the result proves neither uniqueness nor absence of later writers.
+
+The earlier failed ordinary buffer prefix remains preserved. A future prepared initial-image-only prefix may use the documented zero-fill state while explicitly excluding later writes. That would establish only conditional local call selection, never canonical initialization, allocation/return/lifetime or native execution. The global producer and caller state still require independent native evidence.
+
+[Fixed scalar/image metadata](cursor-buffer-global-word-metadata-codex-44005b2ee730463aa7b1c180938cc243/result.json), [12-fixture raw candidate audit](cursor-buffer-global-store-candidates-codex-1bf27979867c45d98b735ee3c460d1bd/result.json), [callee and retained missing-global boundary](CursorBufferCalleeAndGlobalBoundary-Codex-2026-10-13.md).
+
+Public source accessed2026-10-13; only the documented section-padding rule is paraphrased. Microsoft documentation copyright/terms remain applicable; no source text is redistributed as implementation. Own audit uses standard-library numeric header/raw-candidate parsing only. No original/native/API/allocator/Unity, actual text/assets, protected content, failure/exception or restricted-operation execution. No file word/default/poststartup state is fabricated.

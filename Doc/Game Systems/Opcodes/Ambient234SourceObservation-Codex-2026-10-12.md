@@ -1,0 +1,11 @@
+#234 current managed source observation
+
+[Native R4 phase contract](TransitionAmbientR4-Codex-2026-10-12.md) and its432 prepared cases are reused within their recorded source/profile. Existing authentic site/effective VFS/Readable identities and OpenMaid comparison remain in [the original request batch](scenario-requests-codex-f1c17d4d42b54a61a266b08226d36092/Findings.md); no script payload is newly inspected or decoded here.
+
+[Stable read-only source observation](ambient234-source-review-codex-9dcd9460c0f14716a53a70d749fc08bc/result.json) captures selected clean-room statements from `Ported Game/Assets/Scripts/Sys4NativeRecordAmbient.cs`, observed SHA256 `eeeb28de064f2ce3b51b47c66a621b14fe921a40cef72b046e310ea288cd7efb`. The own selected snapshot is immutable; the live Claude-owned source may later change. Its hash is an observation, not a native fact or a current build identity.
+
+Source review agrees with the retained integer/field contract: rotation setter resets start214, stores period228 and axes244/248/24C through the shared channel setter; positive signed period gates the rotation block; zero start initializes from captured clock; subtraction/modulo use uint; product phase*360 wraps before unsigned division. This is source-level agreement, not a fresh managed or integration test. The source's `Matrix24` / `Radians24` call expresses a chosen managed arithmetic profile. It does not prove the original incoming floating-point environment, complete native matrix routine or rendered geometry.
+
+Unresolved dependencies stay unchanged: full axis/trig/matrix behavior, actual clock producer and ordinary record activation/lookup/lifetime, renderer/copy/writeback and canonical Unity/save/replay ownership. Neither source agreement nor historical shared/Unity artifacts establishes a current canonical pass. Claude owns implementation and runtime validation; no source, test, progress or artifact was modified.
+
+Reproduce only the read-only metadata capture with known stdlib Python `-I -S -B` and own `capture_ambient234_source_review.py`. It checks stable source bytes across the read, records the selected line spans and both observation/native-proof hashes, and creates a fresh UUID artifact. It does not import, evaluate, compile or run the C# source. No new original/API/Ghidra/Unity/Claude process or V/runtime/production acceptance.

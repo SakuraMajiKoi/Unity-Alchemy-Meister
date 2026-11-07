@@ -1,0 +1,25 @@
+# C-016 temporary file wrapper and ownership
+
+The corrected five file-wrapper starts come directly from the pinned primary E8 audit. Independent source/control review also required correcting count/provenance metadata in a fresh R2 profile. The previous wrong five-window scope, failed verifier and unlaunched metadata parent remain preserved; none of those unrelated rows are used here.
+
+Fresh owned collection **30bde072220440ca9d3385b1a5195365** passed. [Exact verifier](cursor-file-wrappers-exact-export-codex-3f75db663991493581de74308c54936b/result.json) checks five fixed bounds/source/profile/input/process/metadata identities and **60 primary sites**. The destructor's bounded graph retains one unresolved tail to0x0044D8D0; that target is independently collected in the same profile and joined explicitly in the model. The original unresolved marker is retained, not rewritten.
+
+| Helper | Verified normal dataflow |
+|---|---|
+| 0x0044D8C0 constructor | Stores a dispatch word at object+0, sets file handle object+4 to0xFFFFFFFF, returns object pointer |
+| 0x0044D8D0 close | If handle is not0xFFFFFFFF, calls CloseHandle and sets the sentinel afterward, without testing its BOOL return |
+| 0x0044D930 open | First calls the close helper; calls CreateFileA(filename,0x40000000,0,null,2,0x80,null); stores returned handle, returns1 iff it differs from0xFFFFFFFF |
+| 0x0044DA80 write | Invalid handle returns0xFFFFFFFF without WriteFile. Otherwise calls WriteFile(handle,buffer,requestedCount,&countArgument,null); false returns0xFFFFFFFF, nonzero returns the overwritten count argument (actual bytes-written word) |
+| 0x0044DAE0 destructor tail | Restores dispatch word and jumps to the separately collected close helper |
+
+The open parameters identify write access, no sharing, CREATE_ALWAYS and FILE_ATTRIBUTE_NORMAL. The wrapper's successful write result is the supplied bytes-written word, not automatically the requested count. In the outer loader, both open/write return values are ignored; close occurs before LoadCursorFromFileA and the later destructor sees the invalid handle, avoiding a second normal close call. Close ignores a false BOOL result and still writes the sentinel; real OS effects/nonreturn are not proved by this static normal path.
+
+[Prepared tests](cursor-file-wrappers-codex-019313d192c44db68618287940c666f6/result.json): **108 executions per helper, 540 total**, check constructor stores, optional old-handle close before create, raw returned-handle sentinel logic, invalid/false/success write paths, supplied partial bytes-written values, preserved adjacent word and the destructor's joined tail. Many fixtures vary parameters unused by a particular routine; counts are executions, not distinct native workloads. All host APIs are opaque returning adapters. Filename/buffer pointers are tokens and their contents are never read or written. No file creation/truncation/write/close, actual temp paths, OS error injection, original game or Unity execution occurred. Nested open→close uses the separately verified close effects; complete nested ABI/unwind equivalence remains unproved.
+
+Public provenance, reviewed2026-10-13: [CreateFileA](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilea) supplies argument ordering, disposition2 and attribute0x80/no-sharing meanings; [WriteFile](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-writefile) supplies output-count/BOOL behavior; [CloseHandle](https://learn.microsoft.com/en-us/windows/win32/api/handleapi/nf-handleapi-closehandle) supplies handle release context. Their general contracts are not actual native host observations. Original filenames and payloads were not decoded or viewed.
+
+The resource read buffer is supplied by0x0055768D and passed through the write call. No release of that buffer appears in these five wrapper bodies; its provider/other owners still require evidence. This is **file-handle** ownership, not cursor-handle ownership: these wrappers do not call DestroyCursor. [Cache front removal and append](CursorCachePopAppendContracts-Codex-2026-10-13.md) now prove the removed front record and sufficient-storage append path, but cache compaction/growth, initialization/destruction and complete cursor lifetime remain separate dependencies.
+
+Use [corrected loader contract](Cursor086LoaderContractsR2-Codex-2026-10-13.md), [resource slot lock span](CursorResourceLockSpan-Codex-2026-10-13.md) and pinned CUR/FIELD identity within their own scopes. Ordinary public API and existing Readable/OpenMaid observations cannot replace acquisition's missing route, buffer lifetime, actual CUR presentation/DPI behavior or Claude's canonical Unity integration. Restricted operations and divide-by-zero investigation remain parked. No production/native acceptance counts or other agent files changed.
+
+Reproduce: `C:\Python314\python.exe -I -S -B "Doc/Game Systems/Opcodes/project_cursor_file_wrappers.py"`; exact verification targets the completed immutable attempt and every new fixture run allocates fresh evidence.

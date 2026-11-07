@@ -1,0 +1,21 @@
+# Normal concat, move and shared-writer composition
+
+The normal0x193 helper body now joins actual425DB6..425E1D instructions to actual append/prepend/move and generic byte-copy graphs on shared prepared memory.54 unique sufficient-capacity states pass:40 left-appends,14 right-prepends,4 same-object input cases,70 nested generic-copy calls and42 outputs containing embedded NULs.18 input pairs require growth and remain explicitly uncovered, not passes.
+
+Independent byte snapshots compute left+right before either helper runs. The oracle checks the selected branch/call order, full32-byte output and selected temporary records, resulting size/capacity, moved-from size/capacity0 and heap pointer0, complete selected heap payload/tail, untouched distinct other source and both heap-input prefix guards. Heap transfer changes ownership representation in the objects; actual allocation/free lifetime is not inferred. The hidden output is distinct from the input temporaries.
+
+The concat projection stops at425E1E before the compiler epilogue. Entry/prologue, SEH state, operand resolvers, source temporary destruction and the full opcode caller remain outside this proof. An independent read-only review confirmed the bounded R3 source/oracle but identified its manually seeded ESP as not matching the visible prologue endpoint. Fresh R4 uses ESP7FFDC/EBP7FFFC; its54 cases still pass. The complete prologue/ABI is still not simulated. The first join [failed in the generic fixture constructor](concat-normal-copy-move-join-codex-87b01f90d15f44e79415ce592afacc69/failure.txt) because it expected a second list item for the one-argument move helper; fresh R2 supplies an unused fixture item, without adding a native call argument. All earlier artifacts are retained.
+
+The ordinary shared-writer body42C62E..42C928 now joins actual40A940 distinct-object assignment and generic copy.384 distinct prepared states pass,96 each for destination tags5/8/11/14, varying frame0/1, index0/1/3, operand position1/2, inline/heap destination and source byte lengths0/3/15/16/31 within sufficient capacity.288 copy calls and288 embedded-NUL outputs occur.96 growth states are explicitly uncovered. Full destination/source objects and physical buffers, prefix guards, size/capacity/NUL, operand-address scratch5C90E8 and an unchanged current progress sentinel are checked. This verifies ordinary write routing plus byte assignment, **not** the caller's separate progress5/7 stores or unsupported-tag outcomes.
+
+Both joins use the supplied CRT feature word0 and clear direction flag. Separate call frames, register return bridges and native RET argument-cleanup contracts are provided; full ABI, CPU initialization and actual runtime ownership remain unknown. Unverified allocator/free/erase/error callbacks are refused. This does not retry or replace the usage-limited independent erase/growth correction review.
+
+[54-case concat R4](concat-normal-copy-move-join-r4-codex-f6bee28b56e04470ab8733240480d4bb/result.json), [384-case shared writer](shared-writer-assign-copy-join-codex-b1f73171546b47aebccfa3b79442eaac/result.json), [append/insert R3](string-append-insert-copy-join-r3-codex-a6012373b6a24b038008b4f4c9356d9c/result.json). Append/insert's independent review found that the distinct heap-source prefix guard was initialized but not checked in R2; R3 checks it in302 cases and retains all1,306 passing states. The writer join is root-verified and has not yet received independent source/oracle review. Counts describe different prepared workloads and must not be added as native coverage.
+
+```powershell
+& C:\Python314\python.exe -I -S -B 'Doc/Game Systems/Opcodes/project_concat_normal_copy_move_join_r4.py'
+& C:\Python314\python.exe -I -S -B 'Doc/Game Systems/Opcodes/project_shared_writer_assignment_copy_join.py'
+& C:\Python314\python.exe -I -S -B 'Doc/Game Systems/Opcodes/project_string_append_insert_copy_join_r3.py'
+```
+
+Fresh immutable artifacts, pinned helper/export/table/source dependencies, synthetic bytes only. No native/API/Unity, asset or game text, protected content, fault or restricted-operation execution. Allocation/growth/free, unsupported/failure outcomes, complete operand-reader/caller/epilogue/temp lifetime and actual player integration remain explicit. These normal joins strengthen implementation inputs while C-019 stays partial.

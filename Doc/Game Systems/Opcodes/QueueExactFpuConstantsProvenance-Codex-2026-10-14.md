@@ -1,0 +1,5 @@
+# Exact FPU constants, limited model provenance
+
+Intel's [Software Developer's Manual volume 2A](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-vol-2a-manual.pdf), order 253666-060US, September 2016, consulted 2026-10-14, specifies positive-zero and positive-one loads (section 3-355) and floating stores with optional stack pop (section 3-387). These exact constants retain their value when stored in single or double precision. The model represents only these constants and stores their IEEE bit patterns; it performs no hardware FPU operations, arithmetic, conversion of arbitrary values, exceptional-state or control-word tests. Lower stack tokens and spare capacity are explicit prepared preconditions, not recovered canonical FPU defaults.
+
+Retrieval of the December 2024 combined-volume PDF failed because its content exceeded the web reader's size limit. The smaller official 2016 volume was accessible. This is a public-document retrieval limitation, not a platform cybersecurity rejection; no restricted operation was retried.

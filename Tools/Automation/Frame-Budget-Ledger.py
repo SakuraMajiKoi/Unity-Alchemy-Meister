@@ -28,13 +28,15 @@ def render():
         d['policy'], '', f"Target {d['targetMs']} ms; hard gate below {d['hardGateMs']} ms.", '',
         '| ID | Status | Where | Worst ms | Samples |', '|---|---|---|---|---|']
     for e in d['entries']:
-        ms = [o['ms'] for o in e['observations']]
-        out.append(f"| {e['id']} | {e['status']} | {e['title']} | {(f'{max(ms):.2f}' if ms else '-')} | {len(ms)} |")
+        ms = [o['ms'] for o in e['observations'] if o['ms'] is not None]
+        unknown = len(e['observations'])-len(ms)
+        count = str(len(ms)) if not unknown else f'{len(ms)} measured; {unknown} unmeasured'
+        out.append(f"| {e['id']} | {e['status']} | {e['title']} | {(f'{max(ms):.2f}' if ms else 'unmeasured' if unknown else '-')} | {count} |")
     for e in d['entries']:
         out += ['', f"## {e['id']}: {e['title']} ({e['status']})", '', f"**Where:** {e['where']}", '', f"**Likely cause:** {e['likelyCause']}", '',
                 f"**Likely solution:** {e['likelySolution']}", '']
         if e['failureIds']: out += ['Registered failures: ' + ', '.join(f'`{f}`' for f in e['failureIds']), '']
-        out += ['| Run | ms | Note |', '|---|---|---|'] + [f"| {o['run']} | {o['ms']:.3f} | {o.get('note', '')} |" for o in e['observations']]
+        out += ['| Run | ms | Note |', '|---|---|---|'] + [f"| {o['run']} | {format(o['ms'],'.3f') if o['ms'] is not None else 'unmeasured'} | {o.get('note', '')} |" for o in e['observations']]
     (r / 'Doc/FrameBudgetLedger.md').write_text('\n'.join(out) + '\n', encoding='utf-8'); print('rendered Doc/FrameBudgetLedger.md')
 
 def check(dirs):

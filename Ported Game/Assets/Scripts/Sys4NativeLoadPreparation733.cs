@@ -59,6 +59,9 @@ internal sealed class Sys4NativeLoadPreparation733
     private readonly int maximumNativeWords791;
     internal IReadOnlyVfs GuardedVfs788=>guardedVfs788;
     internal byte[] CopyIndex788()=>(byte[])index788.Clone();
+    // Independent codec verification against this preparation's original
+    // immutable source bytes; never re-resolve changed VFS input.
+    internal byte[] CopyPinnedSource944(uint id)=>pinnedSources787.TryGetValue(id,out var bytes)?bytes.ToArray():throw new InvalidOperationException("Native frame source is outside this pinned preparation.");
     internal Sys4Script ReadPinnedSource788(string name)
     {
         var identity=Sources.Single(s=>string.Equals(s.LogicalId,name,StringComparison.OrdinalIgnoreCase));

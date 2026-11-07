@@ -12,7 +12,7 @@ internal static class RestoreSession788Tests
         public void ApplyPhysicalVolume(int v){Calls++;}public void Start(int id,int mode){Calls++;}
         public bool IsPlaying(){Calls++;return false;}public void Stop(){Calls++;}
     }
-    internal static void Run(string root,string output,bool calls791=false,bool preloads797=false,bool invalidGuard798=false,bool town811=false,bool ordinaryFrame824=false,bool ordinaryAction829=false,bool gameJoin831=false,bool owned832=false,bool map837=false,bool field855=false,bool workshop871=false,bool resources877=false,bool story879=false,bool storyFrame892=false,bool storyAction893=false,bool storyCanonical896=false,bool storyOwned897=false,string? fixture907=null,bool firstFamily907=false,bool actionFamily910=false,bool stateAudit918=false,bool workshopEffect919=false,bool rosterAudit921=false,bool assignmentAudit924=false,bool fontCosts934=false,bool saveBoundary943=false)
+    internal static void Run(string root,string output,bool calls791=false,bool preloads797=false,bool invalidGuard798=false,bool town811=false,bool ordinaryFrame824=false,bool ordinaryAction829=false,bool gameJoin831=false,bool owned832=false,bool map837=false,bool field855=false,bool workshop871=false,bool resources877=false,bool story879=false,bool storyFrame892=false,bool storyAction893=false,bool storyCanonical896=false,bool storyOwned897=false,string? fixture907=null,bool firstFamily907=false,bool actionFamily910=false,bool stateAudit918=false,bool workshopEffect919=false,bool rosterAudit921=false,bool assignmentAudit924=false,bool fontCosts934=false,bool saveBoundary943=false,bool captureFrames944=false)
     {
         const int Budget=64*1024*1024;int checks=0;
         void Check(bool b,string why){checks++;if(!b)throw new InvalidDataException("Restore788: "+why);}
@@ -110,7 +110,7 @@ internal static class RestoreSession788Tests
                     Check(day.GetProperty("dayKnown").GetBoolean()&&day.GetProperty("modeKnown").GetBoolean()&&day.GetProperty("failedMode").GetInt32()==prep.SavedMode834,"recorded successor day witness knownness/mode");
                     afterDay915=day.GetProperty("failedDay").GetInt32();
                 }
-                if(saveBoundary943)CurrentSaveBoundary943Tests.Run(prep,packet,music,createSound,ownedFiles,ownedCatalog,output);
+                if(saveBoundary943)CurrentSaveBoundary943Tests.Run(prep,packet,music,createSound,ownedFiles,ownedCatalog,output,captureFrames944);
                 else if(fontCosts934)RestoreFontCosts934Tests.Run(prep,packet,music,createSound,ownedFiles,ownedCatalog,output);
                 else if(workshopEffect919)PersistentWorkshop919Tests.Inspect(prep,packet,music,createSound,ownedFiles,ownedCatalog,dat,sharedIntegers919!,sharedStrings919!,output);
                 else if(stateAudit918)PersistentState918Tests.Inspect(prep,packet,music,createSound,ownedFiles,ownedCatalog,dat,output,rosterAudit921,assignmentAudit924);

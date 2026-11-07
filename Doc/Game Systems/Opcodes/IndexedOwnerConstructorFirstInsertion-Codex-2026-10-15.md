@@ -1,0 +1,19 @@
+# Indexed-owner initialization through first insertion
+
+The actual selected constructor, insertion helper and ordinary 0x138/0x139 handler models now compose over the same prepared bytes. **192 sequences pass**: constructor, two insertions, then two nonempty removals. This closes the previously excluded first-insertion dependency within the supplied normal-provider and operand-bridge scope. It does not close the full 0x137 caller, real allocation or lifetime.
+
+The [constructor](IndexedOwner137Constructor-Codex-2026-10-15.md) establishes bound words256, supplied buffer pointer and topFFFFFFFF. The first insertion's admission computes uint32(top+2)=1; signed256>1 selects the sufficient-storage path. It stores top0 before writing slot0 and returns0. The second insertion stores slot1 and returns1. Returning zero here is the successful first top value, not evidence of allocation or insertion failure. The subsequent removals run only with tops1 and0, publish success/value through the existing supplied output bridge, preserve buffer residue and restoreFFFFFFFF. No removal is attempted at that sentinel.
+
+This is a fresh initialized-sentinel composition. The earlier [ordinary nonempty join](IndexedOwnerOrdinaryLifoJoin-Codex-2026-10-15.md) remains unchanged and retains its own positive/nonwrapping admission domain. Neither proof examines growth or empty-removal outcomes. All opaque body calls stop; only the already established sufficient-storage route runs.
+
+`project_indexed_owner_constructor_first_insert.py`, SHA-256 `55a405239765e5cb2d51e4719de36a17492c9d71a61b5d03a819f0c564aa3124`, uses the previously strict-verified numeric exports: constructor20 sites, body45, insertion35 and removal55. It does not launch Ghidra or the game. Pinned exports/dependencies are checked privately and no native rows are emitted. Result `indexed-owner-constructor-first-insert-codex-df58216a74bc4a59badcf06986b5c267/result.json` records192 actual-row constructor stages,768 handler stages and384 nested actual-row body calls.
+
+The product covers two VM addresses, two entry stacks, two frame indices, two owner-slot indices, three opaque value pairs, two fill patterns and two volatile-register profiles. Every stage compares all seeded nonstack owner36/buffer1040/frame176/selected VM bytes, permits only the stated header/top/buffer/progress changes, and rejects any new address key. It checks entry32 and lower16 stack values, ESP/nonvolatiles and plain pre-RET boundaries. Nested body entry checks formal/return marker/nonvolatiles and RET4, then explicitly transfers the return with its actual register and memory effects. Other prepared scratch-stack values may change.
+
+Independent source-only review passes the composition, arithmetic domain, first-return interpretation, footprints, bridge assumptions and counts. The reviewer inspected no native/result/asset data and executed nothing. This review is not an independently authored native oracle: root model and expected equations still share primary evidence and CPU/body dependencies.
+
+The provider supplies a nonnull 1024-byte buffer pointer, no memory mutation, no argument cleanup and preserved nonvolatiles. Buffer storage is seeded by the harness; the constructor does not prove zeroing or actual allocation. Reader/writer values, normal returns, cleanup and preserved nonvolatiles remain supplied. VM owner-slot publication is prepared independently; the full0x137 handler is not executed. Actual allocation/destruction, legal host owners, encoded banks, growth, ownership/lifetime/retirement, full ABI, authentic caller and canonical Unity presentation remain unknown. No empty-removal outcome, fault/exception, restricted operation, API/host/game execution, runtime/Claude edit, build or current user test is included; no complete-opcode acceptance is claimed.
+
+```powershell
+& C:\Python314\python.exe -I -S -B 'Doc/Game Systems/Opcodes/project_indexed_owner_constructor_first_insert.py'
+```

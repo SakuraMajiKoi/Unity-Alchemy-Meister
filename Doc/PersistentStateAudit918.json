@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "document_version": 19,
-  "client_date": "2026-11-06",
-  "checklist_version": 184,
+  "document_version": 21,
+  "client_date": "2026-11-07",
+  "checklist_version": 186,
   "stages": [
     "native_storage_mapping",
     "canonical_runtime_owner",
@@ -1109,6 +1109,14 @@
     {
       "source": "Tools/Artifacts/Save942/integration-result-A.json",
       "scope": "VERIFIED940: exact player original32\u2192SystemLoad05\u2192Town0\u21921, guarded VisualNovel66 acknowledgement/choice, Map02\u2192Town and Field01 minimap/retirement pass. Ordered210936glyph packets/digest match original scan; 939numeric/GPU oracles pass. Factory28.523/28.066\u219226.833/25.138s, but setup31.925\u219239.633s; no overall speedup or2s acceptance. Ordinary Title/SAVE and first-restored hard failures remain; Map36.855ms is a retained hard sample; all slow throughFB426. 942unused opt-in file store passes92filesystem checks+10separate-process opaque-payload reads, including partial-failure recovery and conservative unknown publication. W08 closes only the isolated new-file storage integration contract; no GameSession writer, native DAT/STH/overwrite, gameplay packet or resumed-gameplay restart. Checklist184/matrix19:186known89scopedDONE97outstanding14blocked5P0; session98+0new\u22121closed=97.935physical shorter-load/gameplay confirmation accepted. Full graph completeness/native/corpus/remaining A-B-C semantics/writing/restart/2s/C3 stay open."
+    },
+    {
+      "source": "Doc/CanonicalCurrentSaveCapture943.md",
+      "scope": "944componentverified:real originalTown05 current values/native frame indices before andafterday0\u21921;28selectedcapture+5133frame-index+3511existingvalue-ownerchecks. Existingcanonicalwriterrefused,nestedcapturezerobytes. NEWX53authored19Ecapturebarrier. 187known89scopedDONE98outstanding14blocked5P0;session98+1new\u22121closed=98. Fresh944AUnityverificationunderway,no resultclaim. WSLunavailable;Windowsnativepipeline. Fullgraph/native/corpus/writer/restart/2s/C3remainopen."
+    },
+    {
+      "source": "Tools/Artifacts/Save944/integration-result-A.json",
+      "scope": "944verified: current originalTown05 values and nativeframeindices captured before/afterday0\u21921;exact944AactualTitle32\u2192Workshop SystemLoad05\u2192Town0\u21921 and guarded Visual Novel Mode66, Map Mode02\u2192Town, Field Mode01minimap/retirement allpass. Nativecapturebefore replacement andafterordinaryUnityinputPASS;no statefile/writer enabled. 5133frame-index+28currentcapture+3511existingvalue-ownerchecks;942storage92+10opaqueprocessreads retained,notgameplaysaving. 187known89scopedDONE98outstanding14blocked5P0;session98+1NEWX53\u22121closedW08=98. Fullgraph completeness notestablished;allA/B/Cnew-save/gameplay-restartstagesunverified. Loading remains tensofseconds andordinaryTitle/Workshop hardframes remainfailed;allslowthroughFB446. WSLunavailable;Windowsnativepipeline/MCPconnection verified.935accepted userprofileunchanged."
     }
   ],
   "metrics": {
@@ -1456,7 +1464,7 @@
       "protectedUserOutputInspected": false
     }
   },
-  "next_actionable_step": "Prove the authored current-progress save boundary on restored Workshop/Town and inventory versioned owner capture there,then connect only a complete admitted packet to the isolated storage layer.Continue remaining semantic/import/UI/performance gates;no broad new native investigation.",
+  "next_actionable_step": "Implement authenticated19E/cutoff-child complete-owner capture staging X53,then reconstruct/verify a new complete packet beforewriter/sessionreplacement. Reuseverifiednativeframes/valueowners/filecommit. Preserveperformance/native/fullgraph/corpusandallA/B/Cwriter/restartgates. Windowsnativeonly;WSLunavailable.",
   "load_preparation935": {
     "summary": "VERIFIED934\u2013935: exact935A original32 \u2192 Workshop System Load05 \u2192 verified replacement \u2192 Town0\u21921; same binary guarded66 message/choice/alpha16 and all-owner retirement. Synchronous glyph-query memo keeps per-node packets independent;145 affected headless checks and original32 count equality pass. Factory49.329/48.927\u219228.523/28.066s; font region33.539/33.736\u219214.913/15.451s. Setup31.925s;2s remains open. Town25.732ms and guardedVN13.241ms; Title/SAVE77.026/100.290ms and first-restored97.917ms remain hard failures; all slow FB386\u2013403. User933 physical reload accepted. New935 CMD check-only passes; user timing/regression must. Checklist182/matrix17:186known88scopedDONE98outstanding14blocked5P0; session98+0new\u22120closed=98. All remaining A/B/C semantics, writers/restart/native/graph/corpus/C3 open.",
     "evidence": "Tools/Artifacts/Save935/integration-result-A.json",
@@ -1472,7 +1480,7 @@
       "protectedUserOutputInspected": false
     }
   },
-  "latest_agent_test": "Agent test:940exact five-mode original-save functional/refusal/ownership regressions PASS;210936ordered glyph packets match old-scan digest and939numeric/GPU fixtures PASS. Loading/ordinary hard-frame gates remain failed/open,all slow throughFB426.942C92isolated storage checks+10distinct-process opaque-payload checks PASS,not gameplay persistence. All A/B/C new-save and resumed-gameplay process-restart stages remain unverified.",
+  "latest_agent_test": "Agent test:exact944Aactualoriginal32\u2192SystemLoad05\u2192verifiedreplacement\u2192Town0\u21921,withnativeframecapturebeforeadoptionandafterordinaryUnityinput;guardedVisualNovel66/Map02/Field01regressionsandallretirementPASS.5133nativeframe-index+28privatecurrentcapture+3511existingownerchecksPASS. AllA/B/Cnew-save/gameplay-restartstagesremainunverified. Loading55.563ssetup/37.683and33.123sfactory;2stargetfails. OrdinaryTitle/Workshop hardframesremainfailed;allslowthroughFB446.",
   "gdi_candidate936": {
     "status": "NOT_ADOPTED_NO_ESTABLISHED_WHOLE_PREPARATION_GAIN",
     "oldFontRegionMs": 8956.4482,
@@ -1487,5 +1495,15 @@
     "summary": "VERIFIED940: exact player original32\u2192SystemLoad05\u2192Town0\u21921, guarded VisualNovel66 acknowledgement/choice, Map02\u2192Town and Field01 minimap/retirement pass. Ordered210936glyph packets/digest match original scan; 939numeric/GPU oracles pass. Factory28.523/28.066\u219226.833/25.138s, but setup31.925\u219239.633s; no overall speedup or2s acceptance. Ordinary Title/SAVE and first-restored hard failures remain; Map36.855ms is a retained hard sample; all slow throughFB426. 942unused opt-in file store passes92filesystem checks+10separate-process opaque-payload reads, including partial-failure recovery and conservative unknown publication. W08 closes only the isolated new-file storage integration contract; no GameSession writer, native DAT/STH/overwrite, gameplay packet or resumed-gameplay restart. Checklist184/matrix19:186known89scopedDONE97outstanding14blocked5P0; session98+0new\u22121closed=97.935physical shorter-load/gameplay confirmation accepted. Full graph completeness/native/corpus/remaining A-B-C semantics/writing/restart/2s/C3 stay open.",
     "evidence": "Tools/Artifacts/Save942/integration-result-A.json",
     "scope": "No A/B/C writer/restart stage promotion;opaque storage fixture is not a gameplay save."
+  },
+  "current_capture943_944": {
+    "scope": "944componentverified:real originalTown05 current values/native frame indices before andafterday0\u21921;28selectedcapture+5133frame-index+3511existingvalue-ownerchecks. Existingcanonicalwriterrefused,nestedcapturezerobytes. NEWX53authored19Ecapturebarrier. 187known89scopedDONE98outstanding14blocked5P0;session98+1new\u22121closed=98. Fresh944AUnityverificationunderway,no resultclaim. WSLunavailable;Windowsnativepipeline. Fullgraph/native/corpus/writer/restart/2s/C3remainopen.",
+    "evidence": "Doc/CanonicalCurrentSaveCapture943.md",
+    "native_or_gameplay_save_acceptance": false,
+    "new_dependency": "X53",
+    "actual_unity": {
+      "evidence": "Tools/Artifacts/Save944/integration-result-A.json",
+      "scope": "944verified: current originalTown05 values and nativeframeindices captured before/afterday0\u21921;exact944AactualTitle32\u2192Workshop SystemLoad05\u2192Town0\u21921 and guarded Visual Novel Mode66, Map Mode02\u2192Town, Field Mode01minimap/retirement allpass. Nativecapturebefore replacement andafterordinaryUnityinputPASS;no statefile/writer enabled. 5133frame-index+28currentcapture+3511existingvalue-ownerchecks;942storage92+10opaqueprocessreads retained,notgameplaysaving. 187known89scopedDONE98outstanding14blocked5P0;session98+1NEWX53\u22121closedW08=98. Fullgraph completeness notestablished;allA/B/Cnew-save/gameplay-restartstagesunverified. Loading remains tensofseconds andordinaryTitle/Workshop hardframes remainfailed;allslowthroughFB446. WSLunavailable;Windowsnativepipeline/MCPconnection verified.935accepted userprofileunchanged."
+    }
   }
 }

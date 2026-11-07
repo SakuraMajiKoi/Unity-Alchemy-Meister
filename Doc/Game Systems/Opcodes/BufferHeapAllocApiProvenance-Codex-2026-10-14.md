@@ -1,0 +1,5 @@
+# Public HeapAlloc request contract
+
+Microsoft's [HeapAlloc documentation](https://learn.microsoft.com/en-us/windows/win32/api/heapapi/nf-heapapi-heapalloc), consulted 2026-10-14 (page updated 2024-02-02), defines the three arguments as a heap handle, flags, and requested byte count. Success returns a pointer to at least the requested amount. HEAP_ZERO_MEMORY is flag `8`; the observed caller flags `0` do not request this option. A compatibility model must not invent zero-filled buffer contents. This public API contract does not identify the native heap producer, prove an actual allocation, or establish its contents or lifetime. No API was executed and no failure behavior was investigated.
+
+The fixed permitted native IAT `57417C` is identified as HeapAlloc by the independently pinned PE import reader and selected positive-branch audit in `positive-buffer-queue-call-boundary-r2-codex-21515324d5cd4465bbd48eb8c2f3a3a9/result.json`. The separate caller model checks the request and supplies a successful return; it does not allocate native memory. Heap ownership and its canonical initialization remain unknown.

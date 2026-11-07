@@ -1,0 +1,11 @@
+# Resource constructors and error receiver765
+
+Exactly4334F0/46AF00from47B700and431C00from476650. Fullacceptedentry/interiorlookup retained underSave765;reuse630000largerexport. Reviewed763Afixednames/array/scope only. All8192byte/4096instruction/two30sdecompile/25percentCPU/2GiBjob/1GiBheap/600s/freshproject/pins/processownership/quarantine limits retained.20safetychecks required beforelive. No arbitrarytargets/nativeexecution/assetpayload/semanticacceptance. No GameSystemsmetadata edits whilelive.
+
+765Bfixes4034C0baseconstructor andslot0/slot1Ctargets433640/46CC20/4321D0/46B470fromtwofixedvtables afterfullacceptedentry/interioradmission. Reviewed765Anames/array/scope only;alllimits/20safetychecks retained. ReviewBunderSave765. No GameSystemsmetadata edits whilelive.
+
+765Cfixes433560/46CB70destructorbodies from765Bdirectcalls and433670/46B020slot0Ccreation targetsfromfixedvtables/765Buploadcalls. All53acceptedentry/interiorlistingschecked first. Reviewed765Anames/array/scope only;alllimits/20safetychecks retained. ReviewCunderSave765. NoGameSystemsmetadata edits whilelive.
+
+765Dfixes46B1B0/490DFE/4034D0/40A4C0/433490/46A3D0directcalleesfrom765Ccreation/destruction. All54acceptedentry/interiorlistingschecked;557251reused. Reviewed765Anames/array/scope only;alllimits/20safetychecks retained. ReviewDunderSave765. NoGameSystemsmetadata edits whilelive.
+
+765Efixes431800/4304C0/430500/431690Data lifecycle bodies and490DD7nested surface adjuster. Accepted nativecallers plus boundedDarkshadehand-written lifecyclehypotheses;all55acceptedentry/interiorlistingschecked. Reviewed765Anames/array/scope only;alllimits/20safetychecks retained. ReviewEunderSave765. NoGameSystemsmetadata edits whilelive.

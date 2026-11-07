@@ -1,0 +1,13 @@
+# Range matrix dependency: indirect target remains unresolved
+
+The reviewed fixed512-byte492E60 window contains one primary-verified indirect jump rather than the matrix implementation. Its unresolved marker is the selected dispatch entry. No wider decoder budget would by itself reveal the target. The separate nine-site configured-cursor helper remains closed and independently useful.
+
+A narrow fixed public-import lookup failed: the selected dispatch is not identified by the static public import map. Preserve the private lookup failure as a falsified public-IAT hypothesis, not a confirmed API binding, arithmetic fault or platform rejection. No target cell initialization, DLL/loaded code/shader/protection/executable provenance, arbitrary target or diagnostic route was followed. Further target-provenance investigation remains held at the existing parked-domain boundary; do not reroute or retry restricted provenance operations. This individual unknown does not block other normal research.
+
+C-005 retains its actual caller arguments, field writes and authored operand bindings; the matrix target, ABI/implementation, normalization/zero-axis/precision/math and ownership/epoch contracts remain unknown. No actual matrix math, native/API/FPU operation or unusual arithmetic case was executed. Do not call it D3DX or adopt OpenMaid's axis-angle thresholds/Math.PI/precision from a name-shaped hypothesis.
+
+Local OpenMaid Transform2DMath.cs was consulted as secondary source navigation, SHAca026a70bb34eb8fc3da3a679544ad535e50ed4bc821947c2adcb4692d2259e5. Its axis-angle normalization/host math is not Kamidori proof; external revision unassessed and no source copied into shipping code. Existing Readable/effective authenticated22E numeric bindings remain scoped to their prior pins; no new script/corpus claim.
+
+Evidence: f37eabeb76ef4fdd952e3cb15a5046de PASS, strict10-site identity in `range-matrix-configured-cursor-exact-export-codex-b8760a8342c64be0b8c9ae26bb23e49b/result.json`; private failed audit `range-matrix-fixed-import-codex-4cf38e89723c4eb29220a3e3073f9ef7/failure.txt` retained without repeating target details. Source/control gate `codex-range-matrix-configured-cursor-independent-647d17e9502f426190c47fef8f2b2e77`,21mocks,unchanged originals/pins/metadata and0ownedprocesses. Numeric instructions only, no functions/analyzers/decompiler/seeds/call/data/string/vtable following; platform restrictions binding. No new opcode/runtime acceptance.
+
+[Caller/author binding](RotationAuthoredOperands-Codex-2026-10-13.md) · [Completion map](../RequestCompletionPathsR9-Codex-2026-10-14.md).

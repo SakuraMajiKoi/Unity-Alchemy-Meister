@@ -1,0 +1,9 @@
+# Fixed history/timer helper operation679
+
+The explicit2026-10-22 request to implement remaining Visual Novel Mode buttons requires four native history helpers. The existing trusted Ghidra exception and OperatingMode new-operation review procedure apply. This separate operation preserves the original entry-check launcher, profile, script, owned_job and baseline guard unchanged.
+
+`launcher_history679.py --owner codex-vn679 --operation native-history679 --timeout 600 --execute` imports only pinned age.exe into a fresh owned attempt with no analysis. Fixed targets451F00/456490/450280/450340/44CA20/44CA30; no address/script pass-through. Each function has an8192-byte window and4096-instruction bound; two30-second decompilations must match. C output is discarded; exports contain numeric instructions and hashes only. No game/data strings/assets/scene payloads or original execution. All original Job Object, CPU/memory/log/environment/path/pin/timeout gates remain in the separate launcher.
+
+Independent read-only home674_audit review found no source-confinement blocker. Reviewed Java SHAfc3f32cfea3393c519afdf5232d25ef24f74782783ae46f4ea15fd190c30a8e2; launcher de23a7f5888f272619f2bb7c1edc5d1717abf0ec9f1e91b9f546772e9a39b7fe; profile4a749e1a93ef47126c99dca985edf1d86bfc728bf754b0dcff0a97862eb0fd95; corrected tests e127a9a01035f8c367fc399f144480daacc91da14a24401bc10109d2387dafad. Installed inventories match original profile, original source pins unchanged.20 static/synthetic checks PASS in attempt7a1bb60819af4f76afa6e98fb0bac58f. Two copied test assertions failed before correction/native launch; both retained in WorkflowFailures.
+
+This is a trusted application workflow, not an OS sandbox; source review/static success is not native semantic or runtime acceptance. Every actual invocation remains a separate owned fresh attempt. No Unity/player/performance workload may overlap it. A failed attempt is retained without repair/reuse.

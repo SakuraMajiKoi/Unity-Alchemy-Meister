@@ -162,14 +162,25 @@ public sealed class Sys4Script
     // Footer table 1 (header 0x24/0x28): loader 0040E6B0 binds it to context
     // 57FF4 (length) / 57FF8 (pointer); values are the script's 0x71 block word offsets.
     public IReadOnlyList<int> BlockTable { get; }
+    // The other two native footer tables, retained from the same immutable
+    // parse for context capture. Old synthetic constructors leave them unknown.
+    internal IReadOnlyList<int> CodeTable944 { get; }
+    internal IReadOnlyList<int> ReturnTable944 { get; }
+    internal bool FooterTablesKnown944 { get; }
 
     public Sys4Script(Sys4Header header, IReadOnlyList<Sys4Instruction> instructions, int instructionDataEnd,
         IReadOnlyDictionary<uint, Sys4DataArray>? dataArrays = null,
         IReadOnlyDictionary<uint, string>? dataStrings = null,
-        IReadOnlyList<int>? blockTable = null)
+        IReadOnlyList<int>? blockTable = null,
+        IReadOnlyList<int>? codeTable944 = null,IReadOnlyList<int>? returnTable944 = null)
     {
         Header = header;
         BlockTable = blockTable == null ? Array.Empty<int>() : Array.AsReadOnly(new List<int>(blockTable).ToArray());
+        CodeTable944=codeTable944==null?Array.Empty<int>():Array.AsReadOnly(new List<int>(codeTable944).ToArray());
+        ReturnTable944=returnTable944==null?Array.Empty<int>():Array.AsReadOnly(new List<int>(returnTable944).ToArray());
+        FooterTablesKnown944=blockTable!=null&&codeTable944!=null&&returnTable944!=null;
+        if(FooterTablesKnown944&&(BlockTable.Count!=header.Tables[0].Length||CodeTable944.Count!=header.Tables[1].Length||ReturnTable944.Count!=header.Tables[2].Length))
+            throw new ArgumentException("Native footer snapshots must match the parsed header extents.");
         var frozenInstructions=new Sys4Instruction[instructions.Count];
         var instructionIndex=new Dictionary<int,Sys4Instruction>(instructions.Count);
         for(var index=0;index<instructions.Count;index++)
@@ -294,7 +305,13 @@ public static class Sys4ScriptParser
         var blockTable = new int[header.Tables[0].Length];
         for (var index = 0; index < blockTable.Length; index++)
             blockTable[index] = unchecked((int)Sys4Header.ReadU32(data, header.Tables[0].ByteOffset + index * 4));
-        return new Sys4Script(header, instructions, instructionEnd, dataArrays, dataStrings, blockTable);
+        int[] Footer944(int table)
+        {
+            var values=new int[header.Tables[table].Length];
+            for(var index=0;index<values.Length;index++)values[index]=unchecked((int)Sys4Header.ReadU32(data,header.Tables[table].ByteOffset+index*4));
+            return values;
+        }
+        return new Sys4Script(header, instructions, instructionEnd, dataArrays, dataStrings, blockTable,Footer944(1),Footer944(2));
     }
 
     private static int CheckedDataOffset(uint wordOffset, int fileLength, string kind)

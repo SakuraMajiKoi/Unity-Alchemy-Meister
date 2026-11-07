@@ -1,0 +1,23 @@
+# Resource-cursor worker joined with the actual cache-hit body
+
+The success worker now uses the actual cache scan to obtain its handle on shared prepared memory, replacing the earlier fixed nonnull loader-return adapter for this **hit-only body contract**. The loader's compiler prologue/frame and epilogue/normal return remain supplied. This does not complete its native ABI, a cache miss, resource acquisition or cursor lifetime.
+
+`project_cursor086_actual_cache_hit_body_join.py`, SHA-256 `d23e9033b2417d45ad371a3df7cb3271b9f519a78dcd5c6f7eadf014fd9d2977`, passes **1,152 cases** in `cursor086-actual-cache-hit-body-join-codex-a3607c5569bf4c51a91589521f6aad9c/result.json`. Axes: two owners, three cache layouts, two opaque resource keys, two nonnull selected handles, two configured handles, two prior active handles, two old host returns, two patterns and three register profiles. Layouts include a single first hit, a later hit after eight attempted records, and a first duplicate whose later duplicate has a null handle. No case selects null or enters a miss/error path.
+
+The actual `48D570` scan body to the `48D6EB` hit boundary shares the worker's word memory. Its supplied frame places the lookup key at `[EBP+8]`, the same address as the caller's first pushed argument. It copies **66 DWORDs for each attempted record**, advances the iterator before comparing the key, and returns the earliest matching cached handle. The later null duplicate does not replace a preceding nonnull match. This complements the earlier first-cached-null proofs; it never claims that a first null match can be skipped or safely converted to a fallback.
+
+The actual worker publishes that handle at active offset `40C` **before** the supplied SetCursor call, preserves configured offset `408`, and returns **1**, independently of the supplied previous host handle. The complete prepared `450`-byte owner guard changes only the iterator at `428` and active handle at `40C`; all **4,112 prepared cache-buffer bytes** represented as DWORDs remain unchanged. The worker's entry ESP, nonvolatile registers, return/formal words and local RET12 boundary are checked. Unused generic interpreter return bookkeeping is explicitly supplied outside the guarded owner; it is not a native default or new initialized field.
+
+The actual loader prologue, EBX/EBP frame setup, stack extent, nonvolatile restoration, epilogue and RET12 are bridged. The model therefore checks the caller and scan-body join under that contract, **not** the loader's complete physical call stack or return ABI. The forward-copy condition requires supplied DF clear. Host API outcomes, cleanup and volatile-register effects are also supplied. Valid cached records/ranges, pointers, ownership, legal native cardinalities/epochs and handle producers remain unproved. A prepared twelve-record range does not establish an authentic loader history or a universal cache limit.
+
+Pinned reuse: actual worker export `72bc696e043e4ee2bae509aaafce314b`, SHA-256 `6071fb254203f6ec452b27e214e0fa30822c3591573876d2249621eb24b9f436`; loader export `6c8ecedc1fdb4241b87c50cb0eccbad6`, SHA-256 `ebac922e18713b429eefc0b6b9592a93ff3025c340207cf02cd0019dfd4b971d`; worker source `3ade00bed397af690944dc584e83974194120ff26290fcc481cd9054366e9c5b`; cache-body source `7e7d79f08fef1709ddcf8c6b229e17a1f748d82e54943c697d741a22c130c00e`. Only the previously primary-verified worker and normal scan body are consumed semantically. No broad native export output or helper following occurs.
+
+Independent source-only review by `/root/string_prefix_dispatch_review` checked the 1,152-case product, memory sharing, frame/key relation, first-match/copy-count/iterator equation, active-before-host and guard limits. It did not execute sources or inspect native exports/results/bytes. Root owns execution and identity; both models reuse the same pinned word CPU, so this is not independent decoding. Record words are synthetic opaque metadata; no filename, script, cursor image, palette, mask or protected payload was decoded for viewing or rendered.
+
+Reproduce:
+
+```powershell
+& C:\Python314\python.exe -I -S -B 'Doc/Game Systems/Opcodes/project_cursor086_actual_cache_hit_body_join.py'
+```
+
+Remaining C-016 dependencies include full loader compiler/return contracts, real cache/resource/heap/handle producers, miss creation and retirement, ownership/epochs, host timing and canonical Unity publication. Acquisition, null error/reporting, exceptional arithmetic, restricted provenance and exhausted growth/erase investigations remain parked. This investigation executes no original game, host API, FPU, error, restricted or protected-content operation. No opcode-count promotion, runtime build or current user test.

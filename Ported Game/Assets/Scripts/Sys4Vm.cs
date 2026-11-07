@@ -592,6 +592,9 @@ public sealed partial class Sys4Vm
         public bool IsNativeHostCallback {get;}
         public uint SavedNativeHostFlags {get;}
         public bool IsRestoredSource815 {get;}
+        // Native footer code entries identify the reached caller instruction;
+        // ResumeOffset is the separately decoded managed return continuation.
+        public int? NativeCallByte944 {get;}
 
         public Sys4ExternalFrame(Sys4Script script, IReadOnlyDictionary<int, Sys4Instruction> instructions,
             int resumeOffset, Sys4IntegerReturnStack returnStack, Sys4IntegerCells localIntegers,
@@ -600,7 +603,7 @@ public sealed partial class Sys4Vm
             Dictionary<uint, Sys4StringAddress> localStringPointers, Sys4EntryControlState entryControlState,
             int? scriptId, string scriptName, int? nativeContextId, bool isNativeActivation,
             bool interactiveMessageWaits, int nativeInputSlot=0,
-            bool isNativeHostCallback=false,uint savedNativeHostFlags=0,bool isRestoredSource815=false)
+            bool isNativeHostCallback=false,uint savedNativeHostFlags=0,bool isRestoredSource815=false,int? nativeCallByte944=null)
         {
             Script = script;
             Instructions = instructions;
@@ -621,6 +624,7 @@ public sealed partial class Sys4Vm
             IsNativeHostCallback=isNativeHostCallback;
             SavedNativeHostFlags=savedNativeHostFlags;
             IsRestoredSource815=isRestoredSource815;
+            NativeCallByte944=nativeCallByte944;
         }
     }
 

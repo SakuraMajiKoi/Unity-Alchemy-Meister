@@ -1,0 +1,9 @@
+# 22E symbolic prefix correction
+
+The earlier [state-prefix note](RotationSetter22EPrefix-Codex-2026-10-13.md) and R4 artifacts remain immutable. Their checked receiver fields remain supported, but the model incorrectly treated every FXCH as exchanging ST(0) with ST(1). The primary window instead includes exchanges with ST(3) and ST(1). Thus R4's local-vector contents and reported symbolic angle trace were incorrect; its existing 24-case PASS did not check those values. The earlier response is explicitly withdrawn through the asynchronous correction protocol.
+
+[New R5 result](rotation-setter22e-prefix-codex-be6e22c2b5024443b0b0e947eb259676/result.json) passes 24 cases using the actual byte-derived FXCH stack index. Besides the original receiver-field checks, it checks all three local vector values and that the only numeric leaf of the symbolic angle is the supplied degree, rather than an axis component. The source is a new sibling; no R4 source, result or note was overwritten.
+
+The accepted prefix still covers supplied delay/duration followed by binary32 x/y/z/degree; flags OR 2, zero start, active 1 and target state before the matrix call. Numerical multiplication/division and binary32 angle rounding remain symbolic. The corrected symbolic trace is order/source tracking, not an FP oracle or matrix contract. Model execution stops before the matrix target, final helper and dirty/pending tail. Original/public-library/Unity/Claude processes were not executed.
+
+The independently checked [56-site primary identity and 13 fields](rotation-setter22e-identity-codex-1640b823d12b4acf87507560c18cac39/result.json) remains valid. Three earlier setup/input fixture failures remain retained. This additional defect was found by read-only semantic review after publication and corrected explicitly; a later PASS does not erase the unchecked R4 trace or establish complete native fidelity.

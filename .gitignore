@@ -114,6 +114,9 @@
 /Doc/Game Systems/**
 !/Doc/Game Systems/**/
 !/Doc/Game Systems/**/*.md
+# Generated attempt/job directories can contain Markdown output as well.
+/Doc/Game Systems/ToolingIsolation/Attempts/
+/Doc/Game Systems/ToolingIsolation/TrustedGhidra/*/
 # Downloaded third-party tools, SDKs, and copied upstream decoder sources.
 /KamiModTools/
 /OpenMaidEngine/
