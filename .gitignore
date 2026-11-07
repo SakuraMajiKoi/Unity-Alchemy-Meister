@@ -110,7 +110,10 @@
 /Doc/Readable_BIN_Files/
 /Doc/Darkshade/
 /Doc/AgentCoordination/
-/Doc/Game Systems/
+# Keep authored specifications; generated research reports/dumps remain local.
+/Doc/Game Systems/**
+!/Doc/Game Systems/**/
+!/Doc/Game Systems/**/*.md
 # Downloaded third-party tools, SDKs, and copied upstream decoder sources.
 /KamiModTools/
 /OpenMaidEngine/
@@ -143,6 +146,7 @@
 **/.idea/
 **/.vscode/
 **/.git/
+*.jsonl
 
 # Binaries stay ignored by default; keep their Unity importer .meta files.
 # Secrets/local configuration must not be admitted by broad text allow rules.
@@ -158,8 +162,8 @@
 Thumbs.db
 .DS_Store
 
-# Compact evidence history for deterministic cross-session progress reporting.
-!Doc/ProjectProgress.history.jsonl
+# ProjectProgress.history.jsonl is generated local history. The readable report
+# and metadata remain tracked; never override the *.jsonl exclusion above.
 
 # Layer configuration tool (authored). config.ini is per-user state (defaults when missing) and Append/, Patch/ and Mods/
 # content may be derived from Eushully data, so they stay ignored.
