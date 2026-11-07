@@ -99,9 +99,9 @@ internal sealed class NativeJoinedTextBinding
             var glyph=packet.Glyph;
             void Glyph(int px,int py,byte[] bitmap,uint color)=>Sys4NativeGlyphRaster.Draw(expected,width,height,bounds,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,px,py,5,glyph.Stride,bitmap,color);
             if(glyph.HasBitmap){
-                if(draw.NativeField55C==1)Glyph(unchecked(x+draw.LayoutFirst),unchecked(baseline+draw.LayoutSecond),glyph.Bitmap,vm.TextState.SecondaryColorBgr);
-                if(draw.NativeField55C==3){var ellipse=ellipses[(draw.LayoutFirst,draw.LayoutSecond)];for(var n=0;n<ellipse.Count;n++){var p=ellipse.Get(n);Glyph(unchecked(x+p.X),unchecked(baseline+p.Y),glyph.Bitmap,vm.TextState.SecondaryColorBgr);}}
-                Glyph(x,baseline,glyph.Bitmap,vm.TextState.PrimaryColorBgr);if(draw.NativeField55C==2)Glyph(x,baseline,glyph.ArithmeticShiftBitmap,vm.TextState.PrimaryColorBgr);
+                if(draw.NativeField55C==1)Glyph(unchecked(x+draw.LayoutFirst),unchecked(baseline+draw.LayoutSecond),glyph.CopyBitmap(),vm.TextState.SecondaryColorBgr);
+                if(draw.NativeField55C==3){var ellipse=ellipses[(draw.LayoutFirst,draw.LayoutSecond)];for(var n=0;n<ellipse.Count;n++){var p=ellipse.Get(n);Glyph(unchecked(x+p.X),unchecked(baseline+p.Y),glyph.CopyBitmap(),vm.TextState.SecondaryColorBgr);}}
+                Glyph(x,baseline,glyph.CopyBitmap(),vm.TextState.PrimaryColorBgr);if(draw.NativeField55C==2)Glyph(x,baseline,glyph.CopyArithmeticShiftBitmap939(),vm.TextState.PrimaryColorBgr);
             }
             x=unchecked(x+(short)glyph.AdvanceX);
         }

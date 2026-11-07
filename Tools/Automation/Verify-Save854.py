@@ -1,0 +1,33 @@
+"""One unchanged exact-binary retry for sandbox D3D denial; never rebuild."""
+from pathlib import Path
+import hashlib,json,os,subprocess,traceback,runpy,time
+ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'Tools/Artifacts/Save854/VerifiedA';BUILD=ROOT/'Tools/Artifacts/Save854/HeadlessA';SDK='C:/Program Files/dotnet/dotnet.exe'
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+buildResult=json.loads((BUILD/'execution.json').read_text());assert buildResult['status']=='BUILT_ONLY' and buildResult['sourcePinsStable']
+OUT.mkdir(exist_ok=False)
+pins=json.loads((BUILD/'intent.json').read_text())['sources'];assert all(sha(ROOT/p['path'])==p['sha256'] for p in pins)
+assembly=BUILD/'Build/CombatBoundaryProbe.dll';identity=sha(assembly);assert identity==buildResult['assemblySha256']
+(OUT/'intent.json').write_text(json.dumps(dict(assemblySha256=identity,sourcesStable=True,reason='First frozen854metadata-only execution;no graphics/Sound/process owner or instruction execution. Sandbox device restriction is inapplicable. No rebuild/native/gameplay claim.'),indent=2))
+try:
+    stages=[];failures=[]
+    #809 changes only pure1BF restoration admission. Actual saved-source route,
+    #guard-before-source, missing-guard, callback/voice/raw-clock and quarantine
+    #are affected.807/808full frozen717/718/boundary/plain-graph proofs remain
+    #unchanged dependencies, not fresh809 acceptance or native/gameplay proof.
+    # Shared interpreter entry/owner delegate, canonical publication/witness,
+    # and default candidate/guard semantics cross runtime boundaries here.
+    # Run the existing applicable ordinary chain once on this exact binary.
+    for name,mode in [('fieldAudit','--restore-field854-audit')]:
+        dest=OUT/name;dest.mkdir();cmd=[SDK,str(assembly),str(ROOT),str(dest),mode]
+        start=time.perf_counter();p=subprocess.run(cmd,cwd=ROOT,capture_output=True,timeout=180)
+        (OUT/(name+'.stdout.log')).write_bytes(p.stdout);(OUT/(name+'.stderr.log')).write_bytes(p.stderr)
+        stages.append(dict(stage=name,exit=p.returncode,command=cmd,seconds=time.perf_counter()-start));assert sha(assembly)==identity
+        if p.returncode:failures.append(name+': '+p.stdout.decode(errors='replace')+'\n'+p.stderr.decode(errors='replace'));break
+        print(p.stdout.decode(errors='replace').strip(),flush=True)
+    if failures:raise RuntimeError('\n'.join(failures))
+    assert all(sha(ROOT/p['path'])==p['sha256'] for p in pins)
+    (OUT/'execution.json').write_text(json.dumps(dict(status='PASS_FIELD_METADATA_AUDIT_ONLY',assemblySha256=identity,sourcePinsStable=True,stages=stages),indent=2))
+except BaseException:
+    raw=traceback.format_exc();p=OUT/'failure.json';p.write_text(json.dumps(dict(status='FAIL',raw=raw)))
+    h=runpy.run_path(str(ROOT/'Tools/Automation/Workflow-Hygiene.py'));reg=h['load'](ROOT,'Doc/WorkflowFailures.json');h['record_failure'](ROOT,dict(test='Save854 exact binary restoration controls',build=identity,subsystem='native-save-load',classification='Retained retry failure',normalized_signature=raw.splitlines()[-1],raw_signature=raw,evidence=dict(path=p.relative_to(ROOT).as_posix(),sha256=sha(p))),reg);h['save'](ROOT,'Doc/WorkflowFailures.json',reg)
+    print(raw);raise SystemExit(1)

@@ -15,6 +15,16 @@ internal sealed partial class Sys4NativeConfiguredViewState
     internal int Count42C {get;private set;}
     internal Sys4NativeConfiguredViewState(Sys4NativeGraphicsWaitState manager)
     {this.manager=manager;Reset();}
+    // 40FAA0@410AA6/410AB7/410AC6: graphics base VM+4A884,
+    // range at +428/+42C and embedded record at +430. No Reset/dirty event.
+    private Sys4NativeConfiguredViewState(Sys4NativeGraphicsWaitState manager,Sys4NativeSavedRecords723 saved)
+    {
+        this.manager=manager;
+        First428=unchecked((int)saved.Manager4ACAC);Count42C=unchecked((int)saved.Manager4ACB0);
+        saved.CopyCopiedRecord(record);
+    }
+    internal static Sys4NativeConfiguredViewState FromSaved783(Sys4NativeGraphicsWaitState manager,Sys4NativeSavedRecords723 saved)
+        =>new(manager??throw new ArgumentNullException(nameof(manager)),saved??throw new ArgumentNullException(nameof(saved)));
     internal bool IsOwnedBy(Sys4NativeGraphicsWaitState owner)=>ReferenceEquals(manager,owner);
     internal uint RecordWord(int byteOffset)=>record[byteOffset/4];
     internal uint PreparedWord(int matrix,int coefficient)=>prepared[16*matrix+coefficient];

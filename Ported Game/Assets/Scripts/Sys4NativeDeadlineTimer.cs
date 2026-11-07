@@ -15,6 +15,26 @@ public sealed class Sys4NativeDeadlineTimer
     public int Lateness { get; private set; }
     public bool Disabled { get; set; }
 
+    // Development-only isolated continuation evidence. Capture every field,
+    // including the periodic quotient cursor; Start/Restart would lose it.
+    // This does not assert that any native load path preserves the timer.
+    internal sealed class Snapshot730
+    {
+        internal readonly uint Origin;
+        internal readonly int Duration,NextTick,Elapsed,Lateness;
+        internal readonly bool Disabled;
+        internal Snapshot730(Sys4NativeDeadlineTimer source)
+        {Origin=source.Origin;Duration=source.Duration;NextTick=source.NextTick;
+            Elapsed=source.Elapsed;Lateness=source.Lateness;Disabled=source.Disabled;}
+    }
+    internal Snapshot730 CaptureForCandidate730()=>new Snapshot730(this);
+    internal static Sys4NativeDeadlineTimer CreateIsolatedCandidate730(Snapshot730 snapshot)
+    {
+        if(snapshot==null)throw new ArgumentNullException(nameof(snapshot));
+        return new Sys4NativeDeadlineTimer{Origin=snapshot.Origin,Duration=snapshot.Duration,
+            NextTick=snapshot.NextTick,Elapsed=snapshot.Elapsed,Lateness=snapshot.Lateness,Disabled=snapshot.Disabled};
+    }
+
     public void Start(uint now,int duration)
     {Origin=now;NextTick=1;SetDuration(duration);}
     public void Restart(uint now)

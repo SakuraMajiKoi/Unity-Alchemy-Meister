@@ -1,5 +1,0 @@
-IDIV(7,3) -> remainder 1
-IDIV(7,-3) -> remainder 1
-IDIV(-7,3) -> remainder -1
-IDIV(-7,-3) -> remainder -1
-IDIV(32767,-100) -> remainder 67

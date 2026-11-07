@@ -15,9 +15,12 @@ internal sealed partial class Sys4NativeSurfaceTransitionQueue
     {
         if(writer==null)throw new ArgumentNullException(nameof(writer));
         if(maximumCommands<0)throw new ArgumentOutOfRangeException(nameof(maximumCommands));
+        if(Type3Enabled)throw new NotSupportedException("Workspace queue version1 cannot capture the native type3 profile.");
         if(manager==null||!ReferenceEquals(manager,expectedManager)||manager.ManagerPassActive||enqueueDepth!=0)
             throw new InvalidOperationException("Queue capture requires its same inactive manager and completed target preparation.");
         if(commands.Count>maximumCommands)throw new InvalidOperationException("Queue capture exceeds selected command budget.");
+        foreach(var c in commands.Values)if(c.Type3!=null)
+            throw new NotSupportedException("Workspace queue version1 cannot capture native type3 state.");
         writer.Write(WorkspaceQueueMagic);writer.Write(WorkspaceQueueVersion);writer.Write(preparedKeys!=null);writer.Write(commands.Count);
         foreach(var c in commands.Values)
         {

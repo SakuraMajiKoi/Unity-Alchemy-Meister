@@ -1,0 +1,22 @@
+"""Publish immutable scoped752evidence; preserve earlier agent records."""
+from pathlib import Path
+import datetime,hashlib,json,subprocess,sys,uuid
+ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'Tools/Artifacts/Save752'
+p=OUT/'component-result-A.json';d=json.loads(p.read_text(encoding='utf-8'));assert d['status']=='PASS_SCOPED_ARRAY_UNWIND'
+assert all(hashlib.sha256((ROOT/x['path']).read_bytes()).hexdigest()==x['sha256'] for x in d['evidence']);digest=hashlib.sha256(p.read_bytes()).hexdigest()
+entry='Codex752 (2026-10-26): Bounded compiler-array handler/local-unwind audit passed 143,301 synthetic assertions in 20,710 cases; four fixed static native jobs, 15 exports/378 rows/371 distinct instructions, 80 safety checks, all 16 owned processes retired. Verified actual numeric-prologue frames, scope dispatch, reverse partial cleanup, exact notification writes and fault stopping boundaries. NEW R10: process-global transfer record5C6800 ownership/lifetime/consumers remain unknown. R09 OS/re-entry/real-object/error semantics remain unfinished. Separate normal-success preservation from exceptional candidate isolation. Runtime750/source/binary pins unchanged; no new Unity/frame/resumed-gameplay test, B7/adoption/writes remain guarded. Checklist v58 retains all prior IDs/states/targets/parents:120 known,38 scoped DONE,82 outstanding,15 blocked;81 start+1 new-0 closed=82 end; graph completeness unestablished. One manifest-field lookup preflight failure retained and corrected; no component/native job failed. Agent test: scoped numeric projections and static native collections, not native CPU/OS delivery. Current User test optional: existing709C Workshop Mode → System → Save/Load pages → Return, menu only. Next: establish extents/aliases for the 12 remaining normal-loader buffer call sites before caller-preservation/B7, retaining R09/R10/R08 separately unfinished. See Doc/NativeArrayUnwind752.md and full Doc/SaveLoadChecklist.md.'
+for relative,marker,line in [('Doc/Plan.md','Codex752 (',entry),('Doc/Game Systems/ResearchIndex.md','Bounded native array unwind752','[Bounded native array unwind752](../NativeArrayUnwind752.md): '+entry)]:
+    path=ROOT/relative;source=path.read_text(encoding='utf-8-sig');assert marker not in source
+    first,_,rest=source.partition('\n');path.write_text(first+'\n\n'+line+'\n'+rest,encoding='utf-8')
+receipts=[]
+for request in ('claude-request-a14fc76794724d6683426940be255cfb','claude-request-ed6087c4f8ce42498cbccc543e48b9a6'):
+    ident='codex-response-'+uuid.uuid4().hex;draft=ROOT/'Doc/AgentCoordination'/('codex-draft-'+uuid.uuid4().hex+'.json')
+    record=dict(schema=1,id=ident,author='codex',kind='response',created_utc=datetime.datetime.now(datetime.timezone.utc).isoformat().replace('+00:00','Z'),request_id=request,disposition='partial',answer=d['scope'],verification_scope='143,301 synthetic component assertions/20,710 cases,80 pre-job safety checks/four fixed static native jobs/15 exports378 rows371 distinct instructions/all16 owned processes retired. Actual numeric-prologue frames through registered handler/local unwind/notification/finally/reverse cleanup, not OS/native CPU/real callbacks. Checklist v58:120 known/38 scoped DONE/82 outstanding/15 blocked,81+1new-0closed=82. All119 prior IDs/states/targets/discovery parents retained.',unknowns=d['limitations']+' One reporting manifest-field preflight failure retained/corrected; no failed component/native job. No subagent used. Current User test optional709C menus only. Next:12 normal-loader buffer extent/alias preconditions, not unbounded generic CRT error-graph expansion.',evidence=[dict(path=p.relative_to(ROOT).as_posix(),sha256=digest,scope=d['scope']+' '+d['limitations'])])
+    with draft.open('x',encoding='utf-8') as f:json.dump(record,f,indent=2);f.write('\n')
+    result=subprocess.run([sys.executable,'-I','-S','-B','-X','utf8','Doc/AgentCoordination/exchange.py','publish','--owner','codex','--record',draft.relative_to(ROOT).as_posix()],cwd=ROOT,capture_output=True,timeout=90)
+    for suffix,raw in [('stdout',result.stdout),('stderr',result.stderr)]:
+        with (OUT/(ident+'-publish.'+suffix+'.log')).open('xb') as f:f.write(raw)
+    receipts.append(dict(response=ident,request=request,exit=result.returncode))
+    if result.returncode:raise RuntimeError('Publication failed;full diagnostics retained:'+ident)
+    print(ident,flush=True)
+with (OUT/'exchange-receipts-A.json').open('x',encoding='utf-8') as f:json.dump(receipts,f,indent=2);f.write('\n')

@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <UseSharedCompilation>false</UseSharedCompilation>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../Ported Game/Assets/Scripts/Sys4NativeSaveContainer710.cs" Link="Sys4NativeSaveContainer710.cs" />
+    <Compile Include="../../../Ported Game/Assets/Scripts/Sys4NativeSaveSlot710.cs" Link="Sys4NativeSaveSlot710.cs" />
+    <Compile Include="../../../Ported Game/Assets/Scripts/Sys4NativeSaveFrame710.cs" Link="Sys4NativeSaveFrame710.cs" />
+    <Compile Include="../../../Ported Game/Assets/Scripts/Sys4NativeShared710.cs" Link="Sys4NativeShared710.cs" />
+    <Compile Include="../../../Ported Game/Assets/Scripts/Sys4NativeReadTextFile710.cs" Link="Sys4NativeReadTextFile710.cs" />
+    <Compile Include="../../../Ported Game/Assets/Scripts/Sys4NativeSavedPresentation710.cs" Link="Sys4NativeSavedPresentation710.cs" />
+    <Compile Include="../../../Ported Game/Assets/Scripts/Sys4NativeReadTextDb.cs" Link="Sys4NativeReadTextDb.cs" />
+    <Compile Include="../../../Ported Game/Assets/Scripts/Sys4NativeReadTextCandidate710.cs" Link="Sys4NativeReadTextCandidate710.cs" />
+    <Compile Include="../../../Ported Game/Assets/Scripts/Sys4NativeGameAdmission711.cs" Link="Sys4NativeGameAdmission711.cs" />
+    <Compile Include="../../../Ported Game/Assets/Scripts/Sys4NativeInstructionBoundaries711.cs" Link="Sys4NativeInstructionBoundaries711.cs" />
+    <Compile Include="../../../Ported Game/Assets/Scripts/Sys4NativeIntegerCandidate711.cs" Link="Sys4NativeIntegerCandidate711.cs" />
+    <Compile Include="../../../Ported Game/Assets/Scripts/Sys4IntegerCells.cs" Link="Sys4IntegerCells.cs" />
+    <Compile Include="../../../Ported Game/Assets/Scripts/Sys4NativeFrameOwner711.cs" Link="Sys4NativeFrameOwner711.cs" />
+    <Compile Include="../../../Ported Game/Assets/Scripts/Sys4IntegerReturnStack.cs" Link="Sys4IntegerReturnStack.cs" />
+    <Compile Include="../../../Ported Game/Assets/Scripts/Sys4NativeValueBanks711.cs" Link="Sys4NativeValueBanks711.cs" />
+    <Compile Include="../../../Ported Game/Assets/Scripts/ReadOnlyVfs.cs" Link="ReadOnlyVfs.cs" />
+    <Compile Include="../../../Ported Game/Assets/Scripts/Sys4IndexReader.cs" Link="Sys4IndexReader.cs" />
+    <Compile Include="../../../Ported Game/Assets/Scripts/PortLayerConfiguration.cs" Link="PortLayerConfiguration.cs" />
+    <Compile Include="../../../Ported Game/Assets/Scripts/Sys4AppendMount.cs" Link="Sys4AppendMount.cs" />
+  </ItemGroup>
+</Project>

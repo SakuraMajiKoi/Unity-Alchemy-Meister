@@ -57,7 +57,7 @@ A folder without `info.ini`, or whose `Games` list doesn't include `Kamidori`, n
 
 What goes inside:
 - **Mods:** files under their logical names, e.g. `Mods/MyFix/SC2000.BIN` replaces `SC2000.BIN`.
-- **Patch:** the installed patch layout, `patch/<id>.aroduc`, `patch/<id>`, `<id>.aroduc` or `<id>`, so a copied translation patch works unchanged.
+- **Patch:** the installed patch layout, `patch/<id>` or `<id>`, so a copied translation patch works unchanged. `*.aroduc` files are never resolved, as in native `age.exe` (670).
 - **Append:** one or more `.AAI` indexes with their `.ALF` archives (mounted like the built-in ones), plus optional loose files.
 
 ## Rules
@@ -85,7 +85,7 @@ What goes inside:
 5. Base-install loose files. Only while `Original:Patch` is off; otherwise step 3 covers them.
 6. The `SYS4INI.BIN` archive table.
 
-`ResolveNamespaced(id)` implements the native namespaced ID split (resolver `0044EAB0`: top byte namespace, low 24 bits local index). Name overrides still win, as for base ordinals. The VM doesn't call it yet: opcode `0x143` still uses its provisional handler, which doesn't queue the append autoruns (see [Plan](Plan.md)).
+`ResolveNamespaced(id)` implements the native namespaced ID split (resolver `0044EAB0`: top byte namespace, low 24 bits local index). Name overrides still win, as for base ordinals. Since 668, `ResolveNumeric` applies the same split, and canonical sessions with appends mounted (`--canonical-appends`) run native `0x143`, which queues the append autoruns ([DebugFieldMapAppends668](DebugFieldMapAppends668.md)). Ordinary canonical evidence is still base-only.
 
 An explicit `--mods <dir>` argument keeps the historical flat VFS: one mods root plus all loose files, no append mounts, `config.ini` ignored. Probes and test tools use that flat constructor, so canonical evidence never picks up a user's layers.
 
@@ -132,6 +132,6 @@ The Unity runtime reads the configuration through `TitleAssetResolver.CreateVfs`
 - Per-layer options, conflict reports between different layers, scripting hooks and an editor.
 - Remaster switches.
 - An in-game options screen.
-- Wiring native namespaced IDs and the `0x143` autorun queue to the mounted appends.
+- Append-mounted canonical sessions as the default, which needs a new FIELD reference (668 wires namespaced IDs and the `0x143` autorun queue, opt-in).
 
 Compatibility or robustness fixes, such as the blur-fallback guard in [BlurFallbackGuard](BlurFallbackGuard.md), are meant to become opt-in layers on top of this system.

@@ -1,0 +1,39 @@
+# Canonical Title-load caller736
+
+2026-10-26, Codex. Work in progress after735. A newly identified dependency under L02/I03 is early binding of the development SAVE input guard: the prior FIELD-only binding occurs after the Title branch returns. The effect guard remained fail-closed;735did not select a slot or execute1A1. No prior saved-gameplay acceptance is withdrawn because none was claimed.
+
+The736scope binds the same input owner before Title/SAVE entry, preserves default row/mode rejection, and separately admits only the immutable snapshot's SAVE05Town slot on page0/loadmode1 in an explicit guarded diagnostic. Native1A1/load/adoption/writes remain blocked. The complete retained checklist includes this discovery as I05 rather than silently folding it into an existing pass.
+
+Pinned735fixture SHA for SAVE05.DAT is55affcea192aeca03e23ad504357c89c39226cbc2192c15d2aaf06c207c97f4e.733preparation admits CALLBACK_LOAD/SYSTEM4/TOWN source identities; this establishes source admission, not restored gameplay. SAVE's effective/Readable identity95c355ac… is unchanged. Native authored27E0internal call targetswordB0C→byte2C6C: numeric1A0, status branch, safe sound request, fade subroutine202C, current-data1A2, then1A1@2D28. The byteB0Cmenu poll is distinct from wordB0Cinternal load entry.
+
+## Implementation and verification
+
+The input guard is now bound to the same VM/FIELD/SAVE before any Title route input. Default rows/modes stay rejected. Separate load/reject diagnostic flags exercise this boundary. The load arm permits only page0/loadmode1/slot5 after an actual opaque thumbnail publication. It verifies the fixture hash and full effective SAVE/SBUNKI source hashes before admitting the exact confirmation3@2674→17466 and load-internal8F@27E0. All other child/commit/writer/effect guards remain unchanged, including1A1itself. Trace ownership is disposed with the canonical session.
+
+SBUNKI SHA22ecd64e9ec047ef4651136d5c0b8f01ecccd44407b2a73699ea1de7e9bd4af0 matches the effective source and Readable ALF_ORIGINAL/DATA1/SBUNKI.BIN. Its authored CA8poll and F1Cnative hit table are validated; row0 uses the same table/window-origin recipe as671. The driver reads geometry through the canonical integer operand reader. Explicit-write presence is not equivalent to the native value of an unwritten integer; the initial strict presence test failed for L11and is retained, not silently retried. No choice wording is extracted/logged, no source/global state is injected, and no protected scene is resolved.
+
+Frozen HeadlessD:107caller/ownership/source/fixture checks plus2346thumbnail/331STHheaders,6489metadata/331DATheaders,18legacylisting and13quarantine/movie-lifetime checks PASS (8973total).0errors/135warnings. Earlier A84/B105/C106scoped runs remain retained separately; they are not substitutes for finalD. Three independent checklist-metric cases also pass.
+
+Fresh Unity736C, built once: actual hidden muted input-only Title Load→10DATheaders/10opaque thumbnails→slot5→two-row authored confirmation(row0)→metadata recheck→authored preload→**unchanged1A1@2D28effect guard**. The normal canonical caller observed flags0,BGM36,fadeProgress0,fadeStep0,inputSlot2. D3was observed once,D4twice,D5forty-two dispatches while its single authored instruction waited/re-entered; this is not42independent registrations or callback-completion proofs. The caller's values are observations, never restoration defaults or a preservation certificate.1A1did not execute.
+
+The same final binary independently passes the default rejection run: one row gesture denied with the input owner already bound; the SAVE menu remains active. No frames exported, real thumbnails read/decoded, original process, focus/global input/desktop capture, native load, candidate adoption or shipping writes. Owned players retired and source/protected pins stable. Post-player331DATfullhashes and331STH54byteheader hashes/lengths are checked by the sealing procedure.
+
+The first positive736Arun honestly stopped at the confirmation guard3@2674; source/driver changed before fresh736B.736Bthen exposed the driver presence-query error; it was corrected before fresh736C. No unchanged failed binary was retried. The final1A1guard/diagnostic aggregate remains an expected unresolved runtime boundary in the failure registry, not a successful load.
+
+MCPidentity remains expected0.1.0/20functions/2739instructions; actual bounded get_function0040FAA0returned retained1256-instruction export SHAa2f473b8…(first40queried). It is not live Ghidra or a complete helper graph. Thumbnail helpers remain outside the catalog and use retained exports. No delegated session was spawned; coupled input/caller integration stayed primary-owned.
+
+## Persistent checklist, failures and performance
+
+**NEW I05**, revealed by L02/I03, is DONE only at its narrow integration target: early development input-owner binding/default rejection/exact diagnostic admission. It does not close I01–I04or actual resumed gameplay. Checklistv25retains110known/32scopedDONE/78outstanding/15blocked:78inherited+1new-1closed=78end. All prior stable requirements/discovery parents remain. Full restoration dependency graph completeness is unestablished; the [complete retained checklist](SaveLoadChecklist.md) includes native parsing/mapping/VM/gameplay/graphics/audio/input/ownership/writing/load/end-to-end and unknown dependencies with independent I/C/G/A scopes.
+
+A counting bug discovered in the checklist generator included a dependency found before the first session publication in that session's inherited baseline. The current calculation excludes current-session discoveries;3arrival/completion cases pass. Old history is preserved, including the superseded initial736metric. No requirement was removed or reclassified to improve the count.
+
+Finalization diagnostics: first sealing attempt referenced the wrong733manifest variant;partialAoutputs/source retained and freshBpaths used after discovery. One subsequent patch was rejected atomically by a mismatched documentation line;no runtime/source change occurred. Both failures are registered.
+
+Failures retained:3optional read-only path lookup errors, the baseline counting error, earlier confirmation guard and driver geometry failure, final expected1A1guard/aggregate, and every mixed frame-budget failure. All earlier735and previous failures remain retained. FB-077…081cover all five736player attempts, including failures:7794complete rows,33over16.67ms,8at/above33ms,3partial terminal rows. Final positive1528rows/7slow/2>=33/max92.308ms; final default1505rows/12slow/1>=33/max95.107ms. These setup/active/terminal intervals are scoped observations, not accepted gameplay performance; native2sreadiness remains unmet. No background playtester is admitted.
+
+## Current boundary and next work
+
+Implementation/component/integration of this guarded UI route are verified as above. Native loading, fullcallback/ordinary saved prologues/AE, original pixels/audio/input, complete owner reconstruction, independent outcome/adoption, save writing, actual resumed gameplay and2sreadiness remain open. The separate component frontier still refuses B7after12CALLBACK_LOADinstructions; this UI milestone does not erase that refusal or close A16/A17/A18. A18gains real authored-prelude-to-pre1A1integration evidence only.
+
+Current User test **optional**: existing709C Play Workshop Mode Development.cmd→System→Save/Load pages→Return; expected existing screens/return only. User launchers are unchanged;736is internal guarded evidence, not a usable original-save loader. Next agent step: connect733read-only reconstruction to this concrete initialized caller in a private candidate, verify caller/audio/clock ownership and A16/A17/A18preservation before admitting B7and continuing toward the first safeTown/Workshop input poll. Adoption/writes stay blocked until reconstructed outcome verification.

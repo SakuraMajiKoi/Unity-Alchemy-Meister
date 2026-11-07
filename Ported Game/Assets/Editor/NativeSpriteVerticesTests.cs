@@ -39,6 +39,25 @@ internal static class NativeSpriteVerticesTests
                 Check(vertices[0]==0xdeadbeef&&vertices[23]==0xdeadbeef,"borrowed packet input prefix retained");
             }
             raster.Clear(2);raster.Render(2,legacy);raster.Read(2,rgba);Check(rgba.AsSpan().SequenceEqual(legacyPixels),"old ABI2 pixels remain exact after full XYZ state restoration");
+            // 669T: all packets back to back into one destination (separate native calls: tiles/blends/projections differ), then an old-ABI draw.
+            // The deferred state restore must give exactly the pixels of the per-packet restore.
+            byte[] Sequence(bool defer)
+            {
+                Sys4PreparedTargetRaster.DeferSpriteRestore=defer;
+                try
+                {
+                    raster.Clear(2);raster.Render(2,legacy);
+                    for(var n=0;n<cases;n++)
+                    {
+                        var at=32+pixelLength+460*n;Buffer.BlockCopy(input,at+12,projection,0,64);Buffer.BlockCopy(input,at+76,vertices,96,384);
+                        raster.RenderSpriteVertices(2,target,1,source,I(at),vertices,24,I(at+8),projection,I(at+4));
+                    }
+                    raster.Render(2,legacy);raster.Read(2,rgba);return(byte[])rgba.Clone();
+                }
+                finally{Sys4PreparedTargetRaster.DeferSpriteRestore=true;}
+            }
+            var restoredSequence=Sequence(false);var deferredSequence=Sequence(true);
+            Check(deferredSequence.AsSpan().SequenceEqual(restoredSequence),"669T deferred sprite state restore equals per-packet restore");
             // Test a prepared active path. GPU readback, fixture parsing and setup are outside it.
             var first=32+pixelLength;Buffer.BlockCopy(input,first+12,projection,0,64);Buffer.BlockCopy(input,first+76,vertices,96,384);
             for(var n=0;n<100;n++)raster.RenderSpriteVertices(2,target,1,source,I(first),vertices,24,I(first+8),projection,I(first+4));

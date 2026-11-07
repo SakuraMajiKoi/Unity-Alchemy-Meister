@@ -24,6 +24,7 @@ internal sealed class Sys4CanonicalScriptIdentityCatalog
     }
     private readonly Dictionary<Sys4Script,Source> sources=new(new ReferenceComparer());
     internal int Count=>sources.Count;
+    internal Source? Find(Sys4Script script)=>script!=null&&sources.TryGetValue(script,out var source)?source:null;
     internal void Record(Sys4Script script,int? resource,VfsEntry entry,byte[] parsedBytes)
         =>Record(script,resource,new Sys4CanonicalBootstrapInputs.Identity(entry,parsedBytes));
     internal void Record(Sys4Script script,int? resource,Sys4CanonicalBootstrapInputs.Identity identity)

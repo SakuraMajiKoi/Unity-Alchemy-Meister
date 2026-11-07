@@ -1,4 +1,0 @@
-effective ADDILL / ADDILLSUB / CALCREVISE pins verified; wrapper calls SUB then REVISE
-ADDILLSUB interpreter decoded and executed 55 raw instruction tuples
-CALCREVISE numeric BIN/TXT projection matched 322 raw tuples and formula sites
-fixtures pass: negative conditional update/no-lower-candidate, positive cap 5, equality sentinel, zero reset

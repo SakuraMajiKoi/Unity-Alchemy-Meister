@@ -19,6 +19,7 @@ internal sealed class Sys4CanonicalUnityView : MonoBehaviour
     private Action<GameTickResult>? stopped;
     private Action<Sys4CanonicalUnityView>? observed;
     private bool running;
+    private bool observeCost932;
     private bool retirementStarted,retired;
     private Exception? retirementFailure;
     private static readonly List<Sys4CanonicalUnityView> failedRetirements=new();
@@ -33,6 +34,9 @@ internal sealed class Sys4CanonicalUnityView : MonoBehaviour
     internal double LastVmMilliseconds {get;private set;}
     internal double LastFrameMilliseconds {get;private set;}
     internal Sys4CanonicalFrameHost.GatedResult? LastFrameGate {get;private set;}
+    // 669W: complete native host passes run in the last Update (more than one only after timed-branch dispatch yields that presented nothing).
+    internal int LastHostPasses {get;private set;}
+    internal const double MaximumPassMilliseconds=12.0;
     internal bool RetirementCompleted=>retired;
     internal Exception? RetirementFailure=>retirementFailure;
 
@@ -49,6 +53,7 @@ internal sealed class Sys4CanonicalUnityView : MonoBehaviour
         if(captureInput==null)throw new ArgumentNullException(nameof(captureInput));
         if(onStopped==null)throw new ArgumentNullException(nameof(onStopped));
         session=prepared;presenter=publication;capture=captureInput;sampleHostInput=sampleInput;stopped=onStopped;observed=onUpdated;running=true;
+        observeCost932=Array.IndexOf(Environment.GetCommandLineArgs(),Sys4CanonicalSecondLoadRequest932.Flag)>=0;
     }
     private void Update()
     {
@@ -65,16 +70,31 @@ internal sealed class Sys4CanonicalUnityView : MonoBehaviour
             // budget continuations. Capture consumes buffered wheel only when
             // the canonical owner admits a new input ordinal.
             sampleHostInput?.Invoke();
-            var tick=session!.Tick(session.CanonicalWorkPending?default:capture!());LastTick=tick;HostUpdates++;
-            var vmDone=System.Diagnostics.Stopwatch.GetTimestamp();
-            LastVmMilliseconds=(vmDone-started)*1000.0/System.Diagnostics.Stopwatch.Frequency;
-            // A budget refusal performs no VM pass and cannot re-present the old
-            // pass. Otherwise use the exact GameSession frame boundary proved555.
-            if(tick.Status!=GameTickStatus.FrameLimitReached&&!session.CanonicalWorkPending&&
-                tick.Trace.StopReason is Sys4VmStopReason.Waiting or Sys4VmStopReason.StepLimit or Sys4VmStopReason.Completed)
+            var publishedBefore=presenter!.Publication.PublishedFrames;LastHostPasses=0;
+            GameTickResult tick;
+            while(true)
             {
-                LastFrameGate=session.PresentCanonicalFrame();
-                LastFrameMilliseconds=(System.Diagnostics.Stopwatch.GetTimestamp()-vmDone)*1000.0/System.Diagnostics.Stopwatch.Frequency;
+                var passStarted=System.Diagnostics.Stopwatch.GetTimestamp();
+                tick=session!.Tick(session.CanonicalWorkPending?default:capture!());LastTick=tick;HostUpdates++;LastHostPasses++;
+                if(tick.Trace.StopLabel==Sys4Vm.NativeLoadHandoffLabel834)running=false; // verified host handover;no further old-session input
+                var vmDone=System.Diagnostics.Stopwatch.GetTimestamp();
+                LastVmMilliseconds+=(vmDone-passStarted)*1000.0/System.Diagnostics.Stopwatch.Frequency;
+                // A budget refusal performs no VM pass and cannot re-present the old
+                // pass. Otherwise use the exact GameSession frame boundary proved555.
+                if(tick.Status!=GameTickStatus.FrameLimitReached&&!session.CanonicalWorkPending&&
+                    tick.Trace.StopReason is Sys4VmStopReason.Waiting or Sys4VmStopReason.StepLimit or Sys4VmStopReason.Completed)
+                {
+                    LastFrameGate=session.PresentCanonicalFrame();
+                    LastFrameMilliseconds+=(System.Diagnostics.Stopwatch.GetTimestamp()-vmDone)*1000.0/System.Diagnostics.Stopwatch.Frequency;
+                }
+                if(tick.Status!=GameTickStatus.Advanced)break;
+                // 669W: after the timed-branch manager's post-dispatch Sleep(0) native 00411A40 starts its next complete host pass at once (no
+                // vsync, no wait); only a Present blocks on the refresh. Run the next complete pass (VM pass + frame procedure) in this Update while
+                // nothing was presented, so 2 ms timed-branch records are evaluated at native cadence instead of one per Unity frame. A pass that
+                // presents (0x20C or the gate) ends the Update: the next pass starts after this frame is shown, as a native Present would block.
+                // MaximumPassMilliseconds only bounds host scheduling when the host is already behind; the remaining passes run next Update.
+                if(!session.CanonicalTimedBranchDispatchYield||presenter.Publication.PublishedFrames!=publishedBefore||
+                    (System.Diagnostics.Stopwatch.GetTimestamp()-started)*1000.0/System.Diagnostics.Stopwatch.Frequency>=MaximumPassMilliseconds)break;
             }
             if(tick.Status!=GameTickStatus.Advanced){running=false;stopped!(tick);}
         }
@@ -85,12 +105,24 @@ internal sealed class Sys4CanonicalUnityView : MonoBehaviour
             MaximumUpdateMilliseconds=Math.Max(MaximumUpdateMilliseconds,LastUpdateMilliseconds);
             // Metadata only after complete timing; callers must not treat this
             // as ownership of resources or native timing/pixel acceptance.
+            long observerStarted932=observeCost932?System.Diagnostics.Stopwatch.GetTimestamp():0;
             try{observe?.Invoke(this);}
             catch(Exception diagnosticFailure)
             {
                 running=false;LastUpdateFailed=true;
                 if(updateFailure!=null)throw new AggregateException("Canonical Update and diagnostic observer both failed.",updateFailure,diagnosticFailure);
                 throw;
+            }
+            finally
+            {
+                if(observeCost932)
+                {
+                    double ms=(System.Diagnostics.Stopwatch.GetTimestamp()-observerStarted932)*1000.0/System.Diagnostics.Stopwatch.Frequency;
+                    if(ms>16.67&&LastTick.HasValue)
+                        Debug.Log("CANONICAL_OBSERVER932 milliseconds="+ms.ToString("R",System.Globalization.CultureInfo.InvariantCulture)+
+                            " source="+LastTick.Value.Trace.ActiveScriptName+" byte="+LastTick.Value.Trace.StopByteOffset+
+                            " postFrameObserver=True diagnostic=True guarded=True");
+                }
             }
         }
     }

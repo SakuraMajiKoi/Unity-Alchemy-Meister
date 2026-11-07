@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\RNG\audit_conditional_damage_draw.py", line 74, in main
-    try:run(out)
-        ~~~^^^^^
-  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\RNG\audit_conditional_damage_draw.py", line 54, in run
-    p=subprocess.run([str(prior.FILES['vfs_probe']),str(prior.FILES['effective_data_root']),'0x3432'],capture_output=True,text=True,timeout=30,check=True);assert 'sha256='+PIN.upper() in p.stdout
-                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError

@@ -40,8 +40,8 @@ internal static class PreparedNativeDirectTextTests
     for(var b=0;b<80;b++)Check(packet.ReadByte(b)==capture[captureAt++],"independent selected raw/current geometry");
     var gm=packet.Glyph.CopyMetrics();for(var b=0;b<20;b++)Check(gm[b]==capture[captureAt++],"independent GGO metrics");
     Check((packet.Calibrated?1:0)==BitConverter.ToInt32(capture,captureAt),"native temporary calibration");captureAt+=4;
-    var length=BitConverter.ToInt32(capture,captureAt);captureAt+=4;Check(packet.Glyph.Bitmap.Length==length,"native bitmap length");
-    for(var b=0;b<length;b++)Check(packet.Glyph.Bitmap[b]==capture[captureAt++],"native bitmap");for(var b=0;b<length;b++)Check(packet.Glyph.ArithmeticShiftBitmap[b]==capture[captureAt++],"native signed SAR bitmap");
+    var length=BitConverter.ToInt32(capture,captureAt);captureAt+=4;Check(packet.Glyph.BitmapLength939==length,"native bitmap length");
+    for(var b=0;b<length;b++)Check(packet.Glyph.ReadBitmapByte939(b)==capture[captureAt++],"native bitmap");for(var b=0;b<length;b++)Check(packet.Glyph.ReadBitmapByte939(b,true)==capture[captureAt++],"native signed SAR bitmap");
    }
    vm.TextState.SetFontSize(I(60));var faceLength=Array.IndexOf(raw,(byte)0,28,32)-28;vm.TextState.SetFontFace(Sys4TextEncoding.ShiftJis.GetString(raw,28,faceLength));vm.TextState.SetFontWeightEnabled(I(68)==0?0:1);vm.TextState.SetNativeField313D0(I(64));vm.TextState.SetColor(false,0xca722f);vm.TextState.SetColor(true,0x17c593);
    var selectedFaceBytes=new byte[faceLength];Buffer.BlockCopy(raw,28,selectedFaceBytes,0,faceLength);var history=Sys4PreparedNativeFontFamilyHistory.PrepareBootstrap(selectedFaceBytes);var familyIndex=history.FindPrimary(selectedFaceBytes);Check(familyIndex==2,"native bootstrap face history resolves initial selected index");

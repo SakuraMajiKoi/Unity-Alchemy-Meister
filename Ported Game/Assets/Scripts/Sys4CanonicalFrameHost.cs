@@ -28,7 +28,8 @@ internal sealed class Sys4CanonicalFrameHost
         gate = new Sys4NativeFrameRenderGate(core.Manager, core.Vm.RenderState);
     }
 
-    internal static bool IsBlockedHostPass(Sys4VmTrace trace) => Sys4CanonicalMovieStack.IsBlockedHostPass(trace);
+    internal static bool IsBlockedHostPass(Sys4VmTrace trace) => Sys4CanonicalMovieStack.IsBlockedHostPass(trace)||
+        trace.StopReason==Sys4VmStopReason.Waiting&&trace.StopLabel==Sys4Vm.NativeLoadHandoffLabel834;
     internal static bool IsInstructionBudgetPass(Sys4VmTrace trace)
         =>trace.StopReason==Sys4VmStopReason.StepLimit&&trace.StopLabel=="step-limit";
 
@@ -47,6 +48,8 @@ internal sealed class Sys4CanonicalFrameHost
     // frame; otherwise the gated frame runs with the movie runtime's own new-picture/copy-interlock signals. capture is called only when a frame happens: it applies
     // the host's clock policy and returns the captured native manager clock. Evidence (Doc/CanonicalGameSessionHost.md, 532): during the opening graphics wait the gated
     // frame is byte-identical to a forced frame; during the LOGO modal movie it draws exactly once per newly published picture. Returns null when blocked.
+    // 669V diagnostic (frame journal): the movie signals the last NativeFrame passed to the gate.
+    internal static bool LastNewPicture, LastCopyInterlocked;
     internal GatedResult? NativeFrame(Kamidori.Runtime.Sys4PreparedBattleMovieRuntime? movies, Func<uint> capture)
     {
         if (capture == null) throw new ArgumentNullException(nameof(capture));
@@ -56,6 +59,7 @@ internal sealed class Sys4CanonicalFrameHost
             if (movies.HasPendingHostWork) return null;
             movies.QueryNativeFrameSignals(out newPicture, out copyInterlocked);
         }
+        LastNewPicture = newPicture; LastCopyInterlocked = copyInterlocked;
         return GatedFrame(capture(), copyInterlocked, newPicture);
     }
 }

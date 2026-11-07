@@ -1,5 +1,0 @@
-effective CALCDMG pin verified; 49 decoded raw instructions matched
-effective CALCBTPARAM pin verified; raw-interpreter fixtures pass
-raw interpreter full-pass results: q=19=>150/150, q=20/49=>120/120, q=50=>100/100 and clears gates
-explicit first/second gate zero cases each skip only that side's scalar update
-No table/caller evidence in this audit establishes terrain or coordinate ownership.

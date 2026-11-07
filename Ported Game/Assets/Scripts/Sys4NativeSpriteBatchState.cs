@@ -34,10 +34,32 @@ internal sealed class Sys4NativeSpriteBatchState
     {
         if(!identity&&queued>transformed)
         {
-            try{Sys4NativeSpriteTransformMath.TransformCoordinatesRange(matrix,vertices,transformed*24,(queued-transformed)*4,threshold);}
+            try{TransformRange(transformed*24,(queued-transformed)*4);}
             catch{faulted=true;throw;}
         }
         transformed=queued;
+    }
+    // 669P: TransformCoordinatesRange is a pure function of (vertex count, bulk threshold, 16 matrix words, each vertex's x/y/z words); it writes only
+    // x/y/z. A bit-identical input reuses the stored x/y/z (Sys4ExactWordMemo; Verify recomputes and compares). Unchanged map sprites repeat every frame.
+    internal static readonly Sys4ExactWordMemo TransformMemo=new Sys4ExactWordMemo("sprite-transform",32768);
+    private uint[] memoKey=new uint[18+3*48],memoValue=new uint[3*48];
+    private void TransformRange(int offset,int count)
+    {
+        var length=18+3*count;
+        if(memoKey.Length<length){memoKey=new uint[length];memoValue=new uint[3*count];}
+        memoKey[0]=unchecked((uint)count);memoKey[1]=unchecked((uint)threshold);Array.Copy(matrix,0,memoKey,2,16);
+        for(var n=0;n<count;n++){var at=offset+6*n;memoKey[18+3*n]=vertices[at];memoKey[19+3*n]=vertices[at+1];memoKey[20+3*n]=vertices[at+2];}
+        var hash=Sys4ExactWordMemo.Hash(memoKey,length);
+        var hit=TransformMemo.Find(memoKey,length,hash);
+        if(hit!=null&&!Sys4ExactWordMemo.Verify)
+        {
+            for(var n=0;n<count;n++){var at=offset+6*n;vertices[at]=hit[3*n];vertices[at+1]=hit[3*n+1];vertices[at+2]=hit[3*n+2];}
+            return;
+        }
+        Sys4NativeSpriteTransformMath.TransformCoordinatesRange(matrix,vertices,offset,count,threshold);
+        for(var n=0;n<count;n++){var at=offset+6*n;memoValue[3*n]=vertices[at];memoValue[3*n+1]=vertices[at+1];memoValue[3*n+2]=vertices[at+2];}
+        if(hit!=null)TransformMemo.RequireSame(hit,memoValue,0,3*count);
+        else TransformMemo.Store(memoKey,length,hash,memoValue,0,3*count);
     }
     internal void SetTransform(uint[] value)
     {

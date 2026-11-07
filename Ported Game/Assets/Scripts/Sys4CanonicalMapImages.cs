@@ -10,10 +10,10 @@ namespace Kamidori.Scripting
 // closure, in the canonical route's order: SETMAPTEX map/layer/object textures (+ READICON column 6) -> DRAWMINIMAP size recipes -> DRAWCHP portraits (columns 0..2,
 // divided) -> DRAWCH unit sprites (column 7, key 0xFF00) -> FIELD slot142 column 8 -> literal 0x1F8 creations -> BTL literal key -1 sites -> BTL battlers
 // (columns 11..14) -> BTL column 9 (divided) and master column 15. Image ids come only from literal 0x55 writes in prepared closure scripts; every load site they feed
-// is checked structurally (fails closed). Append-namespace ids (nonzero high byte) are not mounted cold and are reported unprepared.
+// is checked structurally (fails closed). Append-namespace ids (nonzero high byte) are prepared only when mounted (668); others are reported unprepared.
 internal sealed class Sys4CanonicalMapImages
 {
-    internal const int SetMapTex = 17553, ReadIcon = 17496, DrawCh = 17493, DrawMiniMap = 17523, DrawChp = 13362, Field = 17735, Btl = 17551;
+    internal const int SetMapTex = 17553, ReadIcon = 17496, DrawCh = 17493, DrawMiniMap = 17523, DrawChp = 13362, Field = 17735, Btl = 17551, SetHallTex = 17554;
 
     internal enum FactKind { Map, Portrait, Sprite, Column8, BattleLiteral, Battler, Column9, Column15 }
     internal readonly struct Fact
@@ -85,12 +85,25 @@ internal sealed class Sys4CanonicalMapImages
             spriteKey = 0xff000000u | (0xFF00u & 0xffffffu);
             spriteIds = MasterColumn(c => c == 7).Distinct().OrderBy(v => v).ToList();
         }
+        // 669C room decorations: SETHALLTEX (called by RENDERMAP after SETROOM) loads 0x2A4193[record] of every bound room with 0x1F9@0x2B0 into slot 72+k (0x50@0x240),
+        // key local E = -1 (0x51@0x294), undivided. Image ids: literal writes into 0x2A4193..+1000 (HAINIT and mounted $n$HAINIT records).
+        if (scripts.TryGetValue(SetHallTex, out var setHallTex))
+        {
+            var sh = setHallTex.Script.Instructions; Sys4Instruction H(int o) => sh.Single(i => i.ByteOffset == o);
+            Require(H(0x25C).Opcode == 0x61 && H(0x25C).Argument(0).Type == 12 && H(0x25C).Argument(0).RawValue == 1 && H(0x25C).Argument(1).Type == 3 && H(0x25C).Argument(1).RawValue == 0x2A4193
+                && H(0x240).Opcode == 0x50 && H(0x240).Argument(1).Type == 0 && H(0x240).Argument(1).RawValue == 72
+                && H(0x294).Opcode == 0x51 && H(0x294).Arguments.Select(x => x.RawValue).SequenceEqual(new uint[] { 0xE, 0, 1 })
+                && H(0x2B0).Opcode == 0x1f9 && H(0x2B0).Argument(0).Type == 12 && H(0x2B0).Argument(0).RawValue == 1 && H(0x2B0).Argument(2).Type == 9 && H(0x2B0).Argument(2).RawValue == 0xE
+                && sh.Count(i => i.Opcode == 0x1f9) == 1,
+                "SETHALLTEX loads room picture 0x2A4193[record] with 0x1F9@0x2B0 into slot 72+k, key local E=-1");
+            plain = plain.Concat(writes.Where(w => In(w.i.Argument(0).RawValue, 0x2A4193, 1000)).Select(w => unchecked((int)w.i.Argument(1).RawValue)).Where(v => v > 0));
+        }
         var objects = writes.Where(w => In(w.i.Argument(0).RawValue, 0x2A363E, 0x2A36A2 - 0x2A363E)).Select(w => unchecked((int)w.i.Argument(1).RawValue)).Where(v => v > 0);
         var mapWatch = System.Diagnostics.Stopwatch.StartNew();
         foreach (var (ids, divided) in new[] { (plain, false), (objects, true) })
             foreach (var id in ids.Distinct().OrderBy(x => x))
             {
-                if ((id >> 24) != 0) { r.AppendUnprepared.Add(id); continue; }
+                if (Sys4CanonicalScriptClosure.AppendUnmounted(id, scripts)) { r.AppendUnprepared.Add(id); continue; }
                 var prepared = prepareImage(id, divided); r.MapPixels += (long)prepared.Width * prepared.Height; r.MapFacts.Add(new Fact(FactKind.Map, 0, id, divided, 0, prepared));
             }
         // DRAWMINIMAP (called by FIELD) creates kind0 slots 66/67/68 sized 32+10*global4287 by 32+10*global4288. Map sizes: every literal 0x55 global4287 write in prepared scripts
@@ -129,8 +142,8 @@ internal sealed class Sys4CanonicalMapImages
                 "DRAWCHP loads divided portrait 0x538C4[unit][0..2] into slot 69");
             portraitIds = MasterColumn(c => c <= 2).Distinct().OrderBy(v => v).ToList();
         }
-        foreach (var id in portraitIds) { if ((id >> 24) != 0) { r.AppendUnprepared.Add(id); continue; } var prepared = prepareImage(id, true); r.Portraits++; r.MapPixels += (long)prepared.Width * prepared.Height; r.MapFacts.Add(new Fact(FactKind.Portrait, 0, id, true, 0, prepared)); }
-        foreach (var id in spriteIds) { if ((id >> 24) != 0) { r.AppendUnprepared.Add(id); continue; } var prepared = prepareKeyedImage(id, spriteKey); r.Sprites++; r.MapPixels += (long)prepared.Width * prepared.Height; r.MapFacts.Add(new Fact(FactKind.Sprite, 0, id, false, spriteKey, prepared)); }
+        foreach (var id in portraitIds) { if (Sys4CanonicalScriptClosure.AppendUnmounted(id, scripts)) { r.AppendUnprepared.Add(id); continue; } var prepared = prepareImage(id, true); r.Portraits++; r.MapPixels += (long)prepared.Width * prepared.Height; r.MapFacts.Add(new Fact(FactKind.Portrait, 0, id, true, 0, prepared)); }
+        foreach (var id in spriteIds) { if (Sys4CanonicalScriptClosure.AppendUnmounted(id, scripts)) { r.AppendUnprepared.Add(id); continue; } var prepared = prepareKeyedImage(id, spriteKey); r.Sprites++; r.MapPixels += (long)prepared.Width * prepared.Height; r.MapFacts.Add(new Fact(FactKind.Sprite, 0, id, false, spriteKey, prepared)); }
         // FIELD 0x1F9@0x1BF0C reloads unit slot 142 from 0x538C4[global538C2][8] (0x12C@0x1BEC4, stride15) with key local542E=-1 (0x51@0x1BEF0).
         // Column8 of 0x538C4 is filled only by the same SETCH/SETEN row copies (verified above for column7), so its sources are master column8 literal writes.
         if (scripts.TryGetValue(Field, out var fieldScript))
@@ -140,24 +153,29 @@ internal sealed class Sys4CanonicalMapImages
                 && F(0x1BEC4).Argument(3).RawValue == 15 && F(0x1BEC4).Argument(4).Type == 0 && F(0x1BEC4).Argument(4).RawValue == 8 && F(0x1BEF0).Opcode == 0x51 && F(0x1BEF0).Arguments.Select(x => x.RawValue).SequenceEqual(new uint[] { 0x542E, 0, 1 })
                 && F(0x1BF0C).Opcode == 0x1f9 && F(0x1BF0C).Argument(0).Type == 12 && F(0x1BF0C).Argument(0).RawValue == 3 && F(0x1BF0C).Argument(1).RawValue == 142 && F(0x1BF0C).Argument(2).Type == 9 && F(0x1BF0C).Argument(2).RawValue == 0x542E,
                 "FIELD 0x1F9@0x1BF0C loads 0x538C4[538C2][8] into slot142 with key local542E=-1");
+            // 669F skill area patterns: FIELD 0x1F9@0x18ED8 loads G3B1680[skill] (0x61@0x18EA0) into slot 42 with key local542C = -1 (0x51@0x18EBC), plain.
+            // Image ids: literal writes into 0x3B1680..+1000 (SKINIT and mounted $n$SKINIT).
+            Require(F(0x18EA0).Opcode == 0x61 && F(0x18EA0).Argument(0).Type == 12 && F(0x18EA0).Argument(0).RawValue == 3 && F(0x18EA0).Argument(1).RawValue == 0x3B1680
+                && F(0x18EBC).Opcode == 0x51 && F(0x18EBC).Arguments.Select(x => x.RawValue).SequenceEqual(new uint[] { 0x542C, 0, 1 })
+                && F(0x18ED8).Opcode == 0x1f9 && F(0x18ED8).Argument(0).Type == 12 && F(0x18ED8).Argument(0).RawValue == 3 && F(0x18ED8).Argument(1).Type == 0 && F(0x18ED8).Argument(1).RawValue == 42
+                && F(0x18ED8).Argument(2).Type == 9 && F(0x18ED8).Argument(2).RawValue == 0x542C,
+                "FIELD 0x1F9@0x18ED8 loads skill area pattern 0x3B1680[skill] into slot 42 with key -1");
+            foreach (var id in writes.Where(w => In(w.i.Argument(0).RawValue, 0x3B1680, 1000)).Select(w => unchecked((int)w.i.Argument(1).RawValue)).Where(v => v > 0).Distinct().OrderBy(v => v))
+            {
+                if (Sys4CanonicalScriptClosure.AppendUnmounted(id, scripts)) { r.AppendUnprepared.Add(id); continue; }
+                if (loader != null && loader.HasVariant(id, 0u, false)) continue;
+                var prepared = prepareImage(id, false); r.MapPixels += (long)prepared.Width * prepared.Height; r.MapFacts.Add(new Fact(FactKind.Map, 0x18ED8, id, false, 0, prepared));
+            }
             foreach (var id in MasterColumn(c => c == 8).Distinct().OrderBy(v => v))
             {
-                if ((id >> 24) != 0) { r.AppendUnprepared.Add(id); continue; }
+                if (Sys4CanonicalScriptClosure.AppendUnmounted(id, scripts)) { r.AppendUnprepared.Add(id); continue; }
                 if (loader != null && loader.HasVariant(id, 0u, false)) continue;
                 var prepared = prepareImage(id, false); r.Column8++; r.MapPixels += (long)prepared.Width * prepared.Height; r.MapFacts.Add(new Fact(FactKind.Column8, 0, id, false, 0u, prepared));
             }
         }
         // Literal kind0 creations (0x1F8 slot/width/height/kind all int literals) in prepared FIELD-side closure scripts get one fresh occurrence per recipe not already pooled
         // (retired occurrences are physically re-created); kind1/2 targets and computed sizes stay explicit per consumer.
-        foreach (var s in scripts.Values.ToArray())
-            foreach (var c in s.Script.Instructions.Where(i => i.Opcode == 0x1f8 && i.ArgumentCount == 4 && i.Arguments.All(x => x.Type == 0) && i.Argument(3).RawValue <= 2))
-            {
-                var rc = (unchecked((int)c.Argument(0).RawValue), unchecked((int)c.Argument(1).RawValue), unchecked((int)c.Argument(2).RawValue), unchecked((int)c.Argument(3).RawValue));
-                if (rc.Item1 < 0 || rc.Item1 >= 1000 || rc.Item2 <= 0 || rc.Item3 <= 0 || creator.HasOccurrenceRecipe(rc.Item1, rc.Item2, rc.Item3, rc.Item4) || !r.LiteralCreations.Add(rc)) continue;
-                var ck = keys.Next(); creator.PrepareOccurrence32(rc.Item1, rc.Item2, rc.Item3, rc.Item4, ck, rc.Item4 != 0 && device.Profile.OpaqueCapability464);
-                // Kind1/2 render targets follow the SC0000 helper recipe: selected native target plus the sprite's selected-destination setup.
-                if (rc.Item4 != 0) { var ct = raster.PreparedTarget(ck); raster.SelectNativeTarget(ck, ct); sprite.PrepareSelectedDestinationForSetup(ck, ct); r.TargetCreations++; }
-            }
+        r.TargetCreations+=PrepareLiteralCreations842(scripts,device,raster,sprite,creator,keys,r.LiteralCreations);
         if (r.TargetCreations > 0) device.Targets.SelectCurrent(-1);
         r.MapSummaryPixels = r.MapPixels; r.MapMilliseconds = mapWatch.Elapsed.TotalMilliseconds;
         if (!prepareBattle || !scripts.TryGetValue(Btl, out var btl)) return r;
@@ -182,33 +200,99 @@ internal sealed class Sys4CanonicalMapImages
             && new[] { 0x6AF8, 0x6BA0 }.All(o => B(o).Opcode == 0x1f9 && B(o).Argument(0).Type == 12 && B(o).Argument(0).RawValue == 0 && B(o).Argument(2).Type == 9 && B(o).Argument(2).RawValue == 0xFF1)
             && new[] { 0x6ADC, 0x6B84 }.All(o => B(o).Opcode == 0x51 && B(o).Argument(0).RawValue == 0xFF1 && B(o).Argument(1).RawValue == 0 && B(o).Argument(2).RawValue == 1),
             "BTL 0x1F9@0x6AF8/0x6BA0 load 0x538C4[unit][11..14] with key -1 (local 3 in {13,12,11} by literal movs, or literal 14)");
+        // 669I battler-image change (routine 0xC318, side loop local D = 0..1: 0x55@0xC32C, 0x5C@0xC368 D < 2): 0x223@0xCC8C composites into slot 0x2D + D
+        // (0x50@0xCC54), whose 004862B0 target step re-creates an empty slot from reference slot36 (1024x576) with its kind (2); 0x1FA@0xCEF8/0xCF04 release
+        // slots 45/46 at the routine's end, so one fresh kind2 occurrence per slot (recycled on release) with its queued composite destination.
+        Require(B(0xC32C).Opcode == 0x55 && B(0xC32C).Arguments.Select(a => (a.Type, a.RawValue)).SequenceEqual(new[] { (9u, 0xDu), (0u, 0u) })
+            && B(0xC368).Opcode == 0x5c && B(0xC368).Arguments.Select(a => (a.Type, a.RawValue)).SequenceEqual(new[] { (9u, 0xFEBu), (9u, 0xDu), (0u, 2u) })
+            && B(0xCC54).Opcode == 0x50 && B(0xCC54).Arguments.Select(a => (a.Type, a.RawValue)).SequenceEqual(new[] { (9u, 0xFEDu), (0u, 0x2Du), (9u, 0xDu) })
+            && B(0xCC8C).Opcode == 0x223 && B(0xCC8C).Argument(1).Type == 9 && B(0xCC8C).Argument(1).RawValue == 0xFED
+            && B(0xCEF8).Opcode == 0x1fa && B(0xCEF8).Argument(0).RawValue == 0x2D && B(0xCF04).Opcode == 0x1fa && B(0xCF04).Argument(0).RawValue == 0x2E,
+            "BTL 0x223@0xCC8C composites into slot 0x2D + side (side loop D < 2), released at 0xCEF8/0xCF04");
+        foreach (var slot in new[] { 0x2D, 0x2E })
+        {
+            var queueKind=device.QueueHost.ShaderLevelB614<2?2:1;
+            if (creator.HasOccurrenceRecipe(slot, 1024, 576, queueKind)) continue;
+            var ck = keys.Next(); creator.PrepareOccurrence32(slot, 1024, 576, queueKind, ck, device.Profile.OpaqueCapability464);
+            var ct = raster.PreparedTarget(ck); raster.SelectNativeTarget(ck, ct); sprite.PrepareSelectedDestinationForSetup(ck, ct);
+            device.QueueHost.PrepareCreatedDestination(slot, ck); r.TargetCreations++;
+        }
+        device.Targets.SelectCurrent(-1);
         foreach (var id in MasterColumn(c => c is >= 11 and <= 14).Distinct().OrderBy(v => v))
         {
-            if ((id >> 24) != 0) { r.BattlerAppendUnprepared.Add(id); continue; }
+            if (Sys4CanonicalScriptClosure.AppendUnmounted(id, scripts)) { r.BattlerAppendUnprepared.Add(id); continue; }
             if (loader != null && loader.HasVariant(id, 0u, false)) continue;
             var prepared = prepareImage(id, false); r.Battlers++; r.MapPixels += (long)prepared.Width * prepared.Height; r.BattleFacts.Add(new Fact(FactKind.Battler, 0, id, false, 0, prepared));
         }
-        // BTL 0x249@0x110C8/0x11868 load 0x538C4[unit][9] divided with key -1 (0x12C@0x11080 literal column 9; preceding sub 0,1);
+        // BTL 0x249@0x110C8 loads 0x538C4[unit][9] divided with key -1 (0x12C@0x11080 literal column 9; preceding sub 0,1); 669J: 0x249@0x11868 loads column 10
+        // (0x12C@0x11820), not 9 - see below;
         // BTL 0x1F9@0x11E40/0x121B0 load master 0x2D3018[642C9[2D2845]][15] (0x12C@0x11DC8 stride 17 column 15) plain with key -1.
         Require(B(0x11080).Opcode == 0x12c && B(0x11080).Argument(1).RawValue == 0x538C4 && B(0x11080).Argument(3).RawValue == 15 && B(0x11080).Argument(4).Type == 0 && B(0x11080).Argument(4).RawValue == 9
             && B(0x110C8).Opcode == 0x249 && B(0x110C8).Argument(0).Type == 12 && B(0x110C8).Argument(0).RawValue == 0 && B(0x110AC).Opcode == 0x51 && B(0x110AC).Argument(1).RawValue == 0 && B(0x110AC).Argument(2).RawValue == 1
             && B(0x11DC8).Opcode == 0x12c && B(0x11DC8).Argument(1).RawValue == 0x2D3018 && B(0x11DC8).Argument(3).RawValue == 17 && B(0x11DC8).Argument(4).Type == 0 && B(0x11DC8).Argument(4).RawValue == 15
             && B(0x11E40).Opcode == 0x1f9 && B(0x11E24).Opcode == 0x51 && B(0x11E24).Argument(1).RawValue == 0 && B(0x11E24).Argument(2).RawValue == 1,
             "BTL 0x249@0x110C8 loads 0x538C4[unit][9] divided, 0x1F9@0x11E40 loads master 0x2D3018[row][15] plain, both with key -1");
-        foreach (var id in MasterColumn(c => c == 9).Distinct().OrderBy(v => v))
+        // 669F battle frame-sheet animations (BTANINIT kind != 0; offsets of the effective ENG_Patched BTL.BIN 8687a3d9…): 0x249@0x10BA4 loads G3B6E2B[family] divided with key local FED = -1 (0x51@0x10B88) after
+        // the kind test 0x61@0x10AD4/0x5A@0x10AF0 (kind 1 takes 0x249@0x10B44 with literal key 0xFF00 instead; no authored kind-1 family exists, so it fails closed).
+        Require(B(0x10AB8).Opcode == 0xa0 && B(0x10AD4).Opcode == 0x61 && B(0x10AD4).Argument(1).RawValue == 0x3B6E31 && B(0x10AF0).Opcode == 0x5a && B(0x10AF0).Argument(2).Type == 0 && B(0x10AF0).Argument(2).RawValue == 1
+            && B(0x10B44).Opcode == 0x249 && B(0x10B44).Argument(2).Type == 0 && B(0x10B44).Argument(2).RawValue == 0xFF00
+            && B(0x10B6C).Opcode == 0x61 && B(0x10B6C).Argument(1).RawValue == 0x3B6E2B && B(0x10B88).Opcode == 0x51 && B(0x10B88).Arguments.Select(x => x.RawValue).SequenceEqual(new uint[] { 0xFED, 0, 1 })
+            && B(0x10BA4).Opcode == 0x249 && B(0x10BA4).Argument(0).Type == 12 && B(0x10BA4).Argument(0).RawValue == 0 && B(0x10BA4).Argument(2).Type == 9 && B(0x10BA4).Argument(2).RawValue == 0xFED,
+            "BTL loads frame-sheet families: kind 1 0x249@0x10B44 key 0xFF00, other kinds 0x249@0x10BA4 divided key -1");
+        foreach (var anim in scripts.Values.Where(s => s.LogicalId.EndsWith("BTANINIT.BIN", StringComparison.OrdinalIgnoreCase)).SelectMany(s => new Kamidori.Runtime.Sys4BattleMovieCatalog(s.Script).ImageSources).Distinct().OrderBy(v => v.Resource))
         {
-            if ((id >> 24) != 0) { r.BattlerAppendUnprepared.Add(id); continue; }
+            Require(anim.Kind != 1, "kind-1 battle frame sheet " + anim.Resource + " (key 0xFF00 divided variant not prepared)");
+            if (Sys4CanonicalScriptClosure.AppendUnmounted(anim.Resource, scripts)) { r.BattlerAppendUnprepared.Add(anim.Resource); continue; }
+            if (loader != null && loader.HasVariant(anim.Resource, 0u, true)) continue;
+            var prepared = prepareImage(anim.Resource, true); r.MapPixels += (long)prepared.Width * prepared.Height; r.BattleFacts.Add(new Fact(FactKind.Column9, 0x10BA4, anim.Resource, true, 0, prepared));
+        }
+        // 669J: BTL 0x249@0x11868 loads 0x538C4[F29C8[3B2BAD]][10] divided into slot 43 with key FEC = -1 (0x12C@0x11820 literal column 10, 0x51@0x1184C), reached
+        // only when column 10 is non-zero (0x12C@0x116C4 + 0x5A@0x116F0); column 10 comes from the same SETCH/SETEN master row copies, so its sources are master column 10.
+        Require(B(0x11820).Opcode == 0x12c && B(0x11820).Argument(1).RawValue == 0x538C4 && B(0x11820).Argument(3).RawValue == 15 && B(0x11820).Argument(4).Type == 0 && B(0x11820).Argument(4).RawValue == 10
+            && B(0x1184C).Opcode == 0x51 && B(0x1184C).Arguments.Select(x => x.RawValue).SequenceEqual(new uint[] { 0xFEC, 0, 1 })
+            && B(0x11868).Opcode == 0x249 && B(0x11868).Argument(0).Type == 12 && B(0x11868).Argument(0).RawValue == 0 && B(0x11868).Argument(2).Type == 9 && B(0x11868).Argument(2).RawValue == 0xFEC,
+            "BTL 0x249@0x11868 loads 0x538C4[unit][10] divided with key -1");
+        foreach (var id in MasterColumn(c => c is 9 or 10).Distinct().OrderBy(v => v))
+        {
+            if (Sys4CanonicalScriptClosure.AppendUnmounted(id, scripts)) { r.BattlerAppendUnprepared.Add(id); continue; }
             if (loader != null && loader.HasVariant(id, 0u, true)) continue;
             var prepared = prepareImage(id, true); r.Column9Count++; r.MapPixels += (long)prepared.Width * prepared.Height; r.BattleFacts.Add(new Fact(FactKind.Column9, 0, id, true, 0, prepared));
         }
         foreach (var id in writes.Where(w => w.i.Argument(0).RawValue is var g && g >= 0x2D3018 && g < 0x2DB4E8 && (g - 0x2D3018) % 17 == 15).Select(w => unchecked((int)w.i.Argument(1).RawValue)).Where(v => v > 0).Distinct().OrderBy(v => v))
         {
-            if ((id >> 24) != 0) { r.BattlerAppendUnprepared.Add(id); continue; }
+            if (Sys4CanonicalScriptClosure.AppendUnmounted(id, scripts)) { r.BattlerAppendUnprepared.Add(id); continue; }
             if (loader != null && loader.HasVariant(id, 0u, false)) continue;
             var prepared = prepareImage(id, false); r.Column15Count++; r.MapPixels += (long)prepared.Width * prepared.Height; r.BattleFacts.Add(new Fact(FactKind.Column15, 0, id, false, 0, prepared));
         }
         return r;
     }
+    // Same source-derived ordinary literal creation/queue recipe, shared with
+    // restored cold preparation. Caller restores selected target afterwards.
+    internal static int PrepareLiteralCreations842(IReadOnlyDictionary<int,Sys4ResolvedScript> scripts,Sys4CanonicalDeviceStack device,
+        Sys4PreparedTargetRaster raster,Sys4PreparedSpriteRasterHost sprite,Sys4PreparedNativeSurfaceCreation creator,Sys4HostKeyCursor keys,
+        SortedSet<(int,int,int,int)> recipes)
+    {
+        int targets=0;
+        foreach (var s in scripts.Values.ToArray())
+            foreach (var c in s.Script.Instructions.Where(i => i.Opcode == 0x1f8 && i.ArgumentCount == 4 && i.Arguments.All(x => x.Type == 0) && i.Argument(3).RawValue <= 2))
+            {
+                var rc = (unchecked((int)c.Argument(0).RawValue), unchecked((int)c.Argument(1).RawValue), unchecked((int)c.Argument(2).RawValue), unchecked((int)c.Argument(3).RawValue));
+                if (rc.Item1 < 0 || rc.Item1 >= 1000 || rc.Item2 <= 0 || rc.Item3 <= 0 || creator.HasOccurrenceRecipe(rc.Item1, rc.Item2, rc.Item3, rc.Item4) || !recipes.Add(rc)) continue;
+                var ck = keys.Next(); creator.PrepareOccurrence32(rc.Item1, rc.Item2, rc.Item3, rc.Item4, ck, rc.Item4 != 0 && device.Profile.OpaqueCapability464);
+                // Kind1/2 render targets follow the SC0000 helper recipe: selected native target plus the sprite's selected-destination setup.
+                if (rc.Item4 != 0) {
+                    var ct = raster.PreparedTarget(ck); raster.SelectNativeTarget(ck, ct); sprite.PrepareSelectedDestinationForSetup(ck, ct);device.QueueHost.PrepareCreatedDestination(rc.Item1,ck);targets++;
+                    var queueKind=device.QueueHost.ShaderLevelB614<2?2:1;
+                    if(rc.Item4!=queueKind&&!creator.HasOccurrenceRecipe(rc.Item1,rc.Item2,rc.Item3,queueKind))
+                    {
+                        var qk=keys.Next();creator.PrepareOccurrence32(rc.Item1,rc.Item2,rc.Item3,queueKind,qk,device.Profile.OpaqueCapability464);
+                        var qt=raster.PreparedTarget(qk);raster.SelectNativeTarget(qk,qt);sprite.PrepareSelectedDestinationForSetup(qk,qt);device.QueueHost.PrepareCreatedDestination(rc.Item1,qk);targets++;
+                    }
+                }
+            }
+        return targets;
+    }
+
 }
 
 }

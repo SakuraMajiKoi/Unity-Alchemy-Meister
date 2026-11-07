@@ -18,6 +18,11 @@ internal sealed class Sys4NativeStartupSoundConfig
     internal int Voice { get; } = 1;
     internal int Se { get; } = 1;
     internal int[] Volume { get; } = { -1, -1, -1, -1, -1 };
+    internal bool CompleteStoredInput725 {get;}
+    internal int StoredSound725 {get;}
+    internal Sys4NativeSoundInput724? StoredInput923 {get;private set;}
+    private readonly int[]? storedVolumes725;
+    internal int StoredVolume725(int bank)=>storedVolumes725==null?throw new InvalidOperationException("Stored input is unbound."):storedVolumes725[bank];
 
     private Sys4NativeStartupSoundConfig(int? noSetMusic)
     {
@@ -29,6 +34,23 @@ internal sealed class Sys4NativeStartupSoundConfig
     {
         if (sys4ini == null) throw new ArgumentNullException(nameof(sys4ini));
         return new Sys4NativeStartupSoundConfig(Sys4IndexReader.ReadStartupInteger(sys4ini, "NOSETMUSIC"));
+    }
+
+    private Sys4NativeStartupSoundConfig(int sound,int music,int se,int voice,int[] volumes)
+    {
+        StoredSound725=sound;Music=music;Se=se;Voice=voice;
+        Array.Copy(volumes,Volume,Volume.Length);storedVolumes725=(int[])volumes.Clone();CompleteStoredInput725=true;
+    }
+    //An explicit complete stored-input projection, NOT a guessed merge with
+    //authored defaults or proof of persistence/parser ordering. Missing keys
+    //refuse before any host allocation or owner mutation.
+    internal static Sys4NativeStartupSoundConfig FromCompleteStoredInput725(Sys4NativeSoundInput724 input)
+    {
+        if(input==null)throw new ArgumentNullException(nameof(input));
+        int Read(string key)=>input.TryRead(key,out int value)?value:throw new InvalidOperationException("Incomplete stored sound startup input: "+key);
+        int sound=Read("Sound"),music=Read("Music"),se=Read("SE"),voice=Read("Voice");
+        var volumes=new int[5];for(int n=0;n<volumes.Length;n++)volumes[n]=Read("Volume"+n);
+        return new Sys4NativeStartupSoundConfig(sound,music,se,voice,volumes){StoredInput923=input};
     }
 
     // 00469DB0 stores sound:Music at music base +408; every music operation then

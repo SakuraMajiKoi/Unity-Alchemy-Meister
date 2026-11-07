@@ -1,0 +1,78 @@
+"""Finalize the verified prepared-music capability; never start user presentation."""
+from pathlib import Path
+import json,hashlib,runpy,subprocess,re,datetime,uuid
+r=Path.cwd();a=r/'Tools/Artifacts/Room702';b=r/'Tools/Artifacts/Frontend576/CodexRoom702B'
+read=lambda p:json.loads(p.read_text(encoding='utf-8'));sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+def pin(p):return dict(path=p.relative_to(r).as_posix(),sha256=sha(p))
+def create(p,d):
+ with p.open('x',encoding='utf-8') as f:json.dump(d,f,indent=2)
+def update(p,d):p.write_text(json.dumps(d,indent=2)+'\n',encoding='utf-8')
+assert not (a/'finalized.json').exists()
+identity=read(b/'execution.json');assert identity['status']=='PASS' and not identity['violations']
+assert len(read(a/'AcceptanceB/stages.json'))==6 and all(x['exit']==0 for x in read(a/'AcceptanceB/stages.json'))
+runs={k:'Tools/Artifacts/Frontend576/CodexRoom702Player'+tag+'B' for k,tag in [('repeatRun','Repeat'),('galleryRun','Gallery'),('musicRun','Music'),('appendixRun','Appendix'),('titleRun','Title'),('extraRun','Extra')]}
+for k,path in runs.items():
+ e=read(r/path/'execution.json');i=read(r/path/'intent.json')
+ assert e['status']=='PASS' and e['ownedProcessRetired'] and not e['changedPins'] and '--user-room-presentation700' not in i['command']
+ assert all(i['buildIdentity'][key]==identity[key] for key in ('assemblySha256','executableSha256'))
+ if k!='extraRun':assert e['frames'] and all(Path(x['path']).name=='title688.png' and x['sha256']=='b382f3e1fc0c225782042aceeb5965521f7a4ff656c56ea3d97dcb85431d8dd0' for x in e['frames'])
+for p in read(b/'intent.json')['sources']:assert sha(r/p['path'])==p['sha256']
+for name,count in [('prepared-music-policy.json',10),('user-profile-policy.json',22),('replay-policy.json',11)]:assert read(a/'PolicyB'/name)['checks']==count
+intent=read(r/runs['repeatRun']/'intent.json');assert '--canonical-replay702-prepare' in intent['command']
+events=(r/runs['repeatRun']/'Reference/replay699-events.txt').read_text(encoding='utf-8');assert events.count('first native message ID-only/black publication/voice PASS')==2 and 'two visits held skip/release/Confirm clean ROOM return PASS' in events
+old={x['path']:x['sha256'] for x in read(r/'Tools/Artifacts/Frontend576/CodexRoom701D/intent.json')['sources']};new={x['path']:x['sha256'] for x in read(b/'intent.json')['sources']}
+changed=[p for p in new if old.get(p)!=new[p]]
+assert sorted(Path(p).name for p in changed)==sorted(['Sys4CanonicalAdvText.cs','Sys4CanonicalReplayPlayback698.cs','Sys4CanonicalFieldDevelopment.cs','Sys4CanonicalBootstrapClient.cs']) and not set(old)-set(new)
+guard=[]
+for name in ['Sys4CanonicalRegisteredSources.cs','Sys4CanonicalScenarioSourceGuard.cs','Sys4UserRoomPresentation700.cs','Sys4CanonicalGallery693.cs','Sys4CanonicalReplay696.cs','Sys4NativeImagePreparation701.cs','Sys4Vm.NativeSurfaces.cs']:
+ p=r/'Ported Game/Assets/Scripts'/name;assert sha(p)==old[p.relative_to(r).as_posix()];guard.append(pin(p))
+create(a/'source-audit.json',dict(status='PASS_SCOPED',changed=changed,unchangedSourceAdmissionAndGuard=guard,scope='Existing exact432E reader/hash/origin, general VFS/dependency guards, Gallery and native colour-key correction unchanged. Prepared music consumes only the same root object while its VM/origin/profile capability is live; no new source resolution. Guarded diagnostic substitutes literals before original lookup and uses header-backed black images. No normal protected-presentation acceptance.'))
+exec(compile((r/'Tools/Automation/Ledger-CodexRoom693.py').read_text().replace('693','702').replace('FB-058','FB-067'),'Ledger702','exec'),{})
+h=runpy.run_path(str(r/'Tools/Automation/Workflow-Hygiene.py'));reg=h['load'](r,'Doc/WorkflowFailures.json')
+tooling=dict(status='RETAINED_TOOL_DISCOVERY_FAILURES',scope='Read-only discovery, no game/reference/user-process mutation',errors=['Optional Get-Content Tools/Artifacts/Room698/ControlA/replay-control.json found no file; corrected by rg --files to AuditA before reading evidence.','rg Sys4CanonicalLoopMusic.cs failed because it is not the actual source path; corrected by directory-scoped search to Sys4CanonicalLoopMusicPreparation.cs.','Get-Process user PID24176 returned no process, exit1; recorded as exited observation, no process controlled.'])
+create(a/'tooling-observations.json',tooling);sig='Room702 read-only optional/guessed source discovery errors, corrected through scoped file search'
+h['record_failure'](r,dict(test='Room702-tooling',subsystem='Room702',build=None,classification='observed-failure',normalized_signature=sig,raw_signature=json.dumps(tooling),evidence=pin(a/'tooling-observations.json')),reg)
+setups=[]
+for p in sorted((r/'Tools/Artifacts/Frontend576').glob('CodexRoom702Player*/Player.log')):
+ for ms in re.findall(r'CANONICAL_FIELD_DEVELOPMENT_PREPARED setupMs=([0-9.]+)',p.read_text(encoding='utf-8',errors='replace')):setups.append(dict(run=p.parent.relative_to(r).as_posix(),setupMs=float(ms)))
+assert setups and max(x['setupMs'] for x in setups)>2000
+create(a/'loading-observations.json',dict(status='FAIL_2S_CEILING',setups=setups,scope='Setup diagnostic counters only, not full launch/action-to-control readiness. Loading prerequisite remains unmet; no background playtester.'))
+sig='Room702 setup/loading remains above2s; end-to-end loading acceptance open'
+h['record_failure'](r,dict(test='Room702-loading',subsystem='Room702',build='CodexRoom702B',classification='observed-failure',normalized_signature=sig,raw_signature=sig,evidence=pin(a/'loading-observations.json')),reg);h['save'](r,'Doc/WorkflowFailures.json',reg)
+fail={k:v for k,v in reg['entries'].items() if v['subsystem']=='Room702'};create(a/'complete-failure-snapshot.json',fail)
+entry=next(x for x in read(r/'Doc/FrameBudgetLedger.json')['entries'] if x['id']=='FB-067');create(a/'performance-summary.json',dict(status='OPEN_HARD_33MS',observations=entry['observations'],scope='Every complete measured >16.67ms row retained; mixed setup/diagnostic/active scope, hard33ms/native/C3 open.'))
+pins=[pin(p) for p in [b/'execution.json',b/'intent.json',a/'source-audit.json',a/'PolicyB/prepared-music-policy.json',a/'acceptance-planB.json',a/'AcceptanceB/stages.json']+[r/path/n for path in runs.values() for n in ('execution.json','intent.json')]]
+create(a/'adopted-room.json',dict(build=b.relative_to(r).as_posix(),**runs,pins=pins))
+launcher=r/'Tools/Automation/Launch-CodexRoom702.py';assert not launcher.exists()
+launcher.write_text((r/'Tools/Automation/Launch-CodexRoom701.py').read_text(encoding='utf-8').replace('Room701','Room702').replace('exact701','exact702'),encoding='utf-8')
+wrapper=r/'Play Eushully Room Development.cmd'
+with (a/'prior-room-wrapper.cmd').open('xb') as f:f.write(wrapper.read_bytes())
+wrapper.write_bytes(wrapper.read_bytes().replace(b'Launch-CodexRoom701.py',b'Launch-CodexRoom702.py'))
+checks=[]
+for cmd in [['C:/Python314/python.exe','-I','-S','-B','-X','utf8',str(launcher),'--check-only'],'C:\\Windows\\System32\\cmd.exe /d /s /c ""Play Eushully Room Development.cmd" --check-only"']:
+ x=subprocess.run(cmd,cwd=r,capture_output=True,timeout=60);checks.append(dict(command=cmd,exit=x.returncode,stdout=x.stdout.decode('utf-8',errors='replace'),stderr=x.stderr.decode('utf-8',errors='replace')));assert x.returncode==0,checks[-1]
+create(a/'launcher-check.json',dict(status='PASS',checks=checks,scope='Python and actual CMD command-only checks, no user-profile process launched.'))
+scope='702 reproduced common-preparation registered-root music refusal and corrected same-instance/live-origin reuse;10+22+11 policy checks and six exact-binary guarded routes PASS. Normal first Replay remains user-only confirmation; no new root/source admission, shipping save/native/performance/C3/loading promotion.'
+with (r/'Doc/EushullyRoom702.md').open('a',encoding='utf-8') as f:
+ f.write('\n\n## Verified702B\n\n'+scope+'\n\nAssembly '+identity['assemblySha256']+'. '+', '.join(k+' '+format(read(r/path/'execution.json')['seconds'],'.2f')+'s PASS' for k,path in runs.items())+'. Two complete common-preparation/opaque Replay entries, skip/release/Confirm, HMODE/Room return verified; owned processes retired, pins unchanged, safe Title hash unchanged. Python/CMD user launcher check-only PASS; familiar Room command adopts702B. Old artifacts and dirty work preserved.\n\nAll failures and slow frames FB-067 retained; setup loading still exceeds2s, hard33ms/native/C3 open, no playtester. Primary owns coupled integration, no new delegation/model/token/cost claim.\n\nCurrent User test **must**: close old player, run Play Eushully Room Development.cmd, open Replay and select only the first preview. Verify normal playback, advance/hold-release Ctrl, finish, re-enter the same preview and return to Room. Other Replay roots remain refused. No protected screenshots/words/voices requested. Gallery701D is user-confirmed and guarded regression passes702B. Next actionable step: after this correction is confirmed, audit additional maintained Replay roots/dependencies, then Enhance/Clothing in Workshop Mode.\n')
+paths=[r/'Doc/EushullyRoom702.md',a/'adopted-room.json',a/'source-audit.json',a/'launcher-check.json',a/'PolicyB/prepared-music-policy.json',a/'PolicyB/user-profile-policy.json',a/'PolicyB/replay-policy.json',a/'complete-failure-snapshot.json',a/'performance-summary.json',a/'loading-observations.json',a/'guarded-prepareA-failure.txt']
+create(a/'finalized.json',dict(status='PASS_SCOPED',scope=scope,build=b.relative_to(r).as_posix(),pins=[pin(p) for p in paths]))
+summary='Codex702 (2026-10-24): user confirms Gallery701D, Replay still fails. Numeric journal reaches HMODE selection3280. New guarded shared-preparation diagnostic reproduces registered-root refusal at3ACC; shared music callback re-demands already-admitted root.702B transports live same-VM/exact-object first-root capability to music metadata preparation; all other IDs/instances retain general source guards.10 identity/22 profile/11 Replay checks and six same702B guarded preparation-repeat/Gallery/Music-reset/Appendix/Title/Extra routes PASS. Room launcher adopts702B after Python/CMD check-only; agents always guarded, no protected user log/output inspected. User test MUST: first Replay normal playback/Ctrl/re-entry/Room. Next actionable step: bounded additional maintained Replay dependency audit after confirmation, then Enhance/Clothing. All failures/slow rows FB-067 retained; loading2s/hard33ms/native/C3/shipping saves open, no playtester. See Doc/EushullyRoom702.md. No new delegation/model/token/cost claim; dirty work/Claude records preserved.'
+for path,entrytext in [('Doc/Plan.md',summary),('Doc/Game Systems/ResearchIndex.md','[Replay702 prepared-music capability correction](../EushullyRoom702.md): guarded common preparation reproduces registered-root re-admission failure; exact-object/live-origin metadata reuse corrected.43 policy checks/six guarded702B routes PASS; normal first Replay correction User test MUST; source guards/loading/native/C3 unchanged.')]:
+ p=r/path;s=p.read_text(encoding='utf-8');p.write_text(s.split('\n',1)[0]+'\n\n'+entrytext+'\n\n'+s.split('\n',1)[1].lstrip(),encoding='utf-8')
+p=r/'Doc/ProjectProgress.metadata.json';d=read(p)
+for row in d['boundaries']:
+ if row['id']=='Room701 native image key cache correction':row['stages']['acceptance']='User confirms701D Gallery, Replay still fails;702 music callback correction requires normal user retest.';row['blockers']='Gallery confirmed; Replay superseded by702 correction, broader/native/loading remain open.'
+d['boundaries'].append(dict(id='Replay702 prepared music root capability',manifest='Tools/Artifacts/Room702/finalized.json',sha256=sha(a/'finalized.json'),scope=scope,stages=dict(native='Existing source/music semantics reused; no new native promotion',oracle='Guarded common preparation reproduces original re-admission failure; normal user original strings/images/audio not inspected',managed='10 identity/22 profile/11 Replay policy checks PASS',unity='Six exact702B guarded routes PASS, including two common preparation/repeat entries',production='Room user launcher702B command-only validation PASS; source guard/admission unchanged',acceptance='Normal first Replay correction User test MUST; loading2s/hard33ms/native/C3 remain open'),blockers='User correction confirmation, additional maintained Replay dependencies, Enhance/Clothing, Save/Load/completeness/loading2s before playtester.'))
+proofs=[(a/'PolicyB/prepared-music-policy.json','Prepared music capability'),(a/'PolicyB/user-profile-policy.json','User policy'),(a/'PolicyB/replay-policy.json','Replay producer'),(a/'source-audit.json','Source/guard audit'),(a/'launcher-check.json','User command-only launcher')]+[(r/path/'execution.json',key) for key,path in runs.items()]
+for p,cat in proofs:d['test_evidence'].append(dict(**pin(p),category=cat,scope=scope))
+d['decisions']+=' User confirms Gallery701D; remaining Replay failure reproduced in guarded common preparation and music metadata source re-admission corrected702B. Normal first Replay user retest mandatory. No broader/native/loading/save promotion.';update(r/'Doc/ProjectProgress.metadata.json',d)
+sources=[r/p for p in changed]+[launcher,wrapper,Path(__file__).resolve(),r/'Tools/Automation/Test-Room702Diagnostic.py',r/'Tools/Probes/CombatBoundaryProbe/Replay702Tests.cs',r/'Tools/Probes/CombatBoundaryProbe/Program.cs',r/'Tools/Probes/CombatBoundaryProbe/CombatBoundaryProbe.csproj'];create(a/'source-snapshot.json',[pin(p) for p in sources])
+session=dict(session_id='codex-room702-20261024',working_seconds=None,coordination_seconds=None,usage_allowance_consumed=None,usage_units=None,automation_seconds=sum(read(q)['seconds'] for q in (r/'Tools/Artifacts/Frontend576').glob('CodexRoom702*/execution.json')),automation_scope='Completed702 Unity builds/guarded players only; excludes total/headless/docs.',provenance=dict(working_seconds='No full timer',coordination_seconds='No isolated timer',usage_allowance_consumed='No allowance counter'),verified_results=[dict(id=str(i),category=cat,scope=scope,evidence=pin(p)) for i,(p,cat) in enumerate(proofs)],accepted_integrations=[],failure_ids=list(fail),subagents=[],delegation_reason='Primary owns coupled registered-root/preparation/music owner integration; no new delegated model/context/token/cost claim.')
+print(h['record_metrics'](r,session));ids=[]
+for request in ('claude-request-a14fc76794724d6683426940be255cfb','claude-request-ed6087c4f8ce42498cbccc543e48b9a6'):
+ ident='codex-response-'+uuid.uuid4().hex;record=dict(schema=1,id=ident,kind='response',author='codex',created_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),request_id=request,disposition='partial',answer=summary,verification_scope=scope,unknowns='Normal first Replay correction confirmation, broader Replay, Enhance/Clothing, Save/Load/completeness/loading2s/native/performance/C3 remain; no Claude return or playtester.',evidence=[dict(**pin(a/'finalized.json'),scope=scope),dict(**pin(a/'source-snapshot.json'),scope='Historical702 source snapshot only.')])
+ draft=r/'Doc/AgentCoordination'/('codex-draft-'+ident.removeprefix('codex-response-')+'.json');create(draft,record)
+ x=subprocess.run(['C:/Python314/python.exe','-I','-S','-B','-X','utf8','Doc/AgentCoordination/exchange.py','publish','--owner','codex','--record',str(draft)],capture_output=True,timeout=60)
+ (a/(ident+'.stdout.log')).write_bytes(x.stdout);(a/(ident+'.stderr.log')).write_bytes(x.stderr);assert x.returncode==0,x.stderr.decode('utf-8');ids.append(ident)
+create(a/'published-responses.json',ids);print('PASS702 adopted verified correction; normal user confirmation required, agents always guarded')

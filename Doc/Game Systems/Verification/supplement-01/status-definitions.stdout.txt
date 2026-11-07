@@ -1,3 +1,0 @@
-effective ILINIT 0x450C VFS pin matches patch BIN; 544 numeric instructions decoded
-two slot rows, direct selector/guard/coefficient literals, and TXT projections verified
-numeric schema linkage: ADDILLSUB five-cell row; CALCREVISE 45-cell and coefficient rows

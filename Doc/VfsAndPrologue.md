@@ -10,7 +10,7 @@ For logical ID such as `GAMESTART.BIN` or `SO005.AGF`:
 
 1. `Ported Game/Mods/<folder>/<logical-id>` for each Mods layer enabled in `Ported Game/config.ini`, in list order (see [ModSystem](ModSystem.md)); the probes and an explicit `--mods <dir>` keep the historical flat `Mods/<logical-id>` root
 2. `Ported Game/Remaster/<logical-id>`
-3. Patch layers in list order, each with `patch/<id>.aroduc`, `patch/<id>`, `<id>.aroduc`, then `<id>`: the built-in `Original:Patch` (the loose files of `Ported Game/Original Game/Kamidori/`) and external `Ported Game/Patch/<folder>/`
+3. Patch layers in list order, each with `patch/<id>`, then `<id>` (670: no `*.aroduc` tier, see below): the built-in `Original:Patch` (the loose files of `Ported Game/Original Game/Kamidori/`) and external `Ported Game/Patch/<folder>/`
 4. Append layers in list order: external `Ported Game/Append/<folder>/` loose files, then each layer's mounted `.AAI` indexes (built-in `Original:APPENDnn`)
 5. base-install loose files that shadow no archive entry (only while `Original:Patch` is off; otherwise step 3 covers them)
 6. indexed range inside original ALF archive from `SYS4INI.BIN`
@@ -94,3 +94,10 @@ dotnet run --project Tools/Probes/VfsEntryProbe/VfsEntryProbe.csproj -- "Origina
 Probe also accepts hexadecimal numeric resource IDs, for example `0x75`, and resolves them through SYS4INI ordinal mapping before printing provenance, hashes, header/section structure, and dimensions.
 
 `EV999YA.AGF` resolves from `DATA2.ALF`, is 210,985 bytes, has SHA-256 `D6598489B8304297CF65351E81993A8F3F3F5F4DFA28968E0C6515FF34355705`, and reports `1024x576`. Unlike tagged files beginning `ACGF`, it begins with four zero bytes followed by type `1` and reserved `0`; native evidence proves this is an accepted untagged ACGF variant. Production metadata probing and decoding support both forms. The authentic Unity route now renders its translated `Eushully Presents...` frame before stopping honestly at `0x242 @ 0x841E8`.
+
+## 670: no `*.aroduc` tier (user decision 2026-10-21)
+
+- **Evidence:** the reference `age.exe` and `agerc.dll` contain no `aroduc` string in ASCII or UTF-16, so the native engine cannot open `<id>.aroduc` files. The installation has two: `patch/SO005.AGF.aroduc` (no plain sibling) and `patch/SO009.AGF.aroduc` (2011, SHA-256 `14460a78…`), next to `patch/SO009.AGF` (2012, `2b198023…`).
+- **Visible effect (failure 668E):** the user's native screenshot shows the movement squares' 移動 label and gradient fill. They exist in `patch/SO009.AGF` at (939,365)–(1039,390); in the `.aroduc` sheet that region is empty (21 of 2,500 pixels have alpha), and its fill is flat. The port drew the label records from the empty region.
+- **Change:** `ReadOnlyVfs.PatchCandidates` yields `patch/<id>`, then `<id>`; `Build-EffectiveSys4Corpus.ps1` drops its `.aroduc` tiers; `--mod-system` expects a `*.aroduc` file to stay unresolved. The title background now comes from the archive `SO005.AGF`, as in native.
+- **Rejected claim retained:** the earlier precedence (`patch/<id>.aroduc` first) in the 2026-08 VFS work, Plan and TitleScreen.

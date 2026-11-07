@@ -9,10 +9,9 @@ namespace Kamidori.Scripting
 // 00471270 registers message_MessageSpeed=5, message_ReadTextSkip=0,
 // set:ReDrawTextOnKey=1 and set:AutoLineFeed=1; importer 00473780 maps
 // SYS4INI AUTOLINEFEED through atoi to set:AutoLineFeed (no MessageSpeed key).
-internal sealed class Sys4NativeMessageConfig
+internal sealed partial class Sys4NativeMessageConfig
 {
     internal int MessageSpeed {get;private set;}=5;
-    internal int ReadTextSkip {get;}=0;
     internal int ReDrawTextOnKey {get;}=1;
     internal int AutoLineFeed {get;}
     internal int? AuthoredAutoLineFeed {get;}
@@ -21,11 +20,20 @@ internal sealed class Sys4NativeMessageConfig
     // SYS4INI WHEELKEYDOWN imports message:WheelKeyDownOnTW, not these keys.
     internal int AdvanceMesOnWheel {get;}=0;
     internal int WheelKeyDown {get;}=1;
-    private Sys4NativeMessageConfig(int? autoLineFeed){AuthoredAutoLineFeed=autoLineFeed;AutoLineFeed=autoLineFeed??1;}
+    internal int CancelMesSkipOnClick {get;}
+    internal int ControlDisibleCursor {get;}
+    private Sys4NativeMessageConfig(int? autoLineFeed,int? cancelMesSkipOnClick,int? controlDisibleCursor)
+    {
+        AuthoredAutoLineFeed=autoLineFeed;AutoLineFeed=autoLineFeed??1;
+        //00471270 registers both set keys0. Importer00473EE5/00473F11
+        //passes atoi values to42DD80, keys575EBC/575F04 respectively.
+        CancelMesSkipOnClick=cancelMesSkipOnClick??0;ControlDisibleCursor=controlDisibleCursor??0;
+    }
     internal static Sys4NativeMessageConfig ResolveFirstRun(byte[] sys4ini)
     {
         if(sys4ini==null)throw new ArgumentNullException(nameof(sys4ini));
-        return new Sys4NativeMessageConfig(Sys4IndexReader.ReadStartupInteger(sys4ini,"AUTOLINEFEED"));
+        return new Sys4NativeMessageConfig(Sys4IndexReader.ReadStartupInteger(sys4ini,"AUTOLINEFEED"),
+            Sys4IndexReader.ReadStartupInteger(sys4ini,"CANCELMESSKIPONCLICK"),Sys4IndexReader.ReadStartupInteger(sys4ini,"CONTROLDISIBLECURSOR"));
     }
     internal void WriteMessageSpeed(int value){MessageSpeed=value;MessageSpeedWriteCount++;} //0041D620 config vtable+0C.
 }
@@ -36,7 +44,7 @@ internal sealed class Sys4NativeMessageConfig
 // line-layout mode (L.70==1), DBCS openers (45C560==1/313D8), 8140 and nonblank/DBCS ruby glyphs fail closed.
 // DBCS (45B710 nb=2): SelectObject(44C) instead of51B70, full313E8 advance, no52320 rebuild;460250 GGO on 44C.
 // 0x196 (0041D3C0) ruby: 45B710 tail 4590D0 over the base records with the secondary font448.
-internal sealed class Sys4NativeAdvText
+internal sealed partial class Sys4NativeAdvText
 {
     private readonly Sys4Vm vm;
     private readonly Sys4NativeAdvLayouts layouts;
@@ -121,10 +129,10 @@ internal sealed class Sys4NativeAdvText
     internal void PrepareText(int nodeId,string text)
     {
         if(sealedPreparation||!sources.SourceSetupAllowed)throw new InvalidOperationException("Inactive ADV text preparation required.");
-        var node=font.PreparedNode(nodeId);var bytes=Sys4TextEncoding.ShiftJis.GetBytes(text);
+        var node=font.PreparedNode(nodeId);var cached=glyphBatch935?.Encode(text);var bytes=cached==null?Sys4TextEncoding.ShiftJis.GetBytes(text):cached.Bytes;
         if(node.Aspect!=1)throw new NotSupportedException("Native ADV aspect0/2 glyph preparation remains unrecovered.");
-        var primary=node.Layout.CopyRecord(0);var weight=BitConverter.ToInt32(primary,16);
-        var reference=new byte[20];for(var b=0;b<20;b++)reference[b]=node.Layout.ReadByte(336+b);
+        if(glyphBatch935!=null&&!DiagnosticOriginalTextScan940){PrepareBatchText940(nodeId,node,cached!);return;}
+        GlyphInputs935? inputs=null; // Raw immutable inputs are needed only for a missing packet.
         for(var at=0;at<bytes.Length&&bytes[at]!=0;at++)
         {
             var ch=bytes[at];
@@ -135,16 +143,18 @@ internal sealed class Sys4NativeAdvText
                 if(packetIds.ContainsKey((nodeId,code)))continue;
                 if(code==0x8140)throw new NotSupportedException("Native ADV full-width blank 8140 (460250 special case) remains unrecovered.");
                 //460250 skips51B70 for >=0x100:GGO runs on the selected font44C = 52320 layout record3 (scaled 4D0 copy).
-                var wide=Sys4PreparedNativeDirectGlyph.Prepare(node.Layout.CopyRecord(3),-node.Layout.Field(2),node.Size,node.Aspect,weight,node.CatalogIndex,node.CatalogPitch,
-                    unchecked((uint)node.Layout.ReadIntReferenceBox()),0,code,shared.Format,reference);
+                var current=inputs??=PrepareGlyphInputs935(nodeId,node);
+                var wide=PrepareGlyph935(current.Wide,-node.Layout.Field(2),node.Size,node.Aspect,current.Weight,node.CatalogIndex,node.CatalogPitch,
+                    unchecked((uint)node.Layout.ReadIntReferenceBox()),0,code,shared.Format,current.Reference);
                 if(wide.Calibrated||wide.WritesCurrentReference||!wide.Glyph.HasBitmap)throw new NotSupportedException("Native ADV double-byte glyph outside the uncalibrated bitmap domain.");
                 packetIds.Add((nodeId,code),shared.AddPreparedPacket(wide));
                 continue;
             }
             if(ch==0x20||packetIds.ContainsKey((nodeId,ch)))continue;
             if(ch<0x20||ch==0x7f)throw new NotSupportedException("Native ADV control glyph policy remains unrecovered.");
-            var packet=Sys4PreparedNativeDirectGlyph.Prepare(primary,-node.Layout.Field(2),node.Size,node.Aspect,weight,node.CatalogIndex,node.CatalogPitch,
-                unchecked((uint)node.Layout.ReadIntReferenceBox()),0,ch,shared.Format,reference);
+            var selected=inputs??=PrepareGlyphInputs935(nodeId,node);
+            var packet=PrepareGlyph935(selected.Primary,-node.Layout.Field(2),node.Size,node.Aspect,selected.Weight,node.CatalogIndex,node.CatalogPitch,
+                unchecked((uint)node.Layout.ReadIntReferenceBox()),0,ch,shared.Format,selected.Reference);
             if(!packet.Calibrated||packet.WritesCurrentReference||!packet.Glyph.HasBitmap)
                 throw new NotSupportedException("Native ADV glyph outside calibrated aspect1 bitmap domain.");
             packetIds.Add((nodeId,ch),shared.AddPreparedPacket(packet));
@@ -185,7 +195,11 @@ internal sealed class Sys4NativeAdvText
     }
     //4590D0 single-byte class: printable20..7E and A0..DF keep the byte;other non-lead bytes draw as20.
     private static byte RubySingle(byte b)=>b>=0x20&&b<0x7f||b>=0xa0&&b<=0xdf?b:(byte)0x20;
-    internal void Seal()=>sealedPreparation=true;
+    internal void Seal()
+    {
+        if(glyphBatch935!=null)throw new InvalidOperationException("ADV glyph batch must finish before sealing.");
+        sealedPreparation=true;
+    }
     // Script-load boundary (call-script loader 0040E6B0 parses the callee synchronously): a sealed owner with idle sources may
     // append packets/ruby extents for the loaded script. Existing packet IDs, records and extents are unchanged; the caller reseals
     // before the VM continues.
@@ -463,7 +477,7 @@ internal sealed class Sys4NativeAdvText
         try
         {
             var baseline=unchecked(y+rubyAscent355C8);
-            writer.DrawGlyph(source,geometry,new Sys4NativeGlyphPacket(shared.Format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,x,baseline,geometry.Bounds),glyph.Bitmap,vm.TextState.PrimaryColorBgr);
+            glyph.Draw939(writer,source,geometry,new Sys4NativeGlyphPacket(shared.Format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,x,baseline,geometry.Bounds),vm.TextState.PrimaryColorBgr);
             RubyNonblankGlyphs++;
         }
         finally{if(!sources.EndTextureWriteForCommand(source))throw new InvalidOperationException("Native ADV ruby texture unlock failed.");}
@@ -508,10 +522,10 @@ internal sealed class Sys4NativeAdvText
             }
             if(!glyph.HasBitmap)throw new NotSupportedException("Native zero-bitmap cache allocation policy remains unrecovered.");
             var bounds=geometry.Bounds;
-            if(effect==1)writer.DrawGlyph(source,geometry,new Sys4NativeGlyphPacket(shared.Format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,unchecked(esi+vm.TextState.LayoutFirst),unchecked(y+vm.TextState.LayoutSecond),bounds),glyph.Bitmap,vm.TextState.SecondaryColorBgr);
-            if(effect==3)for(var n=0;n<ellipse!.Count;n++){var point=ellipse.Get(n);writer.DrawGlyph(source,geometry,new Sys4NativeGlyphPacket(shared.Format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,unchecked(esi+point.X),unchecked(y+point.Y),bounds),glyph.Bitmap,vm.TextState.SecondaryColorBgr);}
-            writer.DrawGlyph(source,geometry,new Sys4NativeGlyphPacket(shared.Format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,esi,y,bounds),glyph.Bitmap,vm.TextState.PrimaryColorBgr);
-            if(effect==2)writer.DrawGlyph(source,geometry,new Sys4NativeGlyphPacket(shared.Format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,esi,y,bounds),glyph.ArithmeticShiftBitmap,vm.TextState.PrimaryColorBgr);
+            if(effect==1)glyph.Draw939(writer,source,geometry,new Sys4NativeGlyphPacket(shared.Format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,unchecked(esi+vm.TextState.LayoutFirst),unchecked(y+vm.TextState.LayoutSecond),bounds),vm.TextState.SecondaryColorBgr);
+            if(effect==3)for(var n=0;n<ellipse!.Count;n++){var point=ellipse.Get(n);glyph.Draw939(writer,source,geometry,new Sys4NativeGlyphPacket(shared.Format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,unchecked(esi+point.X),unchecked(y+point.Y),bounds),vm.TextState.SecondaryColorBgr);}
+            glyph.Draw939(writer,source,geometry,new Sys4NativeGlyphPacket(shared.Format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,esi,y,bounds),vm.TextState.PrimaryColorBgr);
+            if(effect==2)glyph.Draw939(writer,source,geometry,new Sys4NativeGlyphPacket(shared.Format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,esi,y,bounds),vm.TextState.PrimaryColorBgr,true);
         }
         finally{if(!sources.EndTextureWriteForCommand(source))throw new InvalidOperationException("Native ADV glyph texture unlock failed.");}
     }
@@ -577,6 +591,7 @@ public sealed partial class Sys4Vm
         if(nativeAdvText!=null||owner==null||nativeAdvLayouts==null||!owner.IsOwnedBy(this,nativeAdvLayouts))
             throw new InvalidOperationException("Native ADV text requires one same-VM layout owner.");
         nativeAdvText=owner;
+        TextState.InitializeNativeAutoMessageTimes();
     }
     private int _nativeTimedTextByteOffset=-1;
     private uint _nativeTimedTextOpcode=0x6e;
@@ -636,6 +651,69 @@ public sealed partial class Sys4Vm
     }
     private int _nativeMessageWaitByteOffset=-1;
     internal int NativeMessageWaitCompletions {get;private set;}
+    internal int NativeMessageWaitSkips {get;private set;}
+    internal int NativeMessageRegionCallbacks {get;private set;}
+    internal Sys4NativeDeadlineTimer NativeAutoTimer63784 {get;}=new Sys4NativeDeadlineTimer();
+    internal int NativeAutoMessageCompletions {get;private set;}
+    internal int NativeAutoVoiceDelays {get;private set;}
+    //Fresh native constructor40C2B0 clears72078. Wheel/history-redraw
+    //writers remain refused; ordinary message-manager scope retains zero.
+    private int nativeHistoryNavigation72078;
+    private int NativeAutoDuration(bool voiced)
+    {var value=voiced?TextState.VoicedAutoMessageTime:TextState.UnvoicedAutoMessageTime;return value==0?100:value;}
+    private string? PollNativeAutoMessage()
+    {
+        if(NativeField59390==0)return null;
+        var voice=VoiceTextPlaybackState;
+        if(voice.NativeField7208C!=0&&voice.NativeField14918!=0)
+            throw new NotSupportedException("Native loop-voice Auto completion manager5D4/2470 remains unrecovered");
+        //44CA20 disables;44CA30 restarts only a previously disabled timer.
+        if(nativeHistoryNavigation72078!=0)NativeAutoTimer63784.Disabled=true;
+        else if(NativeAutoTimer63784.Disabled)
+        {NativeAutoTimer63784.Disabled=false;NativeAutoTimer63784.Start(TimerState.ObserveNativeDeadlineOrigin(),NativeAutoDuration(false));}
+        if(voice.NativeField7208C!=0)
+        {
+            if(voice.HasSoundReceiver786)
+            {
+                if(!AudioState.NativeSoundPlayingRecorded)throw new NotSupportedException("Native Auto voice wait requires recorded channel12 owner");
+                if(AudioState.QueryChannelPlaying(12))return null;
+            }
+            voice.CompleteNativeAutoVoice();NativeAutoTimer63784.Start(TimerState.ObserveNativeDeadlineOrigin(),NativeAutoDuration(true));
+            NativeAutoVoiceDelays++;return "native-auto-voice-delay";
+        }
+        if(TimerState.PollNativeDeadline(NativeAutoTimer63784)<0)return null;
+        RequireNativeReadMarkOwner();NativeHostFlagsA5198&=~0x80000000u;HideNativeMessageCaret();MarkNativeReadText(_activeScript!);
+        _nativeMessageWaitByteOffset=-1;NativeAutoMessageCompletions++;return "native-auto-message-completed";
+    }
+    //00404F30: no action unless caret armed;100000 suppresses drawing only.
+    private void HideNativeMessageCaret()
+    {
+        if((NativeHostFlagsA5198&0x40000000u)==0)return;
+        if((NativeHostFlagsA5198&0x100000u)==0)nativeAdvText!.DrawWaitIndicator(TextState.NativeField71F2C,-2);
+        NativeHostFlagsA5198&=~0x40000000u;
+    }
+    private void DispatchNativeMessageRegion(int target,int at,bool key,bool click)
+    {
+        if(!string.Equals(MouseRegionState.OwnerScriptName,_activeScriptName,StringComparison.OrdinalIgnoreCase))
+            throw new NotSupportedException("Native message callback belongs to a different script");
+        if(target==-1)throw new NotSupportedException("Native message callback target is absent");
+        if(!IsStoredTargetValid(target,out var error))throw new NotSupportedException(error);
+        if(_returnStack.Count>=256)throw new NotSupportedException("Native message callback exceeds256 return entries");
+        if(_instructionPointer-12!=at||!_activeScript!.TryGetInstruction(at,out var wait)||wait.Opcode!=0x72||wait.ArgumentCount!=1)
+            throw new NotSupportedException("Native message callback requires the armed three-word0x72 return boundary");
+        //00411390 key/hover differ from click. All resume the same0x72,
+        //never the next instruction; a region callback does not mark text read.
+        if(click||nativeAdvText!.Config.ControlDisibleCursor==0)HideNativeMessageCaret();
+        if(key)FlushNativeInput();
+        NativeHostFlagsA5198&=~0x80000000u;
+        _returnStack.Push(at);_instructionPointer=unchecked(Sys4Header.Size+target*4);
+        SubroutineCallCount++;MaxCallDepth=Math.Max(MaxCallDepth,_returnStack.Count);
+        if(key)MouseRegionState.ClearNativeHoverSelection();
+        //ControlDisibleCursor!=0 can leave the caret timer armed while the
+        //callback executes. Retain its known arming boundary until rearmed.
+        if((NativeHostFlagsA5198&0x40000000u)==0)_nativeMessageWaitByteOffset=-1;
+        NativeMessageRegionCallbacks++;
+    }
     internal int NativeHostShortSleeps {get;private set;}
     //0046E410(5800C,57FF8,57FF4) then 0046E6D0(57FF0,index,57FF4) for the active context record.
     private int RequireNativeReadMarkOwner()
@@ -649,6 +727,19 @@ public sealed partial class Sys4Vm
         var scriptId=RequireNativeReadMarkOwner();
         var db=nativeAdvLayouts!.ReadText;var table=script.BlockTable;
         db.Enqueue(scriptId,db.FindBlock(nativeContextBlockWord5800C[_nativeInputSlot],table,table.Count),table.Count);
+    }
+    private void RefreshNativeReadTextSkip(Sys4Script script)
+    {
+        //The existing 1CA/1CB TextState setting is the authoritative mutable
+        //message:ReadTextSkip owner. Do not shadow it with a fixed config0.
+        var read=0;
+        if(TextState.ReadTextSkipEnabled)
+        {
+            var scriptId=RequireNativeReadMarkOwner();var db=nativeAdvLayouts!.ReadText;var table=script.BlockTable;
+            read=db.Query(scriptId,db.FindBlock(nativeContextBlockWord5800C[_nativeInputSlot],table,table.Count));
+        }
+        var state=Sys4NativeReadTextDb.ResolveSkipState(TextState.ReadTextSkipEnabled,read,TextState.NativeField59388,NativeHostFlagsA5198,TextState.NativeField7207C);
+        NativeHostFlagsA5198=state.Flags;TextState.SetNativeField7207C(state.Match);
     }
     // 00411A40: @00412230 a due 44C950 on 63928 draws 452730(71F2C,63A00,0) and advances 63A00 mod63A04
     // (falls through);bit0x80000000 (after the 0x08/0x10/0x80/0x100/0x400/0x40/0x08000000/0x20000000 branches)
@@ -679,29 +770,40 @@ public sealed partial class Sys4Vm
             //00411390 (AdvanceMesOnWheel==0;59390 auto mode fails closed). Region object VM+5238:
             //C6D4 tracking latch,C6E8 live hit,5640 count;403D20 key match,404CC0 click,403E20 hover.
             bank.ClearPendingMask();bank.AccumulatePendingMask(input.ReadConsumingActionMask());
-            if(NativeField59390!=0)throw new NotSupportedException("Native 00411390 auto-message (59390) branch is not modelled");
             var mask=bank.PendingMask;var label="native-message-wait-pending";var regions=MouseRegionState;var tracking=regions.LifecycleLatch;
-            if(tracking&&regions.SelectNativeKeyTarget(mask)!=-1)
-                throw new NotSupportedException("Native 00411390 region key callback (00403D20/004050F0) is not modelled");
+            //Snapshots already carry game logical coordinates (same owner as
+            //native0x096); never query or move the workstation cursor here.
+            if(tracking){InputState.ReadPosition(out var x,out var y);regions.UpdateNativeLogicalHover(x,y);}
+            var key=tracking?regions.SelectNativeKeyTarget(mask):-1;
+            if(key!=-1)
+            {
+                DispatchNativeMessageRegion(key,at,true,false);
+                TimerState.SleepNativeHostShort(2);NativeHostShortSleeps++;_nativeSleepByteOffset=at;
+                return Trace(_activeScript!,0,Sys4VmStopReason.StepLimit,0x72,at,"native-message-region-key");
+            }
             if((mask&0x50)!=0)
             {
-                if((mask&0x10)!=0&&tracking&&regions.ActiveRegionIndex>=0&&regions.ActiveRegionIndex<regions.Count)
-                    throw new NotSupportedException("Native 00411390 region click callback (00404CC0) is not modelled");
-                RequireNativeReadMarkOwner(); //Refuse before mutation.
-                NativeHostFlagsA5198&=~0x80000000u;
-                if((NativeHostFlagsA5198&0x40000000u)!=0)
+                var regionClick=(mask&0x10)!=0&&tracking&&regions.ActiveRegionIndex>=0&&regions.ActiveRegionIndex<regions.Count;
+                if(regionClick)DispatchNativeMessageRegion(regions.ReadNativeClickTarget(),at,false,true);
+                else
                 {
-                    if((NativeHostFlagsA5198&0x100000u)==0)owner.DrawWaitIndicator(TextState.NativeField71F2C,-2);
-                    NativeHostFlagsA5198&=~0x40000000u;
+                    RequireNativeReadMarkOwner(); //Refuse before mutation.
+                    NativeHostFlagsA5198&=~0x80000000u;HideNativeMessageCaret();
+                    MarkNativeReadText(_activeScript!); //No region click.
                 }
-                MarkNativeReadText(_activeScript!); //No region click (C6D4==0 or C6E8 outside[0,5640)).
                 if((mask&0x40)!=0){NativeHostFlagsA5198|=0x08000000u;bank.ClearPendingMask();}
                 bank.RemovePendingMask(0x10);
-                _nativeMessageWaitByteOffset=-1;NativeMessageWaitCompletions++;label="native-message-wait-completed";
+                _nativeMessageWaitByteOffset=-1;
+                if(regionClick)label="native-message-region-click";
+                else{NativeMessageWaitCompletions++;label="native-message-wait-completed";}
             }
             else if(mask!=0)throw new NotSupportedException("Native 00411390 right-click/wheel/backlog input branches are not modelled");
-            else if(tracking&&regions.PollNativeHoverTarget()!=-1)
-                throw new NotSupportedException("Native 00411390 region hover callback (00403E20/00407D40/00405090(-3)) is not modelled");
+            else if(tracking)
+            {
+                var hover=regions.PollNativeHoverTarget();
+                if(hover!=-1){DispatchNativeMessageRegion(hover,at,false,false);label="native-message-region-hover";}
+            }
+            var auto=PollNativeAutoMessage();if(auto!=null)label=auto;
             TimerState.SleepNativeHostShort(2);NativeHostShortSleeps++;_nativeSleepByteOffset=at;
             return Trace(_activeScript!,0,label=="native-message-wait-pending"?Sys4VmStopReason.Waiting:Sys4VmStopReason.StepLimit,0x72,at,label);
         }
@@ -714,18 +816,25 @@ public sealed partial class Sys4Vm
         error=null;var owner=nativeAdvText!;
         if(instruction.ArgumentCount!=1){error="Native wait-for-input operand count differs";return false;}
         if(_nativeInputHost is not ISys4NativeFlaggedInputHost input||_nativeInputCallbacks==null){error="Native wait-for-input requires the native input host";return false;}
-        if(owner.Config.ReadTextSkip!=0){error="Native ReadTextSkip wait-for-input branch (0046E410/0046EBA0) remains unrecovered";return false;}
         if(owner.Config.AdvanceMesOnWheel!=0){error="Native AdvanceMesOnWheel 00411390 completion is not modelled";return false;}
-        if(VoiceTextPlaybackState.NativeField7209C!=0){error="Native wait-for-input voice dispatch (0048FF60,7209C) is not modelled on the native owners";return false;}
-        if(NativeField59390!=0){error="Native wait-for-input auto-message timer (59390,63784) is not modelled";return false;}
         if(owner.Device9D738!=1){error="Native wait-indicator GDI path (9D738!=1) is not modelled";return false;}
         EntryControlState.SetProgress(3);
         var held=input.ReadHeldActionMask(); //00466200 into a local.
         if(TextState.NativeField13DC!=0)held|=0x40;
-        if(TextState.NativeField7207C!=0)TextState.SetNativeField7207C(0); //ReadTextSkip==0.
-        if(TextState.NativeField7207C==0&&(held&0x40)==0)NativeHostFlagsA5198&=~0x08000000u;
         try
         {
+            RefreshNativeReadTextSkip(script);
+            if(TextState.NativeField7207C==0&&(held&0x40)==0)
+            {
+                NativeHostFlagsA5198&=~0x08000000u;
+                //0041C86D..0041C894 dispatches the pending indexed voice only
+                //when neither read-history nor held skip keeps the skip flag.
+                if(VoiceTextPlaybackState.NativeField7209C!=0)
+                {
+                    VoiceTextPlaybackState.DispatchIndexedVoice(VoiceTextPlaybackState.NativeField7209C,VoiceTextPlaybackState.NativeField720A0,false,AudioState);
+                    VoiceTextPlaybackState.CompletePendingPlayback();
+                }
+            }
             if((NativeHostFlagsA5198&0x08000000u)!=0)RequireNativeReadMarkOwner(); //Skip path marks;refuse before mutation.
             if((NativeHostFlagsA5198&0x08000000u)==0)
             {
@@ -742,7 +851,9 @@ public sealed partial class Sys4Vm
                 _nativeMessageWaitByteOffset=instruction.ByteOffset;
             }
             owner.SetNative59394(0);
-            if((NativeHostFlagsA5198&0x08000000u)!=0)MarkNativeReadText(script);
+            if(NativeField59390!=0&&VoiceTextPlaybackState.NativeField7208C==0)
+                NativeAutoTimer63784.Start(TimerState.ObserveNativeDeadlineOrigin(),NativeAutoDuration(false));
+            if((NativeHostFlagsA5198&0x08000000u)!=0){MarkNativeReadText(script);NativeMessageWaitSkips++;}
         }
         catch(NotSupportedException e){error=e.Message;return false;}
         return true;
@@ -777,23 +888,20 @@ public sealed partial class Sys4Vm
             case 0x8b:
             {
                 //0041D390: progress3, VM+14E9C=op1;the text engine is VM+14938, so this is line spacing text+564.
-                if(instruction.ArgumentCount!=1){error="Native line-spacing operand count differs";return false;}
-                EntryControlState.SetProgress(3);
-                var value=Read(instruction.Argument(0),out error);if(error!=null)return false;TextState.SetNativeField564(value);return true;
+                return TryNativeLineSpacing794(instruction,out error);
             }
             case 0x6e:
             {
                 if(instruction.ArgumentCount!=2){error="Native show-text operand count differs";return false;}
                 EntryControlState.SetProgress(5);
-                if(owner.Config.ReadTextSkip!=0){error="Native ReadTextSkip show-text branch (0046E410/0046EBA0) remains unrecovered";return false;}
-                if(TextState.NativeField7207C!=0)TextState.SetNativeField7207C(0);
+                RefreshNativeReadTextSkip(script);
                 var flags=TbState;
                 if(owner.MessageSpeed14E98!=0&&(NativeHostFlagsA5198&0x08000000u)==0)
                 {
                     //0041C4E6: 5939C, 418FF0(2) text, 4198D0(1) slot, 45B710; on nonzero 4198D0(1) into71F2C,
                     // A5198|=0x20000000 and 0044C8C0(14E98) on the 6390C timer (origin timeGetTime).
                     if(owner.Device9D738!=1){error="Native timed reveal Sleep(14E98) path (9D738!=1) is not modelled";return false;}
-                    var timedText=ReadString(script,instruction.Argument(1),out error);if(error!=null)return false;
+                    var timedText=ReadNativePresentation698(script,instruction.Argument(1),out error);if(error!=null)return false;
                     var timedSlot=Read(instruction.Argument(0),out error);if(error!=null)return false;
                     if(owner.ShowTimed(timedSlot,timedText,flags)==0)return true;
                     var revealSlot=Read(instruction.Argument(0),out error);if(error!=null)return false;
@@ -803,7 +911,7 @@ public sealed partial class Sys4Vm
                     return true;
                 }
                 var first=Read(instruction.Argument(0),out error);if(error!=null)return false;TextState.NativeField71F2C=first;
-                var text=ReadString(script,instruction.Argument(1),out error);if(error!=null)return false;
+                var text=ReadNativePresentation698(script,instruction.Argument(1),out error);if(error!=null)return false;
                 var slot=Read(instruction.Argument(0),out error);if(error!=null)return false;
                 owner.ShowImmediate(slot,text,flags);return true;
             }
@@ -812,20 +920,19 @@ public sealed partial class Sys4Vm
                 //0041D3C0: progress7;418FF0(3) reading copied into a 1024-byte buffer (1023 bytes at most);no ReadTextSkip/7207C head.
                 if(instruction.ArgumentCount!=3){error="Native display-furigana operand count differs";return false;}
                 EntryControlState.SetProgress(7);
-                var readingText=ReadString(script,instruction.Argument(2),out error);if(error!=null)return false;
-                var raw=Sys4TextEncoding.ShiftJis.GetBytes(readingText);var cut=Array.IndexOf(raw,(byte)0);if(cut<0)cut=raw.Length;if(cut>1023)cut=1023;
-                var reading=new byte[cut];Array.Copy(raw,reading,cut);
+                var readingText=ReadNativePresentation698(script,instruction.Argument(2),out error,ruby:true);if(error!=null)return false;
+                var reading=NativeRubyPresentation704(readingText);
                 var flags=TbState;
                 if(owner.MessageSpeed14E98==0||(NativeHostFlagsA5198&0x08000000u)!=0)
                 {
                     //4198D0(1) into71F2C, 418FF0(2), 4198D0(1), 45C1F0.
                     var first=Read(instruction.Argument(0),out error);if(error!=null)return false;TextState.NativeField71F2C=first;
-                    var text=ReadString(script,instruction.Argument(1),out error);if(error!=null)return false;
+                    var text=ReadNativePresentation698(script,instruction.Argument(1),out error);if(error!=null)return false;
                     var slot=Read(instruction.Argument(0),out error);if(error!=null)return false;
                     owner.ShowImmediate(slot,text,flags,reading);return true;
                 }
                 if(owner.Device9D738!=1){error="Native timed reveal Sleep(14E98) path (9D738!=1) is not modelled";return false;}
-                var timedText=ReadString(script,instruction.Argument(1),out error);if(error!=null)return false;
+                var timedText=ReadNativePresentation698(script,instruction.Argument(1),out error);if(error!=null)return false;
                 var timedSlot=Read(instruction.Argument(0),out error);if(error!=null)return false;
                 if(owner.ShowTimed(timedSlot,timedText,flags,reading)==0)return true;
                 var revealSlot=Read(instruction.Argument(0),out error);if(error!=null)return false;

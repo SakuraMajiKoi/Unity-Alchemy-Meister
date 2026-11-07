@@ -42,6 +42,18 @@ public sealed class Sys4AudioState
     }
     private ISys4NativeSeOwner? nativeSe;
     internal bool NativeSeAttached=>nativeSe!=null;
+    internal bool NativeSavedSeIdentitiesKnown729 {get;private set;}
+    internal Sys4NativeSeManager? NativeSavedSeManager729=>NativeSavedSeIdentitiesKnown729?nativeSe as Sys4NativeSeManager:null;
+    //Fresh blocked candidate only: one canonical SE owner, initially unbound.
+    //Raw saved IDs are known; caller buffers/backend/config are not inferred.
+    internal void RestoreNativeSavedSeIdentities729(System.ReadOnlySpan<int> identities)
+    {
+        if(nativeSe!=null||NativeSavedSeIdentitiesKnown729||_channels.Count!=0||PlayCount!=0||
+            nativeSoundPlaying!=null||nativeSettings!=null||_nativeBgm!=null)
+            throw new System.InvalidOperationException("Saved SE identities require a fresh unbound audio graph.");
+        var owner=new Sys4NativeSeManager();owner.RestoreSavedIdentities728(identities);
+        nativeSe=owner;NativeSavedSeIdentitiesKnown729=true;
+    }
     // Canonical native SE owner (engine+1401C). Mirror counts remain engine-neutral.
     internal void AttachNativeSe(ISys4NativeSeOwner owner)
     {
@@ -50,6 +62,10 @@ public sealed class Sys4AudioState
         nativeSe=owner;
     }
     private ISys4NativeSoundSettings? nativeSettings;
+    internal bool NativeSoundSettingsAttached738=>nativeSettings!=null;
+    internal Sys4NativeSoundPreferenceSnapshot923 CaptureNativeSoundPreferences923(int maximumBytes)=>
+        Sys4NativeSoundPreferenceSnapshot923.Capture(nativeSettings,maximumBytes);
+    internal void RequireNativeSoundPreferencesUnchanged923(Sys4NativeSoundPreferenceSnapshot923 snapshot)=>snapshot.RequireUnchanged(nativeSettings);
     // 662: canonical 0xC6/0x1BA native setting dispatch on the shared Sound owner.
     internal void AttachNativeSoundSettings(ISys4NativeSoundSettings owner)
     {
@@ -66,6 +82,36 @@ public sealed class Sys4AudioState
     private Sys4NativeBgmFadeManager? _nativeBgmManager;
     private System.Func<uint>? _nativeBgmClock;
     internal Sys4NativeBgmFade? NativeBgm=>_nativeBgm;
+    // Only the VM's guarded execution-boundary observation calls this method.
+    // Immutable managed fields only; no backend or clock effects.
+    internal Sys4NativeBgmFadeManager.Snapshot730 CaptureNativeLoadCaller737()=>
+        (_nativeBgmManager??throw new System.InvalidOperationException("Caller music manager is unbound.")).CaptureForCandidate730();
+    internal bool NativeSavedMusicTrackKnown724 {get;private set;}
+    private int nativeSavedMusicIdentity785;
+    internal int NativeSavedMusicIdentity785=>NativeSavedMusicTrackKnown724?nativeSavedMusicIdentity785:
+        throw new System.InvalidOperationException("No admitted saved music identity.");
+    internal bool ObservedLoadCallerBound750 {get;private set;}
+    // A diagnostic proposed graph, not a native knownness or execution permit.
+    internal void BindObservedLoadCaller750(Sys4NativeBgmFadeManager.Snapshot730 snapshot,
+        ISys4NativeBgmFadeBackend backend,Sys4TransitionState flags,System.Func<uint> clock)
+    {
+        if(snapshot==null||backend==null||clock==null||flags==null)throw new System.ArgumentNullException();
+        if(ObservedLoadCallerBound750||!NativeSavedMusicTrackKnown724||!NativeSavedSeIdentitiesKnown729||
+            !NativeSoundSettingsAttached738||!NativeSoundPlayingAttached||_nativeBgm!=null||_nativeBgmManager!=null||_nativeBgmClock!=null||
+            BgmPlayRequestCount!=0)
+            throw new System.InvalidOperationException("Observed caller binding requires the prepared private canonical audio owner.");
+        var graph=Sys4NativeBgmFadeManager.CreateObservedBinding750(snapshot,backend,flags,BgmSoundId);
+        _nativeBgm=graph.Fade;_nativeBgmManager=graph.Manager;_nativeBgmBackend=backend;_nativeBgmClock=clock;
+        ObservedLoadCallerBound750=true;MirrorNativeBgm();
+    }
+    //Only called while constructing a new unpublished blocked save candidate.
+    //This restores40C, not loop/fade/config/backend/clock knownness or playback.
+    internal void RestoreNativeSavedMusicTrack724(int track)
+    {
+        if(NativeSavedMusicTrackKnown724||_nativeBgm!=null||BgmPlayRequestCount!=0)
+            throw new System.InvalidOperationException("Saved music requires a fresh unbound audio owner.");
+        BgmSoundId=track;nativeSavedMusicIdentity785=track;NativeSavedMusicTrackKnown724=true;
+    }
     internal void AttachNativeBgmBackend(ISys4NativeBgmFadeBackend backend,Sys4TransitionState flags,System.Func<uint> clock)
     {
         if(_nativeBgm!=null)throw new System.InvalidOperationException("Native BGM backend already attached.");
@@ -177,8 +223,11 @@ public sealed class Sys4AudioState
         }
         // PCM0046DF00 reads stored Sound+528, never the last ducked gain.
         // Keep the observation in the attached ordered backend journal.
-        // 663B: with canonical settings, a known stored sound_Volume1 answers (0xC5 reads the stored configuration).
-        value = bank==1&&nativeSettings?.StoredMusicVolume is int stored?stored
+        // C5 (004291D0) queries the same stored configuration for every bank.
+        // Known imported/C6 values win; unrecovered first-run defaults retain
+        // the existing fallback rather than inventing stored values.
+        value = nativeSettings is Sys4NativeSoundSettings settings&&settings.TryReadStoredVolume923(bank,out int known)?known
+            :bank==1&&nativeSettings?.StoredMusicVolume is int stored?stored
             :bank==1&&_nativeBgmBackend!=null?_nativeBgmBackend.ReadStoredBaseVolume():_nativeVolumeBanks[bank];
         return true;
     }
@@ -338,6 +387,11 @@ public sealed class Sys4AudioState
     {
         if(_nativeBgm==null)throw new System.InvalidOperationException("Native B9 requires explicit BGM owner.");
         PlayBgmOwned(soundId,0,true);
+    }
+    internal void PlayNativeBgmLoop724(int soundId)
+    {
+        if(_nativeBgm==null)throw new System.InvalidOperationException("Native B7 requires explicit BGM owner.");
+        PlayBgmOwned(soundId,1,true);
     }
     private void PlayBgmOwned(int soundId,int loopMode,bool force)
     {

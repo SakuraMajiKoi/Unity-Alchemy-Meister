@@ -118,6 +118,13 @@ internal sealed class CanonicalFieldInitialization642:IDisposable
             case DebugStage.Running:
                 Require(vm.DevelopmentRedirectsTaken==1&&!vm.DevelopmentRedirectArmed,"single redirect");
                 debugMessages!.Observe(trace);
+                if(debug==Sys4CanonicalDebugFieldEntry.Variant.FullMap)
+                {
+                    if(trace.ActiveScriptName!="ALLMAP.BIN"||!CanonicalRoutePass570.IsAuthoredShortSleep(trace,0x1CB0))return;
+                    Require(vm.TryGetGlobalInteger(0,out var mode)&&mode==2,"DEBUGAM authored Map Mode2");
+                    Require(vm.DevelopmentMapSaveRefusals681>0,"explicit development native-save refusal reached before Map Mode input");
+                    debugStage=DebugStage.Complete;DetachDebug();DebugEvents.Add("debug-full-map-idle mode=2 nativeSaveRefusals="+vm.DevelopmentMapSaveRefusals681);return;
+                }
                 if(trace.ActiveScriptName!="AIM.BIN")debugAimAwaitExit=false;
                 if(trace.ActiveScriptName=="AIM.BIN"&&CanonicalRoutePass570.IsAuthoredShortSleep(trace,0x3fc))
                 {

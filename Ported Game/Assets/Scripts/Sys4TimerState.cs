@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 namespace Kamidori.Scripting
 {
 
-public sealed class Sys4TimerState
+public sealed partial class Sys4TimerState
 {
     private bool _yieldRequested;
     internal bool HasYieldRequest => _yieldRequested;
@@ -61,6 +61,44 @@ public sealed class Sys4TimerState
     internal void BeginNativeHostPass()
     {if(_nativeClock!=null)Observe(Sys4ClockOperation.Manager);}
     internal uint ObserveNativeManager()=>Observe(Sys4ClockOperation.Manager);
+    // The same recorded owner advances normalized VM time and returns the raw
+    // DWORD for native Data's separately proved unsigned seconds calculation.
+    // This does not synthesize an origin or install any restored Data fields.
+    internal uint ObserveNativeDataRaw770(Sys4DataClockOperation770 operation)
+    {
+        if(_nativeClock is not ISys4RecordedRawHostClock770 raw)
+            throw new System.InvalidOperationException("Recorded raw Data clock is unavailable.");
+        var result=raw.ObserveRaw770(operation);
+        VirtualTimeMilliseconds=_nativeClock.Time;
+        return result;
+    }
+    internal uint ObserveNativeDataTransaction778(Sys4DataClockOperation770 operation,
+        System.Action beforeSample,System.Action<uint> publish,System.Action fault)
+    {
+        var owner=_nativeClock;
+        if(owner is not ISys4RecordedRawDataTransaction778 transaction)
+            throw new System.InvalidOperationException("Recorded Data publication capability is unavailable.");
+        void RequireOwner()
+        {if(!ReferenceEquals(owner,_nativeClock))throw new System.InvalidOperationException("Data clock owner changed during publication.");}
+        return transaction.ObserveData778(operation,()=>{RequireOwner();beforeSample();},(raw,time)=>
+        {
+            RequireOwner();
+            VirtualTimeMilliseconds=time;
+            publish(raw);
+        },fault);
+    }
+    internal int TimedBranchOriginSamples742 {get;private set;}
+    internal uint LastTimedBranchOrigin742 {get;private set;}
+    // D5@42606A invokes44C8F0: sample timeGetTime now,before row sorting.
+    // SleepOrigin is the existing restart/start timer observation purpose;
+    // this does not invent or translate an original save's clock epoch.
+    internal ulong ObserveNativeTimedBranchOrigin742()
+    {
+        if(_nativeClock==null)throw new System.InvalidOperationException("Timed origin requires its recorded clock.");
+        LastTimedBranchOrigin742=Observe(Sys4ClockOperation.SleepOrigin);
+        TimedBranchOriginSamples742++;
+        return VirtualTimeMilliseconds;
+    }
     // 004085D0: Sleep1 for a far record, Sleep(delay<50) before dispatch, Sleep0 after dispatch.
     // Sleep itself does not observe the clock; caller retains its pre-sleep elapsed sample.
     internal void SleepNativeTimedBranch(int milliseconds,bool yield)

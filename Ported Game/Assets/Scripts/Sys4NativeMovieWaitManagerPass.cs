@@ -16,6 +16,8 @@ internal sealed class Sys4NativeMovieWaitManagerPass
     private bool eligible,sampled,pending,cachedPending,hasCompletedPass;
     private bool picture,copyInterlocked,cachedPicture,cachedCopyInterlocked;
     internal bool Active=>bank!=null;
+    // 669V diagnostic (frame journal): completed manager passes and those that consumed a new picture.
+    internal static long CompletedPasses,PicturePasses;
     internal bool QueryCachedGraphicsWaitPending()
     {
         if(Active)throw new InvalidOperationException("Native graphics wait cannot observe a partial movie manager pass.");
@@ -84,7 +86,9 @@ internal sealed class Sys4NativeMovieWaitManagerPass
             if(!advancePositionAndEof(owner))return false;
             next++;sampled=false;
         }
-        cachedPending=pending;cachedPicture=picture;cachedCopyInterlocked=copyInterlocked;hasCompletedPass=true;bank=null;return true;
+        cachedPending=pending;cachedPicture=picture;cachedCopyInterlocked=copyInterlocked;hasCompletedPass=true;bank=null;
+        CompletedPasses++;if(picture)PicturePasses++;
+        return true;
     }
 }
 }

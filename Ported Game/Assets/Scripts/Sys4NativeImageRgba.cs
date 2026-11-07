@@ -69,7 +69,11 @@ internal sealed class Sys4NativeImageRgba
     }
     internal byte[] WithColorKey(uint packedKey)
     {
-        var result=(byte[])Pixels.Clone();for(var n=0;n<result.Length;n+=4)
+        var result=(byte[])Pixels.Clone();
+        // A zero ARGB match already has four zero bytes. Preserve the fresh
+        // independent result but avoid a scan which cannot change any byte.
+        if(packedKey==0)return result;
+        for(var n=0;n<result.Length;n+=4)
         {
             var argb=((uint)result[n+3]<<24)|((uint)result[n]<<16)|((uint)result[n+1]<<8)|result[n+2];
             if(argb==packedKey){result[n]=result[n+1]=result[n+2]=result[n+3]=0;}

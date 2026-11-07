@@ -24,6 +24,7 @@ internal sealed class Sys4CanonicalScenarioSourceGuard
     {
         if(registered.Contains(resource))throw new NotSupportedException("Registered scene dependency requires guarded playback; source resolution refused.");
     }
+    internal bool IsRegistered(int resource)=>registered.Contains(resource);
     internal VfsEntry ResolveNumeric(int resource)
     {DemandUnregistered(resource);return vfs.ResolveNumeric(resource);}
 }

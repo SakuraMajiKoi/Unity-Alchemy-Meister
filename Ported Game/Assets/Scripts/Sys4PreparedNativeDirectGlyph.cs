@@ -30,6 +30,12 @@ internal sealed class Sys4PreparedNativeDirectGlyph
     internal byte ReadByte(int offset)=>selectedAndReference[offset];
     internal byte[] CopySelectedRecord(){var raw=new byte[60];Buffer.BlockCopy(selectedAndReference,0,raw,0,60);return raw;}
     internal byte[] CopyCurrentReference(){var raw=new byte[20];Buffer.BlockCopy(selectedAndReference,60,raw,0,20);return raw;}
+    internal Sys4PreparedNativeDirectGlyph CloneCaptured935()=>new Sys4PreparedNativeDirectGlyph(
+        (byte[])selectedAndReference.Clone(),baseRecord,Glyph.CloneCaptured935(),Calibrated,WritesCurrentReference,NativeCallCount,
+        Character,RequestedSize,Aspect,Native31478,CatalogIndex,CatalogPitch,ReferenceBox,LocalSize,Ascent);
+    internal Sys4PreparedNativeDirectGlyph CloneCaptured939()=>new Sys4PreparedNativeDirectGlyph(
+        (byte[])selectedAndReference.Clone(),baseRecord,Glyph.CloneCaptured939(),Calibrated,WritesCurrentReference,NativeCallCount,
+        Character,RequestedSize,Aspect,Native31478,CatalogIndex,CatalogPitch,ReferenceBox,LocalSize,Ascent);
     internal static Sys4PreparedNativeDirectGlyph Prepare(byte[] primary,int requestedSize,int aspect,int weight,
         int catalogIndex,int catalogPitch,uint referenceBox,int native31478,uint character,int format,byte[] currentReference)
         =>Prepare(primary,requestedSize,requestedSize,aspect,weight,catalogIndex,catalogPitch,referenceBox,native31478,character,format,currentReference);

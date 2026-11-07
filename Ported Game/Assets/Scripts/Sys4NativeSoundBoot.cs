@@ -17,6 +17,15 @@ internal readonly struct Sys4NativeSoundPreferences
         return new Sys4NativeSoundPreferences(readStored("sound:Sound") ?? 1, readStored("sound:UseDirectSound") ?? 1,
             readStored("sound:UseDirectSoundEmuration") ?? 1, readStored("sound:DirectSoundCooperativeLevel") ?? 1);
     }
+    //464C70/vtable+24 applies persisted472530 after473780 authored settings
+    //and before415A20/406980. Only all-present originalINI profiles admitted;
+    //missing keys require effective authored/default state, not Resolve(null).
+    internal static Sys4NativeSoundPreferences FromCompleteStoredInput726(Sys4NativeSoundInput724 input)
+    {
+        if(input==null)throw new ArgumentNullException(nameof(input));
+        int Read(string key)=>input.TryRead(key,out int value)?value:throw new InvalidOperationException("Incomplete stored Sound boot preference: "+key);
+        return new Sys4NativeSoundPreferences(Read("Sound"),Read("UseDirectSound"),Read("UseDirectSoundEmuration"),Read("DirectSoundCooperativeLevel"));
+    }
 }
 
 // Host-owned native boot side effects. The failure prompt is a native modal

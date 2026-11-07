@@ -79,8 +79,12 @@ internal sealed class Sys4NativeRangeRenderPass
         for(var n=0;n<count;n++)
         {
             if(registry.StructuralRevision!=revision)throw new InvalidOperationException("Native raw registry changed during manager traversal.");
-            var id=registry.IdAt(n);var record=registry.RequireExisting(id);
-            if((wholeRegistry||first<=id&&id<end)&&(record.Word(0)&0x10001)==1)host.UpdateRecordAndDraw(id,clock,manager);
+            var id=registry.IdAt(n);var record=registry.RequireExisting(id);Sys4RasterTiming.RecordsVisited++;
+            if((wholeRegistry||first<=id&&id<end)&&(record.Word(0)&0x10001)==1)
+            {
+                var t=System.Diagnostics.Stopwatch.GetTimestamp();host.UpdateRecordAndDraw(id,clock,manager);
+                Sys4RasterTiming.PhaseTicks[2]+=System.Diagnostics.Stopwatch.GetTimestamp()-t;Sys4RasterTiming.RecordsDrawn++;
+            }
             if(registry.StructuralRevision!=revision)throw new InvalidOperationException("Native raw registry changed during copied draw traversal.");
             record.ClearRangeSuppression();
         }
@@ -124,7 +128,9 @@ internal sealed class Sys4NativeRangeRenderPass
         manager.BeginManager(true);
         host.SaveAndResetOuterMatrix();
         host.UpdateConfiguredView();
+        var tq=System.Diagnostics.Stopwatch.GetTimestamp();
         host.UpdateQueuedWork(capturedClock,manager);
+        var tw=System.Diagnostics.Stopwatch.GetTimestamp();Sys4RasterTiming.PhaseTicks[0]+=tw-tq;var drawBefore=Sys4RasterTiming.PhaseTicks[2];
         var end=unchecked(first+count);
         // Queue work runs before the live ordered registry is captured. Native
         // per-record draw updates the existing record, not tree structure.
@@ -152,12 +158,15 @@ internal sealed class Sys4NativeRangeRenderPass
             if(preparedRecords!=null&&preparedRegistryRevision!=records.NativeRegistryRevision)
                 throw new InvalidOperationException("Prepared range registry changed after record traversal.");
         }
+        var to=System.Diagnostics.Stopwatch.GetTimestamp();Sys4RasterTiming.PhaseTicks[1]+=to-tw-(Sys4RasterTiming.PhaseTicks[2]-drawBefore);
         if((host.SelectedTargetB548<0||host.SelectedTargetB548==38)&&host.OverlayB634!=0)
             host.DrawOverlay();
+        var tp=System.Diagnostics.Stopwatch.GetTimestamp();Sys4RasterTiming.PhaseTicks[3]+=tp-to;
         device.End(physicalEnd);
         if(host.SelectedTargetB548==38)host.PublishTarget38();
         // Publication may change selected target; native re-reads B548 here.
         if(host.SelectedTargetB548==-1)host.PresentBackbuffer();
+        Sys4RasterTiming.PhaseTicks[4]+=System.Diagnostics.Stopwatch.GetTimestamp()-tp;
         host.RestoreOuterMatrix();
         if(manager.PendingB57C==0)host.ClearQueuedWork();
         manager.EndManager();

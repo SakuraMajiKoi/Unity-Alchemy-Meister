@@ -119,16 +119,16 @@ internal sealed class Sys4PreparedNativePlainText : ISys4PreparedNativeTextComma
                     if(glyph.HasBitmap)
                     {
                         //460A44: effect1 secondary displaced draw precedes primary for each glyph; advance once.
-                        if(effect==1)writer.DrawGlyph(slot,geometry,new Sys4NativeGlyphPacket(format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,unchecked(x+vm.TextState.LayoutFirst),unchecked(baseline+vm.TextState.LayoutSecond),bounds),glyph.Bitmap,vm.TextState.SecondaryColorBgr);
+                        if(effect==1)glyph.Draw939(writer,slot,geometry,new Sys4NativeGlyphPacket(format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,unchecked(x+vm.TextState.LayoutFirst),unchecked(baseline+vm.TextState.LayoutSecond),bounds),vm.TextState.SecondaryColorBgr);
                         if(effect==3)
                             for(var n=0;n<ellipse!.Count;n++)
                             {
                                 var point=ellipse.Get(n);
-                                writer.DrawGlyph(slot,geometry,new Sys4NativeGlyphPacket(format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,unchecked(x+point.X),unchecked(baseline+point.Y),bounds),glyph.Bitmap,vm.TextState.SecondaryColorBgr);
+                                glyph.Draw939(writer,slot,geometry,new Sys4NativeGlyphPacket(format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,unchecked(x+point.X),unchecked(baseline+point.Y),bounds),vm.TextState.SecondaryColorBgr);
                             }
-                        writer.DrawGlyph(slot,geometry,new Sys4NativeGlyphPacket(format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,x,baseline,bounds),glyph.Bitmap,vm.TextState.PrimaryColorBgr);
+                        glyph.Draw939(writer,slot,geometry,new Sys4NativeGlyphPacket(format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,x,baseline,bounds),vm.TextState.PrimaryColorBgr);
                         //460B5E: effect2 repeats primary with the separately cached signed-SAR bitmap.
-                        if(effect==2)writer.DrawGlyph(slot,geometry,new Sys4NativeGlyphPacket(format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,x,baseline,bounds),glyph.ArithmeticShiftBitmap,vm.TextState.PrimaryColorBgr);
+                        if(effect==2)glyph.Draw939(writer,slot,geometry,new Sys4NativeGlyphPacket(format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,x,baseline,bounds),vm.TextState.PrimaryColorBgr,true);
                     }
                     x=unchecked(x+glyph.AdvanceX);
                 }

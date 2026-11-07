@@ -88,6 +88,8 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
     {Ready();if(explicitSceneDepth!=0)throw new InvalidOperationException("Adapter display requires inactive preparation.");Check(sys4_target_adapter_display(Native,out var width,out var height,out format));return new Sys4NativeWindowSize(checked((int)width),checked((int)height));}
     private void Ready()
     {if(context==IntPtr.Zero||thread!=Thread.CurrentThread.ManagedThreadId)throw new InvalidOperationException("Prepared target raster requires its live owning thread.");}
+    internal void RequireInactiveSetup722()
+    {Ready();if(explicitSceneDepth!=0)throw new InvalidOperationException("Native target setup requires an inactive owned scene.");}
     private static void Check(int result)
     {if(result<0)throw new InvalidOperationException($"Prepared target raster HRESULT0x{unchecked((uint)result):X8}.");}
     internal bool HasPreparedSource(ulong key){Ready();return sources.ContainsKey(key);}
@@ -338,7 +340,7 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
     internal void RenderTarget(ulong destination,ulong source,Draw[] draws)
     {Ready();var input=PreparedTarget(source);if(input.Backbuffer)throw new InvalidOperationException("Actual backbuffer is not a sampled source texture.");input.AliasSource?.RequireDefined();Check(Sys4RasterTiming.Timed(17,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_draw_target(Native,destination,source,draws,draws.Length)));TrackSelection(destination);MarkTargetWritten(destination,false);}
     internal void PrepareSpriteVertices()
-    {Ready();if(sys4_target_sprite_vertices_abi()!=1)throw new InvalidOperationException("Prepared native sprite extension ABI mismatch.");Check(sys4_target_prepare_sprite_vertices(Native));}
+    {Ready();if(sys4_target_sprite_vertices_abi()!=2)throw new InvalidOperationException("Prepared native sprite extension ABI mismatch.");Check(sys4_target_prepare_sprite_vertices(Native));}
     internal (int Width,int Height) SourceChildDimensions(ulong source,SourceToken token,int tile)
     {Ready();RequireSource(source,token);Check(sys4_target_source_child_dimensions(Native,source,tile,out var width,out var height));return(width,height);}
     internal void RenderSpriteVertices(ulong destination,TargetToken target,ulong source,SourceToken token,int tile,
@@ -352,7 +354,7 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
         if(vertices==null||projection==null||projection.Length!=16)throw new ArgumentException("Prepared native sprite packet and16 projection words required.");
         if(wordOffset<0||quadCount<0||wordOffset>vertices.Length||quadCount>(vertices.Length-wordOffset)/24)throw new ArgumentException("Prepared native sprite packet range.");
         if(!BatchSprites||quadCount>SpriteBatchQuads)
-            Check(Sys4RasterTiming.Timed(18,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_draw_sprite_vertices(Native,destination,source,tile,vertices,vertices.Length,wordOffset,quadCount,projection,blend)));
+            SpriteSubmitted(Sys4RasterTiming.Timed(18,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_draw_sprite_vertices(Native,destination,source,tile,vertices,vertices.Length,wordOffset,quadCount,projection,blend)));
         else if(quadCount>0)
         {
             // 538: consecutive packets with the same destination, source child, projection and blend are submitted as one native call (one state capture/apply,
@@ -370,7 +372,18 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
     private ulong pendingDestination,pendingSource;private int pendingTile,pendingBlend,pendingQuads;
     private readonly uint[] pendingVertices=new uint[SpriteBatchQuads*24],pendingProjection=new uint[16];
     private bool SameProjection(uint[] projection){for(var k=0;k<16;k++)if(projection[k]!=pendingProjection[k])return false;return true;}
-    private IntPtr Native{get{FlushSprites();return context;}}
+    // 669T: the native sprite call leaves its captured pre-sprite state block pending for the next packet to the same destination; every other
+    // native call first restores it (sys4_target_sprite_restore), so non-sprite calls see the same device state as before. DeferSpriteRestore=false
+    // restores after every packet (the previous per-packet sequence).
+    internal static bool DeferSpriteRestore=true;
+    private bool spriteRestorePending;
+    private void SpriteSubmitted(int result)
+    {
+        spriteRestorePending=true;
+        if(!DeferSpriteRestore){spriteRestorePending=false;Check(sys4_target_sprite_restore(context));}
+        Check(result);
+    }
+    private IntPtr Native{get{FlushSprites();if(spriteRestorePending){spriteRestorePending=false;Check(sys4_target_sprite_restore(context));}return context;}}
     internal void FlushSprites()
     {
         if(pendingQuads==0)return;var timed=System.Diagnostics.Stopwatch.GetTimestamp();try{FlushSpritesCore();}finally{Sys4RecordDrawTiming.Add(8,timed);}
@@ -378,9 +391,14 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
     private void FlushSpritesCore()
     {
         var quads=pendingQuads;pendingQuads=0;SpriteBatches++;
-        Check(Sys4RasterTiming.Timed(18,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_draw_sprite_vertices(context,pendingDestination,pendingSource,pendingTile,pendingVertices,quads*24,0,quads,pendingProjection,pendingBlend)));
+        SpriteSubmitted(Sys4RasterTiming.Timed(18,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_draw_sprite_vertices(context,pendingDestination,pendingSource,pendingTile,pendingVertices,quads*24,0,quads,pendingProjection,pendingBlend)));
     }
-    internal void Read(ulong key,byte[] rgba){Ready();Check(Sys4RasterTiming.Timed(19,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_read(Native,key,rgba,rgba.Length)));}
+    internal void Read(ulong key,byte[] rgba)
+    {
+        Ready();Check(Sys4RasterTiming.Timed(19,System.Diagnostics.Stopwatch.GetTimestamp(),sys4_target_read(Native,key,rgba,rgba.Length)));
+        // 669T diagnostic split of the read: GetRenderTargetData (waits for queued GPU work) versus lock/convert/unlock (QPC ticks = Stopwatch ticks on Windows).
+        Check(sys4_target_read_timing(context,out var gpu,out var copy));Sys4RasterTiming.PhaseTicks[5]+=gpu;Sys4RasterTiming.PhaseTicks[6]+=copy;
+    }
     public void Dispose(){if(context==IntPtr.Zero)return;Ready();sys4_target_destroy(Native);context=IntPtr.Zero;}
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_raster_abi();
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_backbuffer_abi();
@@ -416,6 +434,8 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_unlock_source(IntPtr context,ulong key);
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_read_source(IntPtr context,ulong key,[Out]byte[] rgba,int length);
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_sprite_vertices_abi();
+    [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_sprite_restore(IntPtr context);
+    [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_read_timing(IntPtr context,out long gpu,out long copy);
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_prepare_sprite_vertices(IntPtr context);
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_source_child_dimensions(IntPtr context,ulong source,int tile,out int width,out int height);
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_draw_sprite_vertices(IntPtr context,ulong destination,ulong source,int tile,[In]uint[] vertices,int wordLength,int wordOffset,int quadCount,[In]uint[] projection,int blend);
@@ -451,6 +471,13 @@ internal static class Sys4RasterTiming
     internal static readonly string[] Names={"lock_source","zero_source_rows","write_source_rgba","fill_source","source_glyph","read_source","copy_source","copy_source_rect","copy_source_rect_reference","copy_movie_rgb24","select_native","clear_native","select","clear","begin","end","draw","draw_target","draw_sprite_vertices","read","fade","slide_blur","zoom_blur"};
     internal static readonly long[] Ticks=new long[Names.Length],Calls=new long[Names.Length];
     internal static int Timed(int slot,long start,int result){Ticks[slot]+=System.Diagnostics.Stopwatch.GetTimestamp()-start;Calls[slot]++;return result;}
+    // 669K: the canonical device's present boundary (Sys4CanonicalDeviceStack): BeforePresent hooks (capture readback, flip, Unity upload) and the native Present.
+    internal static long BeforePresentTicks,PresentTicks,Presents;
+    // 669L managed range-pass phases (Sys4NativeRangeRenderPass.ExecuteCore): queued work, raw registry walk, per-record update/draw calls,
+    // overlay, present tail; plus visited/drawn record counts. Measurement only.
+    internal static readonly string[] PhaseNames={"range_queue","range_walk","range_record_draw","range_overlay","range_present","read_gpu","read_copy"};
+    internal static readonly long[] PhaseTicks=new long[PhaseNames.Length];
+    internal static long RecordsVisited,RecordsDrawn;
 }
 
 }

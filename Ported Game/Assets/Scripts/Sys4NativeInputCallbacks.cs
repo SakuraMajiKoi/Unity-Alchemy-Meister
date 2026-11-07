@@ -18,9 +18,15 @@ internal interface ISys4NativeDeviceInputHost : ISys4NativeFlaggedInputHost
     uint ReadRawMouseHeldMask();
     void SuppressNextMouseEvent();
 }
+// Input object VM+408, fieldFD4 is exactly engine+13DC. Canonical capture
+// must sample the VM setting, rather than maintain a second skip toggle.
+internal interface ISys4NativeInputSkipAlias
+{
+    IDisposable BindSkipLevel(Func<bool> level);
+}
 // Native 004053A0/0040E380/0041F260/00417630/00417690 contracts.
 // This owner is internal and not attached to the legacy input dispatcher.
-internal sealed class Sys4NativeInputCallbacks
+internal sealed partial class Sys4NativeInputCallbacks
 {
     internal const int ContextCount=40; // 0x14A0 bytes / 0x84 bytes per context.
     internal const int SlotsPerContext=33; // 0041F260 context*33 + index.
@@ -29,11 +35,14 @@ internal sealed class Sys4NativeInputCallbacks
     private readonly int[] countSnapshots=new int[ContextCount];
     internal uint PendingMask {get;private set;}
     internal int NativeField71F1C {get;private set;}
-    internal int NativeField71F28 {get;private set;}
+    private readonly Sys4NativeSkipClickLatch721 skipClickLatch;
+    internal int NativeField71F28 {get=>skipClickLatch.Value;private set=>skipClickLatch.Value=value;}
     internal void RemovePendingMask(uint mask)=>PendingMask&=~mask;
     internal void AccumulatePendingMask(uint mask)=>PendingMask|=mask;
 
-    internal Sys4NativeInputCallbacks()=>ResetAllTargets();
+    internal Sys4NativeInputCallbacks():this(new Sys4NativeSkipClickLatch721()){}
+    internal Sys4NativeInputCallbacks(Sys4NativeSkipClickLatch721 latch)
+    {skipClickLatch=latch??throw new ArgumentNullException(nameof(latch));ResetAllTargets();}
     private static void CheckContext(int context)
     {if((uint)context>=ContextCount)throw new ArgumentOutOfRangeException(nameof(context));}
     private static void CheckCount(int count)

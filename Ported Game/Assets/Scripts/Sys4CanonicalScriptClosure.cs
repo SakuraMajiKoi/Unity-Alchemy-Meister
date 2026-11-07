@@ -16,6 +16,7 @@ namespace Kamidori.Scripting
 internal static class Sys4CanonicalScriptClosure
 {
     internal const int InitConfigCallOffset = 0x684, Init2CallOffset = 0x92C, FieldCallOffset = 0x1C08, TitleConfigCallOffset = 0xF7C;
+    internal const int RootTitleCallOffset820 = 2632; // same effective SYSTEM4 call used by BootstrapInputs
 
     internal sealed class Options
     {
@@ -23,11 +24,26 @@ internal static class Sys4CanonicalScriptClosure
         internal int OpResource, InitResource, TitleResource;
         // 665 (opt-in, FIELD development debug entry): the authored TITLE debug-branch script (DEBUGMAP17742/DEBUGMAP2 17745) seeds its literal closure.
         internal int DebugFieldScript;
+        internal bool PrepareTownTransition;
+        internal bool PrepareMapTransition;
+        internal bool PrepareRoomOverview689;
+    internal bool PrepareWorkshopTransition;
         internal Action<int,VfsEntry,byte[],Sys4Script>? ScriptParsed;
         internal Sys4CanonicalScriptIdentityCatalog? ScriptIdentities;
         internal Action<int>? ScriptAdmission;
         internal Func<int,bool>? ColdScriptAllowed;
+        // Optional immutable preparation owner; normal startup keeps ReadInput.
+        internal Func<int,Sys4ResolvedScript>? ReadScript820;
     }
+
+    // 668: a literal resource operand: a base SYS4INI ordinal or a namespaced append ID (resolver 0044EAB0: top byte = mounted namespace 1..127,
+    // low 24 bits = local entry). Callers still resolve it; an unmounted namespace never resolves and stays unprepared/fail closed.
+    internal static bool LiteralResource(uint v) => v is > 0 and < 0x10000 || (v >> 24) is >= 1 and < 128 && (v & 0xFFFFFFu) < 0x10000;
+
+    // 668: a namespaced resource whose append is not mounted. The closure holds `ns<<24` ($n$AUTORUN, queued by INIT2's 0x143) exactly when
+    // namespace ns is mounted, so planners prepare mounted append resources and keep reporting the rest as append-unprepared.
+    internal static bool AppendUnmounted(int id, IReadOnlyDictionary<int, Sys4ResolvedScript> scripts)
+    { var ns = (int)(unchecked((uint)id) >> 24); return ns != 0 && !scripts.ContainsKey(ns << 24); }
 
     private static void Require(bool ok, string why) { if (!ok) throw new InvalidOperationException("Canonical script closure: " + why); }
 
@@ -55,9 +71,14 @@ internal static class Sys4CanonicalScriptClosure
         {
             o.ScriptAdmission?.Invoke(id);
             if (scripts.TryGetValue(id, out var cached)) return cached;
-            var resolved = ReadInput(id, vfs, o.ScriptParsed,o.ScriptIdentities); scripts.Add(id, resolved); return resolved;
+            var resolved = o.ReadScript820!=null?o.ReadScript820(id):ReadInput(id, vfs, o.ScriptParsed,o.ScriptIdentities);
+            Require(resolved.NumericId==id,"prepared source retains requested resource identity");
+            scripts.Add(id, resolved); return resolved;
         };
         vm.ExternalScriptResolver(LiteralCall(system4, InitConfigCallOffset)); // reached root call-script: cold immutable preparation
+        // 668: INIT2's 0x143 queues `ns<<24` for every mounted append namespace (the VFS mount table); none mounted queues nothing.
+        var appendMounts = (vfs as IReadOnlyVfsAppendMounts)?.MountedAppendNamespaces ?? Array.Empty<int>();
+        vm.NativeMountedAppendNamespaces = () => appendMounts;
         if (o.PrepareScriptSlots)
         {
             Require(o.PrepareBackground, "preloaded scripts require preceding native background owner");
@@ -73,6 +94,7 @@ internal static class Sys4CanonicalScriptClosure
         Require(o.PrepareSharedCanvas, "INIT2 frontier requires authored shared canvas");
         foreach (var call in system4.Instructions.Where(i => i.ByteOffset <= Init2CallOffset && i.Opcode == 3 && i.ArgumentCount == 1 && i.Argument(0).Type == 0)) vm.ExternalScriptResolver(unchecked((int)call.Argument(0).RawValue));
         var pending = new Queue<int>(); var seen = new HashSet<int>(); pending.Enqueue(LiteralCall(system4, Init2CallOffset));
+        foreach (var ns in appendMounts) pending.Enqueue(ns << 24); // $n$AUTORUN (local entry 0) and its literal children
         while (pending.Count != 0)
         {
             var scriptResource = pending.Dequeue(); if (!seen.Add(scriptResource)) continue;
@@ -89,6 +111,11 @@ internal static class Sys4CanonicalScriptClosure
         if (o.PrepareTitleImages)
         {
             pending.Enqueue(Sys4CanonicalColdResources.GameStartResource);
+            if(o.PrepareRoomOverview689)pending.Enqueue(Sys4CanonicalRoomPreparation689.Resource(vm.ExternalScriptResolver(o.TitleResource).Script,vfs));
+            //Native skip cancellation dispatches the catalogue CALLBACK_SETTING
+            //owner (17625), outside authored call-script edges; prepare it cold.
+            Require(vfs.ResolveNumeric(17625).LogicalId=="CALLBACK_SETTING.BIN","native settings callback catalogue identity");
+            pending.Enqueue(17625);
             // SYSTEM4 0x1C08 (global0 mode4 after SC0000) authors a literal call-script FIELD.BIN: only that reached site seeds the closure.
             var fieldResource = LiteralCall(system4, FieldCallOffset);
             Require(vfs.ResolveNumeric(fieldResource).LogicalId == "FIELD.BIN", "SYSTEM4 0x1C08 literal call-script FIELD.BIN");
@@ -103,9 +130,28 @@ internal static class Sys4CanonicalScriptClosure
             }
             if (o.DebugFieldScript != 0)
             {
-                Require(o.DebugFieldScript is 17742 or 17745 && vfs.ResolveNumeric(o.DebugFieldScript).LogicalId is "DEBUGMAP.BIN" or "DEBUGMAP2.BIN", "debug FIELD script is DEBUGMAP/DEBUGMAP2");
+                Require(o.DebugFieldScript is 17741 or 17742 or 17745 && vfs.ResolveNumeric(o.DebugFieldScript).LogicalId is "DEBUGAM.BIN" or "DEBUGMAP.BIN" or "DEBUGMAP2.BIN", "debug script is DEBUGAM/DEBUGMAP/DEBUGMAP2");
                 pending.Enqueue(o.DebugFieldScript);
             }
+                //708: reachable menu preparation is independent of the entry
+                //recipe. Every root is still derived from authored calls and
+                //passes the unchanged cold/source admission below.
+                if(o.PrepareTownTransition)
+                {
+                    //707: these menus are reachable from every prepared Town,
+                    //including Workshop return; launcher labels are not owners.
+                    pending.Enqueue(Sys4CanonicalTownTransition673.TownResource(system4,vfs));
+                    pending.Enqueue(Sys4CanonicalMapPreparation681.Resource(system4,vfs));
+                    pending.Enqueue(Sys4CanonicalShopPreparation682.Resource(vfs));
+                    pending.Enqueue(Sys4CanonicalArenaPreparation683.Resource(system4,vfs));
+                    pending.Enqueue(Sys4CanonicalWorkshopPreparation674.StudioResource(system4,vfs));
+                }
+                if(o.PrepareMapTransition)Require(o.PrepareTownTransition,"Map Mode preparation requires town preparation");
+                if(o.PrepareWorkshopTransition)
+                {
+                    Require(o.PrepareTownTransition,"Workshop Mode preparation requires town preparation");
+                    pending.Enqueue(Sys4CanonicalWorkshopPreparation674.StudioResource(system4,vfs));
+                }
             bool ScriptName(int id) { if(o.ColdScriptAllowed!=null&&!o.ColdScriptAllowed(id))return false;try { return vfs.ResolveNumeric(id).LogicalId.EndsWith(".BIN", StringComparison.OrdinalIgnoreCase); } catch (Exception e) when (e is System.IO.IOException or System.IO.InvalidDataException) { return false; } }
             while (pending.Count != 0)
             {
@@ -132,7 +178,7 @@ internal static class Sys4CanonicalScriptClosure
                     return bases;
                 }).ToHashSet();
                 var tableWrites = scripts.Values.ToArray().SelectMany(r => r.Script.Instructions).Where(i => i.Opcode == 0x55 && i.ArgumentCount == 2 && i.Argument(0).Type==3 && (i.Argument(0).RawValue is >= 0x3D4260 and < 0x3D4280 || callTables.Any(b => i.Argument(0).RawValue >= b && i.Argument(0).RawValue < b + 4096))
-                        && i.Argument(1).Type == 0 && i.Argument(1).RawValue > 0 && i.Argument(1).RawValue < 0x10000 && ScriptName((int)i.Argument(1).RawValue))
+                        && i.Argument(1).Type == 0 && LiteralResource(i.Argument(1).RawValue) && ScriptName((int)i.Argument(1).RawValue))
                     .Concat(system4.Instructions.Where(i => i.Opcode == 0x55 && i.ArgumentCount == 2 && dynamicGlobals.Contains(i.Argument(0).RawValue)));
                 // Local call tables (e.g. MVRTN 0x61 ptr0=local7[local2] -> call-script ptr0): literal .BIN writes into the same script's local range [base,base+256).
                 foreach (var r in scripts.Values.ToArray())
@@ -144,7 +190,7 @@ internal static class Sys4CanonicalScriptClosure
                         for (var m = k + 1; m < Math.Min(ins.Count, k + 4); m++) { var c = ins[m]; if (c.Opcode == 3 && c.ArgumentCount == 1 && c.Argument(0).Type == 12 && c.Argument(0).RawValue == i.Argument(0).RawValue) { localBases.Add(i.Argument(1).RawValue); break; } }
                     }
                     foreach (var w in ins.Where(i => i.Opcode == 0x55 && i.ArgumentCount == 2 && i.Argument(0).Type == 9 && localBases.Any(b => i.Argument(0).RawValue >= b && i.Argument(0).RawValue < b + 256) && i.Argument(1).Type == 0
-                        && i.Argument(1).RawValue > 0 && i.Argument(1).RawValue < 0x10000 && ScriptName((int)i.Argument(1).RawValue)))
+                        && LiteralResource(i.Argument(1).RawValue) && ScriptName((int)i.Argument(1).RawValue)))
                         if (!seen.Contains(unchecked((int)w.Argument(1).RawValue))) { pending.Enqueue(unchecked((int)w.Argument(1).RawValue)); localTableTargets.Add(unchecked((int)w.Argument(1).RawValue)); }
                 }
                 foreach (var table in tableWrites.Where(i => i.Opcode == 0x55 && i.ArgumentCount == 2 && i.Argument(0).Type == 3 && i.Argument(1).Type == 0))

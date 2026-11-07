@@ -1,4 +1,0 @@
-PASS six named effective resources resolve in both roots and match indexed manifest/listing hashes
-PASS FIELD gate fixtures 0/1/2 => skip/refill/skip; row-major 50x20 events are lookup, draw100, pointer write
-PASS COMMITBTL row refill is 20 ascending local columns from G[0x538C3], each lookup, draw100, pointer write
-PASS direct opcode-0x60 static sites verified on six streams; no opcode-0x143/direct seed setter and no direct cursor-zero MOV found

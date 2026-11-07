@@ -19,15 +19,18 @@ public sealed class WorkspaceMovieJournal
     }
     private const int MaximumObservations = 100000; // Workspace resource bound.
     private readonly List<Item> items = new();
+    private bool restoreFrameOnly817;
+    internal static WorkspaceMovieJournal CreateRestoreFrameOnly817()=>new WorkspaceMovieJournal{restoreFrameOnly817=true};
     public int Count => items.Count;
     internal bool HasRetainedPicture => items.Exists(i=>i.Kind==Kind.Retired&&(i.A&3)==2);
     internal void Clear() => items.Clear();
     internal ISys4MovieRuntime Record(Sys4Vm vm,IReadOnlyVfs vfs,ISys4MovieRuntime backend,long update=0)
-        => new Runtime(this,vm,vfs,backend,false,update);
-    internal ISys4MovieRuntime Replay(Sys4Vm vm,IReadOnlyVfs vfs) => new Runtime(this,vm,vfs,null,true,0);
+        => restoreFrameOnly817?throw new NotSupportedException("Restore frame-only owner has no playback recording grant."):new Runtime(this,vm,vfs,backend,false,update);
+    internal ISys4MovieRuntime Replay(Sys4Vm vm,IReadOnlyVfs vfs) => restoreFrameOnly817?throw new NotSupportedException("Restore frame-only owner has no playback replay grant."):new Runtime(this,vm,vfs,null,true,0);
     internal ISys4MovieRuntime RecordFreshNative(Sys4Vm vm,IReadOnlyVfs vfs,ISys4MovieRuntime backend)
     {
-        if(items.Count!=0||!vm.TryReadNativeInitialRootRun(out var first)||first!=1||
+        // 667: a fresh session starts at process start (VM+5927C=1) or after a native 0x009 engine reset (0); both are untouched roots.
+        if(restoreFrameOnly817||items.Count!=0||!vm.TryReadNativeInitialRootRun(out var first)||first is not (0 or 1)||
             backend is not ISys4NativeDirectMovieRuntime||backend is not ISys4NativeMovieEffectsRuntime {NativeGraphicsWaitEnabled:true})
             throw new InvalidOperationException("Fresh native movie recording requires untouched root/native backend policy.");
         if(backend is ISys4AuthoredMoviePass {DeferInstructionContinuation:true})
@@ -37,6 +40,7 @@ public sealed class WorkspaceMovieJournal
     }
     internal void Write(BinaryWriter writer)
     {
+        if(restoreFrameOnly817)throw new NotSupportedException("Restore frame-only movie ownership needs versioned persistence before writing.");
         writer.Write(items.Count);
         foreach(var i in items)
         {

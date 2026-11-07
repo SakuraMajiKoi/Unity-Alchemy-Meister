@@ -7,7 +7,7 @@ namespace Kamidori.Scripting
 //12-byte {script,index,count} marks: buffer45C,head460,count464,capacity468=0x100,growth46C=0x100,
 //high-water470 and the 46E410 search cursor474, all zero at construction.
 //Per-script flags are keyed by wsprintf ".%8.8x" of the script word (injective over DWORD).
-internal sealed class Sys4NativeReadTextDb
+internal sealed partial class Sys4NativeReadTextDb
 {
     private (int Script,int Index,int Count)[] queue=new (int,int,int)[0x100];
     private const int Growth=0x100;
@@ -22,8 +22,23 @@ internal sealed class Sys4NativeReadTextDb
     internal int DrainedCount {get;private set;}
     internal int ScriptCount=>flags.Count;
     internal (int Script,int Index,int Count) Entry(int index)=>(uint)index<(uint)Count464?queue[index]:throw new ArgumentOutOfRangeException(nameof(index));
-    //Probe/inspection only;the native 46EBA0 query remains unrecovered here.
+    //Probe/inspection returns a copy; production queries never clone the array.
     internal int[]? FlagsFor(int script)=>flags.TryGetValue(unchecked((uint)script),out var f)?(int[])f.Clone():null;
+
+    //0046EBA0: a negative index, absent script or index>=stored length returns0;
+    //otherwise return the stored DWORD without normalizing it to a boolean.
+    internal int Query(int script,int index)
+    {
+        if(index<0||!flags.TryGetValue(unchecked((uint)script),out var f)||index>=f.Length)return 0;
+        return f[index];
+    }
+    //Shared tails of 0041C410,0041C620 and0041C780. 59388 preserves an old
+    //7207C only on an enabled setting with an unread block; disabling clears it.
+    internal static (uint Flags,int Match) ResolveSkipState(bool enabled,int read,int field59388,uint flags,int match)
+    {
+        if(enabled&&read!=0)return (flags|0x08000000u,1);
+        return (flags,enabled&&field59388!=0?match:0);
+    }
 
     //0046E410: circular search from cursor474 % count;the cursor stays on the hit.
     internal int FindBlock(int value,IReadOnlyList<int> table,int count)

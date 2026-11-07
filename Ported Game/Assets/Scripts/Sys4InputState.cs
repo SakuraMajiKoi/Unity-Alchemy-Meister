@@ -34,7 +34,7 @@ public readonly struct Sys4InputSnapshot
     public static Sys4InputSnapshot AvailableIdle { get; } = new(true, false, false, false, 0, 0);
 }
 
-public sealed class Sys4InputState
+public sealed partial class Sys4InputState
 {
     private readonly Dictionary<int, int> _callbacks = new();
     private uint _dispatchMask;
@@ -56,6 +56,15 @@ public sealed class Sys4InputState
     public int PositionQueryCount { get; private set; }
     public int PositionSetCount { get; private set; }
     public int ConfiguredCursorApplyCount { get; private set; }
+    // 666 0x086: active resource cursor mirror (native worker stores the loaded handle to R+0x40C and SetCursor's it); 0 = configured cursor (0x087).
+    public int ActiveResourceCursor { get; private set; }
+    public int ResourceCursorApplyCount { get; private set; }
+    public void ApplyResourceCursor(int resource)
+    {
+        if (resource <= 0) throw new System.ArgumentOutOfRangeException(nameof(resource));
+        ActiveResourceCursor = resource;
+        ResourceCursorApplyCount++;
+    }
     public uint HeldActionMask { get; set; }
     public uint TriggeredActionMask { get; set; }
     public int CallbackRegistrationCount { get; private set; }
@@ -194,6 +203,7 @@ public sealed class Sys4InputState
         // Unity owns OS cursor presentation; retain exact VM request identity for
         // its presenter without invoking global desktop APIs.
         ConfiguredCursorApplyCount++;
+        ActiveResourceCursor = 0;
     }
 
     public bool RegisterCallback(int actionIndex, int targetWordOffset)

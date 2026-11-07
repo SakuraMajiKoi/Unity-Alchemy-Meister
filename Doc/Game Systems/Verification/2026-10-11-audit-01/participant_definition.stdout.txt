@@ -1,2 +1,0 @@
-PASS_NUMERIC_ROW_PROJECTION rows=2 writes=21 sha256=B1B935F22F5090650FDAB320788645143184FC1F2B0C8814DE629539D71C0528
-output=D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\AI\participant_definition_rows.json

@@ -1,0 +1,18 @@
+"""Freeze independent-codec/string-lifetime batch inputs and focused runner."""
+from pathlib import Path
+import hashlib,json,shutil,uuid
+ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'Tools/Artifacts/Save759';OUT.mkdir(exist_ok=False)
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+shutil.copyfile(ROOT/'Doc/SaveLoadChecklist.json',OUT/'checklist-before.json')
+for name in ('Sys4NativeStringLifetime759.cs','Sys4NativeStringUnity759.cs'):
+    p=ROOT/'Ported Game/Assets/Scripts'/name;m=p.with_suffix(p.suffix+'.meta')
+    if not m.exists():
+        with m.open('x',encoding='utf-8') as f:f.write('fileFormatVersion: 2\nguid: '+uuid.uuid4().hex+'\n')
+    guid=next(line.split(':',1)[1].strip() for line in m.read_text().splitlines() if line.startswith('guid:'));assert len(guid)==32 and all(c in '0123456789abcdef' for c in guid)
+for rel in ('Ported Game/Assets/Scripts/TitleScreen.cs','Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.cs','Tools/Probes/CombatBoundaryProbe/Program.cs'):
+    p=OUT/'Before'/rel;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/'Tools/Artifacts/Save757/HeadlessB/Sources'/rel,p)
+p=ROOT/'Tools/Automation/Run-NativeBoundary757B.py';s=p.read_text().replace('Save757/HeadlessB','Save759/HeadlessA').replace('Frozen757 caller observation regression and affected guards.','Frozen759 independent CP932 reference and full prepared string-owner lifetimes.').replace('757 freezes all scoped caller observations before source preparation and checks before publishing. Explicit intervening VFS RNG mutation regression;existing ownership/preparation/guard tests.','759actualPreparedSlot733stringowners compared with independent.NETCodePagesCP932unicodehashes and actualI18Nruntime bytes;inputbufferszeroed/otherownermutated/GC/guard verification. No decoded strings orprotectedsource output. ActualUnityplayerverification separate.')
+start=s.index('for name,mode in ');end=s.index(':\n',start);s=s[:start]+"for name,mode in [('reference759','--native-string-reference759'),('boundary737','--native-boundary737'),('observed750','--native-observed-audio750'),('preparation733','--native-load-preparation733'),('guard','--canonical-guard567')]"+s[end:];s=s.replace('frozen757headless','frozen759headless')
+with (ROOT/'Tools/Automation/Run-NativeString759.py').open('x',encoding='utf-8') as f:f.write(s)
+with (OUT/'risk.json').open('x',encoding='utf-8') as f:json.dump(dict(requirement='M07integration,notresumedgameplay',scope='ActualUnityCP932scalar/byteequality andeveryadmittednumbered-saveglobalstringowner lifetime through actualPrepareSlot733. Allruntimeemptytails,bounds,inputbufferindependence,othercandidate mutation,GC,normal-executionrefusal. Two protectedsource routes refusebefore resolution. No text/CG/voice/thumbnail output.',changed=['Twoexplicitdevelopmentverificationhelpers','TitleScreenandcanonicaldevelopmentInstallskiponlyforexplicitguardedbatch/nographicsfixture','ProbeindependentCodePagesreferenceCLI'],tests='Freshfrozenheadlessreference+affectedboundary/observed/preparation/guards,thenonefreshUnitybuildandexactbinarystringfixture+existingguardedTitle-slot5route. Referencehashesandimmutablefixture/source/buildpinsretained. No originalexecution/savewrite/globalinput/focus/desktopcapture.',delegation='Primarydirect;resolvedidentity for a new child notestablished;no spawn.',acceptance='M07onlyifactualUnityalladmittedstatesagree. Othermapping/VM/audio/resource/graph/adoption/gameplay/writing/performance requirements remainindependent. Goalcontinues afterbatchclosure;no routinefinalstop.'),f,indent=2);f.write('\n')
+print('Prepared759headless+actualUnitycodec/lifetimebatch;shippingload/writesguarded.')

@@ -51,7 +51,7 @@ internal static class CanonicalScenarioStages606Tests
         for(var at=0;at<blob.Length;at+=8){w.Write((byte)255);w.Write(blob,at,Math.Min(8,blob.Length-at));}
         return stream.ToArray();
     }
-    internal static void Run(string output)
+    internal static void Run(string output,bool deferMode=false)
     {
         Directory.CreateDirectory(output);var checks=0;var order=new List<string>();
         void Check(bool ok,string name){checks++;if(!ok)throw new InvalidOperationException("ScenarioStages606: "+name);}
@@ -83,7 +83,12 @@ internal static class CanonicalScenarioStages606Tests
         var wait=new Sys4PreparedGraphicsWaitHost(vm,manager,range,()=>throw new InvalidOperationException("No frame clock in preparation fixture"));
         var samples=0;var recorded=WorkspaceHostClockJournal.Record(0,0,()=>++samples==1?1000u:throw new InvalidOperationException("No clock sample in preparation fixture"),_=>throw new InvalidOperationException("No sleep in preparation fixture"));
         vm.AttachRecordedNativePresentation(recorded.Clock.Bind(()=>0),(ISys4NativeFlaggedInputHost)recorded.Clock.BindInput(()=>0,new Sys4NativeDeviceInput(false,false)),recorded.Clock.BindBgm(()=>0,new Bgm()),()=>throw new InvalidOperationException("No voice query"),wait,new Sys4NativeSurfaceTransitionQueue(manager),_=>throw new InvalidOperationException("No target preparation"),range);
-        var layouts=new Sys4NativeAdvLayouts(sources,1,1,1);vm.AttachNativeAdvLayouts(layouts);
+        bool foreignReadTextRefused=false;
+        try{vm.AttachNativeAdvLayouts(new Sys4NativeAdvLayouts(sources,1,1,1,new Sys4NativeReadTextDb()));}
+        catch(InvalidOperationException){foreignReadTextRefused=true;}
+        Check(foreignReadTextRefused,"764 foreign read-text owner refused before layout attachment");
+        var layouts=new Sys4NativeAdvLayouts(sources,1,1,1,vm.NativeReadText764);vm.AttachNativeAdvLayouts(layouts);
+        Check(ReferenceEquals(layouts.ReadText,vm.NativeReadText764),"764 layout and VM share one read-text database");
         // Reuse the established real font-layout/bootstrap constructors, without
         // transition/draw fixtures or fabricated/uninitialized font owners.
         const string face="ＭＳ 明朝";var faceBytes=Sys4TextEncoding.ShiftJis.GetBytes(face);
@@ -104,7 +109,7 @@ internal static class CanonicalScenarioStages606Tests
         var scriptIdentities=new Sys4CanonicalScriptIdentityCatalog();
         var adv=Sys4CanonicalAdvText.Prepare(vm,layouts,writer,font,registry,Settings(),vfs,Sys4ScriptParser.Parse(Script(2)),new[]{0},closure,unparsable,
             null,null,new SortedSet<uint>(),new List<uint[]>(),strings=>{order.Add("direct");if(directFailure!=null)throw directFailure;Check(strings.Count==0,"empty scenario requests no direct payload");return Array.Empty<int>();},
-            Array.Empty<Sys4PreparedNativeDirectText>(),()=>{order.Add("before");before?.Invoke();},load=>{order.Add("loaded");callbacks++;observed=load;if(observerFailure!=null)throw observerFailure;},scriptIdentities);
+            Array.Empty<Sys4PreparedNativeDirectText>(),()=>{order.Add("before");before?.Invoke();},load=>{order.Add("loaded");callbacks++;observed=load;if(observerFailure!=null)throw observerFailure;},scriptIdentities,deferRegisteredDependency:deferMode?id=>id is 1004 or 1010:null);
         var registration=checked(ReplaySceneCatalog.TableBase+(uint)(ReplaySceneCatalog.FirstCategory*ReplaySceneCatalog.CategoryStride+ReplaySceneCatalog.FirstSlot));
         vfs.Numeric.Clear();Check(adv.PrepareScenario(9999)==null&&vfs.Numeric.Count==0&&order.Count==0,"non-event has no callbacks or VFS work");
         vm.SetGlobalInteger(registration,1001);Check(adv.PrepareScenario(1001)==null&&vfs.Numeric.Count==0&&order.Count==0,"registered event returns before hook and VFS");vm.SetGlobalInteger(registration,0);
@@ -123,6 +128,19 @@ internal static class CanonicalScenarioStages606Tests
         vfs.Numeric.Clear();order.Clear();adv.PrepareScenario(1001);
         Check(vfs.Numeric.Count==0&&observed!.Added.Count==0&&callbacks==2,"cached root is still a load boundary without duplicate resolution");
         vm.SetGlobalInteger(registration,1004);vfs.Numeric.Clear();order.Clear();blocked=false;
+        if(deferMode)
+        {
+            var admitted=adv.PrepareScenario(1003);
+            Check(admitted?.NumericId==1003&&observed!.DeferredProtectedDependencies.SetEquals(new[]{1004}),"ordinary root admitted with opaque deferred optional child");
+            Check(!vfs.Numeric.Contains(1004)&&!closure.ContainsKey(1004)&&callbacks==3,"protected child never resolved/read/parsed/prepared; ordinary load callback completes");
+            var guard=new Sys4CanonicalScenarioSourceGuard(vm,vfs);vfs.Numeric.Clear();
+            var callVm=new Sys4Vm();
+            callVm.ExternalScriptResolver=id=>{guard.DemandUnregistered(id);var e=vfs.ResolveNumeric(id);return new Sys4ResolvedScript(id,e.LogicalId,Sys4ScriptParser.Parse(e.ReadAllBytes()));};
+            callVm.StartRootScript(admitted!.Script,"OWNED-1003.BIN");var stopped=callVm.StepFrame(10);
+            Check(stopped.StopReason==Sys4VmStopReason.InvalidOperand&&vfs.Numeric.Count==0,"actual attempted protected call still fails before VFS access");
+            File.WriteAllText(Path.Combine(output,"scenario-deferred683.json"),JsonSerializer.Serialize(new{status="PASS",checks,scope="Owned no-text/no-image scripts: root/before-hook refusal retained, optional child deferred before VFS, actual child execution refused before VFS. Native/Unity/gameplay acceptance separate."}));
+            Console.WriteLine($"PASS {checks} deferred scenario isolation checks");return;
+        }
         try{adv.PrepareScenario(1003);}catch(NotSupportedException){blocked=true;}
         Check(blocked&&!vfs.Numeric.Contains(1004)&&callbacks==2,"registered child rejected before its VFS access; no completion callback");
         Check(closure.ContainsKey(1003)&&!closure.ContainsKey(1004),"partial closure mutation on failure preserved");vm.SetGlobalInteger(registration,0);

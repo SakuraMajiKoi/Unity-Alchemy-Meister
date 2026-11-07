@@ -7,16 +7,22 @@ namespace Kamidori.Runtime
 // Save/Load are unavailable in this development profile, before authored entry, unless the
 // read-only listing guard (663) is enabled: then FIELD Save/Load may enter SAVE17529, and inside
 // SAVE only page tabs, cancel and right click reach the script (no slot or mode selection).
-internal sealed class Sys4CanonicalDevelopmentInput:ISys4NativeDeviceInputHost,ISys4NativeDeviceBindingHost
+internal sealed class Sys4CanonicalDevelopmentInput:ISys4NativeDeviceInputHost,ISys4NativeDeviceBindingHost,ISys4NativeInputSkipAlias
 {
     private readonly Sys4NativeDeviceInput device;
     private ISys4NativeDeviceInputHost source;
     private Sys4Vm? vm;private Sys4Script? field;private Sys4Script? save;
     private bool deniedGesture,live,fieldGuard;
+    private bool guardedLoad736;
+    private int guardedLoadSlot837=Sys4CanonicalLoadCaller736.SafeTownSlot;
+    internal bool SaveInputBound736=>fieldGuard&&vm!=null&&save!=null;
     internal int GuardConfirmations{get;private set;}
     internal int DeniedGestures{get;private set;} // gestures newly denied (FIELD Save/Load or SAVE row/mode)
     private int pointerX=Sys4InputState.UnavailableCoordinate,pointerY=Sys4InputState.UnavailableCoordinate;
     internal Sys4CanonicalDevelopmentInput(Sys4NativeDeviceInput device){this.device=device;source=device;}
+    // Opt-in restore handover uses the existing denied-gesture release latch:
+    // the selecting Title/SAVE confirmation is not a Town confirmation.
+    internal void SuppressEnteringConfirm834(){deniedGesture=true;}
     internal void AttachLive(ISys4NativeDeviceInputHost window,Sys4Vm vm,Sys4Script field)
     {if(live)throw new InvalidOperationException("Development input handoff is one-shot.");EnableFieldGuard(vm,field);source=window;live=true;}
     // Activate at the authored FIELD boundary, before diagnostic menu input as
@@ -37,6 +43,14 @@ internal sealed class Sys4CanonicalDevelopmentInput:ISys4NativeDeviceInputHost,I
         save=script;
     }
     internal bool SaveListingEnabled=>save!=null;
+    internal void EnableGuardedLoadSelection736(Sys4Vm owner,Sys4Script script,int admittedSlot837=Sys4CanonicalLoadCaller736.SafeTownSlot)
+    {
+        if(!SaveInputBound736||!ReferenceEquals(vm,owner)||!ReferenceEquals(save,script)||owner.NativeSaveThumbnail735==null)
+            throw new InvalidOperationException("Guarded load selection requires prebound same VM/SAVE/thumbnail owners.");
+        if(!Sys4CanonicalLoadCaller736.AdmittedSlot837(admittedSlot837)||guardedLoad736&&guardedLoadSlot837!=admittedSlot837)
+            throw new InvalidOperationException("Guarded load slot is unadmitted or already bound.");
+        guardedLoadSlot837=admittedSlot837;guardedLoad736=true;
+    }
     internal static bool SaveEntryAllowed(int hit)=>hit==-1||hit>=SaveFirstPage&&hit<=SaveLastPage||hit==SaveCancel;
     private bool InSave()=>save!=null&&fieldGuard&&vm!.IsExecutingScript(save);
     // Authored unwritten-zero cells (native integer reads give 0): insets L7..L10 and each rectangle's left/top
@@ -60,7 +74,8 @@ internal sealed class Sys4CanonicalDevelopmentInput:ISys4NativeDeviceInputHost,I
         return -1;
     }
     // Pointer hit and the script's current selection L14A must both be a page tab, cancel or nothing.
-    private bool DeniedSave()=>InSave()&&(!SaveEntryAllowed(SaveHit())||vm!.TryGetLocalInteger(0x14A,out var selected)&&!SaveEntryAllowed(selected));
+    private bool AllowedSave(int hit)=>guardedLoad736?Sys4CanonicalLoadCaller736.EntryAllowed(vm!,hit,guardedLoadSlot837):SaveEntryAllowed(hit);
+    private bool DeniedSave()=>InSave()&&(!AllowedSave(SaveHit())||vm!.TryGetLocalInteger(0x14A,out var selected)&&!AllowedSave(selected));
     private bool DeniedFocus()=>save==null&&fieldGuard&&vm!.IsExecutingScript(field!)&&vm.TryGetLocalInteger(0x2F57,out var focus)&&(focus==13||focus==14);
     private bool DeniedPointer()
     {
@@ -108,6 +123,7 @@ internal sealed class Sys4CanonicalDevelopmentInput:ISys4NativeDeviceInputHost,I
     public void ConsumeEdges()=>source.ConsumeEdges();
     public void SuppressNextMouseEvent()=>source.SuppressNextMouseEvent();
     public bool BindingsAvailable=>device.BindingsAvailable;
+    public IDisposable BindSkipLevel(Func<bool> level)=>device.BindSkipLevel(level);
     public bool TryBindScanCode(int action,int scan,out string? error)=>device.TryBindScanCode(action,scan,out error);
     public bool TryBindMouse(int action,int index,out string? error)=>device.TryBindMouse(action,index,out error);
 }

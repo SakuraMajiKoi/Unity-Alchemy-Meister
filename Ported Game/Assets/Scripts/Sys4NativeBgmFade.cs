@@ -25,6 +25,32 @@ internal sealed class Sys4NativeBgmFade
     internal int LastAppliedPhysicalVolume {get;private set;}
     internal Sys4NativeBgmFade(ISys4NativeBgmFadeBackend backend)
     {this.backend=backend??throw new System.ArgumentNullException(nameof(backend));}
+    // Development candidate preparation only. This is a snapshot of this live
+    // managed owner, NOT evidence that 1A1 preserves these fields transitively.
+    // Backend gain/playback, manager timer, host flags and clock are separate.
+    internal sealed class Snapshot727
+    {
+        internal readonly ISys4NativeBgmFadeBackend SourceBackend;
+        internal readonly int SourceFactor,TargetFactor,Progress,Step,DesiredTrack,LoopMode,Control410,LastAppliedPhysicalVolume;
+        internal Snapshot727(Sys4NativeBgmFade source)
+        {
+            SourceBackend=source.backend; // Identity guard only; never invoked or owned by the snapshot.
+            SourceFactor=source.SourceFactor;TargetFactor=source.TargetFactor;
+            Progress=source.Progress;Step=source.Step;DesiredTrack=source.DesiredTrack;
+            LoopMode=source.LoopMode;Control410=source.Control410;
+            LastAppliedPhysicalVolume=source.LastAppliedPhysicalVolume;
+        }
+    }
+    internal Snapshot727 CaptureForCandidate727()=>new Snapshot727(this);
+    internal static Sys4NativeBgmFade CreateIsolatedCandidate727(Snapshot727 snapshot,ISys4NativeBgmFadeBackend backend)
+    {
+        if(snapshot==null)throw new System.ArgumentNullException(nameof(snapshot));
+        if(object.ReferenceEquals(snapshot.SourceBackend,backend))
+            throw new System.InvalidOperationException("Candidate fade requires a backend distinct from the live owner.");
+        return new Sys4NativeBgmFade(backend){SourceFactor=snapshot.SourceFactor,TargetFactor=snapshot.TargetFactor,
+            Progress=snapshot.Progress,Step=snapshot.Step,DesiredTrack=snapshot.DesiredTrack,
+            LoopMode=snapshot.LoopMode,Control410=snapshot.Control410,LastAppliedPhysicalVolume=snapshot.LastAppliedPhysicalVolume};
+    }
     // 00469E90: track zero restarts retained track with requested loop mode.
     // Equal nonzero track/loop is the only reuse case. Stop retains factors and
     // progress (418); native clears a different field410 on play/stop.

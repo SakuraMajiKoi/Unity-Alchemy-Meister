@@ -20,6 +20,7 @@ internal sealed class Sys4NativeTimingHost
     private volatile bool retiring;
     private volatile bool completed=true;
     private uint duration;
+    private bool rawObservationActive775;
     internal Task Ready=>ready.Task;
     internal Sys4NativeTimingHost(Action<int>? blockingSleep=null)
     {
@@ -74,9 +75,62 @@ internal sealed class Sys4NativeTimingHost
         ready.Task.GetAwaiter().GetResult();
         return WorkspaceHostClockJournal.Record(input,virtualOrigin,Sample,StartShortSleep,ShortSleepCompleted,SleepTail,SleepModal,SleepTimedBranch);
     }
+    // Opt-in foundation only; ordinary bootstrap/development selection remains
+    // unchanged. This exact owned WinMM source establishes raw uptime identity;
+    // a rebased development callback may not use this factory's provenance.
+    internal (WorkspaceHostClockJournal Journal,WorkspaceHostClockJournal.Clock Clock) RecordRawData770(int input,ulong virtualOrigin)
+    {
+        if(retiring||!ready.Task.IsCompleted)throw new InvalidOperationException("Native timing host is not ready.");
+        ready.Task.GetAwaiter().GetResult();
+        return WorkspaceHostClockJournal.RecordRaw770(input,virtualOrigin,Kamidori.Scripting.Sys4RawClockSource770.NativeWinmmTimeGetTime,
+            SampleRawData770,StartShortSleep,ShortSleepCompleted,SleepTail,SleepModal,SleepTimedBranch,AcquireRawObservation775);
+    }
+    // The raw-profile journal keeps this synchronous lease until its sample,
+    // record and time mirrors are all published. Default Record is unchanged.
+    internal IDisposable AcquireRawObservation775()
+    {
+        Monitor.Enter(gate);
+        try
+        {
+            if(retiring||retired.Task.IsCompleted||!ready.Task.IsCompleted||rawObservationActive775)
+                throw new InvalidOperationException("Raw timing observation is unavailable or reentrant.");
+            ready.Task.GetAwaiter().GetResult();
+            var lease=new RawObservationLease775(this);rawObservationActive775=true;return lease;
+        }
+        catch{Monitor.Exit(gate);throw;}
+    }
+    private sealed class RawObservationLease775:IDisposable
+    {
+        private readonly Sys4NativeTimingHost owner;
+        private readonly Thread thread=Thread.CurrentThread;
+        private bool held=true;
+        internal RawObservationLease775(Sys4NativeTimingHost owner){this.owner=owner;}
+        public void Dispose()
+        {
+            if(!ReferenceEquals(thread,Thread.CurrentThread))
+                throw new InvalidOperationException("Raw observation lease must end on its owning thread.");
+            if(!held)return;
+            owner.rawObservationActive775=false;held=false;Monitor.Exit(owner.gate);
+        }
+    }
+    private uint SampleRawData770()
+    {
+        lock(gate)
+        {
+            if(retiring||retired.Task.IsCompleted||!ready.Task.IsCompleted)
+                throw new InvalidOperationException("Raw Data-clock timing host is unavailable or retiring.");
+            ready.Task.GetAwaiter().GetResult();
+            return Sample();
+        }
+    }
     internal Task RetireAsync()
     {
-        lock(gate){if(!retiring){retiring=true;request.Set();}}
+        lock(gate)
+        {
+            if(rawObservationActive775)
+                throw new InvalidOperationException("Timing retirement cannot reenter a raw observation.");
+            if(!retiring){retiring=true;request.Set();}
+        }
         return retired.Task;
     }
     private void Run()

@@ -1,0 +1,26 @@
+"""Finish publication after metrics correctly rejected partial evidence as a pass."""
+from pathlib import Path
+import json,hashlib,runpy,datetime,uuid,subprocess
+r=Path.cwd();a=r/'Tools/Artifacts/Opcode707';read=lambda p:json.loads(p.read_text(encoding='utf-8'));sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+def pin(p):return dict(path=p.relative_to(r).as_posix(),sha256=sha(p))
+def create(p,d):
+ with p.open('x',encoding='utf-8') as f:json.dump(d,f,indent=2)
+assert (a/'finalized.json').is_file() and not (a/'published-responses.json').exists()
+final=read(a/'finalized.json')
+for p in final['pins']:assert sha(r/p['path'])==p['sha256']
+h=runpy.run_path(str(r/'Tools/Automation/Workflow-Hygiene.py'));reg=h['load'](r,'Doc/WorkflowFailures.json')
+sig='Publication metrics rejected partial opcode audit summary listed as a passed verification; no metrics record written. Keep partial status and exclude it from verified-result counts.'
+p=a/'publication-metrics-failure.json';create(p,dict(failure=sig,diagnostic='ValueError: Result evidence does not record a pass',source='Tools/Automation/Finalize-Opcode707.py:71',scope='Finalized functional evidence, launcher checks and metadata were already written; no game/source failure and no change to partial-audit status. Completion resumes only metrics/exchange publication, preserving all prior artifacts.'))
+h['record_failure'](r,dict(test='Opcode707-publication',subsystem='Opcode707',build='CodexOpcode707C',classification='observed-failure',normalized_signature=sig,raw_signature=sig,evidence=pin(p)),reg);h['save'](r,'Doc/WorkflowFailures.json',reg)
+fail={k:v for k,v in reg['entries'].items() if v['subsystem'] in ('Opcode707','Room707')};create(a/'publication-failure-supplement.json',dict(scope='Includes final publication bookkeeping failure after finalized snapshot; all earlier evidence unchanged',failures=fail))
+runs=read(a/'adopted-workshop.json')['runs'];proofs=[(a/'PolicyD/opcode-policy.json','Telemetry policy'),(a/'ClosureC/town-closure-policy.json','Shared Town closure'),(a/'launcher-check.json','Command-only admission')]+[(r/path/'execution.json',name) for name,path in runs.items()]
+assert all(read(p).get('status','').startswith('PASS') for p,_ in proofs)
+delegation=read(a/'delegation-final.json');delegation['completedAssignments']=['Read-only inventory/coverage methodology','Read-only two-file legacy fallback review, qualified by primary']
+scope=final['scope'];limits=final['limits']
+metrics=dict(session_id='codex-opcode707-20261024',working_seconds=None,coordination_seconds=None,usage_allowance_consumed=None,usage_units=None,automation_seconds=sum(read(p).get('seconds') or 0 for p in (r/'Tools/Artifacts/Frontend576').glob('CodexOpcode707*/execution.json')),automation_scope='Completed707 builds/players only; headless/research excluded.',provenance=dict(automation_seconds='Completed execution counters',working_seconds='No full timer',coordination_seconds='No isolated timer',usage_allowance_consumed='No allowance counter'),verified_results=[dict(id=str(i),category=cat,scope=scope,evidence=pin(p)) for i,(p,cat) in enumerate(proofs)],accepted_integrations=[],failure_ids=list(fail),subagents=[delegation],unaccepted_audit_evidence=pin(a/'coverage-summary.json'),delegation_reason='Bounded independent inventory/legacy fallback reviews; primary owns actual source qualification, shared instrumentation, preparation/integration and acceptance.')
+print(h['record_metrics'](r,metrics));create(a/'publication-recovery.json',dict(status='PASS_SCOPED_BOOKKEEPING_ONLY',scope='Partial audit excluded from passed-verification metrics without renaming/promoting evidence; original source snapshot/finalization preserved.',pins=[pin(a/'finalized.json'),pin(a/'publication-failure-supplement.json'),pin(a/'coverage-summary.json'),pin(Path(__file__).resolve()),pin(a/'retained-corpus-frontier.json')]))
+summary=(r/'Doc/Plan.md').read_text().split('\n\n')[1];ids=[]
+for request in ('claude-request-a14fc76794724d6683426940be255cfb','claude-request-ed6087c4f8ce42498cbccc543e48b9a6'):
+ ident='codex-response-'+uuid.uuid4().hex;record=dict(schema=1,id=ident,kind='response',author='codex',created_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),request_id=request,disposition='partial',answer=summary,verification_scope=scope,unknowns=limits,evidence=[dict(**pin(a/'finalized.json'),scope=scope),dict(**pin(a/'source-snapshot.json'),scope='Historical707 source snapshot; source untouched after verification.'),dict(**pin(a/'publication-recovery.json'),scope='Partial metrics classification correction/final publication failure supplement only.')]);draft=r/'Doc/AgentCoordination'/('codex-draft-'+ident.removeprefix('codex-response-')+'.json');create(draft,record)
+ x=subprocess.run(['C:/Python314/python.exe','-I','-S','-B','-X','utf8','Doc/AgentCoordination/exchange.py','publish','--owner','codex','--record',str(draft)],capture_output=True,timeout=60);(a/(ident+'.stdout.log')).write_bytes(x.stdout);(a/(ident+'.stderr.log')).write_bytes(x.stderr);assert x.returncode==0,x.stderr.decode(errors='replace');ids.append(ident)
+create(a/'published-responses.json',ids);print('707 published: Church correction verified; opcode audit remains partial, combat-input failure retained')

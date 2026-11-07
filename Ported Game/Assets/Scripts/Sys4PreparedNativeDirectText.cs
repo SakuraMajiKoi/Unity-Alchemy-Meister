@@ -1,6 +1,7 @@
 #nullable enable
 using System;
 using System.Collections.Generic;
+using System.Linq;
 namespace Kamidori.Scripting
 {
 // Captured prepared direct-font pool/cache owner. Dynamic font/config/save/factory integration is separate.
@@ -28,6 +29,46 @@ internal sealed class Sys4PreparedNativeDirectTextState
     internal bool IsOwnedBy(Sys4Vm owner,Sys4NativeSurfaceGeometryRegistry table)=>ReferenceEquals(owner,vm)&&ReferenceEquals(table,sources);
     internal Sys4PreparedNativeDirectGlyph Packet(int id)=>packets[id-1];
     internal int PacketCount=>packets.Count;
+    //690: multiple effect/node profiles ask the same immutable glyph query.
+    //Retain the original ordered scan (last matching character wins) once per
+    //exact query, then scan only appended packet IDs. The cache belongs to this
+    //pool; it contains no native cache residency or mutable font/VM state.
+    internal static bool DiagnosticVerifyPacketIndex;
+    internal static bool DiagnosticVerifyPacketSnapshots937;
+    internal long PacketIndexQueries {get;private set;}
+    internal long PacketIndexVisits {get;private set;}
+    internal long PacketIndexOracleVisits {get;private set;}
+    private sealed class PacketSelection
+    {
+        internal int Scanned,VerifiedCount937=-1;
+        internal readonly Sys4GlyphPacketSelection937 Selected=new();
+    }
+    private readonly Dictionary<(string Raw,int Size,int Aspect,bool Query,int Index,int Pitch,uint Box),PacketSelection> selections=new();
+    internal Sys4GlyphPacketSelection937.Snapshot SelectPackets(byte[] raw,int size,int aspect,bool query,int index,int pitch,uint box)
+    {
+        if(!sources.SourceSetupAllowed)throw new InvalidOperationException("Packet index selection requires inactive source setup.");
+        var key=(BitConverter.ToString(raw),size,aspect,query,query?index:0,query?pitch:0,query?box:0u);
+        if(!selections.TryGetValue(key,out var selection)){selection=new PacketSelection();selections.Add(key,selection);}
+        bool Matches(Sys4PreparedNativeDirectGlyph p)=>query?p.MatchesQuery(raw,size,aspect,0,index,pitch,box):p.MatchesBase(raw,size,aspect,0);
+        PacketIndexQueries++;
+        for(var n=selection.Scanned+1;n<=packets.Count;n++)
+        {
+            var packet=Packet(n);PacketIndexVisits++;
+            if(Matches(packet))selection.Selected.Set(packet.Character,n);
+        }
+        selection.Scanned=packets.Count;
+        var captured=selection.Selected.Capture();
+        if(DiagnosticVerifyPacketIndex||DiagnosticVerifyPacketSnapshots937&&selection.VerifiedCount937!=packets.Count)
+        {
+            var oracle=new Dictionary<uint,int>();
+            for(var n=1;n<=packets.Count;n++){var packet=Packet(n);PacketIndexOracleVisits++;if(Matches(packet))oracle[packet.Character]=n;}
+            if(oracle.Count!=captured.Count||oracle.Any(p=>!captured.TryGetValue(p.Key,out var id)||id!=p.Value))
+                throw new InvalidOperationException("Direct glyph index differs from complete ordered packet scan.");
+            selection.VerifiedCount937=packets.Count;
+        }
+        return captured;
+    }
+    internal int PacketSnapshotBuilds937=>selections.Values.Sum(s=>s.Selected.SnapshotBuilds);
     internal int AddPreparedPacket(Sys4PreparedNativeDirectGlyph packet)
     {
         //Setup-only append; existing IDs and decorated residency are unchanged.
@@ -54,9 +95,74 @@ internal sealed class Sys4PreparedNativeDirectText:ISys4PreparedNativeTextComman
     private readonly Sys4PreparedNativeSurfaceWriter writer;
     private readonly Sys4PreparedNativeDirectTextState shared;
     private readonly Sys4PreparedNativeFont baseFont;
-    private readonly Dictionary<uint,int> selectedPackets=new Dictionary<uint,int>();
+    private Sys4GlyphPacketSelection937.Snapshot selectedPackets=null!;
     private readonly Dictionary<string,byte[]> strings=new Dictionary<string,byte[]>(StringComparer.Ordinal);
     private PreparedVocabulary? preparedVocabulary;
+    private string[][] numericTemplates=Array.Empty<string[]>();
+    internal sealed class PreparedNumericTemplates
+    {
+        internal readonly string[][] Parts;
+        private readonly string[] originals;
+        private readonly char slot;
+        internal PreparedNumericTemplates(IEnumerable<string> templates,char slot)
+        {
+            originals=templates.ToArray();this.slot=slot;Parts=originals.Select(t=>t.Split(slot)).ToArray();
+        }
+        internal void Verify()
+        {
+            //Diagnostic comparison with the previous per-profile compilation.
+            for(var n=0;n<originals.Length;n++)if(!Parts[n].SequenceEqual(originals[n].Split(slot)))
+                throw new InvalidOperationException("Shared numeric template differs from original per-profile compilation.");
+        }
+    }
+    // 671 numeric templates (Sys4CanonicalDirectText.NumericTemplates): fixed parts around integer slots, bound once while inactive.
+    internal void UseNumericTemplates(IEnumerable<string> templates,char slot)
+        =>UseNumericTemplates(new PreparedNumericTemplates(templates,slot));
+    internal void UseNumericTemplates(PreparedNumericTemplates templates)
+    {
+        if(drawing||!sources.SourceSetupAllowed||numericTemplates.Length!=0)throw new InvalidOperationException("Numeric templates require one inactive binding.");
+        if(templates==null)throw new ArgumentNullException(nameof(templates));
+        if(Sys4PreparedNativeDirectTextState.DiagnosticVerifyPacketIndex)templates.Verify();
+        numericTemplates=templates.Parts;
+    }
+    // Admission of a runtime 0x193 string: fixed parts in order, each slot exactly the canonical operand text of one signed32 value
+    // (Sys4NativeOperandText, no leading zeros), then the same character preflight as a planned string. Admitted strings are cached.
+    private bool TryAdmitNumeric(string text,out byte[] bytes)
+    {
+        bytes=null!;
+        foreach(var parts in numericTemplates)
+        {
+            if(!Matches(parts,0,text,0))continue;
+            var encoded=EncodedString.Encode(text);Preflight(encoded.Bytes,encoded.Length);strings[text]=bytes=encoded.Bytes;NumericAdmissions++;return true;
+        }
+        return false;
+    }
+    internal int NumericAdmissions{get;private set;}
+    private static readonly string[] DigitText=Enumerable.Range(0,10).Select(Sys4NativeOperandText.IntegerText).ToArray();
+    private static readonly string MinusText=Sys4NativeOperandText.IntegerText(-1).Substring(0,Sys4NativeOperandText.IntegerText(-1).Length-DigitText[1].Length);
+    private static bool Matches(string[] parts,int part,string text,int at)
+    {
+        if(string.CompareOrdinal(text,at,parts[part],0,parts[part].Length)!=0||text.Length-at<parts[part].Length)return false;at+=parts[part].Length;
+        if(part==parts.Length-1)return at==text.Length;
+        var start=at;if(string.CompareOrdinal(text,at,MinusText,0,MinusText.Length)==0&&text.Length-at>=MinusText.Length)at+=MinusText.Length;
+        for(var end=at;;)
+        {
+            var d=Array.FindIndex(DigitText,x=>text.Length-end>=x.Length&&string.CompareOrdinal(text,end,x,0,x.Length)==0);if(d<0)return false;end+=DigitText[d].Length;
+            var slice=text.Substring(start,end-start);
+            if(int.TryParse(ToAscii(slice),out var value)&&Sys4NativeOperandText.IntegerText(value)==slice&&Matches(parts,part+1,text,end))return true;
+            if(end-start>40)return false;
+        }
+    }
+    private static string ToAscii(string slice)
+    {
+        var b=new System.Text.StringBuilder();
+        for(var i=0;i<slice.Length;)
+        {
+            if(string.CompareOrdinal(slice,i,MinusText,0,MinusText.Length)==0&&slice.Length-i>=MinusText.Length){b.Append('-');i+=MinusText.Length;continue;}
+            var d=Array.FindIndex(DigitText,x=>slice.Length-i>=x.Length&&string.CompareOrdinal(slice,i,x,0,x.Length)==0);if(d<0)return "x";b.Append((char)('0'+d));i+=DigitText[d].Length;
+        }
+        return b.ToString();
+    }
     private readonly Dictionary<long,Sys4PreparedNativeTextEllipse> ellipses=new Dictionary<long,Sys4PreparedNativeTextEllipse>();
     private readonly byte[] scratch=new byte[32];
     private readonly string face;
@@ -95,17 +201,10 @@ internal sealed class Sys4PreparedNativeDirectText:ISys4PreparedNativeTextComman
             !(fontSession==null?Current():fontSession.KnowsTextProfile(fontNode,effect,raw,requested,aspect,weight,face)))
             throw new ArgumentException("Captured direct profile must match current logical/native font and existing history.");
     }
-    private int scannedPackets;
     private void SelectPackets(byte[] raw)
     {
-        for(var n=scannedPackets+1;n<=shared.PacketCount;n++)
-        {
-            var packet=shared.Packet(n);
-            var matches=packet.MatchesBase(raw,requested,aspect,0);
-            if(matches&&fontSession!=null){var node=fontSession.PreparedNode(fontNode);matches=packet.MatchesQuery(raw,requested,aspect,0,node.CatalogIndex,node.CatalogPitch,unchecked((uint)node.Layout.ReadIntReferenceBox()));}
-            if(matches)selectedPackets[packet.Character]=n;
-        }
-        scannedPackets=shared.PacketCount;
+        var node=fontSession?.PreparedNode(fontNode);
+        selectedPackets=shared.SelectPackets(raw,requested,aspect,node!=null,node?.CatalogIndex??0,node?.CatalogPitch??0,node==null?0u:unchecked((uint)node.Layout.ReadIntReferenceBox()));
     }
     // Script-load boundary: select packets appended to the shared pool since the last scan (same matching rule; existing selections unchanged).
     internal void SelectAppendedPackets()
@@ -159,6 +258,7 @@ internal sealed class Sys4PreparedNativeDirectText:ISys4PreparedNativeTextComman
             if(!ReferenceEquals(proof.shared,target.shared)||!ReferenceEquals(proof.baseFont,target.baseFont)||packetGeneration!=target.shared.PacketCount||
                 proof.requested!=target.requested||proof.aspect!=target.aspect||proof.effect!=target.effect||proof.extentMode!=target.extentMode||
                 proof.selectedPackets.Count!=target.selectedPackets.Count)return false;
+            if(ReferenceEquals(proof.selectedPackets,target.selectedPackets))return true;
             foreach(var item in proof.selectedPackets)
                 if(!target.selectedPackets.TryGetValue(item.Key,out var id)||id!=item.Value)return false;
             return true;
@@ -219,7 +319,7 @@ internal sealed class Sys4PreparedNativeDirectText:ISys4PreparedNativeTextComman
     {
         if(!sources.TryReadTextSource(slot,out var geometry))return false;
         if(geometry==null||text.Length==0||text[0]=='\0')return true;
-        if(!strings.TryGetValue(text,out var bytes)&&!(preparedVocabulary!=null&&preparedVocabulary.TryGet(text,out bytes))){LastDrawFailure=1;return false;}var length=Array.IndexOf(bytes,(byte)0);if(length<0)length=bytes.Length;
+        if(!strings.TryGetValue(text,out var bytes)&&!(preparedVocabulary!=null&&preparedVocabulary.TryGet(text,out bytes))&&!TryAdmitNumeric(text,out bytes)){LastDrawFailure=1;return false;}var length=Array.IndexOf(bytes,(byte)0);if(length<0)length=bytes.Length;
         return Draw(slot,geometry,x,y,bytes,length);
     }
     public bool DrawAnsi(int slot,int x,int y,byte[] bytes,int length)
@@ -267,10 +367,10 @@ internal sealed class Sys4PreparedNativeDirectText:ISys4PreparedNativeTextComman
                     var glyph=packet.Glyph;
                     if(glyph.HasBitmap)
                     {
-                        if(effect==1)writer.DrawGlyph(slot,geometry,new Sys4NativeGlyphPacket(shared.Format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,unchecked(x+vm.TextState.LayoutFirst),unchecked(baseline+vm.TextState.LayoutSecond),bounds),glyph.Bitmap,vm.TextState.SecondaryColorBgr);
-                        if(effect==3)for(var n=0;n<ellipse!.Count;n++){var point=ellipse.Get(n);writer.DrawGlyph(slot,geometry,new Sys4NativeGlyphPacket(shared.Format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,unchecked(x+point.X),unchecked(baseline+point.Y),bounds),glyph.Bitmap,vm.TextState.SecondaryColorBgr);}
-                        writer.DrawGlyph(slot,geometry,new Sys4NativeGlyphPacket(shared.Format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,x,baseline,bounds),glyph.Bitmap,vm.TextState.PrimaryColorBgr);
-                        if(effect==2)writer.DrawGlyph(slot,geometry,new Sys4NativeGlyphPacket(shared.Format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,x,baseline,bounds),glyph.ArithmeticShiftBitmap,vm.TextState.PrimaryColorBgr);
+                        if(effect==1)glyph.Draw939(writer,slot,geometry,new Sys4NativeGlyphPacket(shared.Format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,unchecked(x+vm.TextState.LayoutFirst),unchecked(baseline+vm.TextState.LayoutSecond),bounds),vm.TextState.SecondaryColorBgr);
+                        if(effect==3)for(var n=0;n<ellipse!.Count;n++){var point=ellipse.Get(n);glyph.Draw939(writer,slot,geometry,new Sys4NativeGlyphPacket(shared.Format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,unchecked(x+point.X),unchecked(baseline+point.Y),bounds),vm.TextState.SecondaryColorBgr);}
+                        glyph.Draw939(writer,slot,geometry,new Sys4NativeGlyphPacket(shared.Format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,x,baseline,bounds),vm.TextState.PrimaryColorBgr);
+                        if(effect==2)glyph.Draw939(writer,slot,geometry,new Sys4NativeGlyphPacket(shared.Format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,x,baseline,bounds),vm.TextState.PrimaryColorBgr,true);
                     }
                     x=unchecked(x+Sys4NativeDirectTextAdvance.Resolve(aspect,effect,character,false,(short)glyph.AdvanceX,referenceAdvance,extentMode,0,requested));
                 }

@@ -1,4 +1,0 @@
-effective INIT 0x4544 and IMINIT 0x4505 hashes match Readable candidates
-numeric instruction scans pass: INIT=5, IMINIT=814
-no typed references to either target and no 0x61..0x64 instructions in these two entries
-native opcode 0x64 dispatch is 00427880; native docs define length-prefixed consecutive integer copy

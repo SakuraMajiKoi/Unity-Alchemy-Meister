@@ -72,7 +72,7 @@ internal sealed class Sys4CanonicalInfoImages
             // Only literal moves may author image ids; any other writer leaves the source unbounded.
             Require(i.Opcode==0x55&&i.ArgumentCount==2&&i.Argument(1).Type==0,"nonliteral writer into "+table.Name+" at "+source.NumericId+"@"+i.ByteOffset.ToString("X"));
             var id=unchecked((int)i.Argument(1).RawValue);if(id<=0)continue;
-            if((id>>24)!=0){plan.AppendUnprepared.Add(id);continue;}
+            if(Sys4CanonicalScriptClosure.AppendUnmounted(id,scripts)){plan.AppendUnprepared.Add(id);continue;}
             plan.PerTable[table.Name]++;
             if(seen.Add(id))plan.Candidates.Add(new Candidate(id,table.Page,table.Site,source.NumericId,i.ByteOffset,cell));
         }

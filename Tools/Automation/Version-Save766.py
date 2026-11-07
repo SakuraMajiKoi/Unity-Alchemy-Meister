@@ -1,0 +1,12 @@
+"""Retain separately discovered raw-uptime provider/journal dependency R15."""
+from pathlib import Path
+import json
+ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'Tools/Artifacts/Save766';p=ROOT/'Doc/SaveLoadChecklist.json';d=json.loads(p.read_text());before=json.loads((OUT/'before-SaveLoadChecklist.json').read_text());assert d==before and d['document_version']==78
+new=json.loads((OUT/'new-dependency-R15.json').read_text());assert new['id']=='R15';d.update(document_version=79,session='20261027-766')
+for r in d['requirements']:
+    if r['id'] in ('R08','R02','R04','M09','X10'):
+        r['stages']['component']+=';766eightData/map/surfacehelpers693instructions/20safetychecks/all4ownedprocessesretired. Mapconstructor/destructor/doublevector/allocatoreffects narrowed;existing413B80/40AEB0exportsreused. NEW R15rawnativeDWORDclockprovider/journal:normalizedObserveanddevelopmentrebasedstampcannotstandinforDatafloor(rawtick/1000). No canonicalclock/lifecycle/runtime/adoptionclosure.'
+        r['evidence'].append('Doc/NativeLoadData766.md')
+d['requirements'].append(dict(id='R15',group='runtime ownership',state='unfinished',requirement=new['contract'],target_level='integration',stages=dict(implementation='Not implemented;actualtimeGetTimehostexists,butgenericjournalObserveisnormalizedanddevelopmentclocksynthetic/rebased. No fallback/nativeepochinferenceallowed.',component='766sourcepinsandfractional-epochcounterexample;765normalnumericDataclockproofreusedwithinscope. Rawprovider/provenance/journalcapability/schema/replay/persistencechecksnotyetimplemented.',integration='Not verified in canonical startup/Data initialization/completion/save or resumedgameplay.',gameplay='Not accepted.'),evidence=['Doc/NativeLoadData766.md'],introduced_session='20261027-766',revealed_by=new['revealedBy'],blocking_dependencies=[]))
+d['session_status']='GoalACTIVE;766Data/map/rawclockauditinprogress.127known/39scopedDONE/88outstanding/15blocked;session87start+1newR15-0closed=88. Freshcontinuousgoal86start+R14+R15-0closed=88. All126priorIDs/states/targets/discoveryparentsretained. Fullrestorationgraph/investigationsnotcomplete;runtime764A/user709Cunchanged;allnative/runtime/B7/AE/outcome/adoption/write/gameplay/2s/33msgatesretained.'
+p.write_text(json.dumps(d,indent=2)+'\n',encoding='utf-8');print('Prepared79:127known/39scopedDONE/88outstanding;NEW R15,all126oldrequirementsretained;goalactive.')

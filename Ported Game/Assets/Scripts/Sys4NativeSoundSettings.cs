@@ -34,8 +34,15 @@ internal sealed class Sys4NativeSoundSettings : ISys4NativeSoundSettings
     // Stored "sound_Volume1": native 0xC5 (004291D0) reads the stored configuration, not the music backend.
     // The first-run stored value (00471270 registers -1) and its getter handling are unrecovered, so the
     // value is known only once 0xC6 writes it or, before the first Music Off, from the PCM stored base.
-    public int? StoredMusicVolume { get; private set; }
-    public void CaptureMusicVolume(int value) => StoredMusicVolume ??= value;
+    private readonly int?[] storedVolumes923=new int?[5]; // C5/C6 native banks0..4.
+    public int? StoredMusicVolume => storedVolumes923[1];
+    public void CaptureMusicVolume(int value) => storedVolumes923[1] ??= value;
+    internal bool TryReadStoredVolume923(int bank,out int value)
+    {
+        value=0;
+        if(unchecked((uint)bank)>=storedVolumes923.Length||!storedVolumes923[bank].HasValue)return false;
+        value=storedVolumes923[bank]!.Value;return true;
+    }
     // Engine +72080/+72084/+72088 category volumes. Their pre-write values are not recovered; only the
     // movie propagation reads them, which this owner refuses while any movie is current.
     internal int? SeVolume72080 { get; private set; }
@@ -70,37 +77,69 @@ internal sealed class Sys4NativeSoundSettings : ISys4NativeSoundSettings
 
     public void SetVolume(int bank, int value)
     {
+        if(unchecked((uint)bank)>=5)throw new NotSupportedException("Native 0xC6 bank " + bank + " reports an error.");
+        StoredWrites.Add(("sound_Volume"+bank,value));
+        storedVolumes923[bank]=value;
+        ApplyVolumeOwners725(bank,value);
+    }
+    private void ApplyVolumeOwners725(int bank,int value)
+    {
         switch (bank)
         {
             case 0: // "sound_Volume0", 004087E0: movie/dependent propagation, then Sound 0048B2B0.
-                StoredWrites.Add(("sound_Volume0", value));
                 RequireNoMovieAudio("master volume");
                 protocol.SetMasterVolume(value);
                 return;
             case 1: // "sound_Volume1", 004087B0: 00406F80(v,1) then music 00469DF0 (routed by Sys4AudioState's BGM backend).
-                StoredWrites.Add(("sound_Volume1", value));
-                StoredMusicVolume = value;
                 RequireNoMovieAudio("music volume");
                 return;
             case 2: // "sound_Volume2", 00407C40: 00406F80(v,2), +72080=v, Sound 0048B2F0(i,v) for i=0..9.
-                StoredWrites.Add(("sound_Volume2", value));
                 RequireNoMovieAudio("SE volume");
                 SeVolume72080 = value;
                 for (var channel = 0; channel < 10; channel++) sound.SetChannelVolume(channel, value);
                 return;
             case 3: // "sound_Volume3": 00406F80(v,3), +72084=v, Sound 0048B2F0(12,v).
-                StoredWrites.Add(("sound_Volume3", value));
                 RequireNoMovieAudio("voice volume");
                 VoiceVolume72084 = value;
                 sound.SetChannelVolume(12, value);
                 return;
             case 4: // "sound_Volume4": 00406F80(v,4), +72088=v. No authored CONFIG site; kept exact for other callers.
-                StoredWrites.Add(("sound_Volume4", value));
                 RequireNoMovieAudio("movie volume");
                 MovieVolume72088 = value;
                 return;
             default:
                 throw new NotSupportedException("Native 0xC6 bank " + bank + " reports an error.");
+        }
+    }
+
+    private bool storedStartupApplied725;
+    internal Sys4NativeSoundInput724? StoredInput923 {get;private set;}
+    //00415A20 re-applies nonnegative stored volumes in0..4 order without C6
+    //configuration writes. Uses this SAME Sound/SE/voice/music owner graph.
+    //Only explicit stored-input setup, inactive movie and enabled PCM profile
+    //are admitted. Caller still must prove boot/preferences/merge provenance.
+    internal void ApplyStoredStartup725(Sys4NativeStartupSoundConfig input)
+    {
+        if(input==null||!input.CompleteStoredInput725||storedStartupApplied725||StoredWrites.Count!=0)
+            throw new InvalidOperationException("Fresh complete stored sound startup required.");
+        if(input.StoredSound725!=1||music==null||input.Music!=Sys4NativeStartupSoundConfig.PcmMusicSelector||music.Selector408!=input.Music||StoredMusic!=input.Music)
+            throw new NotSupportedException("Stored startup requires the existing enabled PCM profile.");
+        RequireNoMovieAudio("stored startup");
+        if(bgm()!=null)throw new InvalidOperationException("Stored startup must precede music facade attachment.");
+        for(int channel=0;channel<Sys4NativeSoundBankProtocol.ChannelCount;channel++)
+            if(protocol.ReadKnownChannel(channel)!=null||protocol.ReadCounter(channel)!=0||protocol.ReadPendingSeek(channel)!=0)
+                throw new InvalidOperationException("Stored startup requires an inactive fresh Sound channel graph.");
+        storedStartupApplied725=true; //never retry a partially applied host operation
+        StoredInput923=input.StoredInput923;
+        se.Enabled414=input.SeEnabled414;voice.NativeField14914=input.VoiceEnabled414;
+        // Preserve raw stored values, including negative sentinel values; the
+        // native startup skips their physical propagation, not their C5 cells.
+        for(int bank=0;bank<input.Volume.Length;bank++)storedVolumes923[bank]=input.StoredVolume725(bank);
+        for(int bank=0;bank<input.Volume.Length;bank++)
+        {
+            int value=input.StoredVolume725(bank);if(value<0)continue;
+            ApplyVolumeOwners725(bank,value);
+            if(bank==1){music.SetPairedVolume(value);music.SetBaseAndPhysicalVolume(value);}
         }
     }
 
@@ -143,7 +182,7 @@ internal sealed class Sys4NativeSoundSettings : ISys4NativeSoundSettings
                 if (voice.NativeField14914 == 0) voice.NativeField14914 = 1;
                 else
                 {
-                    if (voice.NativeField14908 != 0) sound.StopChannel(12);
+                    if (voice.HasSoundReceiver786) sound.StopChannel(12);
                     voice.NativeField14914 = 0;
                 }
                 StoredWrites.Add(("sound_Voice", voice.NativeField14914));

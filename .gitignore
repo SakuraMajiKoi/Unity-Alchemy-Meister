@@ -74,6 +74,9 @@
 !/Tools/Automation/**/*.md
 !/Tools/Automation/**/*.json
 !/Tools/Automation/**/*.csv
+!/Tools/DebugField/*.py
+!/Tools/DebugField/*.yaml
+!/Tools/DebugField/sys4-opcode-catalog.json
 !/Tools/Native/**/*.c
 !/Tools/Native/**/*.cpp
 !/Tools/Native/**/*.h

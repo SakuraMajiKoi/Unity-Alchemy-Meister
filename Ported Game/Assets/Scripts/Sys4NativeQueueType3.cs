@@ -1,6 +1,7 @@
 #nullable enable
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 
 namespace Kamidori.Scripting
 {
@@ -38,10 +39,15 @@ internal sealed class Sys4NativeQueueType3
     {
         if (n == null || n.Length != 12) throw new ArgumentException("0x251 requires twelve operands.");
         var c = Ensure(n[0]);
+        Write251(c,n);
+        return c;
+    }
+    internal static void Write251(Command c,int[] n)
+    {
+        if(n==null||n.Length!=12||c.Key!=n[0])throw new ArgumentException("251 payload/key mismatch.");
         c.Start4 = 0; c.Delay8 = n[10]; c.DurationC = n[11]; c.Target10 = n[1]; c.RangeStart14 = n[2]; c.Count1C = n[3]; c.Mode34 = 1;
         c.Start40[0] = n[4]; c.Start40[1] = n[5]; c.Start40[2] = n[6]; c.Start40[3] = 0;
         c.End50[0] = n[7]; c.End50[1] = n[8]; c.End50[2] = n[9]; c.End50[3] = 0;
-        return c;
     }
     // 4869E0 (0x250 operands N1..N10): mode0; +44/+48/+54/+58 written zero.
     internal Command Produce250(int[] n)
@@ -82,6 +88,35 @@ internal sealed class Sys4NativeQueueType3
         return new Sample(v, false);
     }
     internal static readonly int[] Order = { 3, 0, 1, 2 };
+    // Conditional first-run D3D PC24/nearest profile (476E80, no FPU_PRESERVE).
+    // 557C30 truncates ordinary finite signed32 results on either recovered gate path.
+    // Bound FILD inputs to24 bits: division rounding and the separately rounded FMUL/FIADD
+    // can then be materialized through binary64 without losing a binary32 rounding decision.
+    // This is not the generic PC53/64, exceptional or overflow conversion seam above.
+    internal static Sample TickSingle24(Command c,uint clock,bool force)
+    {
+        if(c.Start4==0)c.Start4=unchecked((int)clock);
+        var now=unchecked((int)clock);
+        if(now>=unchecked(c.Start4+c.Delay8+c.DurationC)||force)
+        {c.DurationC=0;return new Sample((int[])c.End50.Clone(),true);}
+        var elapsed=unchecked(now-c.Delay8-c.Start4);
+        void Bound(int n){if(Math.Abs((long)n)>(1L<<24))throw new NotSupportedException("Type3 PC24 input outside proved24-bit domain.");}
+        Bound(elapsed);Bound(c.DurationC);
+        if(c.DurationC==0)throw new NotSupportedException("Native type3 zero-duration division.");
+        var ratio=Sys4NativeQueueProgress.Divide24((float)elapsed,c.DurationC);var result=new int[4];
+        foreach(var i in Order)
+        {
+            var delta=unchecked(c.End50[i]-c.Start40[i]);Bound(delta);Bound(c.Start40[i]);
+            var product=Single24((double)ratio*delta);
+            var sum=Single24((double)product+c.Start40[i]);
+            if(float.IsNaN(sum)||float.IsInfinity(sum)||(double)sum<int.MinValue||(double)sum>int.MaxValue)
+                throw new NotSupportedException("Type3 PC24 conversion outside finite signed32 domain.");
+            result[i]=(int)sum;
+        }
+        return new Sample(result,false);
+    }
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static float Single24(double value)=>BitConverter.Int32BitsToSingle(BitConverter.SingleToInt32Bits((float)value));
     // Exact-domain seam: the x87 ratio must be a dyadic value representable at PC24 and the result integral; otherwise the
     // native rounding is not established and the conversion fails closed.
     internal static int ExactOnly(long numerator, long denominator)

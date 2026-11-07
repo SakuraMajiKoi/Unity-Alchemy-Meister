@@ -1,0 +1,13 @@
+# Native audio receiver review777
+
+Eight pinned numeric bodies were collected under the approved fixed-operation Ghidra launcher. See [review](../Tools/Artifacts/Save777/native-review-A.json) for hashes, instruction counts and direct calls. All629 instructions are retained;20 safety checks passed and all4 owned processes retired. This is static contract review, not device execution or resumed-save acceptance.
+
+541EE0 initially calls IFilterMapper.UnregisterFilter, then conditionally RegisterFilter, RegisterPin and RegisterPinType through its interface slots; it normalizes HRESULT80070002 to0. Null setup returns1. Microsoft SDK interface declarations corroborate slot purpose; actual caller reachability, apartment/registry lifetime and the surrounding542xxx function entries remain unknown. This helper is not an automatic B7 prerequisite. Primary reference: https://learn.microsoft.com/en-us/windows/win32/directshow/amoviesetupregisterfilter (observed2026-10-28;identity/shape reference only,no native implementation equivalence asserted).
+
+46AC10 initializes its own receiver fields and derived404100/4663A0/46DD50 constructors call it before installing their own vtables and selected fields. This does not establish the parent music facade418/41C producer or assume unmentioned bytes zero. 48B400 calls unclosed48C070, stores device/channel/format and lock/busy pointers, and initializes selected wrapper fields. Child/caller ownership and lifetime remain open.
+
+48BB00 first calls48BAB0, then constructs a36byte buffer descriptor from the format pointer. Device virtual slot+C creates the buffer; its QueryInterface obtains another interface, whose slot+C installs four notification positions derived from the stored byte length and format values. Error paths format/report and return0. Success resets selected playback fields and returns1. Native interface GUID/descriptor-flag meaning, error helpers, callback/thread/buffer lifetime and cleanup remain separate obligations; no sound/device API was executed.
+
+48ACD0 combines the stored master gain with its argument using wrapped multiplication and signed division by10000, then follows zero/nonzero floating conversion paths before48BA50. Existing gain/FPU proofs must be reused within their preconditions; this batch does not prove arbitrary gain domains, helper559C20, FPU control state or backend mutation. No guessed constants were added to runtime.
+
+The PE export directory exposes one ordinal1 target48A460; it does not establish DllRegisterServer/UnregisterServer or the542xxx caller entries. Opaque export-name bytes were not exposed. All native graph frontiers remain explicit. Data publication implementation follows separately; no shipping load/write or session replacement is enabled.

@@ -5,16 +5,27 @@ using System.Runtime.InteropServices;
 namespace Kamidori.Scripting
 {
 /// <summary>Immutable results of an explicitly selected native ANSI font. Prepare outside gameplay.</summary>
-public sealed class Sys4PreparedNativeFont
+public sealed partial class Sys4PreparedNativeFont
 {
     public sealed class Glyph
     {
-        internal readonly byte[] Bitmap;
-        internal readonly byte[] ArithmeticShiftBitmap;
+        private sealed class ImmutableBitmaps939
+        {
+            internal readonly byte[] Normal,Shifted;
+            internal ImmutableBitmaps939(byte[] source)
+            {
+                Normal=(byte[])source.Clone();Shifted=source.Length==0?Array.Empty<byte>():new byte[source.Length];
+                //460820–460840: SAR DL,2 includes mono sign bits and padding.
+                for(int n=0;n<Normal.Length;n++)Shifted[n]=unchecked((byte)((sbyte)Normal[n]>>2));
+            }
+            internal ImmutableBitmaps939(ImmutableBitmaps939 source)
+            {Normal=(byte[])source.Normal.Clone();Shifted=(byte[])source.Shifted.Clone();}
+        }
+        private readonly ImmutableBitmaps939 bitmaps;
         private readonly byte[] metrics;
         private readonly int extentWidth, extentHeight;
         public int Format { get; }
-        public bool HasBitmap => Bitmap.Length != 0;
+        public bool HasBitmap => bitmaps.Normal.Length != 0;
         public (int Width,int Height) TextExtent => Format == 0 ? (extentWidth,extentHeight) : throw new InvalidOperationException("Native ANSI extent was not prepared for this glyph packet.");
         public int Width => BitConverter.ToInt32(metrics, 0);
         public int Height => BitConverter.ToInt32(metrics, 4);
@@ -25,13 +36,27 @@ public sealed class Sys4PreparedNativeFont
         public int Stride => Format == 0 ? throw new InvalidOperationException("Native GGO0 is metrics only.") : Format == 1 ? checked(((Width + 31) / 32) * 4) : checked((Width + 3) & ~3);
         internal Glyph(int format, byte[] metricBytes, byte[] bitmap, int extentX = 0, int extentY = 0)
         {
-            Format = format; metrics = metricBytes; Bitmap = bitmap; extentWidth=extentX; extentHeight=extentY;
-            ArithmeticShiftBitmap=bitmap.Length==0?Array.Empty<byte>():new byte[bitmap.Length];
-            //460820–460840 builds the independentDC8 cache using SAR DL,2, including mono sign bits/padding.
-            for(var n=0;n<bitmap.Length;n++)ArithmeticShiftBitmap[n]=unchecked((byte)((sbyte)bitmap[n]>>2));
+            Format = format; metrics = (byte[])metricBytes.Clone(); bitmaps=new ImmutableBitmaps939(bitmap); extentWidth=extentX; extentHeight=extentY;
         }
         public byte[] CopyMetrics() => (byte[])metrics.Clone();
-        public byte[] CopyBitmap() => (byte[])Bitmap.Clone();
+        public byte[] CopyBitmap() => (byte[])bitmaps.Normal.Clone();
+        internal byte[] CopyArithmeticShiftBitmap939()=>(byte[])bitmaps.Shifted.Clone();
+        internal int BitmapLength939=>bitmaps.Normal.Length;
+        internal byte ReadBitmapByte939(int index,bool arithmetic=false)=>(arithmetic?bitmaps.Shifted:bitmaps.Normal)[index];
+        private Glyph(Glyph source,bool shareImmutable)
+        {
+            Format=source.Format;metrics=source.CopyMetrics();bitmaps=shareImmutable?source.bitmaps:new ImmutableBitmaps939(source.bitmaps);
+            extentWidth=source.extentWidth;extentHeight=source.extentHeight;
+        }
+        internal Glyph CloneCaptured935()=>new Glyph(this,false);
+        internal Glyph CloneCaptured939()=>new Glyph(this,true);
+        internal bool SharesBitmapStorage939(Glyph other)=>ReferenceEquals(bitmaps,other.bitmaps);
+        // The only borrowed-array consumer is the existing read-only glyph
+        // writer. It mutates its locked destination, never these input bytes.
+        internal void Draw939(Sys4PreparedNativeSurfaceWriter writer,int slot,Sys4NativeSurfaceGeometry geometry,Sys4NativeGlyphPacket packet,uint color,bool arithmetic=false)
+            =>writer.DrawGlyph(slot,geometry,packet,arithmetic?bitmaps.Shifted:bitmaps.Normal,color);
+        internal void DrawToRaster939(Sys4PreparedTargetRaster raster,ulong key,Sys4PreparedTargetRaster.SourceToken token,Sys4NativeGlyphPacket packet,uint color,bool arithmetic=false)
+            =>raster.DrawSourceGlyph(key,token,packet,arithmetic?bitmaps.Shifted:bitmaps.Normal,color);
     }
 
     private readonly byte[] profile, textMetrics;
@@ -58,18 +83,7 @@ public sealed class Sys4PreparedNativeFont
     /// <summary>Exact selected LOGFONTA packet, packed GetGlyphOutlineA character words, formats0(metrics/extent)/1/5/6.</summary>
     public static Sys4PreparedNativeFont Prepare(byte[] selectedLogFont, uint[] packedAnsiCharacters, int[] formats)
     {
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) throw new PlatformNotSupportedException();
-        if (selectedLogFont == null || selectedLogFont.Length != 60 || Array.IndexOf(selectedLogFont, (byte)0, 28, 32) < 0)
-            throw new ArgumentException("Native LOGFONTA requires 60 bytes and a terminated 32-byte face.");
-        if (packedAnsiCharacters == null || formats == null || packedAnsiCharacters.Length == 0 || formats.Length == 0)
-            throw new ArgumentException("Explicit native glyph preparation set required.");
-        foreach (var character in packedAnsiCharacters)
-            if (character == 0 || character > 65535) throw new ArgumentOutOfRangeException(nameof(packedAnsiCharacters));
-        foreach (var format in formats)
-            if (format != 0 && format != 1 && format != 5 && format != 6) throw new ArgumentOutOfRangeException(nameof(formats));
-        if(Array.IndexOf(formats,0)>=0)
-            foreach(var character in packedAnsiCharacters)
-                if(character<0x20||character==0x7f)throw new NotSupportedException("Native configured control-character extents require deterministic captured GDI policy.");
+        ValidateQuery936(selectedLogFont,packedAnsiCharacters,formats);
         var profile = (byte[])selectedLogFont.Clone();
         var prepared = new Dictionary<long, Glyph>();
         var metric = new byte[56];
@@ -132,6 +146,22 @@ public sealed class Sys4PreparedNativeFont
             if(SetThreadDpiAwarenessContext(previousDpi)==IntPtr.Zero)throw new InvalidOperationException("Native GDI preparation could not restore caller DPI context.");
         }
         return new Sys4PreparedNativeFont(profile, metric, prepared, calls);
+    }
+
+    private static void ValidateQuery936(byte[] selectedLogFont,uint[] packedAnsiCharacters,int[] formats)
+    {
+        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) throw new PlatformNotSupportedException();
+        if (selectedLogFont == null || selectedLogFont.Length != 60 || Array.IndexOf(selectedLogFont, (byte)0, 28, 32) < 0)
+            throw new ArgumentException("Native LOGFONTA requires 60 bytes and a terminated 32-byte face.");
+        if (packedAnsiCharacters == null || formats == null || packedAnsiCharacters.Length == 0 || formats.Length == 0)
+            throw new ArgumentException("Explicit native glyph preparation set required.");
+        foreach (var character in packedAnsiCharacters)
+            if (character == 0 || character > 65535) throw new ArgumentOutOfRangeException(nameof(packedAnsiCharacters));
+        foreach (var format in formats)
+            if (format != 0 && format != 1 && format != 5 && format != 6) throw new ArgumentOutOfRangeException(nameof(formats));
+        if(Array.IndexOf(formats,0)>=0)
+            foreach(var character in packedAnsiCharacters)
+                if(character<0x20||character==0x7f)throw new NotSupportedException("Native configured control-character extents require deterministic captured GDI policy.");
     }
 
     /// <summary>GetTextExtentPoint32A of an exact single-byte ANSI string on the selected LOGFONTA (4590D0 whole-reading extent);

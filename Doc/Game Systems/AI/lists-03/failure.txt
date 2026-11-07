@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\AI\audit_scope_lists.py", line 42, in main
-    try:run(out)
-        ~~~^^^^^
-  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\AI\audit_scope_lists.py", line 35, in run
-    assert actual==want and draws==0,{'input':[kind,eligible,bounds,count,preset]}
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: {'input': [5, 1, (0, 0), 7, 0]}

@@ -59,7 +59,7 @@ internal static class NativeReachedTextRecipes
             var font=request.Node;var gm=Enumerable.Range(0,20).Select(b=>font.Layout.ReadByte(336+b)).ToArray();
             foreach(var character in request.Characters.Order()){
                 var packet=Sys4PreparedNativeDirectGlyph.Prepare(font.Layout.CopyRecord(0),font.Size,0,font.Weight,font.CatalogIndex,font.CatalogPitch,unchecked((uint)font.Layout.ReadIntReferenceBox()),0,character,5,gm);
-                packets++;calls+=packet.NativeCallCount;bitmapBytes+=packet.Glyph.Bitmap.Length;glyphDigest.AppendData(packet.CopySelectedRecord());glyphDigest.AppendData(packet.Glyph.Bitmap);
+                packets++;calls+=packet.NativeCallCount;bitmapBytes+=packet.Glyph.CopyBitmap().Length;glyphDigest.AppendData(packet.CopySelectedRecord());glyphDigest.AppendData(packet.Glyph.CopyBitmap());
             }
             var metrics=Sys4PreparedNativeFont.Prepare(font.Layout.CopyRecord(0),extents.Order().ToArray(),new[]{0});calls+=metrics.NativeCallCount;
             foreach(var character in extents){var extent=metrics.GetGlyph(character,0).TextExtent;glyphDigest.AppendData(BitConverter.GetBytes(extent.Width));glyphDigest.AppendData(BitConverter.GetBytes(extent.Height));}

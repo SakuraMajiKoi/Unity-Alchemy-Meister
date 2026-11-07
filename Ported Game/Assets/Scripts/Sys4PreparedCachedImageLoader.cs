@@ -10,7 +10,7 @@ internal sealed class Sys4PreparedCachedImageLoader:ISys4PreparedNativeSurfaceLo
 {
     private sealed class Image
     {
-        internal readonly int Width,Height;internal readonly string Sha256;
+        internal readonly int Width,Height;internal readonly string Sha256;internal bool Quarantined693;
         internal readonly Dictionary<(uint,bool),Sys4PreparedRecordRasterHost.PreparedSourcePayload> Variants=new();
         internal Image(int width,int height,string sha){Width=width;Height=height;Sha256=sha;}
     }
@@ -36,6 +36,23 @@ internal sealed class Sys4PreparedCachedImageLoader:ISys4PreparedNativeSurfaceLo
     private readonly Dictionary<(int Slot,int Source,uint Key),PrivateVariant> privateVariants=new();
     internal int ResolveCount {get;private set;}internal int InitializeCount {get;private set;}
     internal int BindCount {get;private set;}internal int RetirementCount {get;private set;}internal int ReleaseCount {get;private set;}
+    internal int QuarantinedResolves693 {get;private set;}
+    internal IEnumerable<(int Width,int Height)> PreparedDimensions693()=>System.Linq.Enumerable.Distinct(System.Linq.Enumerable.Select(images.Values,i=>(i.Width,i.Height)));
+    internal void RequireNoPreparedProtected693(Func<int,bool> protectedSource){foreach(var item in images)if(protectedSource(item.Key)&&!item.Value.Quarantined693)throw new InvalidOperationException("Protected source was prepared before collection pixel exclusion: resource="+item.Key);}
+    internal void PrepareQuarantined693(int id,int width,int height,string headerSha,Sys4PreparedRecordRasterHost.PreparedSourcePayload black)
+    {
+        RequirePreparationHost(host);host.RequirePayload(black);
+        if(images.ContainsKey(id)||width<=0||height<=0||black.Token.Width!=width||black.Token.Height!=height||headerSha.Length!=64)throw new InvalidOperationException("Quarantine requires fresh metadata-backed geometry and opaque black payload.");
+        var image=new Image(width,height,"quarantined-header:"+headerSha){Quarantined693=true};image.Variants.Add((0u,false),black);images.Add(id,image);
+    }
+    internal void PrepareOpaqueVariant698(int id,uint key,int width,int height,string headerSha,Sys4PreparedRecordRasterHost.PreparedSourcePayload black,bool divided=false)
+    {
+        RequirePreparationHost(host);host.RequirePayload(black);
+        if(width<=0||height<=0||black.Token.Width!=width||black.Token.Height!=height||headerSha.Length!=64)throw new InvalidOperationException("Opaque source requires explicit bounded geometry");
+        if(!images.TryGetValue(id,out var image)){image=new Image(width,height,"quarantined-header:"+headerSha){Quarantined693=true};images.Add(id,image);}
+        if(image.Width!=width||image.Height!=height)throw new InvalidOperationException("Opaque source geometry differs from cached source");
+        if(!image.Variants.ContainsKey((key,divided)))image.Variants.Add((key,divided),black);
+    }
     internal Sys4PreparedCachedImageLoader(Sys4NativeSurfaceGeometryRegistry sources,Sys4PreparedRecordRasterHost host)
     {
         if(sources==null||host==null||!host.IsOwnedBySources(sources))throw new ArgumentException("Cached image loader requires same table/physical owner.");
@@ -44,6 +61,14 @@ internal sealed class Sys4PreparedCachedImageLoader:ISys4PreparedNativeSurfaceLo
     internal void RequirePreparationHost(Sys4PreparedRecordRasterHost candidate){if(!ReferenceEquals(candidate,host)||!sources.SourceSetupAllowed)throw new InvalidOperationException("Cached image preparation requires matching inactive physical/source owner.");}
     // Pure query: an immutable key/mode variant of the source is already cached (no state change).
     internal bool HasVariant(int sourceId,uint key,bool divided)=>images.TryGetValue(sourceId,out var image)&&image.Variants.ContainsKey((key,divided));
+    //Explicit inactive read of an already prepared image, with no VFS lookup or
+    //decode. Appendix691 uses only the policy's known ROOM background source.
+    internal (int Width,int Height,byte[] Pixels) CopyPreparedImageForSetup(int sourceId,uint key,Sys4PreparedTargetRaster raster)
+    {
+        RequirePreparationHost(host);host.RequireInactivePreparation(raster);
+        if(!images.TryGetValue(sourceId,out var image)||!image.Variants.TryGetValue((key,false),out var payload))throw new InvalidOperationException("Prepared background image is unavailable.");
+        host.RequirePayload(payload);var pixels=new byte[checked(image.Width*image.Height*4)];raster.ReadSource(payload.Key,payload.Token,pixels);return(image.Width,image.Height,pixels);
+    }
     internal void PrepareImage(int sourceId,uint key,bool divided,int width,int height,string sha256,Sys4PreparedRecordRasterHost.PreparedSourcePayload payload)
     {
         if(!sources.SourceSetupAllowed)throw new InvalidOperationException("Image variants must prepare outside active source commands/draw.");
@@ -77,6 +102,7 @@ internal sealed class Sys4PreparedCachedImageLoader:ISys4PreparedNativeSurfaceLo
     public Sys4NativeResolvedImage Resolve(int sourceId)
     {
         if(!images.TryGetValue(sourceId,out var image))throw new NotSupportedException("Reached image source is not prepared: resource="+sourceId);
+        if(image.Quarantined693)QuarantinedResolves693++;
         ResolveCount++;return new Lease(this,sourceId,image);
     }
     private Lease RequireLease(Sys4NativeResolvedImage image)

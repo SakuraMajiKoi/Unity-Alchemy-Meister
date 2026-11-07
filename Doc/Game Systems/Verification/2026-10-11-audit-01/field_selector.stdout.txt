@@ -1,1 +1,0 @@
-{"result": "PASS", "case_count": 11, "field_sha256": "0C93C6815A7B6903564000FF470D4C5854B5BAAC4C994CDDCDA81899E25CBFD4", "artifact": "Doc\\Game Systems\\AI\\field_occupancy_projection.json"}

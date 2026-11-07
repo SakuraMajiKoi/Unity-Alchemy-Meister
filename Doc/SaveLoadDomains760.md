@@ -1,0 +1,41 @@
+# Shared, read-text and configuration restoration audit760
+
+The autonomous goal continues. M07 was closed at its existing integration target in759; this investigation does not close another requirement or establish an exhaustive graph. The complete retained checklist is [SaveLoadChecklist](SaveLoadChecklist.md). Its122 known requirements remain39 scoped DONE,83 outstanding and15 blocked. This batch starts with83 outstanding, discovers zero separate requirements and closes zero:83 +0 -0 =83. The continuous goal run started with83, added W10 and closed M07, leaving83.
+
+## Observed domains and proof limits
+
+[GraphF](../Tools/Artifacts/Save760/restoration-graph-F.json) adds shared/global, read-text, INI, startup and selected CRT RNG seeds to the retained numbered-save/writer/thumbnail/callback/image graph. It has36 roots,302 observed entries,141 pinned entry/interior listings,1227 edges and452 frontier records.161 entries lack accepted exports.47 completed, same-image native jobs supply215 indexed exports. These counts describe a static lower bound: calls are treated as returning, branches are overapproximated and import, indirect, exception, alias, device, asynchronous and ownership semantics remain separate. Roots are investigation seeds, not a complete catalogue of native callers.
+
+The initial per-requirement matrix retains all122 IDs and explicitly distinguishes root associations from missing associations.27 requirements have explicit seeds in that initial matrix;95 do not yet have explicit associations. This is a limitation of the new index, not a finding that those95 requirements have no earlier evidence or are unnecessary. The matrix must expand with the owner/caller audit; association alone cannot close a requirement.
+
+Two fixed trusted Ghidra operations passed40 safety checks, produced15 function listings containing1202 instructions and retired all8 owned processes. Numeric exports, identical repeated decompiler hashes, unchanged native/install/source pins and process retirement were checked. The operation does not execute the original game, file APIs, heap or protected content. The original GraphE narrative incorrectly said1302; its numeric records were1202. GraphF corrects that narrative and retains E and the correction receipt.
+
+## Shared state: M09, M10, U02 and R02
+
+431880 calls413D40 on its context+414 integer map before inserting serialized entries.413D40 resizes key/value vectors, empties its keys and sets its entry count to zero. The shared string path instead calls42DE80 on context+464 without a corresponding reset in the reader.42DE80 updates an existing key or inserts a new one, including growth. This establishes different reader-local operations; it does not establish the complete caller's initial state, file-selection precedence or repeated-load behavior. Missing-key and allocation/error paths remain explicit.
+
+42DFE0/428BD0 use the canonical VM+5190 integer-map receiver;42E060 uses VM+51E0 for strings.1AA/42CD60 delegates tag5 and the resolved address through424550 at VM+4D7C, then passes the returned value to42C600. The relationship VM+4D7C+414=5190 and +464=51E0 joins reader context and authored consumers. The generic lookup's full behavior remains to be reviewed; the handler test uses an explicit synthetic callee contract rather than claiming it executes that helper.
+
+The canonical VM already has `_currentDataIntegers` and `_currentDataStrings`. A new parallel store is unnecessary. However, `ApplyPreferenceGlobalDataSnapshot` also writes numbered globals, so it cannot stand in for native shared-map installation: native shared load and later authored restore instructions are separate effects.733 currently prepares DAT/INI/source/audio/record owners without installing shared maps. Fresh candidate installation, caller lifecycle, shared DAT/BAK selection, raw-byte/string ownership and catalog flags remain unfinished M09/M10 gates.
+
+OpenMaid's `SharedProfile.Replace` clears both maps. That is a useful comparison and a conflict with the reader-local asymmetry, not proof that either complete lifecycle is wrong. Its startup/caller choices need separate comparison. No foreign source was copied into runtime code.
+
+## Read-text history: M12, U03 and R02
+
+46F690 independently confirms the native queue's100hex capacity/growth and zero head/count/high-water/search cursor.46F880 reads header/records and does not reset that queue.46F570 replaces an existing12-byte metadata record or inserts a missing key. The reader allocates and zeroes a flag array, installs the record and only then reads flag bytes into it. An error can therefore leave an already modified native owner; native partial mutation is not permission to weaken the port's pre-adoption validation requirement.
+
+The existing710 factory is deliberately limited to a fresh read-text domain. It returns a separate candidate, while `NativeAdvLayouts.ReadText` is the existing live canonical owner. Installing the factory's result without joining that owner would create an unused parallel graph. Fresh installation and repeated loading need separate proof of absent-script handling, queued marks, cursors, duplicate replacement, resources and failure retirement. OpenMaid's `ReadTextDatabase.Replace` clears both records and pending marks; that cannot be transplanted into Kamidori solely from the external implementation.
+
+## Configuration, startup and remaining completeness gates
+
+475410/44D160/44DA00/40B270 are now explicit parser roots.471270 configuration construction and48F110 startup are still missing from the accepted numeric index. Effective defaults, registry/path setup, current-versus-backup selection, invalid/absent-file behavior and the full source/settings order remain unfinished F06/M13/A04/U02/U03 work. No guessed default, constructor value, fallback path, seed or source identity was installed.
+
+The Readable BIN index, retained effective SAVE/CALLBACK_LOAD identities, same-image Darkshade collection/native notes and OpenMaid persistence implementation were consulted as leads. No new authored script or protected content was resolved. Original and snapshot save inputs remain immutable; shipping save/load/adoption remain refused. No runtime C# change, Unity build, rendered frame or performance measurement was made in760.759B remains the verified internal binary;709C remains the current user launcher.
+
+## Verification and continuation
+
+ValidationA passed2538 checks and10 independent small CFG cases. It checks old-edge/node conservation, pins, current checklist69 identities and explicit association gaps. ValidationB passed2908 checks over40 numeric handler cases and graph conservation, visiting163 distinct instructions across the four fixed handlers. Callee hooks are explicit synthetic contracts, including operand evaluation, map/lookup/string operations and formatting. These checks establish scoped call arguments, receivers, marker writes and normal ABI/temporary FS restoration, not actual x86/OS execution, full map lifetime, runtime installation, opcode semantic acceptance or resumed gameplay.
+
+Three failures are retained: a guessed source filename, an inline failure-recorder quoting error and the narrative instruction-total typo. The pre-execution review also caught an inherited safety-test target assertion; its original draft was preserved and corrected before any test/job. No failed command was rerun unchanged, and no native collection failed. No subagent was spawned; actual Luna assignment for a new delegated session was not sufficiently verified. The primary continued directly.
+
+Agent test: the40 operation safety checks, two completed static jobs,15 pinned listings, ValidationA and ValidationB within the scopes above. Current User test **optional**: existing `Play Workshop Mode Development.cmd`709C → Workshop Mode → System → Save/Load pages → Return; menus only. It cannot test original-save resume. Next actionable step: audit configuration/startup and generic shared-string lookup callers as one batch, then join proved shared/read-text installation into the existing private canonical owners without enabling adoption or shipping writes. Continue remaining resource/audio/input/callback/AE/outcome investigations and implementation batches; no routine final stop.

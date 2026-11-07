@@ -27,7 +27,7 @@ public sealed partial class Sys4Vm
         var last=unchecked(digitCount-1);
         var flags=Read(instruction.Argument(6),out error);if(error!=null)return false;
         var eraseCount=Read(instruction.Argument(5),out error);if(error!=null)return false;
-        records.EraseRangeForCommand(id,eraseCount);
+        records.EraseRangeForOwner(id,eraseCount);
         var source=nativeDigitConfigurations.Word(profile,0);var left=nativeDigitConfigurations.Word(profile,1);
         var top=nativeDigitConfigurations.Word(profile,2);var width=nativeDigitConfigurations.Word(profile,3);
         var bottom=unchecked(top+nativeDigitConfigurations.Word(profile,4));

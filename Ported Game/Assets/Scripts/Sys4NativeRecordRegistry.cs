@@ -19,12 +19,7 @@ internal sealed partial class Sys4NativeRecordRegistry
     private bool drawing,faulted;
     internal readonly Sys4NativeRecordMatrices CopiedRecord;
     internal readonly Sys4NativeSurfaceGeometryRegistry Surfaces;
-    internal Sys4NativeRecordRegistry(Sys4NativeGraphicsWaitState manager)
-    {
-        this.manager=manager??throw new ArgumentNullException(nameof(manager));
-        Surfaces=new Sys4NativeSurfaceGeometryRegistry(manager);
-        Sys4NativeRecordInitializer.ResetWords(transfer);CopiedRecord=new Sys4NativeRecordMatrices(manager,transfer);
-    }
+    internal Sys4NativeRecordRegistry(Sys4NativeGraphicsWaitState manager):this(manager,null){}
     private void RequireUsable()
     {if(faulted)throw new InvalidOperationException("Native registry requires retirement after unproved draw exception/mutation.");}
     internal bool IsOwnedBy(Sys4NativeGraphicsWaitState owner)=>ReferenceEquals(manager,owner);
@@ -66,6 +61,14 @@ internal sealed partial class Sys4NativeRecordRegistry
     internal void EraseRangeForCommand(int first,int count)
     {
         RequireMutation();if(count<=1){EraseForCommand(first);return;}
+        EraseRangeForOwner(first,count);
+    }
+    //4843C0 is the counted range helper. Unlike opcode1F7's4202A0
+    //wrapper it does not turn an empty/negative count into single-key erase.
+    //The signed endpoint still uses native unchecked addition.
+    internal void EraseRangeForOwner(int first,int count)
+    {
+        RequireMutation();
         var end=unchecked(first+count);if(first>=end)return;
         //843C0 has no per-missing-key side effects. Visit existing signed keys only.
         var at=orderedIds.BinarySearch(first);if(at<0)at=~at;

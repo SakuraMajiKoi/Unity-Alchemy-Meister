@@ -41,8 +41,15 @@ public sealed class VfsEntry
         SourceFileStamp=sourceFileStamp;
     }
 
+    // 672D diagnostic: whole-entry bytes read (any thread), sampled by the frame journal to attribute managed heap growth.
+    public static long DiagnosticBytesRead;
+    // Opt-in metadata-only probe. Normal hosts leave this null; no bytes or
+    // decoded content are supplied and existing VFS/source guards still run.
+    internal static Action<VfsEntry>? DiagnosticReadObserver850;
     public byte[] ReadAllBytes()
     {
+        System.Threading.Interlocked.Add(ref DiagnosticBytesRead, Length);
+        DiagnosticReadObserver850?.Invoke(this);
         var bytes = new byte[Length];
         using var stream = new FileStream(SourcePath, FileMode.Open, FileAccess.Read, FileShare.Read);
         stream.Position = Offset;
@@ -74,7 +81,13 @@ public interface IReadOnlyVfsResourceCatalog
     bool HasActiveAppendLayers { get; }
 }
 
-public sealed class LegacyGameVfs : IReadOnlyVfs, IReadOnlyVfsResourceCatalog
+// 668: the append namespaces actually mounted (native mount table engine+0x3028+ns*4, scanned 1..255 by opcode 0x143), ascending.
+public interface IReadOnlyVfsAppendMounts
+{
+    IReadOnlyList<int> MountedAppendNamespaces { get; }
+}
+
+public sealed class LegacyGameVfs : IReadOnlyVfs, IReadOnlyVfsResourceCatalog, IReadOnlyVfsAppendMounts
 {
     private readonly System.Collections.Concurrent.ConcurrentDictionary<(string Root,string Relative),string> _safePaths=new();
     private readonly string _gameDataRoot;
@@ -93,8 +106,16 @@ public sealed class LegacyGameVfs : IReadOnlyVfs, IReadOnlyVfsResourceCatalog
     public int ArchiveEntryCount => _archiveEntryCount;
     public int UniqueArchiveEntryCount => _archiveEntries.Count;
     public bool HasActiveAppendLayers => _mounts.Count!=0 || System.Linq.Enumerable.Any(_layers,l=>l.Kind==VfsLayerKind.Append);
+    public IReadOnlyList<int> MountedAppendNamespaces => System.Linq.Enumerable.ToArray(System.Linq.Enumerable.OrderBy(_mounts.Keys, k => k));
     public string GetNumericLogicalId(int sourceId)
     {
+        var ns=unchecked((uint)sourceId)>>24;
+        if(ns!=0)
+        {
+            // Native namespaced ID (resolver 0044EAB0): catalogue name of the exact mounted local entry.
+            if(!_mounts.TryGetValue((int)ns,out var mount))throw new FileNotFoundException($"Numeric resource 0x{sourceId:X8}: append namespace {ns} is not mounted.");
+            return Normalize(mount.EntryAt(sourceId&0x00FFFFFF).Name);
+        }
         if(sourceId<0||sourceId>=_archiveEntriesByOrdinal.Count)throw new FileNotFoundException("Numeric resource is outside the base catalogue.");
         return Normalize(_archiveEntriesByOrdinal[sourceId].Name);
     }
@@ -115,6 +136,18 @@ public sealed class LegacyGameVfs : IReadOnlyVfs, IReadOnlyVfsResourceCatalog
     public LegacyGameVfs(string gameDataRoot, string modsRoot, string remasterRoot)
         : this(gameDataRoot, new[] { new VfsLayer("", VfsLayerKind.Mod, false, modsRoot), new VfsLayer(PortLayerConfiguration.BuiltInPatchName, VfsLayerKind.Patch, true, gameDataRoot) },
             remasterRoot, gateAppendNames: false) { }
+
+    // 668 canonical development layout with the shipped installation's appends: the flat mods root and the built-in patch as above, plus
+    // every built-in APPENDnn.AAI mount (PortLayerConfiguration defaults), independent of the user's config.ini. `$n$` names are gated by mount.
+    public static LegacyGameVfs WithBuiltInAppends(string gameDataRoot, string modsRoot, string remasterRoot, IReadOnlyList<VfsLayer>? generated = null)
+    {
+        // 669: generated debug-field layers (a mod root above the flat mods root, and generated append mounts) come first in their kinds.
+        var layers = new List<VfsLayer>();
+        if (generated != null) layers.AddRange(generated);
+        layers.Add(new VfsLayer("", VfsLayerKind.Mod, false, modsRoot));
+        layers.AddRange(PortLayerConfiguration.Default.ActiveLayers(Path.GetDirectoryName(Path.GetFullPath(gameDataRoot))!, gameDataRoot));
+        return new LegacyGameVfs(gameDataRoot, layers, remasterRoot);
+    }
 
     // Configured layout (PortLayerConfiguration.ActiveLayers). Lookup order for a logical name:
     //   Mods (list order) -> Remaster -> Patch (list order) -> Append (list order: external loose files, then its mounts) ->
@@ -182,8 +215,10 @@ public sealed class LegacyGameVfs : IReadOnlyVfs, IReadOnlyVfsResourceCatalog
     // Preserve that exact entry: resolving its name through the unique-name map
     // can select a later duplicate from another archive. Explicit overrides still
     // win by logical name, matching the port's mod/translation policy.
+    // Native resolver 0044EAB0 splits every numeric ID: a nonzero top byte selects the mounted append namespace (ResolveNamespaced).
     public VfsEntry ResolveNumeric(int sourceId)
     {
+        if ((unchecked((uint)sourceId) >> 24) != 0) return ResolveNamespaced(unchecked((uint)sourceId));
         if (sourceId < 0 || sourceId >= _archiveEntriesByOrdinal.Count)
             throw new FileNotFoundException($"VFS numeric source ID outside archive table: 0x{sourceId:X}");
         var archived = _archiveEntriesByOrdinal[sourceId];
@@ -273,12 +308,12 @@ public sealed class LegacyGameVfs : IReadOnlyVfs, IReadOnlyVfsResourceCatalog
             (archiveLength,file.LastWriteTicks));
     }
 
-    // Patch folders (built-in and external) use the installed patch layout.
+    // Patch folders (built-in and external) use the installed patch layout. 670 (user decision 2026-10-21): no *.aroduc tier. Native
+    // age.exe/agerc.dll contain no "aroduc" name in any encoding, so the engine never opens those files; the installer's
+    // patch/SO009.AGF.aroduc (2011) lacks the Move label that native draws from patch/SO009.AGF (user screenshot, failure 668E).
     private static IEnumerable<string> PatchCandidates(string normalized)
     {
-        yield return $"patch/{normalized}.aroduc";
         yield return $"patch/{normalized}";
-        yield return $"{normalized}.aroduc";
         yield return normalized;
     }
 

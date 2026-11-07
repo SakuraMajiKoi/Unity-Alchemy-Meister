@@ -1,0 +1,29 @@
+# Original-save pending-load sequence713 — in progress
+
+This continues [712](NativeSaveCandidate712.md) toward the user's existing-original-save target. It implements a **staged control owner**, not playable loading. All launchers remain709C. The readonly incomplete-candidate guard still refuses every `StepFrame`; no UI adoption or shipping writer is enabled.
+
+`Sys4NativeLoadSequence713` prepares every saved frame against the admitted game layout and source-bound numeric instruction boundaries before publication. Each frame gets a separate fresh711 local integer bank and ordered return stack. Its callback path distinguishes native load parent-11 from host callback-10 and stages parent-1 on return. The absent-callback path requires the existing staging parent explicitly. An activation returns source entry0x3C, never the saved target. Only a later marker transition selects code/progress3 before block/progress0; neither target retains the supplied continuation/progress1. Nonfinal markers activate slot+1 with parent=current. The cutoff restores the separate payload+4 parent, clears pending and models the native59398 write event without inventing its initial value.
+
+`Sys4NativeSaveSlot710.CutoffParent` now retains that signed header value separately from each frame's parent. `Sys4Vm.CreateNativeSaveCandidate713` joins the prepared sequence and fresh global owners to a blocked actual canonical VM. It accepts no existing VM and adds no activation escape. Local noninteger owners and live source/frame/entry/input aliases are **not yet installed**. Returning an entry address is not proof that original initialization executed: the tests drive numeric metadata transitions and execute no original saved script.
+
+## Evidence and verification
+
+Primary reviewed native416F10's format3 branch1716A–172A5, return418360's parent-11 branch, loader40F0C0's format3 branch and writer40D1E0's saved cutoff/header-parent assignments. Readable index/manifest, retained effective-source711/712 framing, Darkshade's engine/save analyses and OpenMaid's numbered-save model were consulted within their secondary scope. Native evidence determines behavior. Source hashes and review limits are pinned in `Tools/Artifacts/Save713/native-primary-review.json`; no reference code/data was copied into production source.
+
+A fresh explicit Luna Medium agent, context inheritance `none`, first conflated the legacy1.20 branch with format3. Primary rejected that conclusion against1716A and retained both the original and separate corrected review. The later source review found no concrete defect in the named files, while withholding runtime/call-site/budget-dependency acceptance. Recorded `turn_context` model/effort and cumulative/last-turn input/cache counters are retained in `delegation-final.json`; no inferred backend identity, cost or savings are claimed. Primary owns implementation, tests, integration and acceptance.
+
+Exact fresh **HeadlessB** passes **7329checks /331slots /664frames**, including both immutable corpora, guarded source resolution, raw header parent, fresh local integer/return ownership, code/block/continuation priority, sequential parents, separate cutoff parent, callback/phase/source/budget refusals and blocked canonical candidate construction. Owned conflicting/absent-target fixtures distinguish behavior that corpus samples alone cannot. This is numeric control verification, not original authored execution or full alias integration.
+
+The same frozen DLL passes2995existing candidate checks,4701integer-owner checks,3511combined-value-owner checks and the selected normal atomic/GameSession/window/input/frame/clock/manager/callback/source-guard chain. Build:0errors,135warnings; full diagnostics retained. Source/dependency pins remain unchanged. No Unity player, rendered frame or complete load-readiness measurement ran; no frame-budget or2s acceptance is inferred. Immutable result: `Tools/Artifacts/Save713/component-result-B.json`.
+
+Failures retained in `Doc/WorkflowFailures.json`:
+
+- `6df60d65b79ac991fd5f47ed`: primary guessed a nonexistent Readable README path; corrected by discovering the existing index, without retry.
+- `f0a69ee898d6a6bb9a9420eb`: delegated native review used the legacy version branch; rejected and corrected separately.
+- `b54b9e7bf3d4e8b65afcc04f`: HeadlessA owned fixture used010 without its catalog-declared four operands. The native handler reading none does not change framing. Changed the fixture to catalog-zero-arity002, then built fresh HeadlessB and passed. Original sources/binary/full failure logs remain; no unchanged failed rerun.
+
+## Remaining boundary
+
+Connect the staged sequence to the single canonical VM's native source/context/frame/local/return/entry/input aliases and actual callback dispatch. Prove authored initialization and side effects before each marker redirect, and preserve distinct code/block registers. Recover local noninteger/null-pointer knownness and native owner bounds rather than guessing empty owners. Then join shared/config/catalog/resources/device/presentation/clocks/audio and independently verify the reconstructed outcome before active-session replacement. Full guarded Unity proof and complete rendered/controllable readiness within2s remain mandatory; C3/hard33ms and shipping-write gates stay open.
+
+Agent test: exact HeadlessB numeric sequence/candidate/selected VM regressions above. Current User test **optional**: run `Play Workshop Mode Development.cmd`, open System → Save/Load pages and return to Workshop Mode; expected existing709C screen behavior only, already confirmed. Original saves are not yet loadable. Next actionable step: implement and verify the fresh canonical local/frame/entry/input alias join and actual callback-to-marker dispatch while retaining the incomplete-candidate adoption guard.

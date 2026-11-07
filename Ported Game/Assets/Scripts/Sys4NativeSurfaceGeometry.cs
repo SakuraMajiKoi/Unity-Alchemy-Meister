@@ -191,6 +191,27 @@ internal sealed class Sys4NativeSurfaceGeometryRegistry
         }
         finally{loading=false;}
     }
+    //47B700 file-handle loader changes A5A8 only, unlike the archive-load
+    //wrapper. It does not rewrite718/71C/728 or retire the separate movie bank.
+    internal bool LoadFileForCommand735(int id,ISys4PreparedNativeSurfaceLoader owner,Func<Sys4NativeResolvedImage> parse)
+    {
+        if(!SourceSetupAllowed||!owner.IsOwnedBy(this))throw new InvalidOperationException("File image load requires matching inactive source owner.");
+        if((uint)id>=SourceCount||sources[id]!=null&&sourceRetirement[id]==null)
+            throw new NotSupportedException("File image destination lacks proven native ownership.");
+        loading=true;Sys4NativeResolvedImage? image=null;
+        try
+        {
+            if(sources[id]!=null)sourceRetirement[id]!();sources[id]=null;sourceRetirement[id]=null;
+            image=parse(); //47B733..75A destroys old resource BEFORE reading header.
+            var source=owner.Construct(id,false)??throw new InvalidOperationException("File image construction returned no owner.");
+            if(source.Geometry.MetricsKnown)throw new InvalidOperationException("File image constructor fabricated dimensions.");
+            sources[id]=source.Geometry;sourceRetirement[id]=source.Retire;
+            if(!owner.Initialize(source,image,0,false))return false;
+            if(!source.Geometry.MetricsKnown)throw new InvalidOperationException("File image initialization lacks geometry.");
+            owner.Bind(id,source);return true;
+        }
+        finally{try{if(image!=null)owner.Release(image);}finally{loading=false;}}
+    }
     internal void PrepareCreator(ISys4PreparedNativeSurfaceCreator backend)
     {
         if(!SourceSetupAllowed||backend==null||!backend.IsOwnedBy(this))throw new ArgumentException("Created source backend requires same inactive source table.");

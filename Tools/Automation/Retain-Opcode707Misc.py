@@ -1,0 +1,7 @@
+from pathlib import Path
+import json,hashlib,runpy
+r=Path.cwd();a=r/'Tools/Artifacts/Opcode707';h=runpy.run_path(str(r/'Tools/Automation/Workflow-Hygiene.py'));reg=h['load'](r,'Doc/WorkflowFailures.json')
+items=[('inline-quoting-failure.json','Inline Python quoted replacement failed parsing before mutations; PowerShell continued to build707A, which then rejected missing startsInChurch fixture parameter. Corrected with standalone Python script.'),('probe-kernel-fixture-failure.json','PolicyC expected a native integer burst on initially absent synthetic cells; sparse first insertion legitimately used managed fallback. PolicyD seeds existing synthetic cells on both comparison VMs, proves unchanged native-kernel path and12 checks.'),('scenario-test-path-failure.json','Guessed Assets/Editor/CanonicalScenarioStages606Tests.cs absent; discovered actual Tools/Probes/CombatBoundaryProbe path via rg --files.')]
+for name,sig in items:
+ p=a/name;p.write_text(json.dumps(dict(failure=sig,scope='Tooling/synthetic fixture diagnosis; no original/reference writes or production-state injection'),indent=2));h['record_failure'](r,dict(test='Opcode707-tooling',subsystem='Opcode707',build=None,classification='observed-failure',normalized_signature=sig,raw_signature=sig,evidence=dict(path=p.relative_to(r).as_posix(),sha256=hashlib.sha256(p.read_bytes()).hexdigest())),reg)
+h['save'](r,'Doc/WorkflowFailures.json',reg);print('Additional707 tooling/fixture failures retained')

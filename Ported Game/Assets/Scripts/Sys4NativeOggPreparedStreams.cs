@@ -125,8 +125,10 @@ internal sealed class Sys4NativeOggPreparedStreams : IDisposable
         return candidates.Count == 0 ? fresh() : new ReplayCodec(this, candidates);
     }
 
+    internal static int DiagnosticRecords; // 672D: prepared transcripts recorded (any owner), sampled by the frame journal
     private Transcript Record(Sys4NativePcmResource resource, Sys4NativeDirectSoundBank bank, int mode)
     {
+        System.Threading.Interlocked.Increment(ref DiagnosticRecords);
         var again = resource.CopyFresh();
         var worker = fresh();
         try

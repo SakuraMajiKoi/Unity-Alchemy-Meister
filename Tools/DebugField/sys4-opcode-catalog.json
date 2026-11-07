@@ -1,0 +1,1130 @@
+{
+  "source": "Ported Game/Assets/Scripts/Sys4ScriptParser.cs Sys4StartupOpcodeCatalog",
+  "count": 281,
+  "opcodes": {
+    "001": {
+      "arity": 0,
+      "label": "terminate-engine"
+    },
+    "002": {
+      "arity": 0,
+      "label": "exit"
+    },
+    "003": {
+      "arity": 1,
+      "label": "call-script"
+    },
+    "005": {
+      "arity": 0,
+      "label": "ret"
+    },
+    "006": {
+      "arity": 2,
+      "label": "op_6"
+    },
+    "008": {
+      "arity": 1,
+      "label": "op_8"
+    },
+    "009": {
+      "arity": 0,
+      "label": "exit-script-context"
+    },
+    "021": {
+      "arity": 2,
+      "label": "op_21"
+    },
+    "022": {
+      "arity": 2,
+      "label": "transition-from-color"
+    },
+    "024": {
+      "arity": 2,
+      "label": "transition-to-color"
+    },
+    "025": {
+      "arity": 3,
+      "label": "transition-between-images"
+    },
+    "027": {
+      "arity": 4,
+      "label": "op_27"
+    },
+    "028": {
+      "arity": 4,
+      "label": "striped-image-transition"
+    },
+    "032": {
+      "arity": 10,
+      "label": "op_32"
+    },
+    "050": {
+      "arity": 3,
+      "label": "add"
+    },
+    "051": {
+      "arity": 3,
+      "label": "sub"
+    },
+    "052": {
+      "arity": 3,
+      "label": "mul"
+    },
+    "053": {
+      "arity": 3,
+      "label": "div"
+    },
+    "054": {
+      "arity": 3,
+      "label": "mod"
+    },
+    "055": {
+      "arity": 2,
+      "label": "mov"
+    },
+    "056": {
+      "arity": 3,
+      "label": "and"
+    },
+    "057": {
+      "arity": 3,
+      "label": "or"
+    },
+    "058": {
+      "arity": 3,
+      "label": "sar"
+    },
+    "059": {
+      "arity": 3,
+      "label": "shl"
+    },
+    "05A": {
+      "arity": 3,
+      "label": "eq"
+    },
+    "05B": {
+      "arity": 3,
+      "label": "ne"
+    },
+    "05C": {
+      "arity": 3,
+      "label": "lt"
+    },
+    "05D": {
+      "arity": 3,
+      "label": "lte"
+    },
+    "05E": {
+      "arity": 3,
+      "label": "gr"
+    },
+    "05F": {
+      "arity": 3,
+      "label": "gre"
+    },
+    "060": {
+      "arity": 2,
+      "label": "random-modulo"
+    },
+    "061": {
+      "arity": 3,
+      "label": "index-int-pointer"
+    },
+    "063": {
+      "arity": 2,
+      "label": "copy-int-pointer"
+    },
+    "064": {
+      "arity": 2,
+      "label": "copy-local-array"
+    },
+    "06C": {
+      "arity": 2,
+      "label": "zero-integer-block"
+    },
+    "06E": {
+      "arity": 2,
+      "label": "show-text"
+    },
+    "06F": {
+      "arity": 1,
+      "label": "end-text-line"
+    },
+    "070": {
+      "arity": 5,
+      "label": "define-adv-text-layout"
+    },
+    "071": {
+      "arity": 1,
+      "label": "op_71"
+    },
+    "072": {
+      "arity": 1,
+      "label": "wait-for-input"
+    },
+    "075": {
+      "arity": 1,
+      "label": "op_75"
+    },
+    "076": {
+      "arity": 1,
+      "label": "op_76"
+    },
+    "077": {
+      "arity": 1,
+      "label": "op_77"
+    },
+    "078": {
+      "arity": 1,
+      "label": "op_78"
+    },
+    "079": {
+      "arity": 3,
+      "label": "op_79"
+    },
+    "07A": {
+      "arity": 3,
+      "label": "set-channel-fields"
+    },
+    "07B": {
+      "arity": 2,
+      "label": "op_7B"
+    },
+    "07C": {
+      "arity": 0,
+      "label": "op_7C"
+    },
+    "07F": {
+      "arity": 1,
+      "label": "op_7F"
+    },
+    "080": {
+      "arity": 1,
+      "label": "set-interface-mode"
+    },
+    "082": {
+      "arity": 5,
+      "label": "op_82"
+    },
+    "083": {
+      "arity": 3,
+      "label": "op_83"
+    },
+    "085": {
+      "arity": 0,
+      "label": "op_85"
+    },
+    "086": {
+      "arity": 1,
+      "label": "op_86"
+    },
+    "087": {
+      "arity": 0,
+      "label": "apply-configured-cursor"
+    },
+    "088": {
+      "arity": 1,
+      "label": "op_88"
+    },
+    "08B": {
+      "arity": 1,
+      "label": "op_8B"
+    },
+    "08C": {
+      "arity": 1,
+      "label": "jmp"
+    },
+    "08F": {
+      "arity": 1,
+      "label": "jmp-alt"
+    },
+    "090": {
+      "arity": 7,
+      "label": "op_90"
+    },
+    "093": {
+      "arity": 0,
+      "label": "op_93"
+    },
+    "094": {
+      "arity": 0,
+      "label": "op_94"
+    },
+    "097": {
+      "arity": 5,
+      "label": "op_97"
+    },
+    "0A0": {
+      "arity": 3,
+      "label": "jcc"
+    },
+    "0A1": {
+      "arity": 0,
+      "label": "reset-named-branches"
+    },
+    "0A2": {
+      "arity": 2,
+      "label": "store-named-branch"
+    },
+    "0A3": {
+      "arity": 2,
+      "label": "take-named-branch"
+    },
+    "0AE": {
+      "arity": 0,
+      "label": "op_AE"
+    },
+    "0B4": {
+      "arity": 2,
+      "label": "play-sound-effect"
+    },
+    "0B5": {
+      "arity": 1,
+      "label": "restart-sound-channel"
+    },
+    "0B6": {
+      "arity": 1,
+      "label": "stop-sound-channel"
+    },
+    "0B7": {
+      "arity": 1,
+      "label": "play-bgm-looping"
+    },
+    "0B8": {
+      "arity": 0,
+      "label": "reset-bgm"
+    },
+    "0B9": {
+      "arity": 1,
+      "label": "play-bgm-once"
+    },
+    "0BA": {
+      "arity": 1,
+      "label": "restart-sound-channel-looping"
+    },
+    "0BF": {
+      "arity": 1,
+      "label": "play-bgm"
+    },
+    "0C0": {
+      "arity": 1,
+      "label": "get-current-bgm"
+    },
+    "0C2": {
+      "arity": 2,
+      "label": "fade-bgm-volume"
+    },
+    "0C4": {
+      "arity": 1,
+      "label": "play-voice"
+    },
+    "0C5": {
+      "arity": 2,
+      "label": "get-sound-volume-bank"
+    },
+    "0C6": {
+      "arity": 2,
+      "label": "set-sound-volume-bank"
+    },
+    "0C7": {
+      "arity": 2,
+      "label": "get-sound-enable-bank"
+    },
+    "0C8": {
+      "arity": 1,
+      "label": "sleep"
+    },
+    "0CC": {
+      "arity": 2,
+      "label": "register-timer-callback"
+    },
+    "0CD": {
+      "arity": 0,
+      "label": "dispatch-timer-callback"
+    },
+    "0D0": {
+      "arity": 1,
+      "label": "read-system-clock"
+    },
+    "0D3": {
+      "arity": 0,
+      "label": "reset-timed-branches"
+    },
+    "0D4": {
+      "arity": 4,
+      "label": "build-timed-branches"
+    },
+    "0D5": {
+      "arity": 1,
+      "label": "wait-timed-branches"
+    },
+    "0D6": {
+      "arity": 6,
+      "label": "build-spaced-timed-branches"
+    },
+    "0D9": {
+      "arity": 0,
+      "label": "op_D9"
+    },
+    "0FA": {
+      "arity": 0,
+      "label": "op_FA"
+    },
+    "0FB": {
+      "arity": 2,
+      "label": "register-input-callback"
+    },
+    "0FE": {
+      "arity": 1,
+      "label": "set-input-action-count"
+    },
+    "0FF": {
+      "arity": 0,
+      "label": "begin-input-dispatch"
+    },
+    "100": {
+      "arity": 0,
+      "label": "dispatch-input-callback"
+    },
+    "101": {
+      "arity": 0,
+      "label": "flush-input"
+    },
+    "106": {
+      "arity": 1,
+      "label": "write-native-field-898"
+    },
+    "107": {
+      "arity": 2,
+      "label": "set-native-input-binding"
+    },
+    "108": {
+      "arity": 1,
+      "label": "get-mouse-buttons"
+    },
+    "109": {
+      "arity": 2,
+      "label": "get-cursor-position"
+    },
+    "10A": {
+      "arity": 2,
+      "label": "set-cursor-position"
+    },
+    "10B": {
+      "arity": 2,
+      "label": "op_10B"
+    },
+    "10C": {
+      "arity": 2,
+      "label": "op_10C"
+    },
+    "10D": {
+      "arity": 1,
+      "label": "consume-mouse-wheel-delta"
+    },
+    "12C": {
+      "arity": 5,
+      "label": "op_12C"
+    },
+    "12E": {
+      "arity": 8,
+      "label": "op_12E"
+    },
+    "12F": {
+      "arity": 4,
+      "label": "sort-indices-by-pair-key"
+    },
+    "130": {
+      "arity": 1,
+      "label": "op_130"
+    },
+    "131": {
+      "arity": 1,
+      "label": "get-message-window-alpha"
+    },
+    "132": {
+      "arity": 1,
+      "label": "reset-integer-queue"
+    },
+    "133": {
+      "arity": 2,
+      "label": "enqueue-integer"
+    },
+    "134": {
+      "arity": 3,
+      "label": "dequeue-integer"
+    },
+    "135": {
+      "arity": 2,
+      "label": "bit-set"
+    },
+    "136": {
+      "arity": 2,
+      "label": "bit-clear"
+    },
+    "137": {
+      "arity": 1,
+      "label": "op_137"
+    },
+    "13A": {
+      "arity": 6,
+      "label": "op_13A"
+    },
+    "13F": {
+      "arity": 3,
+      "label": "bit-test"
+    },
+    "140": {
+      "arity": 4,
+      "label": "host-metadata-lookup"
+    },
+    "141": {
+      "arity": 1,
+      "label": "set-message-window-alpha"
+    },
+    "142": {
+      "arity": 1,
+      "label": "set-native-field-a51c4"
+    },
+    "143": {
+      "arity": 0,
+      "label": "flush-module-handles"
+    },
+    "147": {
+      "arity": 6,
+      "label": "op_147"
+    },
+    "191": {
+      "arity": 2,
+      "label": "op_191"
+    },
+    "192": {
+      "arity": 2,
+      "label": "set-string"
+    },
+    "193": {
+      "arity": 3,
+      "label": "op_193"
+    },
+    "194": {
+      "arity": 3,
+      "label": "string-equals"
+    },
+    "195": {
+      "arity": 3,
+      "label": "string-not-equals"
+    },
+    "196": {
+      "arity": 3,
+      "label": "display-furigana"
+    },
+    "197": {
+      "arity": 1,
+      "label": "op_197"
+    },
+    "198": {
+      "arity": 3,
+      "label": "configure-pointer-surface"
+    },
+    "199": {
+      "arity": 0,
+      "label": "op_199"
+    },
+    "19A": {
+      "arity": 1,
+      "label": "op_19A"
+    },
+    "19B": {
+      "arity": 0,
+      "label": "reset-message-control"
+    },
+    "19C": {
+      "arity": 0,
+      "label": "op_19C"
+    },
+    "19D": {
+      "arity": 2,
+      "label": "op_19D"
+    },
+    "19E": {
+      "arity": 2,
+      "label": "op_19E"
+    },
+    "1A0": {
+      "arity": 9,
+      "label": "op_1A0"
+    },
+    "1A1": {
+      "arity": 2,
+      "label": "op_1A1"
+    },
+    "1A2": {
+      "arity": 1,
+      "label": "store-current-data-int"
+    },
+    "1A3": {
+      "arity": 1,
+      "label": "restore-current-data-int"
+    },
+    "1A4": {
+      "arity": 2,
+      "label": "op_1A4"
+    },
+    "1A5": {
+      "arity": 1,
+      "label": "op_1A5"
+    },
+    "1A6": {
+      "arity": 2,
+      "label": "measure-text-half-bytes"
+    },
+    "1A7": {
+      "arity": 1,
+      "label": "comment"
+    },
+    "1A8": {
+      "arity": 0,
+      "label": "set-entry-progress"
+    },
+    "1A9": {
+      "arity": 1,
+      "label": "store-current-data-string"
+    },
+    "1AA": {
+      "arity": 1,
+      "label": "restore-current-data-string"
+    },
+    "1AB": {
+      "arity": 2,
+      "label": "op_1AB"
+    },
+    "1AC": {
+      "arity": 3,
+      "label": "op_1AC"
+    },
+    "1AD": {
+      "arity": 0,
+      "label": "op_1AD"
+    },
+    "1AE": {
+      "arity": 3,
+      "label": "op_1AE"
+    },
+    "1AF": {
+      "arity": 3,
+      "label": "op_1AF"
+    },
+    "1B0": {
+      "arity": 3,
+      "label": "native-unknown-1b0"
+    },
+    "1B1": {
+      "arity": 1,
+      "label": "op_1B1"
+    },
+    "1B2": {
+      "arity": 1,
+      "label": "op_1B2"
+    },
+    "1B3": {
+      "arity": 0,
+      "label": "op_1B3"
+    },
+    "1B4": {
+      "arity": 0,
+      "label": "op_1B4"
+    },
+    "1B5": {
+      "arity": 1,
+      "label": "op_1B5"
+    },
+    "1B6": {
+      "arity": 1,
+      "label": "op_1B6"
+    },
+    "1B7": {
+      "arity": 1,
+      "label": "op_1B7"
+    },
+    "1B8": {
+      "arity": 2,
+      "label": "read-auto-message-time"
+    },
+    "1B9": {
+      "arity": 2,
+      "label": "set-auto-message-time"
+    },
+    "1BA": {
+      "arity": 2,
+      "label": "set-sound-enable-bank"
+    },
+    "1BB": {
+      "arity": 1,
+      "label": "set-tb"
+    },
+    "1BC": {
+      "arity": 0,
+      "label": "reset-voice-text-playback"
+    },
+    "1BD": {
+      "arity": 1,
+      "label": "op_1BD"
+    },
+    "1BE": {
+      "arity": 2,
+      "label": "query-sound-channel-playing"
+    },
+    "1BF": {
+      "arity": 0,
+      "label": "update-voice-playback-activity"
+    },
+    "1C1": {
+      "arity": 3,
+      "label": "op_1C1"
+    },
+    "1C7": {
+      "arity": 1,
+      "label": "op_1C7"
+    },
+    "1C8": {
+      "arity": 2,
+      "label": "op_1C8"
+    },
+    "1CA": {
+      "arity": 1,
+      "label": "op_1CA"
+    },
+    "1CB": {
+      "arity": 1,
+      "label": "op_1CB"
+    },
+    "1CC": {
+      "arity": 1,
+      "label": "op_1CC"
+    },
+    "1CE": {
+      "arity": 1,
+      "label": "toggle-message-control"
+    },
+    "1CF": {
+      "arity": 1,
+      "label": "set-voice-activity-source"
+    },
+    "1D0": {
+      "arity": 3,
+      "label": "op_1D0"
+    },
+    "1D1": {
+      "arity": 5,
+      "label": "op_1D1"
+    },
+    "1D2": {
+      "arity": 2,
+      "label": "set-display-slot"
+    },
+    "1D3": {
+      "arity": 5,
+      "label": "op_1D3"
+    },
+    "1D4": {
+      "arity": 4,
+      "label": "op_1D4"
+    },
+    "1D5": {
+      "arity": 0,
+      "label": "op_1D5"
+    },
+    "1F4": {
+      "arity": 0,
+      "label": "begin-atomic-update"
+    },
+    "1F5": {
+      "arity": 0,
+      "label": "end-atomic-update"
+    },
+    "1F6": {
+      "arity": 0,
+      "label": "reset-render-batch"
+    },
+    "1F7": {
+      "arity": 2,
+      "label": "invalidate-layers"
+    },
+    "1F8": {
+      "arity": 4,
+      "label": "create-texture"
+    },
+    "1F9": {
+      "arity": 3,
+      "label": "load-texture"
+    },
+    "1FA": {
+      "arity": 1,
+      "label": "release-texture"
+    },
+    "1FB": {
+      "arity": 8,
+      "label": "draw-texture-layer"
+    },
+    "1FD": {
+      "arity": 4,
+      "label": "set-entity-scale-percent"
+    },
+    "1FE": {
+      "arity": 5,
+      "label": "set-entity-axis-angle"
+    },
+    "1FF": {
+      "arity": 4,
+      "label": "set-entity-translation"
+    },
+    "202": {
+      "arity": 5,
+      "label": "set-layer-secondary-property"
+    },
+    "203": {
+      "arity": 4,
+      "label": "set-layer-primary-property"
+    },
+    "204": {
+      "arity": 4,
+      "label": "draw-string"
+    },
+    "205": {
+      "arity": 6,
+      "label": "draw-string-styled"
+    },
+    "207": {
+      "arity": 8,
+      "label": "field-blit"
+    },
+    "208": {
+      "arity": 3,
+      "label": "query-texture-metrics"
+    },
+    "20A": {
+      "arity": 1,
+      "label": "op_20A"
+    },
+    "20B": {
+      "arity": 7,
+      "label": "field-fill-rectangle"
+    },
+    "20C": {
+      "arity": 0,
+      "label": "present-renderer"
+    },
+    "20D": {
+      "arity": 1,
+      "label": "set-render-target"
+    },
+    "20E": {
+      "arity": 0,
+      "label": "clear-render-target"
+    },
+    "20F": {
+      "arity": 3,
+      "label": "op_20F"
+    },
+    "210": {
+      "arity": 1,
+      "label": "op_210"
+    },
+    "211": {
+      "arity": 1,
+      "label": "op_211"
+    },
+    "212": {
+      "arity": 2,
+      "label": "op_212"
+    },
+    "213": {
+      "arity": 3,
+      "label": "op_213"
+    },
+    "214": {
+      "arity": 2,
+      "label": "swap-or-move-entity"
+    },
+    "215": {
+      "arity": 2,
+      "label": "read-active-entity-scalar"
+    },
+    "216": {
+      "arity": 2,
+      "label": "read-native-scalar-table"
+    },
+    "217": {
+      "arity": 4,
+      "label": "write-entity-primary-vector"
+    },
+    "218": {
+      "arity": 4,
+      "label": "read-entity-primary-vector"
+    },
+    "219": {
+      "arity": 4,
+      "label": "write-entity-secondary-vector"
+    },
+    "21A": {
+      "arity": 4,
+      "label": "read-entity-secondary-vector"
+    },
+    "21B": {
+      "arity": 1,
+      "label": "op_21B"
+    },
+    "21C": {
+      "arity": 0,
+      "label": "op_21C"
+    },
+    "21D": {
+      "arity": 2,
+      "label": "op_21D"
+    },
+    "21E": {
+      "arity": 6,
+      "label": "op_21E"
+    },
+    "21F": {
+      "arity": 7,
+      "label": "op_21F"
+    },
+    "220": {
+      "arity": 6,
+      "label": "op_220"
+    },
+    "222": {
+      "arity": 2,
+      "label": "field-present-range"
+    },
+    "223": {
+      "arity": 8,
+      "label": "op_223"
+    },
+    "224": {
+      "arity": 0,
+      "label": "op_224"
+    },
+    "227": {
+      "arity": 6,
+      "label": "op_227"
+    },
+    "228": {
+      "arity": 5,
+      "label": "query-scene-world-vector"
+    },
+    "229": {
+      "arity": 5,
+      "label": "field-view-setup"
+    },
+    "22A": {
+      "arity": 3,
+      "label": "field-vector-normalized"
+    },
+    "22C": {
+      "arity": 3,
+      "label": "field-vector-direct"
+    },
+    "22D": {
+      "arity": 5,
+      "label": "op_22D"
+    },
+    "22E": {
+      "arity": 6,
+      "label": "op_22E"
+    },
+    "22F": {
+      "arity": 5,
+      "label": "op_22F"
+    },
+    "230": {
+      "arity": 1,
+      "label": "submit-field-command-230"
+    },
+    "231": {
+      "arity": 4,
+      "label": "submit-field-command-231"
+    },
+    "232": {
+      "arity": 4,
+      "label": "field-color-range"
+    },
+    "233": {
+      "arity": 5,
+      "label": "op_233"
+    },
+    "234": {
+      "arity": 5,
+      "label": "op_234"
+    },
+    "235": {
+      "arity": 5,
+      "label": "op_235"
+    },
+    "236": {
+      "arity": 4,
+      "label": "op_236"
+    },
+    "238": {
+      "arity": 1,
+      "label": "op_238"
+    },
+    "239": {
+      "arity": 6,
+      "label": "op_239"
+    },
+    "23A": {
+      "arity": 2,
+      "label": "query-surface-movie-status"
+    },
+    "23B": {
+      "arity": 7,
+      "label": "draw-field-digits"
+    },
+    "23C": {
+      "arity": 0,
+      "label": "sample-clock"
+    },
+    "23D": {
+      "arity": 0,
+      "label": "release-transient-textures"
+    },
+    "23F": {
+      "arity": 2,
+      "label": "op_23F"
+    },
+    "241": {
+      "arity": 5,
+      "label": "op_241"
+    },
+    "242": {
+      "arity": 2,
+      "label": "op_242"
+    },
+    "243": {
+      "arity": 0,
+      "label": "op_243"
+    },
+    "246": {
+      "arity": 2,
+      "label": "set-movie-playback-rate"
+    },
+    "248": {
+      "arity": 1,
+      "label": "op_248"
+    },
+    "249": {
+      "arity": 3,
+      "label": "load-field-texture"
+    },
+    "24B": {
+      "arity": 2,
+      "label": "derive-field-texture-mask"
+    },
+    "24C": {
+      "arity": 2,
+      "label": "set-field-texture-color-key"
+    },
+    "24E": {
+      "arity": 1,
+      "label": "op_24E"
+    },
+    "24F": {
+      "arity": 10,
+      "label": "op_24F"
+    },
+    "250": {
+      "arity": 10,
+      "label": "op_250"
+    },
+    "251": {
+      "arity": 12,
+      "label": "submit-field-command-251"
+    },
+    "258": {
+      "arity": 2,
+      "label": "set-native-slot-flags"
+    },
+    "259": {
+      "arity": 0,
+      "label": "reset-native-slot-flags"
+    },
+    "25A": {
+      "arity": 1,
+      "label": "op_25A"
+    },
+    "2BC": {
+      "arity": 11,
+      "label": "op_2BC"
+    },
+    "2BD": {
+      "arity": 1,
+      "label": "op_2BD"
+    },
+    "2BF": {
+      "arity": 3,
+      "label": "schedule-channel-restart"
+    },
+    "2C0": {
+      "arity": 3,
+      "label": "schedule-indexed-voice"
+    },
+    "2C5": {
+      "arity": 2,
+      "label": "string-byte-length"
+    },
+    "2C6": {
+      "arity": 2,
+      "label": "string-multibyte-length"
+    },
+    "2C7": {
+      "arity": 4,
+      "label": "string-op-2c7"
+    },
+    "2C8": {
+      "arity": 4,
+      "label": "string-substring-multibyte"
+    },
+    "2CA": {
+      "arity": 1,
+      "label": "query-media-position-ms"
+    },
+    "2CB": {
+      "arity": 1,
+      "label": "set-native-field-4bd4"
+    },
+    "2D4": {
+      "arity": 3,
+      "label": "float-fmod"
+    },
+    "2D6": {
+      "arity": 2,
+      "label": "integer-to-float"
+    },
+    "2D8": {
+      "arity": 3,
+      "label": "fill-integer-block"
+    },
+    "2DA": {
+      "arity": 8,
+      "label": "set-field-command-slot-2da"
+    },
+    "2DB": {
+      "arity": 1,
+      "label": "op_2DB"
+    },
+    "2DC": {
+      "arity": 1,
+      "label": "font-count"
+    },
+    "2DD": {
+      "arity": 2,
+      "label": "font-name"
+    },
+    "2DE": {
+      "arity": 2,
+      "label": "query-font-index"
+    }
+  }
+}

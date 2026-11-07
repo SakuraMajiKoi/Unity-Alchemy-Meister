@@ -1,0 +1,15 @@
+# Canonical Appendix opaque navigation692
+
+User confirms691D background-only entry/right-click return. Continue both opaque outcomes, repeated selection, top/nested explicit Cancel and clean ROOM return. No Appendix text, frames or voices are exported. Gallery/Replay remain cold-refused; shipping save/load disabled.
+
+Risk and test selection: only opt-in development input fixture/dispatch changes; canonical guard, source/record/voice owners stay unchanged. Reuse691D guard provenance and97 scoped headless checks by unchanged source identity, then run the new bounded numeric source/geometry checks and exact frozen Unity binary for input and return lifecycle. Earlier legacy loop evidence is an oracle, not canonical acceptance. Primary owns the coupled fixture integration; no new delegation because another source-wide audit would duplicate the pinned689/691 work.
+
+Loading <=2s on every path, hard33ms, native acceptance and C3 remain open. No background playtester.
+
+Exact CodexRoom692A build PASS42.905s; assembly ce238019d2c5409b76a62ee29daa65ed4e2ace88a11ea2334aa10df76fb424c8. Same binary canonical input tour PASS56.698s. Three entries/clean returns, native integer-write sequence `[-1,0,-1,1,-1,1,-1,1,-1,1,-1,2,-1,0,-1,1,-1,1,-1,2,-1,0]`: explicit top Cancel, repeated1, outcome2, nested Cancel, then outcome2/right Cancel. All calls retained background provenance/record exclusion/voice origin until clean Room idle. No choice/global/local was injected. Probe observes only G136F86; this diagnostic disables the native integer kernel and makes no performance claim. The fixture resets its probe owner before local-input handoff.
+
+97 focused checks PASS with new fixture compiled; guard implementation unchanged. Exact source manifest stable, protected pins unchanged, owned player retired. Only Title frame saved, hash b382f3e1fc0c225782042aceeb5965521f7a4ff656c56ea3d97dcb85431d8dd0 matches previously inspected Title; no protected capture/text/audio export or inspection. No new opcode/native acceptance. No runtime defect found in this tour; only development fixture/dispatch added. The user command stays on verified691D, whose production guard/owners are unchanged.
+
+FB-057 retains all9 measured >16.67ms frames (5561 complete rows;2 >=33ms; max109.768ms). Diagnostic setup37232.2367ms fails2s ceiling; no end-to-end loading pass. Source/path/quoting tooling failures retained separately; no failed gameplay attempt or unchanged retry. Failure registry/snapshot and verified-navigation.json pin scope and limitations.
+
+Current User test **optional**: existing Play Eushully Room Development.cmd → fourth button → background only → right-click back. This is the already-confirmed691D regression, not access to invisible opaque diagnostic choices. No new mandatory test for unchanged presentation. Next actionable step: canonical Gallery pre-resolution protected-source exclusion with real header-backed geometry, followed by safe-chrome item/cancel verification before enabling Gallery. Replay, Enhance/Clothing, Save/Load, completeness and loading prerequisite follow. No Claude return observed; no return note yet.

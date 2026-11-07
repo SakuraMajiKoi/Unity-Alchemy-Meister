@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../Ported Game/Assets/Scripts/Sys4NativeCatalogProgress710.cs" Link="Sys4NativeCatalogProgress710.cs" />
+    <Compile Include="../../../Ported Game/Assets/Scripts/Sys4NativeSaveContainer710.cs" Link="Sys4NativeSaveContainer710.cs" />
+    <Compile Include="../../../Ported Game/Assets/Scripts/Sys4NativeShared710.cs" Link="Sys4NativeShared710.cs" />
+    <Compile Include="../../../Ported Game/Assets/Scripts/Sys4NativeSharedVariables710.cs" Link="Sys4NativeSharedVariables710.cs" />
+  </ItemGroup>
+</Project>

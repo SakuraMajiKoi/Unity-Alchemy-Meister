@@ -1,0 +1,7 @@
+# Arena progression and visual regression684
+
+User confirms683D: match selection, unit selection, entry, equipment change, loss, retry with different fighters, win and next-match unlock. Highest-level units requested for agent battle checks; lowest-level units lost in the user's test. This is user outcome evidence, not new agent battle/native acceptance. Reports recurring animated chest displacement in Arena introduction and two brief reappearances of an earlier choice box. Both are retained as visual mismatches; no scene image/text/voice viewing is authorized.
+
+Plan: source-derived Arena selection/Organizer and highest-level roster, equipment/battle entry and return accounting; numeric draw-record regression for the choice flash. Render only safe menu/Field Mode frames. No gameplay state injection, guessed IDs/coordinates, native save IO, focus/global input/desktop capture or SC5300. Preserve all dirty work, failures, source/build identities and performance gates. Build once then verify that exact binary. Current launcher683D remains pinned until a corrected successor is verified.
+
+One independent read-only position-owner audit delegated explicitly fresh Luna/Medium; observed rollout identity verified. RoutingStart/context-start metadata records requested/observed identity and available cumulative input/cache counters. No inheritance or model fallback. Its pivot/channel finding remains only a hypothesis: no event-specific native mismatch is established. Primary owns actual trace, integration and acceptance.

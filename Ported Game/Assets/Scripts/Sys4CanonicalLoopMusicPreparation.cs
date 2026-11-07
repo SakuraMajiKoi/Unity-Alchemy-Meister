@@ -42,24 +42,31 @@ internal sealed class Sys4CanonicalLoopMusicPreparation
         =>PrepareIds(Collect(script));
     // Explicit authored IDs share the same task cache as literal B7/BF scans.
     // This joins candidate work without inventing a future dynamic operand.
-    internal void PrepareIds(IEnumerable<int> ids)
+    internal void PrepareIds(IEnumerable<int> ids){foreach(var completion in Start(ids))Join(completion);}
+    // 667: start eligible tasks (same cache/eligibility rules) and return them in request order; JoinAll waits for them in that order.
+    internal List<Task> Start(IEnumerable<int> ids)
     {
         if(ids==null)throw new ArgumentNullException(nameof(ids));
+        // 667: start every eligible task first, then join them in the same order (identical tasks/results; the decodes overlap instead of running
+        // strictly one after another).
+        var joins=new List<Task>();
         foreach(var id in ids)
         {
             if(tasks.TryGetValue(id,out var known))
             {
                 // A failed task is evidence, never permission for a silent retry.
                 if(known.IsFaulted||known.IsCanceled)known.GetAwaiter().GetResult();
-                if(available(known)){Join(known);Reused++;continue;}
+                if(available(known)){joins.Add(known);Reused++;continue;}
             }
             // Native PCM load fallback remains live for ineligible resources.
             // Distinct literal IDs are not assumed to be resource aliases.
             if(!prepare(id,1,out var completion)){Ineligible++;continue;}
             if(completion==null)throw new InvalidOperationException("Eligible loop music has no completion owner.");
-            tasks[id]=completion;Started++;Join(completion);
+            tasks[id]=completion;Started++;joins.Add(completion);
         }
+        return joins;
     }
+    internal void JoinAll(IEnumerable<Task> joins){foreach(var completion in joins)Join(completion);}
     private void Join(Task completion)
     {
         if(!completion.Wait(deadline))throw new TimeoutException("Owned literal music preparation deadline.");

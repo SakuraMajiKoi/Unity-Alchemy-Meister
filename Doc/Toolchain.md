@@ -2,6 +2,7 @@
 
 ## Pinned production toolchain
 
+- WSL is unavailable from2026-11-07 (user instruction). Current save/load runners use Windows PowerShell, `C:\Python314\python.exe`, Windows .NET8.0.403 and Unity6000.5.8f1 directly. No active941–944 save/load command depends on WSL; future commands must use Windows-native equivalents within the same workspace/isolation gates.
 - Unity Hub 3.20.1.
 - Unity project currently serialized by `6000.5.8f1`, changeset `5cb7df797b7d`; installed editor: `C:\Program Files\Unity\Hub\Editor\6000.5.8f1\Editor\Unity.exe`.
 - Portable Unity 6.3 LTS `Tools/Unity/6000.3.21f1` remains retained, but cannot open the current project manifest because `com.unity.modules.physicscore2d` is unavailable in that editor generation.

@@ -18,8 +18,19 @@ public sealed class Sys4BattleMovieCatalog
         internal Source(int resource,int width,int height){ResourceId=resource;Width=width;Height=height;}
     }
     private readonly Dictionary<int,Source> families=new();
+    // 669F: BTL plays only kind 0 (G3B6E31) as a movie (effective BTL 8687a3d9…: preparation loop 0x61@0xF3B4 requires kind 0). Kind 1/2 families are frame
+    // sheets: BTL 0x249@0x10B44 (kind 1, key 0xFF00) / 0x249@0x10BA4 (other kinds, key -1) then the 0x239 frame record. They are never movie sources.
+    private readonly Dictionary<int,(int Resource,int Kind)> imageFamilies=new();
+    public IReadOnlyList<(int Resource,int Kind)> ImageSources=>imageFamilies.Values.Distinct().OrderBy(v=>v.Resource).ToArray();
     private readonly Dictionary<int,int> familySounds=new();
-    public Sys4BattleMovieCatalog(Sys4Script script)
+    public Sys4BattleMovieCatalog(Sys4Script script)=>AddFamilies(script);
+    // 669I: base BTANINIT then each mounted $n$BTANINIT (BTL 0x3@0xEC14/0xEE4C call every 3D41A0 dispatch entry in order; same family-block pattern), later
+    // scripts overriding a family id they also author.
+    public Sys4BattleMovieCatalog(IReadOnlyList<Sys4Script> scripts,Sys4Script btl):this(scripts[0],btl)
+    {
+        for(var n=1;n<scripts.Count;n++)AddFamilies(scripts[n]);
+    }
+    private void AddFamilies(Sys4Script script)
     {
         var instructions=script.Instructions;
         for(var index=0;index<instructions.Count;index++)
@@ -40,6 +51,8 @@ public sealed class Sys4BattleMovieCatalog
             }
             if(values.TryGetValue(0x3B6E73,out var sound)&&sound>=0)
                 familySounds[unchecked((int)first.Arguments[2].RawValue)]=sound;
+            var kind=values.TryGetValue(0x3B6E31,out var k)?k:0;
+            if(kind!=0){if(values.TryGetValue(0x3B6E2B,out var image)&&image!=0)imageFamilies[unchecked((int)first.Arguments[2].RawValue)]=(image,kind);continue;}
             if(values.TryGetValue(0x3B6E2B,out var resource)&&resource!=0&&values.TryGetValue(0x3B6E3D,out var width)&&
                 values.TryGetValue(0x3B6E43,out var height)&&width>0&&height>0)
                 families[unchecked((int)first.Arguments[2].RawValue)]=new Source(resource,width,height);
@@ -50,8 +63,69 @@ public sealed class Sys4BattleMovieCatalog
         var result=new Dictionary<(int,int,int),Source>();
         foreach(var selector in CurrentUnitSelectors(vm))
             if(families.TryGetValue(selector,out var source))result[(source.ResourceId,source.Width,source.Height)]=source;
+        foreach(var source in CutInSources(vm))result[(source.ResourceId,source.Width,source.Height)]=source;
         return result.Values.OrderBy(s=>s.ResourceId).ToArray();
     }
+    // 669I: the row BTANINIT is about to load. BTANINIT@0x200 (effective DATA1 BTANINIT) fills slot V1 = 0..5 from family G[3B3B63 + G[3B3B61]*6 + V1]
+    // (0x12C width G[3B3B61], row 6, column V1); BTL picks G[3B3B61] at run time from several skill/literal rows, so the row is read when BTANINIT starts.
+    public IReadOnlyList<Source> CurrentRowSources(Sys4Vm vm)
+    {
+        var result=new Dictionary<(int,int,int),Source>();
+        var row=Global(vm,0x3B3B61u);
+        for(var column=0;column<6;column++)
+            if(families.TryGetValue(Global(vm,unchecked(0x3B3B63u+(uint)(row*6+column))),out var source))
+                result[(source.ResourceId,source.Width,source.Height)]=source;
+        return result.Values.OrderBy(s=>s.ResourceId).ToArray();
+    }
+
+    // 669I: BTL's own movie loads outside BTANINIT (effective BTL 8687a3d9…: 0x1F8@0x110E4 slot44 512x200 -> 0x236@0x1115C, 0x1F8@0x122DC slot45 512x288
+    // -> 0x236@0x12354). Each load reads V[T + G[53D10 + G[F29C8 + G[3B2BAD]]]] (three 0x61 pointer steps), and the tables T (V FDB.., V FE3..) are written only
+    // by BTL's leading literal 0x55 prologue. Both participants (F29C8 + 0/1) are planned; unwritten globals read 0 exactly as the VM's operand read does
+    // (zero-initialized bank). A table cell without a prologue literal plans nothing (the load fails closed).
+    private readonly List<(uint Table,int Width,int Height)> cutInSites=new();
+    // 669O: each cut-in site's 0x1F8 create instruction (the load follows four instructions later), for the exact wait at the native load point.
+    private readonly List<Sys4Instruction> cutInCreates=new();
+    public IReadOnlyList<Sys4Instruction> CutInCreates=>cutInCreates;
+    private readonly Dictionary<uint,int> btlPrologue=new();
+    public int CutInSiteCount=>cutInSites.Count;
+    public Sys4BattleMovieCatalog(Sys4Script script,Sys4Script btl):this(script)
+    {
+        var b=btl.Instructions;
+        for(var n=0;n<b.Count&&b[n].Opcode==0x55;n++)
+            if(b[n].ArgumentCount==2&&b[n].Argument(0).Type==9&&b[n].Argument(1).Type==0)btlPrologue[b[n].Argument(0).RawValue]=unchecked((int)b[n].Argument(1).RawValue);
+        static bool Is(Sys4Instruction i,uint op,params (uint Type,uint Value)[] args)=>i.Opcode==op&&i.ArgumentCount==args.Length&&
+            args.Select((a,k)=>i.Argument(k).Type==a.Type&&i.Argument(k).RawValue==a.Value).All(x=>x);
+        for(var n=4;n<b.Count;n++)
+        {
+            var load=b[n];var create=b[n-4];
+            if(load.Opcode!=0x236||load.ArgumentCount!=4||load.Argument(1).Type!=0||create.Opcode!=0x1f8||create.ArgumentCount!=4||
+                !create.Arguments.All(a=>a.Type==0)||create.Argument(0).RawValue!=load.Argument(1).RawValue||create.Argument(3).RawValue!=0)continue;
+            if(!Is(b[n-3],0x61,(12,3),(3,0xF29C8),(3,0x3B2BAD))||!Is(b[n-2],0x61,(12,1),(3,0x53D10),(12,3))||b[n-1].Opcode!=0x61||b[n-1].ArgumentCount!=3||
+                b[n-1].Argument(0).Type!=12||b[n-1].Argument(0).RawValue!=0||b[n-1].Argument(1).Type!=9||b[n-1].Argument(2).Type!=12||b[n-1].Argument(2).RawValue!=1||
+                load.Argument(0).Type!=12||load.Argument(0).RawValue!=0)continue;
+            var table=b[n-1].Argument(1).RawValue;
+            if(!btlPrologue.ContainsKey(table))continue;
+            cutInSites.Add((table,unchecked((int)create.Argument(1).RawValue),unchecked((int)create.Argument(2).RawValue)));cutInCreates.Add(create);
+        }
+    }
+    private IEnumerable<Source> CutInSources(Sys4Vm vm)
+    {
+        foreach(var (table,width,height) in cutInSites)
+            for(var side=0u;side<2;side++)
+            {
+                var unit=Global(vm,0xF29C8u+side);var index=Global(vm,unchecked(0x53D10u+(uint)unit));
+                if(btlPrologue.TryGetValue(unchecked(table+(uint)index),out var resource)&&resource>0)yield return new Source(resource,width,height);
+            }
+    }
+    // The exact source the cut-in load after `create` will read: V[T + G[53D10 + G[F29C8 + G[3B2BAD]]]] with the VM's current globals.
+    public IReadOnlyList<Source> CutInSourceAt(Sys4Vm vm,Sys4Instruction create)
+    {
+        var site=cutInCreates.IndexOf(create);if(site<0)return Array.Empty<Source>();
+        var (table,width,height)=cutInSites[site];
+        var unit=Global(vm,unchecked(0xF29C8u+(uint)Global(vm,0x3B2BADu)));var index=Global(vm,unchecked(0x53D10u+(uint)unit));
+        return btlPrologue.TryGetValue(unchecked(table+(uint)index),out var resource)&&resource>0?new[]{new Source(resource,width,height)}:Array.Empty<Source>();
+    }
+    private static int Global(Sys4Vm vm,uint index)=>vm.TryGetGlobalInteger(index,out var value)?value:0;
     public IReadOnlyList<int> CurrentUnitSoundSources(Sys4Vm vm)
         =>CurrentUnitSelectors(vm).Where(familySounds.ContainsKey).Select(selector=>familySounds[selector]).Distinct().OrderBy(id=>id).ToArray();
     private static IReadOnlyList<int> CurrentUnitSelectors(Sys4Vm vm)

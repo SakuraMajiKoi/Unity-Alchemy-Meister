@@ -33,7 +33,7 @@ internal sealed class Sys4CanonicalPartyImages
         var result=new List<Candidate>{new(17479,0x827C)};var seen=new HashSet<int>{17479};
         foreach(var fact in mapFacts.Where(x=>x.Kind==Sys4CanonicalMapImages.FactKind.Portrait).OrderBy(x=>x.Resource))
         {
-            Require(fact.Resource>0&&(fact.Resource>>24)==0&&fact.Divided&&fact.Key==0,"same-profile admitted base portrait fact required");
+            Require(fact.Resource>0&&fact.Divided&&fact.Key==0,"same-profile admitted portrait fact required (base or mounted append, 668)");
             if(seen.Add(fact.Resource))result.Add(new Candidate(fact.Resource,0x88AC));
         }
         return result;
@@ -72,7 +72,7 @@ internal sealed class Sys4CanonicalPartyImages
             else if(cell>=0x2DB4E8&&cell<0x2DBCB8)site=0xE100;
             else if(cell>=0x3A10C8&&cell<0x3A14B0)site=0xEB50;
             if(site==0)continue;var id=unchecked((int)i.Argument(1).RawValue);if(id<=0)continue;
-            if((id>>24)!=0){result.AppendUnprepared.Add(id);continue;}
+            if(Sys4CanonicalScriptClosure.AppendUnmounted(id,scripts)){result.AppendUnprepared.Add(id);continue;}
             if(seen.Add(id))result.Candidates.Add(new Candidate(id,site));
         }
         return result;
@@ -99,7 +99,7 @@ internal sealed class Sys4CanonicalPartyImages
             var cell=i.Argument(0).RawValue;
             if(!((cell>=0x2B10BC&&cell<0x2B570C&&(cell-0x2B10BC)%17==3)||(cell>=0x2D3018&&cell<0x2DB4E8&&(cell-0x2D3018)%17==3)))continue;
             var id=unchecked((int)i.Argument(1).RawValue);if(id<=0)continue;
-            if((id>>24)!=0){plan.AppendUnprepared.Add(id);continue;}
+            if(Sys4CanonicalScriptClosure.AppendUnmounted(id,scripts)){plan.AppendUnprepared.Add(id);continue;}
             if(seen.Add(id))plan.Candidates.Add(new Candidate(id,0x2C14));
         }
         return plan;

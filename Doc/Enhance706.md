@@ -1,0 +1,23 @@
+# Workshop Mode Enhance interaction batch706
+
+User confirmed the705C first-entry board on2026-10-24. This removes that manual entry gate; native fidelity, hard33ms, loading2s, C3 and shipping persistence remain open. Preserve705 and earlier evidence and all dirty work.
+
+The current canonical VM and effective ENHANCE, SELGEM, SELSEWUP, AFINIT and COINIT scripts own clothing/progress, board presentation, prices, stock, options and permanent Skills. No parallel enhancement model is introduced. Source identities/numeric-only extraction and native grid/FIFO evidence from705 are reused only under their pinned identities; Darkshade Clothing analysis and OpenMaid remain investigation leads, not gameplay acceptance.
+
+The706 fixture reads canonical state and injects only in-player mouse snapshots. It follows705's verified entry and checks available clothing/character/page cycles and selection cancellation; independently computes distance prices over the authored graph; purchases reachable nodes and compares money, both authored material cells, unrelated stock, last-node marker, unlock flags and adjacent permanent Skills; toggles native options; exercises Gem selection/cancel/insertion/removal and inventory conservation. No money, inventory, flags, instruction pointer or save injection is authorized by this input-only fixture. Unreachable money/material/carryover states must stay explicitly untested until a separate bounded fixture is designed.
+
+One fresh-context explicitly requested/observed gpt-6-luna Medium child reviews option contracts only; the primary owns runtime integration, test design, execution and acceptance. No protected presentation, original game execution, global input/focus/desktop capture or background playtester. Available-state UI progression does not establish every26-clothing boundary or complete native saves. In particular, automatic return to the start on full completion remains unproven and must not be invented.
+
+Build706A preflight blocked in restricted WMI context before Unity launched; retained failure and unchanged guard.706B uses approved normal-user context, passed fresh build, and its exact binary is being tested once. All failures and complete over-target frames will be retained in the workflow/frame ledgers before publication.
+
+## Verified706C
+
+Exact706C native UI PASS:23 available base outfits/character and clothing-page cycles, clothing cancel,30 initial-outfit purchases/full39-node board,646 independently computed distance prices, exact money/two-material debits and unrelated-stock invariance,8 permanent Skills/discovery,3 option checks including first-run rejection, Gem271 cancel/insertion/removal conservation, final native marker return31.11 movie-family/resource/refusal checks and four same-binary entry/interactions/Workshop-return/Title routes PASS. Gameplay state/scripts unchanged; only missing authored80x80 purchase movie preparation corrected.
+
+Not all26 layouts fully progressed; later-run option caps, every Gem/overflow/payment rejection, native persistence/audio/pixel equivalence, hard33ms/loading2s/C3 remain open. No shipping save/load or background playtester.
+
+Assembly 03774d78e21537cdca25894d2d5fa2013e71bddac76e732e138f6d9382446678. Initial outfit101 spent90580 of96970, finished6390; start31 and all39 populated nodes unlocked. The first missing17503/MVS902.MPG gate is retained; complete authored3464 load,3440 create80x80, play/wait/release lifetime now prepare through the existing canonical movie owner only for Workshop profiles. Native completion4318/4324/4340 calls the same start initializer4FA8; live marker31 confirmed. The option dialog closes with changes retained; free off/on and run1 second-active rejection verified. Two safe completed hashes inspected once. All owned players retired, unchanged pins, familiar launcher uses exact verified initial entry with local control, no transaction automation for user. Python/CMD check-only PASS. FB-071 retains every complete >16.67ms row including failures; hard33ms and loading2s remain open.
+
+User test MUST: close the previous player and run Play Workshop Mode Development.cmd. In Enhance, purchase nodes, inspect the changing price/material requirements, toggle options, swap Gems when a socket is open, change clothing/pages, and return/re-enter. Purchases should animate and return control without freezing. The launcher starts fresh development state; shipping saves remain disabled.
+
+Next actionable step: after the combined Enhance confirmation, audit the native Save/Load entry boundaries and complete canonical persistent gameplay owners, then implement the first safe opt-in development save/load transition under Ported Game/Saves/.

@@ -28,7 +28,7 @@ internal static class NativeBgmForcedStartTests
         var emptyBackend=new Backend();var emptyFade=new Sys4NativeBgmFade(emptyBackend);emptyFade.ForcePlay(0,0);
         Check(emptyBackend.Starts==0&&emptyBackend.Stops==1&&emptyFade.DesiredTrack==0&&emptyFade.LoopMode==0,"zero without retained track stops, not fabricated playback");
         fade.Play(36,1);fade.Start(4000,1);fade.Advance(49);var startsBefore=backend.Starts;fade.Play(36,1);
-        Check(backend.Starts==startsBefore&&fade.TargetFactor==4000&&fade.Progress==50,"B7 equal nonzero track/mode reuses and preserves factors");
+        Check(backend.Starts==startsBefore&&fade.TargetFactor==4000&&fade.Progress==50,"BF/469E90 equal nonzero track/mode reuses and preserves factors");
         var headerBytes=new byte[60];System.Text.Encoding.ASCII.GetBytes("SYS4433").CopyTo(headerBytes,0);headerBytes[32]=28;var header=Sys4Header.Parse(headerBytes);
         foreach(var opcode in new uint[]{0xb7,0xb9,0xbf})
         foreach(var canonical in new[]{false,true})
@@ -43,12 +43,12 @@ internal static class NativeBgmForcedStartTests
             Check(played.StopReason==(invalid?Sys4VmStopReason.InvalidOperand:Sys4VmStopReason.Completed),"exact operand error/termination boundary");
             Check(((vm.NativeHostFlagsA5198&0x200)!=0)==(invalid&&!canonical),"canonical prior fade completes before operand error; legacy fixture retains its policy");
             Check(vm.EntryControlState.Progress==(invalid&&!canonical?0:3),"native progress precedes operand evaluation");
-            var forced=canonical&&!invalid&&opcode==0xb9;
-            Check(physical.Starts==(forced?2:1)&&vm.AudioState.BgmBackendStartCount==(forced?2:1),"only native B9 forces same-track backend start, B7/BF retain reuse");
+            var forced=canonical&&!invalid&&(opcode==0xb7||opcode==0xb9);
+            Check(physical.Starts==(forced?2:1)&&vm.AudioState.BgmBackendStartCount==(forced?2:1),"native B7/B9 force same-track backend start, BF retains reuse");
             Check(vm.AudioState.NativeBgm.TargetFactor==(forced?10000:4000)&&vm.AudioState.NativeBgm.SourceFactor==(invalid&&!canonical?10000:forced?10000:4000),"factors reflect fade completion before force/reuse/error");
             Check(vm.AudioState.NativeBgm.Progress==(invalid&&!canonical?50:100),"forced play preserves known completed fade progress");
         }
         Directory.CreateDirectory(output);
-        File.WriteAllText(Path.Combine(output,"native-bgm-forced364-tests.json"),"{\"status\":\"PASS\",\"checks\":"+checks+",\"scope\":\"Native B9 forced helper versus B7/BF reuse, progress/fade-before-operand order and explicit legacy fixture distinction. Pure fake-backend contracts only; no physical PCM/native TITLE/audio/save/production/gameplay acceptance.\"}");
+        File.WriteAllText(Path.Combine(output,"native-bgm-forced364-tests.json"),"{\"status\":\"PASS\",\"checks\":"+checks+",\"scope\":\"Native B7/B9 forced helper versus BF reuse, progress/fade-before-operand order and explicit legacy fixture distinction.724corrects historical364B7 expectation from pinned41E350/46A1F0. Pure fake-backend contracts only; no physical PCM/native TITLE/audio/save/production/gameplay acceptance.\"}");
     }
 }

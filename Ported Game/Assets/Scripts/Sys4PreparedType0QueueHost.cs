@@ -6,7 +6,7 @@ namespace Kamidori.Scripting
 {
 // Prepared type0-only physical host. No backbuffer/window/reset or live VM
 // activation. Caller supplies recovered record update/draw and captured view.
-internal sealed class Sys4PreparedType0QueueHost : ISys4NativeType0QueueHost,ISys4NativeConfiguredViewOwner,ISys4NativeRawRecordOwner
+internal sealed class Sys4PreparedType0QueueHost : ISys4NativeType0QueueHost,ISys4NativeConfiguredViewOwner,ISys4NativeRawRecordOwner,ISys4NativeType3QueueHost
 {
     private readonly Sys4PreparedTargetRaster raster;
     private readonly Sys4NativeQueueInitialization initialization;
@@ -27,6 +27,18 @@ internal sealed class Sys4PreparedType0QueueHost : ISys4NativeType0QueueHost,ISy
     public Sys4NativeRecordRegistry? NativeRecordRegistry {get;}
     public int ShaderLevelB614 {get;}
     public bool HasAlphaShaderB55C=>initialization.AlphaResource!=0;
+    public bool CanRenderType3=>ShaderLevelB614>=2&&initialization.BlurReady&&resources.ContainsKey(203)&&nativeTargets!=null;
+    internal Action<Sys4NativeQueueType3.Command,Sys4NativeQueueType3.Sample>? DiagnosticType3;
+    public void CompositeType3(Sys4NativeQueueType3.Command command,Sys4NativeQueueType3.Sample sample)
+    {
+        if(!CanRenderType3||command.Mode34!=1)throw new NotSupportedException("Prepared type3 ZoomBlur requires native shader2; SlideBlur activation remains separate.");
+        if(!nativeTargets!.TryReadCurrentPhysicalKey(command.Target10,out var destination))
+            throw new InvalidOperationException("Type3 destination lost its canonical physical epoch.");
+        var token=raster.PreparedTarget(destination);
+        raster.RequireTarget(targets[36],targetTokens[36]);raster.RequireEffect(resources[203],resourceTokens[203]);
+        raster.ZoomBlur(destination,targets[36],resources[203],(float)((double)sample.CenterX/token.Width),(float)((double)sample.CenterY/token.Height),(float)sample.Length);
+        DiagnosticType3?.Invoke(command,sample);
+    }
     private readonly int fixedViewFirst,fixedViewCount;
     public Sys4NativeConfiguredViewState? ConfiguredViewState {get;}
     public int ViewFirst428=>ConfiguredViewState?.First428??fixedViewFirst;

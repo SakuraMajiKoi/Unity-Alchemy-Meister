@@ -1431,7 +1431,7 @@ var deviationMax=new int[4];var idleLoop=true;var idleCallbacks=new List<int>();
   vm.StartRootScript(Setting(0x79,new Sys4Argument(0,0),new Sys4Argument(0,3),new Sys4Argument(0,5)),"LAYOUT_FIXTURE.BIN");Check(vm.StepFrame(1).FrameExecutedInstructionCount==1&&vm.EntryControlState.Progress==7&&first.Word(0x1c)==3&&first.Word(0x20)==5&&owner.HistoryCount==historyCount,"actual79 full VM deferred cursor dispatch");
   if(resetBlocks){
    Check(owner.BlockResetCount==9&&owner.LastBlockWordOffset==136&&vm.TextState.NativeField7207C==0&&vm.TextState.BeginBlockCount==0,"canonical native snapshots/read-skip branch; no legacy BeginBlock fallback");
-   Check(registry.Count==1&&registry.IdAt(0)==1,"zero-count glyph range erases exactly record0");
+   Check(registry.Count==2&&registry.IdAt(0)==0&&registry.IdAt(1)==1,"native counted empty glyph range preserves both unrelated records");
    for(var n=0;n<300;n++)Check(owner.LegacyBackupWord(n)==(n%3==0?uint.MaxValue:0u),"complete legacy inline descriptor backup");
    for(var id=0;id<1000;id++)for(var w=0;w<5;w++){var expected=w==0?uint.MaxValue:w==4&&id>=21&&id<=29?1u:0u;Check(sources.TryReadDescriptorBackup(id,w,out var got)&&got==expected,"all five canonical descriptor words copied without guessed metadata");}
    var rejectedReset=false;try{sources.InitializeFreshNativeDescriptors();}catch(InvalidOperationException){rejectedReset=true;}Check(rejectedReset,"reinitialization cannot overwrite reached source writes");

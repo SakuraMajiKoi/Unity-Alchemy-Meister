@@ -43,13 +43,13 @@ internal static class NativeFontPreparationTests
                     Check(glyph.CopyBitmap().AsSpan().SequenceEqual(oracle.AsSpan(at,length)),"every GDI bitmap byte including row padding matches x86");bitmapBytes+=length;at+=length;
                     Buffer.BlockCopy(oracle,at,expected,0,expected.Length);at+=expected.Length;
                     Buffer.BlockCopy(seed,0,actual,0,seed.Length);
-                    if(glyph.HasBitmap)Sys4NativeGlyphRaster.Draw(actual,64,64,bounds,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,9,48,format,glyph.Stride,glyph.Bitmap,0x2f72ca);
+                    if(glyph.HasBitmap)Sys4NativeGlyphRaster.Draw(actual,64,64,bounds,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,9,48,format,glyph.Stride,glyph.CopyBitmap(),0x2f72ca);
                     for(var p=0;p<4096;p++){pixels++;Check(actual.AsSpan(p*4,4).SequenceEqual(expected.AsSpan(p*4,4)),"complete GDI-produced/native-blended oracle pixels");}
                     if(raster!=null)
                     {
                         var token=raster.PreparedSource(1);raster.BeginSourceWrite(1,token);raster.WriteSourceRgba(1,token,0,0,64,64,seed);
                         var packet=new Sys4NativeGlyphPacket(format,glyph.Stride,glyph.Width,glyph.Height,glyph.OriginX,glyph.OriginY,9,48,bounds);
-                        if(glyph.HasBitmap)raster.DrawSourceGlyph(1,token,packet,glyph.Bitmap,0x2f72ca);raster.EndSourceWrite(1,token);raster.ReadSource(1,token,actual);
+                        if(glyph.HasBitmap)glyph.DrawToRaster939(raster,1,token,packet,0x2f72ca);raster.EndSourceWrite(1,token);raster.ReadSource(1,token,actual);
                         Check(actual.AsSpan().SequenceEqual(expected),"actual locked GPU texture receives exact GDI/native glyph bytes");
                         raster.PrepareSource(2,64,64,0,expected);raster.Clear(10);raster.Clear(11);raster.Render(10,draw);raster.Render(11,referenceDraw);
                         raster.Read(10,actual);raster.Read(11,other);Check(actual.AsSpan().SequenceEqual(other),"complete rendered frame matches separately prepared x86 oracle");rendered++;
@@ -59,7 +59,7 @@ internal static class NativeFontPreparationTests
             }
             Check(at==oracle.Length,"complete oracle consumed");
             var immutableBitmap=warm!.GetGlyph(0x30,6).CopyBitmap();if(immutableBitmap.Length!=0)immutableBitmap[0]^=255;
-            Check(!ReferenceEquals(immutableBitmap,warm.GetGlyph(0x30,6).Bitmap),"public bitmap copy cannot mutate prepared glyph");
+            Check(!ReferenceEquals(immutableBitmap,warm.GetGlyph(0x30,6).CopyBitmap()),"public bitmap copy cannot mutate prepared glyph");
             var missing=false;try{warm.GetGlyph(0x42,6);}catch(InvalidOperationException){missing=true;}Check(missing,"unprepared glyph gates without GDI fallback");
             Check(Sys4PreparedNativeFont.SelectFormat(0,1)==1&&Sys4PreparedNativeFont.SelectFormat(1,0)==5&&Sys4PreparedNativeFont.SelectFormat(-1,1)==6,"native format flags use exact equality and nonzero branches");
             var fontCalls=warm.NativeCallCount;var uploads=raster?.SourcePreparationCount??0;var tokenWarm=raster?.PreparedSource(1);
@@ -68,7 +68,7 @@ internal static class NativeFontPreparationTests
                 var g=warm.GetGlyph(0x30,6);
                 if(raster==null)return;
                 raster.BeginSourceWrite(1,tokenWarm!);raster.WriteSourceRgba(1,tokenWarm!,0,0,64,64,seed);
-                raster.DrawSourceGlyph(1,tokenWarm!,new Sys4NativeGlyphPacket(6,g.Stride,g.Width,g.Height,g.OriginX,g.OriginY,9,48,bounds),g.Bitmap,0x2f72ca);
+                g.DrawToRaster939(raster,1,tokenWarm!,new Sys4NativeGlyphPacket(6,g.Stride,g.Width,g.Height,g.OriginX,g.OriginY,9,48,bounds),0x2f72ca);
                 raster.EndSourceWrite(1,tokenWarm!);raster.Clear(10);raster.Render(10,draw);
             }
             for(var n=0;n<100;n++)Frame();var times=new double[128];var allocation=GC.GetAllocatedBytesForCurrentThread();

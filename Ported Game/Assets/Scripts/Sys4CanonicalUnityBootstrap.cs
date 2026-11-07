@@ -36,6 +36,8 @@ internal static class Sys4CanonicalUnityBootstrap
         Sys4CanonicalBootstrapClient? client=null;
         var presenter=new Sys4CanonicalUnityPresenter(Sys4CanonicalDeviceStack.Width,Sys4CanonicalDeviceStack.Height,bytes=>{
             if(client==null)throw new InvalidOperationException("Canonical publication preceded bootstrap readiness.");
+            if(client.Prepared.ReplayPlayback698?.TryCapture(bytes)==true)return;
+            if(client.Prepared.Appendix691?.TryCapture(bytes)==true)return;
             client.Prepared.Raster.Read(Sys4CanonicalDeviceStack.BackbufferKey,bytes);
         });
         hooks.BeforePresent=presenter.BeforePresent;hooks.Presented=presenter.Presented;

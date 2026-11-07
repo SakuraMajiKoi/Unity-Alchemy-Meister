@@ -1,0 +1,54 @@
+# Eushully’s Room: canonical overview, Music and Return
+
+User2026-10-23 confirms Extra Stories starts and reaches a Field Map on688C. That is user evidence beyond the first agent wait; it does not prove all stories, cancellation/endings or native save behavior. Closed-run identity is pinned in `Tools/Artifacts/Room689/user688-confirmation.json`.
+
+The requested Room goal includes **all four sections, Return and item selection inside each**. This milestone closes only an agent-verified overview/Music/Return development slice; the other three sections remain in progress. No background playtester was started.
+
+| Path | Current canonical scope | Remaining |
+|---|---|---|
+| Room overview | Native Title selection2, random mascot initialization, five authored hit regions, ordinary reaction-font/image preparation | Physical presentation/input confirmation; persistent seen/unlock ownership |
+| Music | Native compact catalog, first-row track2 request, right-cancel to Room | Physical playback/navigation confirmation, other rows/pages and full native parity |
+| Return | Native ROOM0x1A28 opcode9; established fresh canonical restart reaches local-input Title | Startup cost and native/current-data persistence equivalence |
+| Gallery | Existing legacy policy/catalog evidence only; child17716 cold-refused | Canonical pre-decode exclusion, black destinations, item geometry/navigation/cancel and retained child-frame origin |
+| Replay | Existing legacy registry/guard evidence only; child17717 cold-refused | Canonical guarded shell/item/playback/return integration |
+| Appendix | Existing background-only legacy guard evidence only; child17719 cold-refused | Canonical background/text/voice policy, opaque choices/return |
+
+## Bounded audit
+
+All six effective ROOM/CGMODE/HMODE/MMODE/HOSOKU/EUSHMES scripts match a Readable BIN copy; SourceB records hashes and numeric instructions with all string operands redacted. ROOM SHA256 is1B71A7F5F7CB03A187B89B507023DC6AAB2C4F1B62DF896A0F13967D62CFD10D; MMODE isED374F2AB541CB3D7166F1C64EB71B59CC4FAF57B69E5202A63C7C62B863B7FA. Conversion/index metadata is retained separately; no TXT scene content was opened. The Darkshade hand-written game-file/opcode leads and OpenMaid surface implementation were consulted as secondary material; no new semantics were adopted from them.
+
+TITLE’s real item2 calls ROOM17739. ROOM dispatches indices0/1/2/3 to CGMODE17716/HMODE17717/MMODE17718/HOSOKU17719, with index4 Return. Its random(4) selects authored character rows3C/3D/3E/40. The normal portrait comes from master base2B10BC, stride17, column3. Source-derived preparation covers the two Room sheets, those four portraits and MMODE’s keyed sheet at1BF8. EUSHMES reaction packets and Room help strings prepare internally through the existing font/ADV owners; no words leave the runtime.
+
+The legacy `GameSession.StartEushullyRoom` and preview renderer already contain extensive collection behavior. Their snapshots and policies do not automatically join canonical native surfaces. `CollectionShellPresentationPolicy` blacks Gallery/Replay entry layers and Gallery full display; `AppendixPresentationPolicy` permits only the verified Room background. Legacy dimensions are obtained by a VFS-backed metadata callback before preview composition; its pre-decode exclusion does not establish a canonical geometry/source-admission solution. Registered playback remains a separate guard. Reuse requires a deliberate native-owner join, not activation of legacy state or unguarded cold preparation.
+
+One explicitly selected fresh Luna/Medium agent audited these source contracts and a focused follow-up. Both resolved turn_context records confirm the model/effort. Requested/observed identities, context mode, cumulative and last input/cache counters are in `delegation-usage.json`; no savings/cost estimate is inferred. The primary rejected an incorrect initial absent-Readable claim, independently matched the sources, reviewed the guard ordering and owned all implementation/tests. The agent performed no edits, native execution or content inspection.
+
+## Missing resource-availability owner
+
+Canonical `Sys4Vm.ResourceExistsResolver` was never bound. Thus19D returned false even for present resources. The actual MMODE prefix with that missing delegate produces38 zero compact entries. Using the established legacy read-only VFS metadata predicate produces38 nonzero authored track IDs. Managed and integer-kernel initialization agree (997 kernel instructions); E/F prefix comparisons use the same exact probe binary. `music-comparison.json` distinguishes observation/reproduction from acceptance.
+
+`Sys4CanonicalResourceAvailability689` now supplies the narrow boolean callback through canonical bootstrap/session seams. It resolves entry metadata and never reads payload bytes. The private metadata VFS is captured before the playback/source guard; no entry or unguarded VFS is exposed to script/image loaders. Eight real-VFS checks prove ordinary availability, invalid/unmounted denial and unchanged registered numeric/alias refusal before inner lookup. Existing native/legacy research in EushullyRoomCollection supports this predicate; complete19D exceptional/version/typed-marker semantics remain unreviewed in the machine inventory (F/C/O). No opcode-count or native acceptance is promoted.
+
+This shared binding applies to newly built bootstrap profiles. The exact F Title and Extra Stories checks cover its immediate regression scope; broader gameplay coverage remains open. Existing launchers keep their older verified binaries.
+
+## Return and diagnostic corrections
+
+Music B/C stalled after first-row selection. C’s stage trace and D’s changed press-latch/callback observation disproved that input timing alone explained the problem: the first compact track was already zero. The independent prefix comparison isolated the missing19D owner. E then selected track2 and cancelled to Room, but its fixture wrongly treated the authored Return engine-reset stop as an error. F accepts only ROOM1A28/opcode9 at the expected Return stage and verifies the fresh Title idle after the existing restart handler. There is no branch redirect, global seed or return bypass.
+
+Every reset now creates a distinct journal filename; reopening the previous CreateNew journal would violate evidence preservation. F retains both epochs. Reset setup measured about54s and is not native performance parity. Current-data store operations remain in the existing VM owner; native/shared collection persistence across fresh sessions, save import and all-state equivalence remain open. No native save was read/applied/written.
+
+Diagnostics select via authored local rectangle tables and verify hover/latches. The fixture detaches before normal local control. Normal user profile starts at Title without tour input. Only Title captures are allowed; all F Title hashes equal the previously inspected safe688 hashb382f3e1fc0c225782042aceeb5965521f7a4ff656c56ea3d97dcb85431d8dd0, so that observation is reused without another view. No Room/collection/scenario framebuffer, text, CG or voice was exported/viewed/auditioned. Diagnostic audio remains muted. The three protected children stay cold-refused pending their canonical guards; nothing is silently unlocked or bypassed.
+
+## Verification and current check
+
+Exact CodexRoom689F build PASS 38.089s; same-binary Room/Music/Return-reset tour PASS 128.966s, ordinary local-input Title profile PASS 60.279s and Extra Stories boundary regression PASS 55.150s. Assembly SHA256 `6022eb720d676d85801dd92b1e992c032a2f57eaa402819c31a8e299e4bb4373`; executable `ed6bda55ad55566d1c4e1af4498a0907fc2a7545a77a1651d08ac01026f402d3`. All owned players retired and changedPins empty. Sources match the build intent; wrapper --check-only admission passes. Only the new Room launcher adopts F; established Workshop Mode, Map Mode and Extra Stories launchers are preserved.
+
+FB-054 retains every over16.67ms measured row from all attempts, both reset epochs and the confirmed688C user run. Exact script/offset/frame/timings are in each slow-frame report and `performance-summary.json`. All at-or-above33ms observations are registered; mixed setup/capture/active costs do not pass the hard gate. Native/performance/C3 remain OPEN. Failed D produced3,531,843 journal rows (about1.36GB) during unthrottled polling; future agent tooling must use bounded structured readiness/actions and compact evidence rather than frame-by-frame prompts, while retaining every slow-frame measurement and required deterministic evidence. No logs were deleted.
+
+Registered failure IDs: `03a6a590a8f500a9b46f96c9`, `0b2002890c37cf14027db331`, `22df6514deefc7467ca35dbf`, `3ab0d5ada899e86b5f8c4484`, `450100cbdeb005141b1f03ad`, `58777966f53f46238a57dc05`, `64a7d9f14f5d4316fc889787`, `669b39cd3bf7717f15fd7c78`, `6e4fe2f2e99e91bf1803234b`, `70fda9d618ac5d79dfb1aa28`, `8a265771edf1aeb976bc7cdd`, `9831f5393790991e4a413cba`, `ada43f8c94ff0b0fcc57910c`, `be4cbe1ed186df97cb162cea`, `e08744d14a4c225a99d74790`, `e4f9fd29bd4c2545be49370d`, `f0772024865afff4b3cf05f1`, `ffc706a506e2d238559e792e`. Full scope/diagnostic references are in `failure-snapshot.json`: namespace build failure A; Music B/C stalls; changed-latch D counterexample; E Return-reset assertion; headless logger compile and kernel-invisible prefix observer; source/log/glob lookup mistakes; performance observations. Every emitted failure block was read, prior attempts retained, and hypotheses are not converted into successful findings.
+
+Changed runtime files and before/after hashes are in `runtime-changes-vs688C.json`; source/tool snapshot in `source-snapshot.json`. New fixtures/helpers have normal Unity-generated metadata. Probe changes: Room689Audit, Room689MusicPrefix, Room689AvailabilityTests, Program. Tools: Test/Ledger/Launch-CodexRoom689 and new root command. All dirty work, original/save folders, shipping build and Claude records were preserved. Native source guards and shipping Save/Load guards remain active.
+
+User test **must**: close the old player and run `Play Eushully Room Development.cmd`. At Title choose Eushully’s Room, then Music. Check row hover/selection and playback, right-click back to Room, and use Return to reach Title. Return currently rebuilds the canonical session (about54s of setup in the agent run); allow that loading time. This check covers overview, Music and Return only. Gallery, Replay and Appendix still stop at refused children and are not part of this user check. No Room/scene screenshot, text or audio recording is requested. Shipping Save/Load remains disabled.
+
+Next actionable step: integrate Gallery’s mandatory source-exclusion/blackening policy with canonical surface loading and retained presentation ownership, then verify opaque item navigation/cancel. Replay and Appendix follow within the same Room goal; Enhance and Save/Load remain queued.

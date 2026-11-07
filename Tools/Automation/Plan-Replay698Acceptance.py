@@ -1,0 +1,13 @@
+from pathlib import Path
+import json,sys
+r=Path.cwd();a=r/'Tools/Artifacts/Room698';suffix=sys.argv[1];assert suffix in ('A','B','C','D','E','F')
+stages=[]
+for name,tag,mode,reason,reaches in [
+ ('replay-entry','Entry','replayentry','First canonical source capability plus native text/image/physical/publication guard requires actual full-owner entry/progression/return.','TITLE2→ROOM1→HMODE first thumbnail Confirm; pre-child yield, ID-only native messages, native acknowledgements to authored HMODE/Room return; no protected exports.'),
+ ('gallery','Gallery','gallerynavigation','Composed image/record/source/presentation predicates require same-binary Gallery regression.','Gallery page/category/full-entry/next and native Cancel/Room under unchanged mandatory collection quarantine.'),
+ ('music-reset','Music','music','New capability and source owner must reconstruct in reset epoch, with no state leak.','Music selection/cancel/Return9→fresh Title with all joined preparations.'),
+ ('appendix','Appendix','appendixtour','New whole-frame/record/voice predicates share Appendix owner chain.','Both opaque outcomes/repeat/top/nested Cancel and Room return with background-only origin.'),
+ ('normal-title','Title','title','User launcher must have ordinary local-input Title and no diagnostic driver.','Same new binary Title1052 and local handoff with explicit guarded playback flag.')]:
+ stages.append(dict(name=name,command=['C:/Python314/python.exe','-I','-S','-B','-X','utf8','Tools/Automation/Test-CodexReplay698.py','CodexReplay698Player'+tag+suffix,'CodexReplay698'+suffix,mode],reason=reason,reaches=reaches,timeoutSeconds=650))
+stages.append(dict(name='default-off-extra',command=['C:/Python314/python.exe','-I','-S','-B','-X','utf8','Tools/Automation/Test-CodexTitle688.py','CodexReplay698PlayerExtra'+suffix,'CodexReplay698'+suffix,'extra'],reason='Shared native text read hooks/loader changed: actual default-off profile regression required; Room-only tests cannot prove absence of filter.',reaches='Ordinary Extra Stories route to Field Mode with all Replay flags absent.',timeoutSeconds=650))
+p=a/('acceptance-plan'+suffix+'.json');assert not p.exists();p.write_text(json.dumps(dict(milestone='698',changed=['Explicit guarded first-scene source capability, default cold/logical alias refusal unchanged','Native presentation-only ID text substitution before string lookup','Bounded-header black image variants and whole-frame/physical guard','Input-only first-entry/natural progression/return fixture','D: canonical native0x21 mode0 reveal from pinned handler/setup/pump exports and original PE byte verification; context progress5 is distinct'],stopOnFailure=True,stages=stages),indent=2),encoding='utf-8')

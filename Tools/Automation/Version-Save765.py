@@ -1,0 +1,13 @@
+"""Retain the newly established global error-owner dependency without closing others."""
+from pathlib import Path
+import json
+ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'Tools/Artifacts/Save765';p=ROOT/'Doc/SaveLoadChecklist.json';d=json.loads(p.read_text());old=json.loads((OUT/'before-SaveLoadChecklist.json').read_text());assert d==old and d['document_version']==76
+review=json.loads((OUT/'native-review-AB.json').read_text());assert review['newRequirement']['id']=='R14'
+d.update(document_version=77,session='20261027-765')
+for r in d['requirements']:
+    if r['id'] in ('R13','X04','X10','R02','R04','R08','U01','U03','U04','U06'):
+        r['stages']['component']+=';765A/B8exports2298instructions/40safetychecks/8ownedprocessesretired;fullacceptedentry/interioradmission,reused102instructionpatchsource;240patch/128error-logsyntheticchecks. Global5C7BC0reporterpointerfrombase4034C0exposesNEW R14;constructors/vtabletargets/uploadcallinventory pinned,notcompleteeffects/nativeAPI/clock/runtimeclosure.'
+        if 'Doc/NativeLoadReceivers765.md' not in r['evidence']:r['evidence'].append('Doc/NativeLoadReceivers765.md')
+d['requirements'].append(dict(id='R14',group='runtime ownership',state='unfinished',requirement='Establish process-global error reporter5C7BC0 initialization,callback410/flag420/file-handle+4 ownership,consumers and retirement;bound error-path writes/notifications and private-candidate failure isolation. Do not infer default/no-op/noreturn behavior or a persisted gameplay owner.',target_level='component',stages=dict(implementation='Not integrated as a verified canonical error-owner/failure-isolation contract.',component='7654034C0object+4pointer and4034E0/476650/431C00chain pinned;128syntheticlogreceiverchecks. Globalreporterinitialization/callback/handle/consumer/retirement effects remain unverified.',integration='Not verified for original-save reconstruction/adoption.',gameplay='Not accepted.'),evidence=['Doc/NativeLoadReceivers765.md'],introduced_session='20261027-765',revealed_by=['R04','X10','R13','U03','U04'],blocking_dependencies=[]))
+d['session_status']='Newuser-restoredgoalACTIVE;765batchedresource/error/nativeeffectaudit inprogress.126known/39scopedDONE/87outstanding/15blocked;86start+1newR14-0closed=87. Freshgoal starts86;historicalaggregate83+W10+R12+L07+R13+R14-M07=87. Fullrestorationgraph/investigationsnotcomplete;do notstopforroutinecheckpoint. Runtime764A/user709Cunchanged;allnative/runtime/B7/AE/outcome/adoption/write/gameplay/2s/33msgates retained.'
+p.write_text(json.dumps(d,indent=2)+'\n',encoding='utf-8');print('Prepared77:126known/39scopedDONE/87outstanding;NEW R14,all125oldrequirementsretained;goalactive.')

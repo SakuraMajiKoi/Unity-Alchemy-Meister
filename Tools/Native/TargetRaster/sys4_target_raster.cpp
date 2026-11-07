@@ -57,6 +57,11 @@ struct Context {
  HMODULE effectRuntime=nullptr;
  std::map<std::uint64_t,std::unique_ptr<Effect>> effects;
  Com<IDirect3DStateBlock9> spriteState;
+ // 669T: deferred sprite state restore. Consecutive sprite packets to the same destination keep the captured pre-sprite state block pending
+ // instead of Apply+Capture per packet; every sprite packet still sets its full fixed state, and every other entry restores first
+ // (managed Native getter -> sys4_target_sprite_restore), so each draw and each non-sprite call sees the same device state as before.
+ bool spritePending=false;std::uint64_t spriteDestination=0;
+ LARGE_INTEGER readGpu{},readCopy{}; // 669T diagnostic: last sys4_target_read GetRenderTargetData / lock+convert+unlock QPC ticks
  std::array<WORD,4096*6> spriteIndices{};
  ~Context(){effects.clear();targets.clear();sources.clear();if(nativeDepth.p){nativeDepth.p->Release();nativeDepth.p=nullptr;}if(device.p){device.p->Release();device.p=nullptr;}if(effectRuntime)FreeLibrary(effectRuntime);if(window)DestroyWindow(window);}
  void select(Target& target){
@@ -135,7 +140,7 @@ void initialize(Context& context,const NativeParameters* native=nullptr,int requ
 }
 #define API extern "C" __declspec(dllexport)
 API int sys4_target_raster_abi(){return 2;}
-API int sys4_target_sprite_vertices_abi(){return 1;}
+API int sys4_target_sprite_vertices_abi(){return 2;}
 API int sys4_target_source_write_abi(){return 1;}
 API int sys4_target_source_zero_rows_abi(){return 1;}
 API int sys4_target_source_copy_abi(){return 1;}
@@ -186,6 +191,13 @@ API HRESULT sys4_target_adapter_display(Context* context,UINT* width,UINT* heigh
 API HRESULT sys4_target_create_native(const NativeParameters* parameters,int device,int vertex,Context** output){if(!output||!parameters)return E_POINTER;*output=nullptr;if(device<0||device>2||vertex<0||vertex>3)return E_INVALIDARG;return guarded([&](){auto context=std::make_unique<Context>();initialize(*context,parameters,device,vertex);*output=context.release();});}
 API HRESULT sys4_target_native_parameters(Context* context,NativeParameters* output){if(!context||!output)return E_POINTER;return guarded([&](){Com<IDirect3DSwapChain9> chain;check(context->device.p->GetSwapChain(0,chain.put()));D3DPRESENT_PARAMETERS p{};check(chain.p->GetPresentParameters(&p));*output={p.BackBufferWidth,p.BackBufferHeight,static_cast<UINT>(p.BackBufferFormat),p.BackBufferCount,static_cast<UINT>(p.MultiSampleType),p.MultiSampleQuality,static_cast<UINT>(p.SwapEffect),static_cast<UINT>(p.Windowed),static_cast<UINT>(p.EnableAutoDepthStencil),static_cast<UINT>(p.AutoDepthStencilFormat),p.Flags,p.FullScreen_RefreshRateInHz,p.PresentationInterval};});}
 API void sys4_target_destroy(Context* context){delete context;}
+API HRESULT sys4_target_sprite_restore(Context* c){
+ if(!c)return E_POINTER;
+ return guarded([&](){if(c->spritePending){c->spritePending=false;check(c->spriteState.p->Apply());}});
+}
+API HRESULT sys4_target_read_timing(Context* c,long long* gpu,long long* copy){
+ if(!c||!gpu||!copy)return E_POINTER;*gpu=c->readGpu.QuadPart;*copy=c->readCopy.QuadPart;return S_OK;
+}
 // Optional prepared Fade host. Installed D3DX24 interface slots follow reviewed
 // method contracts; never original embedded compiler/vtable equivalence.
 HRESULT prepareEffect(Context* c,std::uint64_t key,const void* bytes,int length,bool auxiliary){
@@ -641,13 +653,15 @@ API HRESULT sys4_target_draw_target(Context* c,std::uint64_t destination,std::ui
 API HRESULT sys4_target_read(Context* c,std::uint64_t key,std::uint8_t* rgba,int length){
  if(!c||!rgba)return E_INVALIDARG;
  return guarded([&](){auto& target=c->target(key);if(std::uint64_t(target.width)*target.height*4!=length)throw Failure{E_INVALIDARG};
-  check(c->device.p->GetRenderTargetData(target.surface.p,target.readback.p));D3DLOCKED_RECT locked{};
+  LARGE_INTEGER t0,t1,t2;QueryPerformanceCounter(&t0);
+  check(c->device.p->GetRenderTargetData(target.surface.p,target.readback.p));D3DLOCKED_RECT locked{};QueryPerformanceCounter(&t1);
   check(target.readback.p->LockRect(&locked,nullptr,D3DLOCK_READONLY));
   for(UINT y=0;y<target.height;y++)for(UINT x=0;x<target.width;x++){
    const auto value=reinterpret_cast<DWORD*>(static_cast<std::uint8_t*>(locked.pBits)+y*locked.Pitch)[x];auto* p=rgba+(std::uint64_t(y)*target.width+x)*4;
    p[0]=value>>16;p[1]=value>>8;p[2]=value;p[3]=target.format==D3DFMT_X8R8G8B8?255:value>>24;
   }
   check(target.readback.p->UnlockRect());
+  QueryPerformanceCounter(&t2);c->readGpu.QuadPart=t1.QuadPart-t0.QuadPart;c->readCopy.QuadPart=t2.QuadPart-t1.QuadPart;
  });
 }
 
@@ -679,8 +693,12 @@ API HRESULT sys4_target_draw_sprite_vertices(Context* c,std::uint64_t destinatio
   for(int q=0;q<quadCount*4;q++)for(float value:{vertices[q].x,vertices[q].y,vertices[q].z,vertices[q].u,vertices[q].v})if(!std::isfinite(value))throw Failure{E_INVALIDARG};
   for(unsigned n=0;n<16;n++)if(!std::isfinite(projection[n]))throw Failure{E_INVALIDARG};
   auto& target=c->target(destination);if(!quadCount)return;
-  c->select(target);check(c->spriteState.p->Capture());HRESULT beginResult=S_OK;
-  if(!c->scene.begin([&](){beginResult=c->device.p->BeginScene();return beginResult;}))throw Failure{beginResult};
+  if(!(c->spritePending&&c->spriteDestination==destination)){
+   if(c->spritePending){c->spritePending=false;check(c->spriteState.p->Apply());}
+   c->select(target);check(c->spriteState.p->Capture());
+  }
+  c->spritePending=true;c->spriteDestination=destination;HRESULT beginResult=S_OK;
+  if(!c->scene.begin([&](){beginResult=c->device.p->BeginScene();return beginResult;})){c->spritePending=false;c->spriteState.p->Apply();throw Failure{beginResult};}
   HRESULT workResult=S_OK;
   try{
    D3DMATRIX identity{};identity._11=identity._22=identity._33=identity._44=1;
@@ -699,6 +717,7 @@ API HRESULT sys4_target_draw_sprite_vertices(Context* c,std::uint64_t destinatio
    for(int first=0;first<quadCount;){const auto count=std::min(4096,quadCount-first);
     check(c->device.p->DrawIndexedPrimitiveUP(D3DPT_TRIANGLELIST,0,count*4,count*2,c->spriteIndices.data(),D3DFMT_INDEX16,vertices+first*4,sizeof(SpriteVertex)));first+=count;}
   }catch(Failure error){workResult=error.result;}
-  const auto restore=c->spriteState.p->Apply();c->scene.end([&](){return c->device.p->EndScene();});check(workResult);check(restore);
+  HRESULT restore=S_OK;if(FAILED(workResult)){c->spritePending=false;restore=c->spriteState.p->Apply();}
+  c->scene.end([&](){return c->device.p->EndScene();});check(workResult);check(restore);
  });
 }

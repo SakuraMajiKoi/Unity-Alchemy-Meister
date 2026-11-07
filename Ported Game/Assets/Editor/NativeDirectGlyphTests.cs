@@ -22,9 +22,9 @@ internal static class NativeDirectGlyphTests
             for(var b=0;b<80;b++)Check(warm.ReadByte(b)==oracle[at+b],"selected raw and current31424 byte case"+n);
             at+=80;var metrics=warm.Glyph.CopyMetrics();for(var b=0;b<20;b++)Check(metrics[b]==oracle[at++],"native GGO metric byte");
             Check((warm.Calibrated?1:0)==BitConverter.ToInt32(oracle,at),"51B70 ownership branch");at+=4;var length=BitConverter.ToInt32(oracle,at);at+=4;
-            Check(warm.Glyph.Bitmap.Length==length,"exact native bitmap length");
-            for(var b=0;b<length;b++)Check(warm.Glyph.Bitmap[b]==oracle[at++],"exact native glyph bitmap");
-            for(var b=0;b<length;b++)Check(warm.Glyph.ArithmeticShiftBitmap[b]==oracle[at++],"exact signed-SAR repeated bitmap");
+            Check(warm.Glyph.BitmapLength939==length,"exact native bitmap length");
+            for(var b=0;b<length;b++)Check(warm.Glyph.ReadBitmapByte939(b)==oracle[at++],"exact native glyph bitmap");
+            for(var b=0;b<length;b++)Check(warm.Glyph.ReadBitmapByte939(b,true)==oracle[at++],"exact signed-SAR repeated bitmap");
             Check(warm.Calibrated==(I(84)==0&&I(64)!=0&&I(88)<256),"only enabled ASCII nonzero aspect calibrates");
             if(!warm.Calibrated)for(var b=0;b<60;b++)Check(warm.ReadByte(b)==p[b],"unadjusted primary for fullwidth/mode0/disabled calibration");
             if(warm.Calibrated)calibrated++;modes[I(64)]++;formats[I(92)==1?0:I(92)==5?1:2]++;
@@ -34,7 +34,7 @@ internal static class NativeDirectGlyphTests
             Check(warm.ReadByte(28)==selectedFirst&&warm.ReadByte(60)==referenceFirst,"copied records detached");
         }
         Check(at==oracle.Length&&calibrated>0&&calibrated<128&&Array.IndexOf(modes,0)<0&&Array.IndexOf(formats,0)<0,"all owned bytes/aspect/format branches covered");
-        int Read(){var sum=0;for(var b=0;b<80;b++)sum+=warm.ReadByte(b);for(var b=0;b<warm.Glyph.Bitmap.Length;b++)sum+=warm.Glyph.Bitmap[b]+warm.Glyph.ArithmeticShiftBitmap[b];return unchecked(sum+warm.Glyph.AdvanceX);}
+        int Read(){var sum=0;for(var b=0;b<80;b++)sum+=warm.ReadByte(b);for(var b=0;b<warm.Glyph.BitmapLength939;b++)sum+=warm.Glyph.ReadBitmapByte939(b)+warm.Glyph.ReadBitmapByte939(b,true);return unchecked(sum+warm.Glyph.AdvanceX);}
         var expected=Read();for(var n=0;n<100;n++)Read();var times=new double[128];var allocation=GC.GetAllocatedBytesForCurrentThread();
         for(var n=0;n<128;n++){var begin=Stopwatch.GetTimestamp();if(Read()!=expected)throw new InvalidOperationException("Direct glyph packet changed.");times[n]=(Stopwatch.GetTimestamp()-begin)*1000.0/Stopwatch.Frequency;}
         allocation=GC.GetAllocatedBytesForCurrentThread()-allocation;Array.Sort(times);Check(allocation==0&&times[121]<=16.67,"zero allocation/active GDI warm packet reads");

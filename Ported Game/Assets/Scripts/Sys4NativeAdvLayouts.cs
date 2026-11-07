@@ -6,7 +6,7 @@ namespace Kamidori.Scripting
 //464960/464830 layout construction;58C10/44EE10 startup;453CD0 and44F650.
 //Numeric layout/history plus bounded pristine native reset ownership.
 //Glyph/history records are produced by Sys4NativeAdvText; read-text queue and non-D3D/error policies remain open.
-internal sealed class Sys4NativeAdvLayouts
+internal sealed partial class Sys4NativeAdvLayouts
 {
     internal sealed class Layout
     {
@@ -96,6 +96,15 @@ internal sealed class Sys4NativeAdvLayouts
     //Text+4CC (VM+14E04): 1 after native layout reinitialization (458E6D); 0x80 (41CE30) writes it.
     internal int CurrentSlot {get;set;}=1;
     internal int HistoryCount=>history.Count;
+    internal int NativeHistoryClearCount811{get;private set;}
+    internal void ClearEmptyTextHistory811()
+    {
+        //455130 emptyD24 branch: resize D24/D34 to0, retaining capacities.
+        //454D50(0)/453890(0) do not reset cursor/group/layout/glyph fields.
+        //Nonempty D24 calls453240/4532D0; that cleanup remains unadmitted.
+        if(!freshBlockOwnership||textHistory.Count!=0)throw new NotSupportedException("Native history clear requires the proved empty-text branch.");
+        history.Clear();NativeHistoryClearCount811++;
+    }
     private int historyCursor,historySelection;
     private bool cursorKnown;
     private bool freshBlockOwnership;
@@ -107,7 +116,7 @@ internal sealed class Sys4NativeAdvLayouts
     //restarts it (44C8F0) and 00411A40 @00412237 polls 44C950 on the recorded clock.
     internal Sys4NativeDeadlineTimer WaitIndicatorTimer {get;}=new Sys4NativeDeadlineTimer();
     internal int WaitIndicatorPeriod=>WaitIndicatorTimer.Duration;
-    internal Sys4NativeReadTextDb ReadText {get;}=new Sys4NativeReadTextDb(); //VM+49F24 (46F690).
+    internal Sys4NativeReadTextDb ReadText {get;} //Same VM+49F24 owner, independent of layouts.
     private int? waitIndicatorFollowLastGlyph;
     internal int WaitIndicatorFollowLastGlyph=>waitIndicatorFollowLastGlyph??throw new NotSupportedException("Native wait-indicator anchoring has no reached write");
     internal void SetWaitIndicatorFollowLastGlyph(int value)=>waitIndicatorFollowLastGlyph=value; //41D5F0 engine14EA8, no boolean coercion.
@@ -140,7 +149,7 @@ internal sealed class Sys4NativeAdvLayouts
             try{if(!Sources.ZeroTextureRowsForCommand(slot+20,checked((int)layout.Word(0x80))))throw new NotSupportedException("Native ADV locked clear owner absent");}
             finally{if(!Sources.EndTextureWriteForCommand(slot+20))throw new InvalidOperationException("Native ADV clear failed to release texture lock");}
         }
-        records.EraseRangeForCommand(unchecked((int)layout.Word(0x68)),unchecked((int)layout.Word(0x6c)));
+        records.EraseRangeForOwner(unchecked((int)layout.Word(0x68)),unchecked((int)layout.Word(0x6c)));
         if((historyFlags5939C&0x80000000u)==0){history.Add((slot,textHistory.Count));groupStart[slot]=true;historyCursor=historySelection=history.Count-1;cursorKnown=true;}
         layout.ResetEmptyGlyphState(); //4544E0 runs after clear/erase/history.
         LastBlockWordOffset=unchecked((int)wordOffset);
@@ -148,9 +157,10 @@ internal sealed class Sys4NativeAdvLayouts
         //The caller drains the read-text queue (46FB90) after the 5800C write.
         BlockResetCount++;
     }
-    internal Sys4NativeAdvLayouts(Sys4NativeSurfaceGeometryRegistry sources,int drawMode,float factorX,float factorY)
+    internal Sys4NativeAdvLayouts(Sys4NativeSurfaceGeometryRegistry sources,int drawMode,float factorX,float factorY,Sys4NativeReadTextDb readText)
     {
         Sources=sources??throw new ArgumentNullException(nameof(sources));
+        ReadText=readText??throw new ArgumentNullException(nameof(readText));
         if(!sources.SourceSetupAllowed||drawMode!=1||factorX!=1f||factorY!=1f)
             throw new NotSupportedException("Native ADV startup currently requires captured D3D draw-mode1 and unit physical scale");
         for(var n=0;n<layouts.Length;n++)layouts[n]=new Layout();
@@ -182,6 +192,8 @@ internal sealed class Sys4NativeAdvLayouts
     }
     internal void SetDeferredCursor(int slot,int x,int y)
     {var layout=Require(slot);layout.Set(0x1c,x);layout.Set(0x20,y);} //44F650 only these two words.
+    internal void SetCurrentPen(int slot,int x,int y)
+    {var layout=Require(slot);if(layout.GlyphCount==0)throw new NotSupportedException("Native452700 requires reached glyph pen");var pen=layout.Glyph(layout.GlyphCount-1);pen[1]=x;pen[2]=y;}
     internal void SetPosition(int slot,int x,int y)
     {var layout=Require(slot);layout.Set(0xc,x);layout.Set(0x10,y);} //44F6B0 (0x198): window origin words only.
     internal void SetOverflowBounds(int slot,int right,int bottom)
@@ -200,8 +212,9 @@ public sealed partial class Sys4Vm
     {_nativeInputCallbacks!.DisposeContext(slot);nativeContextBlockWord5800C[slot]=-1;}
     internal void AttachNativeAdvLayouts(Sys4NativeAdvLayouts owner)
     {
-        if(nativeAdvLayouts!=null||owner==null||!OwnsNativeSourceTable(owner.Sources))
+        if(nativeAdvLayouts!=null||owner==null||!OwnsNativeSourceTable(owner.Sources)||!ReferenceEquals(owner.ReadText,NativeReadText764))
             throw new InvalidOperationException("Native ADV requires one same-VM canonical source owner");
+        if(nativeSaveCandidateIncomplete712&&NativeInterfaceModeWriteCount>0)owner.CurrentSlot=nativeInterfaceModeDetached;
         nativeAdvLayouts=owner;
     }
     private bool TryNativeAdvLayout(Sys4Instruction instruction,out string? error)
@@ -220,15 +233,14 @@ public sealed partial class Sys4Vm
         if(instruction.ArgumentCount!=1){error="Native ADV reset operand count differs";return false;}
         //No native timing/read-state inference from legacy BeginBlock snapshots.
         //Host callbacks (57FA0 retained/37 sentinel paths) keep their own owner.
-        if(!nativeAdvLayouts!.FreshBlockOwnership||TextState.ReadTextSkipEnabled||NativeHostCallbackActive||
+        if(!nativeAdvLayouts!.FreshBlockOwnership||TextState.ReadTextSkipEnabled&&!_activeScriptId.HasValue||NativeHostCallbackActive||
             _nativeInputCallbacks==null||_nativeInputShadowInvalid||(uint)_nativeInputSlot>=Sys4NativeInputCallbacks.ContextCount)return false;
         EntryControlState.SetProgress(3);var slot=Read(instruction.Argument(0),out error);if(error!=null)return false;
         nativeAdvLayouts.ResetPristineBlock(slot,instruction.WordOffset,TbState,_nativeRangeRenderPass!.NativeRecordRegistry!);
         //41C620:(57FB8-57FB4)>>2 of the active record;57FB8 addresses the opcode word.
         nativeContextBlockWord5800C[_nativeInputSlot]=unchecked((int)instruction.WordOffset);
         nativeAdvLayouts.ReadText.Drain(); //41C620 @0041C6B4 46FB90.
-        //41C620 disabled-message:ReadTextSkip branch only writes7207C when set.
-        if(TextState.NativeField7207C!=0)TextState.SetNativeField7207C(0);
+        RefreshNativeReadTextSkip(_activeScript!); //41C620 after queue drain and context block publication.
         return true;
     }
     private bool TryNativeAdvHistoryFlag(Sys4Instruction instruction,out string? error)

@@ -19,6 +19,7 @@ internal sealed class Sys4CanonicalAdvText
     internal sealed class BankFact { internal uint Bank, End; internal int Literal, NonLiteral, Refused; internal SortedSet<string> Strings = new(StringComparer.Ordinal); }
     internal sealed class ScenarioLoad
     {
+        internal Sys4CanonicalReplayPlayback698? ReplayOrigin702;
         internal int Id; internal string Name = ""; internal readonly List<int> Added = new(); internal int BoundaryNode; internal int[] TextNodes = Array.Empty<int>();
         internal int DirectAssignments, DirectNonLiteral; internal int[] DirectAdded = Array.Empty<int>(); internal int Shows, Refused, Ruby, RubyRefused, Packets, Reused; internal long Pixels;
         internal readonly List<BankFact> Banks = new(); internal readonly SortedDictionary<string, int> Reasons = new(); internal int[] PictureSites = Array.Empty<int>();
@@ -29,6 +30,7 @@ internal sealed class Sys4CanonicalAdvText
         // to later session/bootstrap callbacks. None is an outer VM/frame time.
         internal double AdmissionMilliseconds,ClosureMilliseconds,FontNodeMilliseconds,TextMilliseconds,DirectMilliseconds,ImageMilliseconds,BeforeCallbackMilliseconds,PreloadMilliseconds,MusicMilliseconds;
         internal int CallTableQueries,LiteralWriteScriptsIndexed;internal long LiteralWriteInstructionsIndexed,LiteralWritesIndexed;
+        internal readonly SortedSet<int> DeferredProtectedDependencies=new();
     }
 
     internal Sys4NativeAdvText Text { get; private set; } = null!;
@@ -45,6 +47,7 @@ internal sealed class Sys4CanonicalAdvText
     private Sys4PreparedCachedImageLoader? loader; private Func<int, bool, Sys4NativeImageRgba>? prepareImage; private SortedSet<uint> directGlobals = null!; private List<uint[]> directBanks = null!;
     private Func<IReadOnlyCollection<string>, int[]>? prepareDirectStrings; private Action? beforeScenarioLoad; private Action<ScenarioLoad>? scenarioLoaded;
     private Sys4CanonicalScriptIdentityCatalog? scriptIdentities;
+    private Func<int,bool>? deferRegisteredDependency;
     // 664 extension state: the Party text plan and the prepared CHECKCONFIG ellipses, replayed for appended font nodes.
     private Sys4CanonicalPartyText.Plan? partyPlan; private readonly List<Sys4PreparedNativeTextEllipse> ellipses = new();
     internal int ExtensionCount { get; private set; }
@@ -57,15 +60,22 @@ internal sealed class Sys4CanonicalAdvText
     internal static Sys4CanonicalAdvText Prepare(Sys4Vm vm, Sys4NativeAdvLayouts layouts, Sys4PreparedNativeSurfaceWriter writer, Sys4PreparedNativeFontSession session,
         Sys4NativeRecordRegistry registry, byte[] settings, IReadOnlyVfs vfs, Sys4Script gsmes, IReadOnlyList<int> sizedNodes, Dictionary<int, Sys4ResolvedScript> closure, SortedSet<int> unparsable,
         Sys4PreparedCachedImageLoader? loader, Func<int, bool, Sys4NativeImageRgba>? prepareImage, SortedSet<uint> directGlobals, List<uint[]> directBanks,
-        Func<IReadOnlyCollection<string>, int[]>? prepareDirectStrings, IReadOnlyList<Sys4PreparedNativeDirectText> ellipseProfiles, Action? beforeScenarioLoad, Action<ScenarioLoad>? scenarioLoaded,Sys4CanonicalScriptIdentityCatalog? scriptIdentities=null,Sys4CanonicalPartyText.Plan? partyText=null)
+        Func<IReadOnlyCollection<string>, int[]>? prepareDirectStrings, IReadOnlyList<Sys4PreparedNativeDirectText> ellipseProfiles, Action? beforeScenarioLoad, Action<ScenarioLoad>? scenarioLoaded,Sys4CanonicalScriptIdentityCatalog? scriptIdentities=null,Sys4CanonicalPartyText.Plan? partyText=null,Func<int,bool>? deferRegisteredDependency=null,Sys4NativeMessageConfig.Snapshot819? messageConfig819=null,Func<string,Sys4Script>? readSupport821=null,bool opaqueRestoreStory908=false)
     {
         var r = new Sys4CanonicalAdvText
         {
             vm = vm, vfs = vfs, closure = closure, unparsable = unparsable, session = session, scenarioNodes = sizedNodes.ToArray(), loader = loader, prepareImage = prepareImage,
-            directGlobals = directGlobals, directBanks = directBanks, prepareDirectStrings = prepareDirectStrings, beforeScenarioLoad = beforeScenarioLoad, scenarioLoaded = scenarioLoaded,scriptIdentities=scriptIdentities
+            directGlobals = directGlobals, directBanks = directBanks, prepareDirectStrings = prepareDirectStrings, beforeScenarioLoad = beforeScenarioLoad, scenarioLoaded = scenarioLoaded,scriptIdentities=scriptIdentities,deferRegisteredDependency=deferRegisteredDependency
         };
-        var advText = r.Text = new Sys4NativeAdvText(vm, layouts, writer, session, registry, Sys4NativeMessageConfig.ResolveFirstRun(settings), new Sys4NativeWindowGeometry(1, 0, 0, 0, 1, 1), 1);
+        var advText = r.Text = new Sys4NativeAdvText(vm, layouts, writer, session, registry, messageConfig819?.Create819()??Sys4NativeMessageConfig.ResolveFirstRun(settings), new Sys4NativeWindowGeometry(1, 0, 0, 0, 1, 1), 1);
         vm.AttachNativeAdvText(advText); // same D3D device word as the transition host
+        Sys4Script ReadSupport(string name)=>readSupport821!=null?readSupport821(name):Sys4ScriptParser.Parse(vfs.ReadAllBytes(name));
+        Sys4Script ReadNumeric(int id)=>readSupport821!=null?readSupport821(((IReadOnlyVfsResourceCatalog)vfs).GetNumericLogicalId(id)):Sys4ScriptParser.Parse(vfs.ResolveNumeric(id).ReadAllBytes());
+        bool Literal908(Sys4Script source,uint word,bool scenario,out string? text)
+        {
+            if(opaqueRestoreStory908&&scenario){text=Sys4Vm.ReplayOpaqueText698;return true;}
+            return source.TryGetDataString(word,out text);
+        }
         foreach (var show in gsmes.Instructions.Where(i => i.Opcode == 0x6e && i.ArgumentCount == 2 && i.Argument(1).Type == 2))
         {
             if (!gsmes.TryGetDataString(show.Argument(1).RawValue, out var literal)) continue;
@@ -73,28 +83,41 @@ internal sealed class Sys4CanonicalAdvText
         }
         // SC0000 (reached via SYSTEM4 call-script global4F6) 0x6E literals: same cold per-node packet preparation; DBCS/control text stays recorded and fail-closed at draw time.
         {
-            var watch = System.Diagnostics.Stopwatch.StartNew(); var sc = Sys4ScriptParser.Parse(vfs.ResolveNumeric(Sys4CanonicalColdResources.Sc0000Resource).ReadAllBytes());
+            var watch = System.Diagnostics.Stopwatch.StartNew(); var sc = ReadNumeric(Sys4CanonicalColdResources.Sc0000Resource);
             foreach (var show in sc.Instructions.Where(i => i.Opcode == 0x6e && i.ArgumentCount == 2 && i.Argument(1).Type == 2))
             {
-                if (!sc.TryGetDataString(show.Argument(1).RawValue, out var literal)) continue; r.Sc0000Shows++;
+                if (!Literal908(sc,show.Argument(1).RawValue,true,out var literal)) continue; r.Sc0000Shows++;
                 foreach (var node in sizedNodes) { try { advText.PrepareText(node, literal); } catch (NotSupportedException e) { r.Sc0000Refused++; r.Sc0000Reasons[e.Message] = r.Sc0000Reasons.GetValueOrDefault(e.Message) + 1; } }
             }
             // 0x196 (0041D3C0) base literal packets as 0x6E; readings measured on font448 (GetTextExtentPoint32A, secondary LOGFONT50C).
             foreach (var ruby in sc.Instructions.Where(i => i.Opcode == 0x196 && i.ArgumentCount == 3 && i.Argument(1).Type == 2 && i.Argument(2).Type == 2))
             {
-                if (!sc.TryGetDataString(ruby.Argument(1).RawValue, out var rubyBase) || !sc.TryGetDataString(ruby.Argument(2).RawValue, out var rubyReading)) continue; r.Sc0000Ruby++;
+                if (!Literal908(sc,ruby.Argument(1).RawValue,true,out var rubyBase) || !Literal908(sc,ruby.Argument(2).RawValue,true,out var rubyReading)) continue; r.Sc0000Ruby++;
                 foreach (var node in sizedNodes) { try { advText.PrepareText(node, rubyBase); } catch (NotSupportedException e) { r.Sc0000RubyRefused++; r.Sc0000RubyReasons["base:" + e.Message] = r.Sc0000RubyReasons.GetValueOrDefault("base:" + e.Message) + 1; } }
                 try { advText.PrepareRuby(rubyReading); } catch (NotSupportedException e) { r.Sc0000RubyRefused++; r.Sc0000RubyReasons["reading:" + e.Message] = r.Sc0000RubyReasons.GetValueOrDefault("reading:" + e.Message) + 1; }
             }
             r.Sc0000Packets = advText.PreparedPacketCount; r.Sc0000RubyExtents = advText.PreparedRubyExtents; r.Sc0000Milliseconds = watch.Elapsed.TotalMilliseconds;
         }
-        if (partyText != null) { r.partyPlan = partyText; r.PreparePartyText(partyText, sizedNodes); }
+        if (partyText != null)
+        {
+            r.partyPlan = partyText; r.PreparePartyText(partyText, sizedNodes);
+            //History replays previously admitted messages at HISTORY's own font.
+            //Prepare common UI literals there too; never prepare at active draw.
+            var replay=r.HistoryReplayNodes().Except(sizedNodes).ToArray();
+            if(replay.Length!=0)foreach(var source in new[]{gsmes,ReadNumeric(Sys4CanonicalColdResources.Sc0000Resource)})
+                foreach(var show in source.Instructions.Where(i=>i.Opcode==0x6E&&i.ArgumentCount==2&&i.Argument(1).Type==2))
+                    if(Literal908(source,show.Argument(1).RawValue,!ReferenceEquals(source,gsmes),out var literal))foreach(var n in replay)
+                    {try{advText.PrepareText(n,literal);}catch(NotSupportedException e){r.PartyRefused++;var key="history:"+e.Message;r.PartyReasons[key]=r.PartyReasons.GetValueOrDefault(key)+1;}}
+        }
         // Scenario-load boundary: the scheduled scenario must be a literal SCINIT event-table entry (0x1372DD..0x3D4180).
-        var scinit = Sys4ScriptParser.Parse(vfs.ReadAllBytes("SCINIT.BIN"));
-        r.eventScenarios = scinit.Instructions.Where(i => i.Opcode == 0x55 && i.ArgumentCount == 2 && i.Argument(0).Type == 3 && i.Argument(0).RawValue >= 0x1372DD && i.Argument(0).RawValue < 0x3D4180 && i.Argument(1).Type == 0)
+        // 668: each mounted append's $n$SCINIT (an INIT2 0x143 autorun child) writes the same event-table range with namespaced scenario IDs.
+        var scinits = new List<Sys4Script> { ReadSupport("SCINIT.BIN") };
+        foreach (var ns in (vfs as IReadOnlyVfsAppendMounts)?.MountedAppendNamespaces ?? Array.Empty<int>())
+            if (vfs.TryResolve("$" + ns + "$SCINIT.BIN", out var appendScinit)) scinits.Add(readSupport821!=null?readSupport821(appendScinit.LogicalId):Sys4ScriptParser.Parse(appendScinit.ReadAllBytes()));
+        r.eventScenarios = scinits.SelectMany(x => x.Instructions).Where(i => i.Opcode == 0x55 && i.ArgumentCount == 2 && i.Argument(0).Type == 3 && i.Argument(0).RawValue >= 0x1372DD && i.Argument(0).RawValue < 0x3D4180 && i.Argument(1).Type == 0)
             .Select(i => unchecked((int)i.Argument(1).RawValue)).ToHashSet();
         // GAMESTART 0x1A4(global FD49A,FD49A)@0x7A94 reads the edge radius authored by CHECKCONFIG mov FD49A literals (1 with colour545454/effect3, or 0); unwritten globals read 0.
-        var checkConfig = Sys4ScriptParser.Parse(vfs.ReadAllBytes("CHECKCONFIG.BIN"));
+        var checkConfig = ReadSupport("CHECKCONFIG.BIN");
         var edges = r.EdgeRadii = checkConfig.Instructions.Where(i => i.Opcode == 0x55 && i.ArgumentCount == 2 && i.Argument(0).Type == 3 && i.Argument(0).RawValue == 0xFD49A && i.Argument(1).Type == 0)
             .Select(i => unchecked((int)i.Argument(1).RawValue)).Append(0).Distinct().OrderBy(x => x).ToArray();
         Require(edges.SequenceEqual(new[] { 0, 1 }), "CHECKCONFIG authors edge radii 0/1");
@@ -129,6 +152,7 @@ internal sealed class Sys4CanonicalAdvText
     // caller's literal size/weight and (0x1A5 authored) the faces already present; other nodes stay fail-closed at draw time.
     private void PreparePartyText(Sys4CanonicalPartyText.Plan plan, IReadOnlyList<int> sizedNodes)
     {
+        using var glyphBatch935=Text.BeginGlyphBatch935();
         var watch = System.Diagnostics.Stopwatch.StartNew(); var graph = session.Graph; var nodes = new SortedSet<int>(sizedNodes);
         var faces = plan.AuthorsFace ? nodes.Select(n => graph.Node(n).Face).Distinct().ToArray() : Array.Empty<string>();
         var q = new Queue<int>(nodes);
@@ -153,30 +177,77 @@ internal sealed class Sys4CanonicalAdvText
                 try { Text.PrepareRuby(reading); } catch (NotSupportedException e) { PartyRubyRefused++; PartyReasons["reading:" + e.Message] = PartyReasons.GetValueOrDefault("reading:" + e.Message) + 1; }
             }
         }
+        foreach(var text in plan.UiStrings)foreach(var n in nodes)
+        {try{Text.PrepareText(n,text);}catch(NotSupportedException e){PartyRefused++;PartyReasons[e.Message]=PartyReasons.GetValueOrDefault(e.Message)+1;}}
         PartyPackets = Text.PreparedPacketCount; PartyMilliseconds = watch.Elapsed.TotalMilliseconds;
     }
 
+    private IEnumerable<int> HistoryReplayNodes()=>partyPlan==null?Array.Empty<int>():PartyNodes.Where(n=>partyPlan.HistoryReplaySizes.Contains(session.Graph.Node(n).Size));
+
     // SYSTEM4 0x13E0 scenario-load boundary (loader 0040E6B0 parses synchronously at the call). Returns null for anything that is not a non-registered event scenario.
-    internal Sys4ResolvedScript? PrepareScenario(int id)
+    internal Sys4ResolvedScript? PrepareScenario(int id)=>PrepareScenarioCore700(id,null,null);
+    internal Sys4ResolvedScript PrepareReplayForUser700(Sys4ResolvedScript source,Sys4CanonicalReplayPlayback698 origin)
+    {
+        if(!origin.UserPresentation700||!origin.Owns(vm)||source.NumericId!=origin.Policy.SceneId)
+            throw new InvalidOperationException("User Replay preparation requires the exact live user-only source capability");
+        return PrepareScenarioCore700(source.NumericId,source,origin)!;
+    }
+    internal Sys4ResolvedScript PrepareReplayGuarded702(Sys4ResolvedScript source,Sys4CanonicalReplayPlayback698 origin)
+    {
+        if(!origin.GuardedPreparation702||!origin.Quarantine700||!origin.Owns(vm)||source.NumericId!=origin.Policy.SceneId)
+            throw new InvalidOperationException("Guarded Replay preparation requires exact isolated source capability");
+        return PrepareScenarioCore700(source.NumericId,source,origin,true)!;
+    }
+    internal Sys4ResolvedScript PrepareRestoreStoryGuarded892(int id,Sys4CanonicalRestoreStoryGuard892 origin)
+    {
+        origin.DemandPreparation(vm,id);
+        return PrepareScenarioCore700(id,null,null,true,origin.PrepareOpaqueImage,origin.VerifyPreparationBytes915)
+            ??throw new InvalidOperationException("Restored story is outside the ordinary unregistered event catalogue.");
+    }
+    private Sys4ResolvedScript? PrepareScenarioCore700(int id,Sys4ResolvedScript? userSource,Sys4CanonicalReplayPlayback698? userOrigin,bool opaque702=false,Action<int>? guardedImage892=null,Action<int,string,byte[]>? guardedSource915=null)
     {
         var admissionWatch=System.Diagnostics.Stopwatch.StartNew();
-        if (!eventScenarios.Contains(id)) return null;
-        if (ReplaySceneCatalog.Read(vm, _ => true).SelectableEntries.Any(e => e.SceneId == id)) return null; // registered scene: guarded, never prepared
+        if (userSource==null&&!eventScenarios.Contains(id)) return null;
+        if (userSource==null&&ReplaySceneCatalog.Read(vm, _ => true).SelectableEntries.Any(e => e.SceneId == id)) return null; // registered scene: guarded, never prepared
         beforeScenarioLoad?.Invoke(); // host hook at every prepared load (before preparation)
         var sourceGuard = new Sys4CanonicalScenarioSourceGuard(vm,vfs);
-        sourceGuard.DemandUnregistered(id); // recheck after the hook, before any resolver/decode
-        var watch = System.Diagnostics.Stopwatch.StartNew(); var load = new ScenarioLoad { Id = id, AdmissionMilliseconds=admissionWatch.Elapsed.TotalMilliseconds };
+        if(userSource==null)sourceGuard.DemandUnregistered(id); // default source admission unchanged
+        else if(userOrigin==null||!userOrigin.Owns(vm)||!(userOrigin.UserPresentation700||opaque702&&userOrigin.GuardedPreparation702&&userOrigin.Quarantine700))throw new InvalidOperationException("Source capability expired during preparation");
+        bool Literal702(Sys4Script owner,uint offset,out string? text)
+        {
+            // Refuse original literal lookup before evaluation, like the native
+            // playback guard. Diagnostic preparation sees only the fixed ID.
+            if(opaque702){text=Sys4Vm.ReplayOpaqueText698;return true;}
+            return owner.TryGetDataString(offset,out text);
+        }
+        var watch = System.Diagnostics.Stopwatch.StartNew(); var load = new ScenarioLoad { Id = id, AdmissionMilliseconds=admissionWatch.Elapsed.TotalMilliseconds,ReplayOrigin702=userOrigin };
         double stageMark=0;
         double Stage(){var now=watch.Elapsed.TotalMilliseconds;var duration=now-stageMark;stageMark=now;return duration;}
         bool IsScript(int res) { try { return sourceGuard.ResolveNumeric(res).LogicalId.EndsWith(".BIN", StringComparison.OrdinalIgnoreCase); } catch (Exception e) when (e is IOException or InvalidDataException or KeyNotFoundException or ArgumentException) { return false; } }
         var pending = new Queue<int>(); pending.Enqueue(id);Sys4CanonicalLiteralCallWrites? callWrites=null;
         while (pending.Count != 0)
         {
-            var res = pending.Dequeue(); sourceGuard.DemandUnregistered(res);
-            if (closure.ContainsKey(res) || unparsable.Contains(res) || !IsScript(res)) continue;
-            var entry = sourceGuard.ResolveNumeric(res);byte[] parsedBytes; Sys4Script parsed; try { parsedBytes=entry.ReadAllBytes();parsed = Sys4ScriptParser.Parse(parsedBytes); } catch (Sys4FormatException) { unparsable.Add(res); continue; }
-            scriptIdentities?.Record(parsed,res,entry,parsedBytes);
-            closure.Add(res, new Sys4ResolvedScript(res, entry.LogicalId, parsed)); load.Added.Add(res);
+            var res = pending.Dequeue();
+            //Map development only: an unselected optional protected child is
+            //not a prerequisite for the admitted ordinary event. Defer before
+            //VFS/text/image work only when the immutable runtime admission also
+            //blocks it. Root admission and actual execution guards stay intact.
+            if(res!=id&&sourceGuard.IsRegistered(res)&&deferRegisteredDependency?.Invoke(res)==true){load.DeferredProtectedDependencies.Add(res);continue;}
+            Sys4Script parsed;
+            if(res==id&&userSource!=null)
+            {
+                // Already exact-hash admitted through698. No new registered
+                // dependency is resolved; ordinary children retain their guard.
+                parsed=userSource.Script;closure[res]=userSource;load.Added.Add(res);
+            }
+            else
+            {
+                sourceGuard.DemandUnregistered(res);
+                if (closure.ContainsKey(res) || unparsable.Contains(res) || !IsScript(res)) continue;
+                var entry = sourceGuard.ResolveNumeric(res);byte[] parsedBytes; try { parsedBytes=entry.ReadAllBytes();if(res==id)guardedSource915?.Invoke(res,entry.LogicalId,parsedBytes);parsed = Sys4ScriptParser.Parse(parsedBytes); } catch (Sys4FormatException) { unparsable.Add(res); continue; }
+                scriptIdentities?.Record(parsed,res,entry,parsedBytes);
+                closure.Add(res, new Sys4ResolvedScript(res, entry.LogicalId, parsed)); load.Added.Add(res);
+            }
             foreach (var c in parsed.Instructions.Where(i => i.Opcode == 3 && i.ArgumentCount == 1 && i.Argument(0).Type == 0)) pending.Enqueue(unchecked((int)c.Argument(0).RawValue));
             // authored call tables (0x61/0x12C base feeding an opcode-3 call within three instructions): literal .BIN writes into [base,base+4096) across the closure.
             var ins = parsed.Instructions;
@@ -215,6 +286,9 @@ internal sealed class Sys4CanonicalAdvText
                 Next(0, at.Size, at.Weight, at.Face); foreach (var z in scSizes) Next(1, z, at.Weight, at.Face); foreach (var w in scWeights) Next(0, at.Size, w, at.Face); foreach (var f in scFaces) Next(2, at.Size, at.Weight, f);
             }
         }
+        //The same admitted scenario strings can later be replayed by HISTORY
+        //at its authored20/22-point nodes. Source/quarantine admission is unchanged.
+        textNodes.UnionWith(HistoryReplayNodes());
         load.TextNodes = textNodes.ToArray();
         load.FontNodeMilliseconds=Stage();
         Text.ReopenAtLoadBoundary();
@@ -222,12 +296,12 @@ internal sealed class Sys4CanonicalAdvText
         {
             foreach (var show in sc.Instructions.Where(i => i.Opcode == 0x6e && i.ArgumentCount == 2 && i.Argument(1).Type == 2))
             {
-                if (!sc.TryGetDataString(show.Argument(1).RawValue, out var literal)) continue; load.Shows++;
+                if (!Literal702(sc,show.Argument(1).RawValue, out var literal)) continue; load.Shows++;
                 foreach (var n in textNodes) { try { Text.PrepareText(n, literal); } catch (NotSupportedException e) { load.Refused++; reasons[e.Message] = reasons.GetValueOrDefault(e.Message) + 1; } }
             }
             foreach (var rb in sc.Instructions.Where(i => i.Opcode == 0x196 && i.ArgumentCount == 3 && i.Argument(1).Type == 2 && i.Argument(2).Type == 2))
             {
-                if (!sc.TryGetDataString(rb.Argument(1).RawValue, out var rubyBase) || !sc.TryGetDataString(rb.Argument(2).RawValue, out var reading)) continue; load.Ruby++;
+                if (!Literal702(sc,rb.Argument(1).RawValue, out var rubyBase) || !Literal702(sc,rb.Argument(2).RawValue, out var reading)) continue; load.Ruby++;
                 foreach (var n in textNodes) { try { Text.PrepareText(n, rubyBase); } catch (NotSupportedException e) { load.RubyRefused++; reasons["base:" + e.Message] = reasons.GetValueOrDefault("base:" + e.Message) + 1; } }
                 try { Text.PrepareRuby(reading); } catch (NotSupportedException e) { load.RubyRefused++; reasons["reading:" + e.Message] = reasons.GetValueOrDefault("reading:" + e.Message) + 1; }
             }
@@ -249,7 +323,7 @@ internal sealed class Sys4CanonicalAdvText
             {
                 var fact = new BankFact { Bank = bank, End = stringBases.Where(b => b > bank).DefaultIfEmpty(bank + 0x10000).First() };
                 foreach (var (owner, w) in allIns.Where(t => t.i.Opcode == 0x192 && t.i.ArgumentCount == 2 && t.i.Argument(0).Type == 5 && t.i.Argument(0).RawValue >= bank && t.i.Argument(0).RawValue < fact.End))
-                { if (w.Argument(1).Type != 2 || !owner.TryGetDataString(w.Argument(1).RawValue, out var text)) { fact.NonLiteral++; continue; } fact.Literal++; fact.Strings.Add(text); }
+                { if (w.Argument(1).Type != 2 || !Literal702(owner,w.Argument(1).RawValue, out var text)) { fact.NonLiteral++; continue; } fact.Literal++; fact.Strings.Add(text); }
                 foreach (var text in fact.Strings) foreach (var n in textNodes) { try { Text.PrepareText(n, text); } catch (NotSupportedException e) { fact.Refused++; reasons["bank:" + e.Message] = reasons.GetValueOrDefault("bank:" + e.Message) + 1; } }
                 load.Banks.Add(fact);
             }
@@ -259,7 +333,7 @@ internal sealed class Sys4CanonicalAdvText
         // Direct-text globals/banks drawn by cold consumers (e.g. AIM objective strings 0x27B..0x280) assigned by the loaded scenario's literal 0x192.
         var directTexts = new List<string>();
         foreach (var i in sc.Instructions.Where(i => i.Opcode == 0x192 && i.ArgumentCount == 2 && i.Argument(0).Type == 5 && (directGlobals.Contains(i.Argument(0).RawValue) || directBanks.Any(b => i.Argument(0).RawValue >= b[0] && i.Argument(0).RawValue < b[1]))))
-        { if (i.Argument(1).Type == 2 && sc.TryGetDataString(i.Argument(1).RawValue, out var t)) directTexts.Add(t); else load.DirectNonLiteral++; }
+        { if (i.Argument(1).Type == 2 && Literal702(sc,i.Argument(1).RawValue, out var t)) directTexts.Add(t); else load.DirectNonLiteral++; }
         // ...and assignments made through a string pointer bound (0x61/0x12C within four instructions) to a drawn bank (SC2500 choice rows into BUNKI's 0x2263 bank).
         {
             var si = sc.Instructions;
@@ -272,7 +346,7 @@ internal sealed class Sys4CanonicalAdvText
                     if ((q.Opcode == 0x61 && q.ArgumentCount == 3 || q.Opcode == 0x12c && q.ArgumentCount == 5) && q.Argument(0).Type == i.Argument(0).Type && q.Argument(0).RawValue == i.Argument(0).RawValue)
                     {
                         var b = q.Argument(1).RawValue;
-                        if (q.Argument(1).Type == 5 && (directGlobals.Contains(b) || directBanks.Any(x => b >= x[0] && b < x[1]))) { if (i.Argument(1).Type == 2 && sc.TryGetDataString(i.Argument(1).RawValue, out var t)) directTexts.Add(t); else load.DirectNonLiteral++; }
+                        if (q.Argument(1).Type == 5 && (directGlobals.Contains(b) || directBanks.Any(x => b >= x[0] && b < x[1]))) { if (i.Argument(1).Type == 2 && Literal702(sc,i.Argument(1).RawValue, out var t)) directTexts.Add(t); else load.DirectNonLiteral++; }
                         break;
                     }
                 }
@@ -288,7 +362,7 @@ internal sealed class Sys4CanonicalAdvText
         }
         load.PictureSites = pictureSites.Select(x => x.ByteOffset).ToArray();
         var imageIds = pictureSites.Length == 0 ? Array.Empty<int>() : sc.Instructions.Where(i => i.Opcode == 0x55 && i.ArgumentCount == 2 && i.Argument(0).Type == 3 && i.Argument(0).RawValue == 0xFD41B && i.Argument(1).Type == 0).Select(i => unchecked((int)i.Argument(1).RawValue)).Distinct().OrderBy(x => x).ToArray();
-        foreach (var img in imageIds) { if (loader!.HasVariant(img, 0u, false)) { load.Reused++; continue; } var p = prepareImage!(img, false); load.Pixels += (long)p.Width * p.Height; load.Images.Add((img, p)); }
+        foreach (var img in imageIds) { if(opaque702){if(userOrigin!=null)userOrigin.PrepareOpaqueImage702(img);else (guardedImage892??throw new InvalidOperationException("Opaque image preparation capability absent."))(img);continue;} if (loader!.HasVariant(img, 0u, false)) { load.Reused++; continue; } var p = prepareImage!(img, false); load.Pixels += (long)p.Width * p.Height; load.Images.Add((img, p)); }
         load.ImageMilliseconds=Stage();
         load.Packets = Text.PreparedPacketCount; load.Milliseconds = watch.Elapsed.TotalMilliseconds;
         load.BeforeCallbackMilliseconds=admissionWatch.Elapsed.TotalMilliseconds;

@@ -1,6 +1,0 @@
-PASS image_sha256=977923A70F4170A5BB5847CEF2A1F05EF1E79B45699C1204AF29243BE6EE84F4
-PASS ranges=4 (rand, srand, constructor_seed, opcode_60), identity and SHA-256 pins match
-PASS rand: per-thread state+0x14, LCG constants/output mask, state writeback
-PASS srand: argument stored to same per-thread state field
-PASS constructor: time/100 seed, codec-key draws, ROL21 helper, eight checked 2-draw pairs and wrapping sum (18 rand calls)
-PASS opcode_60: phase, RNG-before-bound, zero-bound write/error, signed CDQ/IDIV/write sequence

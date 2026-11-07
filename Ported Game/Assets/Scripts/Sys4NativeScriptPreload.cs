@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 namespace Kamidori.Scripting
 {
-internal sealed class Sys4NativeScriptLoadGuard
+internal sealed partial class Sys4NativeScriptLoadGuard
 {
     private readonly uint key,encodedZero;
     private readonly Func<int>? debugger;
@@ -54,6 +54,11 @@ public sealed partial class Sys4Vm
         if(!nativeScriptLoadGuard!.Check()){error="Native script preload guard rejected (exception0)";return false;}
         var resource=Read(instruction.Argument(0),out error);if(error!=null)return false;
         var slot=Read(instruction.Argument(1),out error);if(error!=null)return false;
+        return TryConsumeNativePreload798(resource,slot,out error);
+    }
+    private bool TryConsumeNativePreload798(int resource,int slot,out string? error)
+    {
+        error=null;
         if(slot>=40){error="Native script preload context exceeds39 (10001); failed selected-context state unrecovered";return false;}
         //Negative unchecked writes, active slot replacement and failed loads
         //need their native partial-state/error owners; retain honest stop.

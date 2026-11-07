@@ -49,6 +49,7 @@ internal sealed class Sys4CanonicalGameSessionOwner : ICanonicalGameSessionOwner
     private readonly Sys4CanonicalSession prepared;
     private readonly Action<Sys4InputSnapshot> applyInput;
     private readonly Action retireOwnedResources;
+    private readonly Func<int,Sys4VmTrace> stepFrame824;
     private Sys4VmTrace? last;
     private bool retired;
     private Exception? retirementFailure;
@@ -62,17 +63,18 @@ internal sealed class Sys4CanonicalGameSessionOwner : ICanonicalGameSessionOwner
     internal Sys4CanonicalGameSessionOwner(Sys4CanonicalSession prepared,Action retireOwnedResources)
         :this(prepared,new Sys4CanonicalHostInput(prepared?.Core.Vm??throw new ArgumentNullException(nameof(prepared))).ApplySnapshot,retireOwnedResources) { }
 
-    internal Sys4CanonicalGameSessionOwner(Sys4CanonicalSession prepared,Action<Sys4InputSnapshot> applyInput,Action retireOwnedResources)
+    internal Sys4CanonicalGameSessionOwner(Sys4CanonicalSession prepared,Action<Sys4InputSnapshot> applyInput,Action retireOwnedResources,Func<int,Sys4VmTrace>? privateRestoreStep824=null)
     {
         this.prepared=prepared??throw new ArgumentNullException(nameof(prepared));
         this.applyInput=applyInput??throw new ArgumentNullException(nameof(applyInput));
         this.retireOwnedResources=retireOwnedResources??throw new ArgumentNullException(nameof(retireOwnedResources));
+        stepFrame824=privateRestoreStep824??prepared.Core.Vm.StepFrame;
         if(prepared.Frames==null||prepared.Movies==null)throw new InvalidOperationException("Prepared canonical frame/movie owners required.");
         battlePreparation=new BattlePreparationPump(prepared.Movies.ObserveBattleCandidates);
     }
     private void RequireLive(){if(retired)throw new ObjectDisposedException(nameof(Sys4CanonicalGameSessionOwner));}
     public void ApplyInput(Sys4InputSnapshot input){RequireLive();applyInput(input);}
-    public Sys4VmTrace StepFrame(int instructionBudget){RequireLive();preparationPassPending=false;last=Vm.StepFrame(instructionBudget);preparationPassPending=true;return last;}
+    public Sys4VmTrace StepFrame(int instructionBudget){RequireLive();preparationPassPending=false;last=stepFrame824(instructionBudget);preparationPassPending=true;return last;}
     public Sys4CanonicalFrameHost.GatedResult? PresentFrame()
     {
         RequireLive();if(last==null)throw new InvalidOperationException("A canonical VM pass must precede its frame.");

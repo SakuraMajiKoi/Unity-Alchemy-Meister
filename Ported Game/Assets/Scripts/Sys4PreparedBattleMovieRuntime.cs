@@ -112,6 +112,10 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
     private Task? retirement;
     private readonly Dictionary<Sys4NativeMovieBridgeProbe,Task> bridgeRetirements=new();
     public int LoadCount {get;private set;}
+    // 667 development-only first-use wait for sources admitted by DevelopmentWaitAllowed (FIELD map-effect plan); 0 disables.
+    internal int DevelopmentLoadWaitMilliseconds{get;set;}
+    internal Func<int,int,int,bool>? DevelopmentWaitAllowed{get;set;}
+    internal readonly List<string> DevelopmentLoadWaits=new();
     private int legacyRunCount,nativeRunCount;
     public int RunCount => legacyRunCount+Volatile.Read(ref nativeRunCount);
     public int EofCount {get;private set;}
@@ -218,15 +222,19 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
     internal bool HasPool(Sys4BattleMovieCatalog.Source source)=>pools.ContainsKey((source.ResourceId,source.Width,source.Height));
     internal Task SourceReady(Sys4BattleMovieCatalog.Source source)
         =>pools.TryGetValue((source.ResourceId,source.Width,source.Height),out var leases)?Task.WhenAll(leases.Select(p=>p.Ready)):throw new InvalidOperationException("Movie source has no prepared pool.");
-    internal Task PrepareSourcesAsync(IReadOnlyList<Sys4BattleMovieCatalog.Source> sources)
+    internal Task PrepareSourcesAsync(IReadOnlyList<Sys4BattleMovieCatalog.Source> sources)=>PrepareSourcesAsync(sources,PreparedLeasesPerSource);
+    // 666: FIELD map-effect movies play one at a time into surface 42 and a returned lease re-prepares its own bridge, so they use one lease per source
+    // (every extra live helper slows later bridge starts; 48 extra live helpers timed out first frames in the player, 666F/H).
+    internal Task PrepareSourcesAsync(IReadOnlyList<Sys4BattleMovieCatalog.Source> sources,int leasesPerSource)
     {
+        if(leasesPerSource<1||leasesPerSource>PreparedLeasesPerSource)throw new ArgumentOutOfRangeException(nameof(leasesPerSource));
         if(retiring)throw new InvalidOperationException("Movie runtime retired.");
         foreach(var source in sources)
         {
             var key=(source.ResourceId,source.Width,source.Height);
             if(pools.ContainsKey(key))continue;
             var leases=new List<Pool>();
-            for(var n=0;n<PreparedLeasesPerSource;n++)leases.Add(new Pool{Ready=Prepare(source,checked(++generation))});
+            for(var n=0;n<leasesPerSource;n++)leases.Add(new Pool{Ready=Prepare(source,checked(++generation))});
             pools.Add(key,leases);
         }
         return Task.WhenAll(pools.Values.SelectMany(p=>p).Select(p=>p.Ready));
@@ -291,6 +299,16 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
         if(leases!=null)
             foreach(var candidate in leases)
                 if(!candidate.Leased&&candidate.Ready.IsCompleted){pool=candidate;break;}
+        if(pool==null&&DevelopmentLoadWaitMilliseconds>0&&DevelopmentWaitAllowed!=null&&DevelopmentWaitAllowed(resourceId,width,height))
+        {
+            // 667 development profile only: a FIELD source still in background preparation (or not yet started) is prepared/awaited here once,
+            // bounded, and the pause is recorded. Default sessions keep the strict refusal below.
+            var watch=System.Diagnostics.Stopwatch.StartNew();
+            if(leases==null){PrepareSourcesAsync(new[]{new Sys4BattleMovieCatalog.Source(resourceId,width,height)},1);pools.TryGetValue((resourceId,width,height),out leases);}
+            var pending=leases!.Find(candidate=>!candidate.Leased);
+            if(pending!=null&&pending.Ready.Wait(DevelopmentLoadWaitMilliseconds)&&pending.Ready.Status==TaskStatus.RanToCompletion)pool=pending;
+            DevelopmentLoadWaits.Add(resourceId+":"+Math.Round(watch.Elapsed.TotalMilliseconds)+"ms"+(pool==null?":timeout":""));
+        }
         if(pool==null)
             throw new InvalidOperationException($"Authored movie source not ready: resource={resourceId}, surface={surfaceId}, dimensions={width}x{height}, loads={LoadCount}, eof={EofCount}, leases={leases?.Count??0}.");
         var prepared=pool.Ready.GetAwaiter().GetResult();pool.Leased=true;

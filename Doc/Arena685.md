@@ -1,0 +1,3 @@
+# Arena685 Stage Clear/Mission visual regression
+
+User confirms684 trace build; both old box and text flash during Stage Clear and Mission updates, around completion ticks. User-supplied safe Field Mode/menu images show two distinct stale menu-box presentations. No native constants are inferred from screenshots and no scene content is inspected. New numeric user traces have no60000..60099 choice records at logged explicit presentations after initial BUNKI cleanup. This does not rule out saved surfaces or other record ranges. Audit AIM/STAGECLEAR effective numeric sources and actual surface/record owners before correction. Preserve old684 evidence and all dirty work. Shipping saves disabled; native/performance/C3 open.

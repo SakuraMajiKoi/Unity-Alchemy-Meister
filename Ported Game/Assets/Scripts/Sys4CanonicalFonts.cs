@@ -29,7 +29,16 @@ internal sealed class Sys4CanonicalFonts
     internal Sys4PreparedNativeFontNode Initial { get; private set; } = null!;
     internal Sys4PreparedNativeFontSession Session { get; private set; } = null!;
     internal CatalogInputs? Inputs { get; private set; }
+    private Sys4PreparedNativeFontCatalogCommands commands793=null!;
+    internal void PrepareRestoreQueries793(Sys4Vm vm,Sys4Script source)
+    {
+        foreach(uint key in new uint[]{0x279,0x27a})
+            if(vm.TryGetGlobalString(key,out var value))commands793.PrepareQuery(value);
+        foreach(var at in source.Instructions.Where(i=>i.Opcode==0x192&&i.ArgumentCount==2&&i.Argument(0).Type==5&&i.Argument(0).RawValue is 0x279 or 0x27a&&i.Argument(1).Type==2))
+            if(source.TryGetDataString(at.Argument(1).RawValue,out var value))commands793.PrepareQuery(value);
+    }
     internal readonly List<int> SizedNodes = new();       // reached bold size-22 nodes (GAMESTART hover / SYSTEM4 ADV loop)
+    internal int[] RestoreTextNodes820 {get;private set;}=Array.Empty<int>(); // prepared possibilities, not reached font states
     internal readonly List<string> AuthoredFaces = new();
     internal int ClosureNodes, ClosureGraphNodes, ClosureMerges, ClosureFaces; internal int[] ClosureSizes = Array.Empty<int>(), ClosureWeights = Array.Empty<int>(), ClosureAspects = Array.Empty<int>();
     internal bool ClosurePrepared;
@@ -55,7 +64,8 @@ internal sealed class Sys4CanonicalFonts
     }
 
     internal static Sys4CanonicalFonts Prepare(Sys4Vm vm, Sys4NativeSurfaceGeometryRegistry sources, byte[] settings, IReadOnlyDictionary<int, Sys4ResolvedScript> closure,
-        bool followInit2, bool prepareCatalog, Func<CatalogInputs>? catalogInputs)
+        bool followInit2, bool prepareCatalog, Func<CatalogInputs>? catalogInputs,bool prepareRestoreClosure789=false,CatalogInputs? restoreCatalog793=null,string[]? restoreFaces793=null,
+        Sys4PreparedNativeFontCatalog.Snapshot794? observedCatalog794=null,bool prepareRestoreText820=false)
     {
         var r = new Sys4CanonicalFonts();
         var font = Sys4IndexReader.ReadStartupValue(settings, "Font")!;
@@ -65,17 +75,22 @@ internal sealed class Sys4CanonicalFonts
         var known = new bool[60]; known[28] = true; var bootstrap = r.Bootstrap = Sys4PreparedNativeFontBootstrap.Prepare(new byte[60], known, font);
         var layout = r.Layout = Sys4PreparedNativeFontLayout.Prepare(bootstrap.CopyRecord(0), bootstrap.CopyRecord(2), 24, false, 0, 1, 1, 0, 0, 0, -1, 0);
         Sys4PreparedNativeFontCatalog catalog;
-        if (prepareCatalog)
+        if(observedCatalog794!=null)
         {
-            Require(followInit2, "boot catalog requires preceding canonical INIT2 profile");
-            Require(catalogInputs != null, "boot catalog requires an explicit system font-link input source");
-            var inputs = r.Inputs = catalogInputs!();
+            Require(prepareRestoreClosure789&&observedCatalog794.EnumerationPrepared,"restoration requires an observed enumerated canonical catalog");
+            catalog=observedCatalog794.Create794();r.Inputs=restoreCatalog793;
+        }
+        else if (prepareCatalog||restoreCatalog793!=null)
+        {
+            Require(restoreCatalog793!=null||followInit2, "boot catalog requires preceding canonical INIT2 profile");
+            Require(restoreCatalog793!=null||catalogInputs != null, "boot catalog requires an explicit system font-link input source");
+            var inputs = r.Inputs = restoreCatalog793??catalogInputs!();
             catalog = Sys4PreparedNativeFontCatalog.Prepare(layout.CopyRecord(0), 1, inputs.Blocked, inputs.Glyphs);
             Require(catalog.EnumerationPrepared && catalog.NativeCallCount > 0, "native boot enumerates/prunes before SYSTEM4 font commands");
         }
         else { catalog = Sys4PreparedNativeFontCatalog.FreshUnenumerated(); Require(catalog.NativeCount == -1 && catalog.NativeCallCount == 0, "native 588D0 catalog starts empty; no fabricated enumeration"); }
         r.Catalog = catalog;
-        var catalogCommands = new Sys4PreparedNativeFontCatalogCommands(vm, sources, catalog);
+        var catalogCommands = r.commands793 = new Sys4PreparedNativeFontCatalogCommands(vm, sources, catalog);
         if (prepareCatalog)
             foreach (var resourceId in new[] { InitConfigResource, CheckConfigResource })
             {
@@ -123,9 +138,21 @@ internal sealed class Sys4CanonicalFonts
                 "prepared closure 0x1A5 operands are only the configured faces 0x279/0x27A");
             var faces = r.AuthoredFaces.Distinct().Where(f => { var b = Sys4TextEncoding.ShiftJis.GetBytes(f); return catalog.FindAnsi(b, b.Length) >= 0; }).OrderBy(f => f, StringComparer.Ordinal).ToArray();
             var visited = CloseOver(graph, r.SizedNodes, sizes, weights, aspects, faces);
+            if(prepareRestoreText820)r.RestoreTextNodes820=visited.OrderBy(n=>n).ToArray();
             r.ClosurePrepared = true; r.ClosureNodes = visited.Count; r.ClosureFaceNames = faces; r.ClosureGraphNodes = graph.Count; r.ClosureMerges = graph.CanonicalMergeCount; r.ClosureSizes = sizes; r.ClosureWeights = weights; r.ClosureAspects = aspects; r.ClosureFaces = faces.Length;
         }
         r.ClosureMilliseconds = fontClosureWatch.Elapsed.TotalMilliseconds;
+        if(prepareRestoreClosure789&&!prepareRestoreText820)
+        {
+            var instructions=closure.Values.SelectMany(s=>s.Script.Instructions).ToArray();
+            var sizes=instructions.Where(i=>i.Opcode==0x75&&i.ArgumentCount==1&&i.Argument(0).Type==0).Select(i=>unchecked((int)i.Argument(0).RawValue)).Distinct().ToArray();
+            var aspects=instructions.Where(i=>i.Opcode==0x2db&&i.ArgumentCount==1&&i.Argument(0).Type==0).Select(i=>unchecked((int)i.Argument(0).RawValue)).Distinct().ToArray();
+            var faces=(restoreFaces793??Array.Empty<string>()).Append(initial.Face).Distinct().Where(face=>{
+                var raw=Sys4TextEncoding.ShiftJis.GetBytes(face);return catalog.EnumerationPrepared&&catalog.FindAnsi(raw,raw.Length)>=0;}).ToArray();
+            r.RestoreTextNodes820=CloseOver(graph,new[]{0},sizes,new[]{0,700},aspects,faces).OrderBy(n=>n).ToArray();
+        }
+        if(prepareRestoreText820)Require(prepareRestoreClosure789&&r.RestoreTextNodes820.Length>0,
+            "restoration text uses the ordinary prepared font recipe, not a Cartesian bootstrap closure");
         graph.Seal();
         vm.TextState.SetFontFace(initial.Face); vm.TextState.SetFontSize(24); vm.TextState.SetFontWeightEnabled(0); vm.TextState.SetNativeField313D0(0); vm.TextState.SetNativeField55C(1);
         // 58C10 scalars: 564 line spacing and 355D8 secondary size (with 50C/510 and paired 18E90/18E94).

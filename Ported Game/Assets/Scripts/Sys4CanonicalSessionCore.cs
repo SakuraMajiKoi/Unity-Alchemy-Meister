@@ -28,20 +28,51 @@ internal sealed class Sys4CanonicalSessionCore
 
     internal delegate ISys4NativeRangeRenderHost RangeHostFactory(Sys4PreparedConfiguredViewHost view, Sys4NativeGraphicsWaitState manager, Sys4NativeConfiguredViewState state, Sys4NativeRecordRegistry registry);
 
-    internal static Sys4CanonicalSessionCore Create(Sys4Script system4, string rootName, bool initialRootRun, bool freshDescriptors, RangeHostFactory rangeHost)
+    internal static readonly Sys4NativeWindowGeometry CanonicalWindowGeometry = new Sys4NativeWindowGeometry(1, 0, 0, 0, 1, 1);
+    internal static Sys4CanonicalSessionCore Create(Sys4Script system4, string rootName, bool initialRootRun, bool freshDescriptors, RangeHostFactory rangeHost, int initialRootRunValue = 1, Sys4NativeSharedStartup767? sharedStartup767 = null)
     {
         if (system4 == null) throw new ArgumentNullException(nameof(system4));
         if (rangeHost == null) throw new ArgumentNullException(nameof(rangeHost));
-        var vm = new Sys4Vm(); vm.EnableNativeInputBankShadow(); vm.StartRootScript(system4, rootName);
-        if (initialRootRun) vm.InitializeNativeInitialRootRun();
+        var vm = new Sys4Vm();
+        if(sharedStartup767!=null)vm.BindNativeSharedStartup767(sharedStartup767);
+        vm.OpcodeAudit707=Sys4OpcodeAudit707.AttachFromCommandLine(); vm.EnableNativeInputBankShadow(); vm.StartRootScript(system4, rootName);
+        if (initialRootRun) vm.InitializeNativeInitialRootRun(initialRootRunValue);
         var manager = new Sys4NativeGraphicsWaitState(vm.TransitionState);
         var registry = new Sys4NativeRecordRegistry(manager); registry.PrepareRotationCommands();
         var sources = registry.Surfaces; sources.InitializeFreshNativeOwnership();
         if (freshDescriptors) sources.InitializeFreshNativeDescriptors();
         var state = new Sys4NativeConfiguredViewState(manager);
+        return CreateOwners(vm,manager,registry,state,rangeHost,false);
+    }
+
+    // Construction only. Reuse the candidate's actual saved VM/record owners;
+    // never start SYSTEM4 again or replace restored banks with startup defaults.
+    // The VM remains incomplete and cannot execute ordinary frames or be adopted.
+    internal static Sys4CanonicalSessionCore CreateNativeRestore783(Sys4Vm candidate,RangeHostFactory rangeHost)
+        =>CreateNativeRestore788(candidate,rangeHost,null);
+    internal static Sys4CanonicalSessionCore CreateNativeRestore788(Sys4Vm candidate,RangeHostFactory rangeHost,uint[]? observedMatrix)
+    {
+        if(candidate==null||rangeHost==null)throw new ArgumentNullException();
+        if(observedMatrix!=null&&observedMatrix.Length!=16)throw new ArgumentException("Complete witnessed configured matrix required.");
+        var saved=candidate.ClaimNativeRestoreCore783();
+        saved.Registry.PrepareRotationCommands();
+        var state=Sys4NativeConfiguredViewState.FromSaved783(saved.Manager,saved.Input);
+        return CreateOwners(candidate,saved.Manager,saved.Registry,state,rangeHost,true,observedMatrix);
+    }
+
+    private static Sys4CanonicalSessionCore CreateOwners(Sys4Vm vm,Sys4NativeGraphicsWaitState manager,
+        Sys4NativeRecordRegistry registry,Sys4NativeConfiguredViewState state,RangeHostFactory rangeHost,bool restored,uint[]? observedMatrix=null)
+    {
         var identity = new uint[16]; for (var n = 0; n < 16; n++) identity[n] = n % 5 == 0 ? 0x3f800000u : 0;
-        var view = new Sys4PreparedConfiguredViewHost(state, manager, identity, () => new Sys4NativeAdjustedPivot(0, 0, 0));
+        // 666: the configured view scales/rotates about its record pivot (0x229 writes it; FIELD's camera), adjusted by native 79170 window reads.
+        // A constant zero pivot only coincided with native at scale 1; FIELD's zoom (G[4299]) then drew the map offset from its own hit-test origins.
+        // Window geometry is the canonical device stack's (flag1/mode0, zero offsets, unit factors), so the adjusted pivot is the record pivot.
+        Sys4PreparedWindowPivotHost? pivot = null;
+        Func<Sys4NativeAdjustedPivot> adjust=() => (pivot ?? throw new InvalidOperationException("Configured view pivot owner not attached.")).AdjustConfiguredView();
+        var view = restored ? observedMatrix==null?Sys4PreparedConfiguredViewHost.CreatePendingRestore783(state,manager,adjust):new Sys4PreparedConfiguredViewHost(state,manager,observedMatrix,adjust)
+            : new Sys4PreparedConfiguredViewHost(state, manager, identity, adjust);
         var host = rangeHost(view, manager, state, registry) ?? throw new InvalidOperationException("Range host factory returned null");
+        pivot = new Sys4PreparedWindowPivotHost(state, manager, () => host.OuterCompositeB61C, () => host.SelectedTargetB548, () => CanonicalWindowGeometry);
         var range = new Sys4NativeRangeRenderPass(vm.RenderState, registry, new Sys4NativeDeviceSceneState(0, 0, 0), manager, host);
         var queue = new Sys4NativeSurfaceTransitionQueue(manager);
         var wait = new Sys4PreparedGraphicsWaitHost(vm, manager, range, () => 0);

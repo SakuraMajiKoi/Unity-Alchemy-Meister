@@ -1,0 +1,5073 @@
+{
+ "model": "claude-haiku-5-5",
+ "method": "python -I parsers over effective listings (patch > DATA1; APPEND0n for $n$) and an alternate root-layer mode; call-script closure from FIELD; dispatch rows simulated sequentially in INIT2 then AUTORUN orders; MPINIT guards parsed (body = jcc..target when condition true); stage catalog from STINIT2",
+ "scope": "static listings only; no execution; descriptions tagged by evidence",
+ "closure_summary": {
+  "scripts": 132,
+  "literal_call_edges": 505,
+  "computed_call_sites": 26,
+  "note": "closure includes table-row targets; the prior literal-only closure was 96 resources"
+ },
+ "categories": {
+  "Battle animation initializer": 4,
+  "Battle callback bank (CALCCC)": 5,
+  "Cards": 4,
+  "Battle callback bank (CALCARM)": 4,
+  "Map size, labyrinth and floor": 4,
+  "Triggers, events and scenarios": 4,
+  "Stage ready hook": 4,
+  "Stage data (objects, spawns, caps)": 4,
+  "Enemy spawn": 1,
+  "Experience and growth": 1,
+  "Status effects": 3,
+  "Items": 3,
+  "Shop and stock": 1,
+  "Targeting": 1,
+  "Bomb and area effects": 3,
+  "Battle entry": 1,
+  "Battle routines (AI)": 1,
+  "Equipment vector": 1,
+  "Studio and furniture": 3,
+  "Battle parameters": 1,
+  "Damage": 1,
+  "Occupancy and control": 2,
+  "Stat revision": 1,
+  "Range and scope": 1,
+  "Terrain support": 1,
+  "Config menu": 10,
+  "Contract and stage re-init": 1,
+  "Objects, doors and keys": 1,
+  "Battle commit and rewards": 1,
+  "Enemy removal": 1,
+  "Map terrain removal": 1,
+  "Excavation and mining": 1,
+  "Studio build drawing": 1,
+  "Unit drawing": 3,
+  "Config and party drawing": 1,
+  "Map drawing": 2,
+  "Minimap": 1,
+  "Map objects drawing": 1,
+  "Studio": 2,
+  "UI tooltip": 1,
+  "Map overlay drawing": 1,
+  "Map entry": 1,
+  "Equipment": 3,
+  "Party / fellow menu": 2,
+  "FIELD dispatcher": 1,
+  "Info menu": 9,
+  "Messages": 1,
+  "Enemy movement": 1,
+  "Map textures": 3,
+  "Party": 2,
+  "Rewards": 1,
+  "Save menu": 1,
+  "Battle action selection": 1,
+  "Flags": 1,
+  "Character setup": 1,
+  "Enemy setup and level": 1,
+  "Map terrain grid": 1,
+  "Map objects": 1,
+  "Rooms and halls": 1,
+  "Studio characters": 1,
+  "Party lists": 5,
+  "Display": 1,
+  "Growth display": 1,
+  "Stage clear": 1,
+  "Status menu": 1,
+  "Teleports and warps": 2
+ },
+ "dispatch_rows": [
+  {
+   "row": 2,
+   "base": "0x3d40c0",
+   "cols": {
+    "0": "CLOSE <- INIT2@0x90",
+    "1": "$1$CLOSE <- $1$AUTORUN@0x90",
+    "2": "$2$CLOSE <- $2$AUTORUN@0x9a",
+    "3": "$3$CLOSE <- $3$AUTORUN@0x9f"
+   }
+  },
+  {
+   "row": 3,
+   "base": "0x3d40e0",
+   "cols": {
+    "0": "START <- INIT2@0x95",
+    "1": "$1$START <- $1$AUTORUN@0x95",
+    "2": "$2$START <- $2$AUTORUN@0x9f",
+    "3": "$3$START <- $3$AUTORUN@0xa4"
+   }
+  },
+  {
+   "row": 4,
+   "base": "0x3d4100",
+   "cols": {
+    "0": "STAGEREADY <- INIT2@0x9a",
+    "1": "$1$STAGEREADY <- $1$AUTORUN@0x9a",
+    "2": "$2$STAGEREADY <- $2$AUTORUN@0xa4",
+    "3": "$3$STAGEREADY <- $3$AUTORUN@0xa9"
+   }
+  },
+  {
+   "row": 5,
+   "base": "0x3d4120",
+   "cols": {
+    "0": "STAGECLOSE <- INIT2@0x9f",
+    "1": "$1$STAGECLOSE <- $1$AUTORUN@0x9f",
+    "2": "$2$STAGECLOSE <- $2$AUTORUN@0xa9",
+    "3": "$3$STAGECLOSE <- $3$AUTORUN@0xae"
+   }
+  },
+  {
+   "row": 6,
+   "base": "0x3d4140",
+   "cols": {
+    "0": "STAGEROUND <- INIT2@0xa4",
+    "1": "$1$STAGEROUND <- $1$AUTORUN@0xa4",
+    "2": "$2$STAGEROUND <- $2$AUTORUN@0xae",
+    "3": "$3$STAGEROUND <- $3$AUTORUN@0xb3"
+   }
+  },
+  {
+   "row": 7,
+   "base": "0x3d4160",
+   "cols": {
+    "0": "SETSTAGEFLAG <- INIT2@0xa9",
+    "1": "$1$SETSTAGEFLAG <- $1$AUTORUN@0xa9",
+    "2": "$2$SETSTAGEFLAG <- $2$AUTORUN@0xb3",
+    "3": "$3$SETSTAGEFLAG <- $3$AUTORUN@0xb8"
+   }
+  },
+  {
+   "row": 8,
+   "base": "0x3d4180",
+   "cols": {
+    "0": "$3$SCJUMP <- $3$AUTORUN@0x63",
+    "1": "$2$SCJUMP <- $3$AUTORUN@0x5e",
+    "2": "SCJUMP <- $3$AUTORUN@0x59",
+    "3": "$1$SCJUMP <- $3$AUTORUN@0x54"
+   }
+  },
+  {
+   "row": 9,
+   "base": "0x3d41a0",
+   "cols": {
+    "0": "BTANINIT <- INIT2@0x59",
+    "1": "$1$BTANINIT <- $1$AUTORUN@0x59",
+    "2": "$2$BTANINIT <- $2$AUTORUN@0x63",
+    "3": "$3$BTANINIT <- $3$AUTORUN@0x68"
+   }
+  },
+  {
+   "row": 10,
+   "base": "0x3d41c0",
+   "cols": {
+    "0": "AMINIT <- INIT2@0x5e",
+    "1": "$1$AMINIT <- $1$AUTORUN@0x5e",
+    "2": "$2$AMINIT <- $2$AUTORUN@0x68",
+    "3": "$3$AMINIT <- $3$AUTORUN@0x6d"
+   }
+  },
+  {
+   "row": 11,
+   "base": "0x3d41e0",
+   "cols": {
+    "0": "SIINIT <- INIT2@0x63",
+    "1": "$1$SIINIT <- $1$AUTORUN@0x63",
+    "2": "$2$SIINIT <- $2$AUTORUN@0x6d",
+    "3": "$3$SIINIT <- $3$AUTORUN@0x72"
+   }
+  },
+  {
+   "row": 12,
+   "base": "0x3d4200",
+   "cols": {
+    "0": "SHINIT <- INIT2@0x68",
+    "1": "$1$SHINIT <- $1$AUTORUN@0x68",
+    "2": "$2$SHINIT <- $2$AUTORUN@0x72",
+    "3": "$3$SHINIT <- $3$AUTORUN@0x77"
+   }
+  },
+  {
+   "row": 13,
+   "base": "0x3d4220",
+   "cols": {
+    "0": "CSINIT <- INIT2@0x6d",
+    "1": "$1$CSINIT <- $1$AUTORUN@0x6d",
+    "2": "$2$CSINIT <- $2$AUTORUN@0x77",
+    "3": "$3$CSINIT <- $3$AUTORUN@0x7c"
+   }
+  },
+  {
+   "row": 14,
+   "base": "0x3d4240",
+   "cols": {
+    "0": "EVINIT <- INIT2@0x72",
+    "1": "$1$EVINIT <- $1$AUTORUN@0x72",
+    "2": "$2$EVINIT <- $2$AUTORUN@0x7c",
+    "3": "$3$EVINIT <- $3$AUTORUN@0x81"
+   }
+  },
+  {
+   "row": 15,
+   "base": "0x3d4260",
+   "cols": {
+    "0": "CCINIT <- INIT2@0x77",
+    "1": "$1$CCINIT <- $1$AUTORUN@0x77",
+    "2": "$2$CCINIT <- $2$AUTORUN@0x81",
+    "3": "$3$CCINIT <- $3$AUTORUN@0x86"
+   }
+  },
+  {
+   "row": 16,
+   "base": "0x3d4280",
+   "cols": {
+    "0": "COINIT <- INIT2@0x7c",
+    "1": "$1$COINIT <- $1$AUTORUN@0x7c",
+    "2": "$2$COINIT <- $2$AUTORUN@0x86",
+    "3": "$3$COINIT <- $3$AUTORUN@0x8b"
+   }
+  },
+  {
+   "row": 17,
+   "base": "0x3d42a0",
+   "cols": {
+    "0": "CDINIT <- INIT2@0x81",
+    "1": "$1$CDINIT <- $1$AUTORUN@0x81",
+    "2": "$2$CDINIT <- $2$AUTORUN@0x8b",
+    "3": "$3$CDINIT <- $3$AUTORUN@0x90"
+   }
+  },
+  {
+   "row": 18,
+   "base": "0x3d42c0",
+   "cols": {
+    "0": "MPINIT <- INIT2@0x86",
+    "1": "$1$MPINIT <- $1$AUTORUN@0x86",
+    "2": "$2$MPINIT <- $2$AUTORUN@0x90",
+    "3": "$3$MPINIT <- $3$AUTORUN@0x95"
+   }
+  },
+  {
+   "row": 19,
+   "base": "0x3d42e0",
+   "cols": {
+    "0": "STINIT <- INIT2@0x8b",
+    "1": "$1$STINIT <- $1$AUTORUN@0x8b",
+    "2": "$2$STINIT <- $2$AUTORUN@0x95",
+    "3": "$3$STINIT <- $3$AUTORUN@0x9a"
+   }
+  }
+ ],
+ "object_kinds": {
+  "1": "Home Base",
+  "2": "Deployment Gate",
+  "3": "Deployment Gate",
+  "4": "Deployment Gate",
+  "5": "Monster Portal",
+  "6": "Teleport Gate",
+  "7": "Treasure Chest",
+  "8": "Treasure",
+  "9": "Event",
+  "10": "Blockaded Door",
+  "11": "Door",
+  "12": "Bronze Door",
+  "13": "Silver Door",
+  "14": "Gold Door",
+  "15": "Feather of Elyun",
+  "16": "Feather of Elyun",
+  "17": "Spikes",
+  "18": "Flame Pit",
+  "19": "Electricity",
+  "20": "Swamp",
+  "21": "Marsh",
+  "22": "Mire",
+  "23": "Depletion Field",
+  "24": "Dampening Field",
+  "25": "Exhaustion Field",
+  "26": "Rally Point",
+  "27": "Dimensional Gate",
+  "28": "Magic Card",
+  "30": "Retreat Point",
+  "31": "Flight Barrier",
+  "32": "Harvest Point",
+  "33": "Excavation Point",
+  "38": "Eu Card",
+  "51": "Pollution",
+  "52": "Purified Area",
+  "53": "Green Box",
+  "54": "Event Point",
+  "55": "Event Point",
+  "56": "Mare Escape Point",
+  "57": "Merchant Escape Point",
+  "58": "Alchemist Escape",
+  "59": "Event Point",
+  "60": "Event Point",
+  "61": "Event Point"
+ },
+ "map_size": {
+  "max_width": 25,
+  "max_height": 25,
+  "widest_stage": [
+   8,
+   2,
+   8,
+   25,
+   10,
+   [
+    "MPINIT"
+   ]
+  ],
+  "tallest_stage": [
+   9,
+   2,
+   9,
+   9,
+   25,
+   [
+    "MPINIT"
+   ]
+  ],
+  "stages_with_25": [
+   [
+    8,
+    2,
+    8,
+    25,
+    10,
+    [
+     "MPINIT"
+    ]
+   ],
+   [
+    9,
+    2,
+    9,
+    9,
+    25,
+    [
+     "MPINIT"
+    ]
+   ],
+   [
+    22,
+    2,
+    22,
+    25,
+    9,
+    [
+     "MPINIT"
+    ]
+   ],
+   [
+    35,
+    2,
+    35,
+    25,
+    25,
+    [
+     "MPINIT"
+    ]
+   ],
+   [
+    36,
+    2,
+    36,
+    10,
+    25,
+    [
+     "MPINIT"
+    ]
+   ],
+   [
+    37,
+    2,
+    37,
+    25,
+    21,
+    [
+     "MPINIT"
+    ]
+   ],
+   [
+    38,
+    2,
+    38,
+    23,
+    25,
+    [
+     "MPINIT"
+    ]
+   ],
+   [
+    94,
+    6,
+    4,
+    25,
+    6,
+    [
+     "MPINIT"
+    ]
+   ],
+   [
+    172,
+    10,
+    2,
+    5,
+    25,
+    [
+     "MPINIT"
+    ]
+   ],
+   [
+    174,
+    10,
+    4,
+    15,
+    25,
+    [
+     "$2$MPINIT"
+    ]
+   ],
+   [
+    211,
+    12,
+    1,
+    12,
+    25,
+    [
+     "MPINIT"
+    ]
+   ],
+   [
+    691,
+    38,
+    1,
+    17,
+    25,
+    [
+     "$3$MPINIT"
+    ]
+   ]
+  ],
+  "stages_pairs_total": 147,
+  "stages_sized_literal": 109,
+  "stages_unmatched": 38,
+  "land_capacity": "0x378E = 53*53 (MPINIT@0x0 mul/copy)",
+  "drawminimap": "0x2A2DE2 = 32 + 10*G[0x4287]; 0x2A2DE3 = 32 + 10*G[0x4288] (DATA1 DRAWMINIMAP@0x18..0x2D)"
+ },
+ "scripts": [
+  {
+   "name": "$1$BTANINIT",
+   "packed_id": "0x100022a",
+   "namespace": 1,
+   "layer": "APPEND01",
+   "sha256": "6b5b80f70ad131cee35826173612014ba84714790612c7a7a2cd9c6406593e88",
+   "instructions": 125,
+   "caller_class": [
+    "table-dispatched(BTL)"
+   ],
+   "callers": [
+    {
+     "caller": "BTL",
+     "addr": "0x3acb",
+     "kind": "table-row-9",
+     "table": "0x3d41a0"
+    },
+    {
+     "caller": "BTL",
+     "addr": "0x3b59",
+     "kind": "table-row-9",
+     "table": "0x3d41a0"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Battle animation initializer",
+   "description": "Dispatch row 9: battle movie/animation source setup, called from BTL [namespace-1 variant of BTANINIT]",
+   "evidence": "[code:BTL@0x3acb,0x3b59]: row 9; [doc:Doc/Game Systems/CanonicalFieldInteraction.md]: BTANINIT current-unit movie families",
+   "reference_counts": {}
+  },
+  {
+   "name": "$1$CCINIT",
+   "packed_id": "0x1000230",
+   "namespace": 1,
+   "layer": "APPEND01",
+   "sha256": "245d2e55221749b0542d1869256bc0da230b47c75fa749b32bd1f24f7252d52f",
+   "instructions": 115,
+   "caller_class": [
+    "table-dispatched(CALCCC)"
+   ],
+   "callers": [
+    {
+     "caller": "CALCCC",
+     "addr": "0x5a",
+     "kind": "table-row-15",
+     "table": "0x3d4260"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Battle callback bank (CALCCC)",
+   "description": "Dispatch row 15 callback bank used by CALCCC [namespace-1 variant of CCINIT]",
+   "evidence": "[code:CALCCC@0x5a]: row 15; [doc:Doc/Game Systems/CombatBoundaryEvidence.md]: CALCCC and CALCARM use callback banks 0x3D4260/0x3D4280",
+   "reference_counts": {}
+  },
+  {
+   "name": "$1$CDINIT",
+   "packed_id": "0x1000232",
+   "namespace": 1,
+   "layer": "APPEND01",
+   "sha256": "59dbc8621e14c15005acd084841fba57ec8d902773bdc6b8e2d5836ca60c55e4",
+   "instructions": 209,
+   "caller_class": [
+    "table-dispatched(FIELD)"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x82db",
+     "kind": "table-row-17",
+     "table": "0x3d42a0"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Cards",
+   "description": "Dispatch row 17: card-data initializer; FIELD calls it per namespace [namespace-1 variant of CDINIT]",
+   "evidence": "[code:FIELD@0x82db]: row 17; [doc:Doc/Readable_BIN_Files/Docs/kamidori-script-analysis.md]: Cards CDINIT/CDINIT2",
+   "reference_counts": {}
+  },
+  {
+   "name": "$1$COINIT",
+   "packed_id": "0x1000231",
+   "namespace": 1,
+   "layer": "APPEND01",
+   "sha256": "67414194f5c54da325fafea1aaaf73846d689134fce0104943a2f11184d59e15",
+   "instructions": 106,
+   "caller_class": [
+    "table-dispatched(CALCARM)"
+   ],
+   "callers": [
+    {
+     "caller": "CALCARM",
+     "addr": "0x7f",
+     "kind": "table-row-16",
+     "table": "0x3d4280"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Battle callback bank (CALCARM)",
+   "description": "Dispatch row 16 callback bank used by CALCARM [namespace-1 variant of COINIT]",
+   "evidence": "[code:CALCARM@0x7f]: row 16; [doc:Doc/Game Systems/CombatBoundaryEvidence.md]: 0x3D4280 bank",
+   "reference_counts": {}
+  },
+  {
+   "name": "$1$MPINIT",
+   "packed_id": "0x1000233",
+   "namespace": 1,
+   "layer": "APPEND01",
+   "sha256": "8c39896d57550367096eebb1049c580fa80efa9148d0c9092f69081cc6454918",
+   "instructions": 360,
+   "caller_class": [
+    "table-dispatched(FIELD)"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x509",
+     "kind": "table-row-18",
+     "table": "0x3d42c0"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Map size, labyrinth and floor",
+   "description": "Writes map width G[0x4287] and height G[0x4288] per (labyrinth, floor) guard; sets land capacity G[0x378E]=53*53 [namespace-1 variant of MPINIT]",
+   "evidence": "[code:MPINIT@0x0c,0x11,0x32,0x37]: writes 0x4287/0x4288; [code:MPINIT@0x07]: copy to 0x378E; [code:FIELD@0x509]: dispatch row 18; [doc:Doc/Readable_BIN_Files/Docs/kamidori-script-analysis.md]: MPINIT arrays",
+   "reference_counts": {}
+  },
+  {
+   "name": "$1$SCJUMP",
+   "packed_id": "0x1000229",
+   "namespace": 1,
+   "layer": "APPEND01",
+   "sha256": "98dc5b28242161a6632868b5e8f7407f9bf1ca1aa3407188efdb29ad85ea097d",
+   "instructions": 2607,
+   "caller_class": [
+    "table-dispatched(FIELD)",
+    "table-dispatched(SETSTUDIOCH)"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x2eb",
+     "kind": "table-row-8",
+     "table": "0x3d4180"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0xa7a8",
+     "kind": "table-row-8",
+     "table": "0x3d4180"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0xca74",
+     "kind": "table-row-8",
+     "table": "0x3d4180"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0xcacf",
+     "kind": "table-row-8",
+     "table": "0x3d4180"
+    },
+    {
+     "caller": "SETSTUDIOCH",
+     "addr": "0x5b",
+     "kind": "table-row-8",
+     "table": "0x3d4180"
+    }
+   ],
+   "n_callers": 5,
+   "category": "Triggers, events and scenarios",
+   "description": "Per-namespace scenario/event dispatcher reached through dispatch row 8; scenario IDs intentionally not listed [namespace-1 variant of SCJUMP]",
+   "evidence": "[code:FIELD@0x2eb,0xa7a8,0xca74,0xcacf]: computed call through 0x3D4180; [doc:Doc/Readable_BIN_Files/Docs/kamidori-script-analysis.md]: SCINIT/SCJUMP dispatch",
+   "reference_counts": {}
+  },
+  {
+   "name": "$1$STAGEREADY",
+   "packed_id": "0x1000237",
+   "namespace": 1,
+   "layer": "APPEND01",
+   "sha256": "12a7888ac2ff866e8ba7b025aa7c6d29fa802696b82e6946c7f5847c6dd60310",
+   "instructions": 53,
+   "caller_class": [
+    "table-dispatched(FIELD)"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x338d",
+     "kind": "table-row-4",
+     "table": "0x3d4100"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0xa812",
+     "kind": "table-row-4",
+     "table": "0x3d4100"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Stage ready hook",
+   "description": "Dispatch row 4: per-stage ready/setup routine, called from FIELD with the namespace loop [namespace-1 variant of STAGEREADY]",
+   "evidence": "[code:FIELD@0x338d,0xa812]: computed call through 0x3D4100; body [name-only]",
+   "reference_counts": {}
+  },
+  {
+   "name": "$1$STINIT",
+   "packed_id": "0x1000234",
+   "namespace": 1,
+   "layer": "APPEND01",
+   "sha256": "b7e913decc1f174f024058fcf6fcc2fb9db165a98e64eb2d217808066dfcbbf7",
+   "instructions": 4095,
+   "caller_class": [
+    "table-dispatched(FIELD)",
+    "table-dispatched(INFO3)"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x521",
+     "kind": "table-row-19",
+     "table": "0x3d42e0"
+    },
+    {
+     "caller": "INFO3",
+     "addr": "0xc12",
+     "kind": "table-row-19",
+     "table": "0x3d42e0"
+    },
+    {
+     "caller": "INFO3",
+     "addr": "0xd1a",
+     "kind": "table-row-19",
+     "table": "0x3d42e0"
+    }
+   ],
+   "n_callers": 3,
+   "category": "Stage data (objects, spawns, caps)",
+   "description": "Per-stage writer: object-kind cells, enemy spawn records and cap cells selected by stage ID G[0x378B] [namespace-1 variant of STINIT]",
+   "evidence": "[doc:Doc/Game Systems/Tables/StageSpawnRecordSchema.md]; [doc:Doc/Game Systems/Tables/RegisteredStageStartupChildren.md]; [code:FIELD@0x521]: dispatch row 19; [code:STINIT refs: OBJ 8737, SPAWN 6574, CAP 4239]",
+   "reference_counts": {}
+  },
+  {
+   "name": "$2$BTANINIT",
+   "packed_id": "0x200010e",
+   "namespace": 2,
+   "layer": "APPEND02",
+   "sha256": "d2c6b334110b6d27d60eb5b7e3d2e2e464bb35ed8616fff38cd0e36307223366",
+   "instructions": 15,
+   "caller_class": [
+    "table-dispatched(BTL)"
+   ],
+   "callers": [
+    {
+     "caller": "BTL",
+     "addr": "0x3acb",
+     "kind": "table-row-9",
+     "table": "0x3d41a0"
+    },
+    {
+     "caller": "BTL",
+     "addr": "0x3b59",
+     "kind": "table-row-9",
+     "table": "0x3d41a0"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Battle animation initializer",
+   "description": "Dispatch row 9: battle movie/animation source setup, called from BTL [namespace-2 variant of BTANINIT]",
+   "evidence": "[code:BTL@0x3acb,0x3b59]: row 9; [doc:Doc/Game Systems/CanonicalFieldInteraction.md]: BTANINIT current-unit movie families",
+   "reference_counts": {}
+  },
+  {
+   "name": "$2$CCINIT",
+   "packed_id": "0x2000114",
+   "namespace": 2,
+   "layer": "APPEND02",
+   "sha256": "79d6e8b171694d02afc81d3f3b45babd61993cc381998978ee1750d4637cd2aa",
+   "instructions": 166,
+   "caller_class": [
+    "table-dispatched(CALCCC)"
+   ],
+   "callers": [
+    {
+     "caller": "CALCCC",
+     "addr": "0x5a",
+     "kind": "table-row-15",
+     "table": "0x3d4260"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Battle callback bank (CALCCC)",
+   "description": "Dispatch row 15 callback bank used by CALCCC [namespace-2 variant of CCINIT]",
+   "evidence": "[code:CALCCC@0x5a]: row 15; [doc:Doc/Game Systems/CombatBoundaryEvidence.md]: CALCCC and CALCARM use callback banks 0x3D4260/0x3D4280",
+   "reference_counts": {}
+  },
+  {
+   "name": "$2$CDINIT",
+   "packed_id": "0x2000116",
+   "namespace": 2,
+   "layer": "APPEND02",
+   "sha256": "f79b176eef09051dd50e5b78cd6e21704430eff9d5def93cf7fe18798ed5feb4",
+   "instructions": 1,
+   "caller_class": [
+    "table-dispatched(FIELD)"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x82db",
+     "kind": "table-row-17",
+     "table": "0x3d42a0"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Cards",
+   "description": "Dispatch row 17: card-data initializer; FIELD calls it per namespace [namespace-2 variant of CDINIT]",
+   "evidence": "[code:FIELD@0x82db]: row 17; [doc:Doc/Readable_BIN_Files/Docs/kamidori-script-analysis.md]: Cards CDINIT/CDINIT2",
+   "reference_counts": {}
+  },
+  {
+   "name": "$2$COINIT",
+   "packed_id": "0x2000115",
+   "namespace": 2,
+   "layer": "APPEND02",
+   "sha256": "3b65c0640b41f53724ca59d49f5c9539dc5dd56d2c8450084ab3231112aa5136",
+   "instructions": 1,
+   "caller_class": [
+    "table-dispatched(CALCARM)"
+   ],
+   "callers": [
+    {
+     "caller": "CALCARM",
+     "addr": "0x7f",
+     "kind": "table-row-16",
+     "table": "0x3d4280"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Battle callback bank (CALCARM)",
+   "description": "Dispatch row 16 callback bank used by CALCARM [namespace-2 variant of COINIT]",
+   "evidence": "[code:CALCARM@0x7f]: row 16; [doc:Doc/Game Systems/CombatBoundaryEvidence.md]: 0x3D4280 bank",
+   "reference_counts": {}
+  },
+  {
+   "name": "$2$MPINIT",
+   "packed_id": "0x2000117",
+   "namespace": 2,
+   "layer": "APPEND02",
+   "sha256": "7952b98b8ebbb28bf7cbc80915fca26e25b0c83e6e84ac4051f775045293d2cb",
+   "instructions": 105,
+   "caller_class": [
+    "table-dispatched(FIELD)"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x509",
+     "kind": "table-row-18",
+     "table": "0x3d42c0"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Map size, labyrinth and floor",
+   "description": "Writes map width G[0x4287] and height G[0x4288] per (labyrinth, floor) guard; sets land capacity G[0x378E]=53*53 [namespace-2 variant of MPINIT]",
+   "evidence": "[code:MPINIT@0x0c,0x11,0x32,0x37]: writes 0x4287/0x4288; [code:MPINIT@0x07]: copy to 0x378E; [code:FIELD@0x509]: dispatch row 18; [doc:Doc/Readable_BIN_Files/Docs/kamidori-script-analysis.md]: MPINIT arrays",
+   "reference_counts": {}
+  },
+  {
+   "name": "$2$SCJUMP",
+   "packed_id": "0x200010d",
+   "namespace": 2,
+   "layer": "APPEND02",
+   "sha256": "780b9efcf1b3520dd29e8144cda27698a4f32232d47db0596509ac3a0f76f891",
+   "instructions": 974,
+   "caller_class": [
+    "table-dispatched(FIELD)",
+    "table-dispatched(SETSTUDIOCH)"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x2eb",
+     "kind": "table-row-8",
+     "table": "0x3d4180"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0xa7a8",
+     "kind": "table-row-8",
+     "table": "0x3d4180"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0xca74",
+     "kind": "table-row-8",
+     "table": "0x3d4180"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0xcacf",
+     "kind": "table-row-8",
+     "table": "0x3d4180"
+    },
+    {
+     "caller": "SETSTUDIOCH",
+     "addr": "0x5b",
+     "kind": "table-row-8",
+     "table": "0x3d4180"
+    }
+   ],
+   "n_callers": 5,
+   "category": "Triggers, events and scenarios",
+   "description": "Per-namespace scenario/event dispatcher reached through dispatch row 8; scenario IDs intentionally not listed [namespace-2 variant of SCJUMP]",
+   "evidence": "[code:FIELD@0x2eb,0xa7a8,0xca74,0xcacf]: computed call through 0x3D4180; [doc:Doc/Readable_BIN_Files/Docs/kamidori-script-analysis.md]: SCINIT/SCJUMP dispatch",
+   "reference_counts": {}
+  },
+  {
+   "name": "$2$STAGEREADY",
+   "packed_id": "0x200011b",
+   "namespace": 2,
+   "layer": "APPEND02",
+   "sha256": "f88941d7e1464ccca74dca2a18174e216fbfe2cf71ae2531d0a8c066c48132e8",
+   "instructions": 68,
+   "caller_class": [
+    "table-dispatched(FIELD)"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x338d",
+     "kind": "table-row-4",
+     "table": "0x3d4100"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0xa812",
+     "kind": "table-row-4",
+     "table": "0x3d4100"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Stage ready hook",
+   "description": "Dispatch row 4: per-stage ready/setup routine, called from FIELD with the namespace loop [namespace-2 variant of STAGEREADY]",
+   "evidence": "[code:FIELD@0x338d,0xa812]: computed call through 0x3D4100; body [name-only]",
+   "reference_counts": {}
+  },
+  {
+   "name": "$2$STINIT",
+   "packed_id": "0x2000118",
+   "namespace": 2,
+   "layer": "APPEND02",
+   "sha256": "c03513d59b0219a7e76973cfc4bd38210eae888476f97c0b0dd319e03e3580b8",
+   "instructions": 1689,
+   "caller_class": [
+    "table-dispatched(FIELD)",
+    "table-dispatched(INFO3)"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x521",
+     "kind": "table-row-19",
+     "table": "0x3d42e0"
+    },
+    {
+     "caller": "INFO3",
+     "addr": "0xc12",
+     "kind": "table-row-19",
+     "table": "0x3d42e0"
+    },
+    {
+     "caller": "INFO3",
+     "addr": "0xd1a",
+     "kind": "table-row-19",
+     "table": "0x3d42e0"
+    }
+   ],
+   "n_callers": 3,
+   "category": "Stage data (objects, spawns, caps)",
+   "description": "Per-stage writer: object-kind cells, enemy spawn records and cap cells selected by stage ID G[0x378B] [namespace-2 variant of STINIT]",
+   "evidence": "[doc:Doc/Game Systems/Tables/StageSpawnRecordSchema.md]; [doc:Doc/Game Systems/Tables/RegisteredStageStartupChildren.md]; [code:FIELD@0x521]: dispatch row 19; [code:STINIT refs: OBJ 8737, SPAWN 6574, CAP 4239]",
+   "reference_counts": {}
+  },
+  {
+   "name": "$3$BTANINIT",
+   "packed_id": "0x3000248",
+   "namespace": 3,
+   "layer": "APPEND03",
+   "sha256": "01ae33e1a03f6a805d2845df025547bdb4f463cef0f5bfd1451b06cb89e7d75d",
+   "instructions": 15,
+   "caller_class": [
+    "table-dispatched(BTL)"
+   ],
+   "callers": [
+    {
+     "caller": "BTL",
+     "addr": "0x3acb",
+     "kind": "table-row-9",
+     "table": "0x3d41a0"
+    },
+    {
+     "caller": "BTL",
+     "addr": "0x3b59",
+     "kind": "table-row-9",
+     "table": "0x3d41a0"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Battle animation initializer",
+   "description": "Dispatch row 9: battle movie/animation source setup, called from BTL [namespace-3 variant of BTANINIT]",
+   "evidence": "[code:BTL@0x3acb,0x3b59]: row 9; [doc:Doc/Game Systems/CanonicalFieldInteraction.md]: BTANINIT current-unit movie families",
+   "reference_counts": {}
+  },
+  {
+   "name": "$3$CCINIT",
+   "packed_id": "0x300024e",
+   "namespace": 3,
+   "layer": "APPEND03",
+   "sha256": "b90a276a914f94643c8996db0af5673b0d99444079abca9a7ce9d5aed196a398",
+   "instructions": 586,
+   "caller_class": [
+    "table-dispatched(CALCCC)"
+   ],
+   "callers": [
+    {
+     "caller": "CALCCC",
+     "addr": "0x5a",
+     "kind": "table-row-15",
+     "table": "0x3d4260"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Battle callback bank (CALCCC)",
+   "description": "Dispatch row 15 callback bank used by CALCCC [namespace-3 variant of CCINIT]",
+   "evidence": "[code:CALCCC@0x5a]: row 15; [doc:Doc/Game Systems/CombatBoundaryEvidence.md]: CALCCC and CALCARM use callback banks 0x3D4260/0x3D4280",
+   "reference_counts": {}
+  },
+  {
+   "name": "$3$CDINIT",
+   "packed_id": "0x3000250",
+   "namespace": 3,
+   "layer": "APPEND03",
+   "sha256": "4f88cd4886ec0b8fe4665c499223a63e3be180fedaae2de40a8a9501c29aa904",
+   "instructions": 86,
+   "caller_class": [
+    "table-dispatched(FIELD)"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x82db",
+     "kind": "table-row-17",
+     "table": "0x3d42a0"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Cards",
+   "description": "Dispatch row 17: card-data initializer; FIELD calls it per namespace [namespace-3 variant of CDINIT]",
+   "evidence": "[code:FIELD@0x82db]: row 17; [doc:Doc/Readable_BIN_Files/Docs/kamidori-script-analysis.md]: Cards CDINIT/CDINIT2",
+   "reference_counts": {}
+  },
+  {
+   "name": "$3$COINIT",
+   "packed_id": "0x300024f",
+   "namespace": 3,
+   "layer": "APPEND03",
+   "sha256": "d8ffc4f299c0520740b5f4150aa9d5fc5db0215a7cf1641461adb1fb3600c985",
+   "instructions": 1,
+   "caller_class": [
+    "table-dispatched(CALCARM)"
+   ],
+   "callers": [
+    {
+     "caller": "CALCARM",
+     "addr": "0x7f",
+     "kind": "table-row-16",
+     "table": "0x3d4280"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Battle callback bank (CALCARM)",
+   "description": "Dispatch row 16 callback bank used by CALCARM [namespace-3 variant of COINIT]",
+   "evidence": "[code:CALCARM@0x7f]: row 16; [doc:Doc/Game Systems/CombatBoundaryEvidence.md]: 0x3D4280 bank",
+   "reference_counts": {}
+  },
+  {
+   "name": "$3$MPINIT",
+   "packed_id": "0x3000251",
+   "namespace": 3,
+   "layer": "APPEND03",
+   "sha256": "76b0ef884c2e8ef965abd39eeb29dd9d22ed2b166b1e557237a1787bbf7a2319",
+   "instructions": 498,
+   "caller_class": [
+    "table-dispatched(FIELD)"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x509",
+     "kind": "table-row-18",
+     "table": "0x3d42c0"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Map size, labyrinth and floor",
+   "description": "Writes map width G[0x4287] and height G[0x4288] per (labyrinth, floor) guard; sets land capacity G[0x378E]=53*53 [namespace-3 variant of MPINIT]",
+   "evidence": "[code:MPINIT@0x0c,0x11,0x32,0x37]: writes 0x4287/0x4288; [code:MPINIT@0x07]: copy to 0x378E; [code:FIELD@0x509]: dispatch row 18; [doc:Doc/Readable_BIN_Files/Docs/kamidori-script-analysis.md]: MPINIT arrays",
+   "reference_counts": {}
+  },
+  {
+   "name": "$3$SCJUMP",
+   "packed_id": "0x3000247",
+   "namespace": 3,
+   "layer": "APPEND03",
+   "sha256": "a78797ea2faa026644a2ecdff1afbcc473abadea26813f8affb8c0335b33ce10",
+   "instructions": 3547,
+   "caller_class": [
+    "table-dispatched(FIELD)",
+    "table-dispatched(SETSTUDIOCH)"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x2eb",
+     "kind": "table-row-8",
+     "table": "0x3d4180"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0xa7a8",
+     "kind": "table-row-8",
+     "table": "0x3d4180"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0xca74",
+     "kind": "table-row-8",
+     "table": "0x3d4180"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0xcacf",
+     "kind": "table-row-8",
+     "table": "0x3d4180"
+    },
+    {
+     "caller": "SETSTUDIOCH",
+     "addr": "0x5b",
+     "kind": "table-row-8",
+     "table": "0x3d4180"
+    }
+   ],
+   "n_callers": 5,
+   "category": "Triggers, events and scenarios",
+   "description": "Per-namespace scenario/event dispatcher reached through dispatch row 8; scenario IDs intentionally not listed [namespace-3 variant of SCJUMP]",
+   "evidence": "[code:FIELD@0x2eb,0xa7a8,0xca74,0xcacf]: computed call through 0x3D4180; [doc:Doc/Readable_BIN_Files/Docs/kamidori-script-analysis.md]: SCINIT/SCJUMP dispatch",
+   "reference_counts": {}
+  },
+  {
+   "name": "$3$STAGEREADY",
+   "packed_id": "0x3000255",
+   "namespace": 3,
+   "layer": "APPEND03",
+   "sha256": "1f2cc2b3dd993f322b323310ccf9bc0474620341a5ca2e8e0eefff78259d3fa8",
+   "instructions": 37,
+   "caller_class": [
+    "table-dispatched(FIELD)"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x338d",
+     "kind": "table-row-4",
+     "table": "0x3d4100"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0xa812",
+     "kind": "table-row-4",
+     "table": "0x3d4100"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Stage ready hook",
+   "description": "Dispatch row 4: per-stage ready/setup routine, called from FIELD with the namespace loop [namespace-3 variant of STAGEREADY]",
+   "evidence": "[code:FIELD@0x338d,0xa812]: computed call through 0x3D4100; body [name-only]",
+   "reference_counts": {}
+  },
+  {
+   "name": "$3$STINIT",
+   "packed_id": "0x3000252",
+   "namespace": 3,
+   "layer": "APPEND03",
+   "sha256": "f657212443cc4c9d0b8afca8b25e8cc7f8dbcb335cb19cc9940cb6c6c102c1bb",
+   "instructions": 5490,
+   "caller_class": [
+    "table-dispatched(FIELD)",
+    "table-dispatched(INFO3)"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x521",
+     "kind": "table-row-19",
+     "table": "0x3d42e0"
+    },
+    {
+     "caller": "INFO3",
+     "addr": "0xc12",
+     "kind": "table-row-19",
+     "table": "0x3d42e0"
+    },
+    {
+     "caller": "INFO3",
+     "addr": "0xd1a",
+     "kind": "table-row-19",
+     "table": "0x3d42e0"
+    }
+   ],
+   "n_callers": 3,
+   "category": "Stage data (objects, spawns, caps)",
+   "description": "Per-stage writer: object-kind cells, enemy spawn records and cap cells selected by stage ID G[0x378B] [namespace-3 variant of STINIT]",
+   "evidence": "[doc:Doc/Game Systems/Tables/StageSpawnRecordSchema.md]; [doc:Doc/Game Systems/Tables/RegisteredStageStartupChildren.md]; [code:FIELD@0x521]: dispatch row 19; [code:STINIT refs: OBJ 8737, SPAWN 6574, CAP 4239]",
+   "reference_counts": {}
+  },
+  {
+   "name": "ADDEN",
+   "packed_id": "0x2d26",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "175e850b7ac1a33f9dd2cf068e7900e3cbd7d7e94f804353c0575e59abb8af9f",
+   "instructions": 158,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x9a44",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x9e9f",
+     "kind": "literal"
+    },
+    {
+     "caller": "$2$STAGEREADY",
+     "addr": "0xc2",
+     "kind": "literal"
+    },
+    {
+     "caller": "$2$STAGEREADY",
+     "addr": "0xfb",
+     "kind": "literal"
+    },
+    {
+     "caller": "$2$STAGEREADY",
+     "addr": "0x151",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x1975",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x1987",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x1999",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x19ab",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x19ce",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 21,
+   "category": "Enemy spawn",
+   "description": "Enemy/record placement into participant slots 10 to 48",
+   "evidence": "[doc:Doc/Game Systems/AI/RecordSpawnSlot.md]; [code:FIELD@0x9a44]",
+   "reference_counts": {
+    "PART": 25,
+    "SPAWN": 1,
+    "DIM": 2
+   }
+  },
+  {
+   "name": "ADDEXP",
+   "packed_id": "0x3440",
+   "namespace": 0,
+   "layer": "patch",
+   "sha256": "da7230a96f39df62686d13fa61c5e8ca4504d7584ac0b0bc2423d9563e4772df",
+   "instructions": 284,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x67c0",
+     "kind": "literal"
+    },
+    {
+     "caller": "COMMITBTL",
+     "addr": "0x43e",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Experience and growth",
+   "description": "Adds experience/growth to unit state; writes participant index G[0x2D2845]",
+   "evidence": "[doc:Doc/Readable_BIN_Files/Docs/kamidori-databases-analysis.md]: growth vector 0x2C222C consumers ADDEXP/SETEN/UNITECH; [code:ADDEXP refs: UNIT 51, PART 15]",
+   "reference_counts": {
+    "PART": 15,
+    "UNIT": 51,
+    "DEFVEC": 1,
+    "REWARD": 2,
+    "LVL": 1
+   }
+  },
+  {
+   "name": "ADDILL",
+   "packed_id": "0x343c",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "1510296cfc224fa034e1830d5320a0aa40fdc4f8a710e62ed0714e51eea8175c",
+   "instructions": 5,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x5d1e",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x828f",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x86a8",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x97f8",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x1035",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x1047",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x1059",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x106b",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x1137",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x1149",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 38,
+   "category": "Status effects",
+   "description": "Status application wrapper (dispatches ADDILLSUB)",
+   "evidence": "[doc:Doc/Game Systems/Combat/StatusGateAndApplication.md]",
+   "reference_counts": {}
+  },
+  {
+   "name": "ADDILLSUB",
+   "packed_id": "0x4439",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "4790bd0dd5505a6893aedf9aad6ecfd09ea87ebba67f7252f771811d08136063",
+   "instructions": 55,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "USEITEM",
+     "addr": "0x524",
+     "kind": "literal"
+    },
+    {
+     "caller": "ADDILL",
+     "addr": "0x1",
+     "kind": "literal"
+    },
+    {
+     "caller": "EQUIP",
+     "addr": "0x17d",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 3,
+   "category": "Status effects",
+   "description": "Status application body",
+   "evidence": "[doc:Doc/Game Systems/Combat/StatusGateAndApplication.md]",
+   "reference_counts": {
+    "PART": 19
+   }
+  },
+  {
+   "name": "ADDITEM",
+   "packed_id": "0x5d",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "ede40f5e321869014a5d440463706d11b9c7348e9b14b51fa4c82658f89d9e0f",
+   "instructions": 74,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x7c03",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x7eca",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x85c7",
+     "kind": "literal"
+    },
+    {
+     "caller": "CHECKIMPROVE",
+     "addr": "0x143",
+     "kind": "literal"
+    },
+    {
+     "caller": "REWARD",
+     "addr": "0x955",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGECLEAR",
+     "addr": "0xdae",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 6,
+   "category": "Items",
+   "description": "Adds an item",
+   "evidence": "[code:FIELD@0x7c03]; body [name-only]",
+   "reference_counts": {
+    "UNIT": 22
+   }
+  },
+  {
+   "name": "ADDSTOCK",
+   "packed_id": "0x4449",
+   "namespace": 0,
+   "layer": "patch",
+   "sha256": "8b1c9c2f102c75beb2006c58f98c2493766b3f9ac3e116a93e4f548b89489c7e",
+   "instructions": 61,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FELLOW",
+     "addr": "0x1034",
+     "kind": "literal"
+    },
+    {
+     "caller": "FELLOW",
+     "addr": "0x10f4",
+     "kind": "literal"
+    },
+    {
+     "caller": "FELLOW",
+     "addr": "0x1368",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 3,
+   "category": "Shop and stock",
+   "description": "Adds shop stock",
+   "evidence": "[doc:Doc/Readable_BIN_Files/Docs/kamidori-script-analysis.md]: SALE/ADDSTOCK/CALCSETTLE",
+   "reference_counts": {
+    "UNIT": 8
+   }
+  },
+  {
+   "name": "AIM",
+   "packed_id": "0x4474",
+   "namespace": 0,
+   "layer": "patch",
+   "sha256": "64aaaf482c2a221dd33f974114e4cb4ca4fd1ea87165506c33eff6b1b067fc4c",
+   "instructions": 275,
+   "caller_class": [
+    "FIELD-direct"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x1396",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x288d",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x935c",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 3,
+   "category": "Targeting",
+   "description": "Aim and targeting selection",
+   "evidence": "[code:FIELD@0x1396]; [name-only]",
+   "reference_counts": {
+    "STAGE": 22
+   }
+  },
+  {
+   "name": "BOMBSEEK",
+   "packed_id": "0x4497",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "156433d618960dff567816cdeea80d03cbcee8965a151264a310850f61685f3c",
+   "instructions": 276,
+   "caller_class": [
+    "FIELD-direct"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0xc3cd",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Bomb and area effects",
+   "description": "Bomb template and area propagation geometry",
+   "evidence": "[doc:Doc/Game Systems/AI/BombseekGeometry.md]; [code:FIELD@0xc3cd]",
+   "reference_counts": {
+    "GRID": 1,
+    "RTBL": 1,
+    "STAGE": 1,
+    "DIM": 2
+   }
+  },
+  {
+   "name": "BTANINIT",
+   "packed_id": "0x3438",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "013de291402e812a4a053c54b7a4f104ef77358bb529cde8614d54ae51dc8a32",
+   "instructions": 4529,
+   "caller_class": [
+    "table-dispatched(BTL)"
+   ],
+   "callers": [
+    {
+     "caller": "BTL",
+     "addr": "0x3acb",
+     "kind": "table-row-9",
+     "table": "0x3d41a0"
+    },
+    {
+     "caller": "BTL",
+     "addr": "0x3b59",
+     "kind": "table-row-9",
+     "table": "0x3d41a0"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Battle animation initializer",
+   "description": "Dispatch row 9: battle movie/animation source setup, called from BTL",
+   "evidence": "[code:BTL@0x3acb,0x3b59]: row 9; [doc:Doc/Game Systems/CanonicalFieldInteraction.md]: BTANINIT current-unit movie families",
+   "reference_counts": {}
+  },
+  {
+   "name": "BTL",
+   "packed_id": "0x448f",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "0bf7a2c1c3168a9d1b33f2b93926beec789a6c86e721a6060e6f94a544a61ac4",
+   "instructions": 3069,
+   "caller_class": [
+    "FIELD-direct"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x8e00",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Battle entry",
+   "description": "Battle entry and resolution from FIELD",
+   "evidence": "[code:FIELD@0x8e00]; [doc:Doc/Game Systems/CanonicalBattleMusicComposition603.md]: FIELD literal alternatives",
+   "reference_counts": {
+    "GRID": 2,
+    "LAND": 16,
+    "PART": 14,
+    "REWARD": 7,
+    "LVL": 2,
+    "DISP": 4,
+    "UNIT": 10
+   }
+  },
+  {
+   "name": "BTRTN",
+   "packed_id": "0x3448",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "2441b27c5b0442700c4a395397345cae90d0674e1d1f669405ab2610983c12ce",
+   "instructions": 122,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x8d20",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x8d59",
+     "kind": "literal"
+    },
+    {
+     "caller": "SELACT",
+     "addr": "0x741",
+     "kind": "literal"
+    },
+    {
+     "caller": "SELACT",
+     "addr": "0x75c",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 4,
+   "category": "Battle routines (AI)",
+   "description": "Paired-participant battle routine (CALCSCOPE, BTRTN, CALCBTPARAM sequence)",
+   "evidence": "[doc:Doc/Game Systems/AI/FieldBattleRoutineCallOrder.md]; [code:FIELD@0x8d20,0x8d59]",
+   "reference_counts": {
+    "PART": 6,
+    "REWARD": 1
+   }
+  },
+  {
+   "name": "CALCARM",
+   "packed_id": "0x4452",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "24aa2666c227e47c6aa95bf019dd488a64671eb337b69eb74b1fb970f82ba896",
+   "instructions": 149,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "CALCREVISE",
+     "addr": "0x229",
+     "kind": "literal"
+    },
+    {
+     "caller": "DRAWTOOLTIP",
+     "addr": "0x84",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Equipment vector",
+   "description": "Equipment/arm vector calculation (dispatch row 16 callback bank)",
+   "evidence": "[doc:Doc/Game Systems/Tables/CALCARM-equipment-vector.md]",
+   "reference_counts": {
+    "UNIT": 10,
+    "DISP": 2
+   }
+  },
+  {
+   "name": "CALCARR",
+   "packed_id": "0x4440",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "1c093b86a1fc87b9c59a4bfc73d0519fae3183bc0ef06fcaa64ec34d86df61ca",
+   "instructions": 12,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "SAVE",
+     "addr": "0xda4",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Studio and furniture",
+   "description": "Array calculation on the SAVE path",
+   "evidence": "[doc:Doc/Game Systems/CanonicalSave663.md]",
+   "reference_counts": {}
+  },
+  {
+   "name": "CALCBTPARAM",
+   "packed_id": "0x3431",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "cce6d699c2b34279fe25e1ade5943aaada937a02512accbb974d387a134e7037",
+   "instructions": 391,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x6268",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x8d5c",
+     "kind": "literal"
+    },
+    {
+     "caller": "SELACT",
+     "addr": "0x115",
+     "kind": "literal"
+    },
+    {
+     "caller": "SELACT",
+     "addr": "0x563",
+     "kind": "literal"
+    },
+    {
+     "caller": "SELACT",
+     "addr": "0xb2f",
+     "kind": "literal"
+    },
+    {
+     "caller": "CALCDMG",
+     "addr": "0xe5",
+     "kind": "literal"
+    },
+    {
+     "caller": "CALCDMG",
+     "addr": "0x11c",
+     "kind": "literal"
+    },
+    {
+     "caller": "BTL",
+     "addr": "0x4b7",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 8,
+   "category": "Battle parameters",
+   "description": "Battle parameter calculation; writes participant argument and coordinate bonuses",
+   "evidence": "[doc:Doc/Game Systems/Combat/Terrain/CoordinateBonus.md]: CALCBTPARAM words 0x3D8..0x417",
+   "reference_counts": {
+    "PART": 3,
+    "OBJ": 1,
+    "LAND": 5
+   }
+  },
+  {
+   "name": "CALCCC",
+   "packed_id": "0xd1",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "c05fdfc3705649a76f3efa4c0d98a0ed8cbed8a86ba0bf737255b47b2c19cb23",
+   "instructions": 132,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "ADDEXP",
+     "addr": "0x416",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Battle callback bank (CALCCC)",
+   "description": "CC/growth chain; dispatches row 15 callback bank",
+   "evidence": "[code:CALCCC@0x5a]: row 15; [doc:Doc/Game Systems/CombatBoundaryEvidence.md]: ADDEXP chain",
+   "reference_counts": {
+    "DISP": 2,
+    "UNIT": 22
+   }
+  },
+  {
+   "name": "CALCDMG",
+   "packed_id": "0x3435",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "abfc81db91d6c3aa9f6772a3a97a413310635ad5dcce63716d739ef708d05c2c",
+   "instructions": 795,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x626b",
+     "kind": "literal"
+    },
+    {
+     "caller": "BTL",
+     "addr": "0x1574",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Damage",
+   "description": "Damage calculation for battles",
+   "evidence": "[doc:Doc/Game Systems/CanonicalGameSessionHost.md]: CALCDMG writes battle globals",
+   "reference_counts": {
+    "REWARD": 4,
+    "LAND": 8,
+    "PART": 4
+   }
+  },
+  {
+   "name": "CALCILL",
+   "packed_id": "0x343b",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "a11d11c01a3b4d436e48d0c55a9d21328ee510695a6958a86fb938d659903dbf",
+   "instructions": 25,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "CALCDMG",
+     "addr": "0x1331",
+     "kind": "literal"
+    },
+    {
+     "caller": "CALCDMG",
+     "addr": "0x1377",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Status effects",
+   "description": "Status-ailment eligibility and roll",
+   "evidence": "[doc:Doc/Game Systems/Combat/StatusGateAndApplication.md]",
+   "reference_counts": {
+    "PART": 3,
+    "REWARD": 1,
+    "LAND": 2
+   }
+  },
+  {
+   "name": "CALCOCC",
+   "packed_id": "0x4490",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "317d1f95127642109e8b3b4039c2247205f461ff572132998f82b87b0c8995a6",
+   "instructions": 216,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0xa461",
+     "kind": "literal"
+    },
+    {
+     "caller": "RENDERMAP",
+     "addr": "0x256",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Occupancy and control",
+   "description": "Computes room/hall occupancy and control coordinates",
+   "evidence": "[doc:Doc/Game Systems/Combat/OccupancyCoordinateSchema.md]; [code:CALCOCC refs: OBJ 4, ROOM 3, GRID2 5]",
+   "reference_counts": {
+    "OBJ": 4,
+    "ROOM": 3,
+    "STAGE": 3,
+    "GRID2": 5,
+    "RTBL": 1,
+    "DIM": 2,
+    "GRID": 1,
+    "LAND": 1
+   }
+  },
+  {
+   "name": "CALCREVISE",
+   "packed_id": "0x343d",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "681d90c565768e1a1ce3114b646aff2e63024a4aa32e4d4db63428975a0c90db",
+   "instructions": 315,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x4a2",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x90bd",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x9ada",
+     "kind": "literal"
+    },
+    {
+     "caller": "SETEN",
+     "addr": "0x66c",
+     "kind": "literal"
+    },
+    {
+     "caller": "FELLOW",
+     "addr": "0x421f",
+     "kind": "literal"
+    },
+    {
+     "caller": "USEITEM",
+     "addr": "0x62c",
+     "kind": "literal"
+    },
+    {
+     "caller": "USEITEM",
+     "addr": "0x643",
+     "kind": "literal"
+    },
+    {
+     "caller": "SETCH",
+     "addr": "0x309",
+     "kind": "literal"
+    },
+    {
+     "caller": "ADDILL",
+     "addr": "0x4",
+     "kind": "literal"
+    },
+    {
+     "caller": "ADDEXP",
+     "addr": "0x672",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 13,
+   "category": "Stat revision",
+   "description": "Recomputes revised stats and equipment vector",
+   "evidence": "[doc:Doc/Game Systems/Tables/FieldMeanings/RevisionFields.md]; [code:FIELD@0x4a2]",
+   "reference_counts": {
+    "PART": 70,
+    "UNIT": 7
+   }
+  },
+  {
+   "name": "CALCSCOPE",
+   "packed_id": "0x3447",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "c6b80d4c7a1279a57be634b9f8eb6a3a8955fb47d6033db2e03ae634b5c656f8",
+   "instructions": 266,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x3691",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x8d56",
+     "kind": "literal"
+    },
+    {
+     "caller": "SELACT",
+     "addr": "0x739",
+     "kind": "literal"
+    },
+    {
+     "caller": "SELACT",
+     "addr": "0x770",
+     "kind": "literal"
+    },
+    {
+     "caller": "MVRTN",
+     "addr": "0xba",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 5,
+   "category": "Range and scope",
+   "description": "Eligibility, position and action list for range/scope",
+   "evidence": "[doc:Doc/Game Systems/AI/CalcscopeComplete.md]",
+   "reference_counts": {
+    "LAND": 4,
+    "PART": 13,
+    "GRID": 2
+   }
+  },
+  {
+   "name": "CALCSUPPORT",
+   "packed_id": "0x343a",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "3563d6208229f213ec73aea601ccfd1dcc7dafb6fa72499bce43b00f391a973f",
+   "instructions": 126,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "STATUS",
+     "addr": "0x196",
+     "kind": "literal"
+    },
+    {
+     "caller": "CALCBTPARAM",
+     "addr": "0x3fb",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Terrain support",
+   "description": "Terrain-property support bonus lookup",
+   "evidence": "[doc:Doc/Game Systems/Combat/Terrain/CompleteSupportComposition.md]; [code:CALCSUPPORT refs: GRID 3, LAND 4]",
+   "reference_counts": {
+    "GRID": 3,
+    "LAND": 4,
+    "PART": 3
+   }
+  },
+  {
+   "name": "CCINIT",
+   "packed_id": "0x4523",
+   "namespace": 0,
+   "layer": "patch",
+   "sha256": "a673bf441af3b0b4f3b6799401f39d476904e8183e77d55fd888f65f4404d038",
+   "instructions": 3461,
+   "caller_class": [
+    "table-dispatched(CALCCC)"
+   ],
+   "callers": [
+    {
+     "caller": "CALCCC",
+     "addr": "0x5a",
+     "kind": "table-row-15",
+     "table": "0x3d4260"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Battle callback bank (CALCCC)",
+   "description": "Dispatch row 15 callback bank used by CALCCC",
+   "evidence": "[code:CALCCC@0x5a]: row 15; [doc:Doc/Game Systems/CombatBoundaryEvidence.md]: CALCCC and CALCARM use callback banks 0x3D4260/0x3D4280",
+   "reference_counts": {
+    "UNIT": 412
+   }
+  },
+  {
+   "name": "CDINIT",
+   "packed_id": "0x4525",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "45377993ce1878cd815a204c33217e2244d15087746f25ed20512cd4f9abb543",
+   "instructions": 2065,
+   "caller_class": [
+    "table-dispatched(FIELD)"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x82db",
+     "kind": "table-row-17",
+     "table": "0x3d42a0"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Cards",
+   "description": "Dispatch row 17: card-data initializer; FIELD calls it per namespace",
+   "evidence": "[code:FIELD@0x82db]: row 17; [doc:Doc/Readable_BIN_Files/Docs/kamidori-script-analysis.md]: Cards CDINIT/CDINIT2",
+   "reference_counts": {}
+  },
+  {
+   "name": "CHECKCONFIG",
+   "packed_id": "0x44ee",
+   "namespace": 0,
+   "layer": "patch",
+   "sha256": "f0d3efd82065f4c843daef19962d4dbe497e7c4224d386a38e472e1d2034f529",
+   "instructions": 39,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "CONFIG1",
+     "addr": "0x552",
+     "kind": "literal"
+    },
+    {
+     "caller": "CONFIG2",
+     "addr": "0x7bb",
+     "kind": "literal"
+    },
+    {
+     "caller": "CONFIG3",
+     "addr": "0x700",
+     "kind": "literal"
+    },
+    {
+     "caller": "CONFIG4",
+     "addr": "0xb7f",
+     "kind": "literal"
+    },
+    {
+     "caller": "CONFIG5",
+     "addr": "0x6c1",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 5,
+   "category": "Config menu",
+   "description": "Config validation and redraw",
+   "evidence": "[doc:Doc/Game Systems/CanonicalConfig662.md]",
+   "reference_counts": {}
+  },
+  {
+   "name": "CHECKCONTRACT",
+   "packed_id": "0x443e",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "649d011ebb6f8923a202ba399821d5f0ded9ed9282ec9f6ed47e0aca990fd21d",
+   "instructions": 149,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "INFO",
+     "addr": "0x0",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Contract and stage re-init",
+   "description": "Checks the contract, then the stage re-init (MPINIT, STINIT, SETOBJ, SETSTAGEFLAG, CALCOCC)",
+   "evidence": "[doc:Doc/Game Systems/CanonicalFieldInteraction.md]: step 2 of the stage re-init order",
+   "reference_counts": {}
+  },
+  {
+   "name": "CHECKIMPROVE",
+   "packed_id": "0x3441",
+   "namespace": 0,
+   "layer": "patch",
+   "sha256": "ad64a6eb13629af724339fb45262af64ce6f37ad5f1039dda418f0a7bfb94c65",
+   "instructions": 68,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x6805",
+     "kind": "literal"
+    },
+    {
+     "caller": "COMMITBTL",
+     "addr": "0x4c0",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Items",
+   "description": "Improvement check (equipment)",
+   "evidence": "[code:FIELD@0x6805]; [name-only]",
+   "reference_counts": {
+    "UNIT": 17,
+    "PART": 6
+   }
+  },
+  {
+   "name": "CHECKOBJ",
+   "packed_id": "0x4465",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "bb7b758d1dc8a2020499eb191c94fa40a32b5d5bf5904799ee7cd13b1001c828",
+   "instructions": 148,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x8a37",
+     "kind": "literal"
+    },
+    {
+     "caller": "FELLOW",
+     "addr": "0xb7c",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Objects, doors and keys",
+   "description": "Tests the object kind at a cell (door, lock and treasure checks), used by FIELD and FELLOW",
+   "evidence": "[doc:Doc/Game Systems/CanonicalPartyActions654.md]: CHECKOBJ/USEITEM tests; [code:CHECKOBJ refs: OBJ 7, LAND 11]",
+   "reference_counts": {
+    "OBJ": 7,
+    "LAND": 11,
+    "STAGE": 1,
+    "PART": 9
+   }
+  },
+  {
+   "name": "COINIT",
+   "packed_id": "0x4524",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "b198582ae06b044c2fe8c302fe6572ac95cd9c90892d36de553a9cf57ce4f032",
+   "instructions": 812,
+   "caller_class": [
+    "table-dispatched(CALCARM)"
+   ],
+   "callers": [
+    {
+     "caller": "CALCARM",
+     "addr": "0x7f",
+     "kind": "table-row-16",
+     "table": "0x3d4280"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Battle callback bank (CALCARM)",
+   "description": "Dispatch row 16 callback bank used by CALCARM",
+   "evidence": "[code:CALCARM@0x7f]: row 16; [doc:Doc/Game Systems/CombatBoundaryEvidence.md]: 0x3D4280 bank",
+   "reference_counts": {
+    "UNIT": 23
+   }
+  },
+  {
+   "name": "COMMITBTL",
+   "packed_id": "0x3439",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "359b789b9a679bee0eadecf51f88384cfa97d0119567416ce306ff887f10babd",
+   "instructions": 369,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x6773",
+     "kind": "literal"
+    },
+    {
+     "caller": "BTL",
+     "addr": "0x52d3",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Battle commit and rewards",
+   "description": "Commits battle results (ADDEXP, REWARD, damage)",
+   "evidence": "[doc:Doc/Game Systems/CombatAnimatedRuntime.md]: COMMITBTL/ADDEXP",
+   "reference_counts": {
+    "PART": 5,
+    "UNIT": 17,
+    "LVL": 3,
+    "REWARD": 2,
+    "LAND": 2
+   }
+  },
+  {
+   "name": "CONFIG",
+   "packed_id": "0x447a",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "edf071af1e7d25b4c3b072a41e58cc4f3be84652231ef6c71a0c634e8573a218",
+   "instructions": 165,
+   "caller_class": [
+    "FIELD-direct"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x291d",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Config menu",
+   "description": "Configuration menu root",
+   "evidence": "[doc:Doc/Game Systems/CanonicalConfig662.md]",
+   "reference_counts": {}
+  },
+  {
+   "name": "CONFIG1",
+   "packed_id": "0x44e6",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "1aecd463303c1f49fb3cec0f88850bfee21a0adae1d89c6607c730fcfa77f342",
+   "instructions": 879,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "CONFIG",
+     "addr": "0x3a",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Config menu",
+   "description": "Configuration page 1",
+   "evidence": "[doc:Doc/Game Systems/CanonicalConfig662.md]",
+   "reference_counts": {}
+  },
+  {
+   "name": "CONFIG2",
+   "packed_id": "0x44e7",
+   "namespace": 0,
+   "layer": "patch",
+   "sha256": "285ec65715db49666d235d2108b523f154fe1872c84ef41df4e17d379186d006",
+   "instructions": 1410,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "CONFIG",
+     "addr": "0x40",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Config menu",
+   "description": "Configuration page 2",
+   "evidence": "[doc:Doc/Game Systems/CanonicalConfig662.md]",
+   "reference_counts": {}
+  },
+  {
+   "name": "CONFIG3",
+   "packed_id": "0x44e8",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "2e9cb779533662660000105098cc5819540952f069f4963732a08c3bda31dbfa",
+   "instructions": 822,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "CONFIG",
+     "addr": "0x46",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Config menu",
+   "description": "Configuration page 3",
+   "evidence": "[doc:Doc/Game Systems/CanonicalConfig662.md]",
+   "reference_counts": {}
+  },
+  {
+   "name": "CONFIG4",
+   "packed_id": "0x44e9",
+   "namespace": 0,
+   "layer": "patch",
+   "sha256": "ddbd98366e17b2600e966302b950f9e8d0682fb6e82342cdfa4eb3545c465ea1",
+   "instructions": 1590,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "CONFIG",
+     "addr": "0x4c",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Config menu",
+   "description": "Configuration page 4",
+   "evidence": "[doc:Doc/Game Systems/CanonicalConfig662.md]",
+   "reference_counts": {}
+  },
+  {
+   "name": "CONFIG5",
+   "packed_id": "0x44ea",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "249afdcc1c2cadc871721122022c83cd90edc38c4bf52f72919a9ee13eb7e28f",
+   "instructions": 672,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "CONFIG",
+     "addr": "0x52",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Config menu",
+   "description": "Configuration page 5",
+   "evidence": "[doc:Doc/Game Systems/CanonicalConfig662.md]",
+   "reference_counts": {}
+  },
+  {
+   "name": "DELEN",
+   "packed_id": "0x2d39",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "6fa0d79c87b2d339f7a10f8869ceaba17d5cf64f2e7b83aa9abd743798e7cd84",
+   "instructions": 32,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "STAGEREADY",
+     "addr": "0xd67",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0xd70",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0xd9e",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0xe3a",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x164e",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x1657",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x1d9f",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x1dc0",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x1dfd",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x1fa2",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 10,
+   "category": "Enemy removal",
+   "description": "Removes an enemy or participant from the stage",
+   "evidence": "[code:STAGEREADY@0xd67]; [name-only]",
+   "reference_counts": {
+    "PART": 3
+   }
+  },
+  {
+   "name": "DELLAND",
+   "packed_id": "0x341a",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "9de5df9052ef8ad3ffab521a1a5350a4cc5b0f083ea1984ebfc67a02ec944e12",
+   "instructions": 36,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "$1$STAGEREADY",
+     "addr": "0x69",
+     "kind": "literal"
+    },
+    {
+     "caller": "$1$STAGEREADY",
+     "addr": "0x80",
+     "kind": "literal"
+    },
+    {
+     "caller": "$1$STAGEREADY",
+     "addr": "0x97",
+     "kind": "literal"
+    },
+    {
+     "caller": "$1$STAGEREADY",
+     "addr": "0xae",
+     "kind": "literal"
+    },
+    {
+     "caller": "$1$STAGEREADY",
+     "addr": "0xc6",
+     "kind": "literal"
+    },
+    {
+     "caller": "$1$STAGEREADY",
+     "addr": "0xdd",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0xd5e",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0xeb0",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0xec7",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0xede",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 55,
+   "category": "Map terrain removal",
+   "description": "Clears land-cell entries (namespace-1 STAGEREADY caller)",
+   "evidence": "[code:STAGEREADY@0x69 of namespace 1]; [name-only]",
+   "reference_counts": {
+    "GRID": 1,
+    "RTBL": 1,
+    "STAGE": 1
+   }
+  },
+  {
+   "name": "DIG",
+   "packed_id": "0x4499",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "95d46a7ab1da16e0c39c201881e469953ca3d885d4512ded1625ef5036a40b12",
+   "instructions": 63,
+   "caller_class": [
+    "FIELD-direct"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0xca1d",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Excavation and mining",
+   "description": "Dig/excavate action with reward roll from table 0x4F9DC",
+   "evidence": "[code:FIELD@0xca1d]: call; [doc:Doc/Readable_BIN_Files/Docs/kamidori-runtime-table-index.md]: 0x4F9DC lists DIG as consumer",
+   "reference_counts": {
+    "REWARD": 1
+   }
+  },
+  {
+   "name": "DRAWBUILD",
+   "packed_id": "0x444e",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "c1caa7fe80454f5096ce2ebee49355599dd03af419040d24620822bfbda0cf7a",
+   "instructions": 285,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FELLOW",
+     "addr": "0x1183",
+     "kind": "literal"
+    },
+    {
+     "caller": "FELLOW",
+     "addr": "0x13d0",
+     "kind": "literal"
+    },
+    {
+     "caller": "FELLOW",
+     "addr": "0x156f",
+     "kind": "literal"
+    },
+    {
+     "caller": "CONFIG1",
+     "addr": "0x727",
+     "kind": "literal"
+    },
+    {
+     "caller": "CONFIG1",
+     "addr": "0x7d5",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 5,
+   "category": "Studio build drawing",
+   "description": "Studio build drawing (FELLOW and CONFIG1 paths)",
+   "evidence": "[doc:Doc/Game Systems/CanonicalConfig662.md]: not reachable from FIELD (conflicts with the FELLOW literal call)",
+   "reference_counts": {
+    "PART": 4,
+    "UNIT": 3
+   }
+  },
+  {
+   "name": "DRAWCH",
+   "packed_id": "0x4455",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "58fe2c13e6ac55154af5ef28c06302f6ff16c05fa442dee8ca0e7f8181237cfc",
+   "instructions": 54,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x4db3",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x718a",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x9da9",
+     "kind": "literal"
+    },
+    {
+     "caller": "RENDERMAP",
+     "addr": "0xf8",
+     "kind": "literal"
+    },
+    {
+     "caller": "RENDERMAP",
+     "addr": "0x158",
+     "kind": "literal"
+    },
+    {
+     "caller": "WARPD",
+     "addr": "0x2e",
+     "kind": "literal"
+    },
+    {
+     "caller": "DRAWCHALL",
+     "addr": "0x5a",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 7,
+   "category": "Unit drawing",
+   "description": "Draws a unit on the map",
+   "evidence": "[code:FIELD@0x4db3]; [name-only]",
+   "reference_counts": {
+    "PART": 11,
+    "GRID": 1,
+    "RTBL": 1,
+    "STAGE": 1
+   }
+  },
+  {
+   "name": "DRAWCHALL",
+   "packed_id": "0x4495",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "df00f49d483a931c363c9b0d076829809c1a18a94cd552927004ab8c2b0d6ffc",
+   "instructions": 27,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0xad32",
+     "kind": "literal"
+    },
+    {
+     "caller": "CONFIG1",
+     "addr": "0x62c",
+     "kind": "literal"
+    },
+    {
+     "caller": "CONFIG1",
+     "addr": "0x661",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 3,
+   "category": "Config and party drawing",
+   "description": "Redraws all units (CONFIG1 items 12 and 13)",
+   "evidence": "[doc:Doc/Game Systems/CanonicalConfig662.md]: line 18",
+   "reference_counts": {
+    "PART": 1
+   }
+  },
+  {
+   "name": "DRAWCHP",
+   "packed_id": "0x3432",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "d39e38895435717ff4d52337e2f0e51f81d09167b3dc672fdbf3b318741cd43f",
+   "instructions": 419,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x2da3",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x2ddd",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x3072",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x32fa",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x4e25",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x51b5",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x57f8",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x5a12",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x5fba",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x69fd",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 38,
+   "category": "Unit drawing",
+   "description": "Draws unit portrait or part",
+   "evidence": "[code:FIELD@0x2da3]; [name-only]",
+   "reference_counts": {
+    "LVL": 2,
+    "STAGE": 4,
+    "PART": 4,
+    "UNIT": 2,
+    "LABFLR": 3
+   }
+  },
+  {
+   "name": "DRAWCHSTATE",
+   "packed_id": "0x4496",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "73df884767be9daf9c62f6f9e644802cae934642a8acfc566be7a9987e8ec24b",
+   "instructions": 89,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0xbbf4",
+     "kind": "literal"
+    },
+    {
+     "caller": "RENDERMAP",
+     "addr": "0x13b",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Unit drawing",
+   "description": "Draws unit status overlay",
+   "evidence": "[code:FIELD@0xbbf4]; [name-only]",
+   "reference_counts": {
+    "PART": 14,
+    "GRID": 1,
+    "LAND": 1,
+    "RTBL": 1,
+    "STAGE": 1
+   }
+  },
+  {
+   "name": "DRAWMAP",
+   "packed_id": "0x4493",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "5293da29761951578e2e736661aeefba5e044e0d99745d3f917a6546d2464235",
+   "instructions": 587,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0xad28",
+     "kind": "literal"
+    },
+    {
+     "caller": "RENDERMAP",
+     "addr": "0x259",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Map drawing",
+   "description": "Draws the tile map; FIELD order SETMAPTEX, READICON, DRAWMAP, DRAWOBJ, DRAWMINIMAP",
+   "evidence": "[doc:Doc/Readable_BIN_Files/Docs/NativeAdvText.md]: route line 262; [code:DRAWMAP refs: ROOM 26, LAND 19]",
+   "reference_counts": {
+    "ROOM": 26,
+    "GRID2": 5,
+    "DIM": 4,
+    "GRID": 7,
+    "LAND": 19,
+    "RTBL": 4,
+    "STAGE": 4
+   }
+  },
+  {
+   "name": "DRAWMINIMAP",
+   "packed_id": "0x4473",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "068277ed946c5e22f13c2c18d36694631836f0bb3a095bf0ccebfb6c7aaa3528",
+   "instructions": 504,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x12cd",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x2970",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x29c0",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x2a10",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x2a47",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x4e28",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x8f88",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0xad2e",
+     "kind": "literal"
+    },
+    {
+     "caller": "RENDERMAP",
+     "addr": "0x25c",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 9,
+   "category": "Minimap",
+   "description": "Minimap draw; window size is 32+10*W and 32+10*H from G[0x4287]/G[0x4288]",
+   "evidence": "[code:DRAWMINIMAP@0x18,0x1f,0x26,0x2d]: mul 10 of 0x4287/0x4288, add 32 into 0x2A2DE2/0x2A2DE3; [doc:Doc/Game Systems/CanonicalFieldControls661.md]",
+   "reference_counts": {
+    "DIM": 6,
+    "GRID": 10,
+    "LAND": 23,
+    "RTBL": 5,
+    "STAGE": 5,
+    "ROOM": 29,
+    "GRID2": 4
+   }
+  },
+  {
+   "name": "DRAWOBJ",
+   "packed_id": "0x4494",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "fda591bfd87c8e99e18ba59decd3f266ede9fbfdb716ebb0de860716d46fc07d",
+   "instructions": 70,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0xad2b",
+     "kind": "literal"
+    },
+    {
+     "caller": "RENDERMAP",
+     "addr": "0x2a3",
+     "kind": "literal"
+    },
+    {
+     "caller": "CONFIG1",
+     "addr": "0x629",
+     "kind": "literal"
+    },
+    {
+     "caller": "CONFIG1",
+     "addr": "0x65e",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 4,
+   "category": "Map objects drawing",
+   "description": "Draws object-kind sprites for the current stage (reads stage object cells)",
+   "evidence": "[doc:Doc/Readable_BIN_Files/Docs/NativeAdvText.md]: FIELD route SETMAPTEX, READICON, DRAWMAP, DRAWOBJ, DRAWMINIMAP; [code:DRAWOBJ refs: LAND 12]",
+   "reference_counts": {
+    "OBJ": 1,
+    "LAND": 12,
+    "STAGE": 2,
+    "RTBL": 1
+   }
+  },
+  {
+   "name": "DRAWSTUDIOCMD",
+   "packed_id": "0x445b",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "4b510436ad61129896d755b976947fe9270215d5c7b63a2c02d10fbaa0013996",
+   "instructions": 61,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "SAVE",
+     "addr": "0xb70",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Studio",
+   "description": "Studio command drawing (SAVE path)",
+   "evidence": "[doc:Doc/Game Systems/CanonicalSave663.md]",
+   "reference_counts": {}
+  },
+  {
+   "name": "DRAWSTUDIOLV",
+   "packed_id": "0x443b",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "a62950ccf175fca0d3e31a5bef227bb1bf466324264d47a746291e5a555c8ebb",
+   "instructions": 87,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "SAVE",
+     "addr": "0xb73",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Studio",
+   "description": "Studio level drawing (SAVE path)",
+   "evidence": "[doc:Doc/Game Systems/CanonicalSave663.md]",
+   "reference_counts": {}
+  },
+  {
+   "name": "DRAWTOOLTIP",
+   "packed_id": "0x443d",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "f2e1b18bc79ae42037aa4736dd041a961c251e6e694e1a3d02a3c682d4495794",
+   "instructions": 321,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FELLOW",
+     "addr": "0x4116",
+     "kind": "literal"
+    },
+    {
+     "caller": "FELLOWSTATUS",
+     "addr": "0x1a62",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 2,
+   "category": "UI tooltip",
+   "description": "Tooltip draw",
+   "evidence": "[code:FELLOW@0x4116]; [name-only]",
+   "reference_counts": {
+    "UNIT": 35
+   }
+  },
+  {
+   "name": "DRAWVOL",
+   "packed_id": "0x4487",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "0bf5caf4c077fe6c5416c541de5d99cb8f5eb973bfa05f16b536dc5f68764c11",
+   "instructions": 97,
+   "caller_class": [
+    "FIELD-direct"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x650a",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0xbd6e",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0xc46c",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 3,
+   "category": "Map overlay drawing",
+   "description": "Draws a volume or overlay layer",
+   "evidence": "[code:FIELD@0x650a]; [name-only]",
+   "reference_counts": {
+    "PART": 20,
+    "GRID": 1,
+    "LAND": 1,
+    "RTBL": 1,
+    "STAGE": 1
+   }
+  },
+  {
+   "name": "ENTERMAP",
+   "packed_id": "0x4475",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "0bbfb3b23f04e35cefd1740ae7b53b44b8d24c8496a120b4784a0835f168633a",
+   "instructions": 56,
+   "caller_class": [
+    "FIELD-direct"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x140e",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Map entry",
+   "description": "Enters a map (FIELD entry)",
+   "evidence": "[code:FIELD@0x140e]; [name-only]",
+   "reference_counts": {}
+  },
+  {
+   "name": "EQUIP",
+   "packed_id": "0x449d",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "0339c0e5e285ce11a98bf00298c563481efe3e4163f55ac0cf9176c4a6976100",
+   "instructions": 56,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "SETEN",
+     "addr": "0x561",
+     "kind": "literal"
+    },
+    {
+     "caller": "USEITEM",
+     "addr": "0x293",
+     "kind": "literal"
+    },
+    {
+     "caller": "SETCH",
+     "addr": "0x22a",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 3,
+   "category": "Equipment",
+   "description": "Equips an item to a unit",
+   "evidence": "[doc:Doc/Game Systems/GameplayItemAssignments621.md]: FELLOW commit path",
+   "reference_counts": {
+    "PART": 13
+   }
+  },
+  {
+   "name": "FELLOW",
+   "packed_id": "0x4477",
+   "namespace": 0,
+   "layer": "patch",
+   "sha256": "fcce65afc07008caa2bb4da4ba36667e96783b612734a38ad771ed2122362dfd",
+   "instructions": 2816,
+   "caller_class": [
+    "FIELD-direct"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x2648",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x282a",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Party / fellow menu",
+   "description": "Party screen controller: characters, items and portraits",
+   "evidence": "[doc:Doc/Game Systems/CanonicalFieldFastStart642.md]",
+   "reference_counts": {
+    "OBJ": 3,
+    "RTBL": 1,
+    "STAGE": 2,
+    "PART": 35,
+    "UNIT": 56,
+    "GRID2": 1,
+    "GRID": 2,
+    "LAND": 3
+   }
+  },
+  {
+   "name": "FELLOWSTATUS",
+   "packed_id": "0x4463",
+   "namespace": 0,
+   "layer": "patch",
+   "sha256": "ead8e260302a2b8b0eca1ff2ae04107b91b9dfd4453a02cf80feb46c2f0046e9",
+   "instructions": 1066,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FELLOW",
+     "addr": "0x1c",
+     "kind": "literal"
+    },
+    {
+     "caller": "FELLOW",
+     "addr": "0x2023",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Party / fellow menu",
+   "description": "Party status panel (portraits and status)",
+   "evidence": "[doc:Doc/Game Systems/CanonicalFieldFastStart642.md]",
+   "reference_counts": {
+    "PART": 55,
+    "UNIT": 40,
+    "LVL": 1,
+    "LAND": 2
+   }
+  },
+  {
+   "name": "FIELD",
+   "packed_id": "0x4547",
+   "namespace": 0,
+   "layer": "patch",
+   "sha256": "4528f9af3d7e37e8f4eecd7aab6005c8e1bbe9b4988212b408980f8c34f55bf3",
+   "instructions": 8563,
+   "caller_class": [],
+   "callers": [],
+   "n_callers": 0,
+   "category": "FIELD dispatcher",
+   "description": "Main FIELD loop: stage setup, tile/object handling, phase order, menus and call-outs",
+   "evidence": "[code:FIELD@0x0]: stage tables looked up by G[0x378B]; 9 computed call sites (see dispatch)",
+   "reference_counts": {
+    "STAGE": 94,
+    "LABFLR": 14,
+    "DISP": 18,
+    "PART": 251,
+    "UNIT": 98,
+    "OBJ": 58,
+    "LAND": 30,
+    "DIM": 26,
+    "GRID2": 11,
+    "LANDSIZE": 1,
+    "GRID": 13,
+    "RTBL": 15,
+    "SPAWN": 7,
+    "LVL": 4,
+    "REWARD": 5,
+    "NAMES": 7,
+    "ROOM": 2
+   }
+  },
+  {
+   "name": "INFO",
+   "packed_id": "0x4478",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "5a2ffd85d9a87bbf5d6be88eebf5343cc8b87eb9793962d1915acb0faa06dc72",
+   "instructions": 64,
+   "caller_class": [
+    "FIELD-direct"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x28ac",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Info menu",
+   "description": "Info menu root; FIELD focus 12 calls INFO",
+   "evidence": "[doc:Doc/Game Systems/CanonicalInfo660.md]",
+   "reference_counts": {}
+  },
+  {
+   "name": "INFO1",
+   "packed_id": "0x44f8",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "87b38afdb219eb3377e5c33207164d491c28e880f396082395338362015e3dbf",
+   "instructions": 768,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "INFO",
+     "addr": "0x43",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Info menu",
+   "description": "Info page",
+   "evidence": "[doc:Doc/Game Systems/CanonicalInfo660.md]",
+   "reference_counts": {}
+  },
+  {
+   "name": "INFO2",
+   "packed_id": "0x44f9",
+   "namespace": 0,
+   "layer": "patch",
+   "sha256": "7d4ac89220e0b090cb0cd1f19f71799556903bb02492dae632c7ae94fa206861",
+   "instructions": 792,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "INFO",
+     "addr": "0x49",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Info menu",
+   "description": "Info page",
+   "evidence": "[doc:Doc/Game Systems/CanonicalInfo660.md]",
+   "reference_counts": {}
+  },
+  {
+   "name": "INFO3",
+   "packed_id": "0x44fa",
+   "namespace": 0,
+   "layer": "patch",
+   "sha256": "03dc131af72ef254468d6b0ad3c7ff666d9c0f857442998f0b8099eb04bbdb4e",
+   "instructions": 1363,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "INFO",
+     "addr": "0x4f",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Info menu",
+   "description": "Info page (stage and units); calls dispatch row 19",
+   "evidence": "[doc:Doc/Game Systems/CanonicalInfo660.md]; [code:INFO3@0xc12,0xd1a]",
+   "reference_counts": {
+    "UNIT": 42,
+    "STAGE": 10,
+    "DISP": 4,
+    "OBJ": 4
+   }
+  },
+  {
+   "name": "INFO4",
+   "packed_id": "0x44fb",
+   "namespace": 0,
+   "layer": "patch",
+   "sha256": "fcd21251aa98b0642672b20f8047b06b975dcc68faa54c4880a22ab9fa979274",
+   "instructions": 845,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "INFO",
+     "addr": "0x55",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Info menu",
+   "description": "Info page",
+   "evidence": "[doc:Doc/Game Systems/CanonicalInfo660.md]",
+   "reference_counts": {
+    "UNIT": 4
+   }
+  },
+  {
+   "name": "INFO5",
+   "packed_id": "0x44fc",
+   "namespace": 0,
+   "layer": "patch",
+   "sha256": "3b5b46ed34fff6a9e105e263f900edbc007d08e8d55c98e1d71d2576468d0f86",
+   "instructions": 915,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "INFO",
+     "addr": "0x5b",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Info menu",
+   "description": "Info page using definition vector 0x2BEB7C",
+   "evidence": "[doc:Doc/Readable_BIN_Files/Docs/kamidori-databases-analysis.md]: INFO5 reads 0x2BEB7C",
+   "reference_counts": {
+    "PART": 48,
+    "DEFVEC": 13
+   }
+  },
+  {
+   "name": "INFO6",
+   "packed_id": "0x44fd",
+   "namespace": 0,
+   "layer": "patch",
+   "sha256": "703ca538c0813ba04d9d38e60eeb5877f6f5820f18981ff1098f5ce13fb6a9f1",
+   "instructions": 1429,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "INFO",
+     "addr": "0x61",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Info menu",
+   "description": "Info page",
+   "evidence": "[doc:Doc/Game Systems/CanonicalInfo660.md]",
+   "reference_counts": {}
+  },
+  {
+   "name": "INFO7",
+   "packed_id": "0x44fe",
+   "namespace": 0,
+   "layer": "patch",
+   "sha256": "32732b80e2d9f8cb63537f0c37d3ada1718c6fb280ca5d525347edf567a2ee25",
+   "instructions": 734,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "INFO",
+     "addr": "0x67",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Info menu",
+   "description": "Info page",
+   "evidence": "[doc:Doc/Game Systems/CanonicalInfo660.md]",
+   "reference_counts": {}
+  },
+  {
+   "name": "INFO8",
+   "packed_id": "0x44ff",
+   "namespace": 0,
+   "layer": "patch",
+   "sha256": "814febc0f39252836be9f50fc0bc2d09e43bc09964921bfe6d4dc81012b7fb2f",
+   "instructions": 699,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "INFO",
+     "addr": "0x6d",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Info menu",
+   "description": "Info page",
+   "evidence": "[doc:Doc/Game Systems/CanonicalInfo660.md]",
+   "reference_counts": {}
+  },
+  {
+   "name": "INITCONFIG",
+   "packed_id": "0x44ec",
+   "namespace": 0,
+   "layer": "patch",
+   "sha256": "807d33bcea18ffcf5451388a02f75a1a1fe8ceb2cc68519f016d97cb52a760dd",
+   "instructions": 54,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "CONFIG1",
+     "addr": "0x54c",
+     "kind": "literal"
+    },
+    {
+     "caller": "CONFIG2",
+     "addr": "0x7b5",
+     "kind": "literal"
+    },
+    {
+     "caller": "CONFIG3",
+     "addr": "0x6fa",
+     "kind": "literal"
+    },
+    {
+     "caller": "CONFIG4",
+     "addr": "0xb79",
+     "kind": "literal"
+    },
+    {
+     "caller": "CONFIG5",
+     "addr": "0x6bb",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 5,
+   "category": "Config menu",
+   "description": "Config defaults",
+   "evidence": "[doc:Doc/Game Systems/CanonicalConfig662.md]",
+   "reference_counts": {}
+  },
+  {
+   "name": "INITCONFIG2",
+   "packed_id": "0x44ed",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "ed4f76910dbb1bb4ae94e8797a8a734c50a599a2c53fd706d3098ed16e60ab14",
+   "instructions": 23,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "CONFIG1",
+     "addr": "0x54f",
+     "kind": "literal"
+    },
+    {
+     "caller": "CONFIG2",
+     "addr": "0x7b8",
+     "kind": "literal"
+    },
+    {
+     "caller": "CONFIG3",
+     "addr": "0x6fd",
+     "kind": "literal"
+    },
+    {
+     "caller": "CONFIG4",
+     "addr": "0xb7c",
+     "kind": "literal"
+    },
+    {
+     "caller": "CONFIG5",
+     "addr": "0x6be",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 5,
+   "category": "Config menu",
+   "description": "Config defaults (page 2)",
+   "evidence": "[doc:Doc/Game Systems/CanonicalConfig662.md]",
+   "reference_counts": {}
+  },
+  {
+   "name": "MES",
+   "packed_id": "0x343f",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "aa2c7cb9fec986033ce5827e4ec0a4ce766cf530e10653b870bad96b96372e0b",
+   "instructions": 289,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x1430",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x5191",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x787b",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x794f",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x79b7",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x7d35",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x7fec",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x8108",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x81c9",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x88a3",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 26,
+   "category": "Messages",
+   "description": "Message window and dismiss flow for in-field messages",
+   "evidence": "[doc:Doc/Game Systems/CanonicalFieldInteraction.md]: MES dismiss flag",
+   "reference_counts": {}
+  },
+  {
+   "name": "MPINIT",
+   "packed_id": "0x4526",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "67149e24395a0ec527052a2866695918c424d553a7b34ef479ed019d3b3074a9",
+   "instructions": 4804,
+   "caller_class": [
+    "table-dispatched(FIELD)"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x509",
+     "kind": "table-row-18",
+     "table": "0x3d42c0"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Map size, labyrinth and floor",
+   "description": "Writes map width G[0x4287] and height G[0x4288] per (labyrinth, floor) guard; sets land capacity G[0x378E]=53*53",
+   "evidence": "[code:MPINIT@0x0c,0x11,0x32,0x37]: writes 0x4287/0x4288; [code:MPINIT@0x07]: copy to 0x378E; [code:FIELD@0x509]: dispatch row 18; [doc:Doc/Readable_BIN_Files/Docs/kamidori-script-analysis.md]: MPINIT arrays",
+   "reference_counts": {
+    "LANDSIZE": 1,
+    "DIM": 292,
+    "LABFLR": 290
+   }
+  },
+  {
+   "name": "MVRTN",
+   "packed_id": "0x4482",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "fb3a58da8b66e01f83b8340db01047f8aa613821bce4894996bcf1b962bfe5f2",
+   "instructions": 112,
+   "caller_class": [
+    "FIELD-direct"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x53a5",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Enemy movement",
+   "description": "Enemy movement dispatcher: call-script through a local routine table",
+   "evidence": "[code:FIELD@0x53a5]; [doc:Doc/Game Systems/CanonicalFieldInteraction.md]: MVRTN local table",
+   "reference_counts": {
+    "PART": 1
+   }
+  },
+  {
+   "name": "READICON",
+   "packed_id": "0x4458",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "054a8d6e61d271f8365fb7ba374358b3a8fbfad11d6aa8555a0f06315adecca0",
+   "instructions": 15,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "DRAWCHP",
+     "addr": "0xb40",
+     "kind": "literal"
+    },
+    {
+     "caller": "SETMAPTEX",
+     "addr": "0xa4",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Map textures",
+   "description": "Icon load for units and objects",
+   "evidence": "[code:DRAWCHP@0xb40]; [doc:Doc/Readable_BIN_Files/Docs/NativeAdvText.md]: route",
+   "reference_counts": {
+    "UNIT": 2,
+    "PART": 1
+   }
+  },
+  {
+   "name": "RECOVER",
+   "packed_id": "0x448c",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "e499c207b4735c8be3a797c0fa3da9019f53031834e0afe75d58c61b2f259176",
+   "instructions": 35,
+   "caller_class": [
+    "FIELD-direct"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x8213",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Party",
+   "description": "Recovery action (HP and SP) for a unit",
+   "evidence": "[code:FIELD@0x8213]; [name-only]",
+   "reference_counts": {
+    "PART": 9
+   }
+  },
+  {
+   "name": "REMOVECH",
+   "packed_id": "0x4435",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "8ab347f057e4b710517a96f0ac54d5bf517c8ed21928558288c8d9dd85d8a8c0",
+   "instructions": 84,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x240a",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x2da0",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x8f82",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0xcbad",
+     "kind": "literal"
+    },
+    {
+     "caller": "RENDERMAP",
+     "addr": "0x250",
+     "kind": "literal"
+    },
+    {
+     "caller": "ADDEN",
+     "addr": "0x355",
+     "kind": "literal"
+    },
+    {
+     "caller": "DELEN",
+     "addr": "0x84",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 7,
+   "category": "Party",
+   "description": "Removes a character from the party",
+   "evidence": "[code:FIELD@0x240a]; [name-only]",
+   "reference_counts": {
+    "PART": 16
+   }
+  },
+  {
+   "name": "RENDERMAP",
+   "packed_id": "0x2d27",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "8db9ba14bc936acd4eafd901d7965dd6e7d1908a298a9198468f24eb5061081e",
+   "instructions": 120,
+   "caller_class": [
+    "FIELD-direct"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x137d",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x9ae0",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x9eee",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 3,
+   "category": "Map drawing",
+   "description": "Map render path (calls DRAWMAP and DRAWOBJ)",
+   "evidence": "[code:FIELD@0x137d]; [name-only]",
+   "reference_counts": {
+    "RTBL": 2,
+    "STAGE": 2,
+    "PART": 4
+   }
+  },
+  {
+   "name": "REWARD",
+   "packed_id": "0x3442",
+   "namespace": 0,
+   "layer": "patch",
+   "sha256": "9a548a41b5c368c43ff5451d84667b8c5cad5f4968aa558bbb65fc6888ce73c1",
+   "instructions": 422,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x6817",
+     "kind": "literal"
+    },
+    {
+     "caller": "COMMITBTL",
+     "addr": "0x8b1",
+     "kind": "literal"
+    },
+    {
+     "caller": "DIG",
+     "addr": "0x192",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 3,
+   "category": "Rewards",
+   "description": "Reward payout (called from FIELD, COMMITBTL, DIG)",
+   "evidence": "[code:FIELD@0x6817]; [code:DIG@0x192]; body [name-only]",
+   "reference_counts": {
+    "UNIT": 1
+   }
+  },
+  {
+   "name": "SAVE",
+   "packed_id": "0x4479",
+   "namespace": 0,
+   "layer": "patch",
+   "sha256": "64e3f759a2c50a68e6b946b875123910887343611397a89214dd06e8cdbd731b",
+   "instructions": 1422,
+   "caller_class": [
+    "FIELD-direct"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x28d5",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x28fe",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Save menu",
+   "description": "Save screen (menu only; saving disabled in canonical development)",
+   "evidence": "[doc:Doc/Game Systems/CanonicalSave663.md]",
+   "reference_counts": {}
+  },
+  {
+   "name": "SBUNKI",
+   "packed_id": "0x443a",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "319df625d10d0f66ff61250dbe0024d475c6c58e47a0177c99c50d30b7dc28a6",
+   "instructions": 614,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x2b5e",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x2bcf",
+     "kind": "literal"
+    },
+    {
+     "caller": "SAVE",
+     "addr": "0x98e",
+     "kind": "literal"
+    },
+    {
+     "caller": "SAVE",
+     "addr": "0xe8e",
+     "kind": "literal"
+    },
+    {
+     "caller": "SAVE",
+     "addr": "0x121b",
+     "kind": "literal"
+    },
+    {
+     "caller": "SAVE",
+     "addr": "0x12a0",
+     "kind": "literal"
+    },
+    {
+     "caller": "ADDSTOCK",
+     "addr": "0xf8",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 7,
+   "category": "Studio and furniture",
+   "description": "Studio/furniture menu (SAVE path)",
+   "evidence": "[doc:Doc/Game Systems/CanonicalSave663.md]",
+   "reference_counts": {}
+  },
+  {
+   "name": "SBUNKIMOVE",
+   "packed_id": "0x453a",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "403f6094ec1ee7bc745818befeb5604915c6652b1b3215e49763d77b0492dc89",
+   "instructions": 127,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "SBUNKI",
+     "addr": "0x235",
+     "kind": "literal"
+    },
+    {
+     "caller": "SBUNKI",
+     "addr": "0xab0",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Studio and furniture",
+   "description": "Studio furniture move",
+   "evidence": "[name-only]",
+   "reference_counts": {}
+  },
+  {
+   "name": "SCJUMP",
+   "packed_id": "0x451d",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "d9a88e90351a72ad19c0e1f612b2068e8d2d5e519bf3f2a96a3e3380e1054b6a",
+   "instructions": 39397,
+   "caller_class": [
+    "table-dispatched(FIELD)",
+    "table-dispatched(SETSTUDIOCH)"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x2eb",
+     "kind": "table-row-8",
+     "table": "0x3d4180"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0xa7a8",
+     "kind": "table-row-8",
+     "table": "0x3d4180"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0xca74",
+     "kind": "table-row-8",
+     "table": "0x3d4180"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0xcacf",
+     "kind": "table-row-8",
+     "table": "0x3d4180"
+    },
+    {
+     "caller": "SETSTUDIOCH",
+     "addr": "0x5b",
+     "kind": "table-row-8",
+     "table": "0x3d4180"
+    }
+   ],
+   "n_callers": 5,
+   "category": "Triggers, events and scenarios",
+   "description": "Per-namespace scenario/event dispatcher reached through dispatch row 8; scenario IDs intentionally not listed",
+   "evidence": "[code:FIELD@0x2eb,0xa7a8,0xca74,0xcacf]: computed call through 0x3D4180; [doc:Doc/Readable_BIN_Files/Docs/kamidori-script-analysis.md]: SCINIT/SCJUMP dispatch",
+   "reference_counts": {}
+  },
+  {
+   "name": "SELACT",
+   "packed_id": "0x447f",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "75d926e941f70d08c63b8be43ce372de1f13bbb7b4c7047118e629336f00ff4c",
+   "instructions": 1145,
+   "caller_class": [
+    "FIELD-direct"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x32ac",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x8cec",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Battle action selection",
+   "description": "Selects a battle action for a participant",
+   "evidence": "[doc:Doc/Game Systems/AI/SelactPairedMapping.md]; [code:FIELD@0x32ac,0x8cec]",
+   "reference_counts": {
+    "PART": 2,
+    "LAND": 1,
+    "LVL": 8
+   }
+  },
+  {
+   "name": "SELBOMB",
+   "packed_id": "0x447e",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "a942340015ed09c82754e6b7f9fe78c336075835f34d75755185f65cd24ebbe9",
+   "instructions": 607,
+   "caller_class": [
+    "FIELD-direct"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x31ca",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x79dc",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x8044",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x8146",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x88de",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x89e2",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x9b15",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 7,
+   "category": "Bomb and area effects",
+   "description": "Bomb target selection (area effect) from FIELD",
+   "evidence": "[code:FIELD@0x31ca,0x79dc]; [doc:Doc/Game Systems/AI/BombTargetPublication.md]",
+   "reference_counts": {
+    "OBJ": 1,
+    "STAGE": 1
+   }
+  },
+  {
+   "name": "SELFONT",
+   "packed_id": "0x44ef",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "558795ba40e41a29c4260dbe96e2c5ffa8b7e056b009c60a3086ca1c02c8969f",
+   "instructions": 581,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "CONFIG2",
+     "addr": "0xce1",
+     "kind": "literal"
+    },
+    {
+     "caller": "CONFIG2",
+     "addr": "0xd1e",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Config menu",
+   "description": "Font selection",
+   "evidence": "[name-only]",
+   "reference_counts": {}
+  },
+  {
+   "name": "SETADVFLAG",
+   "packed_id": "0x443f",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "b3c3fcc5d0db26aaa426cdefa3f15c60f05f0f147e82cfed1276de19734687e1",
+   "instructions": 1,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x2a8",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0xa765",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0xca31",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0xca8c",
+     "kind": "literal"
+    },
+    {
+     "caller": "SETSTUDIOCH",
+     "addr": "0x18",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 5,
+   "category": "Flags",
+   "description": "Advance flag setter",
+   "evidence": "[code:FIELD@0x2a8]; [name-only]",
+   "reference_counts": {}
+  },
+  {
+   "name": "SETARMSTATE",
+   "packed_id": "0x445e",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "8ca08a4048b108a793b7a5eeb5b2aa8372770d483cef5b3dff487ccea18b10bf",
+   "instructions": 112,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FELLOW",
+     "addr": "0x1905",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Equipment",
+   "description": "Equipment state write",
+   "evidence": "[code:FELLOW@0x1905]; [name-only]",
+   "reference_counts": {
+    "PART": 6,
+    "UNIT": 9
+   }
+  },
+  {
+   "name": "SETBOMBTARGET",
+   "packed_id": "0x447d",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "664696d2c58a45a2109ddf303feb71335b05c3a2dbb20653870db476bdfb3aeb",
+   "instructions": 65,
+   "caller_class": [
+    "FIELD-direct"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x310c",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Bomb and area effects",
+   "description": "Publishes bomb target",
+   "evidence": "[code:FIELD@0x310c]; [doc:Doc/Game Systems/AI/BombTargetPublication.md]",
+   "reference_counts": {}
+  },
+  {
+   "name": "SETCH",
+   "packed_id": "0x4454",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "0297c8161355d583b210383454b1accc4d1d5d8b322e90cdffb931167d722396",
+   "instructions": 135,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x4cef",
+     "kind": "literal"
+    },
+    {
+     "caller": "FELLOW",
+     "addr": "0x174e",
+     "kind": "literal"
+    },
+    {
+     "caller": "FELLOW",
+     "addr": "0x1f21",
+     "kind": "literal"
+    },
+    {
+     "caller": "FELLOWSTATUS",
+     "addr": "0x9a0",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 4,
+   "category": "Character setup",
+   "description": "Instantiates or transforms unit records",
+   "evidence": "[doc:Doc/Readable_BIN_Files/Docs/kamidori-script-analysis.md]: Characters and enemies; [code:SETCH refs: PART 32]",
+   "reference_counts": {
+    "PART": 32,
+    "UNIT": 13,
+    "LAND": 2,
+    "LVL": 1
+   }
+  },
+  {
+   "name": "SETEN",
+   "packed_id": "0x4434",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "1c4aa06aae5ee028019b392104ca31b74b46f4d12754689b6bf5c5037de9e3e7",
+   "instructions": 267,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0xb97",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0xa0de",
+     "kind": "literal"
+    },
+    {
+     "caller": "ADDEN",
+     "addr": "0xb4",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 3,
+   "category": "Enemy setup and level",
+   "description": "Copies template rows into participant state; derives level-like scalar G[0x53CDE]; applies floor and cap",
+   "evidence": "[doc:Doc/Game Systems/Tables/FieldMeanings/SetenTemplateGrowth.md]",
+   "reference_counts": {
+    "PART": 99,
+    "SPAWN": 2,
+    "DEFVEC": 2,
+    "LVL": 11,
+    "CAP": 6
+   }
+  },
+  {
+   "name": "SETEQUIP",
+   "packed_id": "0x4464",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "ad713a72db12b1c55e05b7b0b135ca86ed759acea8f5495ad63dd565f403e2c9",
+   "instructions": 49,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FELLOW",
+     "addr": "0x3c",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Equipment",
+   "description": "Equipment setup for FELLOW",
+   "evidence": "[code:FELLOW@0x3c]; [name-only]",
+   "reference_counts": {}
+  },
+  {
+   "name": "SETHALLTEX",
+   "packed_id": "0x4492",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "7d837ee908292f6ecb2cb29c9e95ea4b2cb3e4c76f9c1b9eceeb82b8c6b11b1f",
+   "instructions": 46,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0xad24",
+     "kind": "literal"
+    },
+    {
+     "caller": "RENDERMAP",
+     "addr": "0x19",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Map textures",
+   "description": "Hall texture setup",
+   "evidence": "[code:FIELD@0xad24]; [name-only]",
+   "reference_counts": {}
+  },
+  {
+   "name": "SETLAND",
+   "packed_id": "0x2dae",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "504c000d7c00335609845fbe7b77ccb831a2de4bd33bef8b9c22cb09de091320",
+   "instructions": 41,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x12fb",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x1451",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x1535",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x1cba",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x1cd6",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x1cf2",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 6,
+   "category": "Map terrain grid",
+   "description": "Publishes the land-cell grid from LAINIT-written cell properties",
+   "evidence": "[doc:Doc/Game Systems/Combat/Terrain/LandPropertyLinkage.md]; [code:SETLAND refs: LAND 5, STAGE 2]",
+   "reference_counts": {
+    "GRID": 1,
+    "LAND": 5,
+    "STAGE": 2,
+    "RTBL": 1
+   }
+  },
+  {
+   "name": "SETMAPTEX",
+   "packed_id": "0x4491",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "d795ff4f6ff2557b3b1ed49f148f90b241e644bf878b2e5f330dd18b187514c1",
+   "instructions": 76,
+   "caller_class": [
+    "FIELD-direct"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0xad21",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Map textures",
+   "description": "Map texture setup",
+   "evidence": "[code:FIELD@0xad21]; [name-only]",
+   "reference_counts": {
+    "PART": 4,
+    "UNIT": 2,
+    "LAND": 7,
+    "OBJ": 2
+   }
+  },
+  {
+   "name": "SETOBJ",
+   "packed_id": "0x4480",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "2dd65dc9982d53e301b276fea674163a028e2926dec421d1c2eb5dc224cc1cdb",
+   "instructions": 94,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x4d8e",
+     "kind": "literal"
+    },
+    {
+     "caller": "RENDERMAP",
+     "addr": "0x2a0",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Map objects",
+   "description": "Places object-kind records on the stage (object table 0x1404xx)",
+   "evidence": "[code:SETOBJ refs: OBJ 6, STAGE 2]; [doc:Doc/Readable_BIN_Files/Docs/kamidori-script-analysis.md]: OBINIT objects",
+   "reference_counts": {
+    "OBJ": 6,
+    "STAGE": 2,
+    "LAND": 4
+   }
+  },
+  {
+   "name": "SETOCC",
+   "packed_id": "0x2d50",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "5b1bff646a7d4f5878352e6701d2a5fe78e48f2b74cf05758d0c081ea111275e",
+   "instructions": 71,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "$1$STAGEREADY",
+     "addr": "0xff",
+     "kind": "literal"
+    },
+    {
+     "caller": "$2$STAGEREADY",
+     "addr": "0x118",
+     "kind": "literal"
+    },
+    {
+     "caller": "$2$STAGEREADY",
+     "addr": "0x16e",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x146e",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x148a",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x14a6",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x14c2",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x14de",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x1576",
+     "kind": "literal"
+    },
+    {
+     "caller": "STAGEREADY",
+     "addr": "0x1b8e",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 83,
+   "category": "Occupancy and control",
+   "description": "Occupancy writer for stage cells",
+   "evidence": "[code:SETOCC refs: STAGE 3, OBJ 2]; body [name-only]",
+   "reference_counts": {
+    "LAND": 1,
+    "RTBL": 1,
+    "STAGE": 3,
+    "GRID2": 1,
+    "OBJ": 2
+   }
+  },
+  {
+   "name": "SETROOM",
+   "packed_id": "0x4472",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "bc51cb21e3624ac9f7f2c29db23d4af714e1f301fc34a2fdef1c7120dcac2af0",
+   "instructions": 163,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0xd58",
+     "kind": "literal"
+    },
+    {
+     "caller": "RENDERMAP",
+     "addr": "0x16",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Rooms and halls",
+   "description": "Room/hall setup into the room tables (0x50BB7 region)",
+   "evidence": "[code:SETROOM refs: ROOM 5]; body [name-only]",
+   "reference_counts": {
+    "ROOM": 5,
+    "DIM": 2,
+    "GRID": 3,
+    "LABFLR": 2,
+    "LAND": 1
+   }
+  },
+  {
+   "name": "SETSTUDIOCH",
+   "packed_id": "0x444d",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "a01bff34dc08dbbb18bb0c90b0024bdcf6436e327e3dea5c5aab9fc2e226238b",
+   "instructions": 182,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FELLOW",
+     "addr": "0x1163",
+     "kind": "literal"
+    },
+    {
+     "caller": "FELLOW",
+     "addr": "0x13b0",
+     "kind": "literal"
+    },
+    {
+     "caller": "FELLOW",
+     "addr": "0x154f",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 3,
+   "category": "Studio characters",
+   "description": "Studio character setup",
+   "evidence": "[code:FELLOW@0x1163]; [name-only]",
+   "reference_counts": {
+    "DISP": 2,
+    "PART": 5,
+    "UNIT": 3
+   }
+  },
+  {
+   "name": "SETTOOLBOX",
+   "packed_id": "0x446a",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "679c2661afab961eb9ca37eaf01d6885574d3b86c6e8a84b9f18c1311f27b11f",
+   "instructions": 29,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FELLOW",
+     "addr": "0x190b",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Party lists",
+   "description": "Tool box setup",
+   "evidence": "[code:FELLOW@0x190b]; [name-only]",
+   "reference_counts": {}
+  },
+  {
+   "name": "SETTOOLLIST",
+   "packed_id": "0x4469",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "22dfc261a429341d448455647795b39c7c1b0723e284c7c2b353ae3b5cf520ec",
+   "instructions": 140,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FELLOW",
+     "addr": "0x1908",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Party lists",
+   "description": "Tool list setup",
+   "evidence": "[code:FELLOW@0x1908]; [name-only]",
+   "reference_counts": {
+    "PART": 4,
+    "UNIT": 3
+   }
+  },
+  {
+   "name": "SETUNITBOX",
+   "packed_id": "0x4467",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "a3489002e4a7b84b46638e4052fadc946837b2bf0ab8e71ceab1d748b17b749b",
+   "instructions": 37,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FELLOW",
+     "addr": "0x157c",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Party lists",
+   "description": "Unit box setup (party screen)",
+   "evidence": "[code:FELLOW@0x157c]; [name-only]",
+   "reference_counts": {}
+  },
+  {
+   "name": "SETUNITLIST",
+   "packed_id": "0x4453",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "6dc473e0e41950bb1aef9795abff481bd9d5fab96de790470e04eb2e9946f5bd",
+   "instructions": 120,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FELLOW",
+     "addr": "0x1579",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Party lists",
+   "description": "Unit list setup (party screen)",
+   "evidence": "[code:FELLOW@0x1579]; [name-only]",
+   "reference_counts": {
+    "PART": 5,
+    "UNIT": 4
+   }
+  },
+  {
+   "name": "SETUSABLE",
+   "packed_id": "0x4468",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "572e94ab6e04ea45493604abf346dd491c58641a8ce0b86b882cc02e6263f70f",
+   "instructions": 56,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FELLOW",
+     "addr": "0x1902",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Party lists",
+   "description": "Usable-item list setup",
+   "evidence": "[code:FELLOW@0x1902]; [name-only]",
+   "reference_counts": {
+    "PART": 4,
+    "UNIT": 3
+   }
+  },
+  {
+   "name": "SHOWCC",
+   "packed_id": "0xd2",
+   "namespace": 0,
+   "layer": "patch",
+   "sha256": "d7ac5beb21f9a54e0664429c7137be68c5f3a8415ed975f4562d532be3e2ee38",
+   "instructions": 124,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "ADDEXP",
+     "addr": "0x420",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Display",
+   "description": "CC display after battle",
+   "evidence": "[doc:Doc/Game Systems/CombatBoundaryEvidence.md]: ADDEXP chain",
+   "reference_counts": {
+    "PART": 7,
+    "UNIT": 11,
+    "LAND": 2,
+    "LVL": 1
+   }
+  },
+  {
+   "name": "SHOWGROW",
+   "packed_id": "0x4438",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "aa0d5d0523412de9b5f4d96dfa236e29e631ce741506c0585c7711825e6766d6",
+   "instructions": 403,
+   "caller_class": [
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "ADDEXP",
+     "addr": "0x404",
+     "kind": "literal"
+    },
+    {
+     "caller": "SHOWCC",
+     "addr": "0x131",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Growth display",
+   "description": "Growth/level display after experience",
+   "evidence": "[doc:Doc/Game Systems/CombatBoundaryEvidence.md]: ADDEXP chain",
+   "reference_counts": {
+    "UNIT": 18,
+    "PART": 3
+   }
+  },
+  {
+   "name": "STAGECLEAR",
+   "packed_id": "0x4498",
+   "namespace": 0,
+   "layer": "patch",
+   "sha256": "5177b135120226a6e5c9ed7fbfe03837093bd33730cbb29fe18ab9d7462a9e79",
+   "instructions": 565,
+   "caller_class": [
+    "FIELD-direct"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0xca1a",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Stage clear",
+   "description": "Stage completion handler",
+   "evidence": "[code:FIELD@0xca1a]; [name-only]",
+   "reference_counts": {
+    "STAGE": 43,
+    "UNIT": 1
+   }
+  },
+  {
+   "name": "STAGEREADY",
+   "packed_id": "0x452a",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "71e52a6dcf5257927cd66fc0d54f8a141bd24173effd4c636a818600acf73c7b",
+   "instructions": 2040,
+   "caller_class": [
+    "table-dispatched(FIELD)"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x338d",
+     "kind": "table-row-4",
+     "table": "0x3d4100"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0xa812",
+     "kind": "table-row-4",
+     "table": "0x3d4100"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Stage ready hook",
+   "description": "Dispatch row 4: per-stage ready/setup routine, called from FIELD with the namespace loop",
+   "evidence": "[code:FIELD@0x338d,0xa812]: computed call through 0x3D4100; body [name-only]",
+   "reference_counts": {
+    "LABFLR": 210,
+    "STAGE": 46,
+    "PART": 59,
+    "LAND": 86
+   }
+  },
+  {
+   "name": "STATUS",
+   "packed_id": "0x4476",
+   "namespace": 0,
+   "layer": "patch",
+   "sha256": "af586957e99e228fccf98108ba08c4d25f9e02735b28d50cc39980425550dcdc",
+   "instructions": 1312,
+   "caller_class": [
+    "FIELD-direct"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x24d8",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 1,
+   "category": "Status menu",
+   "description": "Status screen from FIELD",
+   "evidence": "[code:FIELD@0x24d8]; body [name-only]",
+   "reference_counts": {
+    "GRID": 1,
+    "PART": 17,
+    "UNIT": 17,
+    "LVL": 1,
+    "LAND": 20,
+    "OBJ": 1,
+    "STAGE": 1,
+    "NAMES": 3
+   }
+  },
+  {
+   "name": "STINIT",
+   "packed_id": "0x4527",
+   "namespace": 0,
+   "layer": "patch",
+   "sha256": "40b03277d997c9482033cd5f572f5988517a46303e18ae5ff5227415e523c55e",
+   "instructions": 44463,
+   "caller_class": [
+    "table-dispatched(FIELD)",
+    "table-dispatched(INFO3)"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x521",
+     "kind": "table-row-19",
+     "table": "0x3d42e0"
+    },
+    {
+     "caller": "INFO3",
+     "addr": "0xc12",
+     "kind": "table-row-19",
+     "table": "0x3d42e0"
+    },
+    {
+     "caller": "INFO3",
+     "addr": "0xd1a",
+     "kind": "table-row-19",
+     "table": "0x3d42e0"
+    }
+   ],
+   "n_callers": 3,
+   "category": "Stage data (objects, spawns, caps)",
+   "description": "Per-stage writer: object-kind cells, enemy spawn records and cap cells selected by stage ID G[0x378B]",
+   "evidence": "[doc:Doc/Game Systems/Tables/StageSpawnRecordSchema.md]; [doc:Doc/Game Systems/Tables/RegisteredStageStartupChildren.md]; [code:FIELD@0x521]: dispatch row 19; [code:STINIT refs: OBJ 8737, SPAWN 6574, CAP 4239]",
+   "reference_counts": {
+    "OBJ": 8737,
+    "SPAWN": 6574,
+    "CAP": 4239,
+    "STAGE": 181
+   }
+  },
+  {
+   "name": "USEITEM",
+   "packed_id": "0x4466",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "52660540e07f720b17e129fa17ffcc3dc5b233e8596d92062f4de367bf0bac3a",
+   "instructions": 255,
+   "caller_class": [
+    "FIELD-direct",
+    "nested"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x2de9",
+     "kind": "literal"
+    },
+    {
+     "caller": "FELLOW",
+     "addr": "0xd00",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 2,
+   "category": "Items",
+   "description": "Uses an item (FIELD and FELLOW paths)",
+   "evidence": "[doc:Doc/Game Systems/CanonicalPartyActions654.md]: CHECKOBJ/USEITEM tests",
+   "reference_counts": {
+    "UNIT": 32,
+    "PART": 25
+   }
+  },
+  {
+   "name": "WARPD",
+   "packed_id": "0x447b",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "a3c83e409dd11680b4aa3a9728270e2c45536430f82f201a62ec09a5fc30ea07",
+   "instructions": 33,
+   "caller_class": [
+    "FIELD-direct"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x2c9c",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x2f17",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x8b91",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 3,
+   "category": "Teleports and warps",
+   "description": "Warp-down action from FIELD",
+   "evidence": "[code:FIELD@0x2c9c,0x2f17,0x8b91]; body [name-only]",
+   "reference_counts": {
+    "PART": 7,
+    "RTBL": 1,
+    "STAGE": 1
+   }
+  },
+  {
+   "name": "WARPU",
+   "packed_id": "0x447c",
+   "namespace": 0,
+   "layer": "DATA1",
+   "sha256": "b8a6c3acf422d3fc3e88b4693bc3ba232931b5ef8b1ceb507c78cc5705fadd1e",
+   "instructions": 19,
+   "caller_class": [
+    "FIELD-direct"
+   ],
+   "callers": [
+    {
+     "caller": "FIELD",
+     "addr": "0x2d9d",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x2efc",
+     "kind": "literal"
+    },
+    {
+     "caller": "FIELD",
+     "addr": "0x8b29",
+     "kind": "literal"
+    }
+   ],
+   "n_callers": 3,
+   "category": "Teleports and warps",
+   "description": "Warp-up action from FIELD",
+   "evidence": "[code:FIELD@0x2d9d,0x2efc,0x8b29]; body [name-only]",
+   "reference_counts": {
+    "PART": 2
+   }
+  }
+ ],
+ "provenance": "Read-only inventory by the native-reviewer subagent (claude-haiku-5-5), 2026-10-20; provisional. Primary-verified: FIELD reads per-namespace rows 3D4100/3D4180/3D42A0/3D42C0/3D42E0 only; object kind column G[1404AA+slot] (CHECKOBJ 0x05/0x11). See Doc/DebugFieldGenerator.md."
+}

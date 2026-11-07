@@ -26,6 +26,13 @@ internal sealed class Sys4PreparedRecordRasterHost:ISys4PreparedNativeRecordDraw
         {Owner=owner;Key=key;Token=token;Divided=divided;}
     }
     internal int PreparedPayloadCount {get;private set;}
+    internal Func<int,bool>? BlackenRecord693;
+    internal int BlackenedRecords693 {get;private set;}
+    private readonly Dictionary<(int,int),PreparedSourcePayload> blackPayloads693=new();
+    internal void PrepareBlackPayload693(int width,int height,PreparedSourcePayload payload)
+    {
+        RequirePayload(payload);if(drawing||manager.ManagerPassActive||payload.Token.Width!=width||payload.Token.Height!=height)throw new InvalidOperationException("Collection black payload requires inactive matching geometry.");blackPayloads693.Add((width,height),payload);
+    }
     internal void RequireInactivePreparation(Sys4PreparedTargetRaster candidate){if(drawing||manager.ManagerPassActive||!sprite.IsOwnedByRaster(candidate))throw new InvalidOperationException("Physical source preparation requires same inactive raster owner.");}
     internal bool IsOwnedBySources(Sys4NativeSurfaceGeometryRegistry owner)=>ReferenceEquals(registry.Surfaces,owner);
     internal Sys4NativeSurfaceGeometryRegistry NativeSources=>registry.Surfaces;
@@ -72,6 +79,12 @@ internal sealed class Sys4PreparedRecordRasterHost:ISys4PreparedNativeRecordDraw
         if(geometry==null||!registry.Surfaces.IsCurrent(sourceId,geometry))throw new ArgumentException("Copied source requires current same-table geometry.");
         PrepareSource(sourceId,key,token,division,geometry.Bounds);sources[sourceId].Geometry=geometry;
     }
+    //Opt-in numeric development observation; null in normal profiles. No pixels/text.
+    internal Action<int,int,uint,float,float,int>? DiagnosticDraw685;
+    //691 opt-in Appendix presentation quarantine, after native record matrix
+    //advancement but before physical source lookup/submission. Null normally.
+    internal Func<bool>? SuppressPhysicalRecords691;
+    internal int SuppressedPhysicalRecords691{get;private set;}
     private readonly Sys4NativeRecordRegistry registry;
     private readonly Sys4NativeGraphicsWaitState manager;
     private readonly Sys4NativeRecordMatrices record;
@@ -153,42 +166,86 @@ internal sealed class Sys4PreparedRecordRasterHost:ISys4PreparedNativeRecordDraw
             if(!composition.Update(manager.ClockB56C))return false;
             var enabled=record.Word(0x68)!=0||(record.Word(0)&4)!=0;
             for(var n=0;n<16;n++)channel[n]=composition.MatrixWord(n);
+            t=Sys4RecordDrawTiming.Mark(2,t); // composition update, channel
             if(inView)
             {
                 for(var n=0;n<16;n++)scratch[n]=view.MatrixWord(n);
-                // Separate product output avoids aliasing the multiplication scratch.
-                Sys4NativeMatrixMath.MultiplySse(matrix,channel,scratch,0,newScratch);
+                ViewProduct();
                 Array.Copy(matrix,channel,16);enabled=true;
             }
-            t=Sys4RecordDrawTiming.Mark(2,t); // composition update, channel, view multiply
+            t=Sys4RecordDrawTiming.Mark(9,t); // view multiply
+            if(SuppressPhysicalRecords691?.Invoke()==true){SuppressedPhysicalRecords691++;return true;}
             //47DAC0 returns false before clipping if the source binding is absent.
             if(!sources.TryGetValue(sourceId,out var source))return false;
             if(source.Geometry!=null&&!registry.Surfaces.IsCurrent(sourceId,source.Geometry))throw new InvalidOperationException("Copied source geometry retired/replaced.");
-            sprite.RequireSource(source.Key,source.Token);
+            var blacken693=BlackenRecord693?.Invoke(id)==true;
+            PreparedSourcePayload? black693=null;
+            if(blacken693)
+            {
+                if(source.Geometry==null||!blackPayloads693.TryGetValue((source.Geometry.Width,source.Geometry.Height),out black693))throw new InvalidOperationException("Collection destination lacks metadata-backed opaque black payload.");
+                effectiveBlend=2;BlackenedRecords693++;
+            }
+            var drawKey693=black693?.Key??source.Key;var drawToken693=black693?.Token??source.Token;var drawDivided693=black693?.Divided??source.Divided;var drawArgb693=blacken693?0xFFFFFFFFu:record.PreparedArgb;
+            sprite.RequireSource(drawKey693,drawToken693);
             var window=facts.Window;var ox=window.Flag488!=0?0:window.Offset490;var oy=window.Flag488!=0?0:window.Offset494;
             var rectangle=new Sys4NativeSourceRectangle(unchecked((int)record.PreparedRectangleWord(0)),unchecked((int)record.PreparedRectangleWord(1)),unchecked((int)record.PreparedRectangleWord(2)),unchecked((int)record.PreparedRectangleWord(3)));
             var clipped=Sys4NativeSpriteClip.Clip(rectangle,source.Geometry?.Bounds??source.Bounds,F(record.Word(0x24)),F(record.Word(0x28)),F(record.Word(0x2c)),facts.Expand,ox,oy);
             t=Sys4RecordDrawTiming.Mark(3,t); // source lookup, clip
             if(!clipped.Drawable)return true;
-            Identity(matrix);
-            if(facts.OuterMatrixEnabled!=0){Append(facts.OuterScale);Append(facts.OuterRotation);Append(facts.OuterTranslation);}
-            if(enabled)Append(channel);
-            if(facts.Outer==0&&facts.Selected<0&&!special)Append(facts.WindowMatrix);
-            if(facts.Outer==0&&facts.Selected>=0&&special)
-            {
-                Identity(scratch);scratch[0]=unchecked((uint)BitConverter.SingleToInt32Bits(Sys4NativeWindowPivot.DivideInteger24(1,window.Flag488!=0?1:window.Factor4E0)));
-                scratch[5]=unchecked((uint)BitConverter.SingleToInt32Bits(Sys4NativeWindowPivot.DivideInteger24(1,window.Flag488!=0?1:window.Factor4E4)));
-                Sys4NativeMatrixMath.MultiplySse(newScratch,matrix,scratch,0,multiplyScratch);Array.Copy(newScratch,matrix,16);
-            }
+            BuildDrawMatrix(enabled,special,window);
             var position=Sys4NativeSpritePosition.AdjustNoCenter(unchecked((uint)BitConverter.SingleToInt32Bits(clipped.X)),unchecked((uint)BitConverter.SingleToInt32Bits(clipped.Y)),record.Word(0x2c),sourceId,facts.Outer,facts.Selected,window);
             t=Sys4RecordDrawTiming.Mark(4,t); // matrix appends, position
+            DiagnosticDraw685?.Invoke(id,sourceId,drawArgb693,F(position.X),F(position.Y),facts.Selected);
             sprite.SetTransform(matrix);sprite.Begin16(effectiveBlend);
-            source.Divided.Draw(clipped.Rectangle,F(position.X),F(position.Y),F(position.Z),record.PreparedArgb,sprite);
+            drawDivided693.Draw(clipped.Rectangle,F(position.X),F(position.Y),F(position.Z),drawArgb693,sprite);
             sprite.End();Sys4RecordDrawTiming.Mark(5,t);return true; // sprite transform, begin, draw, end (native submit)
         }
         finally{drawing=false;}
     }
     private readonly uint[] newScratch=new uint[16],multiplyScratch=new uint[16];
+    // 669T: the in-view product channel*view is a pure function of the 32 input words (MultiplySse is pure), so a bit-identical pair reuses the stored
+    // product (Sys4ExactWordMemo; Verify recomputes and compares). Separate product output avoids aliasing the multiplication scratch.
+    internal static readonly Sys4ExactWordMemo ViewProductMemo=new Sys4ExactWordMemo("view-product",32768);
+    private readonly uint[] viewProductKey=new uint[32];
+    private void ViewProduct()
+    {
+        Array.Copy(channel,0,viewProductKey,0,16);Array.Copy(scratch,0,viewProductKey,16,16);
+        var hash=Sys4ExactWordMemo.Hash(viewProductKey,32);
+        var hit=ViewProductMemo.Find(viewProductKey,32,hash);
+        if(hit!=null&&!Sys4ExactWordMemo.Verify){Array.Copy(hit,matrix,16);return;}
+        Sys4NativeMatrixMath.MultiplySse(matrix,channel,scratch,0,newScratch);
+        if(hit!=null)ViewProductMemo.RequireSame(hit,matrix,0,16);
+        else ViewProductMemo.Store(viewProductKey,32,hash,matrix,0,16);
+    }
+    // 669P: the draw matrix is a pure function of which factors are appended and their words (MultiplySse and DivideInteger24 are pure), so a
+    // bit-identical factor sequence reuses the stored product (Sys4ExactWordMemo; Verify recomputes and compares).
+    internal static readonly Sys4ExactWordMemo DrawMatrixMemo=new Sys4ExactWordMemo("draw-matrix",32768);
+    private readonly uint[] drawMatrixKey=new uint[3+48+16+16];
+    private void BuildDrawMatrix(bool enabled,bool special,Sys4NativeWindowGeometry window)
+    {
+        var outer=facts.OuterMatrixEnabled!=0;var appendWindow=facts.Outer==0&&facts.Selected<0&&!special;var specialSelected=facts.Outer==0&&facts.Selected>=0&&special;
+        var length=0;
+        drawMatrixKey[length++]=(outer?1u:0)|(enabled?2u:0)|(appendWindow?4u:0)|(specialSelected?8u:0);
+        if(outer){Array.Copy(facts.OuterScale,0,drawMatrixKey,length,16);Array.Copy(facts.OuterRotation,0,drawMatrixKey,length+16,16);Array.Copy(facts.OuterTranslation,0,drawMatrixKey,length+32,16);length+=48;}
+        if(enabled){Array.Copy(channel,0,drawMatrixKey,length,16);length+=16;}
+        if(appendWindow){Array.Copy(facts.WindowMatrix,0,drawMatrixKey,length,16);length+=16;}
+        if(specialSelected){drawMatrixKey[length++]=unchecked((uint)(window.Flag488!=0?1:window.Factor4E0));drawMatrixKey[length++]=unchecked((uint)(window.Flag488!=0?1:window.Factor4E4));}
+        var hash=Sys4ExactWordMemo.Hash(drawMatrixKey,length);
+        var hit=DrawMatrixMemo.Find(drawMatrixKey,length,hash);
+        if(hit!=null&&!Sys4ExactWordMemo.Verify){Array.Copy(hit,matrix,16);return;}
+        Identity(matrix);
+        if(outer){Append(facts.OuterScale);Append(facts.OuterRotation);Append(facts.OuterTranslation);}
+        if(enabled)Append(channel);
+        if(appendWindow)Append(facts.WindowMatrix);
+        if(specialSelected)
+        {
+            Identity(scratch);scratch[0]=unchecked((uint)BitConverter.SingleToInt32Bits(Sys4NativeWindowPivot.DivideInteger24(1,window.Flag488!=0?1:window.Factor4E0)));
+            scratch[5]=unchecked((uint)BitConverter.SingleToInt32Bits(Sys4NativeWindowPivot.DivideInteger24(1,window.Flag488!=0?1:window.Factor4E4)));
+            Sys4NativeMatrixMath.MultiplySse(newScratch,matrix,scratch,0,multiplyScratch);Array.Copy(newScratch,matrix,16);
+        }
+        if(hit!=null)DrawMatrixMemo.RequireSame(hit,matrix,0,16);
+        else DrawMatrixMemo.Store(drawMatrixKey,length,hash,matrix,0,16);
+    }
     //0043A780/0043B180/0043A3D0 case4 ->47DAC0 outside manager/record work:
     //zero center, region-origin position, blend0. B58C was cleared by the last
     //record draw. Only the captured outer-composite backbuffer domain without
@@ -255,8 +312,9 @@ internal sealed class Sys4PreparedRecordRasterHost:ISys4PreparedNativeRecordDraw
 internal static class Sys4RecordDrawTiming
 {
     // 540: transform/fill/flush split the sprite stage (sprite coordinate transform, quad fill, batched native submit); measurement only.
-    internal static readonly string[] Names={"dispatch","facts","composition","clip","matrix","sprite","transform","fill","flush"};
-    internal static readonly long[] Ticks=new long[9],Calls=new long[9];
+    // 669T: view = the in-view channel*view product, split out of composition; finite = anchor + PrepareFiniteMatrices; cachehit = key/lookup on a hit.
+    internal static readonly string[] Names={"dispatch","facts","composition","clip","matrix","sprite","transform","fill","flush","view","finite","cachehit"};
+    internal static readonly long[] Ticks=new long[12],Calls=new long[12];
     internal static void Add(int stage,long since){Ticks[stage]+=System.Diagnostics.Stopwatch.GetTimestamp()-since;Calls[stage]++;}
     internal static long Mark(int stage,long since){var now=System.Diagnostics.Stopwatch.GetTimestamp();Ticks[stage]+=now-since;Calls[stage]++;return now;}
 }

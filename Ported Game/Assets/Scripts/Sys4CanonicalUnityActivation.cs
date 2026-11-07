@@ -22,9 +22,10 @@ internal sealed class Sys4CanonicalUnityActivation : MonoBehaviour, IDisposable
         internal readonly Action<GameTickResult> Stopped;
         internal readonly Action<Sys4CanonicalUnityView>? Updated;
         internal readonly Action? SampleInput;
+        internal readonly Action? AfterPreviousRetired834;
         internal Prepared(GameSession game,Sys4CanonicalUnityPresenter presenter,IDisposable client,
             Func<Kamidori.Scripting.Sys4InputSnapshot> capture,Action releaseBorrowed,Action<GameTickResult> stopped,
-            Action<Sys4CanonicalUnityView>? updated=null,Action? sampleInput=null)
+            Action<Sys4CanonicalUnityView>? updated=null,Action? sampleInput=null,Action? afterPreviousRetired834=null)
         {
             Game=game??throw new ArgumentNullException(nameof(game));
             Presenter=presenter??throw new ArgumentNullException(nameof(presenter));
@@ -32,7 +33,7 @@ internal sealed class Sys4CanonicalUnityActivation : MonoBehaviour, IDisposable
             Capture=capture??throw new ArgumentNullException(nameof(capture));
             ReleaseBorrowed=releaseBorrowed??throw new ArgumentNullException(nameof(releaseBorrowed));
             Stopped=stopped??throw new ArgumentNullException(nameof(stopped));
-            Updated=updated;SampleInput=sampleInput;
+            Updated=updated;SampleInput=sampleInput;AfterPreviousRetired834=afterPreviousRetired834;
             if(!game.HasCanonicalSession)throw new InvalidOperationException("Prepared canonical ownership is required.");
         }
     }
@@ -40,6 +41,7 @@ internal sealed class Sys4CanonicalUnityActivation : MonoBehaviour, IDisposable
     private Prepared? prepared;
     private Sys4CanonicalUnityView? view;
     private Action? resumeLegacy;
+    private Sys4CanonicalRestoreUnity834? pendingReplacement834;
     private bool initialized,retired;
     internal bool HoldsFrontendAuthority {get;private set;}
     internal Exception? Failure {get;private set;}
@@ -71,6 +73,35 @@ internal sealed class Sys4CanonicalUnityActivation : MonoBehaviour, IDisposable
         // Retain even if Unity destroys the component. No automatic teardown
         // retry, borrowed dependency release or legacy fallback on failure.
         retainedFailures.Add(this);
+    }
+    internal void ReplaceVerifiedNativeLoad834(Sys4CanonicalRestoreUnity834 replacement)
+    {
+        if(replacement==null)throw new ArgumentNullException(nameof(replacement));
+        if(!initialized||retired||Failure!=null||!HoldsFrontendAuthority||prepared==null||view==null||view.IsRunning||pendingReplacement834!=null||
+            prepared.Game.ActiveVm==null||!prepared.Game.ActiveVm.OwnsNativeLoadHandoff834(replacement.Outcome)||
+            ReferenceEquals(prepared.Game,replacement.Prepared.Game))
+            throw new InvalidOperationException("Verified load replacement requires its paused original canonical activation.");
+        replacement.Outcome.RequireReady();
+        if(!replacement.Prepared.Game.HasCanonicalSession||replacement.Prepared.Presenter.CurrentFrame==null)
+            throw new InvalidOperationException("Replacement must already have its complete canonical first image.");
+        // Prepare the disabled consumer before retiring anything. Failed
+        // preparation/validation leaves the existing owner graph untouched.
+        var next=gameObject.AddComponent<Sys4CanonicalUnityView>();next.enabled=false;
+        try{next.Attach(replacement.Prepared.Game,replacement.Prepared.Presenter,replacement.Prepared.Capture,replacement.Prepared.Stopped,replacement.Prepared.Updated,replacement.Prepared.SampleInput);}
+        catch{Destroy(next);throw;}
+        pendingReplacement834=replacement;
+        try
+        {
+            replacement.Outcome.Claim();
+            var previous=prepared;var previousView=view;
+            previousView.enabled=false;previousView.Release();previous.Client.Dispose();previous.ReleaseBorrowed();
+            // Window hooks cannot be stacked over a retired predecessor. Live
+            // input binds only after that predecessor restored its procedure.
+            replacement.Prepared.AfterPreviousRetired834?.Invoke();
+            prepared=replacement.Prepared;view=next;pendingReplacement834=null;
+            Destroy(previousView);next.enabled=true;
+        }
+        catch(Exception failure){next.enabled=false;Latch(failure);throw;}
     }
     public void Dispose()
     {

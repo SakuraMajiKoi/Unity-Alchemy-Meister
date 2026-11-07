@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\Tables\audit_ai_initializer_inventory.py", line 35, in main
-    try:run(out)
-        ~~~^^^^^
-  File "D:\Downloads\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\Kamidori Alchemy Meister - Copy\Doc\Game Systems\Tables\audit_ai_initializer_inventory.py", line 20, in run
-    (out/'prior-namespace-failure.stdout.txt').write_text(bad.stdout,encoding='utf-8');(out/'prior-namespace-failure.stderr.txt').write_text(bad.stderr,encoding='utf-8');assert bad.returncode!=0 and 'ArgumentOutOfRangeException' in bad.stderr
-                                                                                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError

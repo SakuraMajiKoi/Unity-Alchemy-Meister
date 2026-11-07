@@ -59,7 +59,7 @@ internal sealed class Sys4CanonicalDeviceStack : IDisposable
         return new Sys4NativeDeviceParameters(window, adapter, adapterFormat, 0);
     }
 
-    internal static Sys4CanonicalDeviceStack Create(Sys4CanonicalSessionCore core, Sys4NativeDeviceParameters parameters, Action<string> transitionReports, PresentHooks? hooks = null)
+    internal static Sys4CanonicalDeviceStack Create(Sys4CanonicalSessionCore core, Sys4NativeDeviceParameters parameters, Action<string> transitionReports, PresentHooks? hooks = null,bool nativeType3=false,byte[]? alpha201=null,byte[]? blur203=null)
     {
         if (core == null) throw new ArgumentNullException(nameof(core));
         if (transitionReports == null) throw new ArgumentNullException(nameof(transitionReports));
@@ -84,14 +84,26 @@ internal sealed class Sys4CanonicalDeviceStack : IDisposable
             var profile = raster.CaptureNativeDeviceProfileForSetup(raster.CaptureDeviceDisplayFormatForSetup());
             if (!profile.OpaqueCapability464 || initialTarget.BackbufferFormat != 22) throw new InvalidOperationException("Canonical device requires the native X8 backbuffer format and opaque capability.");
             raster.PrepareCreatedRenderTargetSource32(CreatedSourceKey, Width, Height, 2, profile.OpaqueCapability464);
-            var plan = new Sys4NativeTargetBootstrap(profile, 0, Width, Height, initialTarget.Width, initialTarget.Height, 0);
+            // First-run configuration registry47181C registers display:PixelShader=-1;
+            //4067BB..4067D0 passes that stored request to481D70. Other profiles retain their historical forced0.
+            var requestedShader=nativeType3?-1:0;
+            var plan = new Sys4NativeTargetBootstrap(profile, requestedShader, Width, Height, initialTarget.Width, initialTarget.Height, 0);
+            if(nativeType3&&plan.ShaderLevelB614!=2)throw new NotSupportedException("Development type3 currently requires native shader2; CPU fallback remains unsupported.");
             new Sys4PreparedNativeScratchBootstrap(sources, host, raster, targets, creator, plan, profile.OpaqueCapability464, Scratch36, Scratch37, Scratch38).Initialize();
             foreach (var targetKey in new[] { Scratch36, Scratch37 }) { var token = raster.PreparedTarget(targetKey); raster.SelectNativeTarget(targetKey, token); sprite.PrepareSelectedDestinationForSetup(targetKey, token); }
             targets.SelectCurrent(-1);
             var outer = new uint[48]; for (var n = 0; n < 48; n++) outer[n] = n % 16 % 5 == 0 ? 0x3f800000u : 0;
             var initialization = new Sys4NativeQueueInitialization(0, false); var matrix = new Sys4NativeOuterMatrixState(outer, new uint[48], 0, 0, 0);
             var targetMap = new Dictionary<int, ulong> { { -1, BackbufferKey }, { 36, Scratch36 }, { 37, Scratch37 } };
-            var queueHost = new Sys4PreparedType0QueueHost(raster, queue, initialization, matrix, targetMap, new Dictionary<int, ulong>(), -1, 0, 0, 0, (id, configured) => host.DrawForQueue(id, configured), state, manager, registry, targets);
+            var effects=new Dictionary<int,ulong>();
+            if(nativeType3)
+            {
+                // Development-only identity-pinned user-supplied PE resource payloads; never shipped as source assets.
+                raster.PrepareFade(201,2,alpha201??throw new InvalidOperationException("Native201 payload missing from development host."));
+                raster.PrepareAuxiliary(203,blur203??throw new InvalidOperationException("Native203 payload missing from development host."));
+                effects.Add(201,201);effects.Add(203,203);queue.EnableType3();
+            }
+            var queueHost = new Sys4PreparedType0QueueHost(raster, queue, initialization, matrix, targetMap, effects, -1, plan.ShaderLevelB614, 0, 0, (id, configured) => host.DrawForQueue(id, configured), state, manager, registry, targets);
             var device = new Sys4NativeDeviceSceneState(0, 0, 0);
             var worker = new Sys4NativeType0QueueWorker(vm.RenderState, registry, queue, device, manager, queueHost);
             var rangeHost = new Sys4PreparedRangeRenderHost(queueHost, worker, queue, initialization, manager, 1, 0, 0, registry, host,
@@ -100,7 +112,8 @@ internal sealed class Sys4CanonicalDeviceStack : IDisposable
                 {
                     var t0 = System.Diagnostics.Stopwatch.GetTimestamp(); hooks?.BeforePresent?.Invoke(); var t1 = System.Diagnostics.Stopwatch.GetTimestamp();
                     if (raster.PresentDeviceBackbuffer() < 0) throw new InvalidOperationException("Owned canonical Present failed");
-                    hooks?.Presented?.Invoke(t1 - t0, System.Diagnostics.Stopwatch.GetTimestamp() - t1);
+                    var t2 = System.Diagnostics.Stopwatch.GetTimestamp(); hooks?.Presented?.Invoke(t1 - t0, t2 - t1);
+                    Sys4RasterTiming.BeforePresentTicks += t1 - t0; Sys4RasterTiming.PresentTicks += t2 - t1; Sys4RasterTiming.Presents++;
                 }, view);
             var range = new Sys4NativeRangeRenderPass(vm.RenderState, registry, device, manager, rangeHost);
             var transition = new Sys4NativeTargetTransition(new Sys4PreparedTargetTransitionHost(range, rangeHost, device, host, 1, transitionReports), Width, Height);

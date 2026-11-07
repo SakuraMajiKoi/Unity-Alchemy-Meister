@@ -150,6 +150,7 @@ public sealed class TitleScreen : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Bootstrap()
     {
+        if(Sys4NativeStringUnity759.Requested)return;
         if (FindFirstObjectByType<TitleScreen>() != null)
             return;
         DontDestroyOnLoad(new GameObject("Title Screen", typeof(TitleScreen)));

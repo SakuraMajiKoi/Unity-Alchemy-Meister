@@ -18,6 +18,7 @@ internal interface ISys4NativeSeOwner
 // manager (+40C) with +410 as its auxiliary argument; 0048AF80 runs on Sound (+408).
 internal sealed class Sys4NativeSeManager : ISys4NativeSeOwner
 {
+    internal const int SavedReloadChannelCount728=10; //0048A200@48A24B.
     private readonly int[] identity4BC = new int[Sys4NativeSoundBankProtocol.ChannelCount];
     private ISys4NativePcmSound? sound408;
     private ISys4NativePcmCatalog? resources40C;
@@ -25,6 +26,7 @@ internal sealed class Sys4NativeSeManager : ISys4NativeSeOwner
     internal int Enabled414 { get; set; } = 1; // 00489FB0; later writers unassessed.
     internal bool Bound => sound408 != null && resources40C != null;
     internal bool SoundBound408 => sound408 != null; // engine+14424 as tested by 00408460.
+    internal bool HasAnyBinding729=>sound408!=null||resources40C!=null||context410!=null;
 
     //0048A0B0: +408=sound, +40C=resource manager, +410=context.
     internal void Bind(object? context, ISys4NativePcmSound? sound, ISys4NativePcmCatalog? resources)
@@ -34,6 +36,26 @@ internal sealed class Sys4NativeSeManager : ISys4NativeSeOwner
     {
         if ((uint)channel >= Sys4NativeSoundBankProtocol.ChannelCount) throw new NotSupportedException("Uncaptured SE identity index.");
         return identity4BC[channel];
+    }
+
+    //40FAA0 copies all ten identities before0048A200 reloads positive IDs.
+    //This differs from opcode B4: nonpositive saved IDs do NOT unload buffers,
+    //enable414 is not consulted, and the load return value is not inspected.
+    //No VM/load binding until caller-buffer ownership and adoption are proven.
+    internal void RestoreSavedIdentities728(ReadOnlySpan<int> identities)
+    {
+        if(identities.Length!=SavedReloadChannelCount728)
+            throw new ArgumentException("Native saved SE requires exactly ten identities.",nameof(identities));
+        identities.CopyTo(identity4BC);
+        if(sound408==null||resources40C==null)return;
+        for(int channel=0;channel<SavedReloadChannelCount728;channel++)
+        {
+            int saved=identity4BC[channel];
+            if(saved<=0)continue;
+            int temporary=saved;
+            var resource=resources40C.Resolve(context410,unchecked((uint)saved),ref temporary);
+            sound408.LoadChannel(channel,resources40C,resource);
+        }
     }
 
     //0048A0E0(channel,soundId): unbound returns1 without identity change. Load

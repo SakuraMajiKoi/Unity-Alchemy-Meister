@@ -1,0 +1,25 @@
+"""Record proved native span/command distinction and prepare the correction batch."""
+from pathlib import Path
+import copy,hashlib,json
+ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'Tools/Artifacts/Save866';OUT.mkdir(exist_ok=False)
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+def create(name,value):
+    with (OUT/name).open('x',encoding='utf-8') as f:json.dump(value,f,indent=2);f.write('\n')
+native=['Tools/Artifacts/CombatC3Animated/NativeStartup323AdvHandlers/function-0041c620.txt','Tools/Artifacts/CombatC3Animated/NativeStartup323AdvOwners/function-00454a80.txt','Tools/Artifacts/CombatC3Animated/NativeGraphicsWait161Owners/function-004843C0.txt','Tools/Artifacts/CombatC3Animated/NativeRecordRegistry236Workers/function-004202a0.txt']
+accepted=json.loads((ROOT/'Tools/Artifacts/CombatC3Animated/NativeAdvReset336Acceptance.json').read_text())
+for rel in native[:2]:
+    pin=next(p for p in accepted['native'] if p['path']==rel);assert sha(ROOT/rel)==pin['sha256'].lower()
+create('erase-contract-A.json',dict(observation='863headless and actualUnity reproduce hiddenbit=true/zero minimap records yet pixelsremain.865findsoriginalsavedrecord0present,currentrecord0absent,andcanvas3defined/opaque white.864bad diagnostic membership assumption retained. ADVreset used1F7command-count semantics for direct renderer span.',native=[dict(path=p,sha256=sha(ROOT/p)) for p in native],proof='0041C654calls454A80;454B64..454B72forwards layout count6C/first68 directly to4843C0.4843CF..4843E0forms unchecked signed end and loops only first<end:count0erasesnothing.4202C6..4202EF1F7wrapper deliberately chooses single-key484370forcount<=1. Managed ResetPristineBlock incorrectly reused that wrapper and erased background0 for pristine glyph range(0,0).',correction='Separate counted-owner range API from opcode wrapper. Reset/history/digit native direct users call counted span;VM1F7and saved-source1F7 keep wrapper. No frame clear,record injection,colors,state or authored-script patches. Field candidate receipt now verifies its actual saved active background/source-content before replacement. Intermediate hide/restore checks pixels/records.',scope='Existing pinned Kamidori exports and authored sources reused;no newnative collection. Full native/corpus/persistence/2s/C3remain open.'))
+data=json.loads((ROOT/'Doc/SaveLoadChecklist.json').read_text());assert data['document_version']==136;data['document_version']+=1
+row=copy.deepcopy(data['requirements'][-1]);row.update(id='X25',requirement='Preserve saved graphics during fresh ADV/reset/history/digit cleanup by distinguishing native4843C0counted spans from opcode1F7single-key fallback. Empty glyph ranges must retain saved background0;candidate Field background identity/defined content verified before replacement.',target_level='integration')
+row['stages']=dict(implementation='866separates direct counted-owner erase and command wrapper,updates direct callers;read-only Field receipt check and intermediate pixel verification added.',component='Native direct-helper versus opcode proof retained;865saved0/currentmissing andwhitecanvas established;new pure/helper/ADV and affected integration tests pending.',integration='863actualUnity reproduces visible failure;correctedexactUnityField/Map/Townrequired.',gameplay='Mandatory corrected physical minimap test pending;broadernative/corpus/persistence/performancegates remain open.')
+row['evidence']=['Tools/Artifacts/Save866/erase-contract-A.json','Tools/Artifacts/Save865/VerifiedA/field855/minimap863-phases.json'];row['revealed_by']=['X24','X16','X23','V07'];row['priority_scope']='Concrete863/865missing native-saved background due direct-span/command confusion;emptyADVreset nativeproof establishesrequired preservation.';data['requirements'].append(row)
+data['critical_path']['outstanding_p0']=sum(r['state']!='done' and r.get('selected_route_priority')=='P0' for r in data['requirements']);data['critical_path']['first_concrete_failure']='Proved emptyADVreset used1F7zero-countsingle-keyerase anddeleted savedbackground0.866corrects nativeowner span and adds guarded intermediate pixel/adoption checks;tests pending.'
+data['session_status']='ACTIVE866:153known59scopedDONE94outstanding14blocked;90start+2reopened+2new-0closed=94. Minimap causeproved;correction/complete regressions pending. No corrected user build offered;graph/native/writing/2s/C3open.'
+(ROOT/'Doc/SaveLoadChecklist.json').write_text(json.dumps(data,indent=2)+'\n',encoding='utf-8')
+for kind in ('Build','Verify'):
+    old=ROOT/f'Tools/Automation/{kind}-Save862.py';new=ROOT/f'Tools/Automation/{kind}-Save866.py';text=old.read_text().replace('862','866')
+    if kind=='Verify':
+        text=text.replace("[('field855','--restore-field855')", "[('erase866','--erase-span866'),('advReset','--native-adv-reset336'),('vnControls','--vn679-controls'),('field855','--restore-field855')")
+    with new.open('x',encoding='utf-8',newline='\n') as f:f.write(text)
+print('Prepared866 native span correction;newX25/153known94outstanding. Frozen affected tests pending.')

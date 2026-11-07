@@ -13,7 +13,7 @@ Attached target screenshot is 1280×720, 16:9. Required visible content:
 
 ## Verified legacy sources
 
-- Background: `patch/SO005.AGF.aroduc`; Windows BMP payload, 1024×576, 24-bit.
+- Background: `patch/SO005.AGF.aroduc`; Windows BMP payload, 1024×576, 24-bit. **Superseded 670:** native `age.exe` never opens `*.aroduc`, so the background is the archive `SO005.AGF` (`DATA1.ALF`); the `.aroduc` file is retained here as the rejected historical source.
 - Logo and button states: `patch/SO004.AGF`; Windows BMP payload, 720×700, 32-bit.
 - Base archive also contains `SO005.AGF` at `DATA1.ALF:0x5007960F`, length `1400883`.
 - `SYS4INI.BIN` contains 18,405 indexed entries across five ALF volumes.

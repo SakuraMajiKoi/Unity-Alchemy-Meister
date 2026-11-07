@@ -27,6 +27,7 @@ internal sealed class Sys4CanonicalColdResources
 
     internal sealed class Options
     {
+        internal Func<int,bool>? ExcludedPixelSource693;
         internal bool ResetBlocks, PrepareInitialRootRun, PrepareStartupImages, PrepareOpening, ResumeOpening, FollowOp, FollowTitle, BootSoundPresent,
             PrepareTitleImages, PrepareSharedCanvas, PrepareScriptSlots, PrepareBackground, PrepareDeviceBindings, FollowConfig;
     }
@@ -44,6 +45,7 @@ internal sealed class Sys4CanonicalColdResources
     internal readonly List<Sys4NativeImageRgba> ScenarioImages = new(); // SC0000 picture-routine FD41B images, ascending resource order
     internal readonly List<int> ScenarioImageIds = new();
     internal double ScenarioImageMilliseconds { get; private set; }
+    internal int QuarantinedScenarioImagesSkipped693 {get;private set;}
     internal readonly List<ulong> GameStartTargetKeys = new(), ScenarioTargetKeys = new();
     internal Sys4NativeAdvLayouts AdvLayouts { get; private set; } = null!;
     internal Sys4PreparedNativeDisplayBackground? BackgroundBackend { get; private set; }
@@ -69,7 +71,7 @@ internal sealed class Sys4CanonicalColdResources
             creator.PrepareOccurrence32(3, 1024, 576, 0, keys.Next(), false);
         }
         if (o.PrepareStartupImages) r.PrepareImages(core, device, raster, sprite, host, creator, vfs, system4, titleScript, opScript, keys, o);
-        r.AdvLayouts = new Sys4NativeAdvLayouts(sources, drawMode, 1f, 1f); vm.AttachNativeAdvLayouts(r.AdvLayouts);
+        r.AdvLayouts = new Sys4NativeAdvLayouts(sources, drawMode, 1f, 1f, vm.NativeReadText764); vm.AttachNativeAdvLayouts(r.AdvLayouts);
         if (o.PrepareBackground)
         {
             Require(o.PrepareDeviceBindings, "background frontier requires preceding native input owners");
@@ -88,6 +90,7 @@ internal sealed class Sys4CanonicalColdResources
     {
         into.Add(targetKey); creator.PrepareOccurrence32(slot, 1024, 576, kind, targetKey, device.Profile.OpaqueCapability464);
         var token = raster.PreparedTarget(targetKey); raster.SelectNativeTarget(targetKey, token); sprite.PrepareSelectedDestinationForSetup(targetKey, token);
+        device.QueueHost.PrepareCreatedDestination(slot,targetKey);
     }
 
     private void PrepareImages(Sys4CanonicalSessionCore core, Sys4CanonicalDeviceStack? device, Sys4PreparedTargetRaster raster, Sys4PreparedSpriteRasterHost sprite,
@@ -106,6 +109,7 @@ internal sealed class Sys4CanonicalColdResources
         PackedKey = rawKey < 0 ? 0u : 0xff000000u | (unchecked((uint)rawKey) & 0xffffffu);
         Loader = new Sys4PreparedCachedImageLoader(sources, host); sources.PrepareLoader(Loader);
         var images = Images = new Sys4PreparedNativeImagePreparation(vfs, raster, host, Loader, 32, 128);
+        images.ExcludedPixelSource693=o.ExcludedPixelSource693;
         foreach (var item in system4.Instructions.Where(i => i.Opcode == 0x1f9))
         {
             Require(item.ArgumentCount == 3 && item.Argument(0).Type == 0 && item.Argument(1).Type == 0 && item.Argument(2).Type == 9 && item.Argument(2).RawValue == 0, "authored startup literal ordinary image recipe and zero key");
@@ -201,8 +205,13 @@ internal sealed class Sys4CanonicalColdResources
             Require(sys4Rows.Count == 24 && helperSite.Opcode == 0x1f8 && helperSite.Argument(0).Type == 12 && helperSite.Arguments.Skip(1).Select(x => x.RawValue).SequenceEqual(new uint[] { 1024, 576, 1 }), "SYSTEM4 authors 8 background-slot rows; SC0000 helper0x85574 creates a kind1 1024x576 target at the table slot");
             foreach (var slot in Enumerable.Range(0, 8).Select(row => sys4Rows[row * 3 + 2])) Target(device, raster, sprite, creator, slot, 1, keys.Next(), ScenarioTargetKeys);
             // 0x223@0x85650 (004862B0) finds the helper slot kind1 != reference slot36 kind2 and re-creates it via 0047D980(slot,1024,576,2): one kind2 occurrence per helper slot.
-            foreach (var slot in Enumerable.Range(0, 8).Select(row => sys4Rows[row * 3 + 2]))
-            { var targetKey = keys.Next(); Target(device, raster, sprite, creator, slot, 2, targetKey, ScenarioTargetKeys); queueHost.PrepareCreatedDestination(slot, targetKey); } // queued type0 composites into the re-created kind2 slot
+            if(queueHost.ShaderLevelB614<2)
+                foreach (var slot in Enumerable.Range(0, 8).Select(row => sys4Rows[row * 3 + 2]))
+                { var targetKey = keys.Next(); Target(device, raster, sprite, creator, slot, 2, targetKey, ScenarioTargetKeys); }
+            // Shader2 scratch kind1 matches the authored helper surfaces; no native re-creation then occurs.
+            if(queueHost.ShaderLevelB614>=2)
+                foreach(var slot in new[]{1,2})
+                    if(!creator.HasOccurrenceRecipe(slot,1024,576,1))Target(device,raster,sprite,creator,slot,1,keys.Next(),ScenarioTargetKeys);
             targets.SelectCurrent(-1);
         }
         // GAMESTART Start path after the 0x24 fade: authored local408=-1 then image17839 slot42 (0x1F9@0x6864).
@@ -221,7 +230,15 @@ internal sealed class Sys4CanonicalColdResources
         ScenarioImageIds.AddRange(sc0000.Instructions.Where(i => i.Opcode == 0x55 && i.ArgumentCount == 2 && i.Argument(0).Type == 3 && i.Argument(0).RawValue == 0xFD41B && i.Argument(1).Type == 0)
             .Select(i => unchecked((int)i.Argument(1).RawValue)).Distinct().OrderBy(x => x));
         var watch = System.Diagnostics.Stopwatch.StartNew();
-        foreach (var id in ScenarioImageIds) ScenarioImages.Add(images.Prepare(id, PackedKey, false, keys.Next()));
+        foreach (var id in ScenarioImageIds)
+        {
+            // The isolated Gallery profile must not decode catalog CGs merely
+            // because the shared first-battle cold profile lists them. Their
+            // real metadata-backed black leases are prepared by its guard;
+            // the default prologue profile remains unchanged.
+            if(o.ExcludedPixelSource693?.Invoke(id)==true){QuarantinedScenarioImagesSkipped693++;continue;}
+            ScenarioImages.Add(images.Prepare(id, PackedKey, false, keys.Next()));
+        }
         ScenarioImageMilliseconds = watch.Elapsed.TotalMilliseconds;
     }
 }

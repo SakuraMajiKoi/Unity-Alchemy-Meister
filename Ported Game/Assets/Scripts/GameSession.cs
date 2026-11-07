@@ -414,6 +414,8 @@ public sealed class GameSession
     private bool _canonicalStepInProgress;
     private bool _canonicalStepFailed;
     internal bool CanonicalWorkPending=>_canonicalWorkPending;
+    // 669W: the last canonical pass ended at the timed-branch manager's post-dispatch Sleep(0) (see Sys4Vm.LastPassEndedTimedBranchDispatch).
+    internal bool CanonicalTimedBranchDispatchYield=>_canonicalOwner!=null&&!_canonicalWorkPending&&_canonicalOwner.Vm.LastPassEndedTimedBranchDispatch;
     internal int CanonicalContinuationCount {get;private set;}
     public bool HasCanonicalSession=>_canonicalOwner!=null;
     public Sys4Vm? ActiveVm=>_canonicalOwner?.Vm??Prologue?.Vm;

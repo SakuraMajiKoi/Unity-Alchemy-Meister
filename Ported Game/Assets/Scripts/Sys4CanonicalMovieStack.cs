@@ -24,8 +24,25 @@ internal sealed class Sys4CanonicalMovieStack : IDisposable
     private static readonly List<Sys4PreparedBattleMovieRuntime> failedConstructionRetirements=new();
     internal Sys4PreparedBattleMovieRuntime Runtime { get; }
     internal WorkspaceMovieJournal Journal { get; }
+    internal bool RestoreFrameOnly817{get;}
 
-    private Sys4CanonicalMovieStack(Sys4PreparedBattleMovieRuntime runtime, WorkspaceMovieJournal journal) { Runtime = runtime; Journal = journal; }
+    private Sys4CanonicalMovieStack(Sys4PreparedBattleMovieRuntime runtime, WorkspaceMovieJournal journal,bool restoreFrameOnly817=false) { Runtime = runtime; Journal = journal;RestoreFrameOnly817=restoreFrameOnly817; }
+
+    // Fresh empty backend for a separately validated restored nonmovie frame.
+    // No opening sources, fresh-root journal or modal VM attachment is granted.
+    internal static Sys4CanonicalMovieStack CreateRestoreFrameOnly817(Sys4CanonicalSessionCore core,Sys4CanonicalDeviceStack device,IReadOnlyVfs vfs,Sys4CanonicalRuntimeFiles files)
+    {
+        if(core==null||device==null||vfs==null||files==null)throw new ArgumentNullException();
+        var runtime=new Sys4PreparedBattleMovieRuntime(core.Vm,vfs,files.MovieHelper,true,false){ProfileNativeFrameCosts=true};
+        try
+        {
+            runtime.EnableNativeGraphicsWait(core.Vm.TimerState.ObserveNativeManager);
+            runtime.EnableCanonicalPictures(core.Registry.Surfaces,device.Writer);
+            if(runtime.CurrentPlaybackCount!=0||runtime.HasPendingHostWork)throw new InvalidOperationException("Fresh restore movie backend is not empty/idle.");
+            return new Sys4CanonicalMovieStack(runtime,WorkspaceMovieJournal.CreateRestoreFrameOnly817(),true);
+        }
+        catch(Exception setup){RetireFailedConstruction(runtime,setup);throw;}
+    }
 
     internal static Sys4CanonicalMovieStack Create(Sys4CanonicalSessionCore core, Sys4CanonicalDeviceStack device, IReadOnlyVfs vfs, string helperExecutable,
         IReadOnlyList<Sys4BattleMovieCatalog.Source> openingSources, int preparationDeadlineMilliseconds, bool profileFrameCosts)
@@ -94,59 +111,95 @@ internal sealed class Sys4CanonicalMovieStack : IDisposable
     internal int SpeculativeSets { get; private set; }
     internal string FirstSpeculativeSet { get; private set; } = "";
 
-    internal void AttachBattleEntryPreparation(Sys4Vm vm, Sys4Script btl, Func<Sys4Script> btaninit, int perSourceDeadlineMilliseconds,
-        Action<BattlePreparation>? starting = null, Action<BattlePreparation>? finished = null)
+    // 669I: BTL also loads movies outside the entry set: its cut-in tables (Sys4BattleMovieCatalog cut-in sites, planned at entry with the participants) and
+    // the BTANINIT row BTL selects at run time (G[3B3B61]). BTANINIT's entry instruction is observed the same way as BTL's: when it starts, its row's sources are
+    // admitted and awaited under the same per-source deadline, before the slot columns BTL's movie loads read are written (RowPreparations).
+    internal readonly List<BattlePreparation> RowPreparations = new();
+    internal void AttachBattleEntryPreparation(Sys4Vm vm, Sys4Script btl, Func<IReadOnlyList<Sys4Script>> btaninits, int perSourceDeadlineMilliseconds,
+        Action<BattlePreparation>? starting = null, Action<BattlePreparation>? finished = null, Sys4Script? btaninitScript = null)
     {
         if (btl == null || btl.Instructions.Count == 0) throw new ArgumentException("BTL entry instruction required.", nameof(btl));
         var entry = btl.Instructions[0];
-        var catalog = battleCatalog = new Sys4BattleMovieCatalog(btaninit()); battleVm = vm;
+        var catalog = battleCatalog = new Sys4BattleMovieCatalog(btaninits(), btl); battleVm = vm;
         // Observed on the managed path (ManagedInstruction keeps the native integer kernel enabled elsewhere). BTL's entry is an integer instruction the kernel could
         // execute unobserved, so BTL runs entirely on the managed path: every execution of its entry is seen, as with the former BeforeInstruction hook.
         vm.ObserveScriptOnManagedPath(btl);
+        var rowEntry = btaninitScript != null && btaninitScript.Instructions.Count > 0 ? btaninitScript.Instructions[0] : null;
+        if (btaninitScript != null) vm.ObserveScriptOnManagedPath(btaninitScript);
         vm.ManagedInstruction += (_, instruction) =>
         {
-            if (!ReferenceEquals(instruction, entry)) return;
-            var watch = Stopwatch.StartNew();
-            var preparation = new BattlePreparation { EntryOffset = entry.ByteOffset, Sources = catalog.CurrentUnitSources(vm) };
-            starting?.Invoke(preparation);
-            // The battle's own sources go first; queued speculative sources not needed now stay behind them.
-            battleQueue.RemoveAll(q => preparation.Sources.Any(s => Same(s, q)));
-            battleQueue.InsertRange(0, preparation.Sources.Where(s => !Runtime.HasPool(s)));
-            var pending = new List<Sys4BattleMovieCatalog.Source>();
-            foreach (var source in preparation.Sources)
+            if (ReferenceEquals(instruction, entry))
             {
-                var ready = Runtime.HasPool(source) ? Runtime.SourceReady(source) : null;
-                if (ready != null && ready.IsCompleted && !ready.IsFaulted && !ready.IsCanceled) { preparation.PreparedAhead++; preparation.PerSource.Add((source, 0, null)); }
-                else pending.Add(source);
-            }
-            try
-            {
-                while (pending.Count > 0)
+                // 669O: BTL entry no longer blocks on every map unit's families (a port superset: 24 sources on the generated map, a 30 s stall). Native BTL
+                // loads movies only at its BTANINIT row and its two cut-in sites; those points wait for their exact sources below. Here the candidates only
+                // move to the front of the background queue; music preparation (starting) is unchanged.
+                var watch = Stopwatch.StartNew();
+                var preparation = new BattlePreparation { EntryOffset = entry.ByteOffset, Sources = catalog.CurrentUnitSources(vm) };
+                starting?.Invoke(preparation);
+                Prioritize(preparation.Sources);
+                foreach (var source in preparation.Sources)
                 {
-                    PumpBattleQueue();
-                    var waits = battleInFlight.Where(f => pending.Any(s => Same(s, f.Source))).ToList();
-                    foreach (var source in pending.Where(s => Runtime.HasPool(s) && !battleInFlight.Any(f => Same(f.Source, s))).ToList())
-                        waits.Add((source, Runtime.SourceReady(source), Stopwatch.GetTimestamp())); // pooled earlier, completed or failed since
-                    if (waits.Count == 0) throw new InvalidOperationException("BTL movie source neither prepared nor queued.");
-                    var oldest = waits.Min(w => w.StartedAt);
-                    var left = perSourceDeadlineMilliseconds - (Stopwatch.GetTimestamp() - oldest) * 1000.0 / Stopwatch.Frequency;
-                    if (left <= 0 || System.Threading.Tasks.Task.WaitAny(waits.Select(w => w.Ready).ToArray(), (int)Math.Ceiling(left)) < 0)
-                        throw new TimeoutException("BTL movie preparation deadline");
-                    foreach (var done in waits.Where(w => w.Ready.IsCompleted).ToList())
-                    {
-                        done.Ready.GetAwaiter().GetResult();
-                        foreach (var s in pending.Where(s => Same(s, done.Source)).ToList()) { pending.Remove(s); preparation.PerSource.Add((s, Math.Round(watch.Elapsed.TotalMilliseconds), null)); }
-                    }
+                    var ready = Runtime.HasPool(source) ? Runtime.SourceReady(source) : null;
+                    if (ready != null && ready.IsCompleted && !ready.IsFaulted && !ready.IsCanceled) preparation.PreparedAhead++;
+                }
+                PumpBattleQueue();
+                preparation.Milliseconds = Math.Round(watch.Elapsed.TotalMilliseconds);
+                finished?.Invoke(preparation);
+            }
+            else if (catalog.CutInCreates.Contains(instruction))
+            {
+                var watch = Stopwatch.StartNew();
+                var preparation = new BattlePreparation { EntryOffset = instruction.ByteOffset, Sources = catalog.CutInSourceAt(vm, instruction) };
+                RowPreparations.Add(preparation);
+                AwaitBattleSources(preparation, watch, perSourceDeadlineMilliseconds, null);
+            }
+            else if (rowEntry != null && ReferenceEquals(instruction, rowEntry))
+            {
+                var watch = Stopwatch.StartNew();
+                var preparation = new BattlePreparation { EntryOffset = -1, Sources = catalog.CurrentRowSources(vm) };
+                RowPreparations.Add(preparation);
+                AwaitBattleSources(preparation, watch, perSourceDeadlineMilliseconds, null);
+            }
+        };
+    }
+
+    private void AwaitBattleSources(BattlePreparation preparation, Stopwatch watch, int perSourceDeadlineMilliseconds, Action<BattlePreparation>? finished)
+    {
+        Prioritize(preparation.Sources);
+        var pending = new List<Sys4BattleMovieCatalog.Source>();
+        foreach (var source in preparation.Sources)
+        {
+            var ready = Runtime.HasPool(source) ? Runtime.SourceReady(source) : null;
+            if (ready != null && ready.IsCompleted && !ready.IsFaulted && !ready.IsCanceled) { preparation.PreparedAhead++; preparation.PerSource.Add((source, 0, null)); }
+            else pending.Add(source);
+        }
+        try
+        {
+            while (pending.Count > 0)
+            {
+                PumpBattleQueue();
+                var waits = battleInFlight.Where(f => pending.Any(s => Same(s, f.Source))).ToList();
+                foreach (var source in pending.Where(s => Runtime.HasPool(s) && !battleInFlight.Any(f => Same(f.Source, s))).ToList())
+                    waits.Add((source, Runtime.SourceReady(source), Stopwatch.GetTimestamp())); // pooled earlier, completed or failed since
+                if (waits.Count == 0) throw new InvalidOperationException("BTL movie source neither prepared nor queued.");
+                var oldest = waits.Min(w => w.StartedAt);
+                var left = perSourceDeadlineMilliseconds - (Stopwatch.GetTimestamp() - oldest) * 1000.0 / Stopwatch.Frequency;
+                if (left <= 0 || System.Threading.Tasks.Task.WaitAny(waits.Select(w => w.Ready).ToArray(), (int)Math.Ceiling(left)) < 0)
+                    throw new TimeoutException("BTL movie preparation deadline");
+                foreach (var done in waits.Where(w => w.Ready.IsCompleted).ToList())
+                {
+                    done.Ready.GetAwaiter().GetResult();
+                    foreach (var s in pending.Where(s => Same(s, done.Source)).ToList()) { pending.Remove(s); preparation.PerSource.Add((s, Math.Round(watch.Elapsed.TotalMilliseconds), null)); }
                 }
             }
-            catch (Exception e)
-            {
-                foreach (var s in pending) preparation.PerSource.Add((s, Math.Round(watch.Elapsed.TotalMilliseconds), e.GetBaseException().Message));
-                preparation.Milliseconds = Math.Round(watch.Elapsed.TotalMilliseconds); finished?.Invoke(preparation); throw;
-            }
-            preparation.Milliseconds = Math.Round(watch.Elapsed.TotalMilliseconds);
-            finished?.Invoke(preparation);
-        };
+        }
+        catch (Exception e)
+        {
+            foreach (var s in pending) preparation.PerSource.Add((s, Math.Round(watch.Elapsed.TotalMilliseconds), e.GetBaseException().Message));
+            preparation.Milliseconds = Math.Round(watch.Elapsed.TotalMilliseconds); finished?.Invoke(preparation); throw;
+        }
+        preparation.Milliseconds = Math.Round(watch.Elapsed.TotalMilliseconds);
+        finished?.Invoke(preparation);
     }
 
     // Host, once per pass outside BTL: queue the current-unit sources as soon as their set is non-empty or changes, and keep the bounded queue moving.
@@ -164,6 +217,13 @@ internal sealed class Sys4CanonicalMovieStack : IDisposable
             foreach (var s in sources) if (!Runtime.HasPool(s) && !battleQueue.Any(q => Same(q, s))) { battleQueue.Add(s); SpeculativeQueued++; }
         }
         PumpBattleQueue();
+    }
+
+    // The given sources go first; queued speculative sources not needed now stay behind them.
+    private void Prioritize(IReadOnlyList<Sys4BattleMovieCatalog.Source> sources)
+    {
+        battleQueue.RemoveAll(q => sources.Any(s => Same(s, q)));
+        battleQueue.InsertRange(0, sources.Where(s => !Runtime.HasPool(s)));
     }
 
     private void PumpBattleQueue()

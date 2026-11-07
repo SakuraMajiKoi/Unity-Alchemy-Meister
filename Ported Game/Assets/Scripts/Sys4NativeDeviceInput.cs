@@ -5,7 +5,7 @@ namespace Kamidori.Scripting
 {
 // Separate captured levels and native queued edges. Platform sampling and
 // configuration import remain outside this pure owner; no OS input calls.
-internal sealed partial class Sys4NativeDeviceInput : ISys4NativeDeviceInputHost,ISys4NativeDeviceBindingHost
+internal sealed partial class Sys4NativeDeviceInput : ISys4NativeDeviceInputHost,ISys4NativeDeviceBindingHost,ISys4NativeInputSkipAlias
 {
     private readonly int[] mouseBindings=new int[32];
     private readonly int[] keyboardBindings=new int[256];
@@ -14,7 +14,21 @@ internal sealed partial class Sys4NativeDeviceInput : ISys4NativeDeviceInputHost
     private uint keyboardHeld,keyboardEdges,mouseEdges;
     private bool leftHeld,rightHeld,swap;
     internal bool KeyboardMouseEnabled {get;set;}=true; // 00465F70 input1820=1.
-    internal bool SkipActive {get;set;}
+    private bool standaloneSkip;private Func<bool>? skipLevel;
+    internal bool SkipActive {get=>skipLevel?.Invoke()??standaloneSkip;set {if(skipLevel!=null)throw new InvalidOperationException("Canonical skip level belongs to VM13DC");standaloneSkip=value;}}
+    public IDisposable BindSkipLevel(Func<bool> level)
+    {if(skipLevel!=null)throw new InvalidOperationException("Skip level already bound");skipLevel=level??throw new ArgumentNullException(nameof(level));return new SkipAliasLease(this,level);}
+    private sealed class SkipAliasLease:IDisposable
+    {
+        private Sys4NativeDeviceInput? device;private readonly Func<bool> level;
+        internal SkipAliasLease(Sys4NativeDeviceInput device,Func<bool> level){this.device=device;this.level=level;}
+        public void Dispose()
+        {
+            if(device==null)return;
+            if(!ReferenceEquals(device.skipLevel,level))throw new InvalidOperationException("Skip alias retirement owner mismatch");
+            device.skipLevel=null;device=null;
+        }
+    }
     internal bool SuppressNextMouseEvent {get;set;}
     internal int HeldPollCount {get;private set;}
     internal int EdgePollCount {get;private set;}

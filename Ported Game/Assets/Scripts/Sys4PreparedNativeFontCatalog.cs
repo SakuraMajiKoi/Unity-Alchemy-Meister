@@ -5,7 +5,7 @@ namespace Kamidori.Scripting
 {
 // Native458040/455010 enumeration/pruning for explicit captured configuration.
 // Original string-vector RAM is not reproduced; exact ordered ANSI names/pitch flags are.
-internal sealed class Sys4PreparedNativeFontCatalog
+internal sealed partial class Sys4PreparedNativeFontCatalog
 {
     private sealed class Entry
     {

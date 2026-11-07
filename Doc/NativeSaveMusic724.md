@@ -1,0 +1,15 @@
+# Next original-save music boundary724: audit only
+
+Codex,2026-10-25.723 is the verified executable milestone; no724 runtime change/build exists. Normal candidate execution/adoption and shipping writes remain disabled. This note strengthens the next dependency without changing published723 evidence.
+
+The retained native40D1E0 type3 writer stores the current music facade wordA5038 at saved scratch8E118. It copies the scratch starting at8E110 into the payload, for cutoff*0x414+0x5718 bytes. Thus the saved retained track is the raw DWORD at logical payload+8, after cutoff and cutoff-parent. The container's separate8-byte expanded CRC prefix has already been removed by Document.Payload; do not apply that prefix twice. The writer evidence is Tools/Artifacts/EushullyRoom/native-save-writer-40d1e0.txt, type3 branch around lines982–1087. This is byte-offset provenance, not a completed music owner.
+
+The corresponding40FAA0 loader copies logical payload into8E110 at4107D2..4107EF, then copies8E118 toA5038 at410D76..410D7C after source-resource restoration and before callback. Therefore the reachedB7 operand0 aliases the saved retained track, which must be imported before callback; default zero/silence would change the outcome.
+
+Native41E350 publishes progress3, clears host fade bit200 and calls46A0C0(100) when set, reads operand1, then invokes46A1F0(requested,1). That facade writes loop mode, aliases requested0 to retained40C, and either stops if retained0 or resets420/424 to10000 and410 to0 before calling the selected backend's actual start. Progress418/step41C are preserved. Backend selection/configuration, volume/enable settings and fade/clock knownness cannot be inferred from a fresh managed object.
+
+Existing AudioState/native fade/backend owners should be reused. Sys4NativeBgmFade.ForcePlay models the46A1F0 restart branch. The current normal VM routesB7 through PlayBgm, whose nonzero same-track case may reuse the stream; review that difference against nativeB7 separately fromBF/469E90 reuse before exposing a new restoration entry point. The reached operand0 takes restart even through the existing Play method, but that fact does not prove the fullB7 operand domain.
+
+The canonical Sound host currently constructs first-run sound settings; its PCM backend and native clock/service ownership are established startup dependencies, not proof that an originalINI was applied. A null/diagnostic backend or generic SeedCurrentBgm alone cannot satisfy original-save compatibility. Preserve guarded resource access and no voice playback. Independently verify saved-header numeric fields and the canonical music owner before allowing any replacement session.
+
+Agent test: static writer/loader/facade/source review only; exact runtime verification remains723. User test **optional**: existing709C Workshop Mode → System → Save/Load pages → return, screens only. Next actionable step: bind the proved payload+8 retained track into the canonical music owner, reconstruct sound configuration/backend/fade knownness, and verifyB7 restart before admitting it.

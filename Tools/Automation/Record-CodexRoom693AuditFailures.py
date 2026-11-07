@@ -1,0 +1,9 @@
+from pathlib import Path
+import json,runpy,hashlib
+r=Path.cwd();a=r/'Tools/Artifacts/Room693';h=runpy.run_path(str(r/'Tools/Automation/Workflow-Hygiene.py'));reg=h['load'](r,'Doc/WorkflowFailures.json')
+items=[('HeaderD-category-kind','Tools/Artifacts/Room693/HeaderD/stderr.log','Category column0 alone still included scalar3 from EUINIT, causing catalog-kind assertion failure. Full emitted block read. Correct native category admission comes from CGINIT eligible rows; not every even cell is a source.'),('HeaderE-category-kind','Tools/Artifacts/Room693/HeaderE/stderr.log','Second/final unchanged category-kind failure with numeric diagnostics: source3 is OGG. No audio opened/auditioned. Actual CGINIT category set excludes that scalar; changed F passes. Full emitted block read.'),('report-stale-during-work','Tools/Automation/Record-CodexRoom693AuditFailures.py','Progress --check reported out of date after failure registry/source evidence changed during ongoing693 work. Regenerate/check only at stable publication boundary.'),('optional-uncreated-snapshot-read','Tools/Automation/Record-CodexRoom693AuditFailures.py','Optional Get-Content of not-yet-created Room693 failure-snapshot.json returned exit1 with SilentlyContinue. No artifact changed; subsequent discovery avoids absent optional reads.')]
+for test,path,detail in items:
+ p=a/(test+'.json')
+ if not p.exists():
+  p.write_text(json.dumps(dict(status='FAIL_RETAINED',detail=detail,rawEvidence=path),indent=2),encoding='utf-8');h['record_failure'](r,dict(test='Room693-'+test,build=None,subsystem='Room693',classification='observed-failure',normalized_signature=detail,raw_signature=detail,evidence=dict(path=p.relative_to(r).as_posix(),sha256=hashlib.sha256(p.read_bytes()).hexdigest())),reg)
+h['save'](r,'Doc/WorkflowFailures.json',reg)

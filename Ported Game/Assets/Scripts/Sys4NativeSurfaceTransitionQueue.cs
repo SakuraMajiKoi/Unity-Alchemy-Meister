@@ -13,12 +13,13 @@ internal sealed partial class Sys4NativeSurfaceTransitionQueue
     {
         internal readonly int Key, Start4, Delay8, DurationC, Surface10;
         internal readonly int FirstA14, FirstB18, CountA1C, CountB20;
+        internal readonly Sys4NativeQueueType3.Command? Type3;
         internal Command(int key,int start,int delay,int duration,int surface,
-            int firstA,int countA,int firstB,int countB)
+            int firstA,int countA,int firstB,int countB,Sys4NativeQueueType3.Command? type3=null)
         {Key=key;Start4=start;Delay8=delay;DurationC=duration;Surface10=surface;
-            FirstA14=firstA;CountA1C=countA;FirstB18=firstB;CountB20=countB;}
+            FirstA14=firstA;CountA1C=countA;FirstB18=firstB;CountB20=countB;Type3=type3;}
         internal Command WithStart(int start)=>new Command(Key,start,Delay8,DurationC,Surface10,
-            FirstA14,CountA1C,FirstB18,CountB20);
+            FirstA14,CountA1C,FirstB18,CountB20,Type3);
         internal Command Completed()=>new Command(Key,Start4,Delay8,0,Surface10,
             FirstA14,CountA1C,FirstB18,CountB20);
     }
@@ -34,7 +35,26 @@ internal sealed partial class Sys4NativeSurfaceTransitionQueue
     {if(preparedKeys==null){preparedKeys=new int[commands.Count];commands.Keys.CopyTo(preparedKeys,0);}}
     internal ReadOnlySpan<int> PreparedKeys=>preparedKeys??throw new InvalidOperationException("Queue key traversal requires preparation.");
     internal int Count=>commands.Count;
+    internal bool Type3Enabled {get;private set;}
+    internal void EnableType3()=>Type3Enabled=true;
     internal IEnumerable<Command> OrderedCommands=>commands.Values;
+
+    // 486B90: same signed-key tree as223; prepare target before any command writes.
+    internal void Enqueue251(int[] n,Action<int> prepareTarget)
+    {
+        if(n==null||n.Length!=12)throw new ArgumentException("251 requires twelve operands.");
+        enqueueDepth++;
+        try
+        {
+            prepareTarget(n[1]);
+            if(!commands.TryGetValue(n[0],out var old))preparedKeys=null;
+            var payload=old.Type3??new Sys4NativeQueueType3.Command(n[0]);
+            Sys4NativeQueueType3.Write251(payload,n);
+            commands[n[0]]=new Command(n[0],0,n[10],n[11],n[1],n[2],n[3],old.FirstB18,old.CountB20,payload);
+            manager?.MarkCommandCreated();
+        }
+        finally{enqueueDepth--;}
+    }
 
     // 004862B0:the target step (004862BB..004862FA,see Sys4NativeQueueTargetPreparation) precedes the record
     // write even when replacing an existing key;004863C5 then sets B574=1 unconditionally (also on replacement).

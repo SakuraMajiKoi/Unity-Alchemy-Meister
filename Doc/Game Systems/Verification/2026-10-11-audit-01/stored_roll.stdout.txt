@@ -1,7 +1,0 @@
-PASS effective FIELD BIN, Original Translated Game patch, and ENG_Patched source hashes match=0c93c6815a7b6903564000ff470d4c5854b5baac4c994cddcda81899e25cbfd4
-PASS FIELD numeric listing sha256=4528f9af3d7e37e8f4eecd7aab6005c8e1bbe9b4988212b408980f8c34f55bf3; bytes=214932; instructions=8563; raw opcode/operand words checked at six target sites
-PASS producer bytes 0x25038/0x25064 typed operands, rows 0..49 and columns 0..19, bound-100 stored roll
-PASS refill gate: GInt[0x4FDCB]==1 selects target -1/fallthrough; values 0/2 select label_000094A4 and skip refill
-PASS base 0x4F9DC references in selected nine-resource listings=24; pointer value uses=22, adjacent opcode-0x60 writes=2
-PASS direct writer locations=[('COMMITBTL', '000024B0', '000024DC'), ('FIELD', '00025038', '00025064')]
-PASS cursor 0x534D4 references in selected nine-resource listings=39; increment/modulo20 sites=13/13; direct zero-set sites=0 in selected listings

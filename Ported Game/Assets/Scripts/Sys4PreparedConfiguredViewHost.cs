@@ -19,6 +19,15 @@ internal sealed class Sys4PreparedConfiguredViewHost
     private bool matrixReady;
     internal Sys4NativeConfiguredViewState State=>view;
     internal bool MatrixReady=>matrixReady;
+    // Saved embedded coefficients are not the retained physical B5D0 matrix.
+    // Keep it unknown until an actual owner pass computes it; disabled ranges
+    // still refuse instead of silently receiving startup's identity matrix.
+    internal static Sys4PreparedConfiguredViewHost CreatePendingRestore783(Sys4NativeConfiguredViewState view,
+        Sys4NativeGraphicsWaitState manager,Func<Sys4NativeAdjustedPivot> adjust)
+    {
+        var host=new Sys4PreparedConfiguredViewHost(view,manager,new uint[16],adjust);
+        host.matrixReady=false;return host;
+    }
     // A recovered active static prefix can initialize B5D0 through its FIRST
     //real owner pass before any record/queue draw. No retained matrix is seeded
     //or exposed at attachment. Disabled/timed prefixes still require recovery.

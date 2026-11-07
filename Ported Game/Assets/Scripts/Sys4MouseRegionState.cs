@@ -33,7 +33,7 @@ public readonly struct Sys4MouseRegion
             TertiaryTargetWordOffset, value);
 }
 
-public sealed class Sys4MouseRegionState
+public sealed partial class Sys4MouseRegionState
 {
     public const int Capacity = 100;
     private readonly List<Sys4MouseRegion> _regions = new(Capacity);

@@ -15,14 +15,15 @@ internal sealed class Sys4PreparedNativeRenderTargets
         internal Binding(Sys4NativeSurfaceGeometry geometry,Sys4PreparedRecordRasterHost.PreparedSourcePayload payload,Sys4PreparedTargetRaster.TargetToken target)
         {Geometry=geometry;Payload=payload;Target=target;}
     }
-    private readonly Sys4NativeSurfaceGeometryRegistry sources;private readonly Sys4PreparedRecordRasterHost host;
+    private readonly Sys4NativeSurfaceGeometryRegistry sources;private readonly Sys4PreparedRecordRasterHost? host;
     private readonly Sys4PreparedTargetRaster raster;private readonly Dictionary<int,Binding> bindings=new();
     private Binding? selected;private int selectedSourceId;
     private (ulong Key,Sys4PreparedTargetRaster.TargetToken Token)? backbuffer;private bool selectedBackbuffer;
     internal int? SelectedSourceId=>selectedBackbuffer?backbuffer is {} buffer&&raster.IsTargetSelected(buffer.Key,buffer.Token)?-1:(int?)null:selected!=null&&raster.IsTargetSelected(selected.Payload.Key,selected.Target)?selectedSourceId:(int?)null;
     internal void BindBackbufferForSetup(ulong key,Sys4PreparedTargetRaster.TargetToken token)
     {
-        host.RequireInactivePreparation(raster);raster.RequireTarget(key,token);
+        if(host!=null)host.RequireInactivePreparation(raster);else raster.RequireInactiveSetup722();
+        raster.RequireTarget(key,token);
         if(!sources.SourceSetupAllowed||backbuffer!=null||!token.Backbuffer||token.AliasSource!=null)throw new InvalidOperationException("Backbuffer requires one actual inactive device surface owner.");
         backbuffer=(key,token);
     }
@@ -31,11 +32,22 @@ internal sealed class Sys4PreparedNativeRenderTargets
         if(!host.IsOwnedBySources(sources))throw new ArgumentException("Native targets require same source table.");
         host.RequireInactivePreparation(raster);this.sources=sources;this.host=host;this.raster=raster;
     }
+    //Same canonical target owner, limited to actual device backbuffer binding.
+    //No source payload/record host is fabricated to satisfy later capabilities.
+    private Sys4PreparedNativeRenderTargets(Sys4NativeSurfaceGeometryRegistry sources,Sys4PreparedTargetRaster raster)
+    {
+        raster.RequireInactiveSetup722();
+        if(!sources.SourceSetupAllowed)throw new InvalidOperationException("Backbuffer target setup requires inactive source ownership.");
+        this.sources=sources;this.raster=raster;
+    }
+    internal static Sys4PreparedNativeRenderTargets CreateBackbufferOnly722(Sys4NativeSurfaceGeometryRegistry sources,Sys4PreparedTargetRaster raster)=>new(sources,raster);
+    private Sys4PreparedRecordRasterHost RequireRecordHost722()=>host??throw new InvalidOperationException("Native source targets require their canonical record host.");
     internal bool IsOwnedBy(Sys4NativeSurfaceGeometryRegistry source,Sys4PreparedRecordRasterHost physical,Sys4PreparedTargetRaster candidate)=>
         ReferenceEquals(source,sources)&&ReferenceEquals(physical,host)&&ReferenceEquals(candidate,raster);
     internal bool IsOwnedBySourceAndRaster(Sys4NativeSurfaceGeometryRegistry source,Sys4PreparedTargetRaster candidate)=>ReferenceEquals(source,sources)&&ReferenceEquals(candidate,raster);
     internal void BindInitializedOwner(int slot,Sys4NativeSurfaceGeometry geometry,Sys4PreparedRecordRasterHost.PreparedSourcePayload payload)
     {
+        var host=RequireRecordHost722();
         if(!sources.SourceInitializationActive||!sources.IsCurrent(slot,geometry))throw new InvalidOperationException("Target binding requires current native source initialization transaction.");
         host.RequirePayload(payload);var target=raster.PreparedTarget(payload.Key);
         if(!payload.Token.RenderTargetAlias||geometry.NativeKind418!=payload.Token.NativeRenderTargetKind||
@@ -45,6 +57,7 @@ internal sealed class Sys4PreparedNativeRenderTargets
     }
     internal void Select(int slot,Sys4NativeSurfaceGeometry expected)
     {
+        var host=RequireRecordHost722();
         if(!sources.IsCurrent(slot,expected)||!bindings.TryGetValue(slot,out var binding)||!ReferenceEquals(binding.Geometry,expected)||!host.IsPayloadBound(slot,binding.Payload,expected))
             throw new InvalidOperationException("Native target selection requires current same-table source epoch.");
         host.RequirePayload(binding.Payload);raster.RequireTarget(binding.Payload.Key,binding.Target);
@@ -54,6 +67,7 @@ internal sealed class Sys4PreparedNativeRenderTargets
     {
         if(slot==-1)
         {if(backbuffer is not {} buffer||buffer.Key!=key||!ReferenceEquals(buffer.Token,target))throw new InvalidOperationException("Queued backbuffer differs from actual device owner.");raster.RequireTarget(key,target);return;}
+        var host=RequireRecordHost722();
         if(!bindings.TryGetValue(slot,out var binding)||binding.Payload.Key!=key||!ReferenceEquals(binding.Target,target)||!sources.IsCurrent(slot,binding.Geometry)||!host.IsPayloadBound(slot,binding.Payload,binding.Geometry))
             throw new InvalidOperationException("Queued target differs from current canonical source/physical epoch.");
         host.RequirePayload(binding.Payload);raster.RequireTarget(key,target);
@@ -61,7 +75,7 @@ internal sealed class Sys4PreparedNativeRenderTargets
     //Physical key of the slot's current canonical source epoch (no selection or GPU work).
     internal bool TryReadCurrentPhysicalKey(int slot,out ulong key)
     {
-        key=0;if(!bindings.TryGetValue(slot,out var binding)||!sources.IsCurrent(slot,binding.Geometry)||!host.IsPayloadBound(slot,binding.Payload,binding.Geometry))return false;
+        key=0;if(host==null||!bindings.TryGetValue(slot,out var binding)||!sources.IsCurrent(slot,binding.Geometry)||!host.IsPayloadBound(slot,binding.Payload,binding.Geometry))return false;
         key=binding.Payload.Key;return true;
     }
     internal void SelectCurrent(int slot)

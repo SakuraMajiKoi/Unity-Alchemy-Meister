@@ -24,12 +24,21 @@ internal sealed class Sys4CanonicalDirectText
 
     internal readonly SortedSet<string> Strings = new(StringComparer.Ordinal);
     internal readonly SortedSet<uint> Characters = new();
+    // 671: 0x193 sites whose operand is an integer (418FF0 tags 3/6/9/12, value unknown before execution) yield numeric templates: the fixed
+    // string parts around each integer slot (IntegerSlot marks it during planning). Their fixed characters are prepared like panel strings; the
+    // integer text itself (4181F0 two-byte digits and minus) is always in the prepared alphabet. Profiles admit a runtime string only when it is
+    // exactly fixed parts joined by canonical Sys4NativeOperandText integer text (FIELD 0x8957 "Materials x" + c5 + " collected!").
+    internal const char IntegerSlot = '\uE000';
+    internal readonly SortedSet<string> NumericTemplates = new(StringComparer.Ordinal);
     internal readonly List<Consumer> Consumers = new();
     internal readonly List<Sys4PreparedNativeDirectText> EllipseProfiles = new();
     internal int[] Effects = Array.Empty<int>();
     internal readonly HashSet<int> Sizes = new();
     internal int Signatures, Packets, Profiles, Metrics;
-    internal double PlannerMilliseconds, PacketsMilliseconds, ProfilesMilliseconds, TotalMilliseconds;
+    internal double PlannerMilliseconds, PacketsMilliseconds, ProfilesMilliseconds, TotalMilliseconds, PlannerIndexMilliseconds;
+    internal long PlannerLiteralVisits, PlannerBankVisits, PlannerSourceVisits;
+    internal int SharedStringInputs768,SharedStringAdded768;
+    internal readonly List<(int Id, double Milliseconds)> PlannerConsumerMilliseconds = new();
 
     private readonly List<int> signatureNodes = new();
     private readonly List<Sys4PreparedNativeDirectText> profileList = new();
@@ -39,6 +48,7 @@ internal sealed class Sys4CanonicalDirectText
     private Sys4Vm vm = null!; private Sys4NativeSurfaceGeometryRegistry sources = null!; private Sys4PreparedNativeSurfaceWriter writer = null!;
     private Sys4PreparedNativeDirectText.EncodedString[] encodedPanel = Array.Empty<Sys4PreparedNativeDirectText.EncodedString>();
     private readonly List<Sys4PreparedNativeDirectText.EncodedString> appended = new();
+    private Sys4PreparedNativeDirectText.PreparedNumericTemplates preparedNumericTemplates=null!;
     private readonly Dictionary<string, Sys4PreparedNativeFont> metricsBySig = new();
     private readonly HashSet<string> packetSigs = new();
     private readonly Dictionary<string, Sys4PreparedNativeDirectText.PreparedVocabulary> vocabularies = new();
@@ -68,12 +78,45 @@ internal sealed class Sys4CanonicalDirectText
     }
 
     // directGlobals/directBanks: the drawn string globals and banks [lo,hi) the scenario-load boundary extends (owned by the caller, filled here).
-    internal static Sys4CanonicalDirectText? Prepare(Sys4Vm vm, Sys4NativeSurfaceGeometryRegistry sources, Sys4PreparedNativeSurfaceWriter writer, Sys4PreparedNativeFontSession session,
-        Sys4PreparedNativeFontGraph graph, IReadOnlyDictionary<int, Sys4ResolvedScript> closure, SortedSet<uint> directGlobals, List<uint[]> directBanks)
+    // 667: 0x193 operand collection. Only its distinct strings in first-occurrence order are ever consumed (former List + Distinct()), so it keeps
+    // exactly that view; a bank already poured into this collection adds nothing new and is skipped.
+    private sealed class OperandStrings
     {
-        if (!closure.TryGetValue(PanelScript, out var panelScript)) return null;
-        var r = new Sys4CanonicalDirectText { session = session, graph = graph, vm = vm, sources = sources, writer = writer };
-        var textWatch = System.Diagnostics.Stopwatch.StartNew(); bool InTable(uint g) => g >= 0x2E9F && g < 0x3287 || g >= 0x4228 && g < 0x49F8 || g >= 0x5998 && g < 0x5D80;
+        internal readonly List<string> Items = new(); private readonly HashSet<string> seen = new(StringComparer.Ordinal); internal readonly HashSet<(uint, uint)> Banks = new();
+        internal void Add(string text) { if (seen.Add(text)) Items.Add(text); }
+    }
+    // 667: memoized outcome of one 0x193 expansion for a (site, active-concatenation set) key: the joined strings plus every planner side effect
+    // it caused, replayed exactly on reuse so all planner outputs (including the ordered direct-bank list) stay identical.
+    private sealed class ConcatOutcome
+    {
+        internal readonly List<string> Joined = new(); internal readonly List<uint[]> DirectBanks = new(); internal readonly List<uint> BankSet = new(), Globals = new();
+        internal int Unresolved, Concat; internal bool Contributed;
+    }
+    // 667 planner index: the same matches as a linear Where over the source list, returned in the list's original order.
+    private sealed class OrderedRange
+    {
+        private readonly uint[] keys; private readonly int[] positions;
+        internal OrderedRange(IReadOnlyList<uint> keyOf)
+        {
+            positions = Enumerable.Range(0, keyOf.Count).OrderBy(i => keyOf[i]).ThenBy(i => i).ToArray();
+            keys = positions.Select(i => keyOf[i]).ToArray();
+        }
+        private int Lower(uint key) { int lo = 0, hi = keys.Length; while (lo < hi) { var m = (lo + hi) >> 1; if (keys[m] < key) lo = m + 1; else hi = m; } return lo; }
+        // Positions whose key is in [lo, hi), ascending by original position.
+        internal int[] Range(uint lo, uint hi)
+        {
+            if (hi <= lo) return Array.Empty<int>();
+            var a = Lower(lo); var b = Lower(hi); if (a >= b) return Array.Empty<int>();
+            var r = new int[b - a]; Array.Copy(positions, a, r, 0, r.Length); Array.Sort(r); return r;
+        }
+    }
+
+    internal static Sys4CanonicalDirectText Plan(IReadOnlyDictionary<int, Sys4ResolvedScript> closure,
+        SortedSet<uint> directGlobals, List<uint[]> directBanks, out System.Diagnostics.Stopwatch textWatch,IReadOnlyCollection<string>? currentDataText768=null)
+    {
+        if (!closure.TryGetValue(PanelScript, out var panelScript)) throw new InvalidOperationException("Direct-text planning requires DRAWCHP closure.");
+        var r = new Sys4CanonicalDirectText();
+        textWatch = System.Diagnostics.Stopwatch.StartNew(); bool InTable(uint g) => g >= 0x2E9F && g < 0x3287 || g >= 0x4228 && g < 0x49F8 || g >= 0x5998 && g < 0x5D80;
         var panelStrings = r.Strings;
         foreach (var s in closure.Values) foreach (var i in s.Script.Instructions.Where(i => i.Opcode == 0x192 && i.ArgumentCount == 2 && i.Argument(0).Type == 5 && InTable(i.Argument(0).RawValue) && i.Argument(1).Type == 2))
                 if (s.Script.TryGetDataString(i.Argument(1).RawValue, out var t)) panelStrings.Add(t);
@@ -83,8 +126,12 @@ internal sealed class Sys4CanonicalDirectText
         Require(panelEffects.SequenceEqual(new[] { 1 }), "DRAWCHP authors effect 0x78(1) for its panel text");
         var allIns = closure.Values.SelectMany(s => s.Script.Instructions.Select(i => (s.Script, i))).ToArray();
         var bankBases = allIns.Where(t => (t.i.Opcode == 0x61 && t.i.ArgumentCount == 3 || t.i.Opcode == 0x12c && t.i.ArgumentCount == 5) && t.i.Argument(1).Type == 5).Select(t => t.i.Argument(1).RawValue).Distinct().OrderBy(x => x).ToArray();
+        var basesSorted = bankBases.ToArray();
+        uint NextBase(uint b) { int lo = 0, hi = basesSorted.Length; while (lo < hi) { var m = (lo + hi) >> 1; if (basesSorted[m] <= b) lo = m + 1; else hi = m; } return lo < basesSorted.Length ? basesSorted[lo] : b + 0x10000; }
+        bool LastBaseAtMost(uint v, out uint found) { int lo = 0, hi = basesSorted.Length; while (lo < hi) { var m = (lo + hi) >> 1; if (basesSorted[m] <= v) lo = m + 1; else hi = m; } found = lo > 0 ? basesSorted[lo - 1] : 0; return lo > 0; }
         // Planner indexes: the same instructions in the same visiting order as full scans.
         var bankAssignAll = allIns.Where(t => t.i.Opcode == 0x192 && t.i.ArgumentCount == 2 && t.i.Argument(0).Type == 5).ToArray();
+        var bankAssignIndex = new OrderedRange(bankAssignAll.Select(t => t.i.Argument(0).RawValue).ToArray());
         var localDefs = new Dictionary<IReadOnlyList<Sys4Instruction>, ILookup<uint, int>>(ByReference<IReadOnlyList<Sys4Instruction>>.Instance);
         ILookup<uint, int> LocalDefs(IReadOnlyList<Sys4Instruction> list)
         {
@@ -108,21 +155,44 @@ internal sealed class Sys4CanonicalDirectText
                 {
                     var q = li[m];
                     if ((q.Opcode == 0x61 && q.ArgumentCount == 3 || q.Opcode == 0x12c && q.ArgumentCount == 5) && q.Argument(0).Type == i.Argument(0).Type && q.Argument(0).RawValue == i.Argument(0).RawValue)
-                    { if (q.Argument(1).Type == 5) { var b = q.Argument(1).RawValue; pointerAssign.Add((b, bankBases.Where(x => x > b).DefaultIfEmpty(b + 0x10000).First(), s.Script, k)); } break; }
+                    { if (q.Argument(1).Type == 5) { var b = q.Argument(1).RawValue; pointerAssign.Add((b, NextBase(b), s.Script, k)); } break; }
                 }
             }
         }
+        var pointerIndex = new OrderedRange(pointerAssign.Select(pa => pa.lo).ToArray());
+        r.PlannerIndexMilliseconds = textWatch.Elapsed.TotalMilliseconds;
+        // 667: a bank's literal assignments are static: decode them once (in visiting order) and count their non-literal/undecodable cells. Re-adding
+        // the same strings to the panel set is a no-op, so a bank that already contributed them to the set skips the re-insertion.
+        var bankLiterals = new Dictionary<(uint, uint), (string[] Strings, int Unresolved)>();
+        var contributedBanks = new HashSet<(uint, uint)>();
+        var concatMemo = new Dictionary<string, ConcatOutcome>(StringComparer.Ordinal); var concatIds = new Dictionary<Sys4Instruction, int>(ByReference<Sys4Instruction>.Instance);
+        var recorders = new List<ConcatOutcome>();
+        string ConcatKey(Sys4Instruction q, IEnumerable<Sys4Instruction> active)
+        {
+            int Id(Sys4Instruction i) { if (!concatIds.TryGetValue(i, out var id)) concatIds.Add(i, id = concatIds.Count); return id; }
+            return Id(q) + "|" + string.Join(",", active.Select(Id).OrderBy(x => x));
+        }
         foreach (var consumer in closure.Values.Where(s => s.NumericId != PanelScript && s.Script.Instructions.Any(i => i.Opcode == 0x204)).OrderBy(s => s.NumericId))
         {
-            var ci = consumer.Script.Instructions; int unresolved = 0; int concatStrings = 0; var banks = new SortedSet<uint>(); var stringsBefore = panelStrings.Count; var visiting = new HashSet<(uint, uint)>();
-            List<string>? sink = null; var concatActive = new HashSet<Sys4Instruction>(ByReference<Sys4Instruction>.Instance); // 0x193 operand collection: strings go to the current operand list
-            void Literal(Sys4Script owner, uint word) { if (owner.TryGetDataString(word, out var t)) { if (sink != null) sink.Add(t); else panelStrings.Add(t); } else unresolved++; }
+            var consumerStart = textWatch.Elapsed.TotalMilliseconds;
+            var ci = consumer.Script.Instructions; int unresolved = 0; int concatStrings = 0; var banks = new SortedSet<uint>(); var stringsBefore = panelStrings.Count; var visiting = new HashSet<(Sys4Script, int, uint, uint)>();
+            OperandStrings? sink = null; var concatActive = new HashSet<Sys4Instruction>(ByReference<Sys4Instruction>.Instance); // 0x193 operand collection: strings go to the current operand list
+            void Literal(Sys4Script owner, uint word) { r.PlannerLiteralVisits++; if (owner.TryGetDataString(word, out var t)) { if (sink != null) sink.Add(t); else panelStrings.Add(t); } else unresolved++; }
             void Bank(uint b)
             {
-                if (!banks.Add(b) && sink == null) return; var end = bankBases.Where(x => x > b).DefaultIfEmpty(b + 0x10000).First(); directBanks.Add(new[] { b, end });
-                foreach (var t in bankAssignAll.Where(t => t.i.Argument(0).RawValue >= b && t.i.Argument(0).RawValue < end)) { if (t.i.Argument(1).Type == 2) Literal(t.Script, t.i.Argument(1).RawValue); else unresolved++; }
+                r.PlannerBankVisits++; foreach (var rec in recorders) rec.BankSet.Add(b);
+                if (!banks.Add(b) && sink == null) return; var end = NextBase(b); directBanks.Add(new[] { b, end }); foreach (var rec in recorders) rec.DirectBanks.Add(new[] { b, end });
+                if (!bankLiterals.TryGetValue((b, end), out var cached))
+                {
+                    var found = new List<string>(); var missing = 0;
+                    foreach (var at in bankAssignIndex.Range(b, end)) { var t = bankAssignAll[at]; if (t.i.Argument(1).Type == 2 && t.Script.TryGetDataString(t.i.Argument(1).RawValue, out var text)) found.Add(text); else missing++; }
+                    bankLiterals.Add((b, end), cached = (found.ToArray(), missing));
+                }
+                r.PlannerLiteralVisits += cached.Strings.Length; unresolved += cached.Unresolved;
+                if (sink != null) { if (sink.Banks.Add((b, end))) foreach (var text in cached.Strings) sink.Add(text); }
+                else if (contributedBanks.Add((b, end))) foreach (var text in cached.Strings) panelStrings.Add(text);
                 // Assignments into the bank through a pointer bound to it (FIELD 0x7868/0x786F: ptr = bank[index]; set-string ptr, local-string[0]): follow their source.
-                foreach (var pa in pointerAssign.Where(pa => pa.lo >= b && pa.lo < end)) { var src = pa.owner.Instructions[pa.at].Argument(1); Source(pa.owner, pa.owner.Instructions, pa.at, src.Type, src.RawValue); }
+                foreach (var pa in pointerIndex.Range(b, end).Select(at => pointerAssign[at])) { var src = pa.owner.Instructions[pa.at].Argument(1); Source(pa.owner, pa.owner.Instructions, pa.at, src.Type, src.RawValue); }
             }
             void LocalBank(Sys4Script owner, IReadOnlyList<Sys4Instruction> list, uint b)
             {
@@ -134,15 +204,17 @@ internal sealed class Sys4CanonicalDirectText
             }
             void Source(Sys4Script owner, IReadOnlyList<Sys4Instruction> list, int at, uint type, uint value)
             {
-                if (!visiting.Add((type, value)) && type is 5 or 11) return;
+                r.PlannerSourceVisits++; if (!visiting.Add((owner, at, type, value)) && type is 5 or 11) return;
                 switch (type)
                 {
                     case 2: Literal(owner, value); break;
                     case 5:
                         {
-                            directGlobals.Add(value); var any = false;
+                            directGlobals.Add(value); foreach (var rec in recorders) rec.Globals.Add(value); var any = false;
                             foreach (var t in globalAssign[value]) { any = true; Source(t.Script, t.Script.Instructions, -1, t.i.Argument(1).Type, t.i.Argument(1).RawValue); }
-                            foreach (var pa in pointerAssign.Where(pa => value >= pa.lo && value < pa.hi)) { any = true; var src = pa.owner.Instructions[pa.at].Argument(1); Source(pa.owner, pa.owner.Instructions, pa.at, src.Type, src.RawValue); }
+                            // Intervals [lo, NextBase(lo)) containing value start at or after the last base <= value (earlier ones end at or before it).
+                            var fromLo = LastBaseAtMost(value, out var lastBase) ? lastBase : 0u;
+                            foreach (var pa in pointerIndex.Range(fromLo, value + 1).Select(at => pointerAssign[at]).Where(pa => value >= pa.lo && value < pa.hi)) { any = true; var src = pa.owner.Instructions[pa.at].Argument(1); Source(pa.owner, pa.owner.Instructions, pa.at, src.Type, src.RawValue); }
                             if (!any) unresolved++; break;
                         }
                     case 8: case 14:
@@ -165,7 +237,10 @@ internal sealed class Sys4CanonicalDirectText
                     case 11:
                         {
                             var defs = 0;
-                            foreach (var m in LocalDefs(list)[value])
+                            // A staged L=L+suffix reads the earlier value, not its own or a later definition.
+                            // Keep all earlier candidates (branches can skip definitions); the initial unknown
+                            // caller position still collects the complete authored bank vocabulary.
+                            foreach (var m in LocalDefs(list)[value].Where(m => at < 0 || m < at))
                             {
                                 var q = list[m];
                                 if (q.Opcode == 0x192 && q.ArgumentCount == 2 && q.Argument(0).Type == 11 && q.Argument(0).RawValue == value) { defs++; Source(owner, list, m, q.Argument(1).Type, q.Argument(1).RawValue); }
@@ -173,31 +248,83 @@ internal sealed class Sys4CanonicalDirectText
                                 if (q.Opcode == 0x193 && q.ArgumentCount == 3 && q.Argument(0).Type == 11 && q.Argument(0).RawValue == value)
                                 {
                                     defs++;
-                                    // A concatenation site already being expanded (self-referential L=L+x chains) or too deep is not expanded again: counted unresolved.
-                                    if (!concatActive.Add(q) || concatActive.Count > 4) { if (concatActive.Count > 4) concatActive.Remove(q); unresolved++; continue; }
-                                    var outer = sink; var outerVisiting = visiting;
-                                    var left = new List<string>(); sink = left; visiting = new HashSet<(uint, uint)>(); Source(owner, list, m, q.Argument(1).Type, q.Argument(1).RawValue);
-                                    var right = new List<string>(); sink = right; visiting = new HashSet<(uint, uint)>(); Source(owner, list, m, q.Argument(2).Type, q.Argument(2).RawValue); sink = outer; visiting = outerVisiting;
-                                    if ((long)left.Distinct().Count() * right.Distinct().Count() > 4096) { unresolved++; concatActive.Remove(q); continue; } // bounded combination set
-                                    foreach (var l in left.Distinct()) foreach (var r2 in right.Distinct()) { var joined = l + r2; if (sink != null) sink.Add(joined); else panelStrings.Add(joined); }
-                                    concatStrings += left.Distinct().Count() * right.Distinct().Count(); concatActive.Remove(q);
+                                    var key = ConcatKey(q, concatActive);
+                                    if (!concatMemo.TryGetValue(key, out var outcome))
+                                    {
+                                        outcome = new ConcatOutcome(); recorders.Add(outcome); var unresolvedBefore = unresolved; var concatBefore = concatStrings;
+                                        // A concatenation site already being expanded (self-referential L=L+x chains) or too deep is not expanded again: counted unresolved.
+                                        if (!concatActive.Add(q) || concatActive.Count > 4) { if (concatActive.Count > 4) concatActive.Remove(q); unresolved++; }
+                                        else
+                                        {
+                                            var outer = sink; var outerVisiting = visiting;
+                                            var left = new OperandStrings(); sink = left; visiting = new HashSet<(Sys4Script, int, uint, uint)>(); Source(owner, list, m, q.Argument(1).Type, q.Argument(1).RawValue);
+                                            var right = new OperandStrings(); sink = right; visiting = new HashSet<(Sys4Script, int, uint, uint)>(); Source(owner, list, m, q.Argument(2).Type, q.Argument(2).RawValue); sink = outer; visiting = outerVisiting;
+                                            if ((long)left.Items.Count * right.Items.Count > 4096) unresolved++; // bounded combination set
+                                            else { foreach (var l in left.Items) foreach (var r2 in right.Items) outcome.Joined.Add(l + r2); concatStrings += left.Items.Count * right.Items.Count; }
+                                            concatActive.Remove(q);
+                                        }
+                                        outcome.Unresolved = unresolved - unresolvedBefore; outcome.Concat = concatStrings - concatBefore;
+                                        recorders.Remove(outcome); concatMemo.Add(key, outcome);
+                                    }
+                                    else
+                                    {
+                                        foreach (var b in outcome.BankSet) banks.Add(b);
+                                        foreach (var e in outcome.DirectBanks) directBanks.Add(new[] { e[0], e[1] });
+                                        foreach (var g in outcome.Globals) directGlobals.Add(g);
+                                        unresolved += outcome.Unresolved; concatStrings += outcome.Concat;
+                                        foreach (var rec in recorders) { rec.BankSet.AddRange(outcome.BankSet); rec.DirectBanks.AddRange(outcome.DirectBanks); rec.Globals.AddRange(outcome.Globals); }
+                                    }
+                                    if (sink != null) foreach (var joined in outcome.Joined) sink.Add(joined);
+                                    else if (!outcome.Contributed) { outcome.Contributed = true; foreach (var joined in outcome.Joined) panelStrings.Add(joined); }
                                 }
                             }
                             if (defs == 0) unresolved++; break;
                         }
+                    // Integer operands of a 0x193 concatenation (only reached through an operand sink): a literal is its exact operand text,
+                    // any other integer tag is an integer slot of a numeric template.
+                    case 0 when sink != null: sink.Add(Sys4NativeOperandText.IntegerText(unchecked((int)value))); break;
+                    case 3 or 6 or 9 or 12 when sink != null: sink.Add(IntegerSlot.ToString()); break;
                     default: unresolved++; break;
                 }
             }
             for (var k = 0; k < ci.Count; k++) { var i = ci[k]; if (i.Opcode != 0x204 || i.ArgumentCount != 4) continue; visiting.Clear(); Source(consumer.Script, ci, k, i.Argument(3).Type, i.Argument(3).RawValue); }
             var sizes = ci.Where(i => i.Opcode == 0x75 && i.Argument(0).Type == 0).Select(i => unchecked((int)i.Argument(0).RawValue)).ToArray(); var effects = ci.Where(i => i.Opcode == 0x78 && i.Argument(0).Type == 0).Select(i => unchecked((int)i.Argument(0).RawValue)).Distinct().ToArray();
             foreach (var z in sizes) r.Sizes.Add(z); panelEffects = panelEffects.Union(effects).OrderBy(x => x).ToArray();
+            r.PlannerConsumerMilliseconds.Add((consumer.NumericId, textWatch.Elapsed.TotalMilliseconds - consumerStart));
             r.Consumers.Add(new Consumer(consumer.NumericId, consumer.LogicalId, ci.Count(i => i.Opcode == 0x204), ci.Count(i => i.Opcode == 0x205), panelStrings.Count - stringsBefore, unresolved, concatStrings, banks.ToArray(), sizes.Distinct().OrderBy(x => x).ToArray(), effects));
         }
         r.Effects = panelEffects;
         r.PlannerMilliseconds = textWatch.Elapsed.TotalMilliseconds;
+        foreach (var t in panelStrings.Where(t => t.IndexOf(IntegerSlot) >= 0).ToArray()) { panelStrings.Remove(t); r.NumericTemplates.Add(t); }
+        // Native1AA can restore nonliteral strings later copied through pointer
+        // banks (SAVE5318..53EC ->650C). Prepare the observed canonical values
+        // before any profile/glyph sealing. Real private-use CP932 characters
+        // are literal data, so add these AFTER classifying planner templates.
+        if(currentDataText768!=null)
+        {
+            r.SharedStringInputs768=currentDataText768.Count;
+            foreach(var text in currentDataText768)
+            {
+                if(text==null)throw new ArgumentException("Invalid canonical shared text planning input.");
+                if(panelStrings.Add(text))r.SharedStringAdded768++;
+            }
+        }
         foreach (var t in panelStrings) r.Chars(t, r.Characters);
+        foreach (var t in r.NumericTemplates) foreach (var part in t.Split(IntegerSlot)) r.Chars(part, r.Characters);
         // 0x205 numeric output alphabet (Sys4NativeNumericText 407260/4181F0): half-width '0'..'9','-','+','#' or their full-width 0x824F..0x8258, 0x817C, 0x817B, 0x8194.
         foreach (var c in "0123456789-+#") r.Characters.Add(c); for (uint d = 0x824F; d <= 0x8258; d++) r.Characters.Add(d); r.Characters.Add(0x817C); r.Characters.Add(0x817B); r.Characters.Add(0x8194);
+        return r;
+    }
+
+    internal static Sys4CanonicalDirectText? Prepare(Sys4Vm vm, Sys4NativeSurfaceGeometryRegistry sources, Sys4PreparedNativeSurfaceWriter writer, Sys4PreparedNativeFontSession session,
+        Sys4PreparedNativeFontGraph graph, IReadOnlyDictionary<int, Sys4ResolvedScript> closure, SortedSet<uint> directGlobals, List<uint[]> directBanks)
+    {
+        if (!closure.ContainsKey(PanelScript)) return null;
+        const int SharedTextPlanningBudget768=64*1024*1024; // Host logical-byte ceiling, not a native constant.
+        var sharedText768=vm.CaptureNativeSharedText768(SharedTextPlanningBudget768);
+        var r = Plan(closure, directGlobals, directBanks, out var textWatch,sharedText768);
+        r.session = session; r.graph = graph; r.vm = vm; r.sources = sources; r.writer = writer;
+        var panelStrings = r.Strings; var panelEffects = r.Effects;
         var metricsBySig = r.metricsBySig; var packetSigs = r.packetSigs;
         var textNodes = Enumerable.Range(0, graph.Count).Where(n => r.Sizes.Contains(graph.Node(n).Size)).ToArray();
         foreach (var n in textNodes)
@@ -208,6 +335,7 @@ internal sealed class Sys4CanonicalDirectText
         r.Signatures = packetSigs.Count;
         r.PacketsMilliseconds = textWatch.Elapsed.TotalMilliseconds - r.PlannerMilliseconds;
         var encodedPanel = r.encodedPanel = panelStrings.Select(Sys4PreparedNativeDirectText.EncodedString.Encode).ToArray(); // one immutable encoding shared by every profile (same order)
+        r.preparedNumericTemplates=new Sys4PreparedNativeDirectText.PreparedNumericTemplates(r.NumericTemplates,IntegerSlot);
         var vocabularies=r.vocabularies;
         foreach (var n in textNodes)
         {
@@ -220,7 +348,7 @@ internal sealed class Sys4CanonicalDirectText
                 var vocabularyKey=Sig(f)+":"+effect;
                 if(!vocabularies.TryGetValue(vocabularyKey,out var vocabulary))
                 {vocabulary=profile.PrepareVocabulary(encodedPanel);vocabularies.Add(vocabularyKey,vocabulary);}
-                profile.UsePreparedVocabulary(vocabulary);
+                profile.UsePreparedVocabulary(vocabulary); profile.UseNumericTemplates(r.preparedNumericTemplates);
                 session.PrepareTextProfile(n, effect, profile); r.profileList.Add(profile); if (effect == 3) r.EllipseProfiles.Add(profile); r.Profiles++;
             }
         }
@@ -272,6 +400,7 @@ internal sealed class Sys4CanonicalDirectText
                 if (!vocabularies.TryGetValue(vocabularyKey, out var vocabulary) || !vocabulary.Matches(profile)) { vocabulary = profile.PrepareVocabulary(encodedPanel); vocabularies[vocabularyKey] = vocabulary; }
                 profile.UsePreparedVocabulary(vocabulary);
                 foreach (var e in appended) profile.PrepareString(e);
+                profile.UseNumericTemplates(preparedNumericTemplates);
                 session.PrepareTextProfile(n, effect, profile); profileList.Add(profile); if (effect == 3) { EllipseProfiles.Add(profile); ellipse.Add(profile); } Profiles++;
             }
         }

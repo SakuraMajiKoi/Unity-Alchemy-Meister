@@ -13,6 +13,18 @@ internal sealed class Sys4CanonicalDevelopmentProfile
     internal readonly string Provenance;
     // 665 Debug Field Map: the authored debug script (DEBUGMAP/DEBUGMAP2) whose literal closure joins the cold closure; 0 = ordinary New Game route.
     internal int DebugFieldScript{get;set;}
+    internal bool PrepareTownTransition{get;set;}
+    internal bool PrepareWorkshopTransition{get;set;}
+    internal bool PrepareMapTransition{get;set;}
+    internal bool UseNativeType3{get;set;}
+    internal bool PrepareRoomOverview689{get;set;}
+    internal bool PrepareAppendix691{get;set;}
+    internal bool PrepareGallery693{get;set;}
+    internal bool PrepareReplay696{get;set;}
+    internal bool PrepareReplayPlayback698{get;set;}
+    internal bool UserRoomPresentation700{get;set;}
+    // 667: restart after a native 0x009 engine reset (game over): the session starts with VM+5927C=0, so SYSTEM4 skips LOGO/OP.
+    internal bool EngineResetRestart{get;set;}
     internal Sys4CanonicalDevelopmentProfile(uint constructorMilliseconds,uint passAdvanceMilliseconds,bool accelerateInitialization,string provenance,bool recordInitializationObservations=true)
     {
         if(passAdvanceMilliseconds==0||passAdvanceMilliseconds>int.MaxValue||string.IsNullOrWhiteSpace(provenance))throw new ArgumentException("Explicit supported development step and provenance required.");

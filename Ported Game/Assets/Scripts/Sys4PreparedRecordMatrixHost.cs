@@ -57,8 +57,10 @@ internal sealed class Sys4PreparedRecordMatrixHost
         if(ambient&&ambientAnchor==null)throw new InvalidOperationException("Reached ambient record requires its native window/projection owners.");
         var ambientPerspective=ambient&&ambientPerspectiveTranslation!();
         if(ambient)record.ValidateAmbient(ambientPerspective);
+        var timed=System.Diagnostics.Stopwatch.GetTimestamp();
         var anchor=adjustedAnchor();
         record.PrepareFiniteMatrices(capturedClock,perspectiveTranslation());
+        timed=Sys4RecordDrawTiming.Mark(10,timed); // 669T: anchor and finite preparation
         // The anchor is read before the finite preparation, as before; the composition below only reads it and the prepared words, so its order is unchanged.
         key[0]=Raw(anchor.X);key[1]=Raw(anchor.Y);key[2]=Raw(anchor.Z);
         for(var block=0;block<3;block++)for(var n=0;n<16;n++)key[3+16*block+n]=record.PreparedWord(block,n);
@@ -72,7 +74,7 @@ internal sealed class Sys4PreparedRecordMatrixHost
                 for(var n=0;n<16;n++)if(verify[n]!=hit.Matrix[n])throw new InvalidOperationException("Record composition cache differs from recomputation at word "+n);
                 CacheVerified++;
             }
-            Array.Copy(hit.Matrix,matrix,16);ready=true;return true;
+            Array.Copy(hit.Matrix,matrix,16);ready=true;Sys4RecordDrawTiming.Mark(11,timed);return true;
         }
         Compose(anchor,matrix);
         if(!ambient)

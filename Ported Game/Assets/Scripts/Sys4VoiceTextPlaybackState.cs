@@ -6,6 +6,18 @@ namespace Kamidori.Scripting
 // Offset-qualified mirror of native voice/text playback fields used by opcodes 0x1BC/0x1BF.
 public sealed class Sys4VoiceTextPlaybackState
 {
+    private ISys4NativePcmSound? canonicalSoundReceiver786;
+    internal bool HasCanonicalSoundReceiver786=>canonicalSoundReceiver786!=null;
+    internal bool HasSoundReceiver786=>HasCanonicalSoundReceiver786||NativeField14908!=0;
+    internal bool IsCanonicalSoundReceiver786(ISys4NativePcmSound receiver)=>ReferenceEquals(canonicalSoundReceiver786,receiver);
+    // A typed Sound receiver, never an invented numeric native pointer. The
+    // private Sound constructor supplies this exact same channel owner.
+    internal void AttachCanonicalSoundReceiver786(ISys4NativePcmSound receiver)
+    {
+        if(receiver==null||canonicalSoundReceiver786!=null||ResetCount!=0)
+            throw new System.InvalidOperationException("Voice Sound receiver requires its fresh explicit owner.");
+        canonicalSoundReceiver786=receiver;
+    }
     public int NativeField14908 { get; private set; }
     public int NativeField14934 { get; private set; }
     public int NativeField14930 { get; private set; }
@@ -13,6 +25,7 @@ public sealed class Sys4VoiceTextPlaybackState
     public int NativeField7209C { get; private set; }
     public int NativeField720A0 { get; private set; }
     public int NativeField7208C { get; private set; }
+    internal void CompleteNativeAutoVoice()=>NativeField7208C=0; //004118FE before timer restart.
     public int NativeField72094 { get; private set; }
     public int NativeField72098 { get; private set; }
     public int NativeField72098SetCount { get; private set; }
@@ -110,7 +123,11 @@ public sealed class Sys4VoiceTextPlaybackState
 
     public void Reset(Sys4AudioState audioState)
     {
-        if (NativeField14908 != 0)
+        if(canonicalSoundReceiver786!=null)
+        {
+            Channel12CleanupRequestCount++;canonicalSoundReceiver786.StopChannel(12);Channel12CleanupCount++;
+        }
+        else if (NativeField14908 != 0)
         {
             Channel12CleanupRequestCount++;
             if (audioState.TryGetChannel(12, out _))

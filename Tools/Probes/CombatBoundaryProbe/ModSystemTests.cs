@@ -50,7 +50,7 @@ internal static class ModSystemTests
         var def = Vfs(PortLayerConfiguration.Default);
         Check(def.LayerSummary == "append=[Original:APPEND01] patch=[Original:Patch] mods=[]", "defaults mount every built-in append and the built-in patch: " + def.LayerSummary);
         Check(Read(def, "$1$A.BIN") == "patch-append1-a" && Read(def, "$1$B.BIN") == "append1-b" && Read(def, "BASE.BIN") == "patch-root" && Read(def, "PATCHED.BIN") == "patch" &&
-              Read(def, "SYS4RK.BIN") == "base-loose" && Read(def, "ARO.BIN") == "aroduc", "patch over append over base");
+              Read(def, "SYS4RK.BIN") == "base-loose" && Read(def, "ARO.BIN") == "<missing>", "patch over append over base; *.aroduc is never resolved (native age.exe has no aroduc tier)");
         Check(def.Resolve("$1$B.BIN").SourceKind == VfsSourceKind.AppendArchive && def.Resolve("BASE.BIN").SourceKind == VfsSourceKind.OriginalLoose, "source kinds");
         Check(Encoding.ASCII.GetString(def.ResolveNamespaced(0x01000002).ReadAllBytes()) == "append1-b" && Encoding.ASCII.GetString(def.ResolveNamespaced(0x01000001).ReadAllBytes()) == "patch-append1-a" &&
               Throws<FileNotFoundException>(() => def.ResolveNamespaced(0x02000000)) && Throws<FileNotFoundException>(() => def.ResolveNamespaced(0x01000003)), "namespaced IDs: exact local entry, name overrides, unmounted namespace");

@@ -51,9 +51,8 @@ function Add-Candidates([string]$Root, [string]$Kind, [bool]$AroducOnly = $false
 
 Add-Candidates $archivePath "Archive" $false $archiveNames
 Add-Candidates $gameDataPath "RootLoose"
-Add-Candidates $gameDataPath "RootAroduc" $true
 Add-Candidates (Join-Path $gameDataPath "patch") "PatchLoose"
-Add-Candidates (Join-Path $gameDataPath "patch") "PatchAroduc" $true
+# 670: no *.aroduc tier (native age.exe never opens those files).
 Add-Candidates ([IO.Path]::GetFullPath((Join-Path (Get-Location) $Remaster))) "Remaster"
 Add-Candidates ([IO.Path]::GetFullPath((Join-Path (Get-Location) $Mods))) "Mod"
 

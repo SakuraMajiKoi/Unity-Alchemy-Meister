@@ -13,7 +13,8 @@ internal sealed class WorkspaceHostClockJournal
     internal enum Purpose : byte { Manager, SleepOrigin, SystemClock, ClockSample, InputTimer, ShortSleep, CompletionTail, WaitCompletion, Rebase, ShortSleepCompletion, HeldInput, ConsumeInput, FlaggedInput, EdgeInput,
         BgmReadBase, BgmSetBaseAndPhysical, BgmStoreBase, BgmApplyPhysical, BgmStart, BgmStartLoop, BgmPlaying, BgmStop, VoiceEnded,
         RawMouseHeld, SuppressMouseEvent, ModalSleep, SoundQueryChannel, SoundQueryResult, TimedBranchSleep,
-        BgmSetPaired } //29 (663): music base 00469DF0 paired-backend volume; appended so earlier journals stay valid.
+        BgmSetPaired,
+        DataInitialization770,DataCompletion770,DataSave770 } //29 music;30..32 opt-in raw Data samples, workspace policy IDs.
     private readonly struct Observation
     {
         internal readonly int Input;
@@ -28,13 +29,15 @@ internal sealed class WorkspaceHostClockJournal
     // 4,000,000 = 64 MiB in memory, ~36 MB serialized worst case. Run-length compression of repeated observations is the follow-up.
     private const int MaximumObservations=4_000_000;
     private const byte PolicyVersion=1;
+    private const byte RawPolicyVersion770=2;
     private readonly List<Observation> observations=new();
     private bool developmentLiveUnrecorded;
     private readonly int activationInput;
     private readonly uint hostOrigin;
     private readonly ulong virtualOrigin;
-    private WorkspaceHostClockJournal(int input,uint host,ulong virtualTime)
-    {activationInput=input;hostOrigin=host;virtualOrigin=virtualTime;}
+    private readonly Sys4RawClockSource770 rawSource770;
+    private WorkspaceHostClockJournal(int input,uint host,ulong virtualTime,Sys4RawClockSource770 rawSource=Sys4RawClockSource770.Unavailable)
+    {activationInput=input;hostOrigin=host;virtualOrigin=virtualTime;rawSource770=rawSource;}
     internal int Count=>observations.Count;
     // Diagnostics only: observation count per purpose (no values), e.g. to explain a resource-bound stop.
     internal System.Collections.Generic.IReadOnlyDictionary<string,int> PurposeHistogram()
@@ -52,6 +55,8 @@ internal sealed class WorkspaceHostClockJournal
         private readonly Action<uint>? sleep;
         private readonly Func<bool>? shortSleepCompleted;
         private readonly Action<uint>? sleepTail,modalSleep,timedBranchSleep;
+        private readonly Func<IDisposable>? observationLease775;
+        private bool rawTransactionActive778;
         private int consumed;
         private uint consumedRepetitions;
         private int lastInput;
@@ -60,6 +65,7 @@ internal sealed class WorkspaceHostClockJournal
         internal bool IsReplay=>sample==null;
         internal void StopRecordingForDevelopmentLive()
         {
+            RequireNoDataTransaction778();
             if(IsReplay||journal.developmentLiveUnrecorded)throw new InvalidOperationException("Only a live development clock can detach its initialization journal once.");
             journal.developmentLiveUnrecorded=true;
         }
@@ -163,6 +169,7 @@ internal sealed class WorkspaceHostClockJournal
         }
         private void PrepareAudio(int input,int count)
         {
+            RequireNoDataTransaction778();
             if(input<lastInput)throw new InvalidDataException("Host-clock input order regressed.");
             ConsumeRebases(input);
             // Reject before a query or command can have an external effect.
@@ -186,7 +193,7 @@ internal sealed class WorkspaceHostClockJournal
             public uint ReadRawMouseHeldMask()=>clock.Input(inputIndex(),Purpose.RawMouseHeld,live);
             public void SuppressNextMouseEvent()=>clock.Input(inputIndex(),Purpose.SuppressMouseEvent,live);
         }
-        private sealed class BoundClock : ISys4RecordedHostClock
+        private sealed class BoundClock : ISys4RecordedHostClock,ISys4RecordedRawDataTransaction778
         {
             internal readonly Clock clock;
             private readonly Func<int> inputIndex;
@@ -194,14 +201,22 @@ internal sealed class WorkspaceHostClockJournal
             {this.clock=clock;this.inputIndex=inputIndex??throw new ArgumentNullException(nameof(inputIndex));}
             public ulong Time=>clock.Time;
             public uint Observe(Sys4ClockOperation operation)=>clock.Observe(inputIndex(),(Purpose)operation);
+            public Sys4RawClockSource770 RawSource770=>clock.journal.rawSource770;
+            public uint ObserveRaw770(Sys4DataClockOperation770 operation)=>clock.ObserveRaw770(inputIndex(),(Purpose)operation);
+            public uint ObserveData778(Sys4DataClockOperation770 operation,Action beforeSample,Action<uint,ulong> publish,Action fault)
+            {
+                if(beforeSample==null||publish==null||fault==null)throw new ArgumentNullException();
+                return clock.ObserveRawCore778(inputIndex(),(Purpose)operation,beforeSample,publish,fault);
+            }
             public void Sleep(Sys4ClockOperation operation,int milliseconds)=>clock.Sleep(inputIndex(),(Purpose)operation,milliseconds);
             public bool ShortSleepCompleted()=>clock.CheckShortSleepCompletion(inputIndex());
         }
-        internal Clock(WorkspaceHostClockJournal journal,Func<uint>? sample,Action<uint>? sleep,Func<bool>? shortSleepCompleted=null,Action<uint>? sleepTail=null,Action<uint>? modalSleep=null,Action<uint>? timedBranchSleep=null)
+        internal Clock(WorkspaceHostClockJournal journal,Func<uint>? sample,Action<uint>? sleep,Func<bool>? shortSleepCompleted=null,Action<uint>? sleepTail=null,Action<uint>? modalSleep=null,Action<uint>? timedBranchSleep=null,Func<IDisposable>? observationLease775=null)
         {this.journal=journal;this.sample=sample;this.sleep=sleep;this.shortSleepCompleted=shortSleepCompleted;this.sleepTail=sleepTail??sleep;this.modalSleep=modalSleep??sleep;this.timedBranchSleep=timedBranchSleep??sleep;lastInput=journal.activationInput;
-            lastHost=journal.hostOrigin;Time=journal.virtualOrigin;}
-        private Observation Next(int input,Purpose purpose,uint? value)
+            this.observationLease775=observationLease775;lastHost=journal.hostOrigin;Time=journal.virtualOrigin;}
+        private Observation Next(int input,Purpose purpose,uint? value,bool rawCommit778=false)
         {
+            if(rawTransactionActive778&&!rawCommit778)throw new InvalidOperationException("A Data publication cannot reenter its recorded clock.");
             if(input<lastInput)throw new InvalidDataException("Host-clock input order regressed.");
             if(IsReplay)
             {
@@ -230,17 +245,65 @@ internal sealed class WorkspaceHostClockJournal
         }
         internal uint Observe(int input,Purpose purpose)
         {
+            RequireNoDataTransaction778();
             if(purpose is Purpose.ShortSleep or Purpose.CompletionTail or Purpose.Rebase or Purpose.ShortSleepCompletion||purpose>Purpose.ShortSleepCompletion)
                 throw new ArgumentException("Sleep requests are not clock samples.",nameof(purpose));
             if(input<lastInput)throw new InvalidDataException("Host-clock input order regressed.");
+            using var lease=observationLease775?.Invoke();
             ConsumeRebases(input);
             var observation=Next(input,purpose,IsReplay?null:sample!());
             Time=unchecked(Time+unchecked(observation.Value-lastHost));
             lastHost=observation.Value;
             return unchecked((uint)Time);
         }
+        internal uint ObserveRaw770(int input,Purpose purpose)
+            =>ObserveRawCore778(input,purpose,null,null,null);
+        private void RequireNoDataTransaction778()
+        {if(rawTransactionActive778)throw new InvalidOperationException("A Data publication cannot reenter its recorded clock.");}
+        private uint ObserveRawCore778(int input,Purpose purpose,Action? beforeSample,Action<uint,ulong>? publish,Action? fault)
+        {
+            RequireNoDataTransaction778();
+            if(purpose is not (Purpose.DataInitialization770 or Purpose.DataCompletion770 or Purpose.DataSave770))
+                throw new ArgumentException("A raw Data observation requires its explicit operation.",nameof(purpose));
+            if(journal.rawSource770==Sys4RawClockSource770.Unavailable||journal.developmentLiveUnrecorded)
+                throw new InvalidOperationException("Recorded raw Data-clock provenance is unavailable.");
+            if(input<lastInput)throw new InvalidDataException("Host-clock input order regressed.");
+            // Refuse before an external query. Ordinary normalized observations
+            // retain their existing policy and byte representation.
+            if(!IsReplay&&journal.observations.Count>=MaximumObservations)
+                throw new InvalidOperationException("Host-clock observation limit exceeded.");
+            // Replay mismatch must refuse before native pre-sample Data stores.
+            // Raw rows are not run-length compressed and never consume rebases.
+            if(IsReplay&&(consumed>=journal.observations.Count||
+                journal.observations[consumed].Input!=input||journal.observations[consumed].Purpose!=purpose))
+                throw new InvalidDataException("Host-clock raw operation/order differs or is missing.");
+            rawTransactionActive778=true;
+            try
+            {
+                using var lease=observationLease775?.Invoke();
+                try
+                {
+                    beforeSample?.Invoke();
+                    var observation=Next(input,purpose,IsReplay?null:sample!(),true);
+                    Time=unchecked(Time+unchecked(observation.Value-lastHost));
+                    lastHost=observation.Value;
+                    publish?.Invoke(observation.Value,Time);
+                    return observation.Value;
+                }
+                catch(Exception original)
+                {
+                    // A row may already have advanced. Poison the owning Data
+                    // component rather than pretending to roll back host time.
+                    try{fault?.Invoke();}
+                    catch(Exception faultError){throw new AggregateException(original,faultError);}
+                    throw;
+                }
+            }
+            finally{rawTransactionActive778=false;}
+        }
         internal void Sleep(int input,Purpose purpose,int milliseconds)
         {
+            RequireNoDataTransaction778();
             if(purpose is not (Purpose.ShortSleep or Purpose.CompletionTail or Purpose.ModalSleep or Purpose.TimedBranchSleep))
                 throw new ArgumentException("Clock samples are not sleep requests.",nameof(purpose));
             if(purpose==Purpose.ShortSleep&&(milliseconds<0||milliseconds>=10)||
@@ -268,6 +331,7 @@ internal sealed class WorkspaceHostClockJournal
         {ConsumeRebases(input);RequireConsumed();}
         internal bool CheckShortSleepCompletion(int input)
         {
+            RequireNoDataTransaction778();
             if(input<lastInput)throw new InvalidDataException("Host-clock input order regressed.");
             ConsumeRebases(input);
             var observation=Next(input,Purpose.ShortSleepCompletion,
@@ -276,6 +340,7 @@ internal sealed class WorkspaceHostClockJournal
         }
         private uint Input(int input,Purpose purpose,ISys4NativeInputHost? live)
         {
+            RequireNoDataTransaction778();
             if(input<lastInput)throw new InvalidDataException("Host-clock input order regressed.");
             ConsumeRebases(input);
             if(IsReplay)return Next(input,purpose,purpose is Purpose.ConsumeInput or Purpose.SuppressMouseEvent?0u:null).Value;
@@ -316,6 +381,10 @@ internal sealed class WorkspaceHostClockJournal
         {
             if(sample==null)throw new ArgumentNullException(nameof(sample));
             if(sleep==null)throw new ArgumentNullException(nameof(sleep));
+            // An arbitrary replacement delegate/rebase cannot establish the
+            // original raw epoch. A typed native resume contract is still R15.
+            if(journal.rawSource770!=Sys4RawClockSource770.Unavailable)
+                throw new InvalidOperationException("Raw Data-clock resume provenance is not established.");
             if(input<lastInput)throw new InvalidDataException("Host-clock input order regressed.");
             RequireConsumed(input);
             var resumed=new Clock(journal,sample,sleep,shortSleepCompleted,sleepTail,modalSleep,timedBranchSleep){Time=Time,lastHost=lastHost,lastInput=lastInput};
@@ -333,10 +402,28 @@ internal sealed class WorkspaceHostClockJournal
         var journal=new WorkspaceHostClockJournal(input,sample(),virtualTime);
         return (journal,new Clock(journal,sample,sleep,shortSleepCompleted,sleepTail,modalSleep,timedBranchSleep));
     }
-    internal Clock Replay()=>developmentLiveUnrecorded?throw new InvalidOperationException("Development live continuation is not a replay journal."):new(this,null,null);
-    private static void Validate(Observation observation,int previousInput,int inputCount)
+    // Explicit opt-in seam. Native admission is supplied only by the owned
+    // Sys4NativeTimingHost factory; fixtures must label SyntheticTest. Existing
+    // Record/default/development clocks remain policy1 with no raw capability.
+    internal static (WorkspaceHostClockJournal Journal,Clock Clock) RecordRaw770(int input,ulong virtualTime,
+        Sys4RawClockSource770 source,Func<uint> sample,Action<uint> sleep,Func<bool>? shortSleepCompleted=null,
+        Action<uint>? sleepTail=null,Action<uint>? modalSleep=null,Action<uint>? timedBranchSleep=null,Func<IDisposable>? observationLease775=null)
     {
-        if(observation.Input<previousInput||observation.Input>inputCount||observation.Purpose>Purpose.BgmSetPaired||
+        if(input<0)throw new ArgumentOutOfRangeException(nameof(input));
+        if(source is not (Sys4RawClockSource770.NativeWinmmTimeGetTime or Sys4RawClockSource770.SyntheticTest))
+            throw new ArgumentException("An explicit raw clock source is required.",nameof(source));
+        if(sample==null)throw new ArgumentNullException(nameof(sample));
+        if(sleep==null)throw new ArgumentNullException(nameof(sleep));
+        using var lease=observationLease775?.Invoke();
+        var journal=new WorkspaceHostClockJournal(input,sample(),virtualTime,source);
+        return (journal,new Clock(journal,sample,sleep,shortSleepCompleted,sleepTail,modalSleep,timedBranchSleep,observationLease775));
+    }
+    internal Clock Replay()=>developmentLiveUnrecorded?throw new InvalidOperationException("Development live continuation is not a replay journal."):new(this,null,null);
+    private static void Validate(Observation observation,int previousInput,int inputCount,Sys4RawClockSource770 rawSource)
+    {
+        if(observation.Input<previousInput||observation.Input>inputCount||observation.Purpose>Purpose.DataSave770||
+            observation.Purpose>=Purpose.DataInitialization770&&rawSource==Sys4RawClockSource770.Unavailable||
+            observation.Purpose==Purpose.Rebase&&rawSource!=Sys4RawClockSource770.Unavailable||
             observation.Repetitions==0||observation.Purpose!=Purpose.FlaggedInput&&observation.Repetitions!=1||
             observation.Purpose==Purpose.ConsumeInput&&observation.Value!=0||
             observation.Purpose==Purpose.ShortSleepCompletion&&observation.Value>1||
@@ -380,9 +467,11 @@ internal sealed class WorkspaceHostClockJournal
         if(activationInput<0||activationInput>inputCount||observations.Count>MaximumObservations)
             throw new InvalidDataException("Host-clock activation/count is invalid.");
         var previous=activationInput;
-        foreach(var item in observations){Validate(item,previous,inputCount);previous=item.Input;}
+        foreach(var item in observations){Validate(item,previous,inputCount,rawSource770);previous=item.Input;}
         ValidateAudioPairs();
-        writer.Write(PolicyVersion);writer.Write(activationInput);writer.Write(hostOrigin);
+        writer.Write(rawSource770==Sys4RawClockSource770.Unavailable?PolicyVersion:RawPolicyVersion770);
+        if(rawSource770!=Sys4RawClockSource770.Unavailable)writer.Write((byte)rawSource770);
+        writer.Write(activationInput);writer.Write(hostOrigin);
         writer.Write(virtualOrigin);writer.Write(observations.Count);
         foreach(var item in observations)
         {
@@ -392,16 +481,20 @@ internal sealed class WorkspaceHostClockJournal
     }
     internal static WorkspaceHostClockJournal Read(BinaryReader reader,int inputCount)
     {
-        if(reader.ReadByte()!=PolicyVersion)throw new InvalidDataException("Host-clock policy version unsupported.");
+        var version=reader.ReadByte();
+        if(version!=PolicyVersion&&version!=RawPolicyVersion770)throw new InvalidDataException("Host-clock policy version unsupported.");
+        var rawSource=version==RawPolicyVersion770?(Sys4RawClockSource770)reader.ReadByte():Sys4RawClockSource770.Unavailable;
+        if(version==RawPolicyVersion770&&rawSource is not (Sys4RawClockSource770.NativeWinmmTimeGetTime or Sys4RawClockSource770.SyntheticTest))
+            throw new InvalidDataException("Host-clock raw source unsupported.");
         var input=reader.ReadInt32();var host=reader.ReadUInt32();var virtualTime=reader.ReadUInt64();var count=reader.ReadInt32();
         if(input<0||input>inputCount||count<0||count>MaximumObservations)
             throw new InvalidDataException("Host-clock activation/count is invalid.");
-        var journal=new WorkspaceHostClockJournal(input,host,virtualTime);var previous=input;
+        var journal=new WorkspaceHostClockJournal(input,host,virtualTime,rawSource);var previous=input;
         for(var index=0;index<count;index++)
         {
             var itemInput=reader.ReadInt32();var purpose=(Purpose)reader.ReadByte();var value=reader.ReadUInt32();
             var item=new Observation(itemInput,purpose,value,purpose==Purpose.FlaggedInput?reader.ReadUInt32():1);
-            Validate(item,previous,inputCount);previous=item.Input;journal.observations.Add(item);
+            Validate(item,previous,inputCount,rawSource);previous=item.Input;journal.observations.Add(item);
         }
         journal.ValidateAudioPairs();return journal;
     }

@@ -1,0 +1,14 @@
+"""Retain dynamic graphics platform callback owner R16 without closing prior rows."""
+from pathlib import Path
+import json
+ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'Tools/Artifacts/Save766';p=ROOT/'Doc/SaveLoadChecklist.json';d=json.loads(p.read_text());assert d['document_version']==79
+with (OUT/'checklist-v79.json').open('x',encoding='utf-8') as f:json.dump(d,f,indent=2)
+new=json.loads((OUT/'new-dependency-R16.json').read_text());assert new['id']=='R16';d['document_version']=80
+for r in d['requirements']:
+    if r['id'] in ('R08','R15','R14','R13','X10','R02','R04','U03','U04'):
+        r['stages']['component']+=';766completed19nativeexports1036instructions/80safetychecks/all16ownedprocessesretired;276scopedchecks(74frozen764actualmanagedclock/12cases,202numericreporterchain/18cases). Fiveretainedfixture/inventoryharnessfailurescorrectedwithoutnative/runtimeexpectationweakening.20oldernumericwindowtargetsreusedwithbounds;no fullfunctionpromotion. NEW R16dynamicd3d9DebugSetMutecallback/module/configuration/retirement/isolation. No newruntime/Unity/frame/gameplay/adoptionproof.'
+        if 'Doc/NativeLoadData766.md' not in r['evidence']:r['evidence'].append('Doc/NativeLoadData766.md')
+    if r['id']=='R13':r['stages']['implementation']+=';766VfsMediaCachedirectSourcePathopensandselectedentry/cacheidentityneed sameopen-fallbacktransaction;do notaddbyte-reader-onlyfallbackorfallthroughafterpartialdecode.'
+d['requirements'].append(dict(id='R16',group='runtime ownership',state='unfinished',requirement=new['contract'],target_level='integration',stages=dict(implementation='Not integrated as a verified canonical platform-owner/isolation contract;no internalAPIorregistryexecutionauthorizedbydiscovery.',component='76649616E/49083Cnumericcallersandfourimports/threefixedsystemmoduleAPIidentifiers pinned. MicrosoftDebugSetMutevoid(void)identity/internalstatusdoesnotproveextraargumentmeaning/effects. Moduleloadedidentity/refcounts,configuration49610F/5B5D00,callbacks/retirement/isolationremainunverified.',integration='Not verified for private load resources/canonicalrenderer/adoption.',gameplay='Not accepted.'),evidence=['Doc/NativeLoadData766.md'],introduced_session='20261027-766',revealed_by=new['revealedBy'],blocking_dependencies=[]))
+d['session_status']='GoalACTIVE;766Data/map/error/dynamicgraphicsauditcontinues.128known/39scopedDONE/89outstanding/15blocked;session87start+2newR15/R16-0closed=89. Priorcontinuation86start+R14/R15/R16-0closed=89. Userre-establishedcurrentgoalwhenchecklistalready88outstanding;currentgoal88start+R16-0closed=89. All127priorIDs/states/targets/discoveryparentsretained. Fullrestorationgraph/investigationsnotcomplete;runtime764A/user709Cunchanged;allnative/runtime/B7/AE/outcome/adoption/write/gameplay/2s/33msgatesretained.'
+p.write_text(json.dumps(d,indent=2)+'\n',encoding='utf-8');print('Prepared80:128known/39scopedDONE/89outstanding;NEW R16,all127oldrequirementsretained;goalactive.')

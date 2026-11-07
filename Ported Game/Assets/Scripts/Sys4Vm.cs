@@ -421,7 +421,7 @@ public sealed partial class Sys4Vm
     {
         if(_activeScript!=null||_nativeInputCallbacks!=null)
             throw new InvalidOperationException("Native input bank shadow must begin before root startup.");
-        _nativeInputCallbacks=new Sys4NativeInputCallbacks();
+        _nativeInputCallbacks=new Sys4NativeInputCallbacks(TextState.NativeSkipClickLatch721);
     }
     internal void AttachNativeInputHost(ISys4NativeInputHost host)
     {
@@ -430,7 +430,7 @@ public sealed partial class Sys4Vm
             throw new InvalidOperationException("Native input activation requires recorded timing at a root boundary.");
         if(_nativeInputHost!=null)throw new InvalidOperationException("Native input host already attached.");
         if(_nativeInputShadowInvalid)throw new InvalidOperationException("Legacy input context history cannot be promoted.");
-        _nativeInputCallbacks??=new Sys4NativeInputCallbacks();_nativeInputHost=host;_nativeInputSlot=0;
+        _nativeInputCallbacks??=new Sys4NativeInputCallbacks(TextState.NativeSkipClickLatch721);_nativeInputHost=host;_nativeInputSlot=0;
     }
     internal void FlushNativeInput()
     {
@@ -556,6 +556,10 @@ public sealed partial class Sys4Vm
     // 539: the Sleep(0) the timed-branch manager (004085D0) requests after a record dispatch ends the native host pass (00411A40 runs the movie scan and that
     // manager in one pass; Doc/CombatMovieTimedCallbacks.md), so the next pass services the movie bank: it is not a research-budget instruction continuation.
     private bool _timedBranchHostPassYield;
+    // 669W: the last pass ended at the Sleep(0) the timed-branch manager (004085D0) requests after dispatching a record. Natively 00411A40
+    // returns to its loop immediately (no wait); a Unity host may run the next complete host pass in the same Update while nothing was presented.
+    private bool _timedBranchDispatchYield;
+    internal bool LastPassEndedTimedBranchDispatch{get;private set;}
     private int _cumulativeExecuted;
     private bool _completed;
     private int? _activeScriptId;
@@ -587,6 +591,7 @@ public sealed partial class Sys4Vm
         public int NativeInputSlot {get;}
         public bool IsNativeHostCallback {get;}
         public uint SavedNativeHostFlags {get;}
+        public bool IsRestoredSource815 {get;}
 
         public Sys4ExternalFrame(Sys4Script script, IReadOnlyDictionary<int, Sys4Instruction> instructions,
             int resumeOffset, Sys4IntegerReturnStack returnStack, Sys4IntegerCells localIntegers,
@@ -595,7 +600,7 @@ public sealed partial class Sys4Vm
             Dictionary<uint, Sys4StringAddress> localStringPointers, Sys4EntryControlState entryControlState,
             int? scriptId, string scriptName, int? nativeContextId, bool isNativeActivation,
             bool interactiveMessageWaits, int nativeInputSlot=0,
-            bool isNativeHostCallback=false,uint savedNativeHostFlags=0)
+            bool isNativeHostCallback=false,uint savedNativeHostFlags=0,bool isRestoredSource815=false)
         {
             Script = script;
             Instructions = instructions;
@@ -615,11 +620,16 @@ public sealed partial class Sys4Vm
             NativeInputSlot=nativeInputSlot;
             IsNativeHostCallback=isNativeHostCallback;
             SavedNativeHostFlags=savedNativeHostFlags;
+            IsRestoredSource815=isRestoredSource815;
         }
     }
 
     private sealed class Sys4NativeContext
     {
+        //716 blocked saved-source binding only; ordinary producers/consumers
+        //and complete runtime persistence of58010 remain unadmitted.
+        internal int SavedCodeWord58010716=-1;
+        internal int SavedResumeByte717;
         internal bool NativePreloaded;
         internal int NativeLoadParent57FEC,NativeRestoreFlag59524,NativeFirstHistory71F30,NativeLastHistory71FD0;
         public Sys4ResolvedScript Resolved { get; }
@@ -644,6 +654,8 @@ public sealed partial class Sys4Vm
     // Host observation of every instruction the managed path executes (owner script, instruction). Unlike BeforeInstruction it does not disable the native integer
     // kernel: kernel runs execute only pure integer instructions (no host, wait, input or entry-control effect) and are not reported here.
     internal event Action<Sys4Script,Sys4Instruction>? ManagedInstruction;
+    // 666 host admission for 0x086: true only when the resource resolves to a loadable CUR through the single VFS.
+    internal Func<int,bool>? ResourceCursorAvailable { get; set; }
     // The opcodes the native integer kernel may execute (ManagedInstruction does not report them while the kernel is enabled).
     internal static bool IsNativeIntegerKernelOpcode(uint opcode)=>opcode is >=0x50 and <=0x5F or 0x61 or 0x62 or 0x12C or 0x8C or 0xA0 or 0x8F or 0x5;
     // Scripts whose every instruction a host must observe on ManagedInstruction (e.g. a script entry that is itself an integer opcode): the kernel never runs inside them.
@@ -664,6 +676,7 @@ public sealed partial class Sys4Vm
         _developmentRedirect=(script,from,to);
     }
     internal bool UseNativeIntegerKernel { get; set; } = true;
+    internal Sys4OpcodeAudit707? OpcodeAudit707 {get;set;}
     private int[]? _nativeIntegerInsertionWords;
     private Sys4NativeIntegerKernel.Pins? _nativeIntegerPins;
     private int _nativeIntegerPinDepth;
@@ -932,6 +945,8 @@ public sealed partial class Sys4Vm
 
     private void ActivateRoot(Sys4Script script, string logicalName)
     {
+        RequireNativeSharedStartupUsable767();
+        NativeSaveBoundary709=new Sys4NativeSaveBoundary709();
         _nativeHostCallbacks?.Clear();NativeHostCallbackActive=false;
         if(_nativeInputCallbacks!=null)
         {_nativeInputSlot=0;DisposeNativeContextRecord(0);}
@@ -984,13 +999,27 @@ public sealed partial class Sys4Vm
 
     public Sys4VmTrace StepFrame(int stepLimit = 100000)
     {
+        RequireNativeSharedStartupUsable767();
+        if(nativeSaveCandidateIncomplete712)
+            throw new InvalidOperationException("Native save candidate is incomplete; execution and session adoption remain disabled.");
+        return StepFrameCore824(stepLimit);
+    }
+
+    // Both admitted hosts use the same interpreter/manager pass. The public
+    // candidate guard above stays unconditional; private restoration must hold
+    // its exact validated session permit instead of temporarily clearing it.
+    private Sys4VmTrace StepFrameCore824(int stepLimit)
+    {
+        var cost902=ExecutionCostProbe902;
+        using var measured902=cost902?.Enter();
         using var captureExecution=EnterIntegerCaptureExecution();
         if(ProfileFrameCosts){_profileBegin=System.Diagnostics.Stopwatch.GetTimestamp();_profileLoop=0;}
         if (_activeScript == null || _instructionsByOffset == null)
             throw new InvalidOperationException("VM must be started before StepFrame.");
+        if(PollNativeLoadHandoff834(0) is {} heldLoad834)return heldLoad834;
         using var integerLease=PinIntegerBuffersForImmediateWork();
         var integerPins=_nativeIntegerPins;
-        FrameCount++;
+        FrameCount++;LastPassEndedTimedBranchDispatch=false;
         var frameExecuted = 0;
         //Native Run/cancellation blocks the outer thread. Poll transport first:
         //no additional clock/input/audio/movie-manager pass before acknowledgment.
@@ -1056,6 +1085,7 @@ public sealed partial class Sys4Vm
 
         while (frameExecuted < stepLimit)
         {
+            cost902?.BeginLoop();
             if(ProfileFrameCosts&&_profileLoop==0)_profileLoop=System.Diagnostics.Stopwatch.GetTimestamp();
             var nativeSkipInstruction=false;
             if(nativeSkipPolicy)
@@ -1080,8 +1110,10 @@ public sealed partial class Sys4Vm
                 (_managedObservedScripts.Count==0||!_managedObservedScripts.Contains(_activeScript))&&
                 _activeScript.IntegerProgram is { } integerProgram&&Sys4NativeIntegerKernel.Available)
             {
+                long integerStart902=cost902?.BeginOperation()??-1;
                 var executed=Sys4NativeIntegerKernel.Run(integerProgram,_globalIntegers,_localIntegers,
                     _globalIntegerPointers,_localIntegerPointers,_returnStack,_instructionPointer,stepLimit-frameExecuted,integerPins!);
+                cost902?.Kernel(integerStart902);
                 NativeIntegerCallCount++;
                 if(executed.Executed==0)NativeIntegerEmptyCallCount++;
                 if(ProfileFrameCosts&&executed.Executed<stepLimit-frameExecuted&&
@@ -1092,6 +1124,7 @@ public sealed partial class Sys4Vm
                 }
                 if(executed.Executed!=0)
                 {
+                    OpcodeAudit707?.Kernel(instruction.Opcode,executed.Executed);
                     frameExecuted+=executed.Executed;_cumulativeExecuted+=executed.Executed;
                     NativeIntegerInstructionCount+=executed.Executed;
                     JumpCount+=executed.Jumps;ConditionalBranchCount+=executed.Conditional;
@@ -1103,12 +1136,15 @@ public sealed partial class Sys4Vm
                 }
             }
 
+            OpcodeAudit707?.Attempt(instruction.Opcode);
             ManagedInstruction?.Invoke(_activeScript,instruction);
+            if(PollNativeLoadHandoff834(frameExecuted) is {} loadHandoff834)return loadHandoff834;
             BeforeInstruction?.Invoke(new Sys4VmInstructionEvent(instruction, _cumulativeExecuted, TbState,
                 CurrentDataRestoreCount, JumpCount, ConditionalBranchCount));
 
             if (instruction.Opcode == 0x2)
             {
+                OpcodeAudit707?.Success(instruction.Opcode);
                 frameExecuted++;
                 _cumulativeExecuted++;
                 AfterInstruction?.Invoke(new Sys4VmInstructionEvent(instruction, _cumulativeExecuted, TbState,
@@ -1145,6 +1181,7 @@ public sealed partial class Sys4Vm
                 frameExecuted++;
                 _cumulativeExecuted++;
                 EngineTerminationRequested = true;
+                OpcodeAudit707?.Success(instruction.Opcode);
                 _completed = true;
                 AfterInstruction?.Invoke(new Sys4VmInstructionEvent(instruction, _cumulativeExecuted, TbState,
                     CurrentDataRestoreCount, JumpCount, ConditionalBranchCount));
@@ -1152,10 +1189,28 @@ public sealed partial class Sys4Vm
                     instruction.Opcode, instruction.ByteOffset, instruction.Label);
             }
 
+            // 667 canonical 0x009 (00423B90): native tears down services, clears every global bank and VM+5927C, frees 40 contexts and reloads the root
+            // script, so execution resumes as a fresh SYSTEM4 run that skips LOGO/OP. The canonical owner graph cannot be torn down in place: the VM
+            // records the request and completes here (no following instruction runs); the host replaces the whole session with a fresh one whose
+            // initial-root-run flag is 0. The ROOM/legacy path keeps its managed request-and-continue contract below.
+            if (instruction.Opcode == 0x9 && nativeInitialRootRunKnown)
+            {
+                if (instruction.ArgumentCount != 0)
+                    return Trace(_activeScript, frameExecuted, Sys4VmStopReason.InvalidOperand, instruction.Opcode, instruction.ByteOffset,
+                        $"engine reset expects 0 arguments, got {instruction.ArgumentCount}");
+                frameExecuted++; _cumulativeExecuted++;
+                EngineResetRequested = true; EngineResetRequestCount++; _completed = true;
+                OpcodeAudit707?.Success(instruction.Opcode);
+                AfterInstruction?.Invoke(new Sys4VmInstructionEvent(instruction, _cumulativeExecuted, TbState, CurrentDataRestoreCount, JumpCount, ConditionalBranchCount));
+                return Trace(_activeScript, frameExecuted, Sys4VmStopReason.Completed, instruction.Opcode, instruction.ByteOffset, "native-engine-reset");
+            }
+
             int nextOffset;
             string? error;
             var integerKernel=instruction.Opcode is >=0x50 and <=0x64 or 0x12C;
             bool succeeded;
+            long managedStart902=cost902?.BeginOperation()??-1;
+            string managedSource902=_activeScriptName;
             if(integerKernel)
             {
                 succeeded=TryExecuteIntegerKernel(_activeScript,instruction,out error);
@@ -1163,11 +1218,16 @@ public sealed partial class Sys4Vm
             }
             else
             {
+                // 672 diagnostic (opt-in, null by default): report single non-kernel instructions at or above SlowInstructionTicks.
+                var slowStart=SlowInstruction!=null?System.Diagnostics.Stopwatch.GetTimestamp():0L;
                 succeeded=TryExecuteInstruction(_activeScript,instruction,out var nextInstructionPointer,out error);
                 nextOffset=nextInstructionPointer ?? instruction.ByteOffset + 4 + instruction.ArgumentCount * 8;
+                if(slowStart!=0){var slowTicks=System.Diagnostics.Stopwatch.GetTimestamp()-slowStart;if(slowTicks>=SlowInstructionTicks)SlowInstruction!(_activeScriptName,instruction,slowTicks);}
             }
+            cost902?.Managed(managedStart902,managedSource902,instruction.Opcode,instruction.ByteOffset);
             if (!succeeded)
             {
+                OpcodeAudit707?.Refused(instruction.Opcode);
                 var reason = error == null ? Sys4VmStopReason.UnsupportedOpcode : Sys4VmStopReason.InvalidOperand;
                 return Trace(_activeScript, frameExecuted, reason, instruction.Opcode, instruction.ByteOffset,
                     error ?? instruction.Label);
@@ -1176,6 +1236,7 @@ public sealed partial class Sys4Vm
             frameExecuted++;
             _cumulativeExecuted++;
             _instructionPointer = nextOffset;
+            OpcodeAudit707?.Success(instruction.Opcode);
             AfterInstruction?.Invoke(new Sys4VmInstructionEvent(instruction, _cumulativeExecuted, TbState,
                 CurrentDataRestoreCount, JumpCount, ConditionalBranchCount));
             if(nativeModalStartPending)
@@ -1455,7 +1516,8 @@ public sealed partial class Sys4Vm
             var completed=Trace(_activeScript!,executed,Sys4VmStopReason.StepLimit,instruction.Opcode,
                 instruction.ByteOffset,"native-short-sleep-completed");
             if(_timedBranchHostPassYield)_movieInstructionContinuation=false; // native host pass boundary (see field)
-            _timedBranchHostPassYield=false;return completed;
+            LastPassEndedTimedBranchDispatch=_timedBranchDispatchYield;
+            _timedBranchHostPassYield=_timedBranchDispatchYield=false;return completed;
         }
         _nativeSleepByteOffset=instruction.ByteOffset;
         TransitionState.SetNativeControlFlag(1);
@@ -1512,6 +1574,9 @@ public sealed partial class Sys4Vm
         return false;
     }
 
+    // 672 diagnostic hook (measurement only, no state change): called after a non-kernel instruction that took at least SlowInstructionTicks.
+    internal static Action<string,Sys4Instruction,long>? SlowInstruction;
+    internal static long SlowInstructionTicks=long.MaxValue;
     private bool TryExecuteInstruction(Sys4Script script, Sys4Instruction instruction,
         out int? nextInstructionPointer, out string? error)
     {
@@ -1536,11 +1601,15 @@ public sealed partial class Sys4Vm
         nextInstructionPointer=null;
         error=null;
         var nativeRecords=_nativeRangeRenderPass?.NativeRecordRegistry;
+        if(instruction.Opcode==0x19E&&ReferenceEquals(script,developmentMapSaveRefusal681))return TryDevelopmentMapSaveRefusal681(instruction,out error);
         if(instruction.Opcode==6&&nativeScriptLoadGuard!=null)return TryNativePreloadScript(instruction,out error);
         if(instruction.Opcode==0x25a&&nativeDisplayBackground!=null)return TryNativeDisplayBackground(instruction,out error);
         if(instruction.Opcode is 0x10b or 0x10c&&_nativeInputHost is ISys4NativeDeviceBindingHost {BindingsAvailable:true})return TryNativeDeviceBinding(instruction,out error);
         if(nativeAdvLayouts!=null)
         {
+            if(instruction.Opcode==0x20a&&nativeAdvText!=null)return TryNativeRedraw680(instruction,out error);
+            if(instruction.Opcode is 0x1d0 or 0x1d2 or 0x1d3 or 0x1d4)return TryNativeHistory679(instruction,out error);
+            if(instruction.Opcode==0x1d1&&nativeAdvText!=null)return TryNativeHistoryRender679(instruction,out error);
             if(instruction.Opcode is 0x70 or 0x79 or 0x1c1)return TryNativeAdvLayout(instruction,out error);
             if(instruction.Opcode==0x71)return TryNativeAdvReset(instruction,out error);
             if(instruction.Opcode==0x1bb)return TryNativeAdvHistoryFlag(instruction,out error);
@@ -1565,7 +1634,7 @@ public sealed partial class Sys4Vm
                 error = $"engine reset expects 0 arguments, got {instruction.ArgumentCount}";
                 return false;
             }
-            if(nativeInitialRootRunKnown){error="Native complete engine reset ownership remains unrecovered.";return false;}
+            if(nativeInitialRootRunKnown){error="Canonical engine reset is handled before service dispatch.";return false;}
             // Native 0x009 performs broad engine/service teardown before ROOM executes
             // its following root 0x002. Managed ROOM state is owned by this VM and is
             // discarded by GameSession.ReturnToTitle after completion, which gives the
@@ -1625,8 +1694,10 @@ public sealed partial class Sys4Vm
                 error = $"flush-module-handles expects 0 arguments, got {instruction.ArgumentCount}";
                 return false;
             }
-            EntryControlState.SetProgress(1);
             ModuleHandleFlushCount++;
+            if(_nativeInputCallbacks!=null&&TimerState.NativeClockEnabled)
+                return TryNativeAppendLaunchQueue(instruction,out nextInstructionPointer,out error);
+            EntryControlState.SetProgress(1);
             return true;
         }
         // Native 0x25 (dispatch slot 9F794 -> 0041AE80 -> transition core 0043A780 case4):
@@ -1638,10 +1709,7 @@ public sealed partial class Sys4Vm
         if (instruction.Opcode == 0x28 && _nativeRangeRenderPass != null)
             return TryNativeStripeTransition(instruction, out error);
         if (instruction.Opcode == 0x21 && _nativeRangeRenderPass != null)
-        {
-            error = $"Canonical native 0x{instruction.Opcode:X2} transition is not recovered; the legacy transition path is not canonical.";
-            return false;
-        }
+            return TryNativeRevealTransition698(instruction,out error);
         if (instruction.Opcode is 0x21 or 0x22 or 0x24 or 0x25 or 0x28)
             return TryTransitionInstruction(instruction, out error);
         if (instruction.Opcode is 0x21C or 0x238 or 0x24E)
@@ -1657,6 +1725,28 @@ public sealed partial class Sys4Vm
             return TrySoundChannelPlayingInstruction(instruction, out error);
         if (instruction.Opcode == 0x1D2)
             return TryDisplaySlotInstruction(instruction, out error);
+        if (instruction.Opcode == 0x86)
+        {
+            // 666 resource cursor (Doc/Game Systems/Opcodes/Cursor086CallerContract-Codex-2026-10-13.md, Cursor086NativeWorker-Codex-2026-10-13.md):
+            // caller 0041D1C0 writes progress 3, reads operand 1 and resolves/opens the resource; worker 0048D710 loads it, stores the handle as the active
+            // cursor (R+0x40C) and SetCursor's it when nonnull. The null-load path (wsprintf + 004034E0) is unproven, so a resource the host cannot load as a
+            // cursor fails closed here instead of guessing a fallback. Conditional 0048C7D0 (VM+0x462C) is unmodelled exactly as for 0x087.
+            if (instruction.ArgumentCount != 1)
+            {
+                error = $"set-resource-cursor expects 1 argument, got {instruction.ArgumentCount}";
+                return false;
+            }
+            EntryControlState.SetProgress(3);
+            var cursorResource = Read(instruction.Argument(0), out error);
+            if (error != null) return false;
+            if (ResourceCursorAvailable == null || cursorResource <= 0 || !ResourceCursorAvailable(cursorResource))
+            {
+                error = "Resource cursor " + cursorResource + " has no proven loadable CUR source (native null-load path unrecovered).";
+                return false;
+            }
+            InputState.ApplyResourceCursor(cursorResource);
+            return true;
+        }
         if (instruction.Opcode == 0x87)
         {
             if (instruction.ArgumentCount != 0)
@@ -1704,6 +1794,8 @@ public sealed partial class Sys4Vm
             return TryHitTestRectangles(instruction, out error);
         if (instruction.Opcode == 0x1A0)
             return TrySaveSlotListingInstruction(instruction, out error);
+        if (instruction.Opcode == 0x1AF)
+            return TrySaveThumbnail735(instruction,out error);
         if (instruction.Opcode == 0x12F)
             return TrySortIndicesByPairKey(instruction, out error);
         if (instruction.Opcode == 0xA1)
@@ -1778,6 +1870,8 @@ public sealed partial class Sys4Vm
             return TrySetMessageWindowAlpha(instruction, out error);
         if (instruction.Opcode is 0x132 or 0x133 or 0x134)
             return TryIntegerQueueInstruction(instruction, out error);
+        if (instruction.Opcode == 0x137)
+            return TryResetNativeIndexedOwner881(instruction, out error);
         if (instruction.Opcode is 0x135 or 0x136 or 0x13F)
             return TryBitOperation(instruction, out error);
         if (instruction.Opcode == 0x140)
@@ -2004,7 +2098,13 @@ public sealed partial class Sys4Vm
                 if (error != null)
                     return false;
             }
-            FieldRenderState.Submit251(values);
+            if(_nativeSurfaceTransitionQueue!=null&&_nativeSurfaceTransitionQueue.Type3Enabled)
+            {
+                try{_nativeSurfaceTransitionQueue.Enqueue251(values,_nativePrepareTransitionTarget!);}
+                catch(NotSupportedException e){error=e.Message;return false;}
+                _nativeSurfaceTransitionQueue.PrepareKeyTraversal();
+            }
+            else FieldRenderState.Submit251(values);
             return true;
         }
 
@@ -2420,7 +2520,7 @@ public sealed partial class Sys4Vm
                 error = $"native slot reset expects 0 arguments, got {instruction.ArgumentCount}";
                 return false;
             }
-            SceneSlotState.Reset();
+            EntryControlState.SetProgress(1);SceneSlotState.Reset();
             return true;
         }
 
@@ -2429,10 +2529,11 @@ public sealed partial class Sys4Vm
             error = $"native slot flags expect 2 arguments, got {instruction.ArgumentCount}";
             return false;
         }
-        var index = Read(instruction.Argument(0), out error);
+        EntryControlState.SetProgress(5); //423090 reads mask before index.
+        var mask = Read(instruction.Argument(1), out error);
         if (error != null)
             return false;
-        var mask = Read(instruction.Argument(1), out error);
+        var index = Read(instruction.Argument(0), out error);
         return error == null && SceneSlotState.TrySet(index, mask, out error);
     }
 
@@ -2802,7 +2903,11 @@ public sealed partial class Sys4Vm
             return false;
         }
         if (instruction.Opcode == 0x1AD)
-            return EntryControlState.TryActivate(out error);
+        {
+            if(!EntryControlState.TryActivate(out error))return false;
+            NativeSaveBoundary709.Publish(_nativeInputSlot);
+            return true;
+        }
         if (instruction.Opcode == 0x1A8)
         {
             EntryControlState.MarkProgressOne();
@@ -2811,12 +2916,25 @@ public sealed partial class Sys4Vm
         if (instruction.Opcode == 0x199)
         {
             var resumeOffset = instruction.ByteOffset + 4;
+            if(_nativeInputCallbacks!=null)
+            {
+                _nativeInputCallbacks.ClearPendingMask();var flags=NativeHostFlagsA5198;
+                var ok=ControlTransferState.TryNativeRoute(EntryControlState,resumeOffset,_activeScriptName,ref flags,out nextInstructionPointer,out error);
+                if(ok)NativeHostFlagsA5198=flags;return ok;
+            }
             return ControlTransferState.TryRoute(EntryControlState, resumeOffset, _activeScriptName,
                 out nextInstructionPointer, out error);
         }
         if (instruction.Opcode == 0x7C)
-            return ControlTransferState.TryComplete(EntryControlState, _activeScriptName,
-                out nextInstructionPointer, out error);
+        {
+            if(_nativeInputCallbacks!=null&&(ControlTransferState.TransferFlags&0x02000000u)==0)EntryControlState.SetProgress(1);
+            var ok=ControlTransferState.TryComplete(EntryControlState,_activeScriptName,out nextInstructionPointer,out error);
+            if(ok&&_nativeInputCallbacks!=null){NativeHostFlagsA5198=ControlTransferState.SavedControlFlags;MouseRegionState.ClearNativeHoverSelection();}
+            return ok;
+        }
+        // Native0xAE/416F10 writes progress1 even when load57FB0 is clear.
+        // Pending native restoration still refuses until its owners are joined.
+        EntryControlState.SetProgress(1);
         return ControlTransferState.TryProbeContextResume(out error);
     }
 
@@ -2833,6 +2951,9 @@ public sealed partial class Sys4Vm
             var value = Read(instruction.Argument(0), out error);
             if (error != null)
                 return false;
+            //0041D250: the two addresses alias inputFD4 and the persistent
+            //engine59388 setting. Nonzero arms71F20; zero clears skip only.
+            ApplyNativeSkipValue719(value);
             MouseRegionState.SetControl(value);
             return true;
         }
@@ -2844,9 +2965,9 @@ public sealed partial class Sys4Vm
                 return false;
             }
             if (instruction.Opcode == 0x93)
-                MouseRegionState.Reset();
+            {EntryControlState.SetProgress(1);NativeHostFlagsA5198&=0xFF7FFFFFu;MouseRegionState.Reset();}
             else
-                MouseRegionState.BeginTracking(10000, InputState.CursorX, InputState.CursorY);
+            {EntryControlState.SetProgress(1);MouseRegionState.BeginTracking(10000, InputState.CursorX, InputState.CursorY);}
             return true;
         }
         var expectedArguments = instruction.Opcode == 0x90 ? 7 : 5;
@@ -3164,6 +3285,10 @@ public sealed partial class Sys4Vm
 
     private void RestoreExternalCaller()
     {
+        var pendingCaller815=_externalFrames.Peek();
+        if(pendingCaller815.IsRestoredSource815&&(_nativeInputCallbacks==null||pendingCaller815.IsNativeHostCallback||
+            _activeNativeContextId!=_nativeInputSlot||pendingCaller815.NativeInputSlot+1!=_nativeInputSlot||!_nativeContexts.ContainsKey(_nativeInputSlot)))
+            throw new InvalidOperationException("Restored source return lost its exact sequential child/context owner.");
         if (_activeNativeContextId.HasValue && _nativeContexts.TryGetValue(_activeNativeContextId.Value, out var context))
         {
             context.ReturnStack = _returnStack;
@@ -3180,7 +3305,13 @@ public sealed partial class Sys4Vm
             // 00418360 disposes the returning slot only when parent+1==current.
             if(!caller.IsNativeHostCallback&&caller.NativeInputSlot+1==_nativeInputSlot&&
                 _nativeInputSlot<Sys4NativeInputCallbacks.ContextCount)
+            {
                 DisposeNativeContextRecord(_nativeInputSlot);
+                // Same logical source retirement as the restoration-only791
+                // ordinary return. Do not leave a disposed saved child available
+                // for a later opcode8 activation. Host slot37 remains retained.
+                if(caller.IsRestoredSource815)_nativeContexts.Remove(_nativeInputSlot);
+            }
             _nativeInputSlot=caller.NativeInputSlot;
         }
         _activeScript = caller.Script;
@@ -3195,8 +3326,10 @@ public sealed partial class Sys4Vm
         _activeScriptId = caller.ScriptId;
         _activeScriptName = caller.ScriptName;
         _activeNativeContextId = caller.NativeContextId;
+        if(caller.IsRestoredSource815)NativeSavedValueSlot714=caller.NativeContextId;
         InteractiveMessageWaits = caller.InteractiveMessageWaits;
         _instructionPointer = caller.ResumeOffset;
+        if(!caller.IsNativeHostCallback)NativeSaveBoundary709.ReturnedTo(_nativeInputSlot);
         if(caller.IsNativeHostCallback)
         {
             // Native -10 sentinel: original PC retained, no returning-bank
@@ -3212,6 +3345,29 @@ public sealed partial class Sys4Vm
             NativeContextReturnCount++;
         else
             ExternalScriptReturnCount++;
+    }
+
+    // 668 native 0x143 (handler 00417BA0, Doc/Game Systems/Opcodes/AppendAutorunQueue.md): frame progress 58014=1 and gate 73D60=1 while
+    // slots 1..255 of the mount table are scanned ascending; each mounted slot appends `selector<<24` through 40F600, whose dispatch is
+    // suppressed by the gate. Then gate and progress are cleared, the PC advances by 4 and 40F4D0 dispatches the first item (subject to
+    // 635D8). Each queued child's -10 return (RestoreExternalCaller) releases the next item, so INIT2 resumes after the last autorun.
+    // The mount provider is the VFS mount table; none mounted queues nothing. Selectors >=128 (negative records) are refused.
+    internal Func<IReadOnlyList<int>>? NativeMountedAppendNamespaces { get; set; }
+    internal int NativeAppendAutorunsQueued { get; private set; }
+    private bool TryNativeAppendLaunchQueue(Sys4Instruction instruction,out int? nextInstructionPointer,out string? error)
+    {
+        nextInstructionPointer=null;error=null;
+        EntryControlState.SetProgress(1);
+        foreach(var ns in NativeMountedAppendNamespaces?.Invoke()??Array.Empty<int>())
+        {
+            if(ns is <1 or >=128){error=$"Native 0x143 mount slot {ns} would queue a negative/unsupported record.";return false;}
+            (_nativeHostCallbacks??=new Queue<int>()).Enqueue(ns<<24);NativeAppendAutorunsQueued++;
+        }
+        EntryControlState.SetProgress(0);
+        _instructionPointer=instruction.ByteOffset+4;
+        var dispatched=TryDispatchNativeHostCallback(out error);
+        nextInstructionPointer=_instructionPointer;
+        return dispatched;
     }
 
     internal bool QueueNativeHostCallback(int resourceId,out string? error)
@@ -3367,7 +3523,7 @@ public sealed partial class Sys4Vm
             return false;
         }
         EntryControlState.SetProgress(3);
-        return TryWrite(instruction.Argument(0), MouseRegionState.ReadControl(), ref error);
+        return TryWrite(instruction.Argument(0), TextState.NativeField59388, ref error);
     }
 
     private bool TryConfigurationRuntimeInstruction(Sys4Instruction instruction, out string? error)
@@ -3447,7 +3603,7 @@ public sealed partial class Sys4Vm
         //Keep this recovery within the reached boolean settings domain;
         //general setting coercion/persistence remains a separate owner.
         if(value is not (0 or 1)){error="Native ReadTextSkip nonboolean setting policy requires recovery";return false;}
-        TextState.ReadTextSkipEnabled=value!=0;
+        ApplyNativeReadTextSkipValue720(value);
         return true;
     }
 
@@ -3460,7 +3616,7 @@ public sealed partial class Sys4Vm
             return false;
         }
         EntryControlState.SetProgress(3);
-        if (!TryWrite(instruction.Argument(0), TextState.ReadTextSkipEnabled ? 1 : 0, ref error))
+        if (!TryWrite(instruction.Argument(0), TextState.Configuration720.ReadTextSkipValue, ref error))
             return false;
         ReadTextSkipQueryCount++;
         return true;
@@ -3929,7 +4085,8 @@ public sealed partial class Sys4Vm
                 EntryControlState.SetProgress(3);
                 if(TransitionState.ClearNativeControlFlag(0x200))AudioState.AdvanceBgmFade(100);
             }
-            if(canonicalAudio&&instruction.Opcode==0xB9)AudioState.PlayNativeBgmOnce(soundId);
+            if(canonicalAudio&&instruction.Opcode==0xB7)AudioState.PlayNativeBgmLoop724(soundId);
+            else if(canonicalAudio&&instruction.Opcode==0xB9)AudioState.PlayNativeBgmOnce(soundId);
             else AudioState.PlayBgm(soundId, instruction.Opcode is 0xB7 or 0xBF ? 1 : 0);
             if (instruction.Opcode == 0xBF)
                 AudioState.ApplyVoiceFadeVolumePolicy(VoiceTextPlaybackState.NativeField72094);
@@ -4053,7 +4210,14 @@ public sealed partial class Sys4Vm
         var textSkipActive = (TransitionState.NativeControlFlags & 0x08000000) != 0;
         VoiceTextPlaybackState.BeginVoice(voiceId, textSkipActive, AudioState, TransitionState);
         if (TbState == 0)
-            DisplaySlotState.EnqueueVoice(0, voiceId);
+        {
+            if(nativeAdvLayouts!=null)
+            {
+                var recordedVoice=Read(instruction.Argument(0),out error);if(error!=null)return false;
+                nativeAdvLayouts.AddHistoryMetadata(0,0x40000000u,recordedVoice,0);
+            }
+            else DisplaySlotState.EnqueueVoice(0, voiceId);
+        }
         return true;
     }
 
@@ -4430,10 +4594,37 @@ public sealed partial class Sys4Vm
         var slot = Read(instruction.Argument(1), out error);
         if (error != null)
             return false;
+        if(NativeSaveListing is ISys4NativeSaveMetadataListing734 metadata)
+        {
+            var row=metadata.ReadSlotMetadata(slot);
+            // Native success publishes outputs3..9 BEFORE status1. Keep this
+            // order for aliased destinations; failure leaves all seven untouched.
+            if(row.Status==0)
+                for(int n=0;n<7;n++)
+                    if(!TryWrite(instruction.Argument(n+2),row.Field(n),ref error))return false;
+            return TryWrite(instruction.Argument(0),row.Status,ref error);
+        }
         var status = NativeSaveListing.ReadSlotStatus(slot);
         return TryWrite(instruction.Argument(0), status, ref error);
     }
 
+    internal Sys4NativeSaveThumbnail735? NativeSaveThumbnail735 {get;private set;}
+    internal void AttachNativeSaveThumbnail735(Sys4NativeSaveThumbnail735 owner)
+    {
+        if(owner==null||NativeSaveThumbnail735!=null)throw new InvalidOperationException("Thumbnail requires fresh explicit development owner.");
+        NativeSaveThumbnail735=owner;
+    }
+    private bool TrySaveThumbnail735(Sys4Instruction instruction,out string? error)
+    {
+        error=null;
+        if(instruction.ArgumentCount!=3||NativeSaveThumbnail735==null){error="thumbnail requires3operands and explicit guarded development owner";return false;}
+        EntryControlState.SetProgress(7); //428FD4
+        int slot=Read(instruction.Argument(1),out error);if(error!=null)return false;
+        using var file=NativeSaveThumbnail735.Open(slot);
+        if(file==null)return TryWrite(instruction.Argument(0),1,ref error);
+        int destination=Read(instruction.Argument(2),out error);if(error!=null)return false;
+        return TryWrite(instruction.Argument(0),NativeSaveThumbnail735.Load(file,destination),ref error);
+    }
     private bool TryHitTestRectangles(Sys4Instruction instruction, out string? error)
     {
         error = null;
@@ -4747,7 +4938,8 @@ public sealed partial class Sys4Vm
         var channel = Read(instruction.Argument(0), out error);
         if (error != null)
             return false;
-        DisplaySlotState.SetChannelFields(channel, nativeFieldMinus10, nativeFieldMinus0C);
+        if(nativeAdvLayouts!=null)nativeAdvLayouts.SetCurrentPen(channel,nativeFieldMinus10,nativeFieldMinus0C);
+        else DisplaySlotState.SetChannelFields(channel, nativeFieldMinus10, nativeFieldMinus0C);
         return true;
     }
 
@@ -4964,16 +5156,13 @@ public sealed partial class Sys4Vm
             return false;
         }
 
-        EntryControlState.SetProgress(1);
         if (instruction.Opcode == 0x19B)
         {
-            TransitionState.ClearNativeControlFlag(0x08000000u);
-            TextState.NativeField13DC = 0;
-            TextState.NativeField5938C = 0;
-            TextState.NativeField71F28 = 0;
+            ApplyNativeMessageControlReset721();
             return true;
         }
 
+        EntryControlState.SetProgress(1);
         // Native 0x19C closes the paired message-control scope. Exported handler
         // 0x00416D20 proves these fields and control-flag branches.
         TextState.NativeField5938C = 1;
@@ -5199,13 +5388,17 @@ public sealed partial class Sys4Vm
 
     // A 0xD5 timed-branch wait is in progress (native 004085D0 manager; between records it yields with Sleep(0)/Sleep(1), not a frame). Host pacing query (539).
     internal bool TimedBranchWaitActive => _timedBranchScript != null;
+    internal int TimedBranchInputFlushCount744 {get;private set;}
+    internal int TimedBranchManagerPollCount745 {get;private set;}
+    internal int NativeTimedSortCount746 {get;private set;}
+    internal int LastNativeTimedSortRows746 {get;private set;}
 
     private void ResetTimedBranchScheduler()
     {
         _timedBranchScript = null;
         _timedBranchWaitByteOffset = -1;
         _timedBranchClockOrigin = 0;
-        _timedBranchHostPassYield = false;
+        _timedBranchHostPassYield = false;_timedBranchDispatchYield = false;
     }
 
     private bool TryWaitTimedBranch(Sys4Instruction instruction, out int? nextInstructionPointer,
@@ -5224,13 +5417,30 @@ public sealed partial class Sys4Vm
                            _timedBranchWaitByteOffset != instruction.ByteOffset;
         if (initializing)
         {
+            // 425FFB/426011/42602A: canonical input flush before reading the
+            // D5 operand or restarting its timer. Managed wait reentry is a
+            // continuation of the host40 manager, not another native D5 call.
+            // The clock-only compatibility profile has no native input owner.
+            if (TextState.NativeField63984 == 0 && _nativeInputHost != null)
+            {
+                FlushNativeInput();
+                TimedBranchInputFlushCount744++;
+            }
             TextState.NativeField6396C = Read(instruction.Argument(0), out error);
             if (error != null)
                 return false;
-            TextState.SortTimedBranchesByTimestamp();
+            var origin = TimerState.NativeClockEnabled
+                ? TimerState.ObserveNativeTimedBranchOrigin742()
+                : TimerState.VirtualTimeMilliseconds;
+            if(_nativeInputHost!=null)
+            {
+                TextState.SortNativeTimedBranches746();
+                NativeTimedSortCount746++;LastNativeTimedSortRows746=TextState.TimedBranches.Count;
+            }
+            else TextState.SortTimedBranchesByTimestamp();
             _timedBranchScript = _activeScript;
             _timedBranchWaitByteOffset = instruction.ByteOffset;
-            _timedBranchClockOrigin = TimerState.VirtualTimeMilliseconds;
+            _timedBranchClockOrigin = origin;
         }
         if (TextState.NativeField63984 >= TextState.NativeField63980)
         {
@@ -5249,7 +5459,32 @@ public sealed partial class Sys4Vm
 
         // Native0044CA10 returns wrapping uint32 elapsed;004085D0 subtracts
         // it from timestamps in signed32 arithmetic before testing the sign.
+        int? cancelledByteOffset745=null;
+        if(_nativeInputHost!=null)
+        {
+            //4085E8→408621→408633: consume/clear actions and install a cancel
+            //PC BEFORE observing elapsed. Cancellation does not skip the rest
+            //of this manager invocation; a due callback can still run.
+            if(_nativeInputHost is not ISys4NativeFlaggedInputHost input745||_nativeInputCallbacks==null)
+            {error="Timed manager requires its canonical consuming-input owner.";return false;}
+            _nativeInputCallbacks.AccumulatePendingMask(input745.ReadConsumingActionMask());
+            if(_nativeInputCallbacks.PendingMask!=0)
+            {
+                _nativeInputCallbacks.ClearPendingMask();
+                if(TextState.NativeField6396C!=-1)
+                {
+                    cancelledByteOffset745=unchecked(Sys4Header.Size+TextState.NativeField6396C*4);
+                    TransitionState.ClearNativeControlFlag(0x40u);
+                    if(_instructionsByOffset==null||!_activeScript!.TryGetInstruction(cancelledByteOffset745.Value,out _))
+                    {error="Timed manager cancel target is not an instruction boundary.";return false;}
+                    JumpCount++;
+                }
+            }
+            TimerState.ObserveNativeManager();
+            TimedBranchManagerPollCount745++;
+        }
         var elapsed = unchecked((uint)(TimerState.VirtualTimeMilliseconds - _timedBranchClockOrigin));
+        if(cancelledByteOffset745.HasValue)ResetTimedBranchScheduler();
         var record = TextState.TimedBranches[recordIndex];
         var delay = unchecked(record.Timestamp - (int)elapsed);
         if (delay >= 50)
@@ -5257,7 +5492,7 @@ public sealed partial class Sys4Vm
             // Native manager returns after Sleep1; it does not schedule a C8 deadline for the whole delay.
             if(TimerState.NativeClockEnabled){TimerState.SleepNativeTimedBranch(1,true);_timedBranchHostPassYield=true;}
             else TimerState.RequestSleep((int)Math.Min(delay, int.MaxValue));
-            nextInstructionPointer = instruction.ByteOffset;
+            nextInstructionPointer = cancelledByteOffset745??instruction.ByteOffset;
             return true;
         }
         if (delay > 0)
@@ -5278,10 +5513,10 @@ public sealed partial class Sys4Vm
         TextState.NativeField63984++;
         if(TimerState.NativeClockEnabled)TimerState.SleepNativeTimedBranch(0,true);
         else TimerState.RequestSleep(0);
-        _timedBranchHostPassYield=true;
+        _timedBranchHostPassYield=true;_timedBranchDispatchYield=TimerState.NativeClockEnabled;
         if (targetWordOffset == -1)
         {
-            nextInstructionPointer = instruction.ByteOffset;
+            nextInstructionPointer = cancelledByteOffset745??instruction.ByteOffset;
             return true;
         }
 
@@ -5298,7 +5533,8 @@ public sealed partial class Sys4Vm
             error = "subroutine return stack exceeds native 256-entry capacity";
             return false;
         }
-        _returnStack.Push(instruction.ByteOffset);
+        //408621may already have redirected PC;405090pushes that address.
+        _returnStack.Push(cancelledByteOffset745??instruction.ByteOffset);
         if (_returnStack.Count > MaxCallDepth)
             MaxCallDepth = _returnStack.Count;
         nextInstructionPointer = targetByteOffset;
@@ -5831,6 +6067,17 @@ public sealed partial class Sys4Vm
             return false;
         }
 
+        // Native427850 publishes five-word progress before resolving source2.
+        EntryControlState.SetProgress(5);
+
+        //715 native0x63 ->4261A0 returns ordinary string-record addresses for
+        // tags5/8/B/E too;416810 accepts string-pointer destinations8/E.
+        // Preserve owner/index aliasing instead of copying the string value.
+        if(instruction.Argument(1).Type is 5 or 8 or 11 or 14)
+        {
+            if(!TryResolveStringAddress(instruction.Argument(1),out var textAddress,out error))return false;
+            return TryAssignStringPointer(instruction.Argument(0),textAddress,out error);
+        }
         if (!TryResolveIntegerAddress(instruction.Argument(1), out var address, out error))
             return false;
         return TryAssignIntegerPointer(instruction.Argument(0), address, out error);
@@ -6244,6 +6491,7 @@ public sealed partial class Sys4Vm
     private Sys4VmTrace Trace(Sys4Script script, int frameExecuted, Sys4VmStopReason reason, uint opcode,
         int offset, string label)
     {
+        ExecutionCostProbe902?.Trace(_activeScriptName,opcode,offset,label,frameExecuted);
         _movieInstructionContinuation=reason==Sys4VmStopReason.StepLimit;
         _lastStopWasInstructionBudget=reason==Sys4VmStopReason.StepLimit&&label=="step-limit";
         _nativeInstructionBudgetContinuation=_canonicalInstructionBudgetMode&&TimerState.NativeClockEnabled&&_lastStopWasInstructionBudget;

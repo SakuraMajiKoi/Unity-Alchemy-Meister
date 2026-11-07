@@ -18,7 +18,7 @@ User screenshots establish the disclaimer, later logo, opening first-frame, and 
 
 - `PreTitleFlow` owns deterministic states and click rules; test-only `--title-test` bypass preserves the older deep regression harness.
 - `TitleScreen` resolves disclaimer, scripts, movies, and title BGM through the shared priority VFS. Patch sources therefore override original entries for every resource class.
-- VFS precedence is `Mods/<id>` → `Remaster/<id>` → `Original Game/patch/<id>.aroduc` → `Original Game/patch/<id>` → `Original Game/<id>.aroduc` → `Original Game/<id>` → legacy archive entry.
+- VFS precedence is `Mods/<id>` → `Remaster/<id>` → `Original Game/patch/<id>` → `Original Game/<id>` → legacy archive entry (no `*.aroduc` tier since 670; see [VfsAndPrologue](VfsAndPrologue.md)).
 - `VfsMediaCache` materializes only the selected VFS movie entry into `Ported Game/Cache/Media/`, names it by SHA-256, never writes source data, and reuses an identical cached payload.
 - Unity's own splash is disabled so the disclaimer is the first game frame. The development-build watermark is test-build instrumentation, not authored content.
 - BGM uses track-number resolution (`BGM{decimal:D3}.OGG`). Voice and SFX continue to use SYS4INI numeric ordinals, as independently proven by authentic calls.

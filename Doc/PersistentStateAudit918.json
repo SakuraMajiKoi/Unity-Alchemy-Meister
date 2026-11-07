@@ -1,0 +1,1491 @@
+{
+  "schema": 1,
+  "document_version": 19,
+  "client_date": "2026-11-06",
+  "checklist_version": 184,
+  "stages": [
+    "native_storage_mapping",
+    "canonical_runtime_owner",
+    "original_save_restored",
+    "values_and_gameplay_effects_verified",
+    "new_save_written",
+    "process_restart_roundtrip_verified"
+  ],
+  "rows": [
+    {
+      "category": "A",
+      "domain": "item inventory",
+      "requirements": [
+        "G11"
+      ],
+      "proof": {
+        "native_storage_mapping": {
+          "status": "established_scoped",
+          "scope": "619G7EA4Fquantity/620G8115Frecipeflag bank in numberedglobals;not everyrelatedsubsystem."
+        },
+        "canonical_runtime_owner": {
+          "status": "implemented_scoped",
+          "scope": "Single canonical VM. Quantities/recipes through existing guarded GameSession APIs;equipment/currency read actual named VM cells. No complete active-unit/derived-stat/gameplay semantics inferred."
+        },
+        "original_save_restored": {
+          "status": "verified_scoped",
+          "scope": "918actual private canonical GameSession reconstructed from genuine original00/32;zero named persisted value differences. Synthetic constructor caller;not entire domain or writing/restart.",
+          "evidence": [
+            "Tools/Artifacts/Save918/VerifiedA/execution.json",
+            "Tools/Artifacts/Save918/VerifiedA/gameplay/pair918.json"
+          ]
+        },
+        "values_and_gameplay_effects_verified": {
+          "status": "verified_scoped_integration",
+          "values_stage": "verified_scoped",
+          "gameplay_effects_stage": "verified_private_and_actual_Unity_scoped",
+          "scope": "918genuine00/32namedvalues exact;920Gprivate original32stock23111\u219210/2340\u21921/recipe244\u2192245/currency61412unchanged. Actual920ATitle/Load/normalUnitynativeinputSale/Alchemy/craft/notification/Workshopreturn confirms full2000quantity/currency/day0/retirement,plusCityreturn. Not every action/domain/native/fullgameplay/writing/restart.;924original32 derivedassignmentowner independent621equation matchesall2000counts(21eligibleequippedrefs,zero unknown/differences). Not actualequipmentaction/stat effects or original00derived acceptance.",
+          "evidence": [
+            "Tools/Artifacts/Save918/VerifiedA/gameplay/pair918.json",
+            "Tools/Artifacts/Save920/VerifiedF/effects/persistent-effects919.json",
+            "Tools/Artifacts/Save920/selected-integration-A.json"
+          ]
+        },
+        "new_save_written": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "process_restart_roundtrip_verified": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        }
+      }
+    },
+    {
+      "category": "A",
+      "domain": "item quantities",
+      "requirements": [
+        "G11"
+      ],
+      "proof": {
+        "native_storage_mapping": {
+          "status": "established_scoped",
+          "scope": "619G7EA4Fquantity/620G8115Frecipeflag bank in numberedglobals;not everyrelatedsubsystem."
+        },
+        "canonical_runtime_owner": {
+          "status": "implemented_scoped",
+          "scope": "Single canonical VM. Quantities/recipes through existing guarded GameSession APIs;equipment/currency read actual named VM cells. No complete active-unit/derived-stat/gameplay semantics inferred."
+        },
+        "original_save_restored": {
+          "status": "verified_scoped",
+          "scope": "918actual private canonical GameSession reconstructed from genuine original00/32;zero named persisted value differences. Synthetic constructor caller;not entire domain or writing/restart.",
+          "evidence": [
+            "Tools/Artifacts/Save918/VerifiedA/execution.json",
+            "Tools/Artifacts/Save918/VerifiedA/gameplay/pair918.json"
+          ]
+        },
+        "values_and_gameplay_effects_verified": {
+          "status": "verified_scoped_integration",
+          "values_stage": "verified_scoped",
+          "gameplay_effects_stage": "verified_private_and_actual_Unity_scoped",
+          "scope": "918genuine00/32namedvalues exact;920Gprivate original32stock23111\u219210/2340\u21921/recipe244\u2192245/currency61412unchanged. Actual920ATitle/Load/normalUnitynativeinputSale/Alchemy/craft/notification/Workshopreturn confirms full2000quantity/currency/day0/retirement,plusCityreturn. Not every action/domain/native/fullgameplay/writing/restart.",
+          "evidence": [
+            "Tools/Artifacts/Save918/VerifiedA/gameplay/pair918.json",
+            "Tools/Artifacts/Save920/VerifiedF/effects/persistent-effects919.json",
+            "Tools/Artifacts/Save920/selected-integration-A.json"
+          ]
+        },
+        "new_save_written": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "process_restart_roundtrip_verified": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        }
+      }
+    },
+    {
+      "category": "A",
+      "domain": "character roster",
+      "requirements": [
+        "G12"
+      ],
+      "proof": {
+        "native_storage_mapping": {
+          "status": "established_scoped",
+          "scope": "Existing621/654/684source maps verified against effectiveORGANIZE/FELLOWandReadablebytes:statusG63BC1/definitionG6383D,remapG2B6A94\u2192canonicallevelG6432D;selectedabilityG63A31row*4. Fulllearned/permanentability/XP/stat semantics remainunverified.",
+          "evidence": [
+            "Tools/Artifacts/Save921/VerifiedA/roster/roster-source921.json"
+          ]
+        },
+        "canonical_runtime_owner": {
+          "status": "implemented_scoped",
+          "scope": "ActualsinglecanonicalVM owns persisted banks andsource-derived initializedremap;no newmechanic or parallelroster owner."
+        },
+        "original_save_restored": {
+          "status": "verified_scoped",
+          "scope": "921genuine00/32afteractualprivatecanonicalfirstframe:693persistedstatus/definition/clothing/selectedskillcells plus1/13eligiblelevels,zero differences/unknowns;not full domain/UI/writer/restart.",
+          "evidence": [
+            "Tools/Artifacts/Save921/original-values-A.json"
+          ]
+        },
+        "values_and_gameplay_effects_verified": {
+          "status": "values_verified_effects_unverified",
+          "values_stage": "verified_scoped",
+          "gameplay_effects_stage": "unverified",
+          "scope": "Rosterstatus/definitions14nonzeroin32vs1in00;selectedabilityIDs56vs2;unit1level1vs41;unit2level62;definition11remap36level32. Actualrecruitment/levelledcombat/stat/ability effects nottested.",
+          "evidence": [
+            "Tools/Artifacts/Save921/original-values-A.json"
+          ]
+        },
+        "new_save_written": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "process_restart_roundtrip_verified": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        }
+      }
+    },
+    {
+      "category": "A",
+      "domain": "levels",
+      "requirements": [
+        "G12"
+      ],
+      "proof": {
+        "native_storage_mapping": {
+          "status": "established_scoped",
+          "scope": "Existing621/654/684source maps verified against effectiveORGANIZE/FELLOWandReadablebytes:statusG63BC1/definitionG6383D,remapG2B6A94\u2192canonicallevelG6432D;selectedabilityG63A31row*4. Fulllearned/permanentability/XP/stat semantics remainunverified.",
+          "evidence": [
+            "Tools/Artifacts/Save921/VerifiedA/roster/roster-source921.json"
+          ]
+        },
+        "canonical_runtime_owner": {
+          "status": "implemented_scoped",
+          "scope": "ActualsinglecanonicalVM owns persisted banks andsource-derived initializedremap;no newmechanic or parallelroster owner."
+        },
+        "original_save_restored": {
+          "status": "verified_scoped",
+          "scope": "921genuine00/32afteractualprivatecanonicalfirstframe:693persistedstatus/definition/clothing/selectedskillcells plus1/13eligiblelevels,zero differences/unknowns;not full domain/UI/writer/restart.",
+          "evidence": [
+            "Tools/Artifacts/Save921/original-values-A.json"
+          ]
+        },
+        "values_and_gameplay_effects_verified": {
+          "status": "values_verified_effects_unverified",
+          "values_stage": "verified_scoped",
+          "gameplay_effects_stage": "unverified",
+          "scope": "Rosterstatus/definitions14nonzeroin32vs1in00;selectedabilityIDs56vs2;unit1level1vs41;unit2level62;definition11remap36level32. Actualrecruitment/levelledcombat/stat/ability effects nottested.",
+          "evidence": [
+            "Tools/Artifacts/Save921/original-values-A.json"
+          ]
+        },
+        "new_save_written": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "process_restart_roundtrip_verified": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        }
+      }
+    },
+    {
+      "category": "A",
+      "domain": "experience",
+      "requirements": [
+        "G12"
+      ],
+      "proof": {
+        "native_storage_mapping": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "canonical_runtime_owner": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "original_save_restored": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "values_and_gameplay_effects_verified": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "new_save_written": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "process_restart_roundtrip_verified": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        }
+      }
+    },
+    {
+      "category": "A",
+      "domain": "equipment",
+      "requirements": [
+        "G12"
+      ],
+      "proof": {
+        "native_storage_mapping": {
+          "status": "partial",
+          "scope": "621/622rosterthree-slot/assignmentbanks and619balanceaddress;derivedstats/completefinance semantics notaccepted."
+        },
+        "canonical_runtime_owner": {
+          "status": "implemented_scoped",
+          "scope": "Single canonical VM. Quantities/recipes through existing guarded GameSession APIs;equipment/currency read actual named VM cells. No complete active-unit/derived-stat/gameplay semantics inferred."
+        },
+        "original_save_restored": {
+          "status": "verified_scoped",
+          "scope": "918actual private canonical GameSession reconstructed from genuine original00/32;zero named persisted value differences. Synthetic constructor caller;not entire domain or writing/restart.",
+          "evidence": [
+            "Tools/Artifacts/Save918/VerifiedA/execution.json",
+            "Tools/Artifacts/Save918/VerifiedA/gameplay/pair918.json"
+          ]
+        },
+        "values_and_gameplay_effects_verified": {
+          "status": "values_verified_effects_unverified",
+          "values_stage": "verified_scoped",
+          "gameplay_effects_stage": "unverified",
+          "scope": "Quantities/recipes:2000 each;roster equipmentIDs:297 each;currency:1 each;00and32meaningfullydiffer.919ordinaryWorkshopcraft stoppedbeforeSale atmissing14358.;924original32 derivedassignmentowner independent621equation matchesall2000counts(21eligibleequippedrefs,zero unknown/differences). Not actualequipmentaction/stat effects or original00derived acceptance.",
+          "evidence": [
+            "Tools/Artifacts/Save918/VerifiedA/gameplay/pair918.json",
+            "Tools/Artifacts/Save919/VerifiedA/failure.json"
+          ]
+        },
+        "new_save_written": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "process_restart_roundtrip_verified": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        }
+      }
+    },
+    {
+      "category": "A",
+      "domain": "statistics",
+      "requirements": [
+        "G12"
+      ],
+      "proof": {
+        "native_storage_mapping": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "canonical_runtime_owner": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "original_save_restored": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "values_and_gameplay_effects_verified": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "new_save_written": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "process_restart_roundtrip_verified": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        }
+      }
+    },
+    {
+      "category": "A",
+      "domain": "abilities",
+      "requirements": [
+        "G12"
+      ],
+      "proof": {
+        "native_storage_mapping": {
+          "status": "partial",
+          "scope": "Existing621/654/684source maps verified against effectiveORGANIZE/FELLOWandReadablebytes:statusG63BC1/definitionG6383D,remapG2B6A94\u2192canonicallevelG6432D;selectedabilityG63A31row*4. Fulllearned/permanentability/XP/stat semantics remainunverified.",
+          "evidence": [
+            "Tools/Artifacts/Save921/VerifiedA/roster/roster-source921.json"
+          ]
+        },
+        "canonical_runtime_owner": {
+          "status": "implemented_scoped",
+          "scope": "ActualsinglecanonicalVM owns persisted banks andsource-derived initializedremap;no newmechanic or parallelroster owner."
+        },
+        "original_save_restored": {
+          "status": "verified_scoped",
+          "scope": "921genuine00/32afteractualprivatecanonicalfirstframe:693persistedstatus/definition/clothing/selectedskillcells plus1/13eligiblelevels,zero differences/unknowns;not full domain/UI/writer/restart.",
+          "evidence": [
+            "Tools/Artifacts/Save921/original-values-A.json"
+          ]
+        },
+        "values_and_gameplay_effects_verified": {
+          "status": "values_verified_effects_unverified",
+          "values_stage": "verified_scoped",
+          "gameplay_effects_stage": "unverified",
+          "scope": "Rosterstatus/definitions14nonzeroin32vs1in00;selectedabilityIDs56vs2;unit1level1vs41;unit2level62;definition11remap36level32. Actualrecruitment/levelledcombat/stat/ability effects nottested.",
+          "evidence": [
+            "Tools/Artifacts/Save921/original-values-A.json"
+          ]
+        },
+        "new_save_written": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "process_restart_roundtrip_verified": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        }
+      }
+    },
+    {
+      "category": "A",
+      "domain": "crafting recipes",
+      "requirements": [
+        "G13"
+      ],
+      "proof": {
+        "native_storage_mapping": {
+          "status": "established_scoped",
+          "scope": "619G7EA4Fquantity/620G8115Frecipeflag bank in numberedglobals;not everyrelatedsubsystem."
+        },
+        "canonical_runtime_owner": {
+          "status": "implemented_scoped",
+          "scope": "Single canonical VM. Quantities/recipes through existing guarded GameSession APIs;equipment/currency read actual named VM cells. No complete active-unit/derived-stat/gameplay semantics inferred."
+        },
+        "original_save_restored": {
+          "status": "verified_scoped",
+          "scope": "918actual private canonical GameSession reconstructed from genuine original00/32;zero named persisted value differences. Synthetic constructor caller;not entire domain or writing/restart.",
+          "evidence": [
+            "Tools/Artifacts/Save918/VerifiedA/execution.json",
+            "Tools/Artifacts/Save918/VerifiedA/gameplay/pair918.json"
+          ]
+        },
+        "values_and_gameplay_effects_verified": {
+          "status": "verified_scoped_integration",
+          "values_stage": "verified_scoped",
+          "gameplay_effects_stage": "verified_private_and_actual_Unity_scoped",
+          "scope": "918genuine00/32namedvalues exact;920Gprivate original32stock23111\u219210/2340\u21921/recipe244\u2192245/currency61412unchanged. Actual920ATitle/Load/normalUnitynativeinputSale/Alchemy/craft/notification/Workshopreturn confirms full2000quantity/currency/day0/retirement,plusCityreturn. Not every action/domain/native/fullgameplay/writing/restart.",
+          "evidence": [
+            "Tools/Artifacts/Save918/VerifiedA/gameplay/pair918.json",
+            "Tools/Artifacts/Save920/VerifiedF/effects/persistent-effects919.json",
+            "Tools/Artifacts/Save920/selected-integration-A.json"
+          ]
+        },
+        "new_save_written": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "process_restart_roundtrip_verified": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        }
+      }
+    },
+    {
+      "category": "A",
+      "domain": "currency",
+      "requirements": [
+        "G13"
+      ],
+      "proof": {
+        "native_storage_mapping": {
+          "status": "established_scoped",
+          "scope": "G7EA39 source-proved619balance/ADDITEM clamp;not debt or every payment path."
+        },
+        "canonical_runtime_owner": {
+          "status": "implemented_scoped",
+          "scope": "Single canonical VM. Quantities/recipes through existing guarded GameSession APIs;equipment/currency read actual named VM cells. No complete active-unit/derived-stat/gameplay semantics inferred."
+        },
+        "original_save_restored": {
+          "status": "verified_scoped",
+          "scope": "918actual private canonical GameSession reconstructed from genuine original00/32;zero named persisted value differences. Synthetic constructor caller;not entire domain or writing/restart.",
+          "evidence": [
+            "Tools/Artifacts/Save918/VerifiedA/execution.json",
+            "Tools/Artifacts/Save918/VerifiedA/gameplay/pair918.json"
+          ]
+        },
+        "values_and_gameplay_effects_verified": {
+          "status": "verified_scoped_integration",
+          "values_stage": "verified_scoped",
+          "gameplay_effects_stage": "verified_private_and_actual_Unity_scoped",
+          "scope": "918genuine00/32namedvalues exact;920Gprivate original32stock23111\u219210/2340\u21921/recipe244\u2192245/currency61412unchanged. Actual920ATitle/Load/normalUnitynativeinputSale/Alchemy/craft/notification/Workshopreturn confirms full2000quantity/currency/day0/retirement,plusCityreturn. Not every action/domain/native/fullgameplay/writing/restart.",
+          "evidence": [
+            "Tools/Artifacts/Save918/VerifiedA/gameplay/pair918.json",
+            "Tools/Artifacts/Save920/VerifiedF/effects/persistent-effects919.json",
+            "Tools/Artifacts/Save920/selected-integration-A.json"
+          ]
+        },
+        "new_save_written": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "process_restart_roundtrip_verified": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        }
+      }
+    },
+    {
+      "category": "A",
+      "domain": "debt",
+      "requirements": [
+        "G13"
+      ],
+      "proof": {
+        "native_storage_mapping": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "canonical_runtime_owner": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "original_save_restored": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "values_and_gameplay_effects_verified": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "new_save_written": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "process_restart_roundtrip_verified": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        }
+      }
+    },
+    {
+      "category": "A",
+      "domain": "workshop development",
+      "requirements": [
+        "G13"
+      ],
+      "proof": {
+        "native_storage_mapping": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "canonical_runtime_owner": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "original_save_restored": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "values_and_gameplay_effects_verified": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "new_save_written": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "process_restart_roundtrip_verified": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        }
+      }
+    },
+    {
+      "category": "A",
+      "domain": "mission progression",
+      "requirements": [
+        "G14"
+      ],
+      "proof": {
+        "native_storage_mapping": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "canonical_runtime_owner": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "original_save_restored": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "values_and_gameplay_effects_verified": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "new_save_written": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "process_restart_roundtrip_verified": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        }
+      }
+    },
+    {
+      "category": "A",
+      "domain": "story flags",
+      "requirements": [
+        "G14"
+      ],
+      "proof": {
+        "native_storage_mapping": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "canonical_runtime_owner": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "original_save_restored": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "values_and_gameplay_effects_verified": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "new_save_written": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        },
+        "process_restart_roundtrip_verified": {
+          "status": "unverified",
+          "scope": "No dedicated semanticacceptance yet;genericraw-bank/resumptionproof isnot thisstage."
+        }
+      }
+    },
+    {
+      "category": "B",
+      "domain": "audio",
+      "requirements": [
+        "M14",
+        "X50"
+      ],
+      "proof": {
+        "native_storage_mapping": {
+          "status": "established_scoped",
+          "scope": "Original SYS4REG.INI46keys:17display,15sound,10message,4system. Native/global INI storage known;input mouse preferences inmessage plus script current-data bindings. All effective precedence/order/remaining stores not established."
+        },
+        "canonical_runtime_owner": {
+          "status": "implemented_scoped",
+          "scope": "ExistingtypedSoundowner nowretains immutableeffectiveglobalinput plusnativeC6/1BAwrites,sharescandidateconfiguration/physicalplan,andusesknownstoredC5banks0..4. OnlycurrentlyadmittedcompletePCM/nonmovieprofile;negativeMusicOff/movie/first-run/fullnativeprecedenceunverified."
+        },
+        "original_save_restored": {
+          "status": "verified_scoped",
+          "scope": "923actualTitle nativeMaster6100to0thenolderoriginal32:physicalmaster0andC5query0verifiedbeforeReplacement;normalWorkshopCity/Town/day0/allretirement. Otherpreferences/completeprecedence notaccepted."
+        },
+        "values_and_gameplay_effects_verified": {
+          "status": "verified_scoped_integration",
+          "scope": "Master-onlyselectedliveintegrationverified:physicalgainownerandquery0plusnormalCity input. Allfiveactualmode functionalregressions passsameoncebuilt923A;active22.898msmax/no>=33. Componentsalsocheckall15typedinputkeys/knownC5banks/two-generationretention. No audible/nativeallsettings/text/display/input/secondlive-load/newgame/writing/restart acceptance."
+        },
+        "new_save_written": {
+          "status": "unverified",
+          "scope": "Fullclassification/nativeprecedence/livechangedpreference/olderload/effects/write/restart notverified."
+        },
+        "process_restart_roundtrip_verified": {
+          "status": "unverified",
+          "scope": "Fullclassification/nativeprecedence/livechangedpreference/olderload/effects/write/restart notverified."
+        }
+      }
+    },
+    {
+      "category": "B",
+      "domain": "message/text",
+      "requirements": [
+        "M14"
+      ],
+      "proof": {
+        "native_storage_mapping": {
+          "status": "established_scoped",
+          "scope": "Original SYS4REG.INI46keys:17display,15sound,10message,4system. Native/global INI storage known;input mouse preferences inmessage plus script current-data bindings. All effective precedence/order/remaining stores not established."
+        },
+        "canonical_runtime_owner": {
+          "status": "partial",
+          "scope": "Typedinputs/message/Sound owners exist;effectivepreference transferneeds dedicatedverification.;Existing882singlealpha caller/candidate owner now verified930/931;remaining messageconfig stayspartial."
+        },
+        "original_save_restored": {
+          "status": "verified_scoped",
+          "scope": "930/931actualTitle supplied alpha8\u219216;genuineold66 candidate known16 andnative131read1 before replacement;normalguardedack/choice/retirement. Not CONFIGmouse,INIprecedence or complete text state.",
+          "evidence": [
+            "Doc/CanonicalPersistentState931.md",
+            "Tools/Artifacts/Save929/source-review-A.json",
+            "Tools/Artifacts/Frontend576/CodexLoad930MessageA/execution.json",
+            "Tools/Artifacts/Frontend576/CodexLoad931MessageA/execution.json",
+            "Tools/Artifacts/Save931/HeadlessA/execution.json",
+            "Tools/Artifacts/Save930/BudgetB/execution.json",
+            "Tools/Artifacts/Save931/CheckOnlyA/execution.json"
+          ]
+        },
+        "values_and_gameplay_effects_verified": {
+          "status": "verified_scoped_integration",
+          "scope": "932userphysicalnormal931TitleCONFIGmostopaque\u2192old66 confirmsvisibleopacityretained anddialogueadvancestochoice. Combined930/931known16/native131before replacement/guardedordinaryack/retirement;onlyselectedalphaeffect. Not alltextsettings/nativeINIprecedence/disks/restart.",
+          "evidence": [
+            "Tools/Artifacts/Save932/user-acceptance-A.json",
+            "Doc/CanonicalPersistentState931.md"
+          ]
+        },
+        "new_save_written": {
+          "status": "unverified",
+          "scope": "Fullclassification/nativeprecedence/livechangedpreference/olderload/effects/write/restart notverified."
+        },
+        "process_restart_roundtrip_verified": {
+          "status": "unverified",
+          "scope": "Fullclassification/nativeprecedence/livechangedpreference/olderload/effects/write/restart notverified."
+        }
+      }
+    },
+    {
+      "category": "B",
+      "domain": "display",
+      "requirements": [
+        "M14"
+      ],
+      "proof": {
+        "native_storage_mapping": {
+          "status": "established_scoped",
+          "scope": "Original SYS4REG.INI46keys:17display,15sound,10message,4system. Native/global INI storage known;input mouse preferences inmessage plus script current-data bindings. All effective precedence/order/remaining stores not established."
+        },
+        "canonical_runtime_owner": {
+          "status": "unverified",
+          "scope": "Fullclassification/nativeprecedence/livechangedpreference/olderload/effects/write/restart notverified."
+        },
+        "original_save_restored": {
+          "status": "unverified",
+          "scope": "Fullclassification/nativeprecedence/livechangedpreference/olderload/effects/write/restart notverified."
+        },
+        "values_and_gameplay_effects_verified": {
+          "status": "unverified",
+          "scope": "918onlysameolderDAT/twoinputVolume0component97checks. No actual live preferencechange\u2192older-save effect/native precedence/write/restart proof. Existing caller message/input capture stages remain scoped."
+        },
+        "new_save_written": {
+          "status": "unverified",
+          "scope": "Fullclassification/nativeprecedence/livechangedpreference/olderload/effects/write/restart notverified."
+        },
+        "process_restart_roundtrip_verified": {
+          "status": "unverified",
+          "scope": "Fullclassification/nativeprecedence/livechangedpreference/olderload/effects/write/restart notverified."
+        }
+      }
+    },
+    {
+      "category": "B",
+      "domain": "input",
+      "requirements": [
+        "M14"
+      ],
+      "proof": {
+        "native_storage_mapping": {
+          "status": "partial",
+          "scope": "Original SYS4REG.INI46keys:17display,15sound,10message,4system. Native/global INI storage known;input mouse preferences inmessage plus script current-data bindings. All effective precedence/order/remaining stores not established."
+        },
+        "canonical_runtime_owner": {
+          "status": "unverified",
+          "scope": "Fullclassification/nativeprecedence/livechangedpreference/olderload/effects/write/restart notverified."
+        },
+        "original_save_restored": {
+          "status": "unverified",
+          "scope": "Fullclassification/nativeprecedence/livechangedpreference/olderload/effects/write/restart notverified."
+        },
+        "values_and_gameplay_effects_verified": {
+          "status": "unverified",
+          "scope": "918onlysameolderDAT/twoinputVolume0component97checks. No actual live preferencechange\u2192older-save effect/native precedence/write/restart proof. Existing caller message/input capture stages remain scoped."
+        },
+        "new_save_written": {
+          "status": "unverified",
+          "scope": "Fullclassification/nativeprecedence/livechangedpreference/olderload/effects/write/restart notverified."
+        },
+        "process_restart_roundtrip_verified": {
+          "status": "unverified",
+          "scope": "Fullclassification/nativeprecedence/livechangedpreference/olderload/effects/write/restart notverified."
+        }
+      }
+    },
+    {
+      "category": "C",
+      "domain": "global unlocks",
+      "requirements": [
+        "M15"
+      ],
+      "proof": {
+        "native_storage_mapping": {
+          "status": "established_scoped_acquired_item_keys",
+          "scope": "G7F21F+item[0..1999],ADDITEM current-data store619 andCGMODE clothing consumer3480/349Cvalidated704. Fourrawsharedfiles contain1212or1201nonzero acquired-item keys. Not all CG/scene/ending/NewGame+metadata.",
+          "evidence": [
+            "Tools/Artifacts/Save920/VerifiedF/sharedMetadata/shared-metadata920.json"
+          ]
+        },
+        "canonical_runtime_owner": {
+          "status": "implemented_scoped_current_data",
+          "scope": "One actual VM integer/string map;original32all125251ints460stringsretained. Fourinput metadata fixtures actual1A3read overrides a different numberedglobal without changing sharedvalue. Full catalog application/semantic eligibility stillunverified."
+        },
+        "original_save_restored": {
+          "status": "verified_scoped_metadata",
+          "scope": "Genuine shared acquired-item metadata bound/read by canonicalVM and native1A3component;alloriginal32sharedentries retainedafter firstframe. Not actualgallery/ending/NG+eligible-state or repeatedload/newgame/restart acceptance."
+        },
+        "values_and_gameplay_effects_verified": {
+          "status": "unverified",
+          "scope": "No specificnativekey-to-semanticowner/effect/lifetime/write/restartproof accepted."
+        },
+        "new_save_written": {
+          "status": "unverified",
+          "scope": "No specificnativekey-to-semanticowner/effect/lifetime/write/restartproof accepted."
+        },
+        "process_restart_roundtrip_verified": {
+          "status": "unverified",
+          "scope": "No specificnativekey-to-semanticowner/effect/lifetime/write/restartproof accepted."
+        }
+      }
+    },
+    {
+      "category": "C",
+      "domain": "CG gallery records",
+      "requirements": [
+        "M15"
+      ],
+      "proof": {
+        "native_storage_mapping": {
+          "status": "partial",
+          "scope": "Foursharedinputs/two current-data dictionarytypes/catalog-selector-extended rawlayout known;semantic keys notestablished.;929fourinputs metadata:Gallery1111vs1043storedmarkers/1121unique IDs;Replay52vs47/52;allstoredmarkersmatch416170. GF35A3+eventseen1459vs1408 all1 andcanonicalbinding/representative1A3pass. Native404A50/baseline/application/completeeligibility remainpartial;no content access."
+        },
+        "canonical_runtime_owner": {
+          "status": "partial",
+          "scope": "Actual current-data integer/string dictionaries implemented;919all genuine125251ints460stringsretainvaluesafteroriginal32firstframe. Full catalog baseline/application/globalunlock-semantic ownership remainsM10/M15.;929fourinputs metadata:Gallery1111vs1043storedmarkers/1121unique IDs;Replay52vs47/52;allstoredmarkersmatch416170. GF35A3+eventseen1459vs1408 all1 andcanonicalbinding/representative1A3pass. Native404A50/baseline/application/completeeligibility remainpartial;no content access."
+        },
+        "original_save_restored": {
+          "status": "partial_metadata_only",
+          "scope": "Four input parsers and original32actual current-data map values verified;domain-specific gallery/scene/ending/NG+ keys/eligibility not thereby restored.;929fourinputs metadata:Gallery1111vs1043storedmarkers/1121unique IDs;Replay52vs47/52;allstoredmarkersmatch416170. GF35A3+eventseen1459vs1408 all1 andcanonicalbinding/representative1A3pass. Native404A50/baseline/application/completeeligibility remainpartial;no content access.",
+          "evidence": [
+            "Tools/Artifacts/Save918/VerifiedA/shared/shared767.json",
+            "Tools/Artifacts/Save919/VerifiedA/effects/shared-owner919.json"
+          ]
+        },
+        "values_and_gameplay_effects_verified": {
+          "status": "unverified",
+          "scope": "No specificnativekey-to-semanticowner/effect/lifetime/write/restartproof accepted."
+        },
+        "new_save_written": {
+          "status": "unverified",
+          "scope": "No specificnativekey-to-semanticowner/effect/lifetime/write/restartproof accepted."
+        },
+        "process_restart_roundtrip_verified": {
+          "status": "unverified",
+          "scope": "No specificnativekey-to-semanticowner/effect/lifetime/write/restartproof accepted."
+        }
+      }
+    },
+    {
+      "category": "C",
+      "domain": "scene/replay records",
+      "requirements": [
+        "M15"
+      ],
+      "proof": {
+        "native_storage_mapping": {
+          "status": "partial",
+          "scope": "Foursharedinputs/two current-data dictionarytypes/catalog-selector-extended rawlayout known;semantic keys notestablished.;929fourinputs metadata:Gallery1111vs1043storedmarkers/1121unique IDs;Replay52vs47/52;allstoredmarkersmatch416170. GF35A3+eventseen1459vs1408 all1 andcanonicalbinding/representative1A3pass. Native404A50/baseline/application/completeeligibility remainpartial;no content access."
+        },
+        "canonical_runtime_owner": {
+          "status": "partial",
+          "scope": "Actual current-data integer/string dictionaries implemented;919all genuine125251ints460stringsretainvaluesafteroriginal32firstframe. Full catalog baseline/application/globalunlock-semantic ownership remainsM10/M15.;929fourinputs metadata:Gallery1111vs1043storedmarkers/1121unique IDs;Replay52vs47/52;allstoredmarkersmatch416170. GF35A3+eventseen1459vs1408 all1 andcanonicalbinding/representative1A3pass. Native404A50/baseline/application/completeeligibility remainpartial;no content access."
+        },
+        "original_save_restored": {
+          "status": "partial_metadata_only",
+          "scope": "Four input parsers and original32actual current-data map values verified;domain-specific gallery/scene/ending/NG+ keys/eligibility not thereby restored.;929fourinputs metadata:Gallery1111vs1043storedmarkers/1121unique IDs;Replay52vs47/52;allstoredmarkersmatch416170. GF35A3+eventseen1459vs1408 all1 andcanonicalbinding/representative1A3pass. Native404A50/baseline/application/completeeligibility remainpartial;no content access.",
+          "evidence": [
+            "Tools/Artifacts/Save918/VerifiedA/shared/shared767.json",
+            "Tools/Artifacts/Save919/VerifiedA/effects/shared-owner919.json"
+          ]
+        },
+        "values_and_gameplay_effects_verified": {
+          "status": "unverified",
+          "scope": "No specificnativekey-to-semanticowner/effect/lifetime/write/restartproof accepted."
+        },
+        "new_save_written": {
+          "status": "unverified",
+          "scope": "No specificnativekey-to-semanticowner/effect/lifetime/write/restartproof accepted."
+        },
+        "process_restart_roundtrip_verified": {
+          "status": "unverified",
+          "scope": "No specificnativekey-to-semanticowner/effect/lifetime/write/restartproof accepted."
+        }
+      }
+    },
+    {
+      "category": "C",
+      "domain": "ending completion",
+      "requirements": [
+        "M15"
+      ],
+      "proof": {
+        "native_storage_mapping": {
+          "status": "partial",
+          "scope": "Foursharedinputs/two current-data dictionarytypes/catalog-selector-extended rawlayout known;semantic keys notestablished."
+        },
+        "canonical_runtime_owner": {
+          "status": "partial",
+          "scope": "Actual current-data integer/string dictionaries implemented;919all genuine125251ints460stringsretainvaluesafteroriginal32firstframe. Full catalog baseline/application/globalunlock-semantic ownership remainsM10/M15."
+        },
+        "original_save_restored": {
+          "status": "partial_metadata_only",
+          "scope": "Four input parsers and original32actual current-data map values verified;domain-specific gallery/scene/ending/NG+ keys/eligibility not thereby restored.",
+          "evidence": [
+            "Tools/Artifacts/Save918/VerifiedA/shared/shared767.json",
+            "Tools/Artifacts/Save919/VerifiedA/effects/shared-owner919.json"
+          ]
+        },
+        "values_and_gameplay_effects_verified": {
+          "status": "unverified",
+          "scope": "No specificnativekey-to-semanticowner/effect/lifetime/write/restartproof accepted."
+        },
+        "new_save_written": {
+          "status": "unverified",
+          "scope": "No specificnativekey-to-semanticowner/effect/lifetime/write/restartproof accepted."
+        },
+        "process_restart_roundtrip_verified": {
+          "status": "unverified",
+          "scope": "No specificnativekey-to-semanticowner/effect/lifetime/write/restartproof accepted."
+        }
+      }
+    },
+    {
+      "category": "C",
+      "domain": "New Game+ eligibility",
+      "requirements": [
+        "M15",
+        "X51"
+      ],
+      "proof": {
+        "native_storage_mapping": {
+          "status": "partial",
+          "scope": "925source-provedGAMESTARTcurrent-dataG320C/D/Eimports,G320Eoutercarryovergate,G320Fselectionmaskbit8currencyimport,andcurrent/sharedG3D401Fmaskcondition. Foursharedinputs retained. Exactending/NG+eligibilitymeaning and30pointer-keydependencies not established."
+        },
+        "canonical_runtime_owner": {
+          "status": "partial",
+          "scope": "Actual current-data integer/string dictionaries implemented;919all genuine125251ints460stringsretainvaluesafteroriginal32firstframe. Full catalog baseline/application/globalunlock-semantic ownership remainsM10/M15."
+        },
+        "original_save_restored": {
+          "status": "partial_metadata_only",
+          "scope": "926actualTitle\u2192unprotectedNewGamemenuwithgenuineoriginalsharedflagsC/D/E1/3/1andcurrent/sharedmask14,appliedE1;selectedsharedrecordsretained,samecanonicalSession/Soundretired. Thisisinitialmenumetadataapplication,notending/fullNG+/story/newgame-lifetimeacceptance."
+        },
+        "values_and_gameplay_effects_verified": {
+          "status": "partial",
+          "scope": "928realoriginalsharedTitle/NewGamemenuapplicationplus4nativeinputoperations:Partybonus17/18change321Ebit0;currencycarryover11/12change320Fbit3;freshpublicationsandsharedpreservation. Allmenuupdatesmax22.658ms. Thisisspecifiedvisibleoptioneffectsonly,notnewgameplay/ending/fullNG+/maskproducer/secondload/writing/restart/nativeacceptance. Titlehardinterval378.067msremainsunattributed."
+        },
+        "new_save_written": {
+          "status": "unverified",
+          "scope": "No specificnativekey-to-semanticowner/effect/lifetime/write/restartproof accepted."
+        },
+        "process_restart_roundtrip_verified": {
+          "status": "unverified",
+          "scope": "No specificnativekey-to-semanticowner/effect/lifetime/write/restartproof accepted."
+        }
+      }
+    }
+  ],
+  "shared_inputs": [
+    {
+      "corpus": "Ported Game/Saves/NativeImport710/InputsA",
+      "role": "primary",
+      "path": "Ported Game/Saves/NativeImport710/InputsA/SAVE/SAVE.DAT"
+    },
+    {
+      "corpus": "Ported Game/Saves/NativeImport710/InputsA",
+      "role": "backup",
+      "path": "Ported Game/Saves/NativeImport710/InputsA/SAVE/SAVE.BAK"
+    },
+    {
+      "corpus": "Original Save Games/\u795e\u63a1\u308a\u30a2\u30eb\u30b1\u30df\u30fc\u30de\u30a4\u30b9\u30bf\u30fc",
+      "role": "primary",
+      "path": "Original Save Games/\u795e\u63a1\u308a\u30a2\u30eb\u30b1\u30df\u30fc\u30de\u30a4\u30b9\u30bf\u30fc/SAVE/SAVE.DAT"
+    },
+    {
+      "corpus": "Original Save Games/\u795e\u63a1\u308a\u30a2\u30eb\u30b1\u30df\u30fc\u30de\u30a4\u30b9\u30bf\u30fc",
+      "role": "backup",
+      "path": "Original Save Games/\u795e\u63a1\u308a\u30a2\u30eb\u30b1\u30df\u30fc\u30de\u30a4\u30b9\u30bf\u30fc/SAVE/SAVE.BAK"
+    }
+  ],
+  "scope": "Complete user-requested A/B/C domain list with independently scoped stages;not an exhaustive restoration graph. Private-original effects verified only where stated;writing/processrestart remain unverified in every domain. Protected content excluded.;929-931scoped evidence retained separately;no new save/restart/entiregraph acceptance.",
+  "observed_progression": {
+    "original00": {
+      "nonzeroInventory": 1,
+      "totalQuantity": 1,
+      "recipes": 0,
+      "nonzeroEquipmentIds": 1,
+      "currency": 500
+    },
+    "original32": {
+      "nonzeroInventory": 477,
+      "totalQuantity": 5458,
+      "recipes": 244,
+      "nonzeroEquipmentIds": 22,
+      "currency": 61412
+    },
+    "checksPerSave": 4299,
+    "differences": 0,
+    "scope": "Only persisted named cells after real firstframe;assignment2000cells lie outside persisted bank,not treated aszero."
+  },
+  "dependencies_completeness_unknown": [
+    {
+      "id": "derived-assignments918",
+      "coveredBy": [
+        "G01",
+        "G11",
+        "G12"
+      ],
+      "revealedBy": "918named item assignment comparison found0of2000cells persisted.621alreadydefines SETEQUIP recomputation;actual restored menu rebuild/consumer stillunverified.",
+      "status": "unverified",
+      "newRequirementRow": false
+    },
+    {
+      "id": "preferences-precedence918",
+      "coveredBy": [
+        "M13",
+        "M14",
+        "R20",
+        "X34",
+        "U02"
+      ],
+      "revealedBy": "918change-inputcomponent cannot prove live currentpreferences after olderload. Display/input/text/audio effective global owners/order remain independent.",
+      "status": "unverified"
+    },
+    {
+      "id": "catalog-semantics919",
+      "coveredBy": [
+        "M09",
+        "M10",
+        "M15",
+        "G07"
+      ],
+      "revealedBy": "919shared maps survive original32firstframe but catalogbaseline/application/CG-scene-ending-NG+eligibility and acrossload/newgame/restart lifetime unproved.",
+      "status": "unverified"
+    },
+    {
+      "id": "workshop-menu-images919",
+      "coveredBy": [
+        "X49",
+        "G11",
+        "G13"
+      ],
+      "revealedBy": "919actual ordinarycraft input reached unprepared14358;reuse existing canonicalPartyImages beforefirstframe.",
+      "status": "verified_scoped_integration_X49_closed",
+      "evidence": "Tools/Artifacts/Save920/selected-integration-A.json"
+    },
+    {
+      "requirements": [
+        "M14",
+        "X50",
+        "L06"
+      ],
+      "dependency": "Retained discovery: live master0 originally failed safe739. X50 selected current-profile transfer is now verified923;complete settings classification/native precedence/unsupported profiles and actual second live-load/newgame lifetime remain M14/L06. No full global configuration graph claim."
+    },
+    {
+      "requirements": [
+        "M15",
+        "G07",
+        "X51"
+      ],
+      "dependency": "Source-proved current/shared G3D401F mask condition can clearG320E;currentproducer/semanticmeaning/lifetime and actualnewgame menu outcome unverified. Preserve30pointer-key references andfullending/NG+/CG/scene coverage asunknown."
+    },
+    {
+      "id": "restore-SAVE-images932",
+      "coveredBy": [
+        "X52",
+        "L06",
+        "L02"
+      ],
+      "revealedBy": "Actual932B resumedWorkshop SystemLoad reaches unprepared SAVE setup17721;existing663planner reused in commoncoldrestore beforefirstframe.",
+      "status": "verified_scoped_integration_X52_closed",
+      "evidence": "Tools/Artifacts/Save933/integration-result-A.json"
+    }
+  ],
+  "system_storage_classification": {
+    "globalINI": {
+      "displayKeyCount": 17,
+      "audioKeyCount": 15,
+      "messageKeyCount": 10,
+      "systemKeyCount": 4,
+      "scope": "Rawglobalfile storage only;unapplied/effective values remainunknown."
+    },
+    "sharedCurrentData": {
+      "knownExamples": [
+        "character voice suppression G2C84+character",
+        "character RGB G3225+character",
+        "acquired item/clothing records G7F21F+item"
+      ],
+      "evidence": [
+        "Doc/ConfigurationCharacterParity.md",
+        "Ported Game/Assets/Scripts/Sys4DevelopmentGalleryClothing704.cs"
+      ],
+      "scope": "Script/native key contracts;not complete global preference/unlockinventory."
+    },
+    "numbered": {
+      "scope": "Numbered globals include gameplay state; configuration-looking mirrored globals are not automatically authoritative preferences afterload."
+    },
+    "transient": {
+      "examples": [
+        "input callback pending events/held/press state",
+        "active message wait/reveal/skip click latch",
+        "graphics/device/clock ownership"
+      ],
+      "scope": "Existing explicit caller capture/reset/reconstruction contracts;not user preference diskrecords. Complete native lifetime remainsunverified."
+    }
+  },
+  "progress_events": [
+    {
+      "source": "Tools/Artifacts/Save920/VerifiedF/effects/persistent-effects919.json",
+      "scope": "Actual original32private supported transaction effects;allownersretired;no writer/restart."
+    },
+    {
+      "source": "Tools/Artifacts/Frontend576/CodexLoad920A/execution.json",
+      "scope": "FreshonceUnitybuildPASS;actualTitle/effect verification running,not accepted yet."
+    },
+    {
+      "source": "Tools/Artifacts/Save920/selected-integration-A.json",
+      "scope": "ActualTitle/Load/normalUnityoriginal32craft/fullquantities/currency/return/Cityregression/ownerretirement;active33msgatepasses;writing/restartallunverified."
+    },
+    {
+      "source": "Tools/Artifacts/Save921/original-values-A.json",
+      "scope": "Existingroster/level/selectedability maps reused;genuinepairedactualcanonicalvaluesmatch;effects/XP/stats/writing/restartstayunverified."
+    },
+    {
+      "source": "Tools/Artifacts/Frontend576/CodexLoad922PreferencesPlayerA/execution.json",
+      "scope": "Actual live changed-global-preference route disproves preservation: unchanged raw INI739 coherence refuses before candidate preparation/replacement. NEWX50 fromM14/R20/U02. Other configuration and all writing/restart unverified."
+    },
+    {
+      "source": "Tools/Artifacts/Save923/selected-integration-A.json",
+      "scope": "X50selectedcurrentSoundpreferenceintegrationclosed;parentM14andcompleteconfiguration/native/writing/restartremainopen."
+    },
+    {
+      "source": "Tools/Artifacts/Save924/original-derived-values-A.json",
+      "scope": "ExistingderivedassignmentmappingcorrectaftergenuineWorkshop32firstoutcome;no newruntimeowner/nativecollection orwriter/restart/equipment-effectclaim."
+    },
+    {
+      "source": "Tools/Artifacts/Save925/source-review-A.json",
+      "scope": "Bounded existingmenu/sharedinteger metadata;conditionalinheritance andsame-keycurrencyownerprecedence identified,notending/NG+eligibility. NEWX51 fromM15/G07/U02;no newnativecollection orruntime changes."
+    },
+    {
+      "source": "Tools/Artifacts/Save926/selected-application-A.json",
+      "scope": "ActualnormalTitle/NewGamemenuusesandpreservesselectedoriginalsharedflags/mask;partialapplicationonly,notfullCclosure.927optioninputtestpending."
+    },
+    {
+      "source": "Tools/Artifacts/Save928/selected-options-A.json",
+      "scope": "Selected shared/menu optioneffects verified after correctingfixtureaction-latchassumption;alloriginalfailedattemptsandTitleperformancefailure retained. No broaderrequirementclosed."
+    },
+    {
+      "source": "Doc/CanonicalPersistentState931.md",
+      "scope": "929boundedsharedmetadata andscene-seenbinding;930/931actualsuppliedalpha transfer/guardedordinarycontinuation;931exactzero-key optimization/currentrequiredvisualgate. No requirementclosed;allwrites/restartunverified."
+    },
+    {
+      "source": "Tools/Artifacts/Save932/user-acceptance-A.json",
+      "scope": "Useracceptsselectednondefaultmessagewindow/CONFIGvisibleeffect andold66dialoguechoice;X34closes;allotherproofstagesandunknownsretained."
+    },
+    {
+      "source": "Tools/Artifacts/Save932/source-review-C.json",
+      "scope": "X34selectedphysicalacceptanceclosed;NEWX52fromactual932B.81affectedcomponentchecksPASS;newsecondload/retirement/currentdata lifetime notyetverified. Allwriting/restartstagesremainunverified."
+    },
+    {
+      "source": "Tools/Artifacts/Save933/integration-result-A.json",
+      "scope": "932/933actualsecondload/currentsettings/sharedmaps/emptyhistory/retirement/normalTownintegration;X52closed,X34physicalopacityalreadyaccepted;933manualphysicalgatepending. Allremainingdomain/writer/restart/nativegraph/corpus/performancegatesretained."
+    },
+    {
+      "source": "Tools/Artifacts/Save934/user-acceptance-A.json",
+      "scope": "Userconfirms933manualWorkshopSystemLoad05/Town0Days/1Day;selectedphysicalgateaccepted. BroaderL06/semanticstate/native/corpus/writing/restart/performance notclosed."
+    },
+    {
+      "source": "Tools/Artifacts/Save935/integration-result-A.json",
+      "scope": "VERIFIED934\u2013935: exact935A original32 \u2192 Workshop System Load05 \u2192 verified replacement \u2192 Town0\u21921; same binary guarded66 message/choice/alpha16 and all-owner retirement. Synchronous glyph-query memo keeps per-node packets independent;145 affected headless checks and original32 count equality pass. Factory49.329/48.927\u219228.523/28.066s; font region33.539/33.736\u219214.913/15.451s. Setup31.925s;2s remains open. Town25.732ms and guardedVN13.241ms; Title/SAVE77.026/100.290ms and first-restored97.917ms remain hard failures; all slow FB386\u2013403. User933 physical reload accepted. New935 CMD check-only passes; user timing/regression must. Checklist182/matrix17:186known88scopedDONE98outstanding14blocked5P0; session98+0new\u22120closed=98. All remaining A/B/C semantics, writers/restart/native/graph/corpus/C3 open."
+    },
+    {
+      "source": "Tools/Artifacts/Save936/user-acceptance-A.json",
+      "scope": "Useraccepted935selectedshorterloads/gameplay;2stargetandallbroadergatesopen.936GDIcandidateunadopted;937selectioncopyworkactive."
+    },
+    {
+      "source": "Tools/Artifacts/Save942/integration-result-A.json",
+      "scope": "VERIFIED940: exact player original32\u2192SystemLoad05\u2192Town0\u21921, guarded VisualNovel66 acknowledgement/choice, Map02\u2192Town and Field01 minimap/retirement pass. Ordered210936glyph packets/digest match original scan; 939numeric/GPU oracles pass. Factory28.523/28.066\u219226.833/25.138s, but setup31.925\u219239.633s; no overall speedup or2s acceptance. Ordinary Title/SAVE and first-restored hard failures remain; Map36.855ms is a retained hard sample; all slow throughFB426. 942unused opt-in file store passes92filesystem checks+10separate-process opaque-payload reads, including partial-failure recovery and conservative unknown publication. W08 closes only the isolated new-file storage integration contract; no GameSession writer, native DAT/STH/overwrite, gameplay packet or resumed-gameplay restart. Checklist184/matrix19:186known89scopedDONE97outstanding14blocked5P0; session98+0new\u22121closed=97.935physical shorter-load/gameplay confirmation accepted. Full graph completeness/native/corpus/remaining A-B-C semantics/writing/restart/2s/C3 stay open."
+    }
+  ],
+  "metrics": {
+    "known": 186,
+    "scopedDone": 88,
+    "outstanding": 98,
+    "blocked": 14,
+    "selectedRouteP0": 5,
+    "sessionStartOutstanding": 98,
+    "newRequirementsThisSession": 0,
+    "newlyClosedThisSession": 0
+  },
+  "current_user_test": {
+    "required": false,
+    "launcher": "Play Original Saves Workshop Mode Reload Development 935.cmd",
+    "steps": "Load Data fourth tab/third row SAVE32; Workshop System\u2192Load first tab/sixth row SAVE05; Town1Day.",
+    "scope": "Optional current selected regression;935physical shorter-load/gameplay confirmation accepted. No new940/942profile or user saving.2s remainsopen.",
+    "agentCommandCheck": "Tools/Artifacts/Save935/check-only-A.json"
+  },
+  "roster_observations921": {
+    "evidence": "Tools/Artifacts/Save921/original-values-A.json",
+    "checks": [
+      694,
+      706
+    ],
+    "eligibleLevelsVerified": [
+      1,
+      13
+    ],
+    "unknownLevels": [
+      0,
+      0
+    ],
+    "differences": 0,
+    "selectedAbilitySlotsPerSave": 396,
+    "rosterRowsPerSave": 99,
+    "nativeMapScope": "Source-backed/format field correspondence;not full native/gameplay fidelity."
+  },
+  "derived_assignment_observation924": {
+    "status": "PASS_SELECTED_ORIGINAL32_DERIVED_ASSIGNMENT_VALUES",
+    "source": "Tools/Artifacts/Save924/VerifiedA/assignments/assignments924.json",
+    "sha256": "6d21c2d0ca4aa4e79560cc22ac52564c9fb0447285eb51d9666afd74765d4916",
+    "checks": 6198,
+    "countsCompared": 2000,
+    "rosterReferences": 21,
+    "linkedReferences": 0,
+    "nonzeroAssignmentItems": 21,
+    "unknownInputs": 0,
+    "differences": 0,
+    "assignmentBankPersisted": false,
+    "owner": "Existing same canonical GameSession/VM; exact621 derived equation. Probe adds no SETEQUIP entry or gameplay-state writes. Ordinary preparation may execute authored initialization; its instruction-by-instruction rebuild attribution was not instrumented.",
+    "verification": "Original32 real private firstWorkshop outcome; genuine original data, synthetic construction caller/clock. All2000count values match;no derived-count zeros invented from absent saved bank. NormalUI/equipment-effects/native timing/new-save/restart not claimed.",
+    "otherOriginals": "Paired00/32 quantity/recipe/equipment-ID/currency and roster/levels/selected-skills evidence retained from918/921;not rerun or promoted by this single32 derivative probe.",
+    "budget": "Private first5complete max90.9557ms,FB351,not normalactive performance.923normal5mode max22.898ms remains scoped separate."
+  },
+  "shared_predicate_observations925": {
+    "status": "REVIEWED_BOUNDED_MENU_SHARED_KEY_SUBSET",
+    "source": "Tools/Artifacts/Save925/HeadlessA/metadata/title-shared-metadata925.json",
+    "sha256": "5882a009747ba0883b57ddc09093cfb7a156f4be6d8b74766c59aa28c2a75bd2",
+    "sources": [
+      {
+        "name": "TITLE.BIN",
+        "sha256": "d50d2a6b0de63f53ae350a41494009e1e0ad0dafb2cd39121a7f7f459546c899"
+      },
+      {
+        "name": "GAMESTART.BIN",
+        "sha256": "cddf66a807380568aa97549fc329ee978ffe852a0d1d4d079c9b4457619bb0f5"
+      }
+    ],
+    "inventory": {
+      "directSites": 19,
+      "indirectSites": 30
+    },
+    "keys": [
+      {
+        "offset": 92,
+        "key": 12812,
+        "witnesses": [
+          {
+            "corpus": "Ported Game/Saves/NativeImport710/InputsA",
+            "file": "SAVE.DAT",
+            "present": true,
+            "value": 1
+          },
+          {
+            "corpus": "Ported Game/Saves/NativeImport710/InputsA",
+            "file": "SAVE.BAK",
+            "present": true,
+            "value": 1
+          },
+          {
+            "corpus": "Original Save Games/\u795e\u63a1\u308a\u30a2\u30eb\u30b1\u30df\u30fc\u30de\u30a4\u30b9\u30bf\u30fc",
+            "file": "SAVE.DAT",
+            "present": true,
+            "value": 1
+          },
+          {
+            "corpus": "Original Save Games/\u795e\u63a1\u308a\u30a2\u30eb\u30b1\u30df\u30fc\u30de\u30a4\u30b9\u30bf\u30fc",
+            "file": "SAVE.BAK",
+            "present": true,
+            "value": 1
+          }
+        ]
+      },
+      {
+        "offset": 104,
+        "key": 12813,
+        "witnesses": [
+          {
+            "corpus": "Ported Game/Saves/NativeImport710/InputsA",
+            "file": "SAVE.DAT",
+            "present": true,
+            "value": 3
+          },
+          {
+            "corpus": "Ported Game/Saves/NativeImport710/InputsA",
+            "file": "SAVE.BAK",
+            "present": true,
+            "value": 3
+          },
+          {
+            "corpus": "Original Save Games/\u795e\u63a1\u308a\u30a2\u30eb\u30b1\u30df\u30fc\u30de\u30a4\u30b9\u30bf\u30fc",
+            "file": "SAVE.DAT",
+            "present": true,
+            "value": 2
+          },
+          {
+            "corpus": "Original Save Games/\u795e\u63a1\u308a\u30a2\u30eb\u30b1\u30df\u30fc\u30de\u30a4\u30b9\u30bf\u30fc",
+            "file": "SAVE.BAK",
+            "present": true,
+            "value": 2
+          }
+        ]
+      },
+      {
+        "offset": 116,
+        "key": 12814,
+        "witnesses": [
+          {
+            "corpus": "Ported Game/Saves/NativeImport710/InputsA",
+            "file": "SAVE.DAT",
+            "present": true,
+            "value": 1
+          },
+          {
+            "corpus": "Ported Game/Saves/NativeImport710/InputsA",
+            "file": "SAVE.BAK",
+            "present": true,
+            "value": 1
+          },
+          {
+            "corpus": "Original Save Games/\u795e\u63a1\u308a\u30a2\u30eb\u30b1\u30df\u30fc\u30de\u30a4\u30b9\u30bf\u30fc",
+            "file": "SAVE.DAT",
+            "present": true,
+            "value": 1
+          },
+          {
+            "corpus": "Original Save Games/\u795e\u63a1\u308a\u30a2\u30eb\u30b1\u30df\u30fc\u30de\u30a4\u30b9\u30bf\u30fc",
+            "file": "SAVE.BAK",
+            "present": true,
+            "value": 1
+          }
+        ]
+      },
+      {
+        "offset": 8456,
+        "key": 12813,
+        "witnesses": [
+          {
+            "corpus": "Ported Game/Saves/NativeImport710/InputsA",
+            "file": "SAVE.DAT",
+            "present": true,
+            "value": 3
+          },
+          {
+            "corpus": "Ported Game/Saves/NativeImport710/InputsA",
+            "file": "SAVE.BAK",
+            "present": true,
+            "value": 3
+          },
+          {
+            "corpus": "Original Save Games/\u795e\u63a1\u308a\u30a2\u30eb\u30b1\u30df\u30fc\u30de\u30a4\u30b9\u30bf\u30fc",
+            "file": "SAVE.DAT",
+            "present": true,
+            "value": 2
+          },
+          {
+            "corpus": "Original Save Games/\u795e\u63a1\u308a\u30a2\u30eb\u30b1\u30df\u30fc\u30de\u30a4\u30b9\u30bf\u30fc",
+            "file": "SAVE.BAK",
+            "present": true,
+            "value": 2
+          }
+        ]
+      },
+      {
+        "offset": 8776,
+        "key": 518713,
+        "witnesses": [
+          {
+            "corpus": "Ported Game/Saves/NativeImport710/InputsA",
+            "file": "SAVE.DAT",
+            "present": true,
+            "value": 1536969
+          },
+          {
+            "corpus": "Ported Game/Saves/NativeImport710/InputsA",
+            "file": "SAVE.BAK",
+            "present": true,
+            "value": 1536969
+          },
+          {
+            "corpus": "Original Save Games/\u795e\u63a1\u308a\u30a2\u30eb\u30b1\u30df\u30fc\u30de\u30a4\u30b9\u30bf\u30fc",
+            "file": "SAVE.DAT",
+            "present": true,
+            "value": 2027220
+          },
+          {
+            "corpus": "Original Save Games/\u795e\u63a1\u308a\u30a2\u30eb\u30b1\u30df\u30fc\u30de\u30a4\u30b9\u30bf\u30fc",
+            "file": "SAVE.BAK",
+            "present": true,
+            "value": 2027220
+          }
+        ]
+      }
+    ],
+    "established": [
+      "GAMESTART restores current-data keys G320C/G320D/G320E at5C/68/74 before menu. Four inputs carry1,3-or-2,1 respectively.",
+      "G320E is an outer source gate for conditional inheritance at20EC;G320F bit8 gates shared currency G7EA39 restore at2248. Known native A0/-1 preserves nonzero fallthrough and branches on zero.",
+      "G320F/G321E initialized0 at20AC/20C0;menu source bit-set/reset edits these runtime selection masks. Numbered global storage does not establish global preference lifetime.",
+      "Actual original32 ordinary load keeps numbered currency61412 while shared G7EA39 is1536969 in the imported global profile. The same numeric key has distinct owners/lifetimes;explicit authored1A3 imports it."
+    ],
+    "unknowns": [
+      "G320C gates additional settings and G320E gates carryover;exact ending-completion meaning, visible option roles,completeNewGame+eligibility and all semantic key coverage are not accepted.",
+      "A current-vs-shared G3D401F bit difference can clear G320E at29C;mask semantic/compatibility policy not inferred.",
+      "Thirty pointer-key1A3 sites have no evaluated key from static windows;retain indirect dependencies.",
+      "CG/scene catalog flag semantics/baseline/application,ending keys,newgame/secondlive-load/restart lifetime and all writers remain unverified."
+    ],
+    "scope": "Two existing unprotected menu sources/four original shared files only. Native/opcode source contracts and731external-review boundaries reused. No VM execution/media/content/scene access,new native collection or completion claim."
+  },
+  "shared_menu_application926": {
+    "status": "PASS_SELECTED_ORIGINAL_SHARED_INITIAL_NEWGAME_MENU_APPLICATION",
+    "productionIntegrationVerified": true,
+    "reviewer": "Codex primary",
+    "productionPath": "Actual canonical Title/native item0 hover-press-release\u2192existing583transition/64idle controller\u2192unprotected GAMESTART C34 with real shared input\u2192selected current-data/global gates and current mask\u2192safe complete menu\u2192Session/Sound retirement",
+    "outcome": {
+      "sharedC": 1,
+      "sharedD": 3,
+      "sharedE": 1,
+      "sharedMask": 14,
+      "currentMask": 14,
+      "appliedE": 1,
+      "menuPngSha256": "16fdecfcd7068bb019f0269b33bed3c8bf75157a5184abb1c19bdb8420bd25f9",
+      "menuPngBytes": 521080,
+      "resultSha256": "671a4335515ec1c57e7121312c8f19c341c133dfd3d3a5694498cb663aecbecb",
+      "sessionRetired": true,
+      "soundRetired": true,
+      "sceneEntered": false
+    },
+    "build": "Tools/Artifacts/Frontend576/CodexLoad926A",
+    "evidence": "Tools/Artifacts/Frontend576/CodexLoad926SharedMenuPlayerA/execution.json",
+    "budget": "Tools/Artifacts/Save926/BudgetA/execution.json",
+    "safeImageReview": {
+      "sha256": "16fdecfcd7068bb019f0269b33bed3c8bf75157a5184abb1c19bdb8420bd25f9",
+      "viewedOnce": true,
+      "scope": "Unprotected NewGame settings only. InheritFromClearData andNewGame+Bonus groups visible;no scene/CG/voices/text content inspected."
+    },
+    "scope": "Selected initial menu application only. No actual story/newgameplay,completeNG+eligibility/ending semantics,secondlive-load/fullnewgameglobal-lifetime,newsave/restart/native/2s/C3 acceptance. Matchingcurrent/sharedmask14observed,producer/mismatchpolicyunknown.927fouroptioninputtestpending."
+  },
+  "shared_menu_options928": {
+    "status": "PASS_SELECTED_ORIGINAL_SHARED_MENU_OPTION_EFFECTS",
+    "productionIntegrationVerified": true,
+    "reviewer": "Codex primary",
+    "productionPath": "Actual Title item0/native583 menu transition\u2192genuine original shared C/D/E/mask application\u2192native37-entry hover/press/release PartybonusOn/Off andcurrencycarryoverOn/Off\u2192authored321Ebit0/320Fbit3 and fresh frames\u2192selectedshared preservation\u2192Session/Sound retirement",
+    "outcome": {
+      "sharedC": 1,
+      "sharedD": 3,
+      "sharedE": 1,
+      "sharedMask": 14,
+      "currentMask": 14,
+      "appliedE": 1,
+      "optionOperations": 4,
+      "optionMasksRestored": true,
+      "menuPngSha256": "00de7e2df13c2126b4a62f3375ff71e44c2e8e124bcc5112e831f7ac739c3c01",
+      "menuPngBytes": 526892,
+      "resultSha256": "671a4335515ec1c57e7121312c8f19c341c133dfd3d3a5694498cb663aecbecb",
+      "sessionRetired": true,
+      "soundRetired": true,
+      "sceneEntered": false
+    },
+    "events": [
+      "entry=17 key=321E expected=1 actual=1 publications=393 normalInput=True",
+      "entry=18 key=321E expected=0 actual=0 publications=395 normalInput=True",
+      "entry=11 key=320F expected=8 actual=8 publications=397 normalInput=True",
+      "entry=12 key=320F expected=0 actual=0 publications=399 normalInput=True"
+    ],
+    "budget": "Tools/Artifacts/Save928/BudgetA/additional-scope-review.json",
+    "performance": "All9583GAMESTARTrowsincludingentry/actionpublication maximum22.658ms,none>=33;settled6545rowsmax12.602ms. SeparateTitleidle378.067/66.560ms failures retainedFB359,causeunknown,mayinclude diagnosticobserver/export costs;do not claimoverallTitle/normaluserperformance.",
+    "retainedFailure": "927fixturepressassertion mistook3F4actionenum for selecteditem;sourceAFC/1930/1A14 and existing585proveaction0onpress. Corrected928same native behavior andall4inputactionsPASS. Original927failure remains.",
+    "scope": "Selected initial shared data/menu eligibility and observableoptioneffects only. No actualnewgameplay,ending/fullNG+semantics,CG/scenerecordmeaning,maskproducer/mismatchprofile,secondload,newsave/restart/native/2s/C3 acceptance. No protected content accessed."
+  },
+  "shared_collection_observations929": {
+    "evidence": "Tools/Artifacts/Save929/source-review-A.json",
+    "noProtectedContent": true,
+    "catalogApplicationVerified": false,
+    "sceneSeenScope": "Shared integers/binding and representative1A3 only;not fullReplayeligibility/mutation/lifetime."
+  },
+  "message_preference_observation930": {
+    "actualRuns": [
+      "CodexLoad930MessageA",
+      "CodexLoad931MessageA"
+    ],
+    "callerBefore": 8,
+    "supplied": 16,
+    "candidate": 16,
+    "nativeGetterReads": 1,
+    "beforeReplacement": true,
+    "configMouseInputVerified": true,
+    "visualAcceptance": "932 user confirms normal931CONFIGmostopaque/old66retainedopacity/dialoguechoice;X34selectedintegration accepted",
+    "writing": false,
+    "restart": false
+  },
+  "image_preparation_observation931": {
+    "evidence": "Tools/Artifacts/Save931/HeadlessA/images/image-key931.json",
+    "change": "zero-key scan omitted after independent clone;nonzero path unchanged",
+    "startupBeforeMs": 46037.823,
+    "startupAfterMs": 35540.9799,
+    "privateLoadBeforeMs": 51608.319,
+    "privateLoadAfterMs": 53481.42,
+    "twoSecondAcceptance": false,
+    "allFrameCosts": "FB360-365"
+  },
+  "repeated_load933": {
+    "summary": "Actual guarded932C and933A pass: Title original32 \u2192 normal Workshop System Load \u2192 original05 \u2192 independently verified replacement \u2192 Town ordinary day0-to1 \u2192 retirement. Current master0 and alpha16,all125251integer/460string current-data entries and authored page3-to0 are compared before second replacement;old first-restored Session/Sound/Timing retire. New933 manual profile observes the same boundary while existinglive835 captures physical input;it has no autoplay,forcedpreferences,timeout or syntheticcandidate interventions. User subsequently confirms the933physicalmanualroute and1Daycontrol;selectedmanualinputgateaccepted atTools/Artifacts/Save934/user-acceptance-A.json.",
+    "scope_limits": "Readhistory is independent but empty(0scripts);populated live history remains unverified. These dictionaries do not establish catalog/selector/extended/tail application or semanticCG/scene/ending/NewGame+lifetime. No thirdload/TitleReturn/generalUI/corpus/nativeC3,writing or processrestart acceptance. All23domain new-write/restartstages remainunverified.",
+    "performance": "933 startup setup33.936s and two load-update intervals52.893/52.181s remain far above2s. Ordinary restored Workshop/System/SAVE maximum27.650ms and finalTown19.732ms,none>=33;ordinaryTitle/SAVE59.564ms staysfailed. All completeexportedslowframes includingfailed932A/B andprivate/diagnosticcostsare ledgeredFB366\u2013385. New902numericattribution narrowsTitle/SAVEVMcost,butno earlierperformancefailureisclosed.",
+    "evidence": "Tools/Artifacts/Save933/integration-result-A.json",
+    "physical_confirmation934": {
+      "status": "USER_ACCEPTED_SELECTED_MANUAL_SECOND_LOAD",
+      "date": "2026-11-06",
+      "launcher": "Play Original Saves Workshop Mode Reload Development 933.cmd",
+      "build": "Tools/Artifacts/Frontend576/CodexLoad933A",
+      "questionItemId": "[\"request_user_input_async\",\"call_4bc063ea91264fb7a6a7e604381542c1\",0]",
+      "answer": "Yes\u2014Town loaded and 1 Day worked",
+      "scope": "Physical Titleoriginal32 ->WorkshopSystemLoad05 ->Townat0Days ->ordinary1Day works. Closes selected933manualinput gate only;notgeneralreload/thirdload/TitleReturn/fullL6/writing/restart/native/corpus/performance acceptance.",
+      "protectedUserOutputInspected": false
+    }
+  },
+  "next_actionable_step": "Prove the authored current-progress save boundary on restored Workshop/Town and inventory versioned owner capture there,then connect only a complete admitted packet to the isolated storage layer.Continue remaining semantic/import/UI/performance gates;no broad new native investigation.",
+  "load_preparation935": {
+    "summary": "VERIFIED934\u2013935: exact935A original32 \u2192 Workshop System Load05 \u2192 verified replacement \u2192 Town0\u21921; same binary guarded66 message/choice/alpha16 and all-owner retirement. Synchronous glyph-query memo keeps per-node packets independent;145 affected headless checks and original32 count equality pass. Factory49.329/48.927\u219228.523/28.066s; font region33.539/33.736\u219214.913/15.451s. Setup31.925s;2s remains open. Town25.732ms and guardedVN13.241ms; Title/SAVE77.026/100.290ms and first-restored97.917ms remain hard failures; all slow FB386\u2013403. User933 physical reload accepted. New935 CMD check-only passes; user timing/regression must. Checklist182/matrix17:186known88scopedDONE98outstanding14blocked5P0; session98+0new\u22120closed=98. All remaining A/B/C semantics, writers/restart/native/graph/corpus/C3 open.",
+    "evidence": "Tools/Artifacts/Save935/integration-result-A.json",
+    "native_or_whole_graph_acceptance": false,
+    "physical_confirmation936": {
+      "status": "USER_ACCEPTED935_SELECTED_TIMING_AND_GAMEPLAY",
+      "date": "2026-11-06",
+      "launcher": "Play Original Saves Workshop Mode Reload Development 935.cmd",
+      "build": "Tools/Artifacts/Frontend576/CodexLoad935A",
+      "questionItemId": "[\"request_user_input_async\",\"call_4b573486e880467babc37cb4afa77a61\",0]",
+      "answer": "Yes\u2014shorter loads and gameplay works",
+      "scope": "Selected manual32\u2192Workshop SystemLoad05\u2192Town1Day visibly faster and functional. Does not close2s/33ms/native/fullgraph/corpus/writer/restart or generalL6 gates.",
+      "protectedUserOutputInspected": false
+    }
+  },
+  "latest_agent_test": "Agent test:940exact five-mode original-save functional/refusal/ownership regressions PASS;210936ordered glyph packets match old-scan digest and939numeric/GPU fixtures PASS. Loading/ordinary hard-frame gates remain failed/open,all slow throughFB426.942C92isolated storage checks+10distinct-process opaque-payload checks PASS,not gameplay persistence. All A/B/C new-save and resumed-gameplay process-restart stages remain unverified.",
+  "gdi_candidate936": {
+    "status": "NOT_ADOPTED_NO_ESTABLISHED_WHOLE_PREPARATION_GAIN",
+    "oldFontRegionMs": 8956.4482,
+    "candidateFontRegionMs": 8589.7674,
+    "oldMeasuredStagesMs": 19357.47,
+    "candidateMeasuredStagesMs": 19511.8853,
+    "allPriorNonTimingFontFieldsEqual": true,
+    "scope": "Real32 private outcome/retirement and145existing+14474newchecks pass. Small font-region gain without whole-preparation improvement; single uncontrolled samples do not prove regression/cause. Only new candidate routing removed in place;three routing files restored byte-identically to935. Prototype/tests/frozenresults retained. No Unity build or user adoption;935 remains current.",
+    "next": "Investigate eliminating repeated copies of immutable glyph-selection maps per direct profile, preserving explicit refresh and append ordering. Keep glyph bitmap arrays independently owned."
+  },
+  "load_preparation940_and_storage942": {
+    "summary": "VERIFIED940: exact player original32\u2192SystemLoad05\u2192Town0\u21921, guarded VisualNovel66 acknowledgement/choice, Map02\u2192Town and Field01 minimap/retirement pass. Ordered210936glyph packets/digest match original scan; 939numeric/GPU oracles pass. Factory28.523/28.066\u219226.833/25.138s, but setup31.925\u219239.633s; no overall speedup or2s acceptance. Ordinary Title/SAVE and first-restored hard failures remain; Map36.855ms is a retained hard sample; all slow throughFB426. 942unused opt-in file store passes92filesystem checks+10separate-process opaque-payload reads, including partial-failure recovery and conservative unknown publication. W08 closes only the isolated new-file storage integration contract; no GameSession writer, native DAT/STH/overwrite, gameplay packet or resumed-gameplay restart. Checklist184/matrix19:186known89scopedDONE97outstanding14blocked5P0; session98+0new\u22121closed=97.935physical shorter-load/gameplay confirmation accepted. Full graph completeness/native/corpus/remaining A-B-C semantics/writing/restart/2s/C3 stay open.",
+    "evidence": "Tools/Artifacts/Save942/integration-result-A.json",
+    "scope": "No A/B/C writer/restart stage promotion;opaque storage fixture is not a gameplay save."
+  }
+}

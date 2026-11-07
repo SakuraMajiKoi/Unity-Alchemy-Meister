@@ -3,6 +3,8 @@ using System.Collections.Generic;
 namespace Kamidori.Scripting
 {
 
+internal sealed class Sys4NativeSkipClickLatch721 {internal int Value;}
+
 public sealed class Sys4FuriganaRun
 {
     public Sys4FuriganaRun(int mode, string baseText, string reading)
@@ -154,7 +156,8 @@ public sealed class Sys4TextState
     public int NativeField13DC { get; set; }
     public int NativeField59388 { get; set; }
     public int NativeField5938C { get; set; }
-    public int NativeField71F28 { get; set; }
+    internal Sys4NativeSkipClickLatch721 NativeSkipClickLatch721 {get;}=new();
+    public int NativeField71F28 {get=>NativeSkipClickLatch721.Value;set=>NativeSkipClickLatch721.Value=value;}
     public int NativeField71F20 { get; set; }
     public int NativeField73D14 { get; set; }
     public int NativeField71F2C { get; set; }
@@ -166,13 +169,24 @@ public sealed class Sys4TextState
     public int NativeField63980 { get; set; }
     public int NativeField63984 { get; set; }
     public IReadOnlyList<Sys4TimedBranchRecord> TimedBranches => _timedBranches;
-    public bool ReadTextSkipEnabled { get; set; }
+    internal Sys4NativeConfiguration720 Configuration720 {get;}=new();
+    public bool ReadTextSkipEnabled
+    {
+        get=>Configuration720.ReadTextSkipValue!=0;
+        set=>Configuration720.SetReadTextSkip(value?1:0);
+    }
     public bool ReadTextSkipMatchesCurrentBlock { get; set; }
     public bool AutoMessageEnabled { get; set; }
     public int AutoMessageTime { get; set; } = 100;
     public int VoicedAutoMessageTime { get; private set; }
     public int UnvoicedAutoMessageTime { get; private set; }
     public int AutoMessageTimeWriteCount { get; private set; }
+    internal void InitializeNativeAutoMessageTimes()
+    {
+        //00471270 constructor; canonical activation precedes authored1B9.
+        if(AutoMessageTimeWriteCount!=0)return;
+        VoicedAutoMessageTime=500;UnvoicedAutoMessageTime=2000;
+    }
 
     public bool TrySetAutoMessageTime(int selector, int value)
     {
@@ -220,10 +234,11 @@ public sealed class Sys4TextState
 
     public void SortTimedBranchesByTimestamp()
     {
-        // Native 0xD5 sorts each 16-byte record by its first word before its timer manager starts.
-        // List.Sort is intentionally sufficient: equal timestamps are equivalent to the native comparator.
+        //Retained clock-only compatibility ordering;native two-key/tie rules
+        //are selected explicitly by the canonical native-input wait policy.
         _timedBranches.Sort((left, right) => left.Timestamp.CompareTo(right.Timestamp));
     }
+    internal void SortNativeTimedBranches746()=>Sys4NativeTimedRowSort746.Sort(_timedBranches);
 
     public void BeginBlock(int mode)
     {

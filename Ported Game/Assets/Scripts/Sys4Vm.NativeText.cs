@@ -169,7 +169,7 @@ public sealed partial class Sys4Vm
             {
                 var y = Read(instruction.Argument(2), out error); if (error != null) return false;
                 var x = Read(instruction.Argument(1), out error); if (error != null) return false;
-                var text = ReadString(script, instruction.Argument(3), out error); if (error != null) return false;
+                var text = ReadNativePresentation698(script, instruction.Argument(3), out error); if (error != null) return false;
                 var slot = Read(instruction.Argument(0), out error); if (error != null) return false;
                 if (producer.DrawText(slot, x, y, text)) return true;
                 error = "Native selected font/source/text producer remains unprepared"; return false;

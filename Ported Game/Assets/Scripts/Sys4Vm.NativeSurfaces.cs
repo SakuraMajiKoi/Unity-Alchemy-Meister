@@ -80,7 +80,7 @@ public sealed partial class Sys4Vm
             try
             {
                 var rawKey=Read(instruction.Argument(2),out error);if(error!=null)return false;
-                var packedKey=rawKey<0?0u:0xff000000u|(unchecked((uint)rawKey)&0xffffffu);
+                var packedKey=Sys4NativeImagePreparation701.PackKey(rawKey);
                 var repeatedSlot=Read(instruction.Argument(1),out error);if(error!=null)return false;
                 if(!surfaces.LoadForCommand(image,repeatedSlot,packedKey,instruction.Opcode==0x249))
                 {error="Native image loader failure/error policy requires recovery";return false;}

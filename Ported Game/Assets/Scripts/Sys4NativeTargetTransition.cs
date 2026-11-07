@@ -37,6 +37,7 @@ internal interface ISys4NativeTargetTransitionHost
 internal sealed class Sys4NativeTargetTransition
 {
     private readonly ISys4NativeTargetTransitionHost host;
+    private bool revealPrepared698;
     internal Sys4NativeDeadlineTimer Timer {get;}=new Sys4NativeDeadlineTimer(); //VM+63634
     internal int Left2000 {get;private set;}
     internal int Top2004 {get;private set;}
@@ -79,6 +80,40 @@ internal sealed class Sys4NativeTargetTransition
         if(host.SelectedTargetB548!=-1)throw new NotSupportedException("Native transition into a selected render target is not modelled.");
     }
     private static int Min(int region,int size)=>region<size?region:size;
+
+    //0041AA70 passes renderer mode0, not its separate context progress5.
+    //0043A780 cases0/2: create/fill/draw the opaque scratch before first Present.
+    internal void SetupReveal698(int source,int step)
+    {
+        RequireModelledDevice();
+        var (sw,sh)=host.ReadSourceSize(source);
+        Rectangle2010=new Sys4NativeSourceRectangle(0,0,Min(unchecked(Right2008-Left2000),sw),Min(unchecked(Bottom200C-Top2004),sh));
+        Source1FC0=source;Destination1FC4=-1;Mode1FBC=0;
+        host.BeginDevice();host.SaveAndResetOuterMatrix();
+        if(!host.CreateTarget(FadeTarget,Rectangle2010.Right,Rectangle2010.Bottom)||!host.FillTarget(FadeTarget,Rectangle2010,0,0xFF))
+            throw new NotSupportedException("Native reveal scratch create/fill failure logging is not modelled.");
+        host.Draw(FadeTarget,Rectangle2010,Left2000,Top2004,0xFFFFFFFFu);
+        host.RestoreOuterMatrix();host.EndDevice();host.Present();
+        Alpha1FB8=0xFF;Step2028=step;FrameCount=1;revealPrepared698=true;
+    }
+
+    //0043B25F..0043B41C: subtract ticks*step before draw, then another step
+    //before Present. Negative completion draws the full source and releases32.
+    private bool AdvanceReveal698(int ticks)
+    {
+        RequireModelledDevice();
+        var alpha=unchecked(Alpha1FB8-Step2028*ticks);if(alpha<0)alpha=0;Alpha1FB8=alpha;
+        var drawn=alpha>0xFF?0xFF:alpha;
+        host.BeginDevice();host.SaveAndResetOuterMatrix();
+        host.Draw(Source1FC0,Rectangle2010,Left2000,Top2004,0xFFFFFFFFu);
+        host.Draw(FadeTarget,Rectangle2010,Left2000,Top2004,unchecked((uint)(drawn<<24)|0xFFFFFFu));
+        host.RestoreOuterMatrix();host.EndDevice();Alpha1FB8=unchecked(Alpha1FB8-Step2028);host.Present();FrameCount++;
+        if(Alpha1FB8>=0)return true;
+        host.BeginDevice();host.SaveAndResetOuterMatrix();host.Draw(Source1FC0,Rectangle2010,Left2000,Top2004,0xFFFFFFFFu);
+        host.RestoreOuterMatrix();host.EndDevice();host.Present();FrameCount++;
+        if(!host.ReleaseTarget(FadeTarget))throw new NotSupportedException("Native reveal scratch release ownership is not captured.");
+        return false;
+    }
 
     // 0041AE80 non-skip tail: timer 0044C8C0, then 0043A780(source,destination,4,step,0).
     internal void Start(int source,int destination,int duration,uint now)
@@ -175,6 +210,7 @@ internal sealed class Sys4NativeTargetTransition
     // Cases1/3 blend source0x20 and release it after the opaque completion frame.
     internal bool Advance(int ticks)
     {
+        if(Mode1FBC==0&&revealPrepared698)return AdvanceReveal698(ticks);
         if(Mode1FBC is not (1 or 3 or 4))throw new InvalidOperationException("Native transition object has no case1/3/4 setup.");
         var destination=Mode1FBC==4?Destination1FC4:FadeTarget;
         RequireModelledDevice();

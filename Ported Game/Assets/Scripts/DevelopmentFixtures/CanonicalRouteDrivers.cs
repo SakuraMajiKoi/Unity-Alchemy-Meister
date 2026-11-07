@@ -35,6 +35,7 @@ internal sealed class RouteTrace
     private sealed class Identity:IEqualityComparer<Sys4Script>{public bool Equals(Sys4Script? x,Sys4Script? y)=>ReferenceEquals(x,y);public int GetHashCode(Sys4Script s)=>System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(s);}
     internal void Detach()=>vm.ManagedInstruction-=observer;
     internal bool Since(long mark,uint opcode)=>opcode<OpcodeLimit&&lastAt[opcode]>=mark;
+    internal bool SampleThenDispatch(long mark)=>lastAt[0xFF]>=mark&&lastAt[0x100]>lastAt[0xFF];
     internal bool Ran(Sys4Script? script,long from)
     {
         if(script==null||from<0||from>Count)return false;
@@ -105,11 +106,11 @@ internal sealed class RouteTableClick
 // (or 400 managed instructions, for a confirm that leaves the loop) before the next. Bounded.
 internal sealed class RouteKeySequence
 {
-    private readonly string label;private readonly int[] actions;private readonly Sys4NativeDeviceInput keys;private readonly uint lockLocal;
+    private readonly string label;private readonly int[] actions;private readonly Sys4NativeDeviceInput keys;private readonly uint lockLocal;private readonly bool freshHeldPoll;
     private int at,passes,stage;private long mark;
     internal readonly List<string> Events=new();
     internal bool Complete=>at>=actions.Length;
-    internal RouteKeySequence(string label,int[] actions,Sys4NativeDeviceInput keys,uint lockLocal=0x2F5A){this.label=label;this.actions=actions;this.keys=keys;this.lockLocal=lockLocal;}
+    internal RouteKeySequence(string label,int[] actions,Sys4NativeDeviceInput keys,uint lockLocal=0x2F5A,bool freshHeldPoll=false){this.label=label;this.actions=actions;this.keys=keys;this.lockLocal=lockLocal;this.freshHeldPoll=freshHeldPoll;}
     internal void Step(Sys4Vm vm,RouteTrace trace,int n,bool countAdministrativePass=true)
     {
         if(Complete)return;
@@ -122,7 +123,11 @@ internal sealed class RouteKeySequence
             keys.CaptureVirtualKeyLevels(k=>k==vk);keys.QueueKeyDown(vk,false);mark=trace.Count;stage=1;
             Events.Add(n+":press:"+actions[at]+":vk"+vk+":focus"+L(0x2F57));return;
         }
-        if(stage==1){if(!trace.Since(mark,0x100))return;keys.CaptureVirtualKeyLevels(_=>false);mark=trace.Count;stage=2;return;}
+        if(stage==1){if(freshHeldPoll?!trace.SampleThenDispatch(mark):!trace.Since(mark,0x100))return;keys.CaptureVirtualKeyLevels(_=>false);mark=trace.Count;stage=2;Events.Add(n+":release:"+actions[at]+":freshHeldPoll"+freshHeldPoll);return;}
+        // Intermediate held actions must publish the release through FF/100
+        // before a new press. Final confirms can leave the owner's loop, so
+        // retain the established callback/managed-work completion rule there.
+        if(freshHeldPoll&&at+1<actions.Length&&!trace.SampleThenDispatch(mark))return;
         if(!trace.Since(mark,0x100)&&trace.Count-mark<=400)return;
         Events.Add(n+":done:"+actions[at]+":focus"+L(0x2F57)+":cursor"+L(0x2F77)+","+L(0x2F78));
         at++;stage=0;

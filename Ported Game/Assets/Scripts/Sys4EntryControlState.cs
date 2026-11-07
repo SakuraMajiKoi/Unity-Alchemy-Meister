@@ -71,6 +71,19 @@ public sealed class Sys4ControlTransferState
     public int ResumeProbeCount { get; private set; }
     public bool ContextResumePending { get; private set; }
 
+    internal bool TryNativeRoute(Sys4EntryControlState context,int resumeByteOffset,string scriptName,ref uint liveFlags,
+        out int? targetByteOffset,out string? error)
+    {
+        //00416BC0 always publishes progress1 before testing the target. First
+        //route saves LIVE A5198 to72070; subsequent route retains that record.
+        context.SetProgress(1);
+        var first=(TransferFlags&SecondRouteBit)==0;
+        if(first&&context.FirstTargetByteOffset>=0)SavedControlFlags=liveFlags;
+        var ok=TryRoute(context,resumeByteOffset,scriptName,out targetByteOffset,out error);
+        if(ok&&first&&targetByteOffset.HasValue)liveFlags=0;
+        return ok;
+    }
+
     public bool TryRoute(Sys4EntryControlState context, int resumeByteOffset, string scriptName,
         out int? targetByteOffset, out string? error)
     {

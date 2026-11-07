@@ -1,0 +1,24 @@
+"""One unchanged exact-binary retry for sandbox D3D denial; never rebuild."""
+from pathlib import Path
+import hashlib,json,os,subprocess,traceback,runpy
+ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'Tools/Artifacts/Save793/VerifiedA';BUILD=ROOT/'Tools/Artifacts/Save793/HeadlessA';SDK='C:/Program Files/dotnet/dotnet.exe'
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+OUT.mkdir(exist_ok=False)
+pins=json.loads((BUILD/'intent.json').read_text())['sources'];assert all(sha(ROOT/p['path'])==p['sha256'] for p in pins)
+assembly=BUILD/'Build/CombatBoundaryProbe.dll';identity=sha(assembly)
+(OUT/'intent.json').write_text(json.dumps(dict(assemblySha256=identity,sourcesStable=True,reason='First execution of frozen793 binary outside sandbox because784 established stage3 HRESULT8876086A device-access restriction. Hidden owned Sound window, no focus/global input/desktop capture; protected content guard unchanged. No rebuild.'),indent=2))
+try:
+    stages=[]
+    for name,mode in [('calls791','--restore-calls791'),('transitions717','--native-transitions717'),('initialization718','--native-initialization718'),('session788','--restore-session788'),('source787','--restore-source787'),('boundary737','--native-boundary737'),('guard','--canonical-guard567')]:
+        dest=OUT/name;dest.mkdir();cmd=[SDK,str(assembly),str(ROOT),str(dest),mode]
+        p=subprocess.run(cmd,cwd=ROOT,capture_output=True,timeout=180)
+        (OUT/(name+'.stdout.log')).write_bytes(p.stdout);(OUT/(name+'.stderr.log')).write_bytes(p.stderr)
+        stages.append(dict(stage=name,exit=p.returncode,command=cmd));assert sha(assembly)==identity
+        if p.returncode:raise RuntimeError(p.stdout.decode(errors='replace')+'\n'+p.stderr.decode(errors='replace'))
+        print(p.stdout.decode(errors='replace').strip(),flush=True)
+    assert all(sha(ROOT/p['path'])==p['sha256'] for p in pins)
+    (OUT/'execution.json').write_text(json.dumps(dict(status='PASS_PARTIAL_CANONICAL_RESTORE',assemblySha256=identity,sourcePinsStable=True,stages=stages),indent=2))
+except BaseException:
+    raw=traceback.format_exc();p=OUT/'failure.json';p.write_text(json.dumps(dict(status='FAIL',raw=raw)))
+    h=runpy.run_path(str(ROOT/'Tools/Automation/Workflow-Hygiene.py'));reg=h['load'](ROOT,'Doc/WorkflowFailures.json');h['record_failure'](ROOT,dict(test='Save793 exact binary restoration controls',build=identity,subsystem='native-save-load',classification='Retained retry failure',normalized_signature=raw.splitlines()[-1],raw_signature=raw,evidence=dict(path=p.relative_to(ROOT).as_posix(),sha256=sha(p))),reg);h['save'](ROOT,'Doc/WorkflowFailures.json',reg)
+    print(raw);raise SystemExit(1)

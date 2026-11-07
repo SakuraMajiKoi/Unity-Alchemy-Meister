@@ -43,6 +43,398 @@ Target 16.67 ms; hard gate below 33.0 ms.
 | FB-033 | open | Canonical first FIELD to Party entry623 frontier | 423.13 | 73 |
 | FB-034 | open | Canonical Party actual-draw observation627 | 268.71 | 80 |
 | FB-035 | open | Canonical Party actual-draw publication628 | 270.12 | 46 |
+| FB-036 | open | Generated debug field map and battle presentation, managed per-record draw (669K-N) | 30242.20 | 10 |
+| FB-037 | open | Battle entry blocked on all map units' movie families (669K) | 30242.20 | 11 |
+| FB-038 | open | Party/select menus and FIELD idle VM passes (669K) | 404.61 | 8 |
+| FB-038 | open | Workshop673 Field Mode victory to town development fixture | 472.69 | 2 |
+| FB-039 | open | Workshop Mode674 event exit and authored Home route | 1820.32 | 7 |
+| FB-040 | open | Workshop Mode675 named reconstruction recipe | 2166.11 | 4 |
+| FB-041 | open | Workshop Mode676 Sale/Synthesis entry and cancel | 1666.79 | 8 |
+| FB-042 | open | Workshop Mode677 synthesis notification and follow-up | 2054.67 | 5 |
+| FB-043 | open | Workshop Mode678 native Skip input and follow-up | 1730.55 | 2 |
+| FB-044 | open | Visual Novel Mode679 controls and Workshop follow-up | 2153.75 | 13 |
+| FB-045 | open | Visual Novel Mode680 controls and Workshop follow-up | 2329.14 | 3 |
+| FB-046 | open | Map Mode681 authored entry/return | 858.62 | 7 |
+| FB-047 | open | Map Mode Church event and Shop menu682 | 553.74 | 7 |
+| FB-048 | open | Repeat Church and Arena683 | 557.14 | 10 |
+| FB-049 | open | Arena684 roster and transition investigation | 635.85 | 11 |
+| FB-050 | open | Arena685 Mission/StageClear stale transition investigation | 561.65 | 3 |
+| FB-051 | open | Arena686 Mission/StageClear stale transition investigation | 571.24 | 2 |
+| FB-052 | open | Arena687 Recording-time obsolete-build runs and launcher correction | 552.77 | 2 |
+| FB-053 | open | MajorModes688 Canonical Title / Extra Stories and confirmed686C user run | 525.46 | 5 |
+| FB-054 | open | Room689 Canonical Room / Music and confirmed688C user run | 1201.42 | 9 |
+| FB-055 | open | Room690 Canonical direct glyph selection index / Room loading | 205.02 | 10 |
+| FB-056 | open | Room691 Canonical guarded Appendix entry/cancel / Room regression | 219.35 | 7 |
+| FB-057 | open | Room692 Canonical guarded Appendix opaque outcomes/repeat/cancel / Room regression | 109.77 | 1 |
+| FB-058 | open | Room693 Canonical guarded Appendix Gallery metadata-backed quarantine/entry/cancel/regressions / Room regression | 300.22 | 9 |
+| FB-059 | open | Room694 Canonical guarded Appendix Gallery metadata-backed quarantine/entry/cancel/regressions / Room regression | 315.93 | 5 |
+| FB-060 | open | Room695 Canonical guarded Appendix Gallery metadata-backed quarantine/entry/cancel/regressions / Room regression | 792.32 | 10 |
+| FB-061 | open | Room696 Canonical guarded Appendix Gallery metadata-backed quarantine/entry/cancel/regressions / Room regression | 732.13 | 6 |
+| FB-062 | open | Room697 Canonical guarded Appendix Gallery metadata-backed quarantine/entry/cancel/regressions / Room regression | 509.78 | 2 |
+| FB-063 | open | Room698 Canonical guarded Appendix Gallery metadata-backed quarantine/entry/cancel/regressions / Room regression | 1010.88 | 10 |
+| FB-064 | open | Room699 Canonical guarded Appendix Gallery metadata-backed quarantine/entry/cancel/regressions / Room regression | 510.85 | 6 |
+| FB-065 | open | Room700 Canonical guarded Appendix Gallery metadata-backed quarantine/entry/cancel/regressions / Room regression | 723.77 | 7 |
+| FB-066 | open | Room701 collection entry correction and user numeric-only timing | 589.15 | 13 |
+| FB-067 | open | Room702 remaining Replay preparation and confirmed Gallery user numeric timing | 570.49 | 9 |
+| FB-068 | open | Replay703 bounded three-root common preparation and regressions | 741.43 | 8 |
+| FB-069 | open | Room704 Canonical guarded Appendix Gallery metadata-backed quarantine/entry/cancel/regressions / Room regression | 1109.95 | 14 |
+| FB-070 | open | Room705 Canonical guarded Appendix Gallery metadata-backed quarantine/entry/cancel/regressions / Room regression | 2471.51 | 4 |
+| FB-071 | open | Enhance706 native Workshop clothing/board/purchase/options/Gem interactions and exact-binary regressions | 1988.78 | 6 |
+| FB-072 | open | Opcode707 shared-build cross-mode audit and Workshop-to-Church regression, including failed combat-input attempt | 1996.32 | 15 |
+| FB-073 | open | Unified708 shared-build routes / input driver diagnostics | 2232.97 | 36 |
+| FB-074 | open | Save709 native save-boundary and guarded Workshop/System listing routes | 1950.77 | 30 |
+| FB-075 | open | Save734 canonical Title to populated listing and unchanged thumbnail guard | 95.78 | 1 |
+| FB-076 | open | Save735 guarded Title-load menu with opaque header-only thumbnails | 153.63 | 1 |
+| FB-077 | open | Save736 guarded canonical Title-load CodexLoad736RejectA | 100.26 | 1 |
+| FB-078 | open | Save736 guarded canonical Title-load CodexLoad736PlayerA | 93.26 | 1 |
+| FB-079 | open | Save736 guarded canonical Title-load CodexLoad736PlayerB | 133.55 | 1 |
+| FB-080 | open | Save736 guarded canonical Title-load CodexLoad736PlayerC | 92.31 | 1 |
+| FB-081 | open | Save736 guarded canonical Title-load CodexLoad736RejectB | 95.11 | 1 |
+| FB-082 | open | Save737 guarded canonical Title-load CodexLoad737PlayerA | 88.95 | 1 |
+| FB-083 | open | Save738 guarded canonical Title-load CodexLoad738PlayerA | 179.13 | 1 |
+| FB-084 | open | Save739 guarded canonical Title-load CodexLoad739PlayerA | 97.88 | 1 |
+| FB-085 | open | Save740 guarded canonical Title-load CodexLoad740PlayerA | 89.12 | 1 |
+| FB-086 | open | Save742 guarded canonical Title-load CodexLoad742PlayerA | 113.67 | 1 |
+| FB-087 | open | Save744 guarded canonical Title-load CodexLoad744PlayerA | 164.43 | 1 |
+| FB-088 | open | Save745 guarded canonical Title-load CodexLoad745PlayerA | 102.22 | 1 |
+| FB-089 | open | Save746 guarded canonical Title-load CodexLoad746PlayerA | 184.41 | 1 |
+| FB-090 | open | Save750 guarded canonical Title-load CodexLoad750PlayerA | 144.36 | 1 |
+| FB-091 | open | Save753 guarded canonical Title-load CodexLoad753PlayerA | 105.01 | 1 |
+| FB-092 | open | Save757 guarded canonical Title-load CodexLoad757PlayerA | 136.62 | 1 |
+| FB-093 | open | Save759 guarded canonical Title-load CodexLoad759PlayerA | 96.58 | 1 |
+| FB-094 | open | Save762 guarded canonical Title-load CodexLoad762PlayerA | 106.97 | 1 |
+| FB-095 | open | Save764 guarded canonical Title-load CodexLoad764PlayerA | 100.31 | 1 |
+| FB-096 | open | Save767 guarded canonical Title-load CodexLoad767PlayerA | 104.60 | 1 |
+| FB-097 | open | Save768 guarded canonical Title-load CodexLoad768PlayerA | 94.13 | 1 |
+| FB-098 | open | Save790 guarded canonical Title-load CodexLoad790PlayerA | 143.17 | 1 |
+| FB-099 | open | Save796 guarded canonical Title-load CodexLoad796PlayerA | 102.06 | 1 |
+| FB-100 | open | Save810 guarded canonical Title-load CodexLoad810PlayerA | 108.74 | 1 |
+| FB-101 | open | Save814 guarded canonical Title-load CodexLoad814PlayerA | 102.63 | 1 |
+| FB-102 | open | Save818 guarded canonical Title-load CodexLoad818PlayerA | 104.51 | 1 |
+| FB-103 | open | Save828 first private native framebuffer Map/Town | 72.21 | 1 |
+| FB-104 | open | Save828 guarded canonical Title-load CodexLoad828PlayerA | 103.12 | 1 |
+| FB-105 | open | Save828 actual private first Town native framebuffer | 65.05 | 1 |
+| FB-106 | open | Save829 actual private first-frame and ordinary day action | 69.53 | 1 |
+| FB-107 | open | Save829 guarded canonical Title-load CodexLoad829PlayerA | 92.99 | 1 |
+| FB-108 | open | Save829 headless first-frame and day action | 73.56 | 1 |
+| FB-109 | open | Save830 headless first-frame and day action | 61.40 | 1 |
+| FB-110 | open | Save830 actual private first-frame and settled day action | 68.35 | 1 |
+| FB-111 | open | Save830 outer Unity frame journal | 90.75 | 1 |
+| FB-112 | open | Save831 headless GameSession and default private day action | 65.33 | 1 |
+| FB-113 | open | Save831 actual private first-frame and settled day action | 59.68 | 1 |
+| FB-114 | open | Save831 outer Unity frame journal | 93.12 | 1 |
+| FB-115 | open | Save832 measured headless graph and budget passes | 80.01 | 1 |
+| FB-116 | open | Save833 measured headless graph and budget passes | 70.05 | 1 |
+| FB-117 | open | Save833 actual private first-frame and settled day action | 69.30 | 1 |
+| FB-118 | open | Save833 outer Unity frame journal | 100.65 | 1 |
+| FB-119 | open | Save834 headless complete passes | 71.08 | 1 |
+| FB-120 | open | Save834 old Title journal | 15251.44 | 1 |
+| FB-121 | open | Save834 restored Unity Update journal | 22.39 | 1 |
+| FB-122 | open | CodexLoad835InputPlayerA private precommit probe | 54.80 | 1 |
+| FB-123 | open | CodexLoad835InputPlayerA oldTitle | 14798.57 | 1 |
+| FB-124 | open | CodexLoad835InputPlayerA restoredUpdate | 18.68 | 1 |
+| FB-125 | open | CodexLoad835FailurePlayerA private precommit probe | 45.48 | 1 |
+| FB-126 | open | CodexLoad835FailurePlayerA oldTitle | 15479.33 | 1 |
+| FB-127 | open | CodexLoad835FailurePlayerA restoredUpdate | 0.00 | 1 |
+| FB-128 | open | CodexLoad836LegacyPlayerA oldTitle | 118.05 | 1 |
+| FB-129 | open | CodexLoad836ManualPlayerA private precommit probe | 72.96 | 1 |
+| FB-130 | open | CodexLoad836ManualPlayerA oldTitle | 14770.90 | 1 |
+| FB-131 | open | CodexLoad836ManualPlayerA restoredUpdate | 19.02 | 1 |
+| FB-132 | open | Save837 headless complete passes | 42.00 | 1 |
+| FB-133 | open | CodexLoad837MapPlayerA private precommit probe | 75.78 | 1 |
+| FB-134 | open | CodexLoad837MapPlayerA oldTitle | 14838.02 | 1 |
+| FB-135 | open | CodexLoad837MapPlayerA restoredUpdate | 11.52 | 1 |
+| FB-136 | open | Save838 retained headless complete passes | 79.75 | 1 |
+| FB-137 | open | Save839 retained headless complete passes | 83.63 | 1 |
+| FB-138 | open | Save840 retained headless complete passes | 77.33 | 1 |
+| FB-139 | open | Save841 retained headless complete passes | 76.94 | 1 |
+| FB-140 | open | Save843 retained headless complete passes | 65.19 | 1 |
+| FB-141 | open | Save844 retained headless complete passes | 50.77 | 1 |
+| FB-142 | open | Save845 retained headless complete passes | 52.52 | 1 |
+| FB-143 | open | Save846 retained headless complete passes | 46.10 | 1 |
+| FB-144 | open | Save847 retained headless complete passes | 50.21 | 1 |
+| FB-145 | open | Save848 retained headless complete passes | 121.14 | 1 |
+| FB-146 | open | Save849 retained headless complete passes | 83.68 | 1 |
+| FB-147 | open | CodexLoad849MapPlayerA private precommit probe | 72.23 | 1 |
+| FB-148 | open | CodexLoad849MapPlayerA oldTitle | 51544.69 | 1 |
+| FB-149 | open | CodexLoad849MapPlayerA restoredUpdate | 124.01 | 1 |
+| FB-150 | open | CodexLoad849TownPlayerA private precommit probe | 75.28 | 1 |
+| FB-151 | open | CodexLoad849TownPlayerA oldTitle | 51383.43 | 1 |
+| FB-152 | open | CodexLoad849TownPlayerA restoredUpdate | 19.21 | 1 |
+| FB-153 | open | Save850 retained headless complete passes | 120.90 | 1 |
+| FB-154 | open | Save852 retained headless complete passes | 72.81 | 1 |
+| FB-155 | open | Save853 retained headless complete passes | 64.78 | 1 |
+| FB-156 | open | CodexLoad853MapPlayerA private precommit probe | 82.92 | 1 |
+| FB-157 | open | CodexLoad853MapPlayerA oldTitle | 52762.53 | 1 |
+| FB-158 | open | CodexLoad853MapPlayerA restoredUpdate | 25.55 | 1 |
+| FB-159 | open | CodexLoad853TownPlayerA private precommit probe | 64.50 | 1 |
+| FB-160 | open | CodexLoad853TownPlayerA oldTitle | 48621.65 | 1 |
+| FB-161 | open | CodexLoad853TownPlayerA restoredUpdate | 25.37 | 1 |
+| FB-162 | open | Save861 retained headless complete passes | 61.21 | 1 |
+| FB-163 | open | Save862 retained headless complete passes | 74.17 | 1 |
+| FB-164 | open | CodexLoad862FieldPlayerA private precommit probe | 64.42 | 1 |
+| FB-165 | open | CodexLoad862FieldPlayerA oldTitle | 55964.61 | 1 |
+| FB-166 | open | CodexLoad862FieldPlayerA restoredUpdate | 24.95 | 1 |
+| FB-167 | open | CodexLoad862MapPlayerA private precommit probe | 69.92 | 1 |
+| FB-168 | open | CodexLoad862MapPlayerA oldTitle | 54037.76 | 1 |
+| FB-169 | open | CodexLoad862MapPlayerA restoredUpdate | 22.62 | 1 |
+| FB-170 | open | CodexLoad862TownPlayerA private precommit probe | 60.64 | 1 |
+| FB-171 | open | CodexLoad862TownPlayerA oldTitle | 50365.25 | 1 |
+| FB-172 | open | CodexLoad862TownPlayerA restoredUpdate | 18.21 | 1 |
+| FB-173 | open | Save863 retained headless complete passes | 62.42 | 1 |
+| FB-174 | open | Save863 pixel diagnostic captures | 6.96 | 1 |
+| FB-175 | open | Save864 retained headless complete passes | 63.64 | 1 |
+| FB-176 | open | Save865 retained headless complete passes | 81.03 | 1 |
+| FB-177 | open | Save865 pixel diagnostic captures | 12.99 | 1 |
+| FB-178 | open | Save868 retained headless complete passes | 64.72 | 1 |
+| FB-179 | open | Save868 pixel diagnostic captures | 12.26 | 1 |
+| FB-180 | open | CodexLoad863FieldReproA private precommit probe | 69.95 | 1 |
+| FB-181 | open | CodexLoad863FieldReproA pixel diagnostic captures | 77.48 | 1 |
+| FB-182 | open | CodexLoad863FieldReproA oldTitle | 64112.85 | 1 |
+| FB-183 | open | CodexLoad863FieldReproA restoredUpdate | 90.73 | 1 |
+| FB-184 | open | CodexLoad869FieldPixelsA private precommit probe | 84.27 | 1 |
+| FB-185 | open | CodexLoad869FieldPixelsA pixel diagnostic captures | 30.64 | 1 |
+| FB-186 | open | CodexLoad869FieldPixelsA oldTitle | 56721.06 | 1 |
+| FB-187 | open | CodexLoad869FieldPixelsA restoredUpdate | 39.61 | 1 |
+| FB-188 | open | CodexLoad869FieldPlayerA private precommit probe | 58.63 | 1 |
+| FB-189 | open | CodexLoad869FieldPlayerA oldTitle | 69227.05 | 1 |
+| FB-190 | open | CodexLoad869FieldPlayerA restoredUpdate | 16.17 | 1 |
+| FB-191 | open | CodexLoad869MapPlayerA private precommit probe | 66.88 | 1 |
+| FB-192 | open | CodexLoad869MapPlayerA oldTitle | 52505.29 | 1 |
+| FB-193 | open | CodexLoad869MapPlayerA restoredUpdate | 24.22 | 1 |
+| FB-194 | open | CodexLoad869TownPlayerA private precommit probe | 63.26 | 1 |
+| FB-195 | open | CodexLoad869TownPlayerA oldTitle | 52072.91 | 1 |
+| FB-196 | open | CodexLoad869TownPlayerA restoredUpdate | 29.78 | 1 |
+| FB-197 | open | Save871 retained headless complete passes | 0.00 | 1 |
+| FB-198 | open | Save875 retained headless complete passes | 51.59 | 1 |
+| FB-199 | open | Save875 intermediate pixel diagnostic captures | 10.37 | 1 |
+| FB-200 | open | CodexLoad875WorkshopPlayerA private precommit probe | 47.36 | 1 |
+| FB-201 | open | CodexLoad875WorkshopPlayerA oldTitle | 59405.91 | 1 |
+| FB-202 | open | CodexLoad875WorkshopPlayerA restoredUpdate | 20.87 | 1 |
+| FB-203 | open | CodexLoad875FieldPlayerA private precommit probe | 48.88 | 1 |
+| FB-204 | open | CodexLoad875FieldPlayerA oldTitle | 70236.87 | 1 |
+| FB-205 | open | CodexLoad875FieldPlayerA restoredUpdate | 23.36 | 1 |
+| FB-206 | open | CodexLoad875MapPlayerA private precommit probe | 47.54 | 1 |
+| FB-207 | open | CodexLoad875MapPlayerA oldTitle | 59229.99 | 1 |
+| FB-208 | open | CodexLoad875MapPlayerA restoredUpdate | 17.78 | 1 |
+| FB-209 | open | CodexLoad875TownPlayerA private precommit probe | 42.13 | 1 |
+| FB-210 | open | CodexLoad875TownPlayerA oldTitle | 60154.88 | 1 |
+| FB-211 | open | CodexLoad875TownPlayerA restoredUpdate | 17.39 | 1 |
+| FB-212 | open | Save888 retained private complete passes | 72.17 | 1 |
+| FB-213 | open | Save888 intermediate pixel diagnostics | 10.92 | 1 |
+| FB-214 | open | Unity890 Title construction journal | 126.21 | 1 |
+| FB-215 | open | Unity891 Title construction journal | 100.02 | 1 |
+| FB-216 | open | Save892 retained complete private probes | 70.43 | 1 |
+| FB-217 | open | Save893 retained complete private probes | 20.80 | 1 |
+| FB-218 | open | Save895 retained complete private probes | 30.97 | 1 |
+| FB-219 | open | Save896 retained complete private probes | 32.08 | 1 |
+| FB-220 | open | Unity896 private guarded continuation | 5.21 | 1 |
+| FB-221 | open | Unity896 old Title journal | 114.08 | 1 |
+| FB-222 | open | Save897 retained complete private probes | 16.95 | 1 |
+| FB-223 | open | Save898 retained complete private probes | 83.98 | 1 |
+| FB-224 | open | Save899 retained complete private probes | 69.06 | 1 |
+| FB-225 | open | CodexLoad899StoryPlayerA private precommit probe | 6.29 | 1 |
+| FB-226 | open | CodexLoad899StoryPlayerA oldTitle journal | 52049.11 | 1 |
+| FB-227 | open | CodexLoad899StoryPlayerA restored journal | 24.33 | 1 |
+| FB-228 | open | CodexLoad899WorkshopPlayerA private precommit probe | 65.49 | 1 |
+| FB-229 | open | CodexLoad899WorkshopPlayerA oldTitle journal | 52245.68 | 1 |
+| FB-230 | open | CodexLoad899WorkshopPlayerA restored journal | 16.95 | 1 |
+| FB-231 | open | CodexLoad899FieldPlayerA private precommit probe | 67.39 | 1 |
+| FB-232 | open | CodexLoad899FieldPlayerA minimap readback diagnostics | 35.95 | 1 |
+| FB-233 | open | CodexLoad899FieldPlayerA oldTitle journal | 60759.96 | 1 |
+| FB-234 | open | CodexLoad899FieldPlayerA restored journal | 45.74 | 1 |
+| FB-235 | open | CodexLoad899MapPlayerA private precommit probe | 69.23 | 1 |
+| FB-236 | open | CodexLoad899MapPlayerA oldTitle journal | 53176.26 | 1 |
+| FB-237 | open | CodexLoad899MapPlayerA restored journal | 39.92 | 1 |
+| FB-238 | open | CodexLoad899TownPlayerA private precommit probe | 67.23 | 1 |
+| FB-239 | open | CodexLoad899TownPlayerA oldTitle journal | 51980.97 | 1 |
+| FB-240 | open | CodexLoad899TownPlayerA restored journal | 18.29 | 1 |
+| FB-241 | open | CodexLoad899FieldPlayerB private precommit probe | 69.32 | 1 |
+| FB-242 | open | CodexLoad899FieldPlayerB oldTitle journal | 59019.06 | 1 |
+| FB-243 | open | CodexLoad899FieldPlayerB restored journal | 31.62 | 1 |
+| FB-244 | open | Unity900 retained899MapB private-precommit | 65.27 | 1 |
+| FB-245 | open | Unity900 retained899MapB old-title | 51082.13 | 1 |
+| FB-246 | open | Unity900 retained899MapB restored-diagnostic | 23.80 | 1 |
+| FB-247 | open | Unity903 Map diagnostic private-complete-probe | 68.44 | 1 |
+| FB-248 | open | Unity903 Map diagnostic old-title | 51820.89 | 1 |
+| FB-249 | open | Unity903 Map diagnostic restored-journal | 39.08 | 1 |
+| FB-250 | open | Unity903 Map diagnostic vm-private-precommit | 68.41 | 1 |
+| FB-251 | open | Unity903 Map diagnostic vm-active | 12.53 | 1 |
+| FB-252 | open | Guarded private story 907 VerifiedA oldStoryOwned story897-costs.json | 31.41 | 1 |
+| FB-253 | open | Guarded private story 907 VerifiedA oldStoryOwned story897-first.json | 54.50 | 1 |
+| FB-254 | open | Guarded private story 908 FamilyA case0 first-costs907.json | 45.05 | 1 |
+| FB-255 | open | Guarded private story 908 FamilyA case1 first-costs907.json | 1.48 | 1 |
+| FB-256 | open | Guarded private story 908 FamilyA case2 first-costs907.json | 4.12 | 1 |
+| FB-257 | open | Guarded private story 908 FamilyA case3 first-costs907.json | 1.16 | 1 |
+| FB-258 | open | Guarded private story 908 FamilyA case4 first-costs907.json | 2.16 | 1 |
+| FB-259 | open | Guarded private story 908 FamilyA case5 first-costs907.json | 1.55 | 1 |
+| FB-260 | open | Guarded private story 908 FamilyA case6 first-costs907.json | 0.90 | 1 |
+| FB-261 | open | Guarded private story 908 FamilyA case7 first-costs907.json | 1.35 | 1 |
+| FB-262 | open | Guarded private story 908 FamilyA case8 first-costs907.json | 15.96 | 1 |
+| FB-263 | open | Guarded private story 908 VerifiedA oldStoryOwned story897-costs.json | 31.55 | 1 |
+| FB-264 | open | Guarded private story 908 VerifiedA oldStoryOwned story897-first.json | 47.46 | 1 |
+| FB-265 | open | Guarded private story 910 VerifiedA failedFamily first-costs907.json | 16.32 | 1 |
+| FB-266 | open | Guarded private story 910 VerifiedA families case0 action-costs910.json | 32.38 | 1 |
+| FB-267 | open | Guarded private story 910 VerifiedA families case0 first-costs907.json | 45.34 | 1 |
+| FB-268 | open | Guarded private story 910 VerifiedA families case1 action-costs910.json | 15.79 | 1 |
+| FB-269 | open | Guarded private story 910 VerifiedA families case1 first-costs907.json | 1.08 | 1 |
+| FB-270 | open | Guarded private story 910 VerifiedA families case2 action-costs910.json | 15.91 | 1 |
+| FB-271 | open | Guarded private story 910 VerifiedA families case2 first-costs907.json | 2.54 | 1 |
+| FB-272 | open | Guarded private story 910 VerifiedA families case3 action-costs910.json | 15.79 | 1 |
+| FB-273 | open | Guarded private story 910 VerifiedA families case3 first-costs907.json | 1.04 | 1 |
+| FB-274 | open | Guarded private story 910 VerifiedA families case4 action-costs910.json | 15.65 | 1 |
+| FB-275 | open | Guarded private story 910 VerifiedA families case4 first-costs907.json | 1.58 | 1 |
+| FB-276 | open | Guarded private story 910 VerifiedA families case5 action-costs910.json | 1.07 | 1 |
+| FB-277 | open | Guarded private story 910 VerifiedA families case5 first-costs907.json | 1.20 | 1 |
+| FB-278 | open | Guarded private story 910 VerifiedA families case6 action-costs910.json | 1.06 | 1 |
+| FB-279 | open | Guarded private story 910 VerifiedA families case6 first-costs907.json | 1.32 | 1 |
+| FB-280 | open | Guarded private story 910 VerifiedA families case7 action-costs910.json | 16.14 | 1 |
+| FB-281 | open | Guarded private story 910 VerifiedA families case7 first-costs907.json | 1.42 | 1 |
+| FB-282 | open | Guarded private story 910 VerifiedA families case8 action-costs910.json | 15.78 | 1 |
+| FB-283 | open | Guarded private story 910 VerifiedA families case8 first-costs907.json | 17.48 | 1 |
+| FB-284 | open | Guarded private story 910 VerifiedA families case9 action-costs910.json | 2.17 | 1 |
+| FB-285 | open | Guarded private story 910 VerifiedA families case9 first-costs907.json | 1.49 | 1 |
+| FB-286 | open | Guarded private story 911 VerifiedA failedFamily action-costs910.json | 2.93 | 1 |
+| FB-287 | open | Guarded private story 911 VerifiedA failedFamily first-costs907.json | 14.08 | 1 |
+| FB-288 | open | Guarded private story 912 VerifiedA failedFamily action-costs910.json | 51.98 | 1 |
+| FB-289 | open | Guarded private story 912 VerifiedA failedFamily first-costs907.json | 12.91 | 1 |
+| FB-290 | open | Guarded private story 913 VerifiedA failedFamily action-costs910.json | 44.50 | 1 |
+| FB-291 | open | Guarded private story 913 VerifiedA failedFamily first-costs907.json | 13.13 | 1 |
+| FB-292 | open | Unity913 story61-private | 10.64 | 1 |
+| FB-293 | open | Unity913 story61-title | 56076.76 | 1 |
+| FB-294 | open | Unity913 story61-active | 15.15 | 1 |
+| FB-295 | open | Unity913 story66-private | 33.54 | 1 |
+| FB-296 | open | Unity913 story66-title | 49539.51 | 1 |
+| FB-297 | open | Unity913 story66-active | 15.27 | 1 |
+| FB-298 | open | Guarded private story 914 VerifiedA failedFamily action-costs910.json | 67.41 | 1 |
+| FB-299 | open | Guarded private story 914 VerifiedA failedFamily first-costs907.json | 14.04 | 1 |
+| FB-300 | open | Guarded private story 915 VerifiedA failedFamily action-costs910.json | 46.28 | 1 |
+| FB-301 | open | Guarded private story 915 VerifiedA failedFamily first-costs907.json | 14.45 | 1 |
+| FB-302 | open | Guarded private story 915 VerifiedA oldStoryOwned story897-costs.json | 31.65 | 1 |
+| FB-303 | open | Guarded private story 915 VerifiedA oldStoryOwned story897-first.json | 41.86 | 1 |
+| FB-304 | open | Guarded private story 916 VerifiedA failedFamily action-costs910.json | 47.77 | 1 |
+| FB-305 | open | Guarded private story 916 VerifiedA failedFamily first-costs907.json | 13.30 | 1 |
+| FB-306 | open | Unity916 story00-private | 5.54 | 1 |
+| FB-307 | open | Unity916 story00-title | 49863.83 | 1 |
+| FB-308 | open | Unity916 story00-active | 45.48 | 1 |
+| FB-309 | open | Unity916 story66-private | 62.94 | 1 |
+| FB-310 | open | Unity916 story66-title | 49058.70 | 1 |
+| FB-311 | open | Unity916 story66-active | 22.14 | 1 |
+| FB-312 | open | Unity917 story00-private | 7.47 | 1 |
+| FB-313 | open | Unity917 story00-title | 53027.29 | 1 |
+| FB-314 | open | Unity917 story00-active | 48.42 | 1 |
+| FB-315 | open | Persistent restore complete passes Tools/Artifacts/Save918/VerifiedA/gameplay/case0/first-costs918.json | 14.14 | 1 |
+| FB-316 | open | Persistent restore complete passes Tools/Artifacts/Save918/VerifiedA/gameplay/case1/first-costs918.json | 61.06 | 1 |
+| FB-317 | open | Persistent restore complete passes Tools/Artifacts/Save919/VerifiedA/effects/action-costs919.json | 5.22 | 1 |
+| FB-318 | open | Persistent restore complete passes Tools/Artifacts/Save919/VerifiedA/effects/first-costs919.json | 63.54 | 1 |
+| FB-319 | open | Persistent restore complete passes Tools/Artifacts/Save920/VerifiedC/effects/action-costs919.json | 8.24 | 1 |
+| FB-320 | open | Persistent restore complete passes Tools/Artifacts/Save920/VerifiedC/effects/first-costs919.json | 21.72 | 1 |
+| FB-321 | open | Persistent restore complete passes Tools/Artifacts/Save920/VerifiedD/effects/action-costs919.json | 8.92 | 1 |
+| FB-322 | open | Persistent restore complete passes Tools/Artifacts/Save920/VerifiedD/effects/first-costs919.json | 61.76 | 1 |
+| FB-323 | open | Persistent restore complete passes Tools/Artifacts/Save920/VerifiedE/effects/action-costs919.json | 8.34 | 1 |
+| FB-324 | open | Persistent restore complete passes Tools/Artifacts/Save920/VerifiedE/effects/first-costs919.json | 24.55 | 1 |
+| FB-325 | open | Persistent restore complete passes Tools/Artifacts/Save920/VerifiedF/effects/action-costs919.json | 8.32 | 1 |
+| FB-326 | open | Persistent restore complete passes Tools/Artifacts/Save920/VerifiedF/effects/first-costs919.json | 68.36 | 1 |
+| FB-327 | open | Unity920 workshop-effects-private | 59.94 | 1 |
+| FB-328 | open | Unity920 workshop-effects-title | 51818.25 | 1 |
+| FB-329 | open | Unity920 workshop-effects-active | 29.88 | 1 |
+| FB-330 | open | Unity920 workshop-city-private | 38.05 | 1 |
+| FB-331 | open | Unity920 workshop-city-title | 51006.13 | 1 |
+| FB-332 | open | Unity920 workshop-city-active | 29.35 | 1 |
+| FB-333 | open | Persistent restore complete passes Tools/Artifacts/Save921/VerifiedA/roster/case0/first-costs918.json | 13.73 | 1 |
+| FB-334 | open | Persistent restore complete passes Tools/Artifacts/Save921/VerifiedA/roster/case1/first-costs918.json | 20.37 | 1 |
+| FB-335 | open | Unity923family CodexLoad922PreferencesPlayerA-title | 101.26 | 1 |
+| FB-336 | open | Unity923family CodexLoad923PreferencesPlayerA-private | 57.63 | 1 |
+| FB-337 | open | Unity923family CodexLoad923PreferencesPlayerA-title | 53115.97 | 1 |
+| FB-338 | open | Unity923family CodexLoad923PreferencesPlayerA-active | 22.90 | 1 |
+| FB-339 | open | Unity923family CodexLoad923TownPlayerA-private | 58.60 | 1 |
+| FB-340 | open | Unity923family CodexLoad923TownPlayerA-title | 53464.91 | 1 |
+| FB-341 | open | Unity923family CodexLoad923TownPlayerA-active | 19.50 | 1 |
+| FB-342 | open | Unity923family CodexLoad923FieldPlayerA-private | 67.56 | 1 |
+| FB-343 | open | Unity923family CodexLoad923FieldPlayerA-title | 55828.27 | 1 |
+| FB-344 | open | Unity923family CodexLoad923FieldPlayerA-active | 22.84 | 1 |
+| FB-345 | open | Unity923family CodexLoad923MapPlayerA-private | 65.47 | 1 |
+| FB-346 | open | Unity923family CodexLoad923MapPlayerA-title | 50475.77 | 1 |
+| FB-347 | open | Unity923family CodexLoad923MapPlayerA-active | 19.56 | 1 |
+| FB-348 | open | Unity923family CodexLoad923StoryPlayerA-private | 28.15 | 1 |
+| FB-349 | open | Unity923family CodexLoad923StoryPlayerA-title | 50864.70 | 1 |
+| FB-350 | open | Unity923family CodexLoad923StoryPlayerA-active | 13.63 | 1 |
+| FB-351 | open | Persistent restore complete passes Tools/Artifacts/Save924/VerifiedA/assignments/first-costs918.json | 90.96 | 1 |
+| FB-352 | open | Shared926 all | 100.94 | 1 |
+| FB-353 | open | Shared926 settled-menu | 3.90 | 1 |
+| FB-354 | open | Shared927 all | 99.25 | 1 |
+| FB-355 | open | Shared927 settled-menu | 13.93 | 1 |
+| FB-356 | open | Shared928 all | 378.07 | 1 |
+| FB-357 | open | Shared928 settled-menu | 12.60 | 1 |
+| FB-358 | open | Shared928 complete-menu | 22.66 | 1 |
+| FB-359 | open | Shared928 title-idle | 378.07 | 1 |
+| FB-360 | open | Unity930family CodexLoad930MessageA-private | 32.71 | 1 |
+| FB-361 | open | Unity930family CodexLoad930MessageA-title | 51608.32 | 2 |
+| FB-362 | open | Unity930family CodexLoad930MessageA-active | 14.91 | 1 |
+| FB-363 | open | Unity930family CodexLoad931MessageA-private | 34.81 | 1 |
+| FB-364 | open | Unity930family CodexLoad931MessageA-title | 53481.42 | 2 |
+| FB-365 | open | Unity930family CodexLoad931MessageA-active | 19.93 | 1 |
+| FB-366 | open | Unity932family CodexLoad932SecondA-private | 18.06 | 1 |
+| FB-367 | open | Unity932family CodexLoad932SecondA-title-mixed | 54410.27 | 1 |
+| FB-368 | open | Unity932family CodexLoad932SecondA-first-restored-mixed | 7.46 | 1 |
+| FB-369 | open | Unity932family CodexLoad932SecondA-post-frame-observer | 592.06 | 1 |
+| FB-370 | open | Unity932family CodexLoad932SecondB-private | 34.08 | 1 |
+| FB-371 | open | Unity932family CodexLoad932SecondB-title-mixed | 52799.36 | 1 |
+| FB-372 | open | Unity932family CodexLoad932SecondB-first-restored-mixed | 10.89 | 1 |
+| FB-373 | open | Unity932family CodexLoad932SecondB-post-frame-observer | 557.63 | 1 |
+| FB-374 | open | Unity932family CodexLoad932SecondC-private | 50.32 | 1 |
+| FB-375 | open | Unity932family CodexLoad932SecondC-title-mixed | 55269.31 | 1 |
+| FB-376 | open | Unity932family CodexLoad932SecondC-first-restored-mixed | 51442.85 | 1 |
+| FB-377 | open | Unity932family CodexLoad932SecondC-second-active | 17.21 | 1 |
+| FB-378 | open | Unity932family CodexLoad932SecondC-second-private | 45.76 | 1 |
+| FB-379 | open | Unity932family CodexLoad932SecondC-post-frame-observer | 564.93 | 1 |
+| FB-380 | open | Unity933family CodexLoad933SecondA-private | 20.41 | 1 |
+| FB-381 | open | Unity933family CodexLoad933SecondA-title-mixed | 52892.57 | 1 |
+| FB-382 | open | Unity933family CodexLoad933SecondA-first-restored-mixed | 52180.98 | 1 |
+| FB-383 | open | Unity933family CodexLoad933SecondA-second-active | 19.73 | 1 |
+| FB-384 | open | Unity933family CodexLoad933SecondA-second-private | 43.94 | 1 |
+| FB-385 | open | Unity933family CodexLoad933SecondA-post-frame-observer | 592.84 | 1 |
+| FB-386 | open | Unity934family CodexLoad934CostsA-private | 44.07 | 1 |
+| FB-387 | open | Unity934family CodexLoad934CostsA-title-mixed | 49570.57 | 1 |
+| FB-388 | open | Unity934family CodexLoad934CostsA-first-restored-mixed | 49057.36 | 1 |
+| FB-389 | open | Unity934family CodexLoad934CostsA-second-active | 15.42 | 1 |
+| FB-390 | open | Unity934family CodexLoad934CostsA-second-private | 112.47 | 1 |
+| FB-391 | open | Unity934family CodexLoad934CostsA-post-frame-observer | 703.44 | 1 |
+| FB-392 | open | Unity935family CodexLoad935CostsA-private | 26.48 | 1 |
+| FB-393 | open | Unity935family CodexLoad935CostsA-title-mixed | 28707.82 | 1 |
+| FB-394 | open | Unity935family CodexLoad935CostsA-first-restored-mixed | 28254.74 | 1 |
+| FB-395 | open | Unity935family CodexLoad935CostsA-second-active | 25.73 | 1 |
+| FB-396 | open | Unity935family CodexLoad935CostsA-second-private | 73.20 | 1 |
+| FB-397 | open | Unity935family CodexLoad935CostsA-post-frame-observer | 1242.32 | 1 |
+| FB-398 | open | Unity935family CodexLoad935MessageA-private | 22.19 | 1 |
+| FB-399 | open | Unity935family CodexLoad935MessageA-title-mixed | 26564.63 | 1 |
+| FB-400 | open | Unity935family CodexLoad935MessageA-single-active | 13.24 | 1 |
+| FB-401 | open | Unity935family private-934-HeadlessB | 21.98 | 1 |
+| FB-402 | open | Unity935family private-935-HeadlessA | 75.68 | 1 |
+| FB-403 | open | Unity935family private-935-HeadlessB | 21.94 | 1 |
+| FB-404 | open | Private font preparation 936 HeadlessB fontRegion | 43.69 | 1 |
+| FB-405 | open | Private font preparation 937 HeadlessA fontRegion | 23.69 | 1 |
+| FB-406 | open | Private font preparation 938 HeadlessA fontRegion | 21.93 | 1 |
+| FB-407 | open | Private font preparation 939 HeadlessB fontRegion | 28.61 | 1 |
+| FB-408 | open | Private font preparation 940 HeadlessA fontOriginal | 36.14 | 1 |
+| FB-409 | open | Private font preparation 940 HeadlessA fontRegion | 24.64 | 1 |
+| FB-410 | open | Private font preparation 940 HeadlessB fontOriginal | 54.13 | 1 |
+| FB-411 | open | Private font preparation 940 HeadlessB fontRegion | 22.14 | 1 |
+| FB-412 | open | Unity940family CodexLoad940CostsA-private | 23.14 | 1 |
+| FB-413 | open | Unity940family CodexLoad940CostsA-title-mixed | 27020.00 | 1 |
+| FB-414 | open | Unity940family CodexLoad940CostsA-first-restored-mixed | 25511.19 | 1 |
+| FB-415 | open | Unity940family CodexLoad940CostsA-second-active | 16.47 | 1 |
+| FB-416 | open | Unity940family CodexLoad940CostsA-second-private | 56.60 | 1 |
+| FB-417 | open | Unity940family CodexLoad940CostsA-post-frame-observer | 648.08 | 1 |
+| FB-418 | open | Unity940family CodexLoad940MessageA-private | 6.78 | 1 |
+| FB-419 | open | Unity940family CodexLoad940MessageA-title-mixed | 22241.01 | 1 |
+| FB-420 | open | Unity940family CodexLoad940MessageA-single-active | 14.07 | 1 |
+| FB-421 | open | Unity940family CodexLoad940MapA-private | 60.67 | 1 |
+| FB-422 | open | Unity940family CodexLoad940MapA-title-mixed | 22097.37 | 1 |
+| FB-423 | open | Unity940family CodexLoad940MapA-single-active | 36.85 | 1 |
+| FB-424 | open | Unity940family CodexLoad940FieldA-private | 62.89 | 1 |
+| FB-425 | open | Unity940family CodexLoad940FieldA-title-mixed | 29100.77 | 1 |
+| FB-426 | open | Unity940family CodexLoad940FieldA-single-active | 17.38 | 1 |
 
 ## FB-001: TITLE entry pass: first SE and BGM loads (open)
 
@@ -2053,3 +2445,5526 @@ Registered failures: `78ea2b211de013ad5b4dc086`
 | Tools/Artifacts/Frontend576/CodexParty628PlayerH/native-party-entry623 | 18.811 | {"attempt": 260771, "frameMs": 9.5087, "milliseconds": 18.8111, "offset": 7220, "script": 17524, "vmMs": 9.3023} |
 | Tools/Artifacts/Frontend576/CodexParty628PlayerH/native-party-entry623 | 21.203 | {"attempt": 260801, "frameMs": 9.7493, "milliseconds": 21.2034, "offset": 152240, "script": 17735, "vmMs": 11.4541} |
 | Tools/Artifacts/Frontend576/CodexParty628PlayerH/native-party-entry623 | 20.029 | {"attempt": 266159, "frameMs": 0.0337, "milliseconds": 20.0291, "offset": 3776, "script": 17527, "vmMs": 19.9953} |
+
+## FB-036: Generated debug field map and battle presentation, managed per-record draw (669K-N) (open)
+
+**Where:** Development FIELD profile, user session 669K (windowed): FIELD/BTL/REWARD/WARPD/WARPU graphics-wait frames present in 29-36 ms. 669N diagnostic split of an ENTERMAP map frame (1,892 active records, 1,890 sprites, 177 native flushes): managed record draw 23.6-24.6 ms (composition 6.9, matrix/position 5.1, sprite transform 6.7, fill 0.7, flush 1.7), native draws 1.6, readback+upload 3.9-4.7, native Present 0.09.
+
+**Likely cause:** Port-side managed cost of the exact-float per-record path (Sys4PreparedRecordRasterHost.Draw: composition update, SSE-emulated matrix products, sprite coordinate transform) under the Mono JIT, ~12.5 us per record on 1,890 map sprites per frame; native does the same walk in C++.
+
+**Likely solution:** Bit-exact host-side work reduction at the VM<->native boundary: reuse a record's computed transform/clip/vertices when its inputs (record words, facts, view, composition state, clock dependence) are unchanged, and remove allocations in the hot path; verify with per-frame hashes against the unchanged build before/after. No change to authored timing or drawing order. 669T/U: exact view-product memo and native deferred sprite state restore. Remaining per full redraw (agent FIELD): managed record dispatch ~8.3 ms (composition bookkeeping 2.2, sprite 3.3, facts/clip/matrix/view ~1.5), readback GPU wait + convert ~3.1, Unity flip/upload ~2. Next levers: avoid the per-pixel convert + managed row flip (native bottom-up BGRA copy into the upload buffer), then remaining per-record managed overhead.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/DebugFieldGeneratedUser669-20261021-065308/frame-journal.tsv | 189.613 | {"script": "FIELD.BIN", "updates": 3160, "p50": 33.0, "p95": 56.785, "max": 189.613, "over16": 1896, "over33": 1580, "meanVmMs": 11.715, "meanPresentMs": 9.308} |
+| Tools/Artifacts/Frontend576/DebugFieldGeneratedUser669-20261021-065308/frame-journal.tsv | 30242.199 | {"script": "BTL.BIN", "updates": 2854, "p50": 16.701, "p95": 39.837, "max": 30242.199, "over16": 1634, "over33": 575, "meanVmMs": 14.665, "meanPresentMs": 6.799} |
+| Tools/Artifacts/Frontend576/DebugFieldGeneratedUser669-20261021-065308/frame-journal.tsv | 82.213 | {"script": "REWARD.BIN", "updates": 50, "p50": 34.166, "p95": 54.88, "max": 82.213, "over16": 30, "over33": 27, "meanVmMs": 10.012, "meanPresentMs": 9.792} |
+| Tools/Artifacts/Frontend576/DebugFieldGeneratedUser669-20261021-065308/frame-journal.tsv | 91.024 | {"script": "WARPD.BIN", "updates": 67, "p50": 33.145, "p95": 81.603, "max": 91.024, "over16": 59, "over33": 38, "meanVmMs": 2.881, "meanPresentMs": 29.706} |
+| Tools/Artifacts/Frontend576/DebugFieldGeneratedUser669-20261021-065308/frame-journal.tsv | 94.280 | {"script": "WARPU.BIN", "updates": 26, "p50": 32.473, "p95": 76.812, "max": 94.28, "over16": 23, "over33": 11, "meanVmMs": 3.018, "meanPresentMs": 29.355} |
+| Tools/Artifacts/Frontend576/ClaudeDebugFieldGen669N/frame-journal.tsv | 29.628 | ENTERMAP graphics-wait-pending split: range_record_draw 24.584 ms over 1892 records; rec_composition 6.957, rec_matrix 5.254, rec_transform 6.662, rec_fill 0.717, rec_flush 1.682/177 |
+| Tools/Artifacts/Frontend576/ClaudeDebugFieldGen669P/frame-journal.tsv | 18.500 | 669P exact memos (sprite transform, draw matrix): 38 ENTERMAP graphics-wait-pending frames mean present 29.4 -> 18.5 ms; rec_matrix 5.16 -> 0.31, rec_transform 6.76 -> 0.42; composition 7.0 unchanged; verify run ClaudeDebugFieldGenVerify669P recomputed every hit without difference |
+| Tools/Artifacts/Frontend576/DebugFieldGeneratedUser669-20261021-081149/frame-journal.tsv | 23.280 | User 669S session (battle entry now ~0.1 s, user: battle choppy throughout): BTL 4,155 user Updates, interval p50 16.74 / p95 27.55 ms, 2,607 over 16.67, 98 over 33. 1,192 full-redraw frames (~2,087 records) mean present 23.28 ms: rec_composition 7.86, rec_sprite 6.81 (flush 3.67), range_present 5.56; VM 1.8. Non-redraw frames hold 16.7 ms, so redraw frames alternate with vsync frames. FIELD full redraws show the same split. |
+| Tools/Artifacts/Frontend576/ClaudeDebugFieldGen669T/frame-journal.tsv | 13.130 | 669T exact view-product memo (in-view channel*view MultiplySse, the remaining uncached product in rec_composition): 87 full-redraw frames mean present 17.24 -> 13.13 ms; rec_composition 7.40 -> 2.15 (+ rec_view 0.50; finite 0.30, cache hit 0.75). Verify run ClaudeDebugFieldGenVerify669T recomputed every hit, PARTY_READY, 0 exceptions. |
+| Tools/Artifacts/Frontend576/ClaudeDebugFieldGen669U/frame-journal.tsv | 12.530 | 669U native deferred sprite state restore (sys4_target_raster ABI 2: consecutive sprite packets to one destination keep the captured state block pending; every other call restores first; GPU oracle 128 cases + deferred-vs-per-packet sequence exact): rec_flush 1.79 -> 0.49, rec_sprite 4.54 -> 3.30; full-redraw Update 20.29 (669S) -> 14.72 ms. Readback split: GetRenderTargetData 0.01, lock/convert 3.13 (GPU wait inside LockRect); range_present 5.5 also holds the Unity row flip/upload. Verify ClaudeDebugFieldGenVerify669U and Dungeon ClaudeDebugMap669U PARTY_READY, 0 exceptions. |
+
+## FB-037: Battle entry blocked on all map units' movie families (669K) (open)
+
+**Where:** BTL.BIN first instruction (17551 stop 0x3F8C graphics-wait-requested), user session 669K: one Update of 30,242 ms (VM 30,186) at the first battle, 8,846 ms at a later one.
+
+**Likely cause:** The port's BTL entry hook waited for every current map unit's BTANINIT families (24 sources, two helper-bridge leases each on the generated map) while FIELD map-effect sources were still preparing; native BTL loads only its BTANINIT row and cut-ins. 669Q: the dominant cost was Mono thread-pool starvation (every live helper bridge holds a pool thread; the default minimum 12 makes later preparations, including battle music candidates, wait for slow thread injection); the helper itself needs 45-110 ms per source.
+
+**Likely solution:** 669O: BTL entry only reprioritizes the background queue; waits happen at the native load points with exact sources (BTANINIT row, each cut-in create). Remaining cost when a needed source is still unprepared: helper bridge start (~2-4 s per source); next lever is earlier/narrower speculation or a cheaper bridge. 669S: development host sets the pool minimum (workers 256, IO 200, clamped to runtime maxima, fails closed if refused). 672: battle entry and FIELD return music prepared (done); remaining hitches are managed GC (steady ~9 MB/s allocation, source to be captured with an allocation profiler) and per-frame cost without slack (record draw + backbuffer readback).
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/DebugFieldGeneratedUser669-20261021-065308/frame-journal.tsv | 30242.199 | row 2030: BTL 17551 0x3F8C native-graphics-wait-requested vmMs 30185.626 instructions 18782 |
+| Tools/Artifacts/Frontend576/DebugFieldGeneratedUser669-20261021-065308/frame-journal.tsv | 8846.469 | row 2689: BTL 17551 0x3F8C vmMs 8688.785 instructions 19154 |
+| Tools/Artifacts/Frontend576/DebugFieldGeneratedUser669-20261021-075012/Player.log | 5905.000 | 669P user session: CANONICAL_BATTLE_ENTRY musicMs=5904 (2nd entry 2809, later 1); mid-battle BTANINIT row waits 4869 (13585/13586), 6172 (13630), 2322 (13632) ms |
+| Tools/Artifacts/DebugField669/bridge-Q/movie-bridge-timing669.txt | 109.000 | 669Q isolated helper preparation per source: 13630 44-88 ms, 13585 109 ms (probe, sequential) |
+| Tools/Artifacts/Frontend576/ClaudeDebugFieldGen669S/Player.log | 3212.000 | 669S thread-pool minimum 256/200: 22 FIELD map-effect sources ready 3212 ms after start of preparation (669P user session: 24 in 87609 ms); default minimum 12 gave 0.6-1.6 s per source (669Q) |
+| Tools/Artifacts/Frontend576/ClaudeDebugAutoPlayGen670O/frame-journal.tsv | 188.600 | 670O automatic Debug Map play (32 battles): each battle entry is one Update of 130-190 ms at BTL 0x3F8C graphics-wait-requested (VM 114-172 ms; CANONICAL_BATTLE_ENTRY 137-170 ms, battle music preparation). Battle frames otherwise p50 18.6 / p95 24.2 ms. Next lever: start the battle music candidate earlier (before BTL entry) so the entry Update does not wait. |
+| Tools/Artifacts/Frontend576/DebugAutoPlay670-20261021-124325/frame-journal.tsv | 200.040 | 671D (prepared-copy reuse + unit battle music prepared at FIELD entry): all 32 CANONICAL_BATTLE_ENTRY at 0-6 ms (music reused, was 130-190 ms in 670O). BTL frames p50 19.1, p95 26.3 ms, 77 over 33 ms: 30 inside Update, 47 gaps outside Update (max 200 ms at 0x3F8C graphics-wait-pending, Update 21 ms); likely the synchronous replenish decode/GC after entry |
+| Tools/Artifacts/Frontend576/DebugAutoPlay670-20261021-140349/frame-journal.tsv | 147.439 | 671K (replenish deferred to a later FIELD pass): 32/32 entries 0-5 ms reused (31 x23, 33 x9); same 8531 BTL updates: p50 19.0, p95 23.6 ms, 17 over 33 ms (4 inside Update, max 46.9 ms at 0x49E8 VM 31 ms; 13 gaps outside Update, max 147 ms at 0x3F8C with Update 16.8 ms). Remaining: attribute the outside-Update gaps (GC/OS scheduling of the hidden player) and the 0x49E8 VM pass |
+| Tools/Artifacts/Frontend576/DebugAutoPlay670-20261021-165909/Player.log | 171.700 | 672A --canonical-slow-instructions 2: FIELD 0x23ADC play-bgm (stage BGM G140417 restarted after every battle) 118-172 ms x32 (p50 138, a synchronous first-buffer decode: the FIELD-entry copy was claimed); BTL 0x3FB0 play-bgm 5-49 ms (the 0x49E8 VM pass); BTL presents 0x20C carry the ~16 ms pacing. Run timing perturbed by its own logging (5,300 lines) |
+| Tools/Artifacts/Frontend576/DebugAutoPlay670-20261021-171034/frame-journal.tsv | 139.194 | 672B (spare prepared copy of G140417/FD3A7 kept while FIELD runs): 0x23ADC 4-29 ms (p50 6.2), BTL p95 21.3 ms, 19 BTL frames over 33 ms: 3 battle-entry gaps 85-122 ms with 18-26 MB heap growth, 16 frames 33-38 ms (Update ~16 ms incl. present pacing + 15-22 ms outside: per-frame cost leaves no slack: record draw ~9.5 ms for ~2,084 records, backbuffer readback ~4-6 ms GPU sync). After FIELD start 225/30,491 frames over 33 ms: 133 Update > 33 ms (MVSEEK up to 66 ms, DRAWMAP, WARPU), 26 heap jumps > 8 MB, 21 full collections (up to 442 ms) |
+| Tools/Artifacts/Frontend576/DebugAutoPlay670-20261021-173729/frame-journal.tsv | 146.743 | 672D allocation attribution: ~4.7 GB managed heap growth after FIELD start (~9 MB/s); VFS whole-entry reads 48 MB and 70 Ogg preparations do not explain it; GC.GetAllocatedBytesForCurrentThread returns 0 on this Mono runtime. The 20-30 MB jumps are likely collector heap expansion granularity. Next: allocation capture with a Unity development-build profiler, then remove the steady per-frame allocation |
+
+## FB-038: Party/select menus and FIELD idle VM passes (669K) (open)
+
+**Where:** User session 669K: FELLOW/SELACT/FELLOWSTATUS/SELBOMB updates with mean VM 14-16 ms and p95 ~56 ms intervals; FIELD idle native-short-sleep-pending passes 16.2 ms VM for ~2,186 instructions.
+
+**Likely cause:** Unresolved: the VM time of short-sleep passes may include the authored sleep pacing rather than work; menu p95 frames coincide with presentation passes. Not yet split.
+
+**Likely solution:** Split VM time into executed work versus authored wait in the journal, then target the remaining work.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/DebugFieldGeneratedUser669-20261021-065308/frame-journal.tsv | 92.429 | {"script": "FELLOW.BIN", "updates": 1881, "p50": 12.072, "p95": 56.771, "max": 92.429, "over16": 863, "over33": 841, "meanVmMs": 16.311, "meanPresentMs": 0.054} |
+| Tools/Artifacts/Frontend576/DebugFieldGeneratedUser669-20261021-065308/frame-journal.tsv | 73.718 | {"script": "SELACT.BIN", "updates": 418, "p50": 14.778, "p95": 56.361, "max": 73.718, "over16": 187, "over33": 181, "meanVmMs": 15.449, "meanPresentMs": 0.057} |
+| Tools/Artifacts/Frontend576/DebugFieldGeneratedUser669-20261021-065308/frame-journal.tsv | 59.125 | {"script": "FELLOWSTATUS.BIN", "updates": 188, "p50": 14.131, "p95": 55.93, "max": 59.125, "over16": 83, "over33": 82, "meanVmMs": 15.803, "meanPresentMs": 0.051} |
+| Tools/Artifacts/Frontend576/DebugFieldGeneratedUser669-20261021-065308/frame-journal.tsv | 54.930 | {"script": "SELBOMB.BIN", "updates": 25, "p50": 15.804, "p95": 52.591, "max": 54.93, "over16": 12, "over33": 10, "meanVmMs": 14.361, "meanPresentMs": 0.051} |
+| Tools/Artifacts/Frontend576/DebugFieldGeneratedUser669-20261021-065308/frame-journal.tsv | 143.687 | {"script": "MVSEEK.BIN", "updates": 12, "p50": 44.712, "p95": 143.687, "max": 143.687, "over16": 12, "over33": 9, "meanVmMs": 44.526, "meanPresentMs": 0.0} |
+| Tools/Artifacts/Frontend576/DebugFieldGeneratedUser669-20261021-065308/frame-journal.tsv | 117.899 | {"script": "DRAWMAP.BIN", "updates": 6, "p50": 46.493, "p95": 117.899, "max": 117.899, "over16": 6, "over33": 6, "meanVmMs": 50.704, "meanPresentMs": 0.0} |
+| Tools/Artifacts/Frontend576/DebugFieldGeneratedUser669-20261021-065308/frame-journal.tsv | 49.561 | {"script": "DRAWMINIMAP.BIN", "updates": 27, "p50": 26.032, "p95": 42.078, "max": 49.561, "over16": 24, "over33": 4, "meanVmMs": 13.43, "meanPresentMs": 0.0} |
+| Tools/Artifacts/Frontend576/CodexWorkshop673User-20261021-183451/launcher-slow-frames.json | 404.608 | Actual corrected user-launcher verification, adding hidden diagnostic isolation only; every over-target row linked. 677 rows>16.67ms, 54 rows>=33ms. Existing performance gate stays open. |
+
+## FB-038: Workshop673 Field Mode victory to town development fixture (open)
+
+**Where:** Every measured over-target row (frame ordinal, script, offset, interval/update/VM/presentation timing) is retained in the linked slow-frames673-final.json files. B has a retained partial trailing row; C closes the journal before ready marker and has no truncated row. Includes startup/loading and diagnostic PNG capture; mixed measurement is not native gameplay acceptance.
+
+**Likely cause:** Existing Field Mode per-record/readback/GC costs (FB-037) and diagnostic captures/input handoff are candidate sources. B town131.192ms interval followed synchronous capture; town Update11.613ms. No blanket causal attribution.
+
+**Likely solution:** Keep diagnostic captures outside gameplay acceptance timing; profile and remove existing Field Mode allocation/readback/VM stalls while preserving complete publication and native timing. Verify a representative active route below33ms before performance acceptance.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexWorkshop673PlayerB/slow-frames673-final.json | 355.917 | {"run": "Tools/Artifacts/Frontend576/CodexWorkshop673PlayerB", "rows": 9626, "truncatedRows": 1, "slowFrames": 682, "above33": 53, "maximumMs": 355.917, "townSlowFrames": [{"frame": 3776, "ms": 131.192, "script": "TOWN.BIN", "offset": "BAC", "intervalMs": 131.192, "updateMs": 11.613, "vmMs": 7.839, "presentMs": 0.044, "label": "native-short-sleep-pending"}]} |
+| Tools/Artifacts/Frontend576/CodexWorkshop673PlayerC/slow-frames673-final.json | 472.690 | {"run": "Tools/Artifacts/Frontend576/CodexWorkshop673PlayerC", "rows": 3856, "truncatedRows": 0, "slowFrames": 705, "above33": 54, "maximumMs": 472.69, "townSlowFrames": []} |
+
+## FB-039: Workshop Mode674 event exit and authored Home route (open)
+
+**Where:** Every measured row over16.67ms is retained by frame/script/offset and interval/update/VM/presentation values in the linked slow-frames674.json artifacts, including failed runs. Mixed setup/loading and PNG capture do not establish gameplay performance.
+
+**Likely cause:** Existing Field Mode allocation/readback/GC costs plus diagnostic capture and transition work; individual causes require attribution.
+
+**Likely solution:** Profile representative active rendering after correctness; remove avoidable costs while preserving immediate complete publication and native timing. Verify all active frames below33ms.
+
+Registered failures: `670db98f31e3748eb010655d`, `070a0211e5e58f91c07baa71`, `29cebfc090d860b02865bfa1`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexWorkshop674BaselineA/slow-frames674.json | 502.823 | {"rows": 46280, "truncatedRows": 1, "above33": 49, "slowFrames": 715} |
+| Tools/Artifacts/Frontend576/CodexWorkshop674BaselineB/slow-frames674.json | 1666.548 | {"rows": 4825, "truncatedRows": 1, "above33": 52, "slowFrames": 681} |
+| Tools/Artifacts/Frontend576/CodexWorkshop674PlayerB/slow-frames674.json | 1632.240 | {"rows": 38564, "truncatedRows": 1, "above33": 52, "slowFrames": 690} |
+| Tools/Artifacts/Frontend576/CodexWorkshop674PlayerC/slow-frames674.json | 1628.289 | {"rows": 5207, "truncatedRows": 1, "above33": 52, "slowFrames": 681} |
+| Tools/Artifacts/Frontend576/CodexWorkshop674PlayerE/slow-frames674.json | 0.000 | {"rows": 0, "truncatedRows": 0, "above33": 0, "slowFrames": 0} |
+| Tools/Artifacts/Frontend576/CodexWorkshop674PlayerE2/slow-frames674.json | 1820.317 | {"rows": 5174, "truncatedRows": 0, "above33": 54, "slowFrames": 719} |
+| Tools/Artifacts/Frontend576/CodexWorkshop674User-20261021-191709/slow-frames674.json | 435.800 | {"rows": 4020, "truncatedRows": 0, "above33": 52, "slowFrames": 676} |
+
+## FB-040: Workshop Mode675 named reconstruction recipe (open)
+
+**Where:** Every measured row over16.67ms is retained by frame/script/offset and interval/update/VM/presentation values in the linked slow-frames675.json artifacts, including failed runs. Mixed setup/loading and PNG capture do not establish gameplay performance.
+
+**Likely cause:** Existing Field Mode allocation/readback/GC costs plus diagnostic capture and transition work; individual causes require attribution.
+
+**Likely solution:** Profile representative active rendering after correctness; remove avoidable costs while preserving immediate complete publication and native timing. Verify all active frames below33ms.
+
+Registered failures: `670db98f31e3748eb010655d`, `5e5b9837e59753f45b4a6b15`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexWorkshop675WriteC/slow-frames675.json | 1685.155 | {"rows": 5155, "truncatedRows": 0, "above33": 55, "slowFrames": 711} |
+| Tools/Artifacts/Frontend576/CodexWorkshop675ReadC/slow-frames675.json | 2166.111 | {"rows": 5608, "truncatedRows": 0, "above33": 98, "slowFrames": 776} |
+| Tools/Artifacts/Frontend576/CodexWorkshop675RefuseC/slow-frames675.json | 1638.975 | {"rows": 5333, "truncatedRows": 0, "above33": 52, "slowFrames": 699} |
+| Tools/Artifacts/Frontend576/CodexWorkshop675User-20261021-231417/slow-frames675.json | 1566.172 | {"rows": 5566, "truncatedRows": 0, "above33": 53, "slowFrames": 695} |
+
+## FB-041: Workshop Mode676 Sale/Synthesis entry and cancel (open)
+
+**Where:** Every measured row over16.67ms is retained by frame/script/offset and interval/update/VM/presentation values in the linked slow-frames676.json artifacts, including failed runs. Mixed setup/loading and PNG capture do not establish gameplay performance.
+
+**Likely cause:** Existing Field Mode allocation/readback/GC costs plus diagnostic capture and transition work; individual causes require attribution.
+
+**Likely solution:** Profile representative active rendering after correctness; remove avoidable costs while preserving immediate complete publication and native timing. Verify all active frames below33ms.
+
+Registered failures: `670db98f31e3748eb010655d`, `43a5c269bf9ac1096c267daa`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexWorkshop676PlayerA/slow-frames676.json | 1666.794 | {"rows": 16576, "truncatedRows": 0, "above33": 54, "slowFrames": 746} |
+| Tools/Artifacts/Frontend576/CodexWorkshop676PlayerC/slow-frames676.json | 1551.996 | {"rows": 35616, "truncatedRows": 0, "above33": 62, "slowFrames": 713} |
+| Tools/Artifacts/Frontend576/CodexWorkshop676PlayerD/slow-frames676.json | 1608.252 | {"rows": 13489, "truncatedRows": 1, "above33": 60, "slowFrames": 769} |
+| Tools/Artifacts/Frontend576/CodexWorkshop676PlayerE/slow-frames676.json | 1612.722 | {"rows": 13695, "truncatedRows": 0, "above33": 65, "slowFrames": 753} |
+| Tools/Artifacts/Frontend576/CodexWorkshop676PlayerF/slow-frames676.json | 1664.295 | {"rows": 13701, "truncatedRows": 0, "above33": 62, "slowFrames": 734} |
+| Tools/Artifacts/Frontend576/CodexWorkshop676StateReadF/slow-frames676.json | 1624.436 | {"rows": 5305, "truncatedRows": 0, "above33": 56, "slowFrames": 706} |
+| Tools/Artifacts/Frontend576/CodexWorkshop676TownUser-20261022-000622/slow-frames676.json | 454.063 | {"rows": 3961, "truncatedRows": 0, "above33": 54, "slowFrames": 688} |
+| Tools/Artifacts/Frontend576/CodexWorkshop676User-20261022-000833/slow-frames676.json | 1573.768 | {"rows": 5334, "truncatedRows": 0, "above33": 53, "slowFrames": 692} |
+
+## FB-042: Workshop Mode677 synthesis notification and follow-up (open)
+
+**Where:** Every measured row over16.67ms is retained by frame/script/offset and interval/update/VM/presentation values in the linked slow-frames677.json artifacts, including failed runs. Mixed setup/loading and PNG capture do not establish gameplay performance.
+
+**Likely cause:** Existing Field Mode allocation/readback/GC costs plus diagnostic capture and transition work; individual causes require attribution.
+
+**Likely solution:** Profile representative active rendering after correctness; remove avoidable costs while preserving immediate complete publication and native timing. Verify all active frames below33ms.
+
+Registered failures: `267d57bc39988908754a3dc7`, `5039d55d37fcb0c53aca1dc0`, `670db98f31e3748eb010655d`, `7ac31ad9940e03d88888e958`, `def6ad4d0bc24489152c8dff`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexWorkshop677PlayerA/slow-frames677.json | 2054.666 | {"rows": 5816, "truncatedRows": 0, "above33": 60, "slowFrames": 690} |
+| Tools/Artifacts/Frontend576/CodexWorkshop677PlayerB/slow-frames677.json | 1670.849 | {"rows": 5454, "truncatedRows": 0, "above33": 57, "slowFrames": 697} |
+| Tools/Artifacts/Frontend576/CodexWorkshop677PlayerC/slow-frames677.json | 1783.470 | {"rows": 13629, "truncatedRows": 0, "above33": 60, "slowFrames": 730} |
+| Tools/Artifacts/Frontend576/CodexWorkshop677PlayerD/slow-frames677.json | 1627.156 | {"rows": 13855, "truncatedRows": 0, "above33": 56, "slowFrames": 727} |
+| Tools/Artifacts/Frontend576/CodexWorkshop677StateReadD/slow-frames677.json | 1627.955 | {"rows": 5305, "truncatedRows": 0, "above33": 53, "slowFrames": 691} |
+
+## FB-043: Workshop Mode678 native Skip input and follow-up (open)
+
+**Where:** Every measured row over16.67ms is retained by frame/script/offset and interval/update/VM/presentation values in the linked slow-frames678.json artifacts, including failed runs. Mixed setup/loading and PNG capture do not establish gameplay performance.
+
+**Likely cause:** Existing Field Mode allocation/readback/GC costs plus diagnostic capture and transition work; individual causes require attribution.
+
+**Likely solution:** Profile representative active rendering after correctness; remove avoidable costs while preserving immediate complete publication and native timing. Verify all active frames below33ms.
+
+Registered failures: `9ce8566b0760350b6519c81c`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexWorkshop678PlayerA/slow-frames678.json | 1730.546 | {"rows": 13778, "truncatedRows": 0, "above33": 64, "slowFrames": 773} |
+| Tools/Artifacts/Frontend576/CodexWorkshop678StateReadA/slow-frames678.json | 1621.123 | {"rows": 5277, "truncatedRows": 0, "above33": 55, "slowFrames": 711} |
+
+## FB-044: Visual Novel Mode679 controls and Workshop follow-up (open)
+
+**Where:** Every measured row over16.67ms is retained by frame/script/offset with interval/update/VM/presentation values in slow-frames679.json, including failed runs. Setup/loading and PNG capture are separate from gameplay acceptance.
+
+**Likely cause:** Existing canonical rendering/allocation/readback/GC and diagnostic capture/transition costs; per-frame attribution remains open.
+
+**Likely solution:** After correctness, attribute representative active costs and remove avoidable work while preserving immediate publication and native timing. Verify all active frames below33ms.
+
+Registered failures: `e1d97385fbf0bfc25ed7ec26`, `426b2e81b167e353b821f613`, `a352eebdfcedb04c4a18f34b`, `830c139c5bbacbef69def655`, `28d38f80d9afe7a79352ffb2`, `2bc860638dd67be26ebac82c`, `1101f73a70e3fcfd1ee1716e`, `e8d371370925ffc813368c6d`, `20ac370748e3c54858565059`, `dde4835141cc188849e78205`, `fea664834c56adf89e40de32`, `0068d43194aaf911e60dbf99`, `2d7966e4c7fcf03611278b65`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexVisualNovel679PlayerA/slow-frames679.json | 1868.803 | {"rows": 23617, "truncatedRows": 0, "above33": 62, "slowFrames": 708} |
+| Tools/Artifacts/Frontend576/CodexVisualNovel679PlayerB/slow-frames679.json | 2153.752 | {"rows": 23456, "truncatedRows": 0, "above33": 56, "slowFrames": 770} |
+| Tools/Artifacts/Frontend576/CodexVisualNovel679PlayerC/slow-frames679.json | 2015.885 | {"rows": 23678, "truncatedRows": 0, "above33": 61, "slowFrames": 722} |
+| Tools/Artifacts/Frontend576/CodexVisualNovel679PlayerD/slow-frames679.json | 1786.311 | {"rows": 23743, "truncatedRows": 1, "above33": 59, "slowFrames": 721} |
+| Tools/Artifacts/Frontend576/CodexVisualNovel679PlayerE/slow-frames679.json | 1750.504 | {"rows": 23706, "truncatedRows": 0, "above33": 56, "slowFrames": 725} |
+| Tools/Artifacts/Frontend576/CodexVisualNovel679PlayerF/slow-frames679.json | 1735.734 | {"rows": 6061, "truncatedRows": 1, "above33": 59, "slowFrames": 701} |
+| Tools/Artifacts/Frontend576/CodexVisualNovel679PlayerG/slow-frames679.json | 1751.347 | {"rows": 5939, "truncatedRows": 1, "above33": 55, "slowFrames": 695} |
+| Tools/Artifacts/Frontend576/CodexVisualNovel679PlayerH/slow-frames679.json | 1689.781 | {"rows": 6284, "truncatedRows": 1, "above33": 54, "slowFrames": 692} |
+| Tools/Artifacts/Frontend576/CodexVisualNovel679PlayerI/slow-frames679.json | 1637.294 | {"rows": 6055, "truncatedRows": 1, "above33": 55, "slowFrames": 688} |
+| Tools/Artifacts/Frontend576/CodexVisualNovel679PlayerJ/slow-frames679.json | 1605.384 | {"rows": 6196, "truncatedRows": 1, "above33": 50, "slowFrames": 696} |
+| Tools/Artifacts/Frontend576/CodexVisualNovel679PlayerK/slow-frames679.json | 1742.905 | {"rows": 23612, "truncatedRows": 0, "above33": 67, "slowFrames": 772} |
+| Tools/Artifacts/Frontend576/CodexVisualNovel679PlayerL/slow-frames679.json | 1803.393 | {"rows": 13956, "truncatedRows": 0, "above33": 59, "slowFrames": 708} |
+| Tools/Artifacts/Frontend576/CodexVisualNovel679StateReadL/slow-frames679.json | 1811.384 | {"rows": 5250, "truncatedRows": 0, "above33": 53, "slowFrames": 693} |
+
+## FB-045: Visual Novel Mode680 controls and Workshop follow-up (open)
+
+**Where:** Every measured row over16.67ms is retained by frame/script/offset with interval/update/VM/presentation values in slow-frames680.json, including failed runs. Setup/loading and PNG capture are separate from gameplay acceptance.
+
+**Likely cause:** Existing canonical rendering/allocation/readback/GC and diagnostic capture/transition costs; per-frame attribution remains open.
+
+**Likely solution:** After correctness, attribute representative active costs and remove avoidable work while preserving immediate publication and native timing. Verify all active frames below33ms.
+
+Registered failures: `e30d41223f32e383a590383f`, `663b715d05610c0c5fea8022`, `2bb2c42ff9031bd13ee2d860`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexVisualNovel680PlayerA/slow-frames680.json | 1860.783 | {"rows": 5816, "truncatedRows": 0, "above33": 67, "slowFrames": 717} |
+| Tools/Artifacts/Frontend576/CodexVisualNovel680PlayerB/slow-frames680.json | 2329.141 | {"rows": 14224, "truncatedRows": 0, "above33": 62, "slowFrames": 703} |
+| Tools/Artifacts/Frontend576/CodexVisualNovel680StateReadB/slow-frames680.json | 1734.231 | {"rows": 5425, "truncatedRows": 0, "above33": 50, "slowFrames": 675} |
+
+## FB-046: Map Mode681 authored entry/return (open)
+
+**Where:** Every measured row over16.67ms is retained by frame/script/offset with interval/update/VM/presentation values in slow-frames681.json, including failed runs. Setup/loading and PNG capture are separate from gameplay acceptance.
+
+**Likely cause:** Existing canonical rendering/allocation/readback/GC and diagnostic capture/transition costs; per-frame attribution remains open.
+
+**Likely solution:** After correctness, attribute representative active costs and remove avoidable work while preserving immediate publication and native timing. Verify all active frames below33ms.
+
+Registered failures: `053580d085d880876de4e6fe`, `e02fda6f058b906030e9610f`, `90edc9cf7f9872863b8d1f4a`, `60b723c5076b754606a14fdb`, `f748e93bc504b245758cb8f9`, `b2907e8b79791fefe0f95804`, `af3b68218e6bb5d62c4956da`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexMap681PlayerA2/slow-frames681.json | 858.617 | {"rows": 5003, "truncatedRows": 1, "above33": 56, "slowFrames": 713} |
+| Tools/Artifacts/Frontend576/CodexMap681PlayerB/slow-frames681.json | 706.820 | {"rows": 4934, "truncatedRows": 0, "above33": 54, "slowFrames": 688} |
+| Tools/Artifacts/Frontend576/CodexMap681EntryC/slow-frames681.json | 118.555 | {"rows": 1742, "truncatedRows": 0, "above33": 2, "slowFrames": 9} |
+| Tools/Artifacts/Frontend576/CodexMap681EntryD/slow-frames681.json | 86.212 | {"rows": 1648, "truncatedRows": 0, "above33": 2, "slowFrames": 5} |
+| Tools/Artifacts/Frontend576/CodexMap681ReturnD/slow-frames681.json | 81.580 | {"rows": 31560, "truncatedRows": 0, "above33": 3, "slowFrames": 21} |
+| Tools/Artifacts/Frontend576/CodexMap681EntryE/slow-frames681.json | 90.025 | {"rows": 1679, "truncatedRows": 0, "above33": 2, "slowFrames": 10} |
+| Tools/Artifacts/Frontend576/CodexMap681ReturnE/slow-frames681.json | 84.334 | {"rows": 1642, "truncatedRows": 0, "above33": 2, "slowFrames": 8} |
+
+## FB-047: Map Mode Church event and Shop menu682 (open)
+
+**Where:** Every measured row above16.67ms is retained with frame/script/offset, interval/update/VM/presentation values. User journals end at local handoff; post-handoff failure frames are unavailable.
+
+**Likely cause:** Mixed setup/loading, existing canonical rendering/allocation/readback/GC and safe-menu diagnostic capture; active attribution remains open.
+
+**Likely solution:** Attribute representative active frames after correctness; remove avoidable work preserving immediate publication and authored timing. Hard33ms gate remains open.
+
+Registered failures: `7ab537d9c0b3ea887e4b122e`, `bfcdc5eb7beef3be6b8566b1`, `90514eebb8e75a54bd2d31f1`, `cdcc5b8509597ae276b19920`, `4f8bf8756d56b33a308e5368`, `f52795327b76b717a9a0dcf9`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/ShopMode682/CodexShop682PlayerA-slow-frames.json | 553.741 | {"rows": 8164, "truncatedRows": 0, "above33": 6, "slowFrames": 21} |
+| Tools/Artifacts/ShopMode682/CodexMap681User-20261022-204456-slow-frames.json | 246.279 | {"rows": 767, "truncatedRows": 0, "above33": 2, "slowFrames": 5} |
+| Tools/Artifacts/ShopMode682/CodexMap681User-20261022-204748-slow-frames.json | 185.435 | {"rows": 741, "truncatedRows": 0, "above33": 3, "slowFrames": 5} |
+| Tools/Artifacts/ShopMode682/CodexShop682PlayerB-slow-frames.json | 524.527 | {"rows": 2321, "truncatedRows": 0, "above33": 5, "slowFrames": 15} |
+| Tools/Artifacts/ShopMode682/CodexShop682PlayerC-slow-frames.json | 0.000 | {"rows": 0, "truncatedRows": 0, "above33": 0, "slowFrames": 0} |
+| Tools/Artifacts/ShopMode682/CodexShop682PlayerD-slow-frames.json | 461.277 | {"rows": 1826, "truncatedRows": 0, "above33": 8, "slowFrames": 14} |
+| Tools/Artifacts/ShopMode682/CodexShop682EntryD-slow-frames.json | 87.598 | {"rows": 1523, "truncatedRows": 0, "above33": 1, "slowFrames": 7} |
+
+## FB-048: Repeat Church and Arena683 (open)
+
+**Where:** All complete measured rows above16.67ms retained by frame/script/offset with interval/update/VM/presentation. User journals stop at local handoff; subsequent failure frames unavailable.
+
+**Likely cause:** Mixed setup, transition, diagnostic capture and existing canonical rendering/allocation/readback costs; representative active attribution remains open.
+
+**Likely solution:** Attribute representative active frames after correctness, preserving immediate publication and authored pacing. Hard33ms/native acceptance remains open.
+
+Registered failures: `4055250d9e914f90ee55217d`, `d7acc742a91e3597e77901de`, `6a32ce282bee9745788be231`, `291ae9a3c91de6806ed3a9a3`, `c94528682295fbbeaa5dd01d`, `ca7902947ce74e6483be1f99`, `014068ada98f0bbde9ef0ea7`, `f4ca9c924054e3cac7f620ea`, `eb220895dd9f5658bd8b98a5`, `3ce41d0f646d64f6d299d140`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/TownMenus683/CodexTown683ArenaA-slow-frames.json | 543.515 | {"rows": 8914, "truncatedRows": 1, "above33": 5, "slowFrames": 23} |
+| Tools/Artifacts/TownMenus683/CodexTown683RepeatA-slow-frames.json | 470.321 | {"rows": 2277, "truncatedRows": 0, "above33": 6, "slowFrames": 22} |
+| Tools/Artifacts/TownMenus683/CodexMap682User-20261022-211917-slow-frames.json | 239.166 | {"rows": 767, "truncatedRows": 0, "above33": 3, "slowFrames": 5} |
+| Tools/Artifacts/TownMenus683/CodexMap682User-20261022-212238-slow-frames.json | 191.862 | {"rows": 762, "truncatedRows": 0, "above33": 2, "slowFrames": 9} |
+| Tools/Artifacts/TownMenus683/CodexTown683RepeatB-slow-frames.json | 478.815 | {"rows": 2674, "truncatedRows": 0, "above33": 10, "slowFrames": 26} |
+| Tools/Artifacts/TownMenus683/CodexTown683ArenaB-slow-frames.json | 557.138 | {"rows": 2867, "truncatedRows": 1, "above33": 5, "slowFrames": 15} |
+| Tools/Artifacts/TownMenus683/CodexTown683ArenaC-slow-frames.json | 540.214 | {"rows": 2671, "truncatedRows": 1, "above33": 4, "slowFrames": 13} |
+| Tools/Artifacts/TownMenus683/CodexTown683ArenaD-slow-frames.json | 553.997 | {"rows": 2742, "truncatedRows": 0, "above33": 7, "slowFrames": 21} |
+| Tools/Artifacts/TownMenus683/CodexTown683RepeatD-slow-frames.json | 529.024 | {"rows": 2583, "truncatedRows": 0, "above33": 8, "slowFrames": 17} |
+| Tools/Artifacts/TownMenus683/CodexTown683EntryD-slow-frames.json | 89.717 | {"rows": 1580, "truncatedRows": 0, "above33": 1, "slowFrames": 9} |
+
+## FB-049: Arena684 roster and transition investigation (open)
+
+**Where:** All complete measured rows above16.67ms retained by frame/script/offset with interval/update/VM/presentation. User journals stop at local handoff; subsequent failure frames unavailable.
+
+**Likely cause:** Mixed setup, transition, diagnostic capture and existing canonical rendering/allocation/readback costs; representative active attribution remains open.
+
+**Likely solution:** Attribute representative active frames after correctness, preserving immediate publication and authored pacing. Hard33ms/native acceptance remains open.
+
+Registered failures: `323a35bffd4edd95e06976a3`, `a2df2905adf8f30619dd096b`, `ffdabb824338722f21b9e9c1`, `da491c3d82500ffe501c9d81`, `e4b486f62c1be97617472632`, `c11ba6d5823536dc702a887c`, `a4e1446bc48c28cf385b6343`, `b75b49bf1442ef362e7a2ca4`, `a5a1ab6ace477ebd688ecaa0`, `e5b07fcdc10819e9a5b63fd2`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Arena684/CodexArena684PlayerA-slow-frames.json | 615.124 | {"rows": 2831, "truncatedRows": 0, "above33": 7, "slowFrames": 16} |
+| Tools/Artifacts/Arena684/CodexArena684PlayerC-slow-frames.json | 0.000 | {"rows": 0, "truncatedRows": 0, "above33": 0, "slowFrames": 0} |
+| Tools/Artifacts/Arena684/CodexArena684PlayerC2-slow-frames.json | 556.979 | {"rows": 6532, "truncatedRows": 0, "above33": 6, "slowFrames": 19} |
+| Tools/Artifacts/Arena684/CodexArena684PlayerD-slow-frames.json | 534.293 | {"rows": 6534, "truncatedRows": 1, "above33": 7, "slowFrames": 17} |
+| Tools/Artifacts/Arena684/CodexMap683User-20261022-222511-slow-frames.json | 635.845 | {"rows": 621, "truncatedRows": 0, "above33": 5, "slowFrames": 9} |
+| Tools/Artifacts/Arena684/CodexArena684PlayerE-slow-frames.json | 531.644 | {"rows": 16786, "truncatedRows": 1, "above33": 10, "slowFrames": 31} |
+| Tools/Artifacts/Arena684/CodexArena684PlayerF-slow-frames.json | 543.135 | {"rows": 2998, "truncatedRows": 0, "above33": 11, "slowFrames": 24} |
+| Tools/Artifacts/Arena684/CodexArena684PlayerG-slow-frames.json | 561.961 | {"rows": 2515, "truncatedRows": 0, "above33": 11, "slowFrames": 17} |
+| Tools/Artifacts/Arena684/CodexArena684PlayerH-slow-frames.json | 498.645 | {"rows": 31429, "truncatedRows": 0, "above33": 11, "slowFrames": 46} |
+| Tools/Artifacts/Arena684/CodexArena684PlayerI-slow-frames.json | 544.499 | {"rows": 31300, "truncatedRows": 0, "above33": 13, "slowFrames": 57} |
+| Tools/Artifacts/Arena684/CodexArena684PlayerJ-slow-frames.json | 526.160 | {"rows": 5580, "truncatedRows": 1, "above33": 14, "slowFrames": 30} |
+
+## FB-050: Arena685 Mission/StageClear stale transition investigation (open)
+
+**Where:** All complete measured rows above16.67ms retained by frame/script/offset with interval/update/VM/presentation. User journals stop at local handoff; subsequent failure frames unavailable.
+
+**Likely cause:** Mixed setup, transition, diagnostic capture and existing canonical rendering/allocation/readback costs; representative active attribution remains open.
+
+**Likely solution:** Attribute representative active frames after correctness, preserving immediate publication and authored pacing. Hard33ms/native acceptance remains open.
+
+Registered failures: `c446733829d45b2868fde3cb`, `802ea6813041cbb93fb19e74`, `f3d2105413cc0d4a77b132c7`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Arena685/CodexArena685PlayerA-slow-frames.json | 561.654 | {"rows": 4991, "truncatedRows": 1, "above33": 15, "slowFrames": 32} |
+| Tools/Artifacts/Arena685/CodexArena684User-20261023-110127-slow-frames.json | 509.725 | {"rows": 13370, "truncatedRows": 0, "above33": 41, "slowFrames": 6124} |
+| Tools/Artifacts/Arena685/CodexArena684User-20261023-110657-slow-frames.json | 475.194 | {"rows": 8743, "truncatedRows": 0, "above33": 68, "slowFrames": 3440} |
+
+## FB-051: Arena686 Mission/StageClear stale transition investigation (open)
+
+**Where:** All complete measured rows above16.67ms retained by frame/script/offset with interval/update/VM/presentation. User journals stop at local handoff; subsequent failure frames unavailable.
+
+**Likely cause:** Mixed setup, transition, diagnostic capture and existing canonical rendering/allocation/readback costs; representative active attribution remains open.
+
+**Likely solution:** Attribute representative active frames after correctness, preserving immediate publication and authored pacing. Hard33ms/native acceptance remains open.
+
+Registered failures: `bc794e5ccff61b610901d0e0`, `d472834ec3aebfbc639f9678`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Arena686/CodexArena686PlayerB-slow-frames.json | 564.950 | {"rows": 4775, "truncatedRows": 1, "above33": 13, "slowFrames": 37} |
+| Tools/Artifacts/Arena686/CodexArena686PlayerC-slow-frames.json | 571.239 | {"rows": 5424, "truncatedRows": 1, "above33": 13, "slowFrames": 27} |
+
+## FB-052: Arena687 Recording-time obsolete-build runs and launcher correction (open)
+
+**Where:** Every complete measured row above16.67ms of the two recording-time684J user runs, including post-handoff rows. No new renderer gameplay run in687; corrected686C user test remains pending.
+
+**Likely cause:** Mixed setup, transition, diagnostic capture and existing canonical rendering/allocation/readback costs; representative active attribution remains open.
+
+**Likely solution:** Attribute representative active frames after correctness, preserving immediate publication and authored pacing. Hard33ms/native acceptance remains open.
+
+Registered failures: `ab7e3c52d4facdf3d4675f5a`, `f00eb6beb020521d51a593e8`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Arena687/CodexArena684User-20261023-130152-slow-frames.json | 552.768 | {"rows": 36064, "truncatedRows": 0, "above33": 74, "slowFrames": 18425} |
+| Tools/Artifacts/Arena687/CodexArena684User-20261023-131336-slow-frames.json | 540.652 | {"rows": 33255, "truncatedRows": 0, "above33": 120, "slowFrames": 16534} |
+
+## FB-053: MajorModes688 Canonical Title / Extra Stories and confirmed686C user run (open)
+
+**Where:** Every complete measured row above16.67ms of Title688 attempts and confirmed686C user run, including post-handoff rows. Mixed setup/diagnostic/active costs; native acceptance remains open.
+
+**Likely cause:** Mixed setup, transition, diagnostic capture and existing canonical rendering/allocation/readback costs; representative active attribution remains open.
+
+**Likely solution:** Attribute representative active frames after correctness, preserving immediate publication and authored pacing. Hard33ms/native acceptance remains open.
+
+Registered failures: `1f08eca00ab4f8db02cbf339`, `874ce542f55a1fbb5139491d`, `1cd109691deab91a0a827916`, `ad99fefe15182601c8db8c19`, `d1dba150a3544d7b007e3d12`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/MajorModes688/CodexTitle688PlayerA-slow-frames.json | 240.034 | {"rows": 33548, "truncatedRows": 0, "above33": 3, "slowFrames": 33} |
+| Tools/Artifacts/MajorModes688/CodexTitle688PlayerB-slow-frames.json | 204.467 | {"rows": 4263, "truncatedRows": 1, "above33": 3, "slowFrames": 14} |
+| Tools/Artifacts/MajorModes688/CodexTitle688PlayerC-slow-frames.json | 185.207 | {"rows": 4931, "truncatedRows": 1, "above33": 3, "slowFrames": 7} |
+| Tools/Artifacts/MajorModes688/CodexTitle688PlayerTitleC-slow-frames.json | 99.636 | {"rows": 4430, "truncatedRows": 1, "above33": 2, "slowFrames": 9} |
+| Tools/Artifacts/MajorModes688/CodexArena686User-20261023-133354-slow-frames.json | 525.463 | {"rows": 6557, "truncatedRows": 0, "above33": 41, "slowFrames": 2272} |
+
+## FB-054: Room689 Canonical Room / Music and confirmed688C user run (open)
+
+**Where:** Every complete measured row above16.67ms of Room689 attempts and confirmed688C user run, including post-handoff rows. Mixed setup/diagnostic/active costs; native acceptance remains open.
+
+**Likely cause:** Mixed setup, transition, diagnostic capture and existing canonical rendering/allocation/readback costs; representative active attribution remains open.
+
+**Likely solution:** Attribute representative active frames after correctness, preserving immediate publication and authored pacing. Hard33ms/native acceptance remains open.
+
+Registered failures: `ada43f8c94ff0b0fcc57910c`, `58777966f53f46238a57dc05`, `8a265771edf1aeb976bc7cdd`, `be4cbe1ed186df97cb162cea`, `3ab0d5ada899e86b5f8c4484`, `6e4fe2f2e99e91bf1803234b`, `ffc706a506e2d238559e792e`, `450100cbdeb005141b1f03ad`, `e4f9fd29bd4c2545be49370d`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Room689/CodexRoom689PlayerB-frame-journal-slow-frames.json | 107.520 | {"rows": 1187983, "truncatedRows": 1, "above33": 7, "slowFrames": 16} |
+| Tools/Artifacts/Room689/CodexRoom689PlayerC-frame-journal-slow-frames.json | 102.727 | {"rows": 1321060, "truncatedRows": 0, "above33": 6, "slowFrames": 15} |
+| Tools/Artifacts/Room689/CodexRoom689PlayerD-frame-journal-slow-frames.json | 1201.417 | {"rows": 3531843, "truncatedRows": 1, "above33": 15, "slowFrames": 28} |
+| Tools/Artifacts/Room689/CodexRoom689PlayerE-frame-journal-slow-frames.json | 110.777 | {"rows": 1297, "truncatedRows": 0, "above33": 5, "slowFrames": 15} |
+| Tools/Artifacts/Room689/CodexRoom689PlayerExtraF-frame-journal-slow-frames.json | 187.661 | {"rows": 4043, "truncatedRows": 1, "above33": 3, "slowFrames": 10} |
+| Tools/Artifacts/Room689/CodexRoom689PlayerF-frame-journal-reset1-slow-frames.json | 70.180 | {"rows": 2681, "truncatedRows": 0, "above33": 2, "slowFrames": 3} |
+| Tools/Artifacts/Room689/CodexRoom689PlayerF-frame-journal-slow-frames.json | 135.881 | {"rows": 1434, "truncatedRows": 0, "above33": 5, "slowFrames": 14} |
+| Tools/Artifacts/Room689/CodexRoom689PlayerTitleF-frame-journal-slow-frames.json | 100.315 | {"rows": 5139, "truncatedRows": 0, "above33": 2, "slowFrames": 7} |
+| Tools/Artifacts/Room689/CodexTitle688User-20261023-153439-frame-journal-slow-frames.json | 450.115 | {"rows": 14417, "truncatedRows": 0, "above33": 77, "slowFrames": 7061} |
+
+## FB-055: Room690 Canonical direct glyph selection index / Room loading (open)
+
+**Where:** Every complete measured row above16.67ms of Room690 attempts, including post-handoff rows. Mixed setup/diagnostic/active costs; native acceptance remains open.
+
+**Likely cause:** Mixed setup, transition, diagnostic capture and existing canonical rendering/allocation/readback costs; representative active attribution remains open.
+
+**Likely solution:** Attribute representative active frames after correctness, preserving immediate publication and authored pacing. Hard33ms/native acceptance remains open.
+
+Registered failures: `7e7d6b7cea9cae897b49b0db`, `9f938f599670d06d4d7581b5`, `5219b2fe4fe397ee0998dc1c`, `e8a997f3ce7bd1fc710aa175`, `fef8253a2115687833bb4559`, `0cc78eba1f8b34e106b6a0c5`, `ea6a479d68aeb745283ef785`, `3aa473e4484a6d2ac1fd46fe`, `93166871f3fe039423a4244c`, `6748bdbfaaca2dc360f5a7c2`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Room690/CodexRoom690PlayerMusicA-frame-journal-reset1-slow-frames.json | 187.760 | {"rows": 2599, "truncatedRows": 1, "above33": 3, "slowFrames": 4} |
+| Tools/Artifacts/Room690/CodexRoom690PlayerMusicA-frame-journal-slow-frames.json | 145.039 | {"rows": 1563, "truncatedRows": 0, "above33": 4, "slowFrames": 13} |
+| Tools/Artifacts/Room690/CodexRoom690PlayerMusicB-frame-journal-reset1-slow-frames.json | 155.703 | {"rows": 2193, "truncatedRows": 1, "above33": 3, "slowFrames": 4} |
+| Tools/Artifacts/Room690/CodexRoom690PlayerMusicB-frame-journal-slow-frames.json | 127.324 | {"rows": 1634, "truncatedRows": 0, "above33": 5, "slowFrames": 12} |
+| Tools/Artifacts/Room690/CodexRoom690PlayerOracleA-frame-journal-reset1-slow-frames.json | 58.036 | {"rows": 3306, "truncatedRows": 1, "above33": 3, "slowFrames": 6} |
+| Tools/Artifacts/Room690/CodexRoom690PlayerOracleA-frame-journal-slow-frames.json | 140.901 | {"rows": 1626, "truncatedRows": 0, "above33": 5, "slowFrames": 13} |
+| Tools/Artifacts/Room690/CodexRoom690PlayerOracleB-frame-journal-reset1-slow-frames.json | 56.999 | {"rows": 3227, "truncatedRows": 0, "above33": 1, "slowFrames": 2} |
+| Tools/Artifacts/Room690/CodexRoom690PlayerOracleB-frame-journal-slow-frames.json | 130.500 | {"rows": 1647, "truncatedRows": 0, "above33": 3, "slowFrames": 9} |
+| Tools/Artifacts/Room690/CodexRoom690PlayerExtraB-frame-journal-slow-frames.json | 205.016 | {"rows": 4207, "truncatedRows": 0, "above33": 3, "slowFrames": 13} |
+| Tools/Artifacts/Room690/CodexRoom690PlayerTitleB-frame-journal-slow-frames.json | 101.282 | {"rows": 3701, "truncatedRows": 0, "above33": 2, "slowFrames": 8} |
+
+## FB-056: Room691 Canonical guarded Appendix entry/cancel / Room regression (open)
+
+**Where:** Every complete measured row above16.67ms of Room691 attempts, including post-handoff rows. Mixed setup/diagnostic/active costs; native acceptance remains open.
+
+**Likely cause:** Mixed setup, transition, diagnostic capture and existing canonical rendering/allocation/readback costs; representative active attribution remains open.
+
+**Likely solution:** Attribute representative active frames after correctness, preserving immediate publication and authored pacing. Hard33ms/native acceptance remains open.
+
+Registered failures: `5eb81116c5d5a8a45872948c`, `7e54b58b0621fbd27cd4cab2`, `694faff5f5dd32c199efb925`, `771cdd9f2af6cdd66797310c`, `2e8a252797cbb01099ea9c58`, `97a622c5bc309717bc9aca64`, `df5110a03af2f08c2d308ba3`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Room691/CodexRoom691PlayerAppendixA-frame-journal-slow-frames.json | 109.564 | {"rows": 1357, "truncatedRows": 1, "above33": 1, "slowFrames": 4} |
+| Tools/Artifacts/Room691/CodexRoom691PlayerAppendixB-frame-journal-slow-frames.json | 92.861 | {"rows": 261707, "truncatedRows": 0, "above33": 4, "slowFrames": 41} |
+| Tools/Artifacts/Room691/CodexRoom691PlayerAppendixC-frame-journal-slow-frames.json | 96.858 | {"rows": 11929, "truncatedRows": 0, "above33": 3, "slowFrames": 9} |
+| Tools/Artifacts/Room691/CodexRoom691PlayerAppendixD-frame-journal-slow-frames.json | 100.843 | {"rows": 3426, "truncatedRows": 0, "above33": 2, "slowFrames": 12} |
+| Tools/Artifacts/Room691/CodexRoom691PlayerMusicD-frame-journal-reset1-slow-frames.json | 219.346 | {"rows": 2193, "truncatedRows": 0, "above33": 2, "slowFrames": 4} |
+| Tools/Artifacts/Room691/CodexRoom691PlayerMusicD-frame-journal-slow-frames.json | 126.668 | {"rows": 1544, "truncatedRows": 0, "above33": 3, "slowFrames": 7} |
+| Tools/Artifacts/Room691/CodexRoom691PlayerTitleD-frame-journal-slow-frames.json | 92.471 | {"rows": 4484, "truncatedRows": 0, "above33": 2, "slowFrames": 8} |
+
+## FB-057: Room692 Canonical guarded Appendix opaque outcomes/repeat/cancel / Room regression (open)
+
+**Where:** Every complete measured row above16.67ms of Room692 attempts, including post-handoff rows. Mixed setup/diagnostic/active costs; native acceptance remains open.
+
+**Likely cause:** Mixed setup, transition, diagnostic capture and existing canonical rendering/allocation/readback costs; representative active attribution remains open.
+
+**Likely solution:** Attribute representative active frames after correctness, preserving immediate publication and authored pacing. Hard33ms/native acceptance remains open.
+
+Registered failures: `4637a1a936ffdb8406774490`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Room692/CodexRoom692PlayerTourA-frame-journal-slow-frames.json | 109.768 | {"rows": 5561, "truncatedRows": 1, "above33": 2, "slowFrames": 9} |
+
+## FB-058: Room693 Canonical guarded Appendix Gallery metadata-backed quarantine/entry/cancel/regressions / Room regression (open)
+
+**Where:** Every complete measured row above16.67ms of Room693 attempts, including post-handoff rows. Mixed setup/diagnostic/active costs; native acceptance remains open.
+
+**Likely cause:** Mixed setup, transition, diagnostic capture and existing canonical rendering/allocation/readback costs; representative active attribution remains open.
+
+**Likely solution:** Attribute representative active frames after correctness, preserving immediate publication and authored pacing. Hard33ms/native acceptance remains open.
+
+Registered failures: `e07edc2db7050751abece493`, `ea3c2763e65eb78670fd7453`, `53619578773e8f5c9a182c80`, `d0e9b202c1b12e0c6548cf62`, `bd1eb87fd0b4c2a6638c9d43`, `315744b2ad24029e85481977`, `f84bf9d48e9742abb6bccc76`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Room693/CodexRoom693PlayerGalleryA-frame-journal-slow-frames.json | 0.000 | {"rows": 0, "truncatedRows": 0, "above33": 0, "slowFrames": 0} |
+| Tools/Artifacts/Room693/CodexRoom693PlayerGalleryB-frame-journal-slow-frames.json | 0.000 | {"rows": 0, "truncatedRows": 0, "above33": 0, "slowFrames": 0} |
+| Tools/Artifacts/Room693/CodexRoom693PlayerGalleryC-frame-journal-slow-frames.json | 96.755 | {"rows": 1465, "truncatedRows": 0, "above33": 2, "slowFrames": 8} |
+| Tools/Artifacts/Room693/CodexRoom693PlayerAppendixD-frame-journal-slow-frames.json | 132.611 | {"rows": 5197, "truncatedRows": 1, "above33": 3, "slowFrames": 13} |
+| Tools/Artifacts/Room693/CodexRoom693PlayerExtraD-frame-journal-slow-frames.json | 237.620 | {"rows": 4289, "truncatedRows": 1, "above33": 3, "slowFrames": 10} |
+| Tools/Artifacts/Room693/CodexRoom693PlayerGalleryD-frame-journal-slow-frames.json | 300.216 | {"rows": 5482, "truncatedRows": 0, "above33": 5, "slowFrames": 8} |
+| Tools/Artifacts/Room693/CodexRoom693PlayerMusicD-frame-journal-reset1-slow-frames.json | 127.672 | {"rows": 2883, "truncatedRows": 0, "above33": 2, "slowFrames": 2} |
+| Tools/Artifacts/Room693/CodexRoom693PlayerMusicD-frame-journal-slow-frames.json | 179.483 | {"rows": 1601, "truncatedRows": 0, "above33": 3, "slowFrames": 9} |
+| Tools/Artifacts/Room693/CodexRoom693PlayerTitleD-frame-journal-slow-frames.json | 128.700 | {"rows": 3667, "truncatedRows": 1, "above33": 2, "slowFrames": 8} |
+
+## FB-059: Room694 Canonical guarded Appendix Gallery metadata-backed quarantine/entry/cancel/regressions / Room regression (open)
+
+**Where:** Every complete measured row above16.67ms of Room694 attempts, including post-handoff rows. Mixed setup/diagnostic/active costs; native acceptance remains open.
+
+**Likely cause:** Mixed setup, transition, diagnostic capture and existing canonical rendering/allocation/readback costs; representative active attribution remains open.
+
+**Likely solution:** Attribute representative active frames after correctness, preserving immediate publication and authored pacing. Hard33ms/native acceptance remains open.
+
+Registered failures: `c2ed71163ac0e469ce0e3b98`, `ac45964ffd96e526a1c30437`, `445976d33170ac3beb968918`, `4b5dabdc7a550472ae664808`, `22be179436dc896eb1825686`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Room694/CodexRoom694PlayerTitleE-frame-journal-slow-frames.json | 131.447 | {"rows": 3591, "truncatedRows": 1, "above33": 2, "slowFrames": 10} |
+| Tools/Artifacts/Room694/CodexRoom694PlayerViewerB-frame-journal-slow-frames.json | 315.927 | {"rows": 11618, "truncatedRows": 1, "above33": 4, "slowFrames": 7} |
+| Tools/Artifacts/Room694/CodexRoom694PlayerViewerC-frame-journal-slow-frames.json | 314.129 | {"rows": 11618, "truncatedRows": 0, "above33": 5, "slowFrames": 15} |
+| Tools/Artifacts/Room694/CodexRoom694PlayerViewerD-frame-journal-slow-frames.json | 291.323 | {"rows": 11380, "truncatedRows": 1, "above33": 3, "slowFrames": 6} |
+| Tools/Artifacts/Room694/CodexRoom694PlayerViewerE-frame-journal-slow-frames.json | 287.365 | {"rows": 3931, "truncatedRows": 0, "above33": 4, "slowFrames": 14} |
+
+## FB-060: Room695 Canonical guarded Appendix Gallery metadata-backed quarantine/entry/cancel/regressions / Room regression (open)
+
+**Where:** Every complete measured row above16.67ms of Room695 attempts, including post-handoff rows. Mixed setup/diagnostic/active costs; native acceptance remains open.
+
+**Likely cause:** Mixed setup, transition, diagnostic capture and existing canonical rendering/allocation/readback costs; representative active attribution remains open.
+
+**Likely solution:** Attribute representative active frames after correctness, preserving immediate publication and authored pacing. Hard33ms/native acceptance remains open.
+
+Registered failures: `0e1ee7654c3591cfce99c15b`, `25ee267c2acdc0851771abfd`, `1350bdd20398972036578ef8`, `7ca1b006c0ca1a9876559cf1`, `1cf6cbd6c4950393b76dc445`, `f8b0cea0852e0d495d364729`, `e545dfcbc1f33c9eeb749de8`, `a577f815bdba9ef98d8ceb6c`, `fc5d183e898995315e82faf3`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Room695/CodexGallery695PlayerAppendixF-frame-journal-slow-frames.json | 513.499 | {"rows": 5216, "truncatedRows": 1, "above33": 3, "slowFrames": 13} |
+| Tools/Artifacts/Room695/CodexGallery695PlayerMusicF-frame-journal-reset1-slow-frames.json | 792.322 | {"rows": 2636, "truncatedRows": 1, "above33": 2, "slowFrames": 4} |
+| Tools/Artifacts/Room695/CodexGallery695PlayerMusicF-frame-journal-slow-frames.json | 529.562 | {"rows": 1521, "truncatedRows": 0, "above33": 3, "slowFrames": 17} |
+| Tools/Artifacts/Room695/CodexGallery695PlayerNavigationA-frame-journal-slow-frames.json | 294.572 | {"rows": 1375, "truncatedRows": 0, "above33": 5, "slowFrames": 12} |
+| Tools/Artifacts/Room695/CodexGallery695PlayerNavigationB-frame-journal-slow-frames.json | 293.873 | {"rows": 1737, "truncatedRows": 0, "above33": 5, "slowFrames": 10} |
+| Tools/Artifacts/Room695/CodexGallery695PlayerNavigationC-frame-journal-slow-frames.json | 100.017 | {"rows": 1577, "truncatedRows": 0, "above33": 2, "slowFrames": 6} |
+| Tools/Artifacts/Room695/CodexGallery695PlayerNavigationD-frame-journal-slow-frames.json | 0.000 | {"rows": 0, "truncatedRows": 0, "above33": 0, "slowFrames": 0} |
+| Tools/Artifacts/Room695/CodexGallery695PlayerNavigationE-frame-journal-slow-frames.json | 585.307 | {"rows": 9980, "truncatedRows": 1, "above33": 4, "slowFrames": 22} |
+| Tools/Artifacts/Room695/CodexGallery695PlayerNavigationF-frame-journal-slow-frames.json | 502.112 | {"rows": 5237, "truncatedRows": 0, "above33": 3, "slowFrames": 10} |
+| Tools/Artifacts/Room695/CodexGallery695PlayerTitleF-frame-journal-slow-frames.json | 521.118 | {"rows": 4183, "truncatedRows": 1, "above33": 2, "slowFrames": 6} |
+
+## FB-061: Room696 Canonical guarded Appendix Gallery metadata-backed quarantine/entry/cancel/regressions / Room regression (open)
+
+**Where:** Every complete measured row above16.67ms of Room696 attempts, including post-handoff rows. Mixed setup/diagnostic/active costs; native acceptance remains open.
+
+**Likely cause:** Mixed setup, transition, diagnostic capture and existing canonical rendering/allocation/readback costs; representative active attribution remains open.
+
+**Likely solution:** Attribute representative active frames after correctness, preserving immediate publication and authored pacing. Hard33ms/native acceptance remains open.
+
+Registered failures: `017c252757786d7783f79c9f`, `75613fe2a63008531c93bab3`, `8cd748b0d290e89e23ae276a`, `84b18b4e94c5637d610537e6`, `402ce4fb33e15f9bcbe2c178`, `4ec06a9f712088538749f547`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Room696/CodexReplay696PlayerAppendixA-frame-journal-slow-frames.json | 499.864 | {"rows": 5594, "truncatedRows": 0, "above33": 2, "slowFrames": 12} |
+| Tools/Artifacts/Room696/CodexReplay696PlayerGalleryA-frame-journal-slow-frames.json | 497.414 | {"rows": 4116, "truncatedRows": 0, "above33": 3, "slowFrames": 8} |
+| Tools/Artifacts/Room696/CodexReplay696PlayerMusicA-frame-journal-reset1-slow-frames.json | 732.135 | {"rows": 2464, "truncatedRows": 1, "above33": 2, "slowFrames": 5} |
+| Tools/Artifacts/Room696/CodexReplay696PlayerMusicA-frame-journal-slow-frames.json | 509.336 | {"rows": 1634, "truncatedRows": 0, "above33": 3, "slowFrames": 9} |
+| Tools/Artifacts/Room696/CodexReplay696PlayerShellA-frame-journal-slow-frames.json | 518.325 | {"rows": 4235, "truncatedRows": 0, "above33": 3, "slowFrames": 8} |
+| Tools/Artifacts/Room696/CodexReplay696PlayerTitleA-frame-journal-slow-frames.json | 497.222 | {"rows": 4458, "truncatedRows": 1, "above33": 2, "slowFrames": 5} |
+
+## FB-062: Room697 Canonical guarded Appendix Gallery metadata-backed quarantine/entry/cancel/regressions / Room regression (open)
+
+**Where:** Every complete measured row above16.67ms of Room697 attempts, including post-handoff rows. Mixed setup/diagnostic/active costs; native acceptance remains open.
+
+**Likely cause:** Mixed setup, transition, diagnostic capture and existing canonical rendering/allocation/readback costs; representative active attribution remains open.
+
+**Likely solution:** Attribute representative active frames after correctness, preserving immediate publication and authored pacing. Hard33ms/native acceptance remains open.
+
+Registered failures: `121b439111c3f9b81aacbbc3`, `04e342585450e6d80a1ad783`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Room697/CodexReplay697PlayerNavigationA-frame-journal-slow-frames.json | 509.778 | {"rows": 3309, "truncatedRows": 1, "above33": 3, "slowFrames": 8} |
+| Tools/Artifacts/Room697/CodexReplay697PlayerTitleA-frame-journal-slow-frames.json | 508.333 | {"rows": 3049, "truncatedRows": 0, "above33": 2, "slowFrames": 5} |
+
+## FB-063: Room698 Canonical guarded Appendix Gallery metadata-backed quarantine/entry/cancel/regressions / Room regression (open)
+
+**Where:** Every complete measured row above16.67ms of Room698 attempts, including post-handoff rows. Mixed setup/diagnostic/active costs; native acceptance remains open.
+
+**Likely cause:** Mixed setup, transition, diagnostic capture and existing canonical rendering/allocation/readback costs; representative active attribution remains open.
+
+**Likely solution:** Attribute representative active frames after correctness, preserving immediate publication and authored pacing. Hard33ms/native acceptance remains open.
+
+Registered failures: `d2b23475d32a34bbaaac9ced`, `9564ded9a598d3fe69fc06e5`, `6ff3c79e26a7d456fe8a0354`, `0a93379d74abe84d5a0d4afe`, `b78886b55341d9d076803b2f`, `bada8b06d7d96f7a5e2a0fd6`, `c27990a2444b6d0b46c95837`, `0a5c8984b86f78fbb7f6c8ac`, `6fb49a2629f28f6955b9f749`, `8aeca9b3e2af828884a3d6e3`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Room698/CodexReplay698PlayerAppendixD-frame-journal-slow-frames.json | 504.859 | {"rows": 6004, "truncatedRows": 0, "above33": 3, "slowFrames": 13} |
+| Tools/Artifacts/Room698/CodexReplay698PlayerEntryA-frame-journal-slow-frames.json | 521.574 | {"rows": 1557, "truncatedRows": 0, "above33": 4, "slowFrames": 10} |
+| Tools/Artifacts/Room698/CodexReplay698PlayerEntryB-frame-journal-slow-frames.json | 508.640 | {"rows": 11512, "truncatedRows": 0, "above33": 3, "slowFrames": 13} |
+| Tools/Artifacts/Room698/CodexReplay698PlayerEntryC-frame-journal-slow-frames.json | 580.385 | {"rows": 12185, "truncatedRows": 0, "above33": 4, "slowFrames": 22} |
+| Tools/Artifacts/Room698/CodexReplay698PlayerEntryD-frame-journal-slow-frames.json | 1010.878 | {"rows": 16238, "truncatedRows": 0, "above33": 8, "slowFrames": 19} |
+| Tools/Artifacts/Room698/CodexReplay698PlayerExtraD-frame-journal-slow-frames.json | 192.840 | {"rows": 3643, "truncatedRows": 1, "above33": 3, "slowFrames": 7} |
+| Tools/Artifacts/Room698/CodexReplay698PlayerGalleryD-frame-journal-slow-frames.json | 487.143 | {"rows": 4590, "truncatedRows": 1, "above33": 3, "slowFrames": 8} |
+| Tools/Artifacts/Room698/CodexReplay698PlayerMusicD-frame-journal-reset1-slow-frames.json | 714.459 | {"rows": 2635, "truncatedRows": 1, "above33": 2, "slowFrames": 3} |
+| Tools/Artifacts/Room698/CodexReplay698PlayerMusicD-frame-journal-slow-frames.json | 498.793 | {"rows": 1644, "truncatedRows": 0, "above33": 3, "slowFrames": 10} |
+| Tools/Artifacts/Room698/CodexReplay698PlayerTitleD-frame-journal-slow-frames.json | 505.187 | {"rows": 3735, "truncatedRows": 1, "above33": 2, "slowFrames": 9} |
+
+## FB-064: Room699 Canonical guarded Appendix Gallery metadata-backed quarantine/entry/cancel/regressions / Room regression (open)
+
+**Where:** Every complete measured row above16.67ms of Room699 attempts, including post-handoff rows. Mixed setup/diagnostic/active costs; native acceptance remains open.
+
+**Likely cause:** Mixed setup, transition, diagnostic capture and existing canonical rendering/allocation/readback costs; representative active attribution remains open.
+
+**Likely solution:** Attribute representative active frames after correctness, preserving immediate publication and authored pacing. Hard33ms/native acceptance remains open.
+
+Registered failures: `a1dcd5666e801e89c7053580`, `0e056301b2a376dc1b9a14ce`, `8a61c128ee2009eddeaed9e1`, `b816f9a05a4458892560db5c`, `a92446da285b7119a1c23393`, `92e2080fabe8f344ff96c228`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Room699/CodexReplay699PlayerRepeatA-frame-journal-slow-frames.json | 493.192 | {"rows": 11466, "truncatedRows": 0, "above33": 4, "slowFrames": 11} |
+| Tools/Artifacts/Room699/CodexReplay699PlayerRepeatB-frame-journal-slow-frames.json | 505.206 | {"rows": 1614, "truncatedRows": 0, "above33": 4, "slowFrames": 7} |
+| Tools/Artifacts/Room699/CodexReplay699PlayerRepeatC-frame-journal-slow-frames.json | 510.845 | {"rows": 11646, "truncatedRows": 1, "above33": 4, "slowFrames": 15} |
+| Tools/Artifacts/Room699/CodexReplay699PlayerRepeatD-frame-journal-slow-frames.json | 496.286 | {"rows": 3536, "truncatedRows": 0, "above33": 7, "slowFrames": 11} |
+| Tools/Artifacts/Room699/CodexReplay699PlayerRepeatD2-frame-journal-slow-frames.json | 496.273 | {"rows": 4571, "truncatedRows": 0, "above33": 7, "slowFrames": 12} |
+| Tools/Artifacts/Room699/CodexReplay699PlayerTitleD-frame-journal-slow-frames.json | 493.630 | {"rows": 4150, "truncatedRows": 0, "above33": 2, "slowFrames": 10} |
+
+## FB-065: Room700 Canonical guarded Appendix Gallery metadata-backed quarantine/entry/cancel/regressions / Room regression (open)
+
+**Where:** Every complete measured row above16.67ms of Room700 attempts, including post-handoff rows. Mixed setup/diagnostic/active costs; native acceptance remains open.
+
+**Likely cause:** Mixed setup, transition, diagnostic capture and existing canonical rendering/allocation/readback costs; representative active attribution remains open.
+
+**Likely solution:** Attribute representative active frames after correctness, preserving immediate publication and authored pacing. Hard33ms/native acceptance remains open.
+
+Registered failures: `a388501899cad06fc8827ab7`, `854ad62509edc74deb2d5592`, `af7692a9489dc5a001922bad`, `09677803204493552ccf239a`, `76e72f154083c359f46766b8`, `e4424872d2ffa90589450464`, `1275acd970e8af41539e183f`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Room700/CodexRoom700PlayerAppendixA-frame-journal-slow-frames.json | 501.656 | {"rows": 5860, "truncatedRows": 1, "above33": 2, "slowFrames": 5} |
+| Tools/Artifacts/Room700/CodexRoom700PlayerExtraA-frame-journal-slow-frames.json | 230.048 | {"rows": 4877, "truncatedRows": 1, "above33": 3, "slowFrames": 6} |
+| Tools/Artifacts/Room700/CodexRoom700PlayerGalleryA-frame-journal-slow-frames.json | 502.178 | {"rows": 4032, "truncatedRows": 1, "above33": 4, "slowFrames": 15} |
+| Tools/Artifacts/Room700/CodexRoom700PlayerMusicA-frame-journal-reset1-slow-frames.json | 723.772 | {"rows": 2809, "truncatedRows": 1, "above33": 2, "slowFrames": 2} |
+| Tools/Artifacts/Room700/CodexRoom700PlayerMusicA-frame-journal-slow-frames.json | 497.230 | {"rows": 1527, "truncatedRows": 0, "above33": 4, "slowFrames": 16} |
+| Tools/Artifacts/Room700/CodexRoom700PlayerRepeatA-frame-journal-slow-frames.json | 662.224 | {"rows": 5181, "truncatedRows": 0, "above33": 10, "slowFrames": 23} |
+| Tools/Artifacts/Room700/CodexRoom700PlayerTitleA-frame-journal-slow-frames.json | 492.798 | {"rows": 4197, "truncatedRows": 1, "above33": 2, "slowFrames": 7} |
+
+## FB-066: Room701 collection entry correction and user numeric-only timing (open)
+
+**Where:** Complete numeric-only projected user700 rows and subsequent guarded701 diagnostic/acceptance frames; no unguarded user labels/images/voices inspected.
+
+**Likely cause:** Mixed preparation/loading/active costs; first user menu transition completes. Confirmed late-preparation raw/native packed key mismatch corrected; remaining active costs need attribution.
+
+**Likely solution:** Correct the first native/preparation ownership mismatch, then attribute slow active frames without changing authored waits.
+
+Registered failures: `f0c0b33bcceeae9b01a01912`, `65fe3b5e3263f5e04aea12f2`, `85c48d4ceedf93e393e9109f`, `cc4e7540bb82ac5a24f0cda3`, `6128e08478c9b86110232834`, `5327eb833d8ce819405aed92`, `10447f65bb57d62812220e62`, `80fbcfaa2f5ead49d9ab3bf5`, `b7d83f96061e288191393654`, `bde81d5a3b5ed3ebecd6eb7f`, `c1b64cb81fe61f72df2082c8`, `8d08779c3dbb54b212ccbfba`, `fdffbd5b313aa34c48a0e14e`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Room701/CodexRoom700User-20261024-100024-numeric.json | 408.257 | Every complete >16.67ms numeric row retained in slowFrames; mixed user setup/active scope, hard33ms open. |
+| Tools/Artifacts/Room701/CodexRoom700User-20261024-101118-numeric.json | 392.794 | Every complete >16.67ms numeric row retained in slowFrames; mixed user setup/active scope, hard33ms open. |
+| Tools/Artifacts/Room701/CodexRoom701PlayerGalleryB-frame-journal-slow-frames.json | 493.064 | {"rows": 32569, "truncatedRows": 0, "above33": 3, "slowFrames": 7} |
+| Tools/Artifacts/Room701/CodexRoom701PlayerReplayB-frame-journal-slow-frames.json | 514.448 | {"rows": 38537, "truncatedRows": 1, "above33": 6, "slowFrames": 16} |
+| Tools/Artifacts/Room701/CodexRoom701PlayerGalleryC-frame-journal-slow-frames.json | 589.151 | {"rows": 27661, "truncatedRows": 1, "above33": 4, "slowFrames": 18} |
+| Tools/Artifacts/Room701/CodexRoom701PlayerReplayC-frame-journal-slow-frames.json | 548.366 | {"rows": 35832, "truncatedRows": 1, "above33": 6, "slowFrames": 17} |
+| Tools/Artifacts/Room701/CodexRoom701PlayerAppendixD-frame-journal-slow-frames.json | 495.957 | {"rows": 5235, "truncatedRows": 1, "above33": 2, "slowFrames": 6} |
+| Tools/Artifacts/Room701/CodexRoom701PlayerExtraD-frame-journal-slow-frames.json | 220.505 | {"rows": 4171, "truncatedRows": 1, "above33": 3, "slowFrames": 7} |
+| Tools/Artifacts/Room701/CodexRoom701PlayerGalleryD-frame-journal-slow-frames.json | 529.913 | {"rows": 28459, "truncatedRows": 1, "above33": 3, "slowFrames": 12} |
+| Tools/Artifacts/Room701/CodexRoom701PlayerMusicD-frame-journal-reset1-slow-frames.json | 531.524 | {"rows": 3508, "truncatedRows": 1, "above33": 2, "slowFrames": 3} |
+| Tools/Artifacts/Room701/CodexRoom701PlayerMusicD-frame-journal-slow-frames.json | 507.200 | {"rows": 1803, "truncatedRows": 0, "above33": 3, "slowFrames": 8} |
+| Tools/Artifacts/Room701/CodexRoom701PlayerRepeatD-frame-journal-slow-frames.json | 512.190 | {"rows": 35030, "truncatedRows": 0, "above33": 6, "slowFrames": 20} |
+| Tools/Artifacts/Room701/CodexRoom701PlayerTitleD-frame-journal-slow-frames.json | 499.098 | {"rows": 4098, "truncatedRows": 1, "above33": 2, "slowFrames": 6} |
+
+## FB-067: Room702 remaining Replay preparation and confirmed Gallery user numeric timing (open)
+
+**Where:** Every complete >16.67ms row in numeric-only user projection and subsequent guarded702 journals. Mixed setup/diagnostic/active scope; no user labels/text/pixels/voices.
+
+**Likely cause:** Normal Replay preparation differs from opaque fast playback; specific failure unknown. Mixed visible user/preparation/active frame costs remain unattributed.
+
+**Likely solution:** Exercise common preparation under pre-lookup opaque guards; correct proven failure before performance attribution, preserve authored timing/state.
+
+Registered failures: `9acb74713d77dabc5b1e3253`, `d174d0e84e5c432a6dd536cf`, `0cddf8f9ff1499417ea88ae0`, `0d83c9328ed2a2391628ace7`, `bed24d77aa89559154e0efeb`, `542891e41f18266187f20735`, `c15b594935faa9a5a35d79ee`, `a4ef094e43938b7e5e1a3fff`, `c2c5a86941df9d8a8d4d0448`, `3386334ee427904344c2b724`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Room702/user-numeric.json | 426.644 | All46085 slow numeric rows retained in slowFrames;91828 complete rows; no rejected row. Hard33ms/loading2s/native/C3 open. |
+| Tools/Artifacts/Room702/CodexRoom702PlayerAppendixB-frame-journal-slow-frames.json | 490.301 | {"rows": 4932, "truncatedRows": 0, "above33": 3, "slowFrames": 8} |
+| Tools/Artifacts/Room702/CodexRoom702PlayerExtraB-frame-journal-slow-frames.json | 181.198 | {"rows": 4685, "truncatedRows": 1, "above33": 3, "slowFrames": 9} |
+| Tools/Artifacts/Room702/CodexRoom702PlayerGalleryB-frame-journal-slow-frames.json | 500.879 | {"rows": 3507, "truncatedRows": 1, "above33": 5, "slowFrames": 13} |
+| Tools/Artifacts/Room702/CodexRoom702PlayerMusicB-frame-journal-reset1-slow-frames.json | 536.884 | {"rows": 2464, "truncatedRows": 0, "above33": 3, "slowFrames": 4} |
+| Tools/Artifacts/Room702/CodexRoom702PlayerMusicB-frame-journal-slow-frames.json | 570.487 | {"rows": 1451, "truncatedRows": 0, "above33": 4, "slowFrames": 12} |
+| Tools/Artifacts/Room702/CodexRoom702PlayerRepeatB-frame-journal-slow-frames.json | 527.310 | {"rows": 35024, "truncatedRows": 1, "above33": 9, "slowFrames": 23} |
+| Tools/Artifacts/Room702/CodexRoom702PlayerReplayA-frame-journal-slow-frames.json | 504.721 | {"rows": 8833, "truncatedRows": 1, "above33": 4, "slowFrames": 19} |
+| Tools/Artifacts/Room702/CodexRoom702PlayerTitleB-frame-journal-slow-frames.json | 499.580 | {"rows": 4224, "truncatedRows": 0, "above33": 2, "slowFrames": 6} |
+
+## FB-068: Replay703 bounded three-root common preparation and regressions (open)
+
+**Where:** Every complete measured >16.67ms row of guarded703 players, mixed setup/diagnostic/active scope. No user protected labels/images/voices inspected.
+
+**Likely cause:** Existing canonical preparation/rendering/readback and authored transition costs; representative active attribution remains open.
+
+**Likely solution:** Attribute active costs after correctness, preserve immediate complete publication/state/RNG and authored pacing; hard33ms/loading2s/native/C3 remain open.
+
+Registered failures: `bbcfdf56d1e9c2c82da64b7a`, `0aa590a9407ff21e903930a0`, `80a16c58d3f8a07c0ad1c190`, `a8ea555be84c45e554773e06`, `060d5fb5c044087f017186ef`, `e88d23e753dfa3bcc5c70bcb`, `c367664df47547d194c098fa`, `baa66c7f1694fcc176971439`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Room703/CodexReplay703PlayerAppendixB-frame-journal-slow-frames.json | 492.289 | {"rows": 4602, "truncatedRows": 1, "above33": 2, "slowFrames": 7} |
+| Tools/Artifacts/Room703/CodexReplay703PlayerBatchA-frame-journal-slow-frames.json | 503.463 | {"rows": 18904, "truncatedRows": 1, "above33": 5, "slowFrames": 11} |
+| Tools/Artifacts/Room703/CodexReplay703PlayerBatchB-frame-journal-slow-frames.json | 578.895 | {"rows": 67362, "truncatedRows": 1, "above33": 14, "slowFrames": 26} |
+| Tools/Artifacts/Room703/CodexReplay703PlayerExtraB-frame-journal-slow-frames.json | 198.059 | {"rows": 5110, "truncatedRows": 1, "above33": 3, "slowFrames": 6} |
+| Tools/Artifacts/Room703/CodexReplay703PlayerGalleryB-frame-journal-slow-frames.json | 500.771 | {"rows": 4537, "truncatedRows": 1, "above33": 3, "slowFrames": 6} |
+| Tools/Artifacts/Room703/CodexReplay703PlayerMusicB-frame-journal-reset1-slow-frames.json | 741.435 | {"rows": 3325, "truncatedRows": 1, "above33": 2, "slowFrames": 3} |
+| Tools/Artifacts/Room703/CodexReplay703PlayerMusicB-frame-journal-slow-frames.json | 522.375 | {"rows": 1566, "truncatedRows": 0, "above33": 4, "slowFrames": 9} |
+| Tools/Artifacts/Room703/CodexReplay703PlayerTitleB-frame-journal-slow-frames.json | 499.205 | {"rows": 3247, "truncatedRows": 1, "above33": 2, "slowFrames": 5} |
+
+## FB-069: Room704 Canonical guarded Appendix Gallery metadata-backed quarantine/entry/cancel/regressions / Room regression (open)
+
+**Where:** Every complete measured row above16.67ms of Room704 attempts, including post-handoff rows. Mixed setup/diagnostic/active costs; native acceptance remains open.
+
+**Likely cause:** Mixed setup, transition, diagnostic capture and existing canonical rendering/allocation/readback costs; representative active attribution remains open.
+
+**Likely solution:** Attribute representative active frames after correctness, preserving immediate publication and authored pacing. Hard33ms/native acceptance remains open.
+
+Registered failures: `2ac890b0ee71250264869eec`, `9894faf39a911f42303843e2`, `0e23d2c14efd089f6074dc5c`, `5bc73acf3dd77f5fce4be573`, `c060e11d39069ee766b6cf97`, `bd835e95c3c850efe4c2888b`, `388f656f7a6e0d6ff4813fd7`, `834632c466936fc5399dba68`, `e3576a983351e0dd646a0786`, `ca8e763e70de00d9e5eb8797`, `b3ccfb87f3533509a9f8c818`, `baa4eb20c8e214f853637f4c`, `64ed8a5485283bd438f2b9eb`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Collection704/CodexCollection704PlayerAppendixI-frame-journal-slow-frames.json | 515.049 | {"rows": 6044, "truncatedRows": 0, "above33": 2, "slowFrames": 7} |
+| Tools/Artifacts/Collection704/CodexCollection704PlayerCatalogB-frame-journal-slow-frames.json | 0.000 | {"rows": 0, "truncatedRows": 0, "above33": 0, "slowFrames": 0} |
+| Tools/Artifacts/Collection704/CodexCollection704PlayerCatalogC-frame-journal-slow-frames.json | 769.984 | {"rows": 84736, "truncatedRows": 1, "above33": 20, "slowFrames": 37} |
+| Tools/Artifacts/Collection704/CodexCollection704PlayerCatalogD-frame-journal-slow-frames.json | 747.545 | {"rows": 335461, "truncatedRows": 1, "above33": 26, "slowFrames": 50} |
+| Tools/Artifacts/Collection704/CodexCollection704PlayerCatalogE-frame-journal-slow-frames.json | 1109.949 | {"rows": 344326, "truncatedRows": 0, "above33": 23, "slowFrames": 36} |
+| Tools/Artifacts/Collection704/CodexCollection704PlayerCatalogG-frame-journal-slow-frames.json | 559.651 | {"rows": 348157, "truncatedRows": 1, "above33": 23, "slowFrames": 44} |
+| Tools/Artifacts/Collection704/CodexCollection704PlayerCatalogH-frame-journal-slow-frames.json | 553.744 | {"rows": 146153, "truncatedRows": 1, "above33": 26, "slowFrames": 51} |
+| Tools/Artifacts/Collection704/CodexCollection704PlayerCatalogI-frame-journal-slow-frames.json | 561.476 | {"rows": 796286, "truncatedRows": 1, "above33": 143, "slowFrames": 221} |
+| Tools/Artifacts/Collection704/CodexCollection704PlayerClothingH-frame-journal-slow-frames.json | 529.004 | {"rows": 3976, "truncatedRows": 1, "above33": 3, "slowFrames": 8} |
+| Tools/Artifacts/Collection704/CodexCollection704PlayerClothingI-frame-journal-slow-frames.json | 545.282 | {"rows": 5124, "truncatedRows": 1, "above33": 3, "slowFrames": 8} |
+| Tools/Artifacts/Collection704/CodexCollection704PlayerExtraI-frame-journal-slow-frames.json | 202.474 | {"rows": 4600, "truncatedRows": 0, "above33": 3, "slowFrames": 6} |
+| Tools/Artifacts/Collection704/CodexCollection704PlayerMusicI-frame-journal-reset1-slow-frames.json | 605.403 | {"rows": 3842, "truncatedRows": 0, "above33": 1, "slowFrames": 3} |
+| Tools/Artifacts/Collection704/CodexCollection704PlayerMusicI-frame-journal-slow-frames.json | 501.146 | {"rows": 1564, "truncatedRows": 0, "above33": 3, "slowFrames": 10} |
+| Tools/Artifacts/Collection704/CodexCollection704PlayerTitleI-frame-journal-slow-frames.json | 502.434 | {"rows": 5077, "truncatedRows": 0, "above33": 2, "slowFrames": 10} |
+
+## FB-070: Room705 Canonical guarded Appendix Gallery metadata-backed quarantine/entry/cancel/regressions / Room regression (open)
+
+**Where:** Every complete measured row above16.67ms of Room705 attempts, including post-handoff rows. Mixed setup/diagnostic/active costs; native acceptance remains open.
+
+**Likely cause:** Mixed setup, transition, diagnostic capture and existing canonical rendering/allocation/readback costs; representative active attribution remains open.
+
+**Likely solution:** Attribute representative active frames after correctness, preserving immediate publication and authored pacing. Hard33ms/native acceptance remains open.
+
+Registered failures: `9b8466dd7966fd0d86960166`, `8294953b550e140d0535da44`, `d07139aa72a316cbafa29515`, `2a5f7b04b02bd8784e3dbb3a`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Enhance705/CodexEnhance705PlayerA-frame-journal-slow-frames.json | 2471.511 | {"rows": 5383, "truncatedRows": 1, "above33": 53, "slowFrames": 667} |
+| Tools/Artifacts/Enhance705/CodexEnhance705PlayerB-frame-journal-slow-frames.json | 1866.679 | {"rows": 12033, "truncatedRows": 1, "above33": 59, "slowFrames": 679} |
+| Tools/Artifacts/Enhance705/CodexEnhance705PlayerC-frame-journal-slow-frames.json | 1928.168 | {"rows": 10705, "truncatedRows": 1, "above33": 56, "slowFrames": 688} |
+| Tools/Artifacts/Enhance705/CodexEnhance705PlayerCraftC-frame-journal-slow-frames.json | 1901.482 | {"rows": 13701, "truncatedRows": 0, "above33": 63, "slowFrames": 717} |
+
+## FB-071: Enhance706 native Workshop clothing/board/purchase/options/Gem interactions and exact-binary regressions (open)
+
+**Where:** Every complete measured row above16.67ms of Room706 attempts, including post-handoff rows. Mixed setup/diagnostic/active costs; native acceptance remains open.
+
+**Likely cause:** Mixed setup, transition, diagnostic capture and existing canonical rendering/allocation/readback costs; representative active attribution remains open.
+
+**Likely solution:** Attribute representative active frames after correctness, preserving immediate publication and authored pacing. Hard33ms/native acceptance remains open.
+
+Registered failures: `e3d2f9dbc45117be9fb5dbb0`, `82cb42ee54c72aa6cd546843`, `29226a43dce08736bcdf4c81`, `9edad8f56bde89acbca655e0`, `2d2932b570a2576dce3a6855`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Enhance706/CodexEnhance706PlayerB-frame-journal-slow-frames.json | 0.000 | {"rows": 0, "truncatedRows": 0, "above33": 0, "slowFrames": 0} |
+| Tools/Artifacts/Enhance706/CodexEnhance706PlayerB2-frame-journal-slow-frames.json | 1837.913 | {"rows": 5182, "truncatedRows": 0, "above33": 59, "slowFrames": 712} |
+| Tools/Artifacts/Enhance706/CodexEnhance706PlayerC-frame-journal-slow-frames.json | 1819.012 | {"rows": 24904, "truncatedRows": 1, "above33": 61, "slowFrames": 701} |
+| Tools/Artifacts/Enhance706/CodexEnhance706PlayerCraftC-frame-journal-slow-frames.json | 1925.005 | {"rows": 13823, "truncatedRows": 0, "above33": 61, "slowFrames": 727} |
+| Tools/Artifacts/Enhance706/CodexEnhance706PlayerEntryC-frame-journal-slow-frames.json | 1988.784 | {"rows": 11010, "truncatedRows": 1, "above33": 57, "slowFrames": 698} |
+| Tools/Artifacts/Enhance706/CodexEnhance706PlayerTitleC-frame-journal-slow-frames.json | 99.986 | {"rows": 3144, "truncatedRows": 1, "above33": 2, "slowFrames": 8} |
+
+## FB-072: Opcode707 shared-build cross-mode audit and Workshop-to-Church regression, including failed combat-input attempt (open)
+
+**Where:** Every complete measured row above16.67ms of Room707 attempts, including post-handoff rows. Mixed setup/diagnostic/active costs; native acceptance remains open.
+
+**Likely cause:** Mixed setup, transition, diagnostic capture and existing canonical rendering/allocation/readback costs; representative active attribution remains open.
+
+**Likely solution:** Attribute representative active frames after correctness, preserving immediate publication and authored pacing. Hard33ms/native acceptance remains open.
+
+Registered failures: `33cdd2e53ac42c8b302d6eca`, `281e3912cbeacd5b84e1357e`, `fd17cd400ec0cc9041ec1a54`, `10be225b2b8a749afc77dbc2`, `40315d2ce05e99fe555b23ee`, `4dddcbf41bb5e970aa813d6f`, `539e54ae55698c110e38c336`, `12294e8c899e24e3e33e2c19`, `88cb3c0badbf7096ad46b66c`, `adb56d49c03146b71a1fc945`, `2d73e06b43bf1d36dbf19cda`, `e440f27452b9109b9067ed57`, `e0bc1e8c882e31ddb17d8740`, `3340c98668cff5cfd49ae1d3`, `2f08132b1fa353fe99404678`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Opcode707/CodexOpcode707PlayerB-frame-journal-slow-frames.json | 1886.394 | {"rows": 29733, "truncatedRows": 1, "above33": 76, "slowFrames": 743} |
+| Tools/Artifacts/Opcode707/CodexOpcode707PlayerArenaC-frame-journal-slow-frames.json | 718.454 | {"rows": 31310, "truncatedRows": 1, "above33": 13, "slowFrames": 52} |
+| Tools/Artifacts/Opcode707/CodexOpcode707PlayerChurchC-frame-journal-slow-frames.json | 1996.320 | {"rows": 34106, "truncatedRows": 1, "above33": 77, "slowFrames": 755} |
+| Tools/Artifacts/Opcode707/CodexOpcode707PlayerMapC-frame-journal-slow-frames.json | 531.340 | {"rows": 2569, "truncatedRows": 0, "above33": 9, "slowFrames": 18} |
+| Tools/Artifacts/Opcode707/CodexOpcode707PlayerVNC-frame-journal-slow-frames.json | 1867.694 | {"rows": 13913, "truncatedRows": 0, "above33": 62, "slowFrames": 708} |
+| Tools/Artifacts/Opcode707/CodexOpcode707PlayerAppendixC-frame-journal-slow-frames.json | 496.368 | {"rows": 4539, "truncatedRows": 1, "above33": 3, "slowFrames": 7} |
+| Tools/Artifacts/Opcode707/CodexOpcode707PlayerArenaEntryC-frame-journal-slow-frames.json | 625.384 | {"rows": 4679, "truncatedRows": 1, "above33": 12, "slowFrames": 34} |
+| Tools/Artifacts/Opcode707/CodexOpcode707PlayerEntryC-frame-journal-slow-frames.json | 1808.913 | {"rows": 12150, "truncatedRows": 0, "above33": 58, "slowFrames": 702} |
+| Tools/Artifacts/Opcode707/CodexOpcode707PlayerExtraC-frame-journal-slow-frames.json | 185.376 | {"rows": 3465, "truncatedRows": 1, "above33": 3, "slowFrames": 10} |
+| Tools/Artifacts/Opcode707/CodexOpcode707PlayerGalleryC-frame-journal-slow-frames.json | 569.342 | {"rows": 4368, "truncatedRows": 1, "above33": 4, "slowFrames": 9} |
+| Tools/Artifacts/Opcode707/CodexOpcode707PlayerManualC-frame-journal-slow-frames.json | 1945.695 | {"rows": 12431, "truncatedRows": 1, "above33": 56, "slowFrames": 709} |
+| Tools/Artifacts/Opcode707/CodexOpcode707PlayerMusicC-frame-journal-reset1-slow-frames.json | 737.828 | {"rows": 1775, "truncatedRows": 1, "above33": 2, "slowFrames": 4} |
+| Tools/Artifacts/Opcode707/CodexOpcode707PlayerMusicC-frame-journal-slow-frames.json | 530.019 | {"rows": 1472, "truncatedRows": 0, "above33": 4, "slowFrames": 13} |
+| Tools/Artifacts/Opcode707/CodexOpcode707PlayerReplayC-frame-journal-slow-frames.json | 528.425 | {"rows": 766329, "truncatedRows": 0, "above33": 146, "slowFrames": 229} |
+| Tools/Artifacts/Opcode707/CodexOpcode707PlayerTitleC-frame-journal-slow-frames.json | 113.231 | {"rows": 4693, "truncatedRows": 1, "above33": 2, "slowFrames": 9} |
+
+## FB-073: Unified708 shared-build routes / input driver diagnostics (open)
+
+**Where:** Every complete measured row above16.67ms of Room708 attempts, including post-handoff rows. Mixed setup/diagnostic/active costs; native acceptance remains open.
+
+**Likely cause:** Mixed setup, transition, diagnostic capture and existing canonical rendering/allocation/readback costs; representative active attribution remains open.
+
+**Likely solution:** Attribute representative active frames after correctness, preserving immediate publication and authored pacing. Hard33ms/native acceptance remains open.
+
+Registered failures: `79c48d40b07f756a1d0afdd9`, `3e2eb07feb1913d86dcc8008`, `282baf34f7be00ea68d4ce8d`, `26659b286cbb5ccaeaae3347`, `2d5590a7f3f1dc9f3d214e60`, `58c810b64ce405dd8d92e187`, `fb8460a336a2c0fb0805f901`, `4fa6d71cfdcbf33b0a13f5a6`, `bf4cd9e2c7d688d9bb3d8a5a`, `0ebc2e0f5e0f898be025866d`, `557f266ca7fe1dc97594a74d`, `9b73924e38d1a00490a69de0`, `47646d6c47c7063e7d8ffd71`, `98721ad25a12d51c2b7f180e`, `f5e1cabe8bd230036ea69a2f`, `bb8916c8e2f7dffcb08c6ffd`, `519f01734022faf75dd1e88e`, `f71257229274280237cd3204`, `11565ab2996efd266b872d8e`, `c4f657d788fd83e93b9ddd1b`, `b2593b1bf859ff52b5f04e6f`, `ccfe1f551151fcaf7936a3e6`, `9bb627fb05a43427dbdd65fc`, `bf2d4f4646158c007237c1cd`, `8a66a66feb1096f84be1a34a`, `bead6b369c18f1782b7e79a8`, `ab6d89a9f5f7660939439567`, `baab699e3ae65478f4cab825`, `8fe5ec747839698de2d6ee8f`, `2d890ee05a2895ffd57ed322`, `48dc20b2d012207132148481`, `b7fd79411ac85892abbb4616`, `1d60f9e9fea08a7843aefe12`, `141c60fab84d80932a8035e1`, `29947e28957487290147a23c`, `d17c0f17f0287f58d766b6dc`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Unified708/CodexUnified708PlayerArenaA-frame-journal-slow-frames.json | 630.040 | {"rows": 31288, "truncatedRows": 1, "above33": 15, "slowFrames": 55} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerArenaB-frame-journal-slow-frames.json | 773.490 | {"rows": 34538, "truncatedRows": 1, "above33": 16, "slowFrames": 68} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerArenaC2-frame-journal-slow-frames.json | 582.038 | {"rows": 31653, "truncatedRows": 0, "above33": 17, "slowFrames": 67} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerArenaD-frame-journal-slow-frames.json | 604.337 | {"rows": 31677, "truncatedRows": 1, "above33": 13, "slowFrames": 47} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerArenaE-frame-journal-slow-frames.json | 604.392 | {"rows": 31599, "truncatedRows": 1, "above33": 11, "slowFrames": 42} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerArenaEntryF-frame-journal-slow-frames.json | 622.180 | {"rows": 3963, "truncatedRows": 0, "above33": 14, "slowFrames": 29} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerArenaF-frame-journal-slow-frames.json | 613.267 | {"rows": 5112, "truncatedRows": 0, "above33": 14, "slowFrames": 40} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerChurchF-frame-journal-slow-frames.json | 2232.968 | {"rows": 37604, "truncatedRows": 0, "above33": 65, "slowFrames": 716} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerExtraF-frame-journal-slow-frames.json | 227.511 | {"rows": 3873, "truncatedRows": 1, "above33": 3, "slowFrames": 8} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerGalleryF-frame-journal-slow-frames.json | 528.652 | {"rows": 4180, "truncatedRows": 1, "above33": 3, "slowFrames": 7} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerMapF-frame-journal-slow-frames.json | 511.734 | {"rows": 2501, "truncatedRows": 0, "above33": 9, "slowFrames": 20} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerReplayF-frame-journal-slow-frames.json | 573.504 | {"rows": 284794, "truncatedRows": 1, "above33": 45, "slowFrames": 80} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerTitleF-frame-journal-slow-frames.json | 84.709 | {"rows": 5255, "truncatedRows": 0, "above33": 2, "slowFrames": 7} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerVNF-frame-journal-slow-frames.json | 1863.149 | {"rows": 13987, "truncatedRows": 0, "above33": 59, "slowFrames": 695} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerAppendixG-frame-journal-slow-frames.json | 531.696 | {"rows": 5349, "truncatedRows": 1, "above33": 3, "slowFrames": 7} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerArenaEntryG-frame-journal-slow-frames.json | 620.589 | {"rows": 5259, "truncatedRows": 1, "above33": 14, "slowFrames": 44} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerArenaG-frame-journal-slow-frames.json | 593.953 | {"rows": 4865, "truncatedRows": 0, "above33": 11, "slowFrames": 33} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerChurchG-frame-journal-slow-frames.json | 1827.399 | {"rows": 35370, "truncatedRows": 0, "above33": 68, "slowFrames": 713} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerDungeonG-frame-journal-slow-frames.json | 343.267 | {"rows": 4327, "truncatedRows": 0, "above33": 5, "slowFrames": 39} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerEntryG-frame-journal-slow-frames.json | 1887.537 | {"rows": 12139, "truncatedRows": 0, "above33": 58, "slowFrames": 673} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerExtraG-frame-journal-slow-frames.json | 188.885 | {"rows": 4749, "truncatedRows": 1, "above33": 3, "slowFrames": 8} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerFieldG-frame-journal-slow-frames.json | 508.360 | {"rows": 7739, "truncatedRows": 1, "above33": 4, "slowFrames": 18} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerGalleryG-frame-journal-slow-frames.json | 560.363 | {"rows": 5074, "truncatedRows": 1, "above33": 4, "slowFrames": 9} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerGeneratedG-frame-journal-slow-frames.json | 398.961 | {"rows": 3299, "truncatedRows": 1, "above33": 4, "slowFrames": 29} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerManualG-frame-journal-slow-frames.json | 1829.015 | {"rows": 9501, "truncatedRows": 1, "above33": 54, "slowFrames": 682} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerMapEntryG-frame-journal-slow-frames.json | 80.765 | {"rows": 1675, "truncatedRows": 0, "above33": 1, "slowFrames": 7} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerMapG-frame-journal-slow-frames.json | 523.091 | {"rows": 2703, "truncatedRows": 0, "above33": 8, "slowFrames": 17} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerMusicG-frame-journal-reset1-slow-frames.json | 813.895 | {"rows": 2980, "truncatedRows": 1, "above33": 2, "slowFrames": 3} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerMusicG-frame-journal-slow-frames.json | 521.440 | {"rows": 1499, "truncatedRows": 0, "above33": 4, "slowFrames": 13} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerReplayG-frame-journal-slow-frames.json | 544.187 | {"rows": 810216, "truncatedRows": 1, "above33": 147, "slowFrames": 220} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerRoomTitleG-frame-journal-slow-frames.json | 527.390 | {"rows": 4908, "truncatedRows": 1, "above33": 2, "slowFrames": 5} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerShinaG-frame-journal-slow-frames.json | 450.181 | {"rows": 5823, "truncatedRows": 1, "above33": 7, "slowFrames": 25} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerStateReadG-frame-journal-slow-frames.json | 1871.954 | {"rows": 5548, "truncatedRows": 0, "above33": 52, "slowFrames": 677} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerStateWriteG-frame-journal-slow-frames.json | 1899.331 | {"rows": 5593, "truncatedRows": 0, "above33": 53, "slowFrames": 670} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerTitleG-frame-journal-slow-frames.json | 95.213 | {"rows": 3545, "truncatedRows": 1, "above33": 2, "slowFrames": 7} |
+| Tools/Artifacts/Unified708/CodexUnified708PlayerVNG-frame-journal-slow-frames.json | 1882.078 | {"rows": 14027, "truncatedRows": 0, "above33": 62, "slowFrames": 711} |
+
+## FB-074: Save709 native save-boundary and guarded Workshop/System listing routes (open)
+
+**Where:** Every complete measured row above16.67ms of Room709 attempts, including post-handoff rows. Mixed setup/diagnostic/active costs; native acceptance remains open.
+
+**Likely cause:** Mixed setup, transition, diagnostic capture and existing canonical rendering/allocation/readback costs; representative active attribution remains open.
+
+**Likely solution:** Attribute representative active frames after correctness, preserving immediate publication and authored pacing. Hard33ms/native acceptance remains open.
+
+Registered failures: `7f33e53f6ae2f20253b6eb6a`, `abc658eb021099b20de960a1`, `32a8707fd967efcdea0bb925`, `7e984a8afb63b7602a41b749`, `cdd85c1c91b5f30b4177675f`, `48a5e09c733af173bde56718`, `81f8969f6cb6c2bb45cfaad4`, `fd2592e2b13b773351fc0391`, `fc10caf45b9b04fa9d58c418`, `0ca9a484c000cfa1f604c3ff`, `3a183b57fead48e4fe4dc56c`, `5f7531cf5cec45d66f7bec9f`, `bd33294a5aa61d138f9ff60d`, `d11ee1b5ad697b2e3e5fd172`, `5d3bada76b907ae63391814e`, `4e1a5f61d35a4417efec30be`, `8bc171fd86b9fd4eba5466eb`, `907610746dec47f2d204919d`, `022c7761362e297a580a4654`, `a43506a68492c0aa42486b82`, `159e523160918ce3f0a7b887`, `c25d7e3271a48f68256c07c7`, `e67c2eb983a86d3cb60de7e5`, `c2bc62290243987413c33236`, `e7d9e0555b3f74636afc88cc`, `0afbe8adf2896c73a420891f`, `e6d6fc7e19c3bec4aaddfef9`, `7166fb5f5febbfbba22eb338`, `7d12c32d002ebea3f1132b4f`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save709/CodexSave709PlayerSaveA-frame-journal-slow-frames.json | 1833.782 | {"rows": 5531, "truncatedRows": 0, "above33": 57, "slowFrames": 683} |
+| Tools/Artifacts/Save709/CodexSave709PlayerArenaB-frame-journal-slow-frames.json | 620.456 | {"rows": 4733, "truncatedRows": 0, "above33": 13, "slowFrames": 36} |
+| Tools/Artifacts/Save709/CodexSave709PlayerArenaEntryB-frame-journal-slow-frames.json | 0.000 | {"rows": 0, "truncatedRows": 0, "above33": 0, "slowFrames": 0} |
+| Tools/Artifacts/Save709/CodexSave709PlayerChurchB-frame-journal-slow-frames.json | 1854.722 | {"rows": 37052, "truncatedRows": 1, "above33": 79, "slowFrames": 747} |
+| Tools/Artifacts/Save709/CodexSave709PlayerMapB-frame-journal-slow-frames.json | 553.999 | {"rows": 2448, "truncatedRows": 0, "above33": 8, "slowFrames": 19} |
+| Tools/Artifacts/Save709/CodexSave709PlayerSaveB-frame-journal-slow-frames.json | 1812.716 | {"rows": 12901, "truncatedRows": 1, "above33": 56, "slowFrames": 679} |
+| Tools/Artifacts/Save709/CodexSave709PlayerVNB-frame-journal-slow-frames.json | 1950.770 | {"rows": 13895, "truncatedRows": 0, "above33": 70, "slowFrames": 730} |
+| Tools/Artifacts/Save709/CodexSave709PlayerAppendixC-frame-journal-slow-frames.json | 505.830 | {"rows": 5884, "truncatedRows": 1, "above33": 2, "slowFrames": 10} |
+| Tools/Artifacts/Save709/CodexSave709PlayerArenaC-frame-journal-slow-frames.json | 617.824 | {"rows": 4663, "truncatedRows": 0, "above33": 12, "slowFrames": 40} |
+| Tools/Artifacts/Save709/CodexSave709PlayerArenaEntryC-frame-journal-slow-frames.json | 638.300 | {"rows": 4272, "truncatedRows": 1, "above33": 14, "slowFrames": 28} |
+| Tools/Artifacts/Save709/CodexSave709PlayerChurchC-frame-journal-slow-frames.json | 1885.569 | {"rows": 34308, "truncatedRows": 1, "above33": 76, "slowFrames": 720} |
+| Tools/Artifacts/Save709/CodexSave709PlayerDungeonC-frame-journal-slow-frames.json | 338.112 | {"rows": 4019, "truncatedRows": 1, "above33": 6, "slowFrames": 34} |
+| Tools/Artifacts/Save709/CodexSave709PlayerEntryC-frame-journal-slow-frames.json | 1905.430 | {"rows": 9299, "truncatedRows": 1, "above33": 59, "slowFrames": 707} |
+| Tools/Artifacts/Save709/CodexSave709PlayerExtraC-frame-journal-slow-frames.json | 185.825 | {"rows": 4613, "truncatedRows": 1, "above33": 3, "slowFrames": 7} |
+| Tools/Artifacts/Save709/CodexSave709PlayerFieldC-frame-journal-slow-frames.json | 407.044 | {"rows": 8227, "truncatedRows": 1, "above33": 4, "slowFrames": 24} |
+| Tools/Artifacts/Save709/CodexSave709PlayerGalleryC-frame-journal-slow-frames.json | 570.271 | {"rows": 3972, "truncatedRows": 1, "above33": 4, "slowFrames": 8} |
+| Tools/Artifacts/Save709/CodexSave709PlayerGeneratedC-frame-journal-slow-frames.json | 384.306 | {"rows": 4639, "truncatedRows": 1, "above33": 5, "slowFrames": 34} |
+| Tools/Artifacts/Save709/CodexSave709PlayerManualC-frame-journal-slow-frames.json | 1895.126 | {"rows": 11320, "truncatedRows": 1, "above33": 54, "slowFrames": 695} |
+| Tools/Artifacts/Save709/CodexSave709PlayerMapC-frame-journal-slow-frames.json | 634.095 | {"rows": 2199, "truncatedRows": 0, "above33": 9, "slowFrames": 18} |
+| Tools/Artifacts/Save709/CodexSave709PlayerMapEntryC-frame-journal-slow-frames.json | 82.451 | {"rows": 1427, "truncatedRows": 0, "above33": 1, "slowFrames": 7} |
+| Tools/Artifacts/Save709/CodexSave709PlayerMusicC-frame-journal-reset1-slow-frames.json | 847.261 | {"rows": 2807, "truncatedRows": 1, "above33": 2, "slowFrames": 3} |
+| Tools/Artifacts/Save709/CodexSave709PlayerMusicC-frame-journal-slow-frames.json | 538.539 | {"rows": 1433, "truncatedRows": 0, "above33": 4, "slowFrames": 10} |
+| Tools/Artifacts/Save709/CodexSave709PlayerReplayC-frame-journal-slow-frames.json | 535.139 | {"rows": 759289, "truncatedRows": 1, "above33": 146, "slowFrames": 223} |
+| Tools/Artifacts/Save709/CodexSave709PlayerRoomTitleC-frame-journal-slow-frames.json | 532.429 | {"rows": 4766, "truncatedRows": 0, "above33": 2, "slowFrames": 6} |
+| Tools/Artifacts/Save709/CodexSave709PlayerSaveC-frame-journal-slow-frames.json | 1811.471 | {"rows": 12275, "truncatedRows": 0, "above33": 56, "slowFrames": 693} |
+| Tools/Artifacts/Save709/CodexSave709PlayerShinaC-frame-journal-slow-frames.json | 440.898 | {"rows": 4738, "truncatedRows": 1, "above33": 8, "slowFrames": 39} |
+| Tools/Artifacts/Save709/CodexSave709PlayerStateReadC-frame-journal-slow-frames.json | 1820.613 | {"rows": 5452, "truncatedRows": 0, "above33": 59, "slowFrames": 710} |
+| Tools/Artifacts/Save709/CodexSave709PlayerStateWriteC-frame-journal-slow-frames.json | 1809.858 | {"rows": 5539, "truncatedRows": 0, "above33": 52, "slowFrames": 672} |
+| Tools/Artifacts/Save709/CodexSave709PlayerTitleC-frame-journal-slow-frames.json | 93.218 | {"rows": 4816, "truncatedRows": 1, "above33": 2, "slowFrames": 8} |
+| Tools/Artifacts/Save709/CodexSave709PlayerVNC-frame-journal-slow-frames.json | 1879.560 | {"rows": 14074, "truncatedRows": 0, "above33": 58, "slowFrames": 684} |
+
+## FB-075: Save734 canonical Title to populated listing and unchanged thumbnail guard (open)
+
+**Where:** Every complete measured734player journal row over16.67ms;LOGO/Title/Save and terminal diagnostic costs retained. Mixed setup/active/diagnostic intervals,not native or representative active performance acceptance.
+
+**Likely cause:** Existing cold setup/render/readback/transition and terminal diagnostic work;per-frame fields retained. Native readiness/active cost attribution remains open.
+
+**Likely solution:** Preserve the complete authored publication while resolving load integration;then measure and remove attributable preparation/readback/dispatch stalls. Hard33ms/2s readiness remain open.
+
+Registered failures: `39a335edcf884fb601596472`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save734/playerA-slow-frames.json | 95.781 | {"rows": 1596, "truncatedRows": 1, "slowFrames": 4, "above33": 2} |
+
+## FB-076: Save735 guarded Title-load menu with opaque header-only thumbnails (open)
+
+**Where:** Every complete measured735player journal row over16.67ms; mixed setup/active intervals, no representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication and diagnostic work;per-frame values retained, active attribution incomplete.
+
+**Likely solution:** Resolve load integration then preserve authored atomic publication while removing attributable setup/render/readback stalls;2sreadiness/hard33ms remain open.
+
+Registered failures: `502adc22db75bef61ce8e9c7`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save735/playerA-slow-frames.json | 153.628 | {"rows": 1185, "truncatedRows": 0, "slowFrames": 8, "above33": 3} |
+
+## FB-077: Save736 guarded canonical Title-load CodexLoad736RejectA (open)
+
+**Where:** Every complete measured736journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `152586f0cd319391bf3c047b`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save736/CodexLoad736RejectA-slow-frames.json | 100.262 | {"rows": 1615, "truncatedRows": 1, "slowFrames": 4, "above33": 2} |
+
+## FB-078: Save736 guarded canonical Title-load CodexLoad736PlayerA (open)
+
+**Where:** Every complete measured736journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `1526258056cf6912b5b73107`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save736/CodexLoad736PlayerA-slow-frames.json | 93.261 | {"rows": 1511, "truncatedRows": 0, "slowFrames": 5, "above33": 1} |
+
+## FB-079: Save736 guarded canonical Title-load CodexLoad736PlayerB (open)
+
+**Where:** Every complete measured736journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `696f33ace7aa099c5c52d927`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save736/CodexLoad736PlayerB-slow-frames.json | 133.552 | {"rows": 1635, "truncatedRows": 1, "slowFrames": 5, "above33": 2} |
+
+## FB-080: Save736 guarded canonical Title-load CodexLoad736PlayerC (open)
+
+**Where:** Every complete measured736journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `c9e7aff9b370af178b6a8814`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save736/CodexLoad736PlayerC-slow-frames.json | 92.308 | {"rows": 1528, "truncatedRows": 0, "slowFrames": 7, "above33": 2} |
+
+## FB-081: Save736 guarded canonical Title-load CodexLoad736RejectB (open)
+
+**Where:** Every complete measured736journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `838a8c3333bb3898e6d96534`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save736/CodexLoad736RejectB-slow-frames.json | 95.107 | {"rows": 1505, "truncatedRows": 1, "slowFrames": 12, "above33": 1} |
+
+## FB-082: Save737 guarded canonical Title-load CodexLoad737PlayerA (open)
+
+**Where:** Every complete measured737journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `bc7d421ce9a0f0c7c193564c`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save737/CodexLoad737PlayerA-slow-frames.json | 88.953 | {"rows": 1605, "truncatedRows": 0, "slowFrames": 4, "above33": 2} |
+
+## FB-083: Save738 guarded canonical Title-load CodexLoad738PlayerA (open)
+
+**Where:** Every complete measured738journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `14c6699cf552de39f4979df3`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save738/CodexLoad738PlayerA-slow-frames.json | 179.133 | {"rows": 1752, "truncatedRows": 0, "slowFrames": 5, "above33": 2} |
+
+## FB-084: Save739 guarded canonical Title-load CodexLoad739PlayerA (open)
+
+**Where:** Every complete measured739journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `3b1a79472b48795ba6775a22`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save739/CodexLoad739PlayerA-slow-frames.json | 97.875 | {"rows": 1647, "truncatedRows": 0, "slowFrames": 7, "above33": 3} |
+
+## FB-085: Save740 guarded canonical Title-load CodexLoad740PlayerA (open)
+
+**Where:** Every complete measured740journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `d4bbe87df0ff13c6d3accf31`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save740/CodexLoad740PlayerA-slow-frames.json | 89.121 | {"rows": 1764, "truncatedRows": 0, "slowFrames": 5, "above33": 2} |
+
+## FB-086: Save742 guarded canonical Title-load CodexLoad742PlayerA (open)
+
+**Where:** Every complete measured742journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `3e90e5f4b0115a626033e707`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save742/CodexLoad742PlayerA-slow-frames.json | 113.665 | {"rows": 1372, "truncatedRows": 0, "slowFrames": 5, "above33": 2} |
+
+## FB-087: Save744 guarded canonical Title-load CodexLoad744PlayerA (open)
+
+**Where:** Every complete measured744journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `40a9133ac5d5657946a2b957`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save744/CodexLoad744PlayerA-slow-frames.json | 164.425 | {"rows": 1747, "truncatedRows": 0, "slowFrames": 6, "above33": 3} |
+
+## FB-088: Save745 guarded canonical Title-load CodexLoad745PlayerA (open)
+
+**Where:** Every complete measured745journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `1ef12c196e5d700c6f94cb58`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save745/CodexLoad745PlayerA-slow-frames.json | 102.221 | {"rows": 1793, "truncatedRows": 0, "slowFrames": 5, "above33": 2} |
+
+## FB-089: Save746 guarded canonical Title-load CodexLoad746PlayerA (open)
+
+**Where:** Every complete measured746journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `e57bb1a715590a237e6f1704`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save746/CodexLoad746PlayerA-slow-frames.json | 184.405 | {"rows": 1912, "truncatedRows": 0, "slowFrames": 7, "above33": 3} |
+
+## FB-090: Save750 guarded canonical Title-load CodexLoad750PlayerA (open)
+
+**Where:** Every complete measured750journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `29591cae06268da4ac8c9d02`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save750/CodexLoad750PlayerA-slow-frames.json | 144.359 | {"rows": 1794, "truncatedRows": 0, "slowFrames": 7, "above33": 3} |
+
+## FB-091: Save753 guarded canonical Title-load CodexLoad753PlayerA (open)
+
+**Where:** Every complete measured753journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `982c58dc28f6af503d8385b4`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save753/CodexLoad753PlayerA-slow-frames.json | 105.012 | {"rows": 1804, "truncatedRows": 0, "slowFrames": 8, "above33": 2} |
+
+## FB-092: Save757 guarded canonical Title-load CodexLoad757PlayerA (open)
+
+**Where:** Every complete measured757journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `0bfef1670c8570026589f873`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save757/CodexLoad757PlayerA-slow-frames.json | 136.621 | {"rows": 1724, "truncatedRows": 0, "slowFrames": 7, "above33": 3} |
+
+## FB-093: Save759 guarded canonical Title-load CodexLoad759PlayerA (open)
+
+**Where:** Every complete measured759journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `4a65e8f9ebdd550fea9a176f`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save759/CodexLoad759PlayerA-slow-frames.json | 96.577 | {"rows": 1651, "truncatedRows": 0, "slowFrames": 4, "above33": 3} |
+
+## FB-094: Save762 guarded canonical Title-load CodexLoad762PlayerA (open)
+
+**Where:** Every complete measured762journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `6254784444d9af3522511ed5`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save762/CodexLoad762PlayerA-slow-frames.json | 106.969 | {"rows": 1523, "truncatedRows": 0, "slowFrames": 10, "above33": 3} |
+
+## FB-095: Save764 guarded canonical Title-load CodexLoad764PlayerA (open)
+
+**Where:** Every complete measured764journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `47b1ed98f941b70a41b3cc9c`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save764/CodexLoad764PlayerA-slow-frames.json | 100.314 | {"rows": 1721, "truncatedRows": 0, "slowFrames": 4, "above33": 2} |
+
+## FB-096: Save767 guarded canonical Title-load CodexLoad767PlayerA (open)
+
+**Where:** Every complete measured767journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `63088c718155ea6855f9ac4b`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save767/CodexLoad767PlayerA-slow-frames.json | 104.601 | {"rows": 1376, "truncatedRows": 1, "slowFrames": 7, "above33": 2} |
+
+## FB-097: Save768 guarded canonical Title-load CodexLoad768PlayerA (open)
+
+**Where:** Every complete measured768journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `e99bb4d6a8643e8478b4f6f4`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save768/CodexLoad768PlayerA-slow-frames.json | 94.133 | {"rows": 1461, "truncatedRows": 0, "slowFrames": 7, "above33": 3} |
+
+## FB-098: Save790 guarded canonical Title-load CodexLoad790PlayerA (open)
+
+**Where:** Every complete measured790journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `c3486d9a74a57241658c8bbf`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save790/CodexLoad790PlayerA-slow-frames.json | 143.167 | {"rows": 1774, "truncatedRows": 0, "slowFrames": 5, "above33": 3} |
+
+## FB-099: Save796 guarded canonical Title-load CodexLoad796PlayerA (open)
+
+**Where:** Every complete measured790journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `8bba928053e752f595edf3d7`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save796/CodexLoad796PlayerA-slow-frames.json | 102.063 | {"rows": 1465, "truncatedRows": 0, "slowFrames": 5, "above33": 2} |
+
+## FB-100: Save810 guarded canonical Title-load CodexLoad810PlayerA (open)
+
+**Where:** Every complete measured790journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `f22276775cd0d95b2decf642`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save810/CodexLoad810PlayerA-slow-frames.json | 108.743 | {"rows": 1924, "truncatedRows": 0, "slowFrames": 6, "above33": 3} |
+
+## FB-101: Save814 guarded canonical Title-load CodexLoad814PlayerA (open)
+
+**Where:** Every complete measured790journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `3adc793a6be7502b40a64aaa`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save814/CodexLoad814PlayerA-slow-frames.json | 102.631 | {"rows": 1413, "truncatedRows": 0, "slowFrames": 8, "above33": 3} |
+
+## FB-102: Save818 guarded canonical Title-load CodexLoad818PlayerA (open)
+
+**Where:** Every complete measured790journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `8060a1e4df339b61e5193cfa`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save818/CodexLoad818PlayerA-slow-frames.json | 104.512 | {"rows": 1441, "truncatedRows": 0, "slowFrames": 8, "above33": 3} |
+
+## FB-103: Save828 first private native framebuffer Map/Town (open)
+
+**Where:** Headless native-owned selectedMap/Town complete private passes including first capture/readback/copy/Present; synthetic caller, no Unity/native visual/ordinary interaction or representative gameplay performance acceptance.
+
+**Likely cause:** First-use private composition/readback/CPU frame copy and native Present; phase attribution remains incomplete.
+
+**Likely solution:** Reuse safely prepared immutable data and remove measured loading/readback/compose stalls while preserving complete native state and presentation ordering;2s/33ms gates remain.
+
+Registered failures: `c5c29c223a9c42b96f168cf3`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save828/headless-frame-budget-A.json | 72.208 | {"complete": 8, "slow": 2, "above33": 2} |
+
+## FB-104: Save828 guarded canonical Title-load CodexLoad828PlayerA (open)
+
+**Where:** Every complete measured790journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `1f487f964daeaceffa5875ba`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save828/CodexLoad828PlayerA-slow-frames.json | 103.120 | {"rows": 1756, "truncatedRows": 0, "slowFrames": 5, "above33": 2} |
+
+## FB-105: Save828 actual private first Town native framebuffer (open)
+
+**Where:** Actual Unity828private canonical Town passes inside the Title1A1diagnostic; complete first native composition/readback/clone/Present included. Distinct from outer FB104and constructor14.1s;no representative-gameplay/native/2s/33ms acceptance.
+
+**Likely cause:** First private device composition/GPU synchronization/readback/frame copy/Present; individual attribution unproved.
+
+**Likely solution:** Reuse safely prepared immutable resources and reduce measured first-use GPU/readback cost while retaining native state/order/complete atomic output;2s/hard33ms remain open.
+
+Registered failures: `e05dfa3a6dd6553f8b8621ba`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save828/actual-private-frame-budget-A.json | 65.052 | {"complete": 25, "slow": 1, "above33": 1} |
+
+## FB-106: Save829 actual private first-frame and ordinary day action (open)
+
+**Where:** All emitted private complete samples;every>16.67msretained by source. Firstreadback+ordinaryaction include nativecapture/copy/Present. Denominator unknown where not emitted;not gameplay/native/2s/33msacceptance.
+
+**Likely cause:** Private first-use GPU/readback/copy and publication;action and first-frame phases remain separate.
+
+**Likely solution:** Reduce measured construction/first-use/readback stalls while preserving native input/state/timing/completepublication;2s/hard33msopen.
+
+Registered failures: `608c8a732db8aab519ba00e3`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save829/actual-private-frame-budget-A.json | 69.527 | {"groups": [{"scope": "Firstprivateframe", "logged": 29, "total": 29, "slow": 1}, {"scope": "Ordinaryone-dayaction", "logged": 65, "total": null, "slow": 0}], "above33": 1} |
+
+## FB-107: Save829 guarded canonical Title-load CodexLoad829PlayerA (open)
+
+**Where:** Every complete measured790journal row over16.67ms; setup/active/terminaldiagnostic intervals retained,not representative gameplay/native performance acceptance.
+
+**Likely cause:** Existing cold setup/render/publication/input and terminaldiagnostic costs;individual attribution incomplete.
+
+**Likely solution:** Resolve complete load restoration,then remove attributable setup/readback/render stalls while preserving native atomic publication;2s/hard33ms remain gates.
+
+Registered failures: `1d8c85219bd004032c3c3169`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save829/CodexLoad829PlayerA-slow-frames.json | 92.993 | {"rows": 1526, "truncatedRows": 0, "slowFrames": 8, "above33": 2} |
+
+## FB-108: Save829 headless first-frame and day action (open)
+
+**Where:** Complete private native host passes;first capture/readback/copy/Present included. Synthetic caller;no Unity/native/representative gameplay performance acceptance.
+
+**Likely cause:** Cold composition/GPU synchronization/readback/copy and setup/host scheduling;individual attribution remains unproved.
+
+**Likely solution:** Remove attributable cold/load/readback stalls while preserving authored state,clocks,input,atomic publication and ordering;2s/33ms gates remain.
+
+Registered failures: `651ef040474f496f5340461d`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save830/Save829 headless first-frame and day action-budget-A.json | 73.564 | {"complete": 915, "retained": 75, "slow": 2, "above33": 2, "partial": 0} |
+
+## FB-109: Save830 headless first-frame and day action (open)
+
+**Where:** Complete private native host passes;first capture/readback/copy/Present included. Synthetic caller;no Unity/native/representative gameplay performance acceptance.
+
+**Likely cause:** Cold composition/GPU synchronization/readback/copy and setup/host scheduling;individual attribution remains unproved.
+
+**Likely solution:** Remove attributable cold/load/readback stalls while preserving authored state,clocks,input,atomic publication and ordering;2s/33ms gates remain.
+
+Registered failures: `a1ab305d8667d06b865caf7d`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save830/Save830 headless first-frame and day action-budget-A.json | 61.400 | {"complete": 1872, "retained": 75, "slow": 2, "above33": 2, "partial": 0} |
+
+## FB-110: Save830 actual private first-frame and settled day action (open)
+
+**Where:** Actual Title/private Town complete host passes inside diagnostic,first frame and settled ordinary action. All >16.67ms retained;first64/final only for fast action rows. Distinct from outer journal;not representative native/gameplay acceptance.
+
+**Likely cause:** Cold composition/GPU synchronization/readback/copy and setup/host scheduling;individual attribution remains unproved.
+
+**Likely solution:** Remove attributable cold/load/readback stalls while preserving authored state,clocks,input,atomic publication and ordering;2s/33ms gates remain.
+
+Registered failures: `6c1614c76e7a1ed900339271`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save830/Save830 actual private first-frame and settled day action-budget-A.json | 68.353 | {"complete": 2515, "retained": 95, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-111: Save830 outer Unity frame journal (open)
+
+**Where:** Every complete outer player journal row over16.67ms;setup/active/terminal diagnostic intervals. Not representative gameplay or native performance acceptance.
+
+**Likely cause:** Cold composition/GPU synchronization/readback/copy and setup/host scheduling;individual attribution remains unproved.
+
+**Likely solution:** Remove attributable cold/load/readback stalls while preserving authored state,clocks,input,atomic publication and ordering;2s/33ms gates remain.
+
+Registered failures: `3d088eca8fdbb1d4ea151b32`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save830/Save830 outer Unity frame journal-budget-A.json | 90.746 | {"complete": 1541, "retained": 7, "slow": 7, "above33": 2, "partial": 0} |
+
+## FB-112: Save831 headless GameSession and default private day action (open)
+
+**Where:** Complete measured private first-frame and action host passes;syntheticcaller. Forced one-instruction preflight loop was not individually timed;its performance coverage is explicitly unknown,not silently accepted. Not native/Unity/representativegameplay performance acceptance.
+
+**Likely cause:** Cold composition/GPU synchronization/readback/copy and setup/host scheduling;individual attribution remains unproved.
+
+**Likely solution:** Remove attributable cold/load/readback stalls while preserving authored state,clocks,input,atomic publication and ordering;2s/33ms gates remain.
+
+Registered failures: `c6fe052c729b50a0055bb431`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save831/Save831 headless GameSession and default private day action-budget-A.json | 65.330 | {"complete": 3714, "retained": 141, "slow": 2, "above33": 2, "partial": 0} |
+
+## FB-113: Save831 actual private first-frame and settled day action (open)
+
+**Where:** Actual Title/private Town complete host passes inside diagnostic,first frame and settled ordinary action. All >16.67ms retained;first64/final only for fast action rows. Distinct from outer journal;not representative native/gameplay acceptance.
+
+**Likely cause:** Cold composition/GPU synchronization/readback/copy and setup/host scheduling;individual attribution remains unproved.
+
+**Likely solution:** Remove attributable cold/load/readback stalls while preserving authored state,clocks,input,atomic publication and ordering;2s/33ms gates remain.
+
+Registered failures: `1e637f989daf57a911c1c131`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save831/Save831 actual private first-frame and settled day action-budget-A.json | 59.678 | {"complete": 2468, "retained": 95, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-114: Save831 outer Unity frame journal (open)
+
+**Where:** Every complete outer player journal row over16.67ms;setup/active/terminal diagnostic intervals. Not representative gameplay or native performance acceptance.
+
+**Likely cause:** Cold composition/GPU synchronization/readback/copy and setup/host scheduling;individual attribution remains unproved.
+
+**Likely solution:** Remove attributable cold/load/readback stalls while preserving authored state,clocks,input,atomic publication and ordering;2s/33ms gates remain.
+
+Registered failures: `b010f4b410ca8d5d08dc92d2`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save831/Save831 outer Unity frame journal-budget-A.json | 93.124 | {"complete": 1873, "retained": 5, "slow": 5, "above33": 2, "partial": 1} |
+
+## FB-115: Save832 measured headless graph and budget passes (open)
+
+**Where:** Complete measured first-frame/action/forced-budget passes;synthetic caller. Failed832owned probe costs not exported and remain explicit unknown;never inferred from passed833 or default case. No native/Unity/representativegameplay performance acceptance.
+
+**Likely cause:** Cold composition/GPU synchronization/readback/copy and setup/host scheduling;individual attribution remains unproved.
+
+**Likely solution:** Remove attributable cold/load/readback stalls while preserving authored state,clocks,input,atomic publication and ordering;2s/33ms gates remain.
+
+Registered failures: `8a866555adb4acf3e8a87040`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save833/Save832 measured headless graph and budget passes-budget-A.json | 80.011 | {"complete": 1906, "retained": 71, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-116: Save833 measured headless graph and budget passes (open)
+
+**Where:** Complete measured first-frame/action/forced-budget passes;synthetic caller. Failed832owned probe costs not exported and remain explicit unknown;never inferred from passed833 or default case. No native/Unity/representativegameplay performance acceptance.
+
+**Likely cause:** Cold composition/GPU synchronization/readback/copy and setup/host scheduling;individual attribution remains unproved.
+
+**Likely solution:** Remove attributable cold/load/readback stalls while preserving authored state,clocks,input,atomic publication and ordering;2s/33ms gates remain.
+
+Registered failures: `2d65fc9d95ebf57e52a4b985`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save833/Save833 measured headless graph and budget passes-budget-A.json | 70.047 | {"complete": 3620, "retained": 142, "slow": 3, "above33": 2, "partial": 0} |
+
+## FB-117: Save833 actual private first-frame and settled day action (open)
+
+**Where:** Actual Title/private Town complete host passes inside diagnostic,first frame and settled ordinary action. All >16.67ms retained;first64/final only for fast action rows. Distinct from outer journal;not representative native/gameplay acceptance.
+
+**Likely cause:** Cold composition/GPU synchronization/readback/copy and setup/host scheduling;individual attribution remains unproved.
+
+**Likely solution:** Remove attributable cold/load/readback stalls while preserving authored state,clocks,input,atomic publication and ordering;2s/33ms gates remain.
+
+Registered failures: `f85a67aabb4e98fffd280efc`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save833/Save833 actual private first-frame and settled day action-budget-A.json | 69.304 | {"complete": 2534, "retained": 93, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-118: Save833 outer Unity frame journal (open)
+
+**Where:** Every complete outer player journal row over16.67ms;setup/active/terminal diagnostic intervals. Not representative gameplay or native performance acceptance.
+
+**Likely cause:** Cold composition/GPU synchronization/readback/copy and setup/host scheduling;individual attribution remains unproved.
+
+**Likely solution:** Remove attributable cold/load/readback stalls while preserving authored state,clocks,input,atomic publication and ordering;2s/33ms gates remain.
+
+Registered failures: `b3e7e2cb83487fd72ade264c`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save833/Save833 outer Unity frame journal-budget-A.json | 100.653 | {"complete": 1700, "retained": 6, "slow": 6, "above33": 2, "partial": 0} |
+
+## FB-119: Save834 headless complete passes (open)
+
+**Where:** Measured genuineTown syntheticcaller first/action/budget passes;allslow retained. Not native/Unity/representativegameplay acceptance.
+
+**Likely cause:** Cold setup/native GPU synchronization/readback/upload and host scheduling;individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable costs while preserving native state/order/atomic presentation;2s/33ms gates remain.
+
+Registered failures: `4f03a58702f62ca8d4055d32`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save834/Save834 headless complete passes-budget-A.json | 71.079 | {"complete": 4352, "slow": 2, "above33": 2, "partial": 0} |
+
+## FB-120: Save834 old Title journal (open)
+
+**Where:** Old Title setup/load/pause/retirement journal;long blocked handover includes private construction,not representative gameplay or2sreadiness.
+
+**Likely cause:** Cold setup/native GPU synchronization/readback/upload and host scheduling;individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable costs while preserving native state/order/atomic presentation;2s/33ms gates remain.
+
+Registered failures: `eac18fb37e15b0a546b4828b`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save834/Save834 old Title journal-budget-A.json | 15251.439 | {"complete": 1792, "slow": 14, "above33": 3, "partial": 0} |
+
+## FB-121: Save834 restored Unity Update journal (open)
+
+**Where:** Actual restored GameSession ordinary Unity Update/input/day/transition/settled output,including native capture/upload/publication. Not native/wholegame/performance acceptance.
+
+**Likely cause:** Cold setup/native GPU synchronization/readback/upload and host scheduling;individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable costs while preserving native state/order/atomic presentation;2s/33ms gates remain.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save834/Save834 restored Unity Update journal-budget-A.json | 22.395 | {"complete": 1674, "slow": 3, "above33": 0, "partial": 0} |
+
+## FB-122: CodexLoad835InputPlayerA private precommit probe (open)
+
+**Where:** Actual guarded native first-frame candidate passes before replacement;GPU readback/Unity upload included. All >16.67ms exported;not wholegame/native/performance acceptance.
+
+**Likely cause:** Cold setup/native GPU synchronization/readback/upload and host scheduling;individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable costs while preserving native state/order/atomic presentation;2s/33ms gates remain.
+
+Registered failures: `cda34f298e54ad867e8b7ecc`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save835/CodexLoad835InputPlayerA private precommit probe-budget-A.json | 54.802 | {"complete": 36, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-123: CodexLoad835InputPlayerA oldTitle (open)
+
+**Where:** Every complete measured journal row;oldTitle includes blocked loading/setup. Failurecase newconsumer is deliberately disabled and has zero activeframes. Not2s/native/wholegame performance acceptance.
+
+**Likely cause:** Cold setup/native GPU synchronization/readback/upload and host scheduling;individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable costs while preserving native state/order/atomic presentation;2s/33ms gates remain.
+
+Registered failures: `d498accd177867171abe6f83`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save835/CodexLoad835InputPlayerA oldTitle-budget-A.json | 14798.574 | {"complete": 1668, "slow": 6, "above33": 3, "partial": 0} |
+
+## FB-124: CodexLoad835InputPlayerA restoredUpdate (open)
+
+**Where:** Every complete measured journal row;oldTitle includes blocked loading/setup. Failurecase newconsumer is deliberately disabled and has zero activeframes. Not2s/native/wholegame performance acceptance.
+
+**Likely cause:** Cold setup/native GPU synchronization/readback/upload and host scheduling;individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable costs while preserving native state/order/atomic presentation;2s/33ms gates remain.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save835/CodexLoad835InputPlayerA restoredUpdate-budget-A.json | 18.685 | {"complete": 1651, "slow": 2, "above33": 0, "partial": 0} |
+
+## FB-125: CodexLoad835FailurePlayerA private precommit probe (open)
+
+**Where:** Actual guarded native first-frame candidate passes before replacement;GPU readback/Unity upload included. All >16.67ms exported;not wholegame/native/performance acceptance.
+
+**Likely cause:** Cold setup/native GPU synchronization/readback/upload and host scheduling;individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable costs while preserving native state/order/atomic presentation;2s/33ms gates remain.
+
+Registered failures: `3c286ecce2ce3ee3d3da0f9b`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save835/CodexLoad835FailurePlayerA private precommit probe-budget-A.json | 45.479 | {"complete": 35, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-126: CodexLoad835FailurePlayerA oldTitle (open)
+
+**Where:** Every complete measured journal row;oldTitle includes blocked loading/setup. Failurecase newconsumer is deliberately disabled and has zero activeframes. Not2s/native/wholegame performance acceptance.
+
+**Likely cause:** Cold setup/native GPU synchronization/readback/upload and host scheduling;individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable costs while preserving native state/order/atomic presentation;2s/33ms gates remain.
+
+Registered failures: `2fd15e794c499cefa39741f4`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save835/CodexLoad835FailurePlayerA oldTitle-budget-A.json | 15479.333 | {"complete": 1566, "slow": 9, "above33": 3, "partial": 0} |
+
+## FB-127: CodexLoad835FailurePlayerA restoredUpdate (open)
+
+**Where:** Every complete measured journal row;oldTitle includes blocked loading/setup. Failurecase newconsumer is deliberately disabled and has zero activeframes. Not2s/native/wholegame performance acceptance.
+
+**Likely cause:** Cold setup/native GPU synchronization/readback/upload and host scheduling;individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable costs while preserving native state/order/atomic presentation;2s/33ms gates remain.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save835/CodexLoad835FailurePlayerA restoredUpdate-budget-A.json | 0.000 | {"complete": 0, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-128: CodexLoad836LegacyPlayerA oldTitle (open)
+
+**Where:** Every complete journal row; oldTitle includes startup/loading. Legacy case deliberately stalls in LOGO modal and owned-process termination may leave a partial final row. All partial rows retained as unknown, not complete-frame proofs. Not 2s/native/whole-game acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `ff50af2d06643cb81257525d`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save836/CodexLoad836LegacyPlayerA oldTitle-budget-A.json | 118.047 | {"complete": 25861, "slow": 3, "above33": 1, "partial": 1} |
+
+## FB-129: CodexLoad836ManualPlayerA private precommit probe (open)
+
+**Where:** Complete private first-frame candidate passes, including native readback/Unity upload, before old-session replacement. Not native/whole-game performance acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `2b32896ff3d37a2c59aeea56`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save836/CodexLoad836ManualPlayerA private precommit probe-budget-A.json | 72.963 | {"complete": 36, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-130: CodexLoad836ManualPlayerA oldTitle (open)
+
+**Where:** Every complete journal row; oldTitle includes startup/loading. Legacy case deliberately stalls in LOGO modal and owned-process termination may leave a partial final row. All partial rows retained as unknown, not complete-frame proofs. Not 2s/native/whole-game acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `528758d337396367a4fed52d`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save836/CodexLoad836ManualPlayerA oldTitle-budget-A.json | 14770.899 | {"complete": 4445, "slow": 20, "above33": 4, "partial": 0} |
+
+## FB-131: CodexLoad836ManualPlayerA restoredUpdate (open)
+
+**Where:** Every complete journal row; oldTitle includes startup/loading. Legacy case deliberately stalls in LOGO modal and owned-process termination may leave a partial final row. All partial rows retained as unknown, not complete-frame proofs. Not 2s/native/whole-game acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save836/CodexLoad836ManualPlayerA restoredUpdate-budget-A.json | 19.017 | {"complete": 1826, "slow": 2, "above33": 0, "partial": 0} |
+
+## FB-132: Save837 headless complete passes (open)
+
+**Where:** Measured genuine Map/Town synthetic-caller preparation/first frame/action/budget passes;all slow retained. Not native/Unity/whole-game performance acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `a97ecb049a562674028b2664`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save838/retained837/Save837 headless complete passes-budget-A.json | 42.004 | {"complete": 1696, "slow": 2, "above33": 2, "partial": 0} |
+
+## FB-133: CodexLoad837MapPlayerA private precommit probe (open)
+
+**Where:** Complete private candidate passes before verified replacement, including native readback/Unity upload. Setup costs remain unaccepted.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `cd0cfd2cfc1ff0423073fba5`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save838/retained837/CodexLoad837MapPlayerA private precommit probe-budget-A.json | 75.784 | {"complete": 11, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-134: CodexLoad837MapPlayerA oldTitle (open)
+
+**Where:** Every complete measured row. oldTitle includes loading/setup. Failed837terminal font pass is not a complete frame;missing terminal cost is unknown. Partial rows retained as unknown. No2s/native/whole-game acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `8f82dae6ef706f0c28f28467`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save838/retained837/CodexLoad837MapPlayerA oldTitle-budget-A.json | 14838.023 | {"complete": 4369, "slow": 22, "above33": 4, "partial": 0} |
+
+## FB-135: CodexLoad837MapPlayerA restoredUpdate (open)
+
+**Where:** Every complete measured row. oldTitle includes loading/setup. Failed837terminal font pass is not a complete frame;missing terminal cost is unknown. Partial rows retained as unknown. No2s/native/whole-game acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save838/retained837/CodexLoad837MapPlayerA restoredUpdate-budget-A.json | 11.519 | {"complete": 1, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-136: Save838 retained headless complete passes (open)
+
+**Where:** Every exported complete first/action/budget pass from this frozen build. Failed actions remain failed.838Mapfirst/action measurements were lost before exception export and remain explicitly unknown;not reconstructed from other runs. Diagnostic managed selector observation/poll scheduling is not native/Unity/performance acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `9eb69b1284cdae9a88325b18`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save849/BudgetA/Save838 retained headless complete passes-budget-A.json | 79.745 | {"complete": 1781, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-137: Save839 retained headless complete passes (open)
+
+**Where:** Every exported complete first/action/budget pass from this frozen build. Failed actions remain failed.838Mapfirst/action measurements were lost before exception export and remain explicitly unknown;not reconstructed from other runs. Diagnostic managed selector observation/poll scheduling is not native/Unity/performance acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `75492f872e8e64577b8e8a80`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save849/BudgetA/Save839 retained headless complete passes-budget-A.json | 83.632 | {"complete": 1857, "slow": 2, "above33": 2, "partial": 0} |
+
+## FB-138: Save840 retained headless complete passes (open)
+
+**Where:** Every exported complete first/action/budget pass from this frozen build. Failed actions remain failed.838Mapfirst/action measurements were lost before exception export and remain explicitly unknown;not reconstructed from other runs. Diagnostic managed selector observation/poll scheduling is not native/Unity/performance acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `8be66be71e1e8b30e69da645`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save849/BudgetA/Save840 retained headless complete passes-budget-A.json | 77.329 | {"complete": 1825, "slow": 2, "above33": 2, "partial": 0} |
+
+## FB-139: Save841 retained headless complete passes (open)
+
+**Where:** Every exported complete first/action/budget pass from this frozen build. Failed actions remain failed.838Mapfirst/action measurements were lost before exception export and remain explicitly unknown;not reconstructed from other runs. Diagnostic managed selector observation/poll scheduling is not native/Unity/performance acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `603399a58dc2ee5c2a690a4f`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save849/BudgetA/Save841 retained headless complete passes-budget-A.json | 76.944 | {"complete": 1727, "slow": 2, "above33": 2, "partial": 0} |
+
+## FB-140: Save843 retained headless complete passes (open)
+
+**Where:** Every exported complete first/action/budget pass from this frozen build. Failed actions remain failed.838Mapfirst/action measurements were lost before exception export and remain explicitly unknown;not reconstructed from other runs. Diagnostic managed selector observation/poll scheduling is not native/Unity/performance acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `fe418c74431ec6ff2bd11ed6`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save849/BudgetA/Save843 retained headless complete passes-budget-A.json | 65.195 | {"complete": 1800, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-141: Save844 retained headless complete passes (open)
+
+**Where:** Every exported complete first/action/budget pass from this frozen build. Failed actions remain failed.838Mapfirst/action measurements were lost before exception export and remain explicitly unknown;not reconstructed from other runs. Diagnostic managed selector observation/poll scheduling is not native/Unity/performance acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `a5b2ac8c4d5ae1b916baea1f`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save849/BudgetA/Save844 retained headless complete passes-budget-A.json | 50.770 | {"complete": 2146, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-142: Save845 retained headless complete passes (open)
+
+**Where:** Every exported complete first/action/budget pass from this frozen build. Failed actions remain failed.838Mapfirst/action measurements were lost before exception export and remain explicitly unknown;not reconstructed from other runs. Diagnostic managed selector observation/poll scheduling is not native/Unity/performance acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `4af905ac777927fa8302ecb2`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save849/BudgetA/Save845 retained headless complete passes-budget-A.json | 52.520 | {"complete": 2728, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-143: Save846 retained headless complete passes (open)
+
+**Where:** Every exported complete first/action/budget pass from this frozen build. Failed actions remain failed.838Mapfirst/action measurements were lost before exception export and remain explicitly unknown;not reconstructed from other runs. Diagnostic managed selector observation/poll scheduling is not native/Unity/performance acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `3d468963027de8d42de41f1c`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save849/BudgetA/Save846 retained headless complete passes-budget-A.json | 46.101 | {"complete": 3721, "slow": 2, "above33": 1, "partial": 0} |
+
+## FB-144: Save847 retained headless complete passes (open)
+
+**Where:** Every exported complete first/action/budget pass from this frozen build. Failed actions remain failed.838Mapfirst/action measurements were lost before exception export and remain explicitly unknown;not reconstructed from other runs. Diagnostic managed selector observation/poll scheduling is not native/Unity/performance acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `03e37babd859185f4edcdb15`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save849/BudgetA/Save847 retained headless complete passes-budget-A.json | 50.212 | {"complete": 3755, "slow": 3, "above33": 2, "partial": 0} |
+
+## FB-145: Save848 retained headless complete passes (open)
+
+**Where:** Every exported complete first/action/budget pass from this frozen build. Failed actions remain failed.838Mapfirst/action measurements were lost before exception export and remain explicitly unknown;not reconstructed from other runs. Diagnostic managed selector observation/poll scheduling is not native/Unity/performance acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `66944a79a414570e0d832280`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save849/BudgetA/Save848 retained headless complete passes-budget-A.json | 121.140 | {"complete": 3230, "slow": 4, "above33": 3, "partial": 0} |
+
+## FB-146: Save849 retained headless complete passes (open)
+
+**Where:** Every exported complete first/action/budget pass from this frozen build. Failed actions remain failed.838Mapfirst/action measurements were lost before exception export and remain explicitly unknown;not reconstructed from other runs. Diagnostic managed selector observation/poll scheduling is not native/Unity/performance acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `6edb7e34e818ac1b2e7a48c0`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save849/BudgetA/Save849 retained headless complete passes-budget-A.json | 83.680 | {"complete": 4907, "slow": 4, "above33": 4, "partial": 0} |
+
+## FB-147: CodexLoad849MapPlayerA private precommit probe (open)
+
+**Where:** Complete private candidate passes before verified replacement;native readback/Unity upload included. Setup/loading2s acceptance remains open.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `374cfba86738e2de63401794`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save849/BudgetA/CodexLoad849MapPlayerA private precommit probe-budget-A.json | 72.229 | {"complete": 11, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-148: CodexLoad849MapPlayerA oldTitle (open)
+
+**Where:** Every complete measured row;oldTitle includes construction/loading. RestoredUpdate includes full native/Unity action publication. Partial rows remain unknown. Not native/whole-game/2s/C3 acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `5a3777257e02848094cb2576`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save849/BudgetA/CodexLoad849MapPlayerA oldTitle-budget-A.json | 51544.695 | {"complete": 4979, "slow": 20, "above33": 5, "partial": 0} |
+
+## FB-149: CodexLoad849MapPlayerA restoredUpdate (open)
+
+**Where:** Every complete measured row;oldTitle includes construction/loading. RestoredUpdate includes full native/Unity action publication. Partial rows remain unknown. Not native/whole-game/2s/C3 acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `21ff0fc4902b99f55b2d429f`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save849/BudgetA/CodexLoad849MapPlayerA restoredUpdate-budget-A.json | 124.014 | {"complete": 2708, "slow": 4, "above33": 1, "partial": 0} |
+
+## FB-150: CodexLoad849TownPlayerA private precommit probe (open)
+
+**Where:** Complete private candidate passes before verified replacement;native readback/Unity upload included. Setup/loading2s acceptance remains open.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `bb5e52d00ba79ea4f7336435`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save849/BudgetA/CodexLoad849TownPlayerA private precommit probe-budget-A.json | 75.284 | {"complete": 36, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-151: CodexLoad849TownPlayerA oldTitle (open)
+
+**Where:** Every complete measured row;oldTitle includes construction/loading. RestoredUpdate includes full native/Unity action publication. Partial rows remain unknown. Not native/whole-game/2s/C3 acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `11e60ec0acc98ee137042f89`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save849/BudgetA/CodexLoad849TownPlayerA oldTitle-budget-A.json | 51383.432 | {"complete": 3791, "slow": 23, "above33": 5, "partial": 0} |
+
+## FB-152: CodexLoad849TownPlayerA restoredUpdate (open)
+
+**Where:** Every complete measured row;oldTitle includes construction/loading. RestoredUpdate includes full native/Unity action publication. Partial rows remain unknown. Not native/whole-game/2s/C3 acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save849/BudgetA/CodexLoad849TownPlayerA restoredUpdate-budget-A.json | 19.211 | {"complete": 1642, "slow": 2, "above33": 0, "partial": 0} |
+
+## FB-153: Save850 retained headless complete passes (open)
+
+**Where:** Every exported complete first/action/budget pass from this frozen build. Failed actions remain failed.838Mapfirst/action measurements were lost before exception export and remain explicitly unknown;not reconstructed from other runs. Diagnostic managed selector observation/poll scheduling is not native/Unity/performance acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `5e1dde076bd739443fa1f194`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save853/BudgetA/Save850 retained headless complete passes-budget-A.json | 120.902 | {"complete": 3494, "slow": 3, "above33": 3, "partial": 0} |
+
+## FB-154: Save852 retained headless complete passes (open)
+
+**Where:** Every exported complete first/action/budget pass from this frozen build. Failed actions remain failed.838Mapfirst/action measurements were lost before exception export and remain explicitly unknown;not reconstructed from other runs. Diagnostic managed selector observation/poll scheduling is not native/Unity/performance acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `3a8608c709290625d0eda695`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save853/BudgetA/Save852 retained headless complete passes-budget-A.json | 72.814 | {"complete": 3389, "slow": 3, "above33": 3, "partial": 0} |
+
+## FB-155: Save853 retained headless complete passes (open)
+
+**Where:** Every exported complete first/action/budget pass from this frozen build. Failed actions remain failed.838Mapfirst/action measurements were lost before exception export and remain explicitly unknown;not reconstructed from other runs. Diagnostic managed selector observation/poll scheduling is not native/Unity/performance acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `151c83f4a7c3b8a9fb6d336b`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save853/BudgetA/Save853 retained headless complete passes-budget-A.json | 64.775 | {"complete": 5476, "slow": 3, "above33": 3, "partial": 0} |
+
+## FB-156: CodexLoad853MapPlayerA private precommit probe (open)
+
+**Where:** Complete private candidate passes before verified replacement;native readback/Unity upload included. Setup/loading2s acceptance remains open.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `4beec65e6ce1b1aa70a8b0ab`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save853/BudgetA/CodexLoad853MapPlayerA private precommit probe-budget-A.json | 82.920 | {"complete": 12, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-157: CodexLoad853MapPlayerA oldTitle (open)
+
+**Where:** Every complete measured row;oldTitle includes construction/loading. RestoredUpdate includes full native/Unity action publication. Partial rows remain unknown. Not native/whole-game/2s/C3 acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `c50b92e7b164c1f172fc106c`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save853/BudgetA/CodexLoad853MapPlayerA oldTitle-budget-A.json | 52762.528 | {"complete": 3462, "slow": 18, "above33": 5, "partial": 0} |
+
+## FB-158: CodexLoad853MapPlayerA restoredUpdate (open)
+
+**Where:** Every complete measured row;oldTitle includes construction/loading. RestoredUpdate includes full native/Unity action publication. Partial rows remain unknown. Not native/whole-game/2s/C3 acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save853/BudgetA/CodexLoad853MapPlayerA restoredUpdate-budget-A.json | 25.545 | {"complete": 2946, "slow": 4, "above33": 0, "partial": 0} |
+
+## FB-159: CodexLoad853TownPlayerA private precommit probe (open)
+
+**Where:** Complete private candidate passes before verified replacement;native readback/Unity upload included. Setup/loading2s acceptance remains open.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `6cd832c1ac7145b50f62ac00`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save853/BudgetA/CodexLoad853TownPlayerA private precommit probe-budget-A.json | 64.505 | {"complete": 36, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-160: CodexLoad853TownPlayerA oldTitle (open)
+
+**Where:** Every complete measured row;oldTitle includes construction/loading. RestoredUpdate includes full native/Unity action publication. Partial rows remain unknown. Not native/whole-game/2s/C3 acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `6d360fc750c99b834cd356c9`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save853/BudgetA/CodexLoad853TownPlayerA oldTitle-budget-A.json | 48621.648 | {"complete": 4406, "slow": 19, "above33": 4, "partial": 0} |
+
+## FB-161: CodexLoad853TownPlayerA restoredUpdate (open)
+
+**Where:** Every complete measured row;oldTitle includes construction/loading. RestoredUpdate includes full native/Unity action publication. Partial rows remain unknown. Not native/whole-game/2s/C3 acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save853/BudgetA/CodexLoad853TownPlayerA restoredUpdate-budget-A.json | 25.370 | {"complete": 1745, "slow": 3, "above33": 0, "partial": 0} |
+
+## FB-162: Save861 retained headless complete passes (open)
+
+**Where:** Every exported complete first/action/budget pass from this frozen build. Failed actions remain failed.855compilefailure and856–860source-initstops occurred before ordinary-frame sampling;861failedaction retained complete samples. Historical838lost samples remain unknown,not reconstructed. Diagnostic managed selector observation/poll scheduling is not native/Unity/performance acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `3dcd822c3a88a6d65e37c4e9`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save862/BudgetA/Save861 retained headless complete passes-budget-A.json | 61.212 | {"complete": 1711, "slow": 2, "above33": 1, "partial": 0} |
+
+## FB-163: Save862 retained headless complete passes (open)
+
+**Where:** Every exported complete first/action/budget pass from this frozen build. Failed actions remain failed.855compilefailure and856–860source-initstops occurred before ordinary-frame sampling;861failedaction retained complete samples. Historical838lost samples remain unknown,not reconstructed. Diagnostic managed selector observation/poll scheduling is not native/Unity/performance acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `c16181530e37219afc4f357d`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save862/BudgetA/Save862 retained headless complete passes-budget-A.json | 74.172 | {"complete": 5458, "slow": 5, "above33": 4, "partial": 0} |
+
+## FB-164: CodexLoad862FieldPlayerA private precommit probe (open)
+
+**Where:** Complete private candidate passes before verified replacement;native readback/Unity upload included. Setup/loading2s acceptance remains open.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `23c6e072890b5c9418f3b031`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save862/BudgetA/CodexLoad862FieldPlayerA private precommit probe-budget-A.json | 64.420 | {"complete": 36, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-165: CodexLoad862FieldPlayerA oldTitle (open)
+
+**Where:** Every complete measured row;oldTitle includes construction/loading. RestoredUpdate includes full native/Unity action publication. Partial rows remain unknown. Not native/whole-game/2s/C3 acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `8b2a9e329e32640da795b1d1`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save862/BudgetA/CodexLoad862FieldPlayerA oldTitle-budget-A.json | 55964.610 | {"complete": 5150, "slow": 24, "above33": 4, "partial": 0} |
+
+## FB-166: CodexLoad862FieldPlayerA restoredUpdate (open)
+
+**Where:** Every complete measured row;oldTitle includes construction/loading. RestoredUpdate includes full native/Unity action publication. Partial rows remain unknown. Not native/whole-game/2s/C3 acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save862/BudgetA/CodexLoad862FieldPlayerA restoredUpdate-budget-A.json | 24.954 | {"complete": 3247, "slow": 3, "above33": 0, "partial": 0} |
+
+## FB-167: CodexLoad862MapPlayerA private precommit probe (open)
+
+**Where:** Complete private candidate passes before verified replacement;native readback/Unity upload included. Setup/loading2s acceptance remains open.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `59cb0597f16465db3379d5e3`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save862/BudgetA/CodexLoad862MapPlayerA private precommit probe-budget-A.json | 69.921 | {"complete": 12, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-168: CodexLoad862MapPlayerA oldTitle (open)
+
+**Where:** Every complete measured row;oldTitle includes construction/loading. RestoredUpdate includes full native/Unity action publication. Partial rows remain unknown. Not native/whole-game/2s/C3 acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `6d4437140f5d9bced176073a`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save862/BudgetA/CodexLoad862MapPlayerA oldTitle-budget-A.json | 54037.760 | {"complete": 3362, "slow": 20, "above33": 5, "partial": 0} |
+
+## FB-169: CodexLoad862MapPlayerA restoredUpdate (open)
+
+**Where:** Every complete measured row;oldTitle includes construction/loading. RestoredUpdate includes full native/Unity action publication. Partial rows remain unknown. Not native/whole-game/2s/C3 acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save862/BudgetA/CodexLoad862MapPlayerA restoredUpdate-budget-A.json | 22.622 | {"complete": 2761, "slow": 3, "above33": 0, "partial": 0} |
+
+## FB-170: CodexLoad862TownPlayerA private precommit probe (open)
+
+**Where:** Complete private candidate passes before verified replacement;native readback/Unity upload included. Setup/loading2s acceptance remains open.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `0611095a0b57261c36861756`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save862/BudgetA/CodexLoad862TownPlayerA private precommit probe-budget-A.json | 60.643 | {"complete": 35, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-171: CodexLoad862TownPlayerA oldTitle (open)
+
+**Where:** Every complete measured row;oldTitle includes construction/loading. RestoredUpdate includes full native/Unity action publication. Partial rows remain unknown. Not native/whole-game/2s/C3 acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+Registered failures: `9900620981212fb6a404d2d3`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save862/BudgetA/CodexLoad862TownPlayerA oldTitle-budget-A.json | 50365.251 | {"complete": 4840, "slow": 22, "above33": 4, "partial": 0} |
+
+## FB-172: CodexLoad862TownPlayerA restoredUpdate (open)
+
+**Where:** Every complete measured row;oldTitle includes construction/loading. RestoredUpdate includes full native/Unity action publication. Partial rows remain unknown. Not native/whole-game/2s/C3 acceptance.
+
+**Likely cause:** Cold initialization, native GPU synchronization/readback/upload and host scheduling; individual attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving state, order and complete presentation; 2s/33ms acceptance remains open.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save862/BudgetA/CodexLoad862TownPlayerA restoredUpdate-budget-A.json | 18.211 | {"complete": 1588, "slow": 1, "above33": 0, "partial": 0} |
+
+## FB-173: Save863 retained headless complete passes (open)
+
+**Where:** Every exported complete first/action/budget pass, including failed864first-frame samples. Pixel/readback diagnostic where enabled; no native/Unity/physical/2s acceptance.866oracle failure and867built-only produced no ordinary pass samples.
+
+**Likely cause:** Cold preparation/graphics synchronization and diagnostic readback where enabled; individual cost attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving complete state/presentation/order. Diagnostic capture is explicit and absent from normal active profile.
+
+Registered failures: `2c35d4d14b7fff93d68911cf`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save869/BudgetA/Save863 retained headless complete passes-budget-A.json | 62.415 | {"complete": 53, "slow": 2, "above33": 1, "partial": 0} |
+
+## FB-174: Save863 pixel diagnostic captures (open)
+
+**Where:** Explicit diagnostic GPU readback/hash/region check cost, not a representative active game frame; may overlap containing frame measurement. Samples are not globally disjoint.
+
+**Likely cause:** Cold preparation/graphics synchronization and diagnostic readback where enabled; individual cost attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving complete state/presentation/order. Diagnostic capture is explicit and absent from normal active profile.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save869/BudgetA/Save863 pixel diagnostic captures-budget-A.json | 6.958 | {"complete": 3, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-175: Save864 retained headless complete passes (open)
+
+**Where:** Every exported complete first/action/budget pass, including failed864first-frame samples. Pixel/readback diagnostic where enabled; no native/Unity/physical/2s acceptance.866oracle failure and867built-only produced no ordinary pass samples.
+
+**Likely cause:** Cold preparation/graphics synchronization and diagnostic readback where enabled; individual cost attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving complete state/presentation/order. Diagnostic capture is explicit and absent from normal active profile.
+
+Registered failures: `39f1aac51012267284b91755`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save869/BudgetA/Save864 retained headless complete passes-budget-A.json | 63.639 | {"complete": 5, "slow": 2, "above33": 1, "partial": 0} |
+
+## FB-176: Save865 retained headless complete passes (open)
+
+**Where:** Every exported complete first/action/budget pass, including failed864first-frame samples. Pixel/readback diagnostic where enabled; no native/Unity/physical/2s acceptance.866oracle failure and867built-only produced no ordinary pass samples.
+
+**Likely cause:** Cold preparation/graphics synchronization and diagnostic readback where enabled; individual cost attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving complete state/presentation/order. Diagnostic capture is explicit and absent from normal active profile.
+
+Registered failures: `b35ec3c57568a3d4a8fa2791`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save869/BudgetA/Save865 retained headless complete passes-budget-A.json | 81.029 | {"complete": 57, "slow": 2, "above33": 1, "partial": 0} |
+
+## FB-177: Save865 pixel diagnostic captures (open)
+
+**Where:** Explicit diagnostic GPU readback/hash/region check cost, not a representative active game frame; may overlap containing frame measurement. Samples are not globally disjoint.
+
+**Likely cause:** Cold preparation/graphics synchronization and diagnostic readback where enabled; individual cost attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving complete state/presentation/order. Diagnostic capture is explicit and absent from normal active profile.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save869/BudgetA/Save865 pixel diagnostic captures-budget-A.json | 12.993 | {"complete": 3, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-178: Save868 retained headless complete passes (open)
+
+**Where:** Every exported complete first/action/budget pass, including failed864first-frame samples. Pixel/readback diagnostic where enabled; no native/Unity/physical/2s acceptance.866oracle failure and867built-only produced no ordinary pass samples.
+
+**Likely cause:** Cold preparation/graphics synchronization and diagnostic readback where enabled; individual cost attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving complete state/presentation/order. Diagnostic capture is explicit and absent from normal active profile.
+
+Registered failures: `079fd8bc226acaafe39091ab`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save869/BudgetA/Save868 retained headless complete passes-budget-A.json | 64.718 | {"complete": 5121, "slow": 6, "above33": 4, "partial": 0} |
+
+## FB-179: Save868 pixel diagnostic captures (open)
+
+**Where:** Explicit diagnostic GPU readback/hash/region check cost, not a representative active game frame; may overlap containing frame measurement. Samples are not globally disjoint.
+
+**Likely cause:** Cold preparation/graphics synchronization and diagnostic readback where enabled; individual cost attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving complete state/presentation/order. Diagnostic capture is explicit and absent from normal active profile.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save869/BudgetA/Save868 pixel diagnostic captures-budget-A.json | 12.258 | {"complete": 3, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-180: CodexLoad863FieldReproA private precommit probe (open)
+
+**Where:** Complete private candidate passes before verified replacement; cold setup/native readback/upload. Loading/2s remains unaccepted.
+
+**Likely cause:** Cold preparation/graphics synchronization and diagnostic readback where enabled; individual cost attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving complete state/presentation/order. Diagnostic capture is explicit and absent from normal active profile.
+
+Registered failures: `6994b428b94dd0acd26cb505`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save869/BudgetA/CodexLoad863FieldReproA private precommit probe-budget-A.json | 69.947 | {"complete": 34, "slow": 2, "above33": 2, "partial": 0} |
+
+## FB-181: CodexLoad863FieldReproA pixel diagnostic captures (open)
+
+**Where:** Explicit GPU readback/hash/region diagnostic cost. Overlaps diagnostic Update frame; not a normal active workload or native parity.
+
+**Likely cause:** Cold preparation/graphics synchronization and diagnostic readback where enabled; individual cost attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving complete state/presentation/order. Diagnostic capture is explicit and absent from normal active profile.
+
+Registered failures: `a051b36fa1c6edd43872fb23`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save869/BudgetA/CodexLoad863FieldReproA pixel diagnostic captures-budget-A.json | 77.483 | {"complete": 3, "slow": 3, "above33": 1, "partial": 0} |
+
+## FB-182: CodexLoad863FieldReproA oldTitle (open)
+
+**Where:** All complete measured rows. OldTitle includes construction/loading. Pixel diagnostic workload with explicit readback; not normal active performance acceptance. Partial rows remain unknown; native/wholegame/2s/C3 open.
+
+**Likely cause:** Cold preparation/graphics synchronization and diagnostic readback where enabled; individual cost attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving complete state/presentation/order. Diagnostic capture is explicit and absent from normal active profile.
+
+Registered failures: `17d58bde34df1a3ae94f0bf3`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save869/BudgetA/CodexLoad863FieldReproA oldTitle-budget-A.json | 64112.847 | {"complete": 4484, "slow": 24, "above33": 5, "partial": 0} |
+
+## FB-183: CodexLoad863FieldReproA restoredUpdate (open)
+
+**Where:** All complete measured rows. OldTitle includes construction/loading. Pixel diagnostic workload with explicit readback; not normal active performance acceptance. Partial rows remain unknown; native/wholegame/2s/C3 open.
+
+**Likely cause:** Cold preparation/graphics synchronization and diagnostic readback where enabled; individual cost attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving complete state/presentation/order. Diagnostic capture is explicit and absent from normal active profile.
+
+Registered failures: `65af9479688bc0e78e1a6fa0`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save869/BudgetA/CodexLoad863FieldReproA restoredUpdate-budget-A.json | 90.730 | {"complete": 2363, "slow": 5, "above33": 2, "partial": 0} |
+
+## FB-184: CodexLoad869FieldPixelsA private precommit probe (open)
+
+**Where:** Complete private candidate passes before verified replacement; cold setup/native readback/upload. Loading/2s remains unaccepted.
+
+**Likely cause:** Cold preparation/graphics synchronization and diagnostic readback where enabled; individual cost attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving complete state/presentation/order. Diagnostic capture is explicit and absent from normal active profile.
+
+Registered failures: `b571488ba731d3c05e5e2ad9`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save869/BudgetA/CodexLoad869FieldPixelsA private precommit probe-budget-A.json | 84.271 | {"complete": 37, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-185: CodexLoad869FieldPixelsA pixel diagnostic captures (open)
+
+**Where:** Explicit GPU readback/hash/region diagnostic cost. Overlaps diagnostic Update frame; not a normal active workload or native parity.
+
+**Likely cause:** Cold preparation/graphics synchronization and diagnostic readback where enabled; individual cost attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving complete state/presentation/order. Diagnostic capture is explicit and absent from normal active profile.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save869/BudgetA/CodexLoad869FieldPixelsA pixel diagnostic captures-budget-A.json | 30.639 | {"complete": 3, "slow": 3, "above33": 0, "partial": 0} |
+
+## FB-186: CodexLoad869FieldPixelsA oldTitle (open)
+
+**Where:** All complete measured rows. OldTitle includes construction/loading. Pixel diagnostic workload with explicit readback; not normal active performance acceptance. Partial rows remain unknown; native/wholegame/2s/C3 open.
+
+**Likely cause:** Cold preparation/graphics synchronization and diagnostic readback where enabled; individual cost attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving complete state/presentation/order. Diagnostic capture is explicit and absent from normal active profile.
+
+Registered failures: `aeb5cd4e87a121d376626f8b`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save869/BudgetA/CodexLoad869FieldPixelsA oldTitle-budget-A.json | 56721.059 | {"complete": 4623, "slow": 16, "above33": 3, "partial": 0} |
+
+## FB-187: CodexLoad869FieldPixelsA restoredUpdate (open)
+
+**Where:** All complete measured rows. OldTitle includes construction/loading. Pixel diagnostic workload with explicit readback; not normal active performance acceptance. Partial rows remain unknown; native/wholegame/2s/C3 open.
+
+**Likely cause:** Cold preparation/graphics synchronization and diagnostic readback where enabled; individual cost attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving complete state/presentation/order. Diagnostic capture is explicit and absent from normal active profile.
+
+Registered failures: `df750beca18f72c09d775883`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save869/BudgetA/CodexLoad869FieldPixelsA restoredUpdate-budget-A.json | 39.610 | {"complete": 2972, "slow": 3, "above33": 1, "partial": 0} |
+
+## FB-188: CodexLoad869FieldPlayerA private precommit probe (open)
+
+**Where:** Complete private candidate passes before verified replacement; cold setup/native readback/upload. Loading/2s remains unaccepted.
+
+**Likely cause:** Cold preparation/graphics synchronization and diagnostic readback where enabled; individual cost attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving complete state/presentation/order. Diagnostic capture is explicit and absent from normal active profile.
+
+Registered failures: `8807e39b77df29f9d60fd9e9`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save869/BudgetA/CodexLoad869FieldPlayerA private precommit probe-budget-A.json | 58.630 | {"complete": 36, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-189: CodexLoad869FieldPlayerA oldTitle (open)
+
+**Where:** All complete measured rows. OldTitle includes construction/loading. Normal active complete publication/action, without diagnostic readbacks. Partial rows remain unknown; native/wholegame/2s/C3 open.
+
+**Likely cause:** Cold preparation/graphics synchronization and diagnostic readback where enabled; individual cost attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving complete state/presentation/order. Diagnostic capture is explicit and absent from normal active profile.
+
+Registered failures: `0c21c2e0578898690e986a49`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save869/BudgetA/CodexLoad869FieldPlayerA oldTitle-budget-A.json | 69227.049 | {"complete": 3023, "slow": 19, "above33": 4, "partial": 0} |
+
+## FB-190: CodexLoad869FieldPlayerA restoredUpdate (open)
+
+**Where:** All complete measured rows. OldTitle includes construction/loading. Normal active complete publication/action, without diagnostic readbacks. Partial rows remain unknown; native/wholegame/2s/C3 open.
+
+**Likely cause:** Cold preparation/graphics synchronization and diagnostic readback where enabled; individual cost attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving complete state/presentation/order. Diagnostic capture is explicit and absent from normal active profile.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save869/BudgetA/CodexLoad869FieldPlayerA restoredUpdate-budget-A.json | 16.171 | {"complete": 2989, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-191: CodexLoad869MapPlayerA private precommit probe (open)
+
+**Where:** Complete private candidate passes before verified replacement; cold setup/native readback/upload. Loading/2s remains unaccepted.
+
+**Likely cause:** Cold preparation/graphics synchronization and diagnostic readback where enabled; individual cost attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving complete state/presentation/order. Diagnostic capture is explicit and absent from normal active profile.
+
+Registered failures: `a1c2960740966e33c0cef3aa`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save869/BudgetA/CodexLoad869MapPlayerA private precommit probe-budget-A.json | 66.877 | {"complete": 12, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-192: CodexLoad869MapPlayerA oldTitle (open)
+
+**Where:** All complete measured rows. OldTitle includes construction/loading. Normal active complete publication/action, without diagnostic readbacks. Partial rows remain unknown; native/wholegame/2s/C3 open.
+
+**Likely cause:** Cold preparation/graphics synchronization and diagnostic readback where enabled; individual cost attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving complete state/presentation/order. Diagnostic capture is explicit and absent from normal active profile.
+
+Registered failures: `e1890d04f751c1b58eff5b28`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save869/BudgetA/CodexLoad869MapPlayerA oldTitle-budget-A.json | 52505.287 | {"complete": 3983, "slow": 21, "above33": 4, "partial": 0} |
+
+## FB-193: CodexLoad869MapPlayerA restoredUpdate (open)
+
+**Where:** All complete measured rows. OldTitle includes construction/loading. Normal active complete publication/action, without diagnostic readbacks. Partial rows remain unknown; native/wholegame/2s/C3 open.
+
+**Likely cause:** Cold preparation/graphics synchronization and diagnostic readback where enabled; individual cost attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving complete state/presentation/order. Diagnostic capture is explicit and absent from normal active profile.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save869/BudgetA/CodexLoad869MapPlayerA restoredUpdate-budget-A.json | 24.223 | {"complete": 2615, "slow": 4, "above33": 0, "partial": 0} |
+
+## FB-194: CodexLoad869TownPlayerA private precommit probe (open)
+
+**Where:** Complete private candidate passes before verified replacement; cold setup/native readback/upload. Loading/2s remains unaccepted.
+
+**Likely cause:** Cold preparation/graphics synchronization and diagnostic readback where enabled; individual cost attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving complete state/presentation/order. Diagnostic capture is explicit and absent from normal active profile.
+
+Registered failures: `71ebfd0af7bdb4612d855149`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save869/BudgetA/CodexLoad869TownPlayerA private precommit probe-budget-A.json | 63.265 | {"complete": 32, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-195: CodexLoad869TownPlayerA oldTitle (open)
+
+**Where:** All complete measured rows. OldTitle includes construction/loading. Normal active complete publication/action, without diagnostic readbacks. Partial rows remain unknown; native/wholegame/2s/C3 open.
+
+**Likely cause:** Cold preparation/graphics synchronization and diagnostic readback where enabled; individual cost attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving complete state/presentation/order. Diagnostic capture is explicit and absent from normal active profile.
+
+Registered failures: `e3fe326f4e6d4efa42d61a05`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save869/BudgetA/CodexLoad869TownPlayerA oldTitle-budget-A.json | 52072.912 | {"complete": 4213, "slow": 17, "above33": 3, "partial": 0} |
+
+## FB-196: CodexLoad869TownPlayerA restoredUpdate (open)
+
+**Where:** All complete measured rows. OldTitle includes construction/loading. Normal active complete publication/action, without diagnostic readbacks. Partial rows remain unknown; native/wholegame/2s/C3 open.
+
+**Likely cause:** Cold preparation/graphics synchronization and diagnostic readback where enabled; individual cost attribution remains incomplete.
+
+**Likely solution:** Remove attributable cost while preserving complete state/presentation/order. Diagnostic capture is explicit and absent from normal active profile.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save869/BudgetA/CodexLoad869TownPlayerA restoredUpdate-budget-A.json | 29.779 | {"complete": 1652, "slow": 3, "above33": 0, "partial": 0} |
+
+## FB-197: Save871 retained headless complete passes (open)
+
+**Where:** All exported complete first/action/budget passes,including failed871zero complete passes.872–874purefixture failures occurred before ordinary execution;no frame samples invented. Headless diagnostic GPU/managed scheduling is not native/Unity/gameplay/performance acceptance.
+
+**Likely cause:** Cold preparation/graphics synchronization/readback and host scheduling;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable cost without changing state/order/complete presentation.2s/native/wholegame performance remain open.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save875/BudgetA/Save871 retained headless complete passes-budget-A.json | 0.000 | {"complete": 0, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-198: Save875 retained headless complete passes (open)
+
+**Where:** All exported complete first/action/budget passes,including failed871zero complete passes.872–874purefixture failures occurred before ordinary execution;no frame samples invented. Headless diagnostic GPU/managed scheduling is not native/Unity/gameplay/performance acceptance.
+
+**Likely cause:** Cold preparation/graphics synchronization/readback and host scheduling;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable cost without changing state/order/complete presentation.2s/native/wholegame performance remain open.
+
+Registered failures: `8861aca97b71abde37b549b3`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save875/BudgetA/Save875 retained headless complete passes-budget-A.json | 51.594 | {"complete": 7808, "slow": 6, "above33": 5, "partial": 0} |
+
+## FB-199: Save875 intermediate pixel diagnostic captures (open)
+
+**Where:** Explicit diagnostic readback/hash cost,possibly overlapping a containing frame;not a representative normal active frame.
+
+**Likely cause:** Cold preparation/graphics synchronization/readback and host scheduling;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable cost without changing state/order/complete presentation.2s/native/wholegame performance remain open.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save875/BudgetA/Save875 intermediate pixel diagnostic captures-budget-A.json | 10.367 | {"complete": 3, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-200: CodexLoad875WorkshopPlayerA private precommit probe (open)
+
+**Where:** Complete private candidate passes before replacement,cold/readback/upload included;not normal active/2s acceptance.
+
+**Likely cause:** Cold preparation/graphics synchronization/readback and host scheduling;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable cost without changing state/order/complete presentation.2s/native/wholegame performance remain open.
+
+Registered failures: `70ab0fb7f617f2b1b43b3e47`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save875/BudgetA/CodexLoad875WorkshopPlayerA private precommit probe-budget-A.json | 47.363 | {"complete": 37, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-201: CodexLoad875WorkshopPlayerA oldTitle (open)
+
+**Where:** Every complete measured row. OldTitle includes setup/construction/loading;restoredUpdate is ordinary complete native/Unity publication/action without added diagnostic readbacks. Partial rows remain unknown;not native/wholegame/2s/C3 acceptance.
+
+**Likely cause:** Cold preparation/graphics synchronization/readback and host scheduling;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable cost without changing state/order/complete presentation.2s/native/wholegame performance remain open.
+
+Registered failures: `d68e909e088a0476cc6959c5`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save875/BudgetA/CodexLoad875WorkshopPlayerA oldTitle-budget-A.json | 59405.910 | {"complete": 4029, "slow": 17, "above33": 5, "partial": 0} |
+
+## FB-202: CodexLoad875WorkshopPlayerA restoredUpdate (open)
+
+**Where:** Every complete measured row. OldTitle includes setup/construction/loading;restoredUpdate is ordinary complete native/Unity publication/action without added diagnostic readbacks. Partial rows remain unknown;not native/wholegame/2s/C3 acceptance.
+
+**Likely cause:** Cold preparation/graphics synchronization/readback and host scheduling;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable cost without changing state/order/complete presentation.2s/native/wholegame performance remain open.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save875/BudgetA/CodexLoad875WorkshopPlayerA restoredUpdate-budget-A.json | 20.874 | {"complete": 1822, "slow": 1, "above33": 0, "partial": 0} |
+
+## FB-203: CodexLoad875FieldPlayerA private precommit probe (open)
+
+**Where:** Complete private candidate passes before replacement,cold/readback/upload included;not normal active/2s acceptance.
+
+**Likely cause:** Cold preparation/graphics synchronization/readback and host scheduling;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable cost without changing state/order/complete presentation.2s/native/wholegame performance remain open.
+
+Registered failures: `1d8b32fe7eebb6a04fce991a`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save875/BudgetA/CodexLoad875FieldPlayerA private precommit probe-budget-A.json | 48.884 | {"complete": 37, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-204: CodexLoad875FieldPlayerA oldTitle (open)
+
+**Where:** Every complete measured row. OldTitle includes setup/construction/loading;restoredUpdate is ordinary complete native/Unity publication/action without added diagnostic readbacks. Partial rows remain unknown;not native/wholegame/2s/C3 acceptance.
+
+**Likely cause:** Cold preparation/graphics synchronization/readback and host scheduling;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable cost without changing state/order/complete presentation.2s/native/wholegame performance remain open.
+
+Registered failures: `f73d4e9ceebe11ca5f5406dc`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save875/BudgetA/CodexLoad875FieldPlayerA oldTitle-budget-A.json | 70236.868 | {"complete": 3029, "slow": 17, "above33": 4, "partial": 0} |
+
+## FB-205: CodexLoad875FieldPlayerA restoredUpdate (open)
+
+**Where:** Every complete measured row. OldTitle includes setup/construction/loading;restoredUpdate is ordinary complete native/Unity publication/action without added diagnostic readbacks. Partial rows remain unknown;not native/wholegame/2s/C3 acceptance.
+
+**Likely cause:** Cold preparation/graphics synchronization/readback and host scheduling;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable cost without changing state/order/complete presentation.2s/native/wholegame performance remain open.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save875/BudgetA/CodexLoad875FieldPlayerA restoredUpdate-budget-A.json | 23.355 | {"complete": 2754, "slow": 2, "above33": 0, "partial": 0} |
+
+## FB-206: CodexLoad875MapPlayerA private precommit probe (open)
+
+**Where:** Complete private candidate passes before replacement,cold/readback/upload included;not normal active/2s acceptance.
+
+**Likely cause:** Cold preparation/graphics synchronization/readback and host scheduling;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable cost without changing state/order/complete presentation.2s/native/wholegame performance remain open.
+
+Registered failures: `0af1a03138030605d29759ab`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save875/BudgetA/CodexLoad875MapPlayerA private precommit probe-budget-A.json | 47.544 | {"complete": 13, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-207: CodexLoad875MapPlayerA oldTitle (open)
+
+**Where:** Every complete measured row. OldTitle includes setup/construction/loading;restoredUpdate is ordinary complete native/Unity publication/action without added diagnostic readbacks. Partial rows remain unknown;not native/wholegame/2s/C3 acceptance.
+
+**Likely cause:** Cold preparation/graphics synchronization/readback and host scheduling;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable cost without changing state/order/complete presentation.2s/native/wholegame performance remain open.
+
+Registered failures: `9f5e5f71512cb8d170336e19`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save875/BudgetA/CodexLoad875MapPlayerA oldTitle-budget-A.json | 59229.993 | {"complete": 3999, "slow": 17, "above33": 4, "partial": 0} |
+
+## FB-208: CodexLoad875MapPlayerA restoredUpdate (open)
+
+**Where:** Every complete measured row. OldTitle includes setup/construction/loading;restoredUpdate is ordinary complete native/Unity publication/action without added diagnostic readbacks. Partial rows remain unknown;not native/wholegame/2s/C3 acceptance.
+
+**Likely cause:** Cold preparation/graphics synchronization/readback and host scheduling;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable cost without changing state/order/complete presentation.2s/native/wholegame performance remain open.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save875/BudgetA/CodexLoad875MapPlayerA restoredUpdate-budget-A.json | 17.781 | {"complete": 2274, "slow": 1, "above33": 0, "partial": 0} |
+
+## FB-209: CodexLoad875TownPlayerA private precommit probe (open)
+
+**Where:** Complete private candidate passes before replacement,cold/readback/upload included;not normal active/2s acceptance.
+
+**Likely cause:** Cold preparation/graphics synchronization/readback and host scheduling;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable cost without changing state/order/complete presentation.2s/native/wholegame performance remain open.
+
+Registered failures: `e1dc965a3bcc123049b6ac06`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save875/BudgetA/CodexLoad875TownPlayerA private precommit probe-budget-A.json | 42.128 | {"complete": 36, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-210: CodexLoad875TownPlayerA oldTitle (open)
+
+**Where:** Every complete measured row. OldTitle includes setup/construction/loading;restoredUpdate is ordinary complete native/Unity publication/action without added diagnostic readbacks. Partial rows remain unknown;not native/wholegame/2s/C3 acceptance.
+
+**Likely cause:** Cold preparation/graphics synchronization/readback and host scheduling;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable cost without changing state/order/complete presentation.2s/native/wholegame performance remain open.
+
+Registered failures: `e41ab64006d23d799ceea7b8`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save875/BudgetA/CodexLoad875TownPlayerA oldTitle-budget-A.json | 60154.879 | {"complete": 3563, "slow": 20, "above33": 5, "partial": 0} |
+
+## FB-211: CodexLoad875TownPlayerA restoredUpdate (open)
+
+**Where:** Every complete measured row. OldTitle includes setup/construction/loading;restoredUpdate is ordinary complete native/Unity publication/action without added diagnostic readbacks. Partial rows remain unknown;not native/wholegame/2s/C3 acceptance.
+
+**Likely cause:** Cold preparation/graphics synchronization/readback and host scheduling;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable cost without changing state/order/complete presentation.2s/native/wholegame performance remain open.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save875/BudgetA/CodexLoad875TownPlayerA restoredUpdate-budget-A.json | 17.395 | {"complete": 1323, "slow": 1, "above33": 0, "partial": 0} |
+
+## FB-212: Save888 retained private complete passes (open)
+
+**Where:** All exported complete first/action/budget passes in shared regression run. Private diagnostic readback/cold setup included;not normal Unity active/native/wholegame/2s acceptance.
+
+**Likely cause:** Private cold preparation/readback and managed/GPU scheduling;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable preparation/readback/scheduling cost while preserving owner/state/order;normal gameplay and2s require separate evidence.
+
+Registered failures: `95d0f2d9efed60beae26e19e`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save890/BudgetA/Save888 retained private complete passes-budget.json | 72.171 | {"complete": 7668, "slow": 6, "above33": 5, "partial": 0} |
+
+## FB-213: Save888 intermediate pixel diagnostics (open)
+
+**Where:** Explicit diagnostic readback/hash cost;may overlap containing complete frames;not representative normal active gameplay.
+
+**Likely cause:** Private cold preparation/readback and managed/GPU scheduling;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable preparation/readback/scheduling cost while preserving owner/state/order;normal gameplay and2s require separate evidence.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save890/BudgetA/Save888 intermediate pixel diagnostics-budget.json | 10.924 | {"complete": 3, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-214: Unity890 Title construction journal (open)
+
+**Where:** All complete old Title/native load diagnostic journal rows,including setup/private reconstruction. Zero ordinary restored story frames. Partial rows remain unknown;not story active/native/2s/C3 acceptance.
+
+**Likely cause:** Private cold preparation/readback and managed/GPU scheduling;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable preparation/readback/scheduling cost while preserving owner/state/order;normal gameplay and2s require separate evidence.
+
+Registered failures: `9219bdbc7196c8e00041623c`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save890/BudgetA/Unity890 Title construction journal-budget.json | 126.214 | {"complete": 4293, "slow": 11, "above33": 5, "partial": 0} |
+
+## FB-215: Unity891 Title construction journal (open)
+
+**Where:** All complete measured old Title/native listing journal rows. Private construction is synchronous and ends at the deliberate pre1A1guard;no ordinary restored story frame or normal story performance acceptance. Unemitted final failing observer pass has no per-frame measurement;total run67.73s includes launch/setup/UI/construction/retirement,not a load-readiness timer. Partial rows remain unknown.
+
+**Likely cause:** Title/cold diagnostic readbacks and managed/GPU scheduling;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable complete-frame/preparation costs without altering state/order/presentation. 2s/native/wholegame/C3 acceptance remains open.
+
+Registered failures: `4a3270266c1470d0393d3921`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save891/BudgetA/complete-journal-A.json | 100.019 | {"complete": 3655, "slow": 24, "above33": 5, "partial": 0} |
+
+## FB-216: Save892 retained complete private probes (open)
+
+**Where:** Every exported measured complete first/action/budget pass;initial64plusallslow samples retained by producers. Private diagnostic GPU/readback/cold/managed/host scheduling scope,includingfailedruns. Not normal Unity active/native/wholegame/2s/C3 acceptance. Synthetic host tests provide no rendering timings. Agent storyframes are generated black before readback,never protectedscene captures.
+
+**Likely cause:** Cold first-frame work/readbacks,private diagnostic scheduling and host/GPU costs;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable cost without changing VM/input/owner/order/complete publication;normal active and2s/native performance remain separate gates.
+
+Registered failures: `d07d992e86cd857b58a1dd7a`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save892/BudgetA/complete-probes-A.json | 70.426 | {"complete": 8198, "slow": 7, "above33": 5} |
+
+## FB-217: Save893 retained complete private probes (open)
+
+**Where:** Every exported measured complete first/action/budget pass;initial64plusallslow samples retained by producers. Private diagnostic GPU/readback/cold/managed/host scheduling scope,includingfailedruns. Not normal Unity active/native/wholegame/2s/C3 acceptance. Synthetic host tests provide no rendering timings. Agent storyframes are generated black before readback,never protectedscene captures.
+
+**Likely cause:** Cold first-frame work/readbacks,private diagnostic scheduling and host/GPU costs;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable cost without changing VM/input/owner/order/complete publication;normal active and2s/native performance remain separate gates.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save893/BudgetA/complete-probes-A.json | 20.805 | {"complete": 1978623, "slow": 1, "above33": 0} |
+
+## FB-218: Save895 retained complete private probes (open)
+
+**Where:** Every exported measured complete first/action/budget pass;initial64plusallslow samples retained by producers. Private diagnostic GPU/readback/cold/managed/host scheduling scope,includingfailedruns. Not normal Unity active/native/wholegame/2s/C3 acceptance. Synthetic host tests provide no rendering timings. Agent storyframes are generated black before readback,never protectedscene captures.
+
+**Likely cause:** Cold first-frame work/readbacks,private diagnostic scheduling and host/GPU costs;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable cost without changing VM/input/owner/order/complete publication;normal active and2s/native performance remain separate gates.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save895/BudgetA/complete-probes-A.json | 30.971 | {"complete": 70, "slow": 1, "above33": 0} |
+
+## FB-219: Save896 retained complete private probes (open)
+
+**Where:** Every exported measured complete first/action/budget pass;initial64plusallslow samples retained by producers. Private diagnostic GPU/readback/cold/managed/host scheduling scope,includingfailedruns. Not normal Unity active/native/wholegame/2s/C3 acceptance. Synthetic host tests provide no rendering timings. Agent storyframes are generated black before readback,never protectedscene captures.
+
+**Likely cause:** Cold first-frame work/readbacks,private diagnostic scheduling and host/GPU costs;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable cost without changing VM/input/owner/order/complete publication;normal active and2s/native performance remain separate gates.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save896/BudgetA/complete-probes-A.json | 32.082 | {"complete": 70, "slow": 2, "above33": 0} |
+
+## FB-220: Unity896 private guarded continuation (open)
+
+**Where:** ActualTitle private reconstructed story firstPresent/one acknowledgement/choice wait before anyreplacement. First64+allslow exported;no slow sample means the complete maximum is only bounded<=16.67ms,not equal to exported fastsamplemaximum. Generatedblackevidence before readback;not normalUnityUpdate/native/wholegame/2s/C3 acceptance.
+
+**Likely cause:** Title/setup/diagnostic readback and native/managed scheduling;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable cost without changing input/state/native waits/publication;normalactive/native/2s/C3gates separate.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save896/UnityBudgetA/Unity896 private guarded continuation-A.json | 5.212 | {"complete": 184, "slow": 0, "above33": 0, "partial": 0, "completeMaximumKnown": false} |
+
+## FB-221: Unity896 old Title journal (open)
+
+**Where:** All complete measured oldTitle/startup/loadlisting rows;separate from private story samples. Final deliberate pre1A1failure observer has no complete emitted oldTitle row. Total116.85sautomation includes launch/bootstrap/UI/cold preparation/continuation/retirement and isnot complete loadreadiness timing. Partial rows remain unknown.
+
+**Likely cause:** Title/setup/diagnostic readback and native/managed scheduling;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable cost without changing input/state/native waits/publication;normalactive/native/2s/C3gates separate.
+
+Registered failures: `3873e4f553e8c2d1536773d6`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save896/UnityBudgetA/Unity896 old Title journal-A.json | 114.085 | {"complete": 3890, "slow": 12, "above33": 3, "partial": 0, "completeMaximumKnown": true} |
+
+## FB-222: Save897 retained complete private probes (open)
+
+**Where:** Every exported measured complete first/action/budget pass;initial64plusallslow samples retained by producers. Private diagnostic GPU/readback/cold/managed/host scheduling scope,includingfailedruns. Not normal Unity active/native/wholegame/2s/C3 acceptance. Synthetic host tests provide no rendering timings. Agent storyframes are generated black before readback,never protectedscene captures. COVERAGE GAP:storyOwned first-probe costs were measured internally but not exported;theirvalues/slowcount cannot be recovered. No complete measurement-coverage/performance claim;future harness must export observedFirst855 even on failure.
+
+**Likely cause:** Cold first-frame work/readbacks,private diagnostic scheduling and host/GPU costs;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable cost without changing VM/input/owner/order/complete publication;normal active and2s/native performance remain separate gates.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save897/BudgetA/complete-probes-A.json | 16.950 | {"complete": 617, "slow": 1, "above33": 0} |
+
+## FB-223: Save898 retained complete private probes (open)
+
+**Where:** Every exported measured complete first/action/budget pass;initial64plusallslow samples retained by producers. Private diagnostic GPU/readback/cold/managed/host scheduling scope,includingfailedruns. Not normal Unity active/native/wholegame/2s/C3 acceptance. Synthetic host tests provide no rendering timings. Agent storyframes are generated black before readback,never protectedscene captures. COVERAGE GAP:storyOwned first-probe costs were measured internally but not exported;theirvalues/slowcount cannot be recovered. No complete measurement-coverage/performance claim;future harness must export observedFirst855 even on failure.
+
+**Likely cause:** Cold first-frame work/readbacks,private diagnostic scheduling and host/GPU costs;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable cost without changing VM/input/owner/order/complete publication;normal active and2s/native performance remain separate gates.
+
+Registered failures: `04c3953b50c493c50844a5f9`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save898/BudgetA/complete-probes-A.json | 83.984 | {"complete": 2465, "slow": 7, "above33": 2} |
+
+## FB-224: Save899 retained complete private probes (open)
+
+**Where:** Every exported measured complete first/action/budget pass;initial64plusallslow samples retained by producers. Private diagnostic GPU/readback/cold/managed/host scheduling scope,includingfailedruns. Not normal Unity active/native/wholegame/2s/C3 acceptance. Synthetic host tests provide no rendering timings. Agent storyframes are generated black before readback,never protectedscene captures.
+
+**Likely cause:** Cold first-frame work/readbacks,private diagnostic scheduling and host/GPU costs;individual attribution incomplete.
+
+**Likely solution:** Reduce attributable cost without changing VM/input/owner/order/complete publication;normal active and2s/native performance remain separate gates.
+
+Registered failures: `93a52d0976d8b8e14d5118db`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save899/BudgetA/complete-probes-A.json | 69.058 | {"complete": 8332, "slow": 8, "above33": 5} |
+
+## FB-225: CodexLoad899StoryPlayerA private precommit probe (open)
+
+**Where:** Complete private CANONICAL_RESTORE835 candidate costs before replacement; cold/readback/upload included; diagnostic only.
+
+**Likely cause:** Cold setup, synchronization, readback, or host scheduling; attribution is incomplete.
+
+**Likely solution:** Reduce attributable cost while preserving complete presentation and state order; native and 2s acceptance remain open.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save899/UnityBudgetB/CodexLoad899StoryPlayerA_private_precommit_probe-budget-A.json | 6.291 | {"complete": 1, "slow": 0, "above33": 0, "partial": 0, "completeMaximumKnown": false} |
+
+## FB-226: CodexLoad899StoryPlayerA oldTitle journal (open)
+
+**Where:** Every complete oldTitle row; setup/construction/loading scope, not gameplay gate.
+
+**Likely cause:** Cold setup, synchronization, readback, or host scheduling; attribution is incomplete.
+
+**Likely solution:** Reduce attributable cost while preserving complete presentation and state order; native and 2s acceptance remain open.
+
+Registered failures: `1d4ed190d30e949c4b24bd3e`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save899/UnityBudgetB/CodexLoad899StoryPlayerA_oldTitle_journal-budget-A.json | 52049.113 | {"complete": 4653, "slow": 23, "above33": 5, "partial": 0, "completeMaximumKnown": false} |
+
+## FB-227: CodexLoad899StoryPlayerA restored journal (open)
+
+**Where:** Every complete restored-update row. Normal active guarded Unity publication/action scope; all slow rows retained.
+
+**Likely cause:** Cold setup, synchronization, readback, or host scheduling; attribution is incomplete.
+
+**Likely solution:** Reduce attributable cost while preserving complete presentation and state order; native and 2s acceptance remain open.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save899/UnityBudgetB/CodexLoad899StoryPlayerA_restored_journal-budget-A.json | 24.332 | {"complete": 228, "slow": 1, "above33": 0, "partial": 0, "completeMaximumKnown": false} |
+
+## FB-228: CodexLoad899WorkshopPlayerA private precommit probe (open)
+
+**Where:** Complete private CANONICAL_RESTORE835 candidate costs before replacement; cold/readback/upload included; diagnostic only.
+
+**Likely cause:** Cold setup, synchronization, readback, or host scheduling; attribution is incomplete.
+
+**Likely solution:** Reduce attributable cost while preserving complete presentation and state order; native and 2s acceptance remain open.
+
+Registered failures: `7086dfe11f866f7f59db25e5`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save899/UnityBudgetB/CodexLoad899WorkshopPlayerA_private_precommit_probe-budget-A.json | 65.492 | {"complete": 36, "slow": 1, "above33": 1, "partial": 0, "completeMaximumKnown": false} |
+
+## FB-229: CodexLoad899WorkshopPlayerA oldTitle journal (open)
+
+**Where:** Every complete oldTitle row; setup/construction/loading scope, not gameplay gate.
+
+**Likely cause:** Cold setup, synchronization, readback, or host scheduling; attribution is incomplete.
+
+**Likely solution:** Reduce attributable cost while preserving complete presentation and state order; native and 2s acceptance remain open.
+
+Registered failures: `0733d3b2062e5d14a4aab0b5`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save899/UnityBudgetB/CodexLoad899WorkshopPlayerA_oldTitle_journal-budget-A.json | 52245.683 | {"complete": 4904, "slow": 18, "above33": 4, "partial": 0, "completeMaximumKnown": false} |
+
+## FB-230: CodexLoad899WorkshopPlayerA restored journal (open)
+
+**Where:** Every complete restored-update row. Normal active guarded Unity publication/action scope; all slow rows retained.
+
+**Likely cause:** Cold setup, synchronization, readback, or host scheduling; attribution is incomplete.
+
+**Likely solution:** Reduce attributable cost while preserving complete presentation and state order; native and 2s acceptance remain open.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save899/UnityBudgetB/CodexLoad899WorkshopPlayerA_restored_journal-budget-A.json | 16.950 | {"complete": 2317, "slow": 1, "above33": 0, "partial": 0, "completeMaximumKnown": false} |
+
+## FB-231: CodexLoad899FieldPlayerA private precommit probe (open)
+
+**Where:** Complete private CANONICAL_RESTORE835 candidate costs before replacement; cold/readback/upload included; diagnostic only.
+
+**Likely cause:** Cold setup, synchronization, readback, or host scheduling; attribution is incomplete.
+
+**Likely solution:** Reduce attributable cost while preserving complete presentation and state order; native and 2s acceptance remain open.
+
+Registered failures: `b90d788c45f29ca5267d2993`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save899/UnityBudgetB/CodexLoad899FieldPlayerA_private_precommit_probe-budget-A.json | 67.395 | {"complete": 34, "slow": 1, "above33": 1, "partial": 0, "completeMaximumKnown": false} |
+
+## FB-232: CodexLoad899FieldPlayerA minimap readback diagnostics (open)
+
+**Where:** Explicit --canonical-minimap863-pixel-test captureMs costs; diagnostic GPU readback, excluded from normal active gate.
+
+**Likely cause:** Cold setup, synchronization, readback, or host scheduling; attribution is incomplete.
+
+**Likely solution:** Reduce attributable cost while preserving complete presentation and state order; native and 2s acceptance remain open.
+
+Registered failures: `879b08d71c7551de709f8502`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save899/UnityBudgetB/CodexLoad899FieldPlayerA_minimap_readback_diagnostics-budget-A.json | 35.954 | {"complete": 3, "slow": 3, "above33": 1, "partial": 0, "completeMaximumKnown": false} |
+
+## FB-233: CodexLoad899FieldPlayerA oldTitle journal (open)
+
+**Where:** Every complete oldTitle row; setup/construction/loading scope, not gameplay gate.
+
+**Likely cause:** Cold setup, synchronization, readback, or host scheduling; attribution is incomplete.
+
+**Likely solution:** Reduce attributable cost while preserving complete presentation and state order; native and 2s acceptance remain open.
+
+Registered failures: `0f84a6a2412224d155ff75cb`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save899/UnityBudgetB/CodexLoad899FieldPlayerA_oldTitle_journal-budget-A.json | 60759.963 | {"complete": 2809, "slow": 19, "above33": 4, "partial": 0, "completeMaximumKnown": false} |
+
+## FB-234: CodexLoad899FieldPlayerA restored journal (open)
+
+**Where:** Every complete restored-update row. FieldPlayerA includes explicit diagnostic readbacks and is excluded from normal active gate; all slow rows retained.
+
+**Likely cause:** Cold setup, synchronization, readback, or host scheduling; attribution is incomplete.
+
+**Likely solution:** Reduce attributable cost while preserving complete presentation and state order; native and 2s acceptance remain open.
+
+Registered failures: `1aa6de9eabfe6137128a3f6a`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save899/UnityBudgetB/CodexLoad899FieldPlayerA_restored_journal-budget-A.json | 45.739 | {"complete": 3014, "slow": 3, "above33": 2, "partial": 0, "completeMaximumKnown": false} |
+
+## FB-235: CodexLoad899MapPlayerA private precommit probe (open)
+
+**Where:** Complete private CANONICAL_RESTORE835 candidate costs before replacement; cold/readback/upload included; diagnostic only.
+
+**Likely cause:** Cold setup, synchronization, readback, or host scheduling; attribution is incomplete.
+
+**Likely solution:** Reduce attributable cost while preserving complete presentation and state order; native and 2s acceptance remain open.
+
+Registered failures: `677d3660e006056b94e7108b`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save899/UnityBudgetB/CodexLoad899MapPlayerA_private_precommit_probe-budget-A.json | 69.230 | {"complete": 12, "slow": 1, "above33": 1, "partial": 0, "completeMaximumKnown": false} |
+
+## FB-236: CodexLoad899MapPlayerA oldTitle journal (open)
+
+**Where:** Every complete oldTitle row; setup/construction/loading scope, not gameplay gate.
+
+**Likely cause:** Cold setup, synchronization, readback, or host scheduling; attribution is incomplete.
+
+**Likely solution:** Reduce attributable cost while preserving complete presentation and state order; native and 2s acceptance remain open.
+
+Registered failures: `16c9f37db8d4194f2656c30f`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save899/UnityBudgetB/CodexLoad899MapPlayerA_oldTitle_journal-budget-A.json | 53176.256 | {"complete": 4263, "slow": 20, "above33": 3, "partial": 0, "completeMaximumKnown": false} |
+
+## FB-237: CodexLoad899MapPlayerA restored journal (open)
+
+**Where:** Every complete restored-update row. Normal active guarded Unity publication/action scope; all slow rows retained.
+
+**Likely cause:** Cold setup, synchronization, readback, or host scheduling; attribution is incomplete.
+
+**Likely solution:** Reduce attributable cost while preserving complete presentation and state order; native and 2s acceptance remain open.
+
+Registered failures: `d0b3046b0ac5cc9ab8c80d10`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save899/UnityBudgetB/CodexLoad899MapPlayerA_restored_journal-budget-A.json | 39.917 | {"complete": 2820, "slow": 9, "above33": 1, "partial": 0, "completeMaximumKnown": false} |
+
+## FB-238: CodexLoad899TownPlayerA private precommit probe (open)
+
+**Where:** Complete private CANONICAL_RESTORE835 candidate costs before replacement; cold/readback/upload included; diagnostic only.
+
+**Likely cause:** Cold setup, synchronization, readback, or host scheduling; attribution is incomplete.
+
+**Likely solution:** Reduce attributable cost while preserving complete presentation and state order; native and 2s acceptance remain open.
+
+Registered failures: `7121d6e33767da8c935af591`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save899/UnityBudgetB/CodexLoad899TownPlayerA_private_precommit_probe-budget-A.json | 67.231 | {"complete": 36, "slow": 1, "above33": 1, "partial": 0, "completeMaximumKnown": false} |
+
+## FB-239: CodexLoad899TownPlayerA oldTitle journal (open)
+
+**Where:** Every complete oldTitle row; setup/construction/loading scope, not gameplay gate.
+
+**Likely cause:** Cold setup, synchronization, readback, or host scheduling; attribution is incomplete.
+
+**Likely solution:** Reduce attributable cost while preserving complete presentation and state order; native and 2s acceptance remain open.
+
+Registered failures: `a2241d7ab4926e237b7d931f`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save899/UnityBudgetB/CodexLoad899TownPlayerA_oldTitle_journal-budget-A.json | 51980.973 | {"complete": 3761, "slow": 20, "above33": 4, "partial": 0, "completeMaximumKnown": false} |
+
+## FB-240: CodexLoad899TownPlayerA restored journal (open)
+
+**Where:** Every complete restored-update row. Normal active guarded Unity publication/action scope; all slow rows retained.
+
+**Likely cause:** Cold setup, synchronization, readback, or host scheduling; attribution is incomplete.
+
+**Likely solution:** Reduce attributable cost while preserving complete presentation and state order; native and 2s acceptance remain open.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save899/UnityBudgetB/CodexLoad899TownPlayerA_restored_journal-budget-A.json | 18.286 | {"complete": 1454, "slow": 3, "above33": 0, "partial": 0, "completeMaximumKnown": false} |
+
+## FB-241: CodexLoad899FieldPlayerB private precommit probe (open)
+
+**Where:** Plain FieldB complete private candidate probe before replacement;cold/upload/readback scope,not normalactive performance.
+
+**Likely cause:** Cold setup, synchronization, readback, or host scheduling; attribution is incomplete.
+
+**Likely solution:** Reduce attributable cost while preserving complete presentation and state order; native and 2s acceptance remain open.
+
+Registered failures: `f337906a559b8c89783083e0`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save899/UnityBudgetB/CodexLoad899FieldPlayerB_private_precommit_probe-budget-A.json | 69.317 | {"complete": 36, "slow": 1, "above33": 1, "partial": 0, "completeMaximumKnown": false} |
+
+## FB-242: CodexLoad899FieldPlayerB oldTitle journal (open)
+
+**Where:** All complete plainFieldB oldTitle/startup/loadlisting rows,separate from representative active gameplay.
+
+**Likely cause:** Cold setup, synchronization, readback, or host scheduling; attribution is incomplete.
+
+**Likely solution:** Reduce attributable cost while preserving complete presentation and state order; native and 2s acceptance remain open.
+
+Registered failures: `820bce4fc66717c2b84c3a16`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save899/UnityBudgetB/CodexLoad899FieldPlayerB_oldTitle_journal-budget-A.json | 59019.061 | {"complete": 4415, "slow": 21, "above33": 3, "partial": 0, "completeMaximumKnown": false} |
+
+## FB-243: CodexLoad899FieldPlayerB restored journal (open)
+
+**Where:** Normal plain field mode on exact CodexLoad899A; no diagnostic minimap readbacks; complete active publication/action scope.
+
+**Likely cause:** Cold setup, synchronization, readback, or host scheduling; attribution is incomplete.
+
+**Likely solution:** Reduce attributable cost while preserving complete presentation and state order; native and 2s acceptance remain open.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save899/UnityBudgetB/CodexLoad899FieldPlayerB_restored_journal-budget-A.json | 31.620 | {"complete": 2692, "slow": 3, "above33": 0, "partial": 0, "completeMaximumKnown": false} |
+
+## FB-244: Unity900 retained899MapB private-precommit (open)
+
+**Where:** Complete private candidate passes before replacement;first64+allslow exported and total<64. Cold/upload/readback/setup;not active gameplay acceptance.
+
+**Likely cause:** No concrete cause established for originalMapA VM33.297ms. Repeat targetVM7.841ms, no ENTERMAP nonkernel instruction>=2ms; kernel/manager/scheduling attribution unavailable.
+
+**Likely solution:** Keep original failure and full consolidation gate open;no guessed handler prewarming or state/pacing changes. This single diagnostic repeat cannot prove normal/native performance acceptance.
+
+Registered failures: `033ae3cba829290fc43a818d`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save900/MapTraceReviewA/private-precommit.json | 65.267 | {"count": 11, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-245: Unity900 retained899MapB old-title (open)
+
+**Where:** All measured oldTitle/bootstrap/load-listing/construction rows;setup/loading scope,not gameplay gate.
+
+**Likely cause:** No concrete cause established for originalMapA VM33.297ms. Repeat targetVM7.841ms, no ENTERMAP nonkernel instruction>=2ms; kernel/manager/scheduling attribution unavailable.
+
+**Likely solution:** Keep original failure and full consolidation gate open;no guessed handler prewarming or state/pacing changes. This single diagnostic repeat cannot prove normal/native performance acceptance.
+
+Registered failures: `6bd8adb9643a9ea7eb30eed5`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save900/MapTraceReviewA/old-title.json | 51082.128 | {"count": 4339, "slow": 23, "above33": 3, "partial": 0} |
+
+## FB-246: Unity900 retained899MapB restored-diagnostic (open)
+
+**Where:** Every measured restored update with existing2ms nonkernel measurement hook;no pixel diagnostic. Functional samebinary pass. Observer overhead possible;does not erase originalMapA hardgate failure or establish normal/native acceptance.
+
+**Likely cause:** No concrete cause established for originalMapA VM33.297ms. Repeat targetVM7.841ms, no ENTERMAP nonkernel instruction>=2ms; kernel/manager/scheduling attribution unavailable.
+
+**Likely solution:** Keep original failure and full consolidation gate open;no guessed handler prewarming or state/pacing changes. This single diagnostic repeat cannot prove normal/native performance acceptance.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save900/MapTraceReviewA/restored-diagnostic.json | 23.799 | {"count": 2550, "slow": 4, "above33": 0, "partial": 0} |
+
+## FB-247: Unity903 Map diagnostic private-complete-probe (open)
+
+**Where:** Exported first64plusallslow complete private candidate passes before replacement;exact complete maximum only if allsamples exported. Cold/setup/readback scope,not active gameplay.
+
+**Likely cause:** TargetVM10.7887ms:managed10.4663/nativeinteger0.2702/preloop0.0042;maxhandlerTOWN BF@71C8.9935ms. Separate39.08msinterval has update8.592/VM0.029/present8.559ms;outside-update portion unattributed,zeroGC. Neither observation explains original899VM33.297ms.
+
+**Likely solution:** Retain originalfailure;use attributed owner work only for evidence-backed changes. No guessed music restart/state/wait change or claim that interval gaps are harmless. DiagnosticCPUaccounting is quantized/boundary-skewed,not scheduler proof.
+
+Registered failures: `001287e29cf94ecc2723d48f`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save903/BudgetA/private-complete-probe.json | 68.439 | {"count": 12, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-248: Unity903 Map diagnostic old-title (open)
+
+**Where:** All measured oldTitle/bootstrap/loading rows;setup not active gameplay.
+
+**Likely cause:** TargetVM10.7887ms:managed10.4663/nativeinteger0.2702/preloop0.0042;maxhandlerTOWN BF@71C8.9935ms. Separate39.08msinterval has update8.592/VM0.029/present8.559ms;outside-update portion unattributed,zeroGC. Neither observation explains original899VM33.297ms.
+
+**Likely solution:** Retain originalfailure;use attributed owner work only for evidence-backed changes. No guessed music restart/state/wait change or claim that interval gaps are harmless. DiagnosticCPUaccounting is quantized/boundary-skewed,not scheduler proof.
+
+Registered failures: `dfe6ad1e5e3f0d4d8693ad00`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save903/BudgetA/old-title.json | 51820.889 | {"count": 4250, "slow": 20, "above33": 4, "partial": 0} |
+
+## FB-249: Unity903 Map diagnostic restored-journal (open)
+
+**Where:** All measured restored updates with opt-in cost902observer.39.08msinterval hard failure retained;no normal-profile acceptance. Immediate completepublication/state/input hashes/retirement verified separately.
+
+**Likely cause:** TargetVM10.7887ms:managed10.4663/nativeinteger0.2702/preloop0.0042;maxhandlerTOWN BF@71C8.9935ms. Separate39.08msinterval has update8.592/VM0.029/present8.559ms;outside-update portion unattributed,zeroGC. Neither observation explains original899VM33.297ms.
+
+**Likely solution:** Retain originalfailure;use attributed owner work only for evidence-backed changes. No guessed music restart/state/wait change or claim that interval gaps are harmless. DiagnosticCPUaccounting is quantized/boundary-skewed,not scheduler proof.
+
+Registered failures: `07913c399224354368607fcf`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save903/BudgetA/restored-journal.json | 39.080 | {"count": 2583, "slow": 4, "above33": 1, "partial": 0} |
+
+## FB-250: Unity903 Map diagnostic vm-private-precommit (open)
+
+**Where:** Every recorded VMpass,including blocked/budget passes;not complete rendering frames. CPUGetThreadTimes counters mayquantize beyondwallspan;never subtract to infer waits or scheduling. Instrumentation retained every pass,dropped0.
+
+**Likely cause:** TargetVM10.7887ms:managed10.4663/nativeinteger0.2702/preloop0.0042;maxhandlerTOWN BF@71C8.9935ms. Separate39.08msinterval has update8.592/VM0.029/present8.559ms;outside-update portion unattributed,zeroGC. Neither observation explains original899VM33.297ms.
+
+**Likely solution:** Retain originalfailure;use attributed owner work only for evidence-backed changes. No guessed music restart/state/wait change or claim that interval gaps are harmless. DiagnosticCPUaccounting is quantized/boundary-skewed,not scheduler proof.
+
+Registered failures: `ce1263d17c62c4ec6dfd790e`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save903/BudgetA/vm-private-precommit.json | 68.411 | {"count": 9838, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-251: Unity903 Map diagnostic vm-active (open)
+
+**Where:** Every recorded VMpass,including blocked/budget passes;not complete rendering frames. CPUGetThreadTimes counters mayquantize beyondwallspan;never subtract to infer waits or scheduling. Instrumentation retained every pass,dropped0.
+
+**Likely cause:** TargetVM10.7887ms:managed10.4663/nativeinteger0.2702/preloop0.0042;maxhandlerTOWN BF@71C8.9935ms. Separate39.08msinterval has update8.592/VM0.029/present8.559ms;outside-update portion unattributed,zeroGC. Neither observation explains original899VM33.297ms.
+
+**Likely solution:** Retain originalfailure;use attributed owner work only for evidence-backed changes. No guessed music restart/state/wait change or claim that interval gaps are harmless. DiagnosticCPUaccounting is quantized/boundary-skewed,not scheduler proof.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save903/BudgetA/vm-active.json | 12.532 | {"count": 2583, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-252: Guarded private story 907 VerifiedA oldStoryOwned story897-costs.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save909/BudgetA/sample0.json | 31.406 | {"total": 70, "exported": 64, "slow": 1, "above33": 0} |
+
+## FB-253: Guarded private story 907 VerifiedA oldStoryOwned story897-first.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+Registered failures: `d4fc22c91321e646b2e50be4`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save909/BudgetA/sample1.json | 54.500 | {"total": 1, "exported": 1, "slow": 1, "above33": 1} |
+
+## FB-254: Guarded private story 908 FamilyA case0 first-costs907.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+Registered failures: `43dd5c5a4a704de6b9909e4c`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save909/BudgetA/sample2.json | 45.048 | {"total": 1, "exported": 1, "slow": 1, "above33": 1} |
+
+## FB-255: Guarded private story 908 FamilyA case1 first-costs907.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save909/BudgetA/sample3.json | 1.475 | {"total": 1, "exported": 1, "slow": 0, "above33": 0} |
+
+## FB-256: Guarded private story 908 FamilyA case2 first-costs907.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save909/BudgetA/sample4.json | 4.117 | {"total": 1, "exported": 1, "slow": 0, "above33": 0} |
+
+## FB-257: Guarded private story 908 FamilyA case3 first-costs907.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save909/BudgetA/sample5.json | 1.157 | {"total": 1, "exported": 1, "slow": 0, "above33": 0} |
+
+## FB-258: Guarded private story 908 FamilyA case4 first-costs907.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save909/BudgetA/sample6.json | 2.160 | {"total": 1, "exported": 1, "slow": 0, "above33": 0} |
+
+## FB-259: Guarded private story 908 FamilyA case5 first-costs907.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save909/BudgetA/sample7.json | 1.545 | {"total": 1, "exported": 1, "slow": 0, "above33": 0} |
+
+## FB-260: Guarded private story 908 FamilyA case6 first-costs907.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save909/BudgetA/sample8.json | 0.900 | {"total": 1, "exported": 1, "slow": 0, "above33": 0} |
+
+## FB-261: Guarded private story 908 FamilyA case7 first-costs907.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save909/BudgetA/sample9.json | 1.347 | {"total": 1, "exported": 1, "slow": 0, "above33": 0} |
+
+## FB-262: Guarded private story 908 FamilyA case8 first-costs907.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save909/BudgetA/sample10.json | 15.957 | {"total": 1, "exported": 1, "slow": 0, "above33": 0} |
+
+## FB-263: Guarded private story 908 VerifiedA oldStoryOwned story897-costs.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save909/BudgetA/sample11.json | 31.550 | {"total": 69, "exported": 64, "slow": 1, "above33": 0} |
+
+## FB-264: Guarded private story 908 VerifiedA oldStoryOwned story897-first.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+Registered failures: `0b0524ba2bf3a7a032374c1c`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save909/BudgetA/sample12.json | 47.463 | {"total": 1, "exported": 1, "slow": 1, "above33": 1} |
+
+## FB-265: Guarded private story 910 VerifiedA failedFamily first-costs907.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save911/BudgetB/sample0.json | 16.322 | {"total": 1, "exported": 1, "slow": 0, "above33": 0} |
+
+## FB-266: Guarded private story 910 VerifiedA families case0 action-costs910.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save911/BudgetB/sample1.json | 32.382 | {"total": 69, "exported": 64, "slow": 1, "above33": 0} |
+
+## FB-267: Guarded private story 910 VerifiedA families case0 first-costs907.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+Registered failures: `b991afb667bd22ff8f14ed3b`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save911/BudgetB/sample2.json | 45.340 | {"total": 1, "exported": 1, "slow": 1, "above33": 1} |
+
+## FB-268: Guarded private story 910 VerifiedA families case1 action-costs910.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save911/BudgetB/sample3.json | 15.791 | {"total": 71, "exported": 64, "slow": 0, "above33": 0} |
+
+## FB-269: Guarded private story 910 VerifiedA families case1 first-costs907.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save911/BudgetB/sample4.json | 1.080 | {"total": 1, "exported": 1, "slow": 0, "above33": 0} |
+
+## FB-270: Guarded private story 910 VerifiedA families case2 action-costs910.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save911/BudgetB/sample5.json | 15.908 | {"total": 72, "exported": 64, "slow": 0, "above33": 0} |
+
+## FB-271: Guarded private story 910 VerifiedA families case2 first-costs907.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save911/BudgetB/sample6.json | 2.535 | {"total": 1, "exported": 1, "slow": 0, "above33": 0} |
+
+## FB-272: Guarded private story 910 VerifiedA families case3 action-costs910.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save911/BudgetB/sample7.json | 15.785 | {"total": 71, "exported": 64, "slow": 0, "above33": 0} |
+
+## FB-273: Guarded private story 910 VerifiedA families case3 first-costs907.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save911/BudgetB/sample8.json | 1.038 | {"total": 1, "exported": 1, "slow": 0, "above33": 0} |
+
+## FB-274: Guarded private story 910 VerifiedA families case4 action-costs910.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save911/BudgetB/sample9.json | 15.650 | {"total": 70, "exported": 64, "slow": 0, "above33": 0} |
+
+## FB-275: Guarded private story 910 VerifiedA families case4 first-costs907.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save911/BudgetB/sample10.json | 1.585 | {"total": 1, "exported": 1, "slow": 0, "above33": 0} |
+
+## FB-276: Guarded private story 910 VerifiedA families case5 action-costs910.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save911/BudgetB/sample11.json | 1.072 | {"total": 143, "exported": 64, "slow": 0, "above33": 0} |
+
+## FB-277: Guarded private story 910 VerifiedA families case5 first-costs907.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save911/BudgetB/sample12.json | 1.204 | {"total": 1, "exported": 1, "slow": 0, "above33": 0} |
+
+## FB-278: Guarded private story 910 VerifiedA families case6 action-costs910.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save911/BudgetB/sample13.json | 1.063 | {"total": 54, "exported": 54, "slow": 0, "above33": 0} |
+
+## FB-279: Guarded private story 910 VerifiedA families case6 first-costs907.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save911/BudgetB/sample14.json | 1.325 | {"total": 1, "exported": 1, "slow": 0, "above33": 0} |
+
+## FB-280: Guarded private story 910 VerifiedA families case7 action-costs910.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save911/BudgetB/sample15.json | 16.135 | {"total": 71, "exported": 64, "slow": 0, "above33": 0} |
+
+## FB-281: Guarded private story 910 VerifiedA families case7 first-costs907.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save911/BudgetB/sample16.json | 1.416 | {"total": 1, "exported": 1, "slow": 0, "above33": 0} |
+
+## FB-282: Guarded private story 910 VerifiedA families case8 action-costs910.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save911/BudgetB/sample17.json | 15.775 | {"total": 81, "exported": 64, "slow": 0, "above33": 0} |
+
+## FB-283: Guarded private story 910 VerifiedA families case8 first-costs907.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save911/BudgetB/sample18.json | 17.483 | {"total": 1, "exported": 1, "slow": 1, "above33": 0} |
+
+## FB-284: Guarded private story 910 VerifiedA families case9 action-costs910.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save911/BudgetB/sample19.json | 2.174 | {"total": 99, "exported": 64, "slow": 0, "above33": 0} |
+
+## FB-285: Guarded private story 910 VerifiedA families case9 first-costs907.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save911/BudgetB/sample20.json | 1.495 | {"total": 1, "exported": 1, "slow": 0, "above33": 0} |
+
+## FB-286: Guarded private story 911 VerifiedA failedFamily action-costs910.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save913/BudgetA/sample0.json | 2.932 | {"total": 142, "exported": 64, "slow": 0, "above33": 0} |
+
+## FB-287: Guarded private story 911 VerifiedA failedFamily first-costs907.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save913/BudgetA/sample1.json | 14.079 | {"total": 1, "exported": 1, "slow": 0, "above33": 0} |
+
+## FB-288: Guarded private story 912 VerifiedA failedFamily action-costs910.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+Registered failures: `374117df5a0378f3c97f603b`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save913/BudgetA/sample2.json | 51.981 | {"total": 193, "exported": 65, "slow": 1, "above33": 1} |
+
+## FB-289: Guarded private story 912 VerifiedA failedFamily first-costs907.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save913/BudgetA/sample3.json | 12.911 | {"total": 1, "exported": 1, "slow": 0, "above33": 0} |
+
+## FB-290: Guarded private story 913 VerifiedA failedFamily action-costs910.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+Registered failures: `96512048251dbfae92175f86`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save913/BudgetA/sample4.json | 44.496 | {"total": 193, "exported": 65, "slow": 1, "above33": 1} |
+
+## FB-291: Guarded private story 913 VerifiedA failedFamily first-costs907.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save913/BudgetA/sample5.json | 13.134 | {"total": 1, "exported": 1, "slow": 0, "above33": 0} |
+
+## FB-292: Unity913 story61-private (open)
+
+**Where:** First64plusallslow exported complete private candidate passes before replacement;generatedblack guarded firstpublication. Not normalactive/native/2s acceptance.
+
+**Likely cause:** Unattributed observed owner/setup/interval cost. No common cause inferred from899/903failures;opaque generatedblack presentation is not normal scene raster performance.
+
+**Likely solution:** Retain all slow and hard samples. Attribute before optimization,keep private/setup distinct from normalactive intervals,preserve native state/input/pacing/owners. This doesnot close2s/C3/native performance.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save913/UnityBudgetA/story61-private.json | 10.642 | {"count": 1, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-293: Unity913 story61-title (open)
+
+**Where:** All oldTitle/bootstrap/loading measured journal rows,including visible load construction;setup scope,not active restored gameplay.
+
+**Likely cause:** Unattributed observed owner/setup/interval cost. No common cause inferred from899/903failures;opaque generatedblack presentation is not normal scene raster performance.
+
+**Likely solution:** Retain all slow and hard samples. Attribute before optimization,keep private/setup distinct from normalactive intervals,preserve native state/input/pacing/owners. This doesnot close2s/C3/native performance.
+
+Registered failures: `758ca3e49997af59c1e3d813`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save913/UnityBudgetA/story61-title.json | 56076.758 | {"count": 4889, "slow": 19, "above33": 5, "partial": 0} |
+
+## FB-294: Unity913 story61-active (open)
+
+**Where:** NormalUnityUpdate restored story journal rows with opaque black publication and physical sound/clock/input owners. Every interval/update maximum retained;not actual scene raster/native timing/2s/C3 acceptance.
+
+**Likely cause:** Unattributed observed owner/setup/interval cost. No common cause inferred from899/903failures;opaque generatedblack presentation is not normal scene raster performance.
+
+**Likely solution:** Retain all slow and hard samples. Attribute before optimization,keep private/setup distinct from normalactive intervals,preserve native state/input/pacing/owners. This doesnot close2s/C3/native performance.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save913/UnityBudgetA/story61-active.json | 15.146 | {"count": 1430, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-295: Unity913 story66-private (open)
+
+**Where:** First64plusallslow exported complete private candidate passes before replacement;generatedblack guarded firstpublication. Not normalactive/native/2s acceptance.
+
+**Likely cause:** Unattributed observed owner/setup/interval cost. No common cause inferred from899/903failures;opaque generatedblack presentation is not normal scene raster performance.
+
+**Likely solution:** Retain all slow and hard samples. Attribute before optimization,keep private/setup distinct from normalactive intervals,preserve native state/input/pacing/owners. This doesnot close2s/C3/native performance.
+
+Registered failures: `152b76fee22066f6d8512e4f`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save913/UnityBudgetA/story66-private.json | 33.536 | {"count": 1, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-296: Unity913 story66-title (open)
+
+**Where:** All oldTitle/bootstrap/loading measured journal rows,including visible load construction;setup scope,not active restored gameplay.
+
+**Likely cause:** Unattributed observed owner/setup/interval cost. No common cause inferred from899/903failures;opaque generatedblack presentation is not normal scene raster performance.
+
+**Likely solution:** Retain all slow and hard samples. Attribute before optimization,keep private/setup distinct from normalactive intervals,preserve native state/input/pacing/owners. This doesnot close2s/C3/native performance.
+
+Registered failures: `c9c07630ef11455c4724482b`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save913/UnityBudgetA/story66-title.json | 49539.506 | {"count": 4856, "slow": 19, "above33": 5, "partial": 0} |
+
+## FB-297: Unity913 story66-active (open)
+
+**Where:** NormalUnityUpdate restored story journal rows with opaque black publication and physical sound/clock/input owners. Every interval/update maximum retained;not actual scene raster/native timing/2s/C3 acceptance.
+
+**Likely cause:** Unattributed observed owner/setup/interval cost. No common cause inferred from899/903failures;opaque generatedblack presentation is not normal scene raster performance.
+
+**Likely solution:** Retain all slow and hard samples. Attribute before optimization,keep private/setup distinct from normalactive intervals,preserve native state/input/pacing/owners. This doesnot close2s/C3/native performance.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save913/UnityBudgetA/story66-active.json | 15.267 | {"count": 277, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-298: Guarded private story 914 VerifiedA failedFamily action-costs910.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+Registered failures: `e235daa8375ef34bbfcf3a84`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save914/BudgetA/sample0.json | 67.410 | {"total": 192, "exported": 65, "slow": 1, "above33": 1} |
+
+## FB-299: Guarded private story 914 VerifiedA failedFamily first-costs907.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save914/BudgetA/sample1.json | 14.038 | {"total": 1, "exported": 1, "slow": 0, "above33": 0} |
+
+## FB-300: Guarded private story 915 VerifiedA failedFamily action-costs910.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+Registered failures: `b4c1e3cb4c63c7e9582db29b`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save915/BudgetA/sample0.json | 46.284 | {"total": 240, "exported": 65, "slow": 1, "above33": 1} |
+
+## FB-301: Guarded private story 915 VerifiedA failedFamily first-costs907.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save915/BudgetA/sample1.json | 14.452 | {"total": 1, "exported": 1, "slow": 0, "above33": 0} |
+
+## FB-302: Guarded private story 915 VerifiedA oldStoryOwned story897-costs.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save915/BudgetA/sample2.json | 31.651 | {"total": 70, "exported": 64, "slow": 1, "above33": 0} |
+
+## FB-303: Guarded private story 915 VerifiedA oldStoryOwned story897-first.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+Registered failures: `628de865a244b3617f5138ae`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save915/BudgetA/sample3.json | 41.855 | {"total": 1, "exported": 1, "slow": 1, "above33": 1} |
+
+## FB-304: Guarded private story 916 VerifiedA failedFamily action-costs910.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+Registered failures: `46446da85f8d9c13c4b49623`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save916/BudgetA/sample0.json | 47.775 | {"total": 239, "exported": 65, "slow": 1, "above33": 1} |
+
+## FB-305: Guarded private story 916 VerifiedA failedFamily first-costs907.json (open)
+
+**Where:** Every exported complete private pass;first64plusallslow. Synthetic constructor caller/private headless setup and continuation,not normalUnity acceptance.
+
+**Likely cause:** Unattributed private setup/resource/driver cost. Cold firstpublication may exceed33ms;retained without assigning a cause. Ordinaryprivate BUNKIMOVE costs remain distinct from normalUnity.
+
+**Likely solution:** Measure native/player readiness and normalactive frame intervals separately. Preserve guarded state/input/pacing and unchanged originalsave witnesses;no guessed waits or state changes.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save916/BudgetA/sample1.json | 13.299 | {"total": 1, "exported": 1, "slow": 0, "above33": 0} |
+
+## FB-306: Unity916 story00-private (open)
+
+**Where:** First64plusallslow exported complete private candidate passes before replacement;generatedblack guarded firstpublication. Not normalactive/native/2s acceptance.
+
+**Likely cause:** Unattributed observed owner/setup/interval cost. No common cause inferred from899/903failures;opaque generatedblack presentation is not normal scene raster performance.
+
+**Likely solution:** Retain all slow and hard samples. Attribute before optimization,keep private/setup distinct from normalactive intervals,preserve native state/input/pacing/owners. This doesnot close2s/C3/native performance.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save916/UnityBudgetA/story00-private.json | 5.540 | {"count": 1, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-307: Unity916 story00-title (open)
+
+**Where:** All oldTitle/bootstrap/loading measured journal rows,including visible load construction;setup scope,not active restored gameplay.
+
+**Likely cause:** Unattributed observed owner/setup/interval cost. No common cause inferred from899/903failures;opaque generatedblack presentation is not normal scene raster performance.
+
+**Likely solution:** Retain all slow and hard samples. Attribute before optimization,keep private/setup distinct from normalactive intervals,preserve native state/input/pacing/owners. This doesnot close2s/C3/native performance.
+
+Registered failures: `f516b7ebb90253d564d3adb5`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save916/UnityBudgetA/story00-title.json | 49863.830 | {"count": 4672, "slow": 20, "above33": 5, "partial": 0} |
+
+## FB-308: Unity916 story00-active (open)
+
+**Where:** NormalUnityUpdate restored story journal rows with opaque black publication and physical sound/clock/input owners. Every interval/update maximum retained;not actual scene raster/native timing/2s/C3 acceptance.
+
+**Likely cause:** Unattributed observed owner/setup/interval cost. No common cause inferred from899/903failures;opaque generatedblack presentation is not normal scene raster performance.
+
+**Likely solution:** Retain all slow and hard samples. Attribute before optimization,keep private/setup distinct from normalactive intervals,preserve native state/input/pacing/owners. This doesnot close2s/C3/native performance.
+
+Registered failures: `a2147ce03c4fc25afef031ac`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save916/UnityBudgetA/story00-active.json | 45.482 | {"count": 2446, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-309: Unity916 story66-private (open)
+
+**Where:** First64plusallslow exported complete private candidate passes before replacement;generatedblack guarded firstpublication. Not normalactive/native/2s acceptance.
+
+**Likely cause:** Unattributed observed owner/setup/interval cost. No common cause inferred from899/903failures;opaque generatedblack presentation is not normal scene raster performance.
+
+**Likely solution:** Retain all slow and hard samples. Attribute before optimization,keep private/setup distinct from normalactive intervals,preserve native state/input/pacing/owners. This doesnot close2s/C3/native performance.
+
+Registered failures: `f4f3a3671ee81b7ce44581d4`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save916/UnityBudgetA/story66-private.json | 62.935 | {"count": 1, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-310: Unity916 story66-title (open)
+
+**Where:** All oldTitle/bootstrap/loading measured journal rows,including visible load construction;setup scope,not active restored gameplay.
+
+**Likely cause:** Unattributed observed owner/setup/interval cost. No common cause inferred from899/903failures;opaque generatedblack presentation is not normal scene raster performance.
+
+**Likely solution:** Retain all slow and hard samples. Attribute before optimization,keep private/setup distinct from normalactive intervals,preserve native state/input/pacing/owners. This doesnot close2s/C3/native performance.
+
+Registered failures: `a024fb7a7ba6f6868dbf5d2d`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save916/UnityBudgetA/story66-title.json | 49058.701 | {"count": 4901, "slow": 17, "above33": 4, "partial": 0} |
+
+## FB-311: Unity916 story66-active (open)
+
+**Where:** NormalUnityUpdate restored story journal rows with opaque black publication and physical sound/clock/input owners. Every interval/update maximum retained;not actual scene raster/native timing/2s/C3 acceptance.
+
+**Likely cause:** Unattributed observed owner/setup/interval cost. No common cause inferred from899/903failures;opaque generatedblack presentation is not normal scene raster performance.
+
+**Likely solution:** Retain all slow and hard samples. Attribute before optimization,keep private/setup distinct from normalactive intervals,preserve native state/input/pacing/owners. This doesnot close2s/C3/native performance.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save916/UnityBudgetA/story66-active.json | 22.140 | {"count": 209, "slow": 1, "above33": 0, "partial": 0} |
+
+## FB-312: Unity917 story00-private (open)
+
+**Where:** First64plusallslow exported complete private candidate passes before replacement;generatedblack guarded firstpublication. Not normalactive/native/2s acceptance.
+
+**Likely cause:** Opt-in917 diagnostic overhead is included. ENTERMAP6E0 diagnostic pass1318 has47.04msVM and26.2468ms header-only/generatedblack preparation;see Save917/UnityDiagnosticA/execution.json. This is not a cause finding for unrelated normal899/903/916 failures or real scene raster.
+
+**Likely solution:** Retain all slow and hard samples. Attribute before optimization,keep private/setup distinct from normalactive intervals,preserve native state/input/pacing/owners. This doesnot close2s/C3/native performance.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save917/UnityBudgetA/story00-private.json | 7.471 | {"count": 1, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-313: Unity917 story00-title (open)
+
+**Where:** All oldTitle/bootstrap/loading measured journal rows,including visible load construction;setup scope,not active restored gameplay.
+
+**Likely cause:** Opt-in917 diagnostic overhead is included. ENTERMAP6E0 diagnostic pass1318 has47.04msVM and26.2468ms header-only/generatedblack preparation;see Save917/UnityDiagnosticA/execution.json. This is not a cause finding for unrelated normal899/903/916 failures or real scene raster.
+
+**Likely solution:** Retain all slow and hard samples. Attribute before optimization,keep private/setup distinct from normalactive intervals,preserve native state/input/pacing/owners. This doesnot close2s/C3/native performance.
+
+Registered failures: `b90c2c4bde8385574d1dbaa0`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save917/UnityBudgetA/story00-title.json | 53027.285 | {"count": 4426, "slow": 24, "above33": 5, "partial": 0} |
+
+## FB-314: Unity917 story00-active (open)
+
+**Where:** Opt-in917 diagnostic UnityUpdate with extra VM/image-cost observation and opaque black publication. Every interval/update retained;not normal-profile/native/2s/C3 acceptance.
+
+**Likely cause:** Opt-in917 diagnostic overhead is included. ENTERMAP6E0 diagnostic pass1318 has47.04msVM and26.2468ms header-only/generatedblack preparation;see Save917/UnityDiagnosticA/execution.json. This is not a cause finding for unrelated normal899/903/916 failures or real scene raster.
+
+**Likely solution:** Retain all slow and hard samples. Attribute before optimization,keep private/setup distinct from normalactive intervals,preserve native state/input/pacing/owners. This doesnot close2s/C3/native performance.
+
+Registered failures: `266486792d2b8d41a0887eac`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save917/UnityBudgetA/story00-active.json | 48.418 | {"count": 2309, "slow": 2, "above33": 1, "partial": 0} |
+
+## FB-315: Persistent restore complete passes Tools/Artifacts/Save918/VerifiedA/gameplay/case0/first-costs918.json (open)
+
+**Where:** Private candidate construction or private GameSession input/effect diagnostics,including failedcases. First64plusallslow;omitted fastpassesnotfabricated. Not normalUnity/native/2s/C3acceptance.
+
+**Likely cause:** Observed private coldfirstpublication or input/effect owner cost,not independently attributed. Failedsourcepreparation and fixture stops retained separately. No common cause or normalperformance inference.
+
+**Likely solution:** Keep complete original-value/input/effect proofs;measure normalUnity separately,attribute real slowowner before optimization,retain loading2s/active33ms/native/C3 gates.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save920/BudgetA/sample0.json | 14.138 | {"total": 1, "slow": 0, "above33": 0} |
+
+## FB-316: Persistent restore complete passes Tools/Artifacts/Save918/VerifiedA/gameplay/case1/first-costs918.json (open)
+
+**Where:** Private candidate construction or private GameSession input/effect diagnostics,including failedcases. First64plusallslow;omitted fastpassesnotfabricated. Not normalUnity/native/2s/C3acceptance.
+
+**Likely cause:** Observed private coldfirstpublication or input/effect owner cost,not independently attributed. Failedsourcepreparation and fixture stops retained separately. No common cause or normalperformance inference.
+
+**Likely solution:** Keep complete original-value/input/effect proofs;measure normalUnity separately,attribute real slowowner before optimization,retain loading2s/active33ms/native/C3 gates.
+
+Registered failures: `21f0490fc9e85194144dff51`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save920/BudgetA/sample1.json | 61.057 | {"total": 5, "slow": 1, "above33": 1} |
+
+## FB-317: Persistent restore complete passes Tools/Artifacts/Save919/VerifiedA/effects/action-costs919.json (open)
+
+**Where:** Private candidate construction or private GameSession input/effect diagnostics,including failedcases. First64plusallslow;omitted fastpassesnotfabricated. Not normalUnity/native/2s/C3acceptance.
+
+**Likely cause:** Observed private coldfirstpublication or input/effect owner cost,not independently attributed. Failedsourcepreparation and fixture stops retained separately. No common cause or normalperformance inference.
+
+**Likely solution:** Keep complete original-value/input/effect proofs;measure normalUnity separately,attribute real slowowner before optimization,retain loading2s/active33ms/native/C3 gates.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save920/BudgetA/sample2.json | 5.218 | {"total": 16, "slow": 0, "above33": 0} |
+
+## FB-318: Persistent restore complete passes Tools/Artifacts/Save919/VerifiedA/effects/first-costs919.json (open)
+
+**Where:** Private candidate construction or private GameSession input/effect diagnostics,including failedcases. First64plusallslow;omitted fastpassesnotfabricated. Not normalUnity/native/2s/C3acceptance.
+
+**Likely cause:** Observed private coldfirstpublication or input/effect owner cost,not independently attributed. Failedsourcepreparation and fixture stops retained separately. No common cause or normalperformance inference.
+
+**Likely solution:** Keep complete original-value/input/effect proofs;measure normalUnity separately,attribute real slowowner before optimization,retain loading2s/active33ms/native/C3 gates.
+
+Registered failures: `c383a6421ab543be7cd956b3`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save920/BudgetA/sample3.json | 63.539 | {"total": 5, "slow": 1, "above33": 1} |
+
+## FB-319: Persistent restore complete passes Tools/Artifacts/Save920/VerifiedC/effects/action-costs919.json (open)
+
+**Where:** Private candidate construction or private GameSession input/effect diagnostics,including failedcases. First64plusallslow;omitted fastpassesnotfabricated. Not normalUnity/native/2s/C3acceptance.
+
+**Likely cause:** Observed private coldfirstpublication or input/effect owner cost,not independently attributed. Failedsourcepreparation and fixture stops retained separately. No common cause or normalperformance inference.
+
+**Likely solution:** Keep complete original-value/input/effect proofs;measure normalUnity separately,attribute real slowowner before optimization,retain loading2s/active33ms/native/C3 gates.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save920/BudgetA/sample4.json | 8.237 | {"total": 3511, "slow": 0, "above33": 0} |
+
+## FB-320: Persistent restore complete passes Tools/Artifacts/Save920/VerifiedC/effects/first-costs919.json (open)
+
+**Where:** Private candidate construction or private GameSession input/effect diagnostics,including failedcases. First64plusallslow;omitted fastpassesnotfabricated. Not normalUnity/native/2s/C3acceptance.
+
+**Likely cause:** Observed private coldfirstpublication or input/effect owner cost,not independently attributed. Failedsourcepreparation and fixture stops retained separately. No common cause or normalperformance inference.
+
+**Likely solution:** Keep complete original-value/input/effect proofs;measure normalUnity separately,attribute real slowowner before optimization,retain loading2s/active33ms/native/C3 gates.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save920/BudgetA/sample5.json | 21.717 | {"total": 5, "slow": 1, "above33": 0} |
+
+## FB-321: Persistent restore complete passes Tools/Artifacts/Save920/VerifiedD/effects/action-costs919.json (open)
+
+**Where:** Private candidate construction or private GameSession input/effect diagnostics,including failedcases. First64plusallslow;omitted fastpassesnotfabricated. Not normalUnity/native/2s/C3acceptance.
+
+**Likely cause:** Observed private coldfirstpublication or input/effect owner cost,not independently attributed. Failedsourcepreparation and fixture stops retained separately. No common cause or normalperformance inference.
+
+**Likely solution:** Keep complete original-value/input/effect proofs;measure normalUnity separately,attribute real slowowner before optimization,retain loading2s/active33ms/native/C3 gates.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save920/BudgetA/sample6.json | 8.915 | {"total": 3478, "slow": 0, "above33": 0} |
+
+## FB-322: Persistent restore complete passes Tools/Artifacts/Save920/VerifiedD/effects/first-costs919.json (open)
+
+**Where:** Private candidate construction or private GameSession input/effect diagnostics,including failedcases. First64plusallslow;omitted fastpassesnotfabricated. Not normalUnity/native/2s/C3acceptance.
+
+**Likely cause:** Observed private coldfirstpublication or input/effect owner cost,not independently attributed. Failedsourcepreparation and fixture stops retained separately. No common cause or normalperformance inference.
+
+**Likely solution:** Keep complete original-value/input/effect proofs;measure normalUnity separately,attribute real slowowner before optimization,retain loading2s/active33ms/native/C3 gates.
+
+Registered failures: `fe44e2923e3c1d182b055ba6`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save920/BudgetA/sample7.json | 61.763 | {"total": 5, "slow": 1, "above33": 1} |
+
+## FB-323: Persistent restore complete passes Tools/Artifacts/Save920/VerifiedE/effects/action-costs919.json (open)
+
+**Where:** Private candidate construction or private GameSession input/effect diagnostics,including failedcases. First64plusallslow;omitted fastpassesnotfabricated. Not normalUnity/native/2s/C3acceptance.
+
+**Likely cause:** Observed private coldfirstpublication or input/effect owner cost,not independently attributed. Failedsourcepreparation and fixture stops retained separately. No common cause or normalperformance inference.
+
+**Likely solution:** Keep complete original-value/input/effect proofs;measure normalUnity separately,attribute real slowowner before optimization,retain loading2s/active33ms/native/C3 gates.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save920/BudgetA/sample8.json | 8.336 | {"total": 3469, "slow": 0, "above33": 0} |
+
+## FB-324: Persistent restore complete passes Tools/Artifacts/Save920/VerifiedE/effects/first-costs919.json (open)
+
+**Where:** Private candidate construction or private GameSession input/effect diagnostics,including failedcases. First64plusallslow;omitted fastpassesnotfabricated. Not normalUnity/native/2s/C3acceptance.
+
+**Likely cause:** Observed private coldfirstpublication or input/effect owner cost,not independently attributed. Failedsourcepreparation and fixture stops retained separately. No common cause or normalperformance inference.
+
+**Likely solution:** Keep complete original-value/input/effect proofs;measure normalUnity separately,attribute real slowowner before optimization,retain loading2s/active33ms/native/C3 gates.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save920/BudgetA/sample9.json | 24.553 | {"total": 5, "slow": 1, "above33": 0} |
+
+## FB-325: Persistent restore complete passes Tools/Artifacts/Save920/VerifiedF/effects/action-costs919.json (open)
+
+**Where:** Private candidate construction or private GameSession input/effect diagnostics,including failedcases. First64plusallslow;omitted fastpassesnotfabricated. Not normalUnity/native/2s/C3acceptance.
+
+**Likely cause:** Observed private coldfirstpublication or input/effect owner cost,not independently attributed. Failedsourcepreparation and fixture stops retained separately. No common cause or normalperformance inference.
+
+**Likely solution:** Keep complete original-value/input/effect proofs;measure normalUnity separately,attribute real slowowner before optimization,retain loading2s/active33ms/native/C3 gates.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save920/BudgetA/sample10.json | 8.320 | {"total": 916, "slow": 0, "above33": 0} |
+
+## FB-326: Persistent restore complete passes Tools/Artifacts/Save920/VerifiedF/effects/first-costs919.json (open)
+
+**Where:** Private candidate construction or private GameSession input/effect diagnostics,including failedcases. First64plusallslow;omitted fastpassesnotfabricated. Not normalUnity/native/2s/C3acceptance.
+
+**Likely cause:** Observed private coldfirstpublication or input/effect owner cost,not independently attributed. Failedsourcepreparation and fixture stops retained separately. No common cause or normalperformance inference.
+
+**Likely solution:** Keep complete original-value/input/effect proofs;measure normalUnity separately,attribute real slowowner before optimization,retain loading2s/active33ms/native/C3 gates.
+
+Registered failures: `b7fbfca33d01c0853d7b5cf2`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save920/BudgetA/sample11.json | 68.356 | {"total": 5, "slow": 1, "above33": 1} |
+
+## FB-327: Unity920 workshop-effects-private (open)
+
+**Where:** First64plusallslow exported complete private candidate passes before replacement;guarded safe Workshop firstpublication. Not normalactive/native/2s acceptance.
+
+**Likely cause:** Unattributed observed owner/setup/interval cost. No common cause inferred from899/903failures;No native/wholecorpus/2s/C3performance claim.
+
+**Likely solution:** Retain all slow and hard samples. Attribute before optimization,keep private/setup distinct from normalactive intervals,preserve native state/input/pacing/owners. This doesnot close2s/C3/native performance.
+
+Registered failures: `c16edaa4f77527489d7f742f`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save920/UnityBudgetA/workshop-effects-private.json | 59.938 | {"count": 36, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-328: Unity920 workshop-effects-title (open)
+
+**Where:** All oldTitle/bootstrap/loading measured journal rows,including visible load construction;setup scope,not active restored gameplay.
+
+**Likely cause:** Unattributed observed owner/setup/interval cost. No common cause inferred from899/903failures;No native/wholecorpus/2s/C3performance claim.
+
+**Likely solution:** Retain all slow and hard samples. Attribute before optimization,keep private/setup distinct from normalactive intervals,preserve native state/input/pacing/owners. This doesnot close2s/C3/native performance.
+
+Registered failures: `bf74901c99d46ac9022cb7e5`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save920/UnityBudgetA/workshop-effects-title.json | 51818.250 | {"count": 4926, "slow": 18, "above33": 5, "partial": 0} |
+
+## FB-329: Unity920 workshop-effects-active (open)
+
+**Where:** NormalUnityUpdate restored Workshop journal rows with safe Workshop/Town publication and physical sound/clock/input owners. Every interval/update maximum retained;not native timing/2s/C3 acceptance.
+
+**Likely cause:** Unattributed observed owner/setup/interval cost. No common cause inferred from899/903failures;No native/wholecorpus/2s/C3performance claim.
+
+**Likely solution:** Retain all slow and hard samples. Attribute before optimization,keep private/setup distinct from normalactive intervals,preserve native state/input/pacing/owners. This doesnot close2s/C3/native performance.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save920/UnityBudgetA/workshop-effects-active.json | 29.882 | {"count": 10855, "slow": 3, "above33": 0, "partial": 0} |
+
+## FB-330: Unity920 workshop-city-private (open)
+
+**Where:** First64plusallslow exported complete private candidate passes before replacement;guarded safe Workshop firstpublication. Not normalactive/native/2s acceptance.
+
+**Likely cause:** Unattributed observed owner/setup/interval cost. No common cause inferred from899/903failures;No native/wholecorpus/2s/C3performance claim.
+
+**Likely solution:** Retain all slow and hard samples. Attribute before optimization,keep private/setup distinct from normalactive intervals,preserve native state/input/pacing/owners. This doesnot close2s/C3/native performance.
+
+Registered failures: `9daa150e617ef572926b6492`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save920/UnityBudgetA/workshop-city-private.json | 38.049 | {"count": 33, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-331: Unity920 workshop-city-title (open)
+
+**Where:** All oldTitle/bootstrap/loading measured journal rows,including visible load construction;setup scope,not active restored gameplay.
+
+**Likely cause:** Unattributed observed owner/setup/interval cost. No common cause inferred from899/903failures;No native/wholecorpus/2s/C3performance claim.
+
+**Likely solution:** Retain all slow and hard samples. Attribute before optimization,keep private/setup distinct from normalactive intervals,preserve native state/input/pacing/owners. This doesnot close2s/C3/native performance.
+
+Registered failures: `88b27543fcdc26df3fdd9334`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save920/UnityBudgetA/workshop-city-title.json | 51006.131 | {"count": 4904, "slow": 20, "above33": 4, "partial": 0} |
+
+## FB-332: Unity920 workshop-city-active (open)
+
+**Where:** NormalUnityUpdate restored Workshop journal rows with safe Workshop/Town publication and physical sound/clock/input owners. Every interval/update maximum retained;not native timing/2s/C3 acceptance.
+
+**Likely cause:** Unattributed observed owner/setup/interval cost. No common cause inferred from899/903failures;No native/wholecorpus/2s/C3performance claim.
+
+**Likely solution:** Retain all slow and hard samples. Attribute before optimization,keep private/setup distinct from normalactive intervals,preserve native state/input/pacing/owners. This doesnot close2s/C3/native performance.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save920/UnityBudgetA/workshop-city-active.json | 29.352 | {"count": 2122, "slow": 5, "above33": 0, "partial": 0} |
+
+## FB-333: Persistent restore complete passes Tools/Artifacts/Save921/VerifiedA/roster/case0/first-costs918.json (open)
+
+**Where:** Private candidate construction or private GameSession input/effect diagnostics,including failedcases. First64plusallslow;omitted fastpassesnotfabricated. Not normalUnity/native/2s/C3acceptance.
+
+**Likely cause:** Observed private coldfirstpublication or input/effect owner cost,not independently attributed. Failedsourcepreparation and fixture stops retained separately. No common cause or normalperformance inference.
+
+**Likely solution:** Keep complete original-value/input/effect proofs;measure normalUnity separately,attribute real slowowner before optimization,retain loading2s/active33ms/native/C3 gates.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save920/BudgetB/sample0.json | 13.727 | {"total": 1, "slow": 0, "above33": 0} |
+
+## FB-334: Persistent restore complete passes Tools/Artifacts/Save921/VerifiedA/roster/case1/first-costs918.json (open)
+
+**Where:** Private candidate construction or private GameSession input/effect diagnostics,including failedcases. First64plusallslow;omitted fastpassesnotfabricated. Not normalUnity/native/2s/C3acceptance.
+
+**Likely cause:** Observed private coldfirstpublication or input/effect owner cost,not independently attributed. Failedsourcepreparation and fixture stops retained separately. No common cause or normalperformance inference.
+
+**Likely solution:** Keep complete original-value/input/effect proofs;measure normalUnity separately,attribute real slowowner before optimization,retain loading2s/active33ms/native/C3 gates.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save920/BudgetB/sample1.json | 20.373 | {"total": 5, "slow": 1, "above33": 0} |
+
+## FB-335: Unity923family CodexLoad922PreferencesPlayerA-title (open)
+
+**Where:** Old Title/bootstrap/loading journal, including private construction. Setup scope; partial exception row cannot establish a complete frame.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `6b8ff15165acb43499411344`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save923/BudgetA/CodexLoad922PreferencesPlayerA-title.json | 101.257 | {"count": 4838, "slow": 13, "above33": 3, "partial": 0} |
+
+## FB-336: Unity923family CodexLoad923PreferencesPlayerA-private (open)
+
+**Where:** Complete private candidate passes: first64 plus every slow exported pass before replacement. Not normal active/native/2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `e41387d41aa8c441a547a2fa`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save923/BudgetB/CodexLoad923PreferencesPlayerA-private.json | 57.627 | {"count": 35, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-337: Unity923family CodexLoad923PreferencesPlayerA-title (open)
+
+**Where:** Old Title/bootstrap/loading journal, including private construction. Setup scope; partial exception row cannot establish a complete frame.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `187e677b28858611110f0942`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save923/BudgetB/CodexLoad923PreferencesPlayerA-title.json | 53115.975 | {"count": 4993, "slow": 23, "above33": 5, "partial": 0} |
+
+## FB-338: Unity923family CodexLoad923PreferencesPlayerA-active (open)
+
+**Where:** Normal restored Unity active rendering intervals; all complete exported rows, partial rows separately retained.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save923/BudgetB/CodexLoad923PreferencesPlayerA-active.json | 22.898 | {"count": 1625, "slow": 4, "above33": 0, "partial": 0} |
+
+## FB-339: Unity923family CodexLoad923TownPlayerA-private (open)
+
+**Where:** Complete private candidate passes: first64 plus every slow exported pass before replacement. Not normal active/native/2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `a302cc9808f9ab5f6a06743a`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save923/BudgetC/CodexLoad923TownPlayerA-private.json | 58.605 | {"count": 37, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-340: Unity923family CodexLoad923TownPlayerA-title (open)
+
+**Where:** Old Title/bootstrap/loading journal, including private construction. Setup scope; partial exception row cannot establish a complete frame.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `37d2856bb38a7041c0f658a2`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save923/BudgetC/CodexLoad923TownPlayerA-title.json | 53464.912 | {"count": 3936, "slow": 22, "above33": 5, "partial": 0} |
+
+## FB-341: Unity923family CodexLoad923TownPlayerA-active (open)
+
+**Where:** Normal restored Unity active rendering intervals; all complete exported rows, partial rows separately retained.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save923/BudgetC/CodexLoad923TownPlayerA-active.json | 19.499 | {"count": 1751, "slow": 2, "above33": 0, "partial": 0} |
+
+## FB-342: Unity923family CodexLoad923FieldPlayerA-private (open)
+
+**Where:** Complete private candidate passes: first64 plus every slow exported pass before replacement. Not normal active/native/2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `6e84b08916f195bd3752309b`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save923/BudgetC/CodexLoad923FieldPlayerA-private.json | 67.562 | {"count": 34, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-343: Unity923family CodexLoad923FieldPlayerA-title (open)
+
+**Where:** Old Title/bootstrap/loading journal, including private construction. Setup scope; partial exception row cannot establish a complete frame.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `8b1ae03e1d4f7fbf7b2d56c7`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save923/BudgetC/CodexLoad923FieldPlayerA-title.json | 55828.266 | {"count": 4415, "slow": 23, "above33": 3, "partial": 0} |
+
+## FB-344: Unity923family CodexLoad923FieldPlayerA-active (open)
+
+**Where:** Normal restored Unity active rendering intervals; all complete exported rows, partial rows separately retained.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save923/BudgetC/CodexLoad923FieldPlayerA-active.json | 22.838 | {"count": 3359, "slow": 2, "above33": 0, "partial": 0} |
+
+## FB-345: Unity923family CodexLoad923MapPlayerA-private (open)
+
+**Where:** Complete private candidate passes: first64 plus every slow exported pass before replacement. Not normal active/native/2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `91c75cdb2bde682c8eceed61`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save923/BudgetC/CodexLoad923MapPlayerA-private.json | 65.472 | {"count": 13, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-346: Unity923family CodexLoad923MapPlayerA-title (open)
+
+**Where:** Old Title/bootstrap/loading journal, including private construction. Setup scope; partial exception row cannot establish a complete frame.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `9de005d273fcb9fb64462b8a`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save923/BudgetC/CodexLoad923MapPlayerA-title.json | 50475.773 | {"count": 4640, "slow": 18, "above33": 3, "partial": 0} |
+
+## FB-347: Unity923family CodexLoad923MapPlayerA-active (open)
+
+**Where:** Normal restored Unity active rendering intervals; all complete exported rows, partial rows separately retained.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save923/BudgetC/CodexLoad923MapPlayerA-active.json | 19.560 | {"count": 2471, "slow": 3, "above33": 0, "partial": 0} |
+
+## FB-348: Unity923family CodexLoad923StoryPlayerA-private (open)
+
+**Where:** Complete private candidate passes: first64 plus every slow exported pass before replacement. Not normal active/native/2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save923/BudgetC/CodexLoad923StoryPlayerA-private.json | 28.152 | {"count": 1, "slow": 1, "above33": 0, "partial": 0} |
+
+## FB-349: Unity923family CodexLoad923StoryPlayerA-title (open)
+
+**Where:** Old Title/bootstrap/loading journal, including private construction. Setup scope; partial exception row cannot establish a complete frame.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `8ddf7bd27450b16804478514`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save923/BudgetC/CodexLoad923StoryPlayerA-title.json | 50864.701 | {"count": 4252, "slow": 23, "above33": 5, "partial": 0} |
+
+## FB-350: Unity923family CodexLoad923StoryPlayerA-active (open)
+
+**Where:** Normal restored Unity active rendering intervals; all complete exported rows, partial rows separately retained.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save923/BudgetC/CodexLoad923StoryPlayerA-active.json | 13.626 | {"count": 323, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-351: Persistent restore complete passes Tools/Artifacts/Save924/VerifiedA/assignments/first-costs918.json (open)
+
+**Where:** Private candidate construction or private GameSession input/effect diagnostics,including failedcases. First64plusallslow;omitted fastpassesnotfabricated. Not normalUnity/native/2s/C3acceptance.
+
+**Likely cause:** Observed private coldfirstpublication or input/effect owner cost,not independently attributed. Failedsourcepreparation and fixture stops retained separately. No common cause or normalperformance inference.
+
+**Likely solution:** Keep complete original-value/input/effect proofs;measure normalUnity separately,attribute real slowowner before optimization,retain loading2s/active33ms/native/C3 gates.
+
+Registered failures: `2024e73b5967bf1513ed6fcd`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save924/BudgetA/sample0.json | 90.956 | {"total": 5, "slow": 1, "above33": 1} |
+
+## FB-352: Shared926 all (open)
+
+**Where:** All Title/bootstrap/NewGame preparation,transition and menu journal rows;setup includes initial construction. Do not sum with overlapping menu subset.
+
+**Likely cause:** Observed construction/transition/settled-menu cost;owner attribution not established. Setup and overlapping menu subset remain separate.
+
+**Likely solution:** Retain all slow frames and attribute before optimizing;no native/wholecorpus/2s/C3 or earlier-failure resolution.
+
+Registered failures: `4498b24016de9ac94d7eca21`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save926/BudgetA/all.json | 100.940 | {"count": 9364, "slow": 6, "above33": 3, "partial": 0} |
+
+## FB-353: Shared926 settled-menu (open)
+
+**Where:** Explicitly overlapping subset: GAMESTART C34 with host flags0;normal settled menu Update/interval rows, including idle polling. Not entire first-publication/load performance.
+
+**Likely cause:** Observed construction/transition/settled-menu cost;owner attribution not established. Setup and overlapping menu subset remain separate.
+
+**Likely solution:** Retain all slow frames and attribute before optimizing;no native/wholecorpus/2s/C3 or earlier-failure resolution.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save926/BudgetA/settled-menu.json | 3.905 | {"count": 1481, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-354: Shared927 all (open)
+
+**Where:** All Title/bootstrap/NewGame preparation,transition and menu journal rows;setup includes initial construction. Do not sum with overlapping menu subset.
+
+**Likely cause:** Observed construction/transition/settled-menu cost;owner attribution not established. Setup and overlapping menu subset remain separate.
+
+**Likely solution:** Retain all slow frames and attribute before optimizing;no native/wholecorpus/2s/C3 or earlier-failure resolution.
+
+Registered failures: `b9cca66575141ea92c66aecb`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save927/BudgetB/all.json | 99.255 | {"count": 9580, "slow": 8, "above33": 2, "partial": 1} |
+
+## FB-355: Shared927 settled-menu (open)
+
+**Where:** Explicitly overlapping subset: GAMESTART C34 with host flags0;normal settled menu Update/interval rows, including idle polling. Not entire first-publication/load performance.
+
+**Likely cause:** Observed construction/transition/settled-menu cost;owner attribution not established. Setup and overlapping menu subset remain separate.
+
+**Likely solution:** Retain all slow frames and attribute before optimizing;no native/wholecorpus/2s/C3 or earlier-failure resolution.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save927/BudgetB/settled-menu.json | 13.926 | {"count": 1899, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-356: Shared928 all (open)
+
+**Where:** All Title/bootstrap/NewGame preparation,transition and menu journal rows;setup includes initial construction. Do not sum with overlapping menu subset.
+
+**Likely cause:** Observed construction/transition/settled-menu cost;owner attribution not established. Setup and overlapping menu subset remain separate.
+
+**Likely solution:** Retain all slow frames and attribute before optimizing;no native/wholecorpus/2s/C3 or earlier-failure resolution.
+
+Registered failures: `f2046f38eaf7f56e981a5190`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save928/BudgetA/all.json | 378.067 | {"count": 12165, "slow": 6, "above33": 4, "partial": 0} |
+
+## FB-357: Shared928 settled-menu (open)
+
+**Where:** Explicitly overlapping subset: GAMESTART C34 with host flags0;normal settled menu Update/interval rows, including idle polling. Not entire first-publication/load performance.
+
+**Likely cause:** Observed construction/transition/settled-menu cost;owner attribution not established. Setup and overlapping menu subset remain separate.
+
+**Likely solution:** Retain all slow frames and attribute before optimizing;no native/wholecorpus/2s/C3 or earlier-failure resolution.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save928/BudgetA/settled-menu.json | 12.602 | {"count": 6545, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-358: Shared928 complete-menu (open)
+
+**Where:** All GAMESTART rows including entry/transition/immediate option publication/settled updates. Overlaps original all-journal ledger;do not sum sample counts.
+
+**Likely cause:** Observed complete intervals;cause not established. No inferred relationship toearlier916/899/903failures.
+
+**Likely solution:** Keep source/state/input behavior fixed,attribute Title interval versus update/VM/presentation costs before optimizing. Retain2s/C3 gates.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save928/BudgetA/complete-menu.json | 22.658 | {"count": 9583, "slow": 1, "above33": 0} |
+
+## FB-359: Shared928 title-idle (open)
+
+**Where:** Explicit Title idle/menu subset with flags0;hard intervals remain failures,not silently classified as setup. Cause unknown;doesnot invalidate selected shared values but blocks overallperformance acceptance.
+
+**Likely cause:** Observed complete intervals;cause not established. No inferred relationship toearlier916/899/903failures.
+
+**Likely solution:** Keep source/state/input behavior fixed,attribute Title interval versus update/VM/presentation costs before optimizing. Retain2s/C3 gates.
+
+Registered failures: `e3fb386038e053e388ff631a`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save928/BudgetA/title-idle.json | 378.067 | {"count": 1208, "slow": 2, "above33": 2} |
+
+## FB-360: Unity930family CodexLoad930MessageA-private (open)
+
+**Where:** Complete private candidate passes: first64 plus every slow exported pass before replacement. Not normal active/native/2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save930/BudgetA/CodexLoad930MessageA-private.json | 32.713 | {"count": 1, "slow": 1, "above33": 0, "partial": 0} |
+
+## FB-361: Unity930family CodexLoad930MessageA-title (open)
+
+**Where:** Mixed old Title/bootstrap/loading journal, including ordinary ready Title/Save polls and private construction. Ordinary hard intervals remain failures; setup/private costs are separate, not a whole-journal exemption.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `438617402261a836ba9af778`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save930/BudgetA/CodexLoad930MessageA-title.json | 51608.319 | {"count": 5258, "slow": 21, "above33": 6, "partial": 0} |
+| Tools/Artifacts/Save931/title-scope-review-A.json | 208.063 | Scope review identifies ordinary Title/Save hard intervals;cause remains unestablished,including diagnostic contribution. No new run or prior-failure resolution. |
+
+## FB-362: Unity930family CodexLoad930MessageA-active (open)
+
+**Where:** Normal restored Unity active rendering intervals; all complete exported rows, partial rows separately retained.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save930/BudgetA/CodexLoad930MessageA-active.json | 14.909 | {"count": 245, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-363: Unity930family CodexLoad931MessageA-private (open)
+
+**Where:** Complete private candidate passes: first64 plus every slow exported pass before replacement. Not normal active/native/2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `7b5c2249b2dec2f1909afc9b`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save930/BudgetB/CodexLoad931MessageA-private.json | 34.814 | {"count": 1, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-364: Unity930family CodexLoad931MessageA-title (open)
+
+**Where:** Mixed old Title/bootstrap/loading journal, including ordinary ready Title/Save polls and private construction. Ordinary hard intervals remain failures; setup/private costs are separate, not a whole-journal exemption.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `875ed982628298ceb27db589`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save930/BudgetB/CodexLoad931MessageA-title.json | 53481.420 | {"count": 4901, "slow": 18, "above33": 3, "partial": 0} |
+| Tools/Artifacts/Save931/title-scope-review-A.json | 56.082 | Scope review identifies ordinary Title/Save hard intervals;cause remains unestablished,including diagnostic contribution. No new run or prior-failure resolution. |
+
+## FB-365: Unity930family CodexLoad931MessageA-active (open)
+
+**Where:** Normal restored Unity active rendering intervals; all complete exported rows, partial rows separately retained.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save930/BudgetB/CodexLoad931MessageA-active.json | 19.928 | {"count": 312, "slow": 1, "above33": 0, "partial": 0} |
+
+## FB-366: Unity932family CodexLoad932SecondA-private (open)
+
+**Where:** Complete private candidate passes: first64 plus every slow exported pass before replacement. Not normal active/native/2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save932/BudgetB/CodexLoad932SecondA-private.json | 18.062 | {"count": 34, "slow": 1, "above33": 0, "partial": 0} |
+
+## FB-367: Unity932family CodexLoad932SecondA-title-mixed (open)
+
+**Where:** Mixed bootstrap/Title/SAVE/confirmation journal plus explicitly labelled private first construction. Ordinary Title/SAVE intervals remain active hard-gate observations, not setup exemptions. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `858a0f44f35343107d122e2b`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save932/BudgetB/CodexLoad932SecondA-title-mixed.json | 54410.266 | {"count": 5159, "slow": 19, "above33": 6, "partial": 0} |
+
+## FB-368: Unity932family CodexLoad932SecondA-first-restored-mixed (open)
+
+**Where:** Mixed first restored Workshop/System/SAVE UI intervals plus explicitly labelled private second-construction handoff. Do not exempt ordinary UI. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `9404b7a3d2082bd5e0656c62`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save932/BudgetB/CodexLoad932SecondA-first-restored-mixed.json | 7.455 | {"count": 2059, "slow": 0, "above33": 0, "partial": 1} |
+
+## FB-369: Unity932family CodexLoad932SecondA-post-frame-observer (open)
+
+**Where:** Every exported post-frame diagnostic observer interval above16.67ms;not VM/render duration and not a blanket exemption for ordinary journal stalls. Earlier runs remain unattributed.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `63e6cc64c0950efc1b6c5f3b`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save932/BudgetB/CodexLoad932SecondA-post-frame-observer.json | 592.062 | {"count": 3, "slow": 3, "above33": 2, "partial": 0} |
+
+## FB-370: Unity932family CodexLoad932SecondB-private (open)
+
+**Where:** Complete private candidate passes: first64 plus every slow exported pass before replacement. Not normal active/native/2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `0524341eea112f99beea2b97`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save932/BudgetC/CodexLoad932SecondB-private.json | 34.082 | {"count": 30, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-371: Unity932family CodexLoad932SecondB-title-mixed (open)
+
+**Where:** Mixed bootstrap/Title/SAVE/confirmation journal plus explicitly labelled private first construction. Ordinary Title/SAVE intervals remain active hard-gate observations, not setup exemptions. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `322220c931a3509776823017`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save932/BudgetC/CodexLoad932SecondB-title-mixed.json | 52799.364 | {"count": 4520, "slow": 17, "above33": 3, "partial": 0} |
+
+## FB-372: Unity932family CodexLoad932SecondB-first-restored-mixed (open)
+
+**Where:** Mixed first restored Workshop/System/SAVE UI intervals plus explicitly labelled private second-construction handoff. Do not exempt ordinary UI. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save932/BudgetC/CodexLoad932SecondB-first-restored-mixed.json | 10.891 | {"count": 4116, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-373: Unity932family CodexLoad932SecondB-post-frame-observer (open)
+
+**Where:** Every exported post-frame diagnostic observer interval above16.67ms;not VM/render duration and not a blanket exemption for ordinary journal stalls. Earlier runs remain unattributed.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `2bbffd78efad60a49ba7c856`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save932/BudgetC/CodexLoad932SecondB-post-frame-observer.json | 557.627 | {"count": 3, "slow": 3, "above33": 2, "partial": 0} |
+
+## FB-374: Unity932family CodexLoad932SecondC-private (open)
+
+**Where:** Complete private candidate passes: first64 plus every slow exported pass before replacement. Not normal active/native/2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `fd1e9c23d1930dd12a520f43`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save932/BudgetD/CodexLoad932SecondC-private.json | 50.321 | {"count": 37, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-375: Unity932family CodexLoad932SecondC-title-mixed (open)
+
+**Where:** Mixed bootstrap/Title/SAVE/confirmation journal plus explicitly labelled private first construction. Ordinary Title/SAVE intervals remain active hard-gate observations, not setup exemptions. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `7345554320d2a084e52e2c8f`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save932/BudgetD/CodexLoad932SecondC-title-mixed.json | 55269.308 | {"count": 4213, "slow": 22, "above33": 5, "partial": 0} |
+
+## FB-376: Unity932family CodexLoad932SecondC-first-restored-mixed (open)
+
+**Where:** Mixed first restored Workshop/System/SAVE UI intervals plus explicitly labelled private second-construction handoff. Do not exempt ordinary UI. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `6fa9173f553b311be51a04c2`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save932/BudgetD/CodexLoad932SecondC-first-restored-mixed.json | 51442.854 | {"count": 5419, "slow": 15, "above33": 1, "partial": 0} |
+
+## FB-377: Unity932family CodexLoad932SecondC-second-active (open)
+
+**Where:** Second restored Town normal Unity active intervals. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save932/BudgetD/CodexLoad932SecondC-second-active.json | 17.211 | {"count": 1946, "slow": 1, "above33": 0, "partial": 0} |
+
+## FB-378: Unity932family CodexLoad932SecondC-second-private (open)
+
+**Where:** Second private candidate complete passes: first64 plus all slow exports. Not normal active or2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `177f376dbaca345363bd359f`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save932/BudgetD/CodexLoad932SecondC-second-private.json | 45.765 | {"count": 39, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-379: Unity932family CodexLoad932SecondC-post-frame-observer (open)
+
+**Where:** Every exported post-frame diagnostic observer interval above16.67ms;not VM/render duration and not a blanket exemption for ordinary journal stalls. Earlier runs remain unattributed.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `43948f183fbfa387ab8fe090`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save932/BudgetD/CodexLoad932SecondC-post-frame-observer.json | 564.926 | {"count": 5, "slow": 5, "above33": 4, "partial": 0} |
+
+## FB-380: Unity933family CodexLoad933SecondA-private (open)
+
+**Where:** Complete private candidate passes: first64 plus every slow exported pass before replacement. Not normal active/native/2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save933/BudgetA/CodexLoad933SecondA-private.json | 20.415 | {"count": 36, "slow": 1, "above33": 0, "partial": 0} |
+
+## FB-381: Unity933family CodexLoad933SecondA-title-mixed (open)
+
+**Where:** Mixed bootstrap/Title/SAVE/confirmation journal plus explicitly labelled private first construction. Ordinary Title/SAVE intervals remain active hard-gate observations, not setup exemptions. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `0f175782d034cf22e56a7bc8`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save933/BudgetA/CodexLoad933SecondA-title-mixed.json | 52892.572 | {"count": 4717, "slow": 17, "above33": 4, "partial": 0} |
+
+## FB-382: Unity933family CodexLoad933SecondA-first-restored-mixed (open)
+
+**Where:** Mixed first restored Workshop/System/SAVE UI intervals plus explicitly labelled private second-construction handoff. Do not exempt ordinary UI. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `482ef498e0826bd21311ea93`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save933/BudgetA/CodexLoad933SecondA-first-restored-mixed.json | 52180.977 | {"count": 4914, "slow": 17, "above33": 1, "partial": 0} |
+
+## FB-383: Unity933family CodexLoad933SecondA-second-active (open)
+
+**Where:** Second restored Town normal Unity active intervals. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save933/BudgetA/CodexLoad933SecondA-second-active.json | 19.732 | {"count": 1466, "slow": 1, "above33": 0, "partial": 0} |
+
+## FB-384: Unity933family CodexLoad933SecondA-second-private (open)
+
+**Where:** Second private candidate complete passes: first64 plus all slow exports. Not normal active or2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `1eb7b679075294cdad146837`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save933/BudgetA/CodexLoad933SecondA-second-private.json | 43.941 | {"count": 38, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-385: Unity933family CodexLoad933SecondA-post-frame-observer (open)
+
+**Where:** Every exported post-frame diagnostic observer interval above16.67ms;not VM/render duration and not a blanket exemption for ordinary journal stalls. Earlier runs remain unattributed.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `abba93fb92703885a445a262`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save933/BudgetA/CodexLoad933SecondA-post-frame-observer.json | 592.843 | {"count": 5, "slow": 5, "above33": 4, "partial": 0} |
+
+## FB-386: Unity934family CodexLoad934CostsA-private (open)
+
+**Where:** Complete private candidate passes: first64 plus every slow exported pass before replacement. Not normal active/native/2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `0dadc0a978b116be79c781c5`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save934/BudgetA/CodexLoad934CostsA-private.json | 44.068 | {"count": 36, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-387: Unity934family CodexLoad934CostsA-title-mixed (open)
+
+**Where:** Mixed bootstrap/Title/SAVE/confirmation journal plus explicitly labelled private first construction. Ordinary Title/SAVE intervals remain active hard-gate observations, not setup exemptions. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `a1a9d36780f04ac1e2972664`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save934/BudgetA/CodexLoad934CostsA-title-mixed.json | 49570.571 | {"count": 4648, "slow": 24, "above33": 4, "partial": 0} |
+
+## FB-388: Unity934family CodexLoad934CostsA-first-restored-mixed (open)
+
+**Where:** Mixed first restored Workshop/System/SAVE UI intervals plus explicitly labelled private second-construction handoff. Do not exempt ordinary UI. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `e488fd13414a251e93083437`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save934/BudgetA/CodexLoad934CostsA-first-restored-mixed.json | 49057.359 | {"count": 5110, "slow": 14, "above33": 1, "partial": 0} |
+
+## FB-389: Unity934family CodexLoad934CostsA-second-active (open)
+
+**Where:** Second restored Town normal Unity active intervals. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save934/BudgetA/CodexLoad934CostsA-second-active.json | 15.420 | {"count": 1727, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-390: Unity934family CodexLoad934CostsA-second-private (open)
+
+**Where:** Second private candidate complete passes: first64 plus all slow exports. Not normal active or2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `1861938519befa5ac2b0333b`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save934/BudgetA/CodexLoad934CostsA-second-private.json | 112.471 | {"count": 28, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-391: Unity934family CodexLoad934CostsA-post-frame-observer (open)
+
+**Where:** Every exported post-frame diagnostic observer interval above16.67ms;not VM/render duration and not a blanket exemption for ordinary journal stalls. Earlier runs remain unattributed.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `8b6ec1e3f0de7589028283d8`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save934/BudgetA/CodexLoad934CostsA-post-frame-observer.json | 703.435 | {"count": 5, "slow": 5, "above33": 4, "partial": 0} |
+
+## FB-392: Unity935family CodexLoad935CostsA-private (open)
+
+**Where:** Complete private candidate passes: first64 plus every slow exported pass before replacement. Not normal active/native/2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save935/BudgetA/CodexLoad935CostsA-private.json | 26.481 | {"count": 33, "slow": 1, "above33": 0, "partial": 0} |
+
+## FB-393: Unity935family CodexLoad935CostsA-title-mixed (open)
+
+**Where:** Mixed bootstrap/Title/SAVE/confirmation journal plus explicitly labelled private first construction. Ordinary Title/SAVE intervals remain active hard-gate observations, not setup exemptions. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `487c2973a22a7a8f1a994a88`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save935/BudgetA/CodexLoad935CostsA-title-mixed.json | 28707.823 | {"count": 4764, "slow": 17, "above33": 5, "partial": 0} |
+
+## FB-394: Unity935family CodexLoad935CostsA-first-restored-mixed (open)
+
+**Where:** Mixed first restored Workshop/System/SAVE UI intervals plus explicitly labelled private second-construction handoff. Do not exempt ordinary UI. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `e411037f0c05e60514a3e96b`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save935/BudgetA/CodexLoad935CostsA-first-restored-mixed.json | 28254.735 | {"count": 4918, "slow": 18, "above33": 2, "partial": 0} |
+
+## FB-395: Unity935family CodexLoad935CostsA-second-active (open)
+
+**Where:** Second restored Town normal Unity active intervals. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save935/BudgetA/CodexLoad935CostsA-second-active.json | 25.732 | {"count": 1958, "slow": 1, "above33": 0, "partial": 0} |
+
+## FB-396: Unity935family CodexLoad935CostsA-second-private (open)
+
+**Where:** Second private candidate complete passes: first64 plus all slow exports. Not normal active or2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `838cdda4be4e9c8fbf9dd0a0`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save935/BudgetA/CodexLoad935CostsA-second-private.json | 73.198 | {"count": 34, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-397: Unity935family CodexLoad935CostsA-post-frame-observer (open)
+
+**Where:** Every exported post-frame diagnostic observer interval above16.67ms;not VM/render duration and not a blanket exemption for ordinary journal stalls. Earlier runs remain unattributed.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `44d7883a087482a745212a11`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save935/BudgetA/CodexLoad935CostsA-post-frame-observer.json | 1242.316 | {"count": 6, "slow": 6, "above33": 5, "partial": 0} |
+
+## FB-398: Unity935family CodexLoad935MessageA-private (open)
+
+**Where:** Complete private candidate passes: first64 plus every slow exported pass before replacement. Not normal active/native/2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save935/BudgetA/CodexLoad935MessageA-private.json | 22.191 | {"count": 1, "slow": 1, "above33": 0, "partial": 0} |
+
+## FB-399: Unity935family CodexLoad935MessageA-title-mixed (open)
+
+**Where:** Mixed bootstrap/Title/SAVE/confirmation journal plus explicitly labelled private first construction. Ordinary Title/SAVE intervals remain active hard-gate observations, not setup exemptions. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `8617c6e0ae7b4ca55544b4eb`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save935/BudgetA/CodexLoad935MessageA-title-mixed.json | 26564.631 | {"count": 4539, "slow": 21, "above33": 4, "partial": 0} |
+
+## FB-400: Unity935family CodexLoad935MessageA-single-active (open)
+
+**Where:** Restored guarded single-save normal Unity active intervals; no protected output. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save935/BudgetA/CodexLoad935MessageA-single-active.json | 13.241 | {"count": 261, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-401: Unity935family private-934-HeadlessB (open)
+
+**Where:** Isolated genuine32 font-preparation probe and complete private first-outcome passes; synthetic constructor caller, not normal Unity or loading acceptance. First64 plus all slow passes retained.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save935/BudgetA/private-934-HeadlessB.json | 21.983 | {"count": 5, "slow": 1, "above33": 0, "partial": 0} |
+
+## FB-402: Unity935family private-935-HeadlessA (open)
+
+**Where:** Isolated genuine32 font-preparation probe and complete private first-outcome passes; synthetic constructor caller, not normal Unity or loading acceptance. First64 plus all slow passes retained.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `8332127be582c14a4508b02a`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save935/BudgetA/private-935-HeadlessA.json | 75.678 | {"count": 5, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-403: Unity935family private-935-HeadlessB (open)
+
+**Where:** Isolated genuine32 font-preparation probe and complete private first-outcome passes; synthetic constructor caller, not normal Unity or loading acceptance. First64 plus all slow passes retained.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save935/BudgetA/private-935-HeadlessB.json | 21.936 | {"count": 5, "slow": 1, "above33": 0, "partial": 0} |
+
+## FB-404: Private font preparation 936 HeadlessB fontRegion (open)
+
+**Where:** Complete private original32 firstoutcome frames;first64plusallslow,not activeUnity.
+
+**Likely cause:** Retained setup/driver/native raster cost;attribution unestablished.
+
+**Likely solution:** Keep setup/private costs separate;actual rendered-controllable loading and ordinary active budgets still require their own proof.
+
+Registered failures: `7b8049d4a8a296102f58bba5`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save940/PrivateBudgetA/936-HeadlessB-fontRegion.json | 43.691 | complete=5,slow=1,above33=1 |
+
+## FB-405: Private font preparation 937 HeadlessA fontRegion (open)
+
+**Where:** Complete private original32 firstoutcome frames;first64plusallslow,not activeUnity.
+
+**Likely cause:** Retained setup/driver/native raster cost;attribution unestablished.
+
+**Likely solution:** Keep setup/private costs separate;actual rendered-controllable loading and ordinary active budgets still require their own proof.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save940/PrivateBudgetA/937-HeadlessA-fontRegion.json | 23.689 | complete=5,slow=1,above33=0 |
+
+## FB-406: Private font preparation 938 HeadlessA fontRegion (open)
+
+**Where:** Complete private original32 firstoutcome frames;first64plusallslow,not activeUnity.
+
+**Likely cause:** Retained setup/driver/native raster cost;attribution unestablished.
+
+**Likely solution:** Keep setup/private costs separate;actual rendered-controllable loading and ordinary active budgets still require their own proof.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save940/PrivateBudgetA/938-HeadlessA-fontRegion.json | 21.931 | complete=5,slow=1,above33=0 |
+
+## FB-407: Private font preparation 939 HeadlessB fontRegion (open)
+
+**Where:** Complete private original32 firstoutcome frames;first64plusallslow,not activeUnity.
+
+**Likely cause:** Retained setup/driver/native raster cost;attribution unestablished.
+
+**Likely solution:** Keep setup/private costs separate;actual rendered-controllable loading and ordinary active budgets still require their own proof.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save940/PrivateBudgetA/939-HeadlessB-fontRegion.json | 28.608 | complete=6,slow=1,above33=0 |
+
+## FB-408: Private font preparation 940 HeadlessA fontOriginal (open)
+
+**Where:** Complete private original32 firstoutcome frames;first64plusallslow,not activeUnity.
+
+**Likely cause:** Retained setup/driver/native raster cost;attribution unestablished.
+
+**Likely solution:** Keep setup/private costs separate;actual rendered-controllable loading and ordinary active budgets still require their own proof.
+
+Registered failures: `5510bf7fb30126a138bf9869`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save940/PrivateBudgetA/940-HeadlessA-fontOriginal.json | 36.140 | complete=6,slow=1,above33=1 |
+
+## FB-409: Private font preparation 940 HeadlessA fontRegion (open)
+
+**Where:** Complete private original32 firstoutcome frames;first64plusallslow,not activeUnity.
+
+**Likely cause:** Retained setup/driver/native raster cost;attribution unestablished.
+
+**Likely solution:** Keep setup/private costs separate;actual rendered-controllable loading and ordinary active budgets still require their own proof.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save940/PrivateBudgetA/940-HeadlessA-fontRegion.json | 24.640 | complete=5,slow=1,above33=0 |
+
+## FB-410: Private font preparation 940 HeadlessB fontOriginal (open)
+
+**Where:** Complete private original32 firstoutcome frames;first64plusallslow,not activeUnity.
+
+**Likely cause:** Retained setup/driver/native raster cost;attribution unestablished.
+
+**Likely solution:** Keep setup/private costs separate;actual rendered-controllable loading and ordinary active budgets still require their own proof.
+
+Registered failures: `509fe2c22364eb2b2cafa239`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save940/PrivateBudgetA/940-HeadlessB-fontOriginal.json | 54.132 | complete=5,slow=1,above33=1 |
+
+## FB-411: Private font preparation 940 HeadlessB fontRegion (open)
+
+**Where:** Complete private original32 firstoutcome frames;first64plusallslow,not activeUnity.
+
+**Likely cause:** Retained setup/driver/native raster cost;attribution unestablished.
+
+**Likely solution:** Keep setup/private costs separate;actual rendered-controllable loading and ordinary active budgets still require their own proof.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save940/PrivateBudgetA/940-HeadlessB-fontRegion.json | 22.142 | complete=5,slow=1,above33=0 |
+
+## FB-412: Unity940family CodexLoad940CostsA-private (open)
+
+**Where:** Complete private candidate passes: first64 plus every slow exported pass before replacement. Not normal active/native/2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save940/BudgetA/CodexLoad940CostsA-private.json | 23.140 | {"count": 36, "slow": 1, "above33": 0, "partial": 0} |
+
+## FB-413: Unity940family CodexLoad940CostsA-title-mixed (open)
+
+**Where:** Mixed bootstrap/Title/SAVE/confirmation journal plus explicitly labelled private first construction. Ordinary Title/SAVE intervals remain active hard-gate observations, not setup exemptions. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `008798d75703f7c6e9d11311`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save940/BudgetA/CodexLoad940CostsA-title-mixed.json | 27020.002 | {"count": 4482, "slow": 26, "above33": 6, "partial": 0} |
+
+## FB-414: Unity940family CodexLoad940CostsA-first-restored-mixed (open)
+
+**Where:** Mixed first restored Workshop/System/SAVE UI intervals plus explicitly labelled private second-construction handoff. Do not exempt ordinary UI. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `abeb55b78b47baa05a361af4`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save940/BudgetA/CodexLoad940CostsA-first-restored-mixed.json | 25511.188 | {"count": 4583, "slow": 16, "above33": 3, "partial": 0} |
+
+## FB-415: Unity940family CodexLoad940CostsA-second-active (open)
+
+**Where:** Second restored Town normal Unity active intervals. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save940/BudgetA/CodexLoad940CostsA-second-active.json | 16.466 | {"count": 1796, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-416: Unity940family CodexLoad940CostsA-second-private (open)
+
+**Where:** Second private candidate complete passes: first64 plus all slow exports. Not normal active or2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `d7b9e848e29d2e9e2ffc90ef`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save940/BudgetA/CodexLoad940CostsA-second-private.json | 56.600 | {"count": 37, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-417: Unity940family CodexLoad940CostsA-post-frame-observer (open)
+
+**Where:** Every exported post-frame diagnostic observer interval above16.67ms;not VM/render duration and not a blanket exemption for ordinary journal stalls. Earlier runs remain unattributed.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `faf2d70a54c37d00aca0b6da`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save940/BudgetA/CodexLoad940CostsA-post-frame-observer.json | 648.083 | {"count": 5, "slow": 5, "above33": 4, "partial": 0} |
+
+## FB-418: Unity940family CodexLoad940MessageA-private (open)
+
+**Where:** Complete private candidate passes: first64 plus every slow exported pass before replacement. Not normal active/native/2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save940/BudgetA/CodexLoad940MessageA-private.json | 6.781 | {"count": 1, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-419: Unity940family CodexLoad940MessageA-title-mixed (open)
+
+**Where:** Mixed bootstrap/Title/SAVE/confirmation journal plus explicitly labelled private first construction. Ordinary Title/SAVE intervals remain active hard-gate observations, not setup exemptions. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `876816ff5350214708a893f2`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save940/BudgetA/CodexLoad940MessageA-title-mixed.json | 22241.014 | {"count": 4536, "slow": 19, "above33": 4, "partial": 0} |
+
+## FB-420: Unity940family CodexLoad940MessageA-single-active (open)
+
+**Where:** Restored guarded single-save normal Unity active intervals; no protected output. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save940/BudgetA/CodexLoad940MessageA-single-active.json | 14.070 | {"count": 249, "slow": 0, "above33": 0, "partial": 0} |
+
+## FB-421: Unity940family CodexLoad940MapA-private (open)
+
+**Where:** Complete private candidate passes: first64 plus every slow exported pass before replacement. Not normal active/native/2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `10e7a739e5563367aa33be23`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save940/BudgetA/CodexLoad940MapA-private.json | 60.665 | {"count": 13, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-422: Unity940family CodexLoad940MapA-title-mixed (open)
+
+**Where:** Mixed bootstrap/Title/SAVE/confirmation journal plus explicitly labelled private first construction. Ordinary Title/SAVE intervals remain active hard-gate observations, not setup exemptions. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `924826ce88a9c0b7a7a16168`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save940/BudgetA/CodexLoad940MapA-title-mixed.json | 22097.372 | {"count": 4279, "slow": 16, "above33": 4, "partial": 0} |
+
+## FB-423: Unity940family CodexLoad940MapA-single-active (open)
+
+**Where:** Restored guarded single-save normal Unity active intervals; no protected output. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `072c4b75db0fd3b9fa98b7e1`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save940/BudgetA/CodexLoad940MapA-single-active.json | 36.855 | {"count": 3102, "slow": 4, "above33": 1, "partial": 0} |
+
+## FB-424: Unity940family CodexLoad940FieldA-private (open)
+
+**Where:** Complete private candidate passes: first64 plus every slow exported pass before replacement. Not normal active/native/2s acceptance.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `b7e9839c49502b04333e64fc`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save940/BudgetA/CodexLoad940FieldA-private.json | 62.895 | {"count": 33, "slow": 1, "above33": 1, "partial": 0} |
+
+## FB-425: Unity940family CodexLoad940FieldA-title-mixed (open)
+
+**Where:** Mixed bootstrap/Title/SAVE/confirmation journal plus explicitly labelled private first construction. Ordinary Title/SAVE intervals remain active hard-gate observations, not setup exemptions. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+Registered failures: `38a964979f268438688f9bc9`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save940/BudgetA/CodexLoad940FieldA-title-mixed.json | 29100.767 | {"count": 4373, "slow": 25, "above33": 4, "partial": 0} |
+
+## FB-426: Unity940family CodexLoad940FieldA-single-active (open)
+
+**Where:** Restored guarded single-save normal Unity active intervals; no protected output. All complete exported rows retained; partial rows separately unaccepted.
+
+**Likely cause:** Observed setup/private/active cost; attribution not established. Failed exception intervals are incomplete, never accepted as fast frames.
+
+**Likely solution:** Retain every exported slow frame and partial row, attribute before optimization. No native/whole-corpus/2s/C3 acceptance or closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save940/BudgetA/CodexLoad940FieldA-single-active.json | 17.375 | {"count": 3806, "slow": 3, "above33": 0, "partial": 0} |

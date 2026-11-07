@@ -1,0 +1,62 @@
+"""One frozen736 build: original slot header outputs, VM alias/failure ordering and legacy guard regressions."""
+from pathlib import Path
+import hashlib,json,subprocess,time,sys
+
+ROOT=Path(__file__).resolve().parents[2]
+STAGE=sys.argv[1] if len(sys.argv)==2 else 'HeadlessA'
+if STAGE not in ('HeadlessA','HeadlessB'):raise ValueError('Unreviewed735stage')
+OUT=ROOT/'Tools/Artifacts/Save737'/STAGE
+SDK=Path('C:/Program Files/dotnet/dotnet.exe')
+
+
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def save(name,d):
+    with (OUT/name).open('x',encoding='utf-8') as stream:json.dump(d,stream,indent=2);stream.write('\n')
+
+
+def main():
+    OUT.mkdir(exist_ok=False)
+    sources=sorted(set([
+        *(ROOT/'Ported Game/Assets/Scripts').glob('*.cs'),
+        *(ROOT/'Ported Game/Assets/Scripts/DevelopmentFixtures').glob('*.cs'),
+        *(ROOT/'Ported Game/Assets/Editor').glob('*.cs'),
+        *(ROOT/'Tools/Probes/CombatBoundaryProbe').glob('*.cs'),
+        ROOT/'Tools/Probes/CombatBoundaryProbe/CombatBoundaryProbe.csproj',Path(__file__).resolve(),
+        ROOT/'Ported Game/Assets/Plugins/x86_64/sys4_integer_kernel.dll',
+        ROOT/'Ported Game/Assets/Plugins/x86_64/sys4_target_raster.dll',
+        ROOT/'Ported Game/Build/KamidoriPort_Data/Managed/I18N.dll',
+        ROOT/'Ported Game/Build/KamidoriPort_Data/Managed/I18N.CJK.dll',
+    ]))
+    pins=[]
+    for p in sources:
+        relative=p.relative_to(ROOT);snapshot=OUT/'Sources'/relative;snapshot.parent.mkdir(parents=True,exist_ok=True)
+        with snapshot.open('xb') as stream:stream.write(p.read_bytes())
+        pins.append(dict(path=relative.as_posix(),sha256=sha(p)))
+    save('intent.json',dict(sources=pins,reason='Private exact caller capture/preparation; changed execution lease/audio access requires new tests plus existing preparation/caller/audio/guard regressions. Headless physical devices not exercised; Unity proof required. Native B7/adoption remains blocked.',delegation='Primary native/cross-owner implementation and acceptance;no delegated session.'))
+    stages=[]
+    def run(name,args,timeout):
+        start=time.perf_counter()
+        try:p=subprocess.run(args,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=timeout)
+        except subprocess.TimeoutExpired as e:
+            (OUT/(name+'.stdout.log')).write_bytes(e.stdout or b'');(OUT/(name+'.stderr.log')).write_bytes(e.stderr or b'')
+            stages.append(dict(stage=name,status='TIMEOUT',command=args,seconds=time.perf_counter()-start));save('execution.json',dict(status='FAIL',stages=stages));raise
+        (OUT/(name+'.stdout.log')).write_bytes(p.stdout);(OUT/(name+'.stderr.log')).write_bytes(p.stderr)
+        stages.append(dict(stage=name,exit=p.returncode,command=args,seconds=time.perf_counter()-start))
+        if p.returncode:
+            save('execution.json',dict(status='FAIL',stages=stages));raise RuntimeError('Full failure retained: '+name)
+        return p.stdout.decode('utf-8').strip()
+    assert run('sdk',[str(SDK),'--version'],30)=='8.0.403'
+    run('build',[str(SDK),'build',str(ROOT/'Tools/Probes/CombatBoundaryProbe/CombatBoundaryProbe.csproj'),'-c','Release','-o',str(OUT/'Build'),
+        '-p:BaseIntermediateOutputPath='+str(OUT/'Obj')+'/', '-p:DefaultItemExcludes=**/obj/**','-p:UseSharedCompilation=false','-nodeReuse:false'],180)
+    assembly=OUT/'Build/CombatBoundaryProbe.dll';identity=sha(assembly)
+    for name,mode in [('boundary737','--native-boundary737'),('preparation733','--native-load-preparation733'),('caller736','--native-caller736'),('audio730','--native-caller730'),('guard','--canonical-guard567')]:
+        destination=OUT/name;destination.mkdir()
+        print(run(name,[str(SDK),str(assembly),str(ROOT),str(destination),mode],180),flush=True)
+        assert sha(assembly)==identity
+    assert all(sha(ROOT/p['path'])==p['sha256'] for p in pins)
+    save('execution.json',dict(status='PASS_SCOPED',assemblySha256=identity,sourcePinsStable=True,stages=stages,
+        scope='Guarded BMP24 header-only thumbnail component/VM lifetime plus734/663/quarantine regressions. No full native formats/pixels/load/adoption/gameplay acceptance.'))
+    print('PASS_SCOPED frozen736'+STAGE+' binary/source pins unchanged.',flush=True)
+
+
+if __name__=='__main__':main()

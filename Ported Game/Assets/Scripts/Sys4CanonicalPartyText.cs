@@ -34,6 +34,8 @@ internal static class Sys4CanonicalPartyText
         internal readonly List<Sys4Script> Scripts=new();
         internal int[] Sizes=Array.Empty<int>(),Weights=Array.Empty<int>();
         internal bool AuthorsFace;
+        internal readonly SortedSet<string> UiStrings=new(StringComparer.Ordinal);
+        internal int[] HistoryReplaySizes=Array.Empty<int>();
     }
     internal const int FellowResource=17527;
     private static void Require(bool ok,string why){if(!ok)throw new InvalidOperationException("Party text preparation: "+why);}
@@ -56,6 +58,26 @@ internal static class Sys4CanonicalPartyText
     internal const int ConfigResource=17530;
     // (page, size offset, face offset, weight offset, first sample text op)
     private static readonly (int Page,int Size,int Face,int Weight,int Sample)[] ConfigSamples={(17639,0x7390,0x73EC,0x73F8,0x74E0),(17641,0x77EC,0x7848,0x7854,0x7918)};
+    //HISTORY4E64 indexes CNINIT's character-name bank802 with stride5.
+    //Only names belonging to authored portrait rows are admitted, never scene text.
+    internal static IReadOnlyCollection<string> HistoryNames(IReadOnlyDictionary<int,Sys4ResolvedScript> closure)
+    {
+        var history=closure[Sys4CanonicalHistoryImages679.History].Script;var init=closure[Sys4CanonicalHistoryImages679.CharacterNames].Script;
+        void Match(int at,uint op,params (int,uint)[] args)=>Require(history.TryGetInstruction(at,out var i)&&i.Opcode==op&&i.ArgumentCount==args.Length&&Enumerable.Range(0,args.Length).All(n=>i.Argument(n).Type==args[n].Item1&&i.Argument(n).RawValue==args[n].Item2),"HISTORY name contract @"+at.ToString("X"));
+        Match(0x4E64,0x12C,(14,0),(5,802),(9,627),(0,5),(9,628));Match(0x4E90,0x6E,(0,8),(14,0));
+        Match(0x4304,0x75,(0,20));Match(0x4360,0x1A5,(5,633));Match(0x436C,0x2BD,(0,1));
+        Match(0x5110,0x75,(0,22));Match(0x516C,0x1A5,(5,633));Match(0x5178,0x2BD,(0,1));
+        Sys4CanonicalHistoryImages679.PlanPortraits(history,init);
+        var rows=init.Instructions.Where(i=>i.Opcode==0x55&&i.Argument(0).RawValue>=1037468&&i.Argument(0).RawValue<1039468).Select(i=>i.Argument(0).RawValue-1037468).ToHashSet();
+        var names=new SortedSet<string>(StringComparer.Ordinal);
+        foreach(var i in init.Instructions.Where(i=>i.Opcode==0x192))
+        {
+            Require(i.ArgumentCount==2&&i.Argument(0).Type==5&&i.Argument(1).Type==2,"CNINIT name literal writer");
+            var cell=i.Argument(0).RawValue;Require(cell>=802&&rows.Contains((cell-802)/5),"CNINIT name belongs to portrait row");
+            Require(init.TryGetDataString(i.Argument(1).RawValue,out var value),"CNINIT name literal available");names.Add(value!);
+        }
+        return names;
+    }
     internal static Plan Inspect(IReadOnlyDictionary<int,Sys4ResolvedScript> closure)
     {
         Require(closure.TryGetValue(FellowResource,out var fellowResolved)&&fellowResolved.NumericId==FellowResource,"FELLOW in canonical closure");
@@ -74,7 +96,7 @@ internal static class Sys4CanonicalPartyText
                 Require(info3.TryGetInstruction(lookupAt+0x1C,out var call)&&call.Opcode==3&&call.Argument(0).Type==12&&call.Argument(0).RawValue==2,"INFO3 STINIT table call");
             }
             // Closure-builder bound for call tables: literal script writes into [base,base+4096).
-            var stTargets=snapshot.SelectMany(r=>r.Script.Instructions).Where(i=>i.Opcode==0x55&&i.ArgumentCount==2&&i.Argument(0).Type==3&&i.Argument(0).RawValue>=0x3D42E0&&i.Argument(0).RawValue<0x3D42E0+4096&&i.Argument(1).Type==0&&i.Argument(1).RawValue is >0 and <0x10000)
+            var stTargets=snapshot.SelectMany(r=>r.Script.Instructions).Where(i=>i.Opcode==0x55&&i.ArgumentCount==2&&i.Argument(0).Type==3&&i.Argument(0).RawValue>=0x3D42E0&&i.Argument(0).RawValue<0x3D42E0+4096&&i.Argument(1).Type==0&&Sys4CanonicalScriptClosure.LiteralResource(i.Argument(1).RawValue))
                 .Select(i=>unchecked((int)i.Argument(1).RawValue)).Where(closure.ContainsKey).Distinct().ToArray();
             Require(stTargets.Length!=0&&stTargets.All(t=>!closure[t].Script.Instructions.Any(i=>i.Opcode is 0x6E or 0x196 or 0x204)),"INFO3 STINIT-table targets are text-free");
         }
@@ -99,7 +121,7 @@ internal static class Sys4CanonicalPartyText
             {
                 if(i.Opcode!=0x55||i.ArgumentCount!=2||i.Argument(0).Type!=3||i.Argument(1).Type!=0)continue;
                 var g=i.Argument(0).RawValue;if(g<site.Base||g>=site.Base+(uint)site.Stride)continue;
-                var v=i.Argument(1).RawValue;if(v is 0 or >=0x10000)continue;
+                var v=i.Argument(1).RawValue;if(!Sys4CanonicalScriptClosure.LiteralResource(v))continue;
                 column.Targets.Add(unchecked((int)v));
             }
             Require(column.Targets.Count!=0,"column has literal targets");
@@ -129,7 +151,9 @@ internal static class Sys4CanonicalPartyText
             }
             sizes.Add(22);weights.Add(1);
         }
-        plan.Sizes=sizes.ToArray();plan.Weights=weights.ToArray();plan.AuthorsFace=true;
+        if(closure.ContainsKey(Sys4CanonicalHistoryImages679.History))
+        {plan.UiStrings.UnionWith(HistoryNames(closure));plan.HistoryReplaySizes=new[]{20,22};sizes.AddRange(plan.HistoryReplaySizes);weights.Add(1);}
+        plan.Sizes=sizes.Distinct().ToArray();plan.Weights=weights.Distinct().ToArray();plan.AuthorsFace=true;
         return plan;
     }
 }

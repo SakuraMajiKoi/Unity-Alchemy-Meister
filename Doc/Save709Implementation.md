@@ -1,0 +1,13 @@
+# Save709 native boundary and Workshop screens
+
+Save709C: native1AD now publishes save-context cutoff; normal return clears only a deeper marker, host callbacks preserve it and unproven roots remain unknown.9 focused policy/source checks,18 existing listing and12 telemetry checks PASS; both source guards PASS in normal graphics context. Workshop System Save/Load all42 pages,10 denied mutation gestures and clean return PASS; actual cutoff1 retained while current slot3.20 audited shared routes plus normal Workshop entry and new Save route PASS; all11 launchers share709C. Fresh675 recipe includes new owner and matches before local input.
+
+No current-progress writer, saved-owner candidate adoption or native importer is enabled. Initial recipe is not a current-progress save. Native producer/resource/clock/persistence completeness, loading2s, hard33ms and C3 remain open. Failed driver/graphics-context attempts retained; no background playtester.
+
+Native1AD004172F0 publishes57FA0 into9D734; native002004184C0 clears only when greater than the restored parent. The type3 writer stores context0..cutoff, code-table target indices and return indices; the resume helper resolves those indices. Raw graphics records/resource/surface tables are also saved, so a globals-only restore cannot satisfy this boundary. Constructor state is intentionally unproved/unknown. No saved payload or protected presentation was inspected.
+
+One independent, recorded Luna Medium focused reviewer found no defect in the frozen cutoff transitions; primary independently checked the native branches and source inverses. The709A wrong rectangle-table failure is retained and corrected to the effective STUDIO15AC table; initial source identity mismatch selected the wrong Readable variant. The709B numerical route passed but its Save/Load captures were stale System frames; review stopped that batch and709C waits for each actual owner's20C publication plus the completed frame. Both earlier attempts remain unadopted. Sandbox GPU failures occurred before assertions; normal-context guard runs are separate. Slow rows remain FB-074.
+
+User test MUST for first Save/Load entry: run Play Workshop Mode Development.cmd; return from Enhance to Workshop, choose System, open Save and Load, change pages and close each back to Workshop. Expected normal screens and return; slot operations deliberately remain disabled. Do not try an original save.
+
+Next actionable step: implement the versioned canonical saved-script-frame and persistent-value owner packet at the proven cutoff, with complete-owner refusal and independent reconstruction verification before enabling current-progress writes.

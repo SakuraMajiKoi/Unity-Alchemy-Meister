@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Security.Cryptography;
 using Kamidori.Scripting;
 using Kamidori.Vfs;
@@ -30,14 +31,19 @@ internal sealed class Sys4CanonicalBootstrapClient : IDisposable
         internal Sys4CanonicalSessionCore.RangeHostFactory RangeHost = null!;
         internal Sys4CanonicalDeviceStack.PresentHooks PresentHooks = null!;
         internal string MovieHelper = "", MovieHelperSha256 = "";
+        internal byte[]? QueueAlpha201,QueueBlur203;
         internal string CodecWorker = "", CodecWorkerSha256 = "", CodecDll = "", CodecDllSha256 = "";
         internal IntPtr SoundWindow; // borrowed, validated by Sound before use
         internal bool AllowHiddenSoundFixtureWindow, DiagnosticMute;
         internal Sys4NativePcmPrecision? MainThreadPrecision;
+        internal Sys4NativeSoundInput724? StoredSoundInput739; // Explicit development-only original-input startup.
+        internal Sys4NativeSharedStartup767? SharedStartup767; // Prepared immutable development-only maps; no file writes.
         // An explicit projection, not a recovered native absolute epoch. The
         // caller must retain its provenance; no silent origin1000 default.
         internal uint InitialHostTimeAdvance;
         internal Sys4CanonicalDevelopmentProfile? Development;
+        // 667 optional setup timeline observer (stage names only).
+        internal Action<string>? StageReached;
         internal string OriginProvenance = "", InputProvenance = "", RangeProvenance = "";
         internal Action<string> TransitionReports = _ => { };
         // Optional observations reuse the established route controller; they do
@@ -77,9 +83,13 @@ internal sealed class Sys4CanonicalBootstrapClient : IDisposable
     internal string InputProvenance { get; private set; } = "";
     internal string RangeProvenance { get; private set; } = "";
     internal string SelectedBattleMusicPreparation { get; private set; } = "not-requested";
+    internal bool SelectedBattleMusicReused { get; private set; }
+    internal string SelectedBattleMusicMiss { get; private set; } = "";
+    internal int SelectedBattleMusicId { get; private set; } = -1;
     internal int StartupMusicPrepared { get; private set; }
     internal int StartupSeRetained { get; private set; }
     internal Sys4CanonicalRegisteredSources? RegisteredSources {get;private set;}
+    private Sys4CanonicalResourceAvailability689 resourceAvailability=null!;
     // Borrowed diagnostic view. The client remains the sole retirement owner.
     internal Sys4CanonicalSoundHost? Sound => sound;
     internal int LoopMusicPrepared=>loopMusic?.Started??0;
@@ -116,10 +126,12 @@ internal sealed class Sys4CanonicalBootstrapClient : IDisposable
         if(vfs == null) throw new ArgumentNullException(nameof(vfs));
         if(instructionBudget <= 0 || frameLimit <= 0) throw new ArgumentOutOfRangeException(nameof(instructionBudget));
         ValidateHost(host,profile); // no VFS reads, native allocation or worker before preflight
+        var resourceAvailability=new Sys4CanonicalResourceAvailability689(vfs);
         var registered=profile!=Profile.Logo?Sys4CanonicalRegisteredSources.Read(vfs):null;
         if(registered!=null)vfs=registered.Guard(vfs);
         var client = new Sys4CanonicalBootstrapClient(new GameSession(vfs) { InstructionLimitPerFrame = instructionBudget, FrameLimit = frameLimit });
         client.RegisteredSources=registered;
+        client.resourceAvailability=resourceAvailability;
         try
         {
             client.Build(vfs,host,profile);
@@ -146,9 +158,12 @@ internal sealed class Sys4CanonicalBootstrapClient : IDisposable
         OriginProvenance = host.OriginProvenance; InputProvenance = host.InputProvenance; RangeProvenance = host.RangeProvenance;
         Inputs = Sys4CanonicalBootstrapInputs.Read(vfs,battle,battle);
         var settings = Inputs.CopySettings();
+        if(host.StoredSoundInput739!=null&&host.Development==null)throw new InvalidOperationException("Stored Sound739 requires an explicit development profile.");
+        if(host.SharedStartup767!=null&&host.Development==null)throw new InvalidOperationException("Shared startup767 requires an explicit development profile.");
+        host.SharedStartup767?.RequireIdentity(Sys4NativeGameAdmission711.FromIndex(settings).GameIdentity.Span);
         timing = new Sys4NativeTimingHost();
         if(!timing.Ready.Wait(60000)) throw new TimeoutException("Owned startup timing worker readiness deadline.");
-        timing.Ready.GetAwaiter().GetResult();
+        timing.Ready.GetAwaiter().GetResult();host.StageReached?.Invoke("timing-ready");
         // 413E50 constructor seed source: actual timeGetTime observation, retained
         // independently of the later journal origin. Cold preparation is not frozen.
         ConstructorMilliseconds = host.Development?.ConstructorMilliseconds??timing.Sample();
@@ -156,7 +171,7 @@ internal sealed class Sys4CanonicalBootstrapClient : IDisposable
         if(battle)
         {
             sound = new Sys4CanonicalSoundHost(vfs,settings,host.CodecWorker,host.CodecWorkerSha256,host.CodecDll,
-                host.SoundWindow,host.AllowHiddenSoundFixtureWindow,host.DiagnosticMute,host.MainThreadPrecision!.Value);
+                host.SoundWindow,host.AllowHiddenSoundFixtureWindow,host.DiagnosticMute,host.MainThreadPrecision!.Value,host.StoredSoundInput739);
             if(sound.BootResult != 1 || sound.Config.NoSetMusic != 3 || sound.Config.Music != Sys4NativeStartupSoundConfig.PcmMusicSelector || !sound.Protocol.Control408Present)
                 throw new NotSupportedException("Supported first-run PCM Sound profile is unavailable.");
             // All loop preparation registers the exact Sound candidate task.
@@ -171,17 +186,28 @@ internal sealed class Sys4CanonicalBootstrapClient : IDisposable
                     StartupMusicPrepared++;
                 }
         }
+        List<int> MusicIds(IReadOnlyDictionary<int,Sys4ResolvedScript> closure)
+            {
+            if(!closure.TryGetValue(Sys4CanonicalMapImages.Field,out var field))throw new InvalidOperationException("Admitted FIELD required for battle music alternatives.");
+            var ids=new List<int>(Sys4BattleMusicPreparationCandidates.Collect(field.Script));
+            ids.AddRange(Sys4CanonicalLoopMusicPreparation.Collect(Sys4ScriptParser.Parse(vfs.ResolveNumeric(Sys4CanonicalColdResources.Sc0000Resource).ReadAllBytes())));
+            foreach(var resolved in closure.Values)ids.AddRange(Sys4CanonicalLoopMusicPreparation.Collect(resolved.Script));
+            if(host.Development?.PrepareRoomOverview689==true)ids.AddRange(Sys4CanonicalRoomPreparation689.MusicIds(closure));
+            return ids;
+    }
         prepared = Sys4CanonicalSession.Build(new Sys4CanonicalSession.Seams {
+            QueueAlpha201=host.QueueAlpha201,QueueBlur203=host.QueueBlur203,SharedStartup767=host.SharedStartup767,
             Vfs=vfs,System4=Inputs.System4,Settings=settings,DrawMode=Inputs.DrawMode,Op=Inputs.Op,Title=Inputs.Title,
             OpResource=Inputs.OpScriptResource,InitResource=Inputs.InitResource,TitleResource=Inputs.TitleResource,
             RangeHost=host.RangeHost,InitialHostTimeAdvance=host.InitialHostTimeAdvance,
             InputOrdinal=()=>Game.NativeInputOrdinal,DeviceInput=host.DeviceInput,FallbackBgm=host.FallbackBgm,
-            ScriptAdmission=RegisteredSources==null?null:RegisteredSources.DemandNumeric,
-            ColdScriptAllowed=RegisteredSources==null?null:RegisteredSources.CanPrepareCold,
+            RegisteredAdmission698=RegisteredSources,ScriptAdmission=RegisteredSources==null?null:RegisteredSources.DemandNumeric,
+            ResourceExists=resourceAvailability.Exists,
+            ColdScriptAllowed=id=>(host.Development?.PrepareRoomOverview689!=true||Sys4CanonicalRoomPreparation689.AllowsCold(id,host.Development?.PrepareAppendix691==true,host.Development?.PrepareGallery693==true,host.Development?.PrepareReplay696==true))&&(RegisteredSources?.CanPrepareCold(id)??true),
             Clock=vm=>{var recorded=DevelopmentTiming!=null?DevelopmentTiming.Record(Game.NativeInputOrdinal,vm.TimerState.VirtualTimeMilliseconds):timing.Record(Game.NativeInputOrdinal,vm.TimerState.VirtualTimeMilliseconds);Journal=recorded.Journal;return recorded.Clock;},
             ConstructorRandom=Sys4NativeConstructorRandom.Prepare(ConstructorMilliseconds),
             CatalogInputs=()=>{Catalog=Sys4CanonicalCatalogInputCapture.Capture(settings);return Catalog.CreateInputs();},
-            Sound=sound==null?null:new Sys4CanonicalSession.SoundSeam { Music=sound.Music,Se=sound.Se,Protocol=sound.Protocol,Pcm=sound.PcmSound,MusicSelector=sound.Config.Music,VoiceEnabled414=sound.Config.VoiceEnabled414 },
+            Sound=sound==null?null:new Sys4CanonicalSession.SoundSeam { Music=sound.Music,Se=sound.Se,Protocol=sound.Protocol,Pcm=sound.PcmSound,MusicSelector=sound.Config.Music,VoiceEnabled414=sound.Config.VoiceEnabled414,StoredInput739=host.StoredSoundInput739 },
             PresentHooks=host.PresentHooks,TransitionReports=host.TransitionReports,MovieHelper=host.MovieHelper,
             ScriptParsed=host.ScriptParsed,ScriptIdentities=Inputs.Scripts,ScenarioLoaded=load=>{
                 // Already source-admitted parse-only closure, before returning
@@ -191,11 +217,13 @@ internal sealed class Sys4CanonicalBootstrapClient : IDisposable
             BattleMoviesStarting=p=>{PrepareBattleMusic();host.BattleMoviesStarting?.Invoke(p);},
             BattleMoviesFinished=host.BattleMoviesFinished
         },new Sys4CanonicalSession.Options {
-            ResetBlocks=true,PrepareStartupImages=true,PrepareStartupFont=true,PrepareDeviceBindings=true,PrepareBackground=true,PrepareScriptSlots=true,
+            ResetBlocks=true,PrepareStartupImages=true,PrepareStartupFont=true,PrepareDeviceBindings=true,PrepareBackground=true,PrepareScriptSlots=true,UseNativeType3=host.Development?.UseNativeType3==true,PrepareRoomOverview689=host.Development?.PrepareRoomOverview689==true,PrepareAppendix691=host.Development?.PrepareAppendix691==true,PrepareGallery693=host.Development?.PrepareGallery693==true,PrepareReplay696=host.Development?.PrepareReplay696==true,PrepareReplayPlayback698=host.Development?.PrepareReplayPlayback698==true,UserRoomPresentation700=host.Development?.UserRoomPresentation700==true,
             PrepareSharedCanvas=true,FollowInit2=true,PrepareCatalog=true,PrepareInitialRootRun=true,PrepareOpening=true,RenderOpening=true,
-            ResumeOpening=true,PlayOpening=true,FollowOp=battle,FollowTitle=battle,PrepareTitleImages=battle,PrepareBattle=battle,PrepareInteractiveParty=profile==Profile.FieldDevelopment,DebugFieldScript=host.Development?.DebugFieldScript??0
-        });
-        Prepared.AttachMovies();
+            ResumeOpening=true,PlayOpening=true,FollowOp=battle,FollowTitle=battle,PrepareTitleImages=battle,PrepareBattle=battle,PrepareInteractiveParty=profile==Profile.FieldDevelopment,DebugFieldScript=host.Development?.DebugFieldScript??0,PrepareTownTransition=host.Development?.PrepareTownTransition==true,PrepareMapTransition=host.Development?.PrepareMapTransition==true,PrepareWorkshopTransition=host.Development?.PrepareWorkshopTransition==true,InitialRootRunValue=host.Development?.EngineResetRestart==true?0:1
+        },(name,session)=>{
+            if(name=="map-images"&&loopMusic!=null&&earlyMusic==null)earlyMusic=loopMusic.Start(MusicIds(session.Closure));
+            host.StageReached?.Invoke(name);});host.StageReached?.Invoke("session-built");
+        Prepared.AttachMovies();host.StageReached?.Invoke("opening-movies-prepared");
         // Retain authored literal SE resources already in the prepared closure;
         // do not read a Tools route/scenario list or speculate future VM state.
         if(sound != null)
@@ -209,36 +237,69 @@ internal sealed class Sys4CanonicalBootstrapClient : IDisposable
             }
             if(Inputs.Title != null) Retain(Inputs.Title);
             foreach(var resolved in Prepared.Closure.Values) Retain(resolved.Script);
+            host.StageReached?.Invoke("se-retained");
             // Established SC0000 literal B7/BF loop1 preparation, on the same
             // guarded VFS already used by its cold ADV/text producer. No body
             // executes and no live channel/RNG/input/clock observation is added.
             if(!Prepared.Closure.TryGetValue(Sys4CanonicalMapImages.Field,out var field))throw new InvalidOperationException("Admitted FIELD required for battle music alternatives.");
-            loopMusic!.PrepareIds(Sys4BattleMusicPreparationCandidates.Collect(field.Script));
-            loopMusic.PrepareScript(Sys4ScriptParser.Parse(vfs.ResolveNumeric(Sys4CanonicalColdResources.Sc0000Resource).ReadAllBytes()));
-            foreach(var resolved in Prepared.Closure.Values)loopMusic.PrepareScript(resolved.Script);
+            // 667: one request in the same order (FIELD battle candidates, SC0000, closure scripts), started as soon as the closure exists (stage
+            // map-images) so the worker decodes overlap the main-thread text preparation; joined here, where it used to run.
+            loopMusic!.JoinAll(earlyMusic??loopMusic.Start(MusicIds(Prepared.Closure)));
+            host.StageReached?.Invoke("music-prepared");
         }
     }
+    private List<System.Threading.Tasks.Task>? earlyMusic;
     private void PrepareScenarioMusic(Sys4CanonicalAdvText.ScenarioLoad load)
     {
         if(loopMusic==null)throw new InvalidOperationException("Scenario preparation requires the shared Sound owner.");
         var ids=new HashSet<int>(load.Added){load.Id};
         foreach(var id in ids)
         {
-            RegisteredSources?.DemandNumeric(id);
+            // Replay has already admitted this exact immutable script through
+            // its hash/origin capability. Consume that instance only, without
+            // resolving a registered root a second time. Every other ID and
+            // stale/foreign instance still traverses ordinary source admission.
+            var admitted=Prepared.Closure.TryGetValue(id,out var supplied)&&load.ReplayOrigin702?.OwnsPreparedMusic702(Prepared.Core.Vm,supplied)==true;
+            if(!admitted)RegisteredSources?.DemandNumeric(id);
             if(!Prepared.Closure.TryGetValue(id,out var resolved))throw new InvalidOperationException("Admitted scenario script is unavailable for literal music preparation.");
             loopMusic.PrepareScript(resolved.Script);
         }
+    }
+    // 671D (FB-037): FIELD 0x8D5E..0x8DE6 selects battle music as 32 + max(|G2B66AC[definition]|) of both battlers (4 -> 8; 0 -> literal 32/31).
+    // The literal alternatives are prepared at startup; the computed ones are prepared once at FIELD entry from the live, already initialized
+    // table (read only: no VM write, RNG, clock or input observation). Same Sound candidate owner and mode 1 as the startup candidates.
+    internal const uint UnitBattleMusicTable=0x2B66AC;
+    internal const int UnitBattleMusicDefinitions=4096;
+    internal int ServiceBattleMusicReplenish()=>sound?.ServiceBattleMusicReplenish()??0;
+    // 672: spare copies of the FIELD stage BGM (G140417, FIELD play-bgm 0x129C/0x697D/0x8EA8/0x9EC6) and of a pending change (G0FD3A7, copied
+    // into G140417 at 0x8E9A); read-only VM reads, loop mode 1 as the BTL selected music. Host-called on FIELD passes.
+    internal int FieldMusicSpares=>sound?.FieldMusicSpares??0;
+    internal void ServiceFieldMusicSpare()
+    {
+        if(sound==null)return;
+        foreach(var g in new uint[]{0x140417,0xFD3A7})
+            if(Prepared.Core.Vm.TryGetGlobalInteger(g,out var id)&&id>0)sound.EnsureMusicSpare(id,1);
+    }
+    internal IReadOnlyList<int> PrepareUnitBattleMusic()
+    {
+        if(sound==null||loopMusic==null)return Array.Empty<int>();
+        var ids=new SortedSet<int>();
+        for(var d=0;d<UnitBattleMusicDefinitions;d++)
+            if(Prepared.Core.Vm.TryGetGlobalInteger(UnitBattleMusicTable+(uint)d,out var v)&&v!=0)
+            {var a=v==int.MinValue?int.MaxValue:Math.Abs(v);ids.Add(a==4?8:32+a);}
+        loopMusic.Start(ids);
+        return ids.ToArray();
     }
     private void PrepareBattleMusic()
     {
         if(sound == null)throw new InvalidOperationException("Battle preparation requires the shared Sound owner.");
         if(!Prepared.Core.Vm.TryGetGlobalInteger(0x4FDC4,out var id))throw new InvalidOperationException("Authored selected battle music global is unavailable.");
         // Existing FIELD-to-BTL contract: BTL reads G4FDC4 without writing it.
-        if(!sound.PrepareSelectedBattleMusic(id,1,out var completion,out _)) { SelectedBattleMusicPreparation="ineligible-native-load-fallback";return; }
+        if(!sound.PrepareSelectedBattleMusic(id,1,out var completion,out var reused)) { SelectedBattleMusicPreparation="ineligible-native-load-fallback";return; }
         if(completion == null) throw new InvalidOperationException("Selected battle music has no completion owner.");
         if(!completion.Wait(60000)) throw new TimeoutException("Owned selected battle music preparation deadline.");
         completion.GetAwaiter().GetResult();
-        SelectedBattleMusicPreparation="completed";
+        SelectedBattleMusicPreparation="completed";SelectedBattleMusicReused=reused;SelectedBattleMusicMiss=reused?"":sound.LastBattleMusicMiss;SelectedBattleMusicId=id;
     }
     private void RetireResources()
     {

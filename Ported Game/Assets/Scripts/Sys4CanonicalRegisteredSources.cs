@@ -25,16 +25,37 @@ internal sealed class Sys4CanonicalRegisteredSources
     internal IReadOnlyCollection<int> DeferredColdResources=>deferred;
     internal int RegisteredCount=>registered.Count;
     internal int AliasCount=>aliases.Count;
+    // 668: namespaces of the mounted Append layers; every other `$n$` name or namespaced ID stays refused.
+    private readonly HashSet<int> mounted=new();
+    internal IReadOnlyCollection<int> MountedNamespaces=>mounted;
+    private IReadOnlyVfs sourceVfs698=null!;
     private Sys4CanonicalRegisteredSources() { }
+    internal Sys4ResolvedScript ReadFirstReplay698(int id,Sys4Vm vm,Sys4CanonicalReplayPlayback698 origin,Sys4CanonicalScriptIdentityCatalog? identities)
+    {
+        if(!Sys4ReplayAdmission704.Contains(id)||id!=origin.Policy.SceneId||!registered.Contains(id)||!origin.Owns(vm)||vm.ReplayActiveScript698!=17717)
+            throw new AdmissionFailure("Replay source capability refused before source resolution");
+        var entry=sourceVfs698.ResolveNumeric(id);var bytes=entry.ReadAllBytes();
+        using(var hash=System.Security.Cryptography.SHA256.Create())
+            if(!Sys4ReplayAdmission704.MatchesHash(id,BitConverter.ToString(hash.ComputeHash(bytes)).Replace("-","")))
+                throw new AdmissionFailure("Replay control metadata identity differs from reviewed capability");
+        var script=Sys4ScriptParser.Parse(bytes);identities?.Record(script,id,entry,bytes);return new Sys4ResolvedScript(id,entry.LogicalId,script);
+    }
     internal static Sys4CanonicalRegisteredSources Read(IReadOnlyVfs vfs)
     {
         if(vfs==null)throw new ArgumentNullException(nameof(vfs));
         if(vfs is not IReadOnlyVfsResourceCatalog catalogue)throw new NotSupportedException("Canonical source admission requires catalogue-only alias metadata.");
-        if(catalogue.HasActiveAppendLayers)throw new NotSupportedException("This first-battle development profile does not support active Append layers.");
-        var result=new Sys4CanonicalRegisteredSources();
+        var result=new Sys4CanonicalRegisteredSources(){sourceVfs698=vfs};
+        // 668: mounted Append layers (the shipped installation mounts APPEND01..03) are admitted only with a mount table; their
+        // registered scenes are refused exactly like base ones (ID and logical alias). A layer without mounts stays refused.
+        if(catalogue.HasActiveAppendLayers)
+        {
+            if(vfs is not IReadOnlyVfsAppendMounts mounts||mounts.MountedAppendNamespaces.Count==0)
+                throw new NotSupportedException("Append layers without a native mount table are unsupported by this development profile.");
+            foreach(var ns in mounts.MountedAppendNamespaces)result.mounted.Add(ns);
+        }
         // Known registry initializer roles from the retained Readable/native
-        // metadata evidence568. Append raw-ID union is conservative; typed-bank
-        // equivalence remains open, so this profile refuses Append asset access.
+        // metadata evidence568. The raw-ID union over all four initializers is
+        // conservative (typed-bank equivalence remains open): any listed ID is refused.
         foreach(var role in new[]{"SPINIT.BIN","$1$SPINIT.BIN","$2$SPINIT.BIN","$3$SPINIT.BIN"})
         {
             VfsEntry entry;
@@ -51,9 +72,9 @@ internal sealed class Sys4CanonicalRegisteredSources
         }
         foreach(var id in result.registered)
         {
-            // Namespaced candidates have no base logical alias. All Append
-            // access is explicitly unsupported below, never treated as absent.
-            if((unchecked((uint)id)>>24)!=0)continue;
+            // Namespaced candidates alias their mounted entry name; an unmounted namespace is refused wholesale below.
+            var ns=(int)(unchecked((uint)id)>>24);
+            if(ns!=0&&!result.mounted.Contains(ns))continue;
             result.aliases.Add(catalogue.GetNumericLogicalId(id));
         }
         return result;
@@ -66,10 +87,11 @@ internal sealed class Sys4CanonicalRegisteredSources
     internal void DemandNumeric(int resource)
     {
         if(registered.Contains(resource))throw new AdmissionFailure("Registered scene execution requires guarded playback; source access refused.");
-        if(resource>=0&&(unchecked((uint)resource)>>24)!=0)throw new AdmissionFailure("Append resource access is unsupported by this first-battle development profile.");
+        var ns=(int)(unchecked((uint)resource)>>24);
+        if(ns!=0&&!mounted.Contains(ns))throw new AdmissionFailure("Append resource access requires its mounted namespace.");
     }
     internal IReadOnlyVfs Guard(IReadOnlyVfs vfs)=>new Guarded(vfs,this);
-    private sealed class Guarded : IReadOnlyVfs,IReadOnlyVfsResourceCatalog
+    private sealed class Guarded : IReadOnlyVfs,IReadOnlyVfsResourceCatalog,IReadOnlyVfsAppendMounts
     {
         private readonly IReadOnlyVfs inner;private readonly Sys4CanonicalRegisteredSources admission;
         internal Guarded(IReadOnlyVfs inner,Sys4CanonicalRegisteredSources admission){this.inner=inner;this.admission=admission;}
@@ -82,7 +104,8 @@ internal sealed class Sys4CanonicalRegisteredSources
             if(normalized.Split('/').Any(part=>part.Length==0||part.EndsWith(".",StringComparison.Ordinal)||part.EndsWith(" ",StringComparison.Ordinal)||part.Contains(":")))
                 throw new AdmissionFailure("Noncanonical logical source spelling refused before asset resolution.");
             if(admission.aliases.Contains(normalized))throw new AdmissionFailure("Registered scene logical alias refused before source resolution.");
-            if(LegacyGameVfs.AppendNamespaceOf(normalized)!=0)throw new AdmissionFailure("Append logical source access is unsupported by this first-battle development profile.");
+            var ns=LegacyGameVfs.AppendNamespaceOf(normalized);
+            if(ns!=0&&!admission.mounted.Contains(ns))throw new AdmissionFailure("Append logical source access requires its mounted namespace.");
         }
         public VfsEntry ResolveNumeric(int id)
         {
@@ -97,6 +120,7 @@ internal sealed class Sys4CanonicalRegisteredSources
         public byte[] ReadAllBytes(string id)=>Resolve(id).ReadAllBytes();
         public string GetNumericLogicalId(int id)=>((IReadOnlyVfsResourceCatalog)inner).GetNumericLogicalId(id);
         public bool HasActiveAppendLayers=>((IReadOnlyVfsResourceCatalog)inner).HasActiveAppendLayers;
+        public IReadOnlyList<int> MountedAppendNamespaces=>admission.mounted.OrderBy(n=>n).ToArray();
     }
 }
 }

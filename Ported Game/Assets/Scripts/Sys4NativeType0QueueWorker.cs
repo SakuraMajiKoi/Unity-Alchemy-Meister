@@ -22,6 +22,11 @@ internal interface ISys4NativeType0QueueHost
     void CompositeFallback(Sys4NativeSurfaceTransitionQueue.Command command,uint clock,bool pending);
     void CompositeShader(Sys4NativeSurfaceTransitionQueue.Command command,uint clock,bool pending);
 }
+internal interface ISys4NativeType3QueueHost
+{
+    bool CanRenderType3 {get;}
+    void CompositeType3(Sys4NativeQueueType3.Command command,Sys4NativeQueueType3.Sample sample);
+}
 
 internal sealed class Sys4NativeType0QueueWorker
 {
@@ -98,6 +103,7 @@ internal sealed class Sys4NativeType0QueueWorker
         if(preparedRecords!=null&&preparedRegistryRevision!=records.NativeRegistryRevision)
             throw new InvalidOperationException("Prepared record registry changed before queue visit.");
         var command=queue.Visit(key,capturedClock);
+        if(command.Type3!=null){ExecuteType3(command.Type3,capturedClock);return;}
         var view=host.ViewFirst428<=command.FirstA14&&command.FirstA14<unchecked(host.ViewFirst428+host.ViewCount42C);
         for(var side=0;side<2;side++)
         {
@@ -137,6 +143,24 @@ internal sealed class Sys4NativeType0QueueWorker
             host.RestoreOuterMatrix();
         }
         else host.CompositeShader(command,capturedClock,pending);
+        device.End(physicalEnd);
+    }
+    private void ExecuteType3(Sys4NativeQueueType3.Command command,uint clock)
+    {
+        if(rawRecords==null||!(host is ISys4NativeType3QueueHost blur)||!blur.CanRenderType3)
+            throw new NotSupportedException("Canonical type3 requires prepared shader203 and captured PC24 first-run profile; CPU fallback unsupported.");
+        if(command.Start4==0)command.Start4=unchecked((int)clock);
+        var view=host.ViewFirst428<=command.RangeStart14&&command.RangeStart14<unchecked(host.ViewFirst428+host.ViewCount42C);
+        host.SelectTarget(36);host.ClearSelectedTarget();
+        if(device.Begin(physicalBegin))
+        {
+            TraverseRawSide(command.RangeStart14,command.Count1C,command.RangeStart14,command.Count1C,view);
+            device.End(physicalEnd);
+        }
+        host.SelectTarget(command.Target10);host.ClearSelectedTarget();
+        if(!device.Begin(physicalBegin))return;
+        var sample=Sys4NativeQueueType3.TickSingle24(command,clock,manager.ForceB578==1);
+        manager.ReportQueuedPending(!sample.Complete);blur.CompositeType3(command,sample);
         device.End(physicalEnd);
     }
     internal void FinishQueue(int selectedAtEntry)

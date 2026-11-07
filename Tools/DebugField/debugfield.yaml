@@ -1,0 +1,22 @@
+# Generated Debug Field Map configuration (Doc/DebugFieldGenerator.md). Unknown keys and values are refused.
+# `random` picks only among the values the generator knows (listed in its refusal messages).
+version: 1
+seed: random            # or an integer; the resolved seed is written to the manifest
+map:
+  size: max             # max = 25x25, the largest authored map
+  background: random    # an authored template stage of that size: stage-035 (labyrinth 2, floor 35)
+  gate: template        # the template stage's first Deployment Gate, unchanged
+party:
+  units: all            # every unit with a unit-table entry
+  level: max            # max = each unit's natural level cap (99 for most) | template
+  stats: max            # max = growth caps (100, HP 500) | natural
+items: all              # every named item
+enemies: template       # template = the template stage's enemies and Monster Portals | none
+objects: base           # base = Home Base, gate, owned portals | tour = all template objects plus the 671E object tour
+withdraw: native        # native | title = withdraw enabled (awards gathered drops) and every stage end returns to the title screen
+stageround: none        # none | earth-erosion = per-turn Earth-resistance HP/SP/FS loss (APPEND03 labyrinth 36 rule)
+                        #      | class-erosion = 2.0 per-turn HP/SP loss in rows y<10 unless resistant/flying (APPEND02 labyrinth 24 rule)
+                        #      | lightning = three random strikes per turn set HP/SP/FS to 1/0/0 (APPEND03 labyrinth 34 rule)
+mission: none           # none | hidden-base = capture the base in the hidden west room (an invisible trigger opens it)
+defeat: turn-limit      # turn-limit (template figures) | none | home-base | all (game over conditions; wipe-out is always native)
+appends: all            # APPEND01..03 mounted, generated namespace 4

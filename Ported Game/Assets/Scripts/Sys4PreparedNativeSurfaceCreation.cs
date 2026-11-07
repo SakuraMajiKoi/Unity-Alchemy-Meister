@@ -13,6 +13,11 @@ internal sealed class Sys4PreparedNativeSurfaceCreation:ISys4PreparedNativeSurfa
     private readonly Dictionary<(int Slot,int Width,int Height,int Kind),Queue<Sys4PreparedRecordRasterHost.PreparedSourcePayload>> occurrences=new();
     internal int PreparedOccurrenceCount {get;private set;}
     internal int ConsumedOccurrenceCount {get;private set;}
+    internal bool HasPreparedCreation799(int slot,int width,int height,int kind)
+    {
+        var recipe=(slot,width,height,kind);
+        return prepared.ContainsKey(recipe)||occurrences.TryGetValue(recipe,out var pool)&&pool.Count>0;
+    }
     private sealed class Binding
     {
         internal readonly int Slot;internal Sys4PreparedRecordRasterHost.PreparedSourcePayload? Payload;

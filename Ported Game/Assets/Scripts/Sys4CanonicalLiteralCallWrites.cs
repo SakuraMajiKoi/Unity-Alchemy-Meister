@@ -29,7 +29,7 @@ internal sealed class Sys4CanonicalLiteralCallWrites
                 foreach(var i in script.Instructions)
                 {
                     InstructionsIndexed++;
-                    if(i.Opcode==0x55&&i.ArgumentCount==2&&i.Argument(0).Type==3&&i.Argument(1).Type==0&&i.Argument(1).RawValue is >0 and <0x10000)
+                    if(i.Opcode==0x55&&i.ArgumentCount==2&&i.Argument(0).Type==3&&i.Argument(1).Type==0&&Sys4CanonicalScriptClosure.LiteralResource(i.Argument(1).RawValue))
                         found.Add(new Write(i.Argument(0).RawValue,unchecked((int)i.Argument(1).RawValue)));
                 }
                 writes=found.ToArray();scripts.Add(script,writes);LiteralWritesIndexed+=writes.Length;

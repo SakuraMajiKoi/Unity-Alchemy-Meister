@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.InteropServices;
 using Kamidori.Scripting;
 using Kamidori.Vfs;
@@ -75,23 +76,70 @@ internal class Sys4CanonicalSoundHost : IDisposable
         completion=null;var resource=Pcm.ResolveForPreparation(soundId);if(resource==null)return false;
         completion=Streams.PrepareWithCompletion(resource,Bank,loopMode);return true;
     }
-    private readonly Dictionary<(int Id,int Mode),(Sys4NativePcmResource Resource,System.Threading.Tasks.Task Completion)> battleCandidates=new();
+    // 671A: several prepared copies per (id, mode); each copy is claimed once by a live decoder (oldest first, CreateCodec order).
+    private readonly Dictionary<(int Id,int Mode),List<(Sys4NativePcmResource Resource,System.Threading.Tasks.Task Completion)>> battleCandidates=new();
+    internal int BattleMusicReplenished {get;private set;}
+    internal string LastBattleMusicMiss {get;private set;}="";
     internal bool PrepareBattleMusicCandidate(int soundId,int loopMode)
         =>PrepareBattleMusicCandidate(soundId,loopMode,out _);
     internal bool PrepareBattleMusicCandidate(int soundId,int loopMode,out System.Threading.Tasks.Task? completion)
     {
         completion=null;var resource=Pcm.ResolveForPreparation(soundId);if(resource==null)return false;
         completion=Streams.PrepareWithCompletion(resource,Bank,loopMode);
-        battleCandidates[(soundId,loopMode)]=(resource,completion);return true;
+        if(!battleCandidates.TryGetValue((soundId,loopMode),out var list))battleCandidates[(soundId,loopMode)]=list=new();
+        list.Add((resource,completion));return true;
     }
     internal bool PrepareSelectedBattleMusic(int soundId,int loopMode,out System.Threading.Tasks.Task? completion,out bool reused)
     {
         completion=null;reused=false;var resource=Pcm.ResolveForPreparation(soundId);if(resource==null)return false;
-        if(battleCandidates.TryGetValue((soundId,loopMode),out var candidate)&&
-            candidate.Resource.SourceId==resource.SourceId&&candidate.Resource.LogicalId==resource.LogicalId&&
-            ReferenceEquals(candidate.Resource.SharedBytes,resource.SharedBytes)&&Streams.IsPendingOrUnclaimed(candidate.Completion))
-        {completion=candidate.Completion;reused=true;return true;}
-        completion=Streams.PrepareWithCompletion(resource,Bank,loopMode);return true;
+        bool Same((Sys4NativePcmResource Resource,System.Threading.Tasks.Task Completion) c)=>c.Resource.SourceId==resource.SourceId&&c.Resource.LogicalId==resource.LogicalId&&
+            ReferenceEquals(c.Resource.SharedBytes,resource.SharedBytes)&&Streams.IsPendingOrUnclaimed(c.Completion);
+        LastBattleMusicMiss="no-candidate-for-id";
+        if(battleCandidates.TryGetValue((soundId,loopMode),out var list))
+        {
+            // 671C diagnostic: why no copy is reusable (claimed by a live decoder, faulted, or a different resolved resource).
+            LastBattleMusicMiss=string.Join(";",list.Select(c=>c.Completion.IsFaulted?"faulted:"+c.Completion.Exception?.GetBaseException().Message
+                :Streams.IsPendingOrUnclaimed(c.Completion)?(Same(c)?"usable":"other-resource"):"claimed"))+" outcomes="+Tail();
+            static string Tail0(List<string> o){try{var a=o.ToArray();return string.Join(",",a.Skip(Math.Max(0,a.Length-4)));}catch(Exception e){return "unavailable:"+e.GetType().Name;}}
+            string Tail()=>Tail0(Streams.Outcomes);
+            list.RemoveAll(c=>!Streams.IsPendingOrUnclaimed(c.Completion));   // claimed copies are spent
+            var k=list.FindIndex(c=>Same(c));
+            if(k>=0)
+            {
+                var used=list[k].Completion;completion=used;reused=true;
+                // 671A (FB-037): the live BTL music start claims this copy; prepare the next battle's copy in the background now, so later battle
+                // entries do not decode on the entry Update (670O: 115-170 ms per later entry). Same resolved resource, mode and Streams owner.
+                if(!list.Exists(c=>!ReferenceEquals(c.Completion,used)&&Same(c)))pendingReplenish.Add((soundId,loopMode));
+                return true;
+            }
+        }
+        completion=Streams.PrepareWithCompletion(resource,Bank,loopMode);
+        pendingReplenish.Add((soundId,loopMode));
+        return true;
+    }
+    // 671F: the next battle's copy is decoded once the host is back outside BTL (671D: starting it at battle entry coincided with 140-180 ms
+    // frame gaps outside Update right after entry, consistent with collection of the decode allocations). Host-called, idempotent.
+    private readonly List<(int Id,int Mode)> pendingReplenish=new();
+    internal int ServiceBattleMusicReplenish()
+    {
+        var n=0;
+        foreach(var (id,mode) in pendingReplenish)if(PrepareBattleMusicCandidate(id,mode)){BattleMusicReplenished++;n++;}
+        pendingReplenish.Clear();return n;
+    }
+    // 672 (FB-037): FIELD restarts the stage BGM G140417 with play-bgm after every battle (FIELD 0x23ADC; 672A: 118-172 ms per return, a
+    // synchronous first-buffer decode because the copy prepared for FIELD entry was claimed). Keep one pending or unclaimed copy of a music id;
+    // returns true when a new copy was started. Same resolved resource/mode/Streams owner as the battle copies; the live start claims it.
+    internal int FieldMusicSpares {get;private set;}
+    internal bool EnsureMusicSpare(int soundId,int loopMode)
+    {
+        var resource=Pcm.ResolveForPreparation(soundId);if(resource==null)return false;
+        if(battleCandidates.TryGetValue((soundId,loopMode),out var list))
+        {
+            list.RemoveAll(c=>!Streams.IsPendingOrUnclaimed(c.Completion));
+            if(list.Exists(c=>c.Resource.SourceId==resource.SourceId&&c.Resource.LogicalId==resource.LogicalId&&ReferenceEquals(c.Resource.SharedBytes,resource.SharedBytes)))return false;
+        }
+        if(!PrepareBattleMusicCandidate(soundId,loopMode))return false;
+        FieldMusicSpares++;return true;
     }
     internal Sys4NativeStartupSoundConfig Config {get;}
     internal Sys4NativeSoundBankProtocol Protocol {get;}
@@ -101,10 +149,22 @@ internal class Sys4CanonicalSoundHost : IDisposable
     internal ISys4NativeBgmFadeBackend Music {get;}
     internal Sys4NativeSeManager Se {get;}
     internal int BootResult {get;}
+    internal Sys4NativeSoundPreferences BootPreferences726 {get;}
+    internal bool StoredBootInput726 {get;}
+    internal bool Retired729=>retired;
 
-    internal Sys4CanonicalSoundHost(IReadOnlyVfs vfs,byte[] settings,string worker,string workerSha,string codecDll,IntPtr gameWindow,bool allowHiddenFixtureWindow,bool diagnosticMute,Sys4NativePcmPrecision mainThreadPrecision)
+    internal Sys4CanonicalSoundHost(IReadOnlyVfs vfs,byte[] settings,string worker,string workerSha,string codecDll,IntPtr gameWindow,bool allowHiddenFixtureWindow,bool diagnosticMute,Sys4NativePcmPrecision mainThreadPrecision,Sys4NativeSoundInput724? storedBootInput726=null,Sys4NativeSeManager? seOwner729=null)
     {
         if(gameWindow==IntPtr.Zero&&!allowHiddenFixtureWindow)throw new InvalidOperationException("A supplied game-owned window is required for runtime Sound.");
+        if(seOwner729!=null&&(seOwner729.HasAnyBinding729||storedBootInput726==null))
+            throw new InvalidOperationException("Candidate SE reuse requires an unbound owner and explicit stored Sound preferences.");
+        BootPreferences726=storedBootInput726==null?Sys4NativeSoundPreferences.Resolve(_=>null):Sys4NativeSoundPreferences.FromCompleteStoredInput726(storedBootInput726);
+        StoredBootInput726=storedBootInput726!=null;
+        //Only the observed enabled DirectSound profile is physically admitted
+        //here. Do not route unsupported preferences through unproved device
+        //bootstrap/disabled lifecycle or substitute first-run values.
+        if(StoredBootInput726&&(BootPreferences726.Sound!=1||BootPreferences726.UseDirectSound!=1||BootPreferences726.UseDirectSoundEmuration!=1||BootPreferences726.CooperativeLevel!=1))
+            throw new NotSupportedException("Stored Sound boot profile requires the verified enabled DirectSound parameters.");
         Config=Sys4NativeStartupSoundConfig.ResolveFirstRun(settings);
         if(gameWindow!=IntPtr.Zero)
         {
@@ -125,7 +185,7 @@ internal class Sys4CanonicalSoundHost : IDisposable
         Protocol=new Sys4NativeSoundBankProtocol((c,s)=>Diagnostics.Add("invalid:"+c),(c,m)=>throw new InvalidOperationException("Native Sound readiness"),(c,v)=>bank.ApplyVolume(c,v));
         Bank=bank=new Sys4NativeDirectSoundBank(Protocol,Diagnostics.Add){DiagnosticMute=diagnosticMute,MainThreadPrecision=mainThreadPrecision};
         bank.ObserveAttenuation=(c,a)=>{lock(Attenuations)Attenuations.Add((c,a));};
-        BootResult=Sys4NativeSoundBoot.Run(Protocol,bank,Sys4NativeSoundPreferences.Resolve(_=>null),window,new BootHost());
+        BootResult=Sys4NativeSoundBoot.Run(Protocol,bank,BootPreferences726,window,new BootHost());
         // 535 host warm-up: interop stubs of every DirectSound COM slot delegate type, generated without invoking any (no device state change).
         InteropStubs=Sys4DirectSoundCom.WarmInteropStubs(bank.Device408);
         var catalog=Catalog=new Sys4NativeVfsPcmCatalog(vfs);
@@ -141,7 +201,7 @@ internal class Sys4CanonicalSoundHost : IDisposable
         Pcm=new Sys4NativePcmBgmBackend(new Sys4NativePcmInitialMusicTables(Sys4IndexReader.ReadNativeMusic(settings).PcmBackendWords)){MusicControl408=catalog.ResourceManager};
         Music=Config.SelectMusicBackend(Pcm);
         Pcm.Bind(pcmSound,catalog);
-        Se=new Sys4NativeSeManager();Se.Bind(new object(),pcmSound,catalog);Se.Enabled414=Config.SeEnabled414;
+        Se=seOwner729??new Sys4NativeSeManager();Se.Bind(new object(),pcmSound,catalog);Se.Enabled414=Config.SeEnabled414;
         if(Config.AppliesMasterVolume)throw new NotSupportedException("Stored master volume reapply is not modelled.");
         }
         catch(Exception setup)

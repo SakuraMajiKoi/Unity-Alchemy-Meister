@@ -1,5 +1,0 @@
-PASS pinned MVSEEK/SYSTEM4/FIELD identities; SYSTEM4 registers 0x453F in slot 31 and FIELD invokes slot 31
-PASS column 8 + 1 seeds G51AFD at the source cell; each accepted edge decrements that score by 1
-PASS second seed uses G545DA column 2 + 1; candidate cell lookup/cost path uses 53-wide doubled coordinates
-PASS parsed raw entry fixtures: mode0=(R8+1=7,current2+1=9), modes1/2=(9999,9999); cost OR 00=table, 01/10/11=1
-PASS RTN_B001 uses eligible ordinal modulo 20, with no G534D4 cursor update or opcode-0x60 draw
