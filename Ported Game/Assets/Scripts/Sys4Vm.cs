@@ -1020,6 +1020,7 @@ public sealed partial class Sys4Vm
         if(ProfileFrameCosts){_profileBegin=System.Diagnostics.Stopwatch.GetTimestamp();_profileLoop=0;}
         if (_activeScript == null || _instructionsByOffset == null)
             throw new InvalidOperationException("VM must be started before StepFrame.");
+        if(NativeSaveCapturePending945)return PollNativeSaveCapture945(0)!;
         if(PollNativeLoadHandoff834(0) is {} heldLoad834)return heldLoad834;
         using var integerLease=PinIntegerBuffersForImmediateWork();
         var integerPins=_nativeIntegerPins;
@@ -1140,9 +1141,13 @@ public sealed partial class Sys4Vm
                 }
             }
 
-            OpcodeAudit707?.Attempt(instruction.Opcode);
-            ManagedInstruction?.Invoke(_activeScript,instruction);
+            if(!ResumeObservedSaveInstruction945())
+            {
+                OpcodeAudit707?.Attempt(instruction.Opcode);
+                ManagedInstruction?.Invoke(_activeScript,instruction);
+            }
             if(PollNativeLoadHandoff834(frameExecuted) is {} loadHandoff834)return loadHandoff834;
+            if(instruction.Opcode==0x19E&&PollNativeSaveCapture945(frameExecuted) is {} saveCapture945)return saveCapture945;
             BeforeInstruction?.Invoke(new Sys4VmInstructionEvent(instruction, _cumulativeExecuted, TbState,
                 CurrentDataRestoreCount, JumpCount, ConditionalBranchCount));
 
@@ -1605,6 +1610,7 @@ public sealed partial class Sys4Vm
         nextInstructionPointer=null;
         error=null;
         var nativeRecords=_nativeRangeRenderPass?.NativeRecordRegistry;
+        if(instruction.Opcode==0x32&&TryQuarantinedSaveCopy945(script,instruction))return true;
         if(instruction.Opcode==0x19E&&ReferenceEquals(script,developmentMapSaveRefusal681))return TryDevelopmentMapSaveRefusal681(instruction,out error);
         if(instruction.Opcode==6&&nativeScriptLoadGuard!=null)return TryNativePreloadScript(instruction,out error);
         if(instruction.Opcode==0x25a&&nativeDisplayBackground!=null)return TryNativeDisplayBackground(instruction,out error);

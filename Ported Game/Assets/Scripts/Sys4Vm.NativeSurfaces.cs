@@ -116,7 +116,11 @@ public sealed partial class Sys4Vm
             if(instruction.ArgumentCount!=2){error="Native resource identity expects two arguments";return false;}
             EntryControlState.SetProgress(5);
             var identitySourceId=Read(instruction.Argument(1),out error);if(error!=null)return false;
-            if(!surfaces.TryReadResourceIdentity(identitySourceId,out var identity)){error="Native reload resource identity is not captured";return false;}
+            var registry=_nativeRangeRenderPass?.NativeRecordRegistry;
+            int identity;
+            bool captured=registry!=null&&ReferenceEquals(registry.Surfaces,surfaces)
+                ?registry.TryReadSourceIdentity945(identitySourceId,out identity):surfaces.TryReadResourceIdentity(identitySourceId,out identity);
+            if(!captured){error="Native reload resource identity is not captured for source="+identitySourceId;return false;}
             return TryWrite(instruction.Argument(0),identity,ref error);
         }
         var query=instruction.Opcode==0x208;var count=query?3:5;

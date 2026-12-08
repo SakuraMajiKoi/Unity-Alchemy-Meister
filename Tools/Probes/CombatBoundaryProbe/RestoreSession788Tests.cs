@@ -12,7 +12,7 @@ internal static class RestoreSession788Tests
         public void ApplyPhysicalVolume(int v){Calls++;}public void Start(int id,int mode){Calls++;}
         public bool IsPlaying(){Calls++;return false;}public void Stop(){Calls++;}
     }
-    internal static void Run(string root,string output,bool calls791=false,bool preloads797=false,bool invalidGuard798=false,bool town811=false,bool ordinaryFrame824=false,bool ordinaryAction829=false,bool gameJoin831=false,bool owned832=false,bool map837=false,bool field855=false,bool workshop871=false,bool resources877=false,bool story879=false,bool storyFrame892=false,bool storyAction893=false,bool storyCanonical896=false,bool storyOwned897=false,string? fixture907=null,bool firstFamily907=false,bool actionFamily910=false,bool stateAudit918=false,bool workshopEffect919=false,bool rosterAudit921=false,bool assignmentAudit924=false,bool fontCosts934=false,bool saveBoundary943=false,bool captureFrames944=false)
+    internal static void Run(string root,string output,bool calls791=false,bool preloads797=false,bool invalidGuard798=false,bool town811=false,bool ordinaryFrame824=false,bool ordinaryAction829=false,bool gameJoin831=false,bool owned832=false,bool map837=false,bool field855=false,bool workshop871=false,bool resources877=false,bool story879=false,bool storyFrame892=false,bool storyAction893=false,bool storyCanonical896=false,bool storyOwned897=false,string? fixture907=null,bool firstFamily907=false,bool actionFamily910=false,bool stateAudit918=false,bool workshopEffect919=false,bool rosterAudit921=false,bool assignmentAudit924=false,bool fontCosts934=false,bool saveBoundary943=false,bool captureFrames944=false,bool capture945=false)
     {
         const int Budget=64*1024*1024;int checks=0;
         void Check(bool b,string why){checks++;if(!b)throw new InvalidDataException("Restore788: "+why);}
@@ -57,7 +57,7 @@ internal static class RestoreSession788Tests
         {
             // Explicit synthetic fresh caller map witness, not actual Title
             // shared configuration or an assertion about the saved profile.
-            if(stateAudit918||workshopEffect919||fontCosts934||saveBoundary943)
+            if(stateAudit918||workshopEffect919||fontCosts934||saveBoundary943||capture945)
             {
                 var shared=Sys4NativeSharedStartup767.Prepare(File.ReadAllBytes(Path.Combine(Path.GetDirectoryName(path)!,"SAVE.DAT")),File.ReadAllBytes(Path.Combine(Path.GetDirectoryName(path)!,"SAVE.BAK")),Sys4NativeGameAdmission711.FromIndex(prep.CopyIndex788()).GameIdentity.ToArray(),Budget,Budget,Budget);
                 var integers=new Dictionary<uint,int>();var strings=new Dictionary<uint,string>();shared.CopyToFresh(integers,strings);
@@ -96,7 +96,7 @@ internal static class RestoreSession788Tests
             }
             if(owned832)
             {
-                var ownedFiles=Sys4CanonicalRuntimeFiles.LoadMovieVideo657(Path.Combine(root,"Tools/Artifacts/Frontend576/CodexLoad814A/Build/KamidoriPort_Data/StreamingAssets",Sys4CanonicalRuntimeFiles.MovieVideo657Directory));
+                var ownedFiles=Sys4CanonicalRuntimeFiles.LoadMovieVideo657(Path.Combine(root,"Tools/Artifacts/Frontend576/CodexLoad944A/Build/KamidoriPort_Data/StreamingAssets",Sys4CanonicalRuntimeFiles.MovieVideo657Directory));
                 Func<Sys4CanonicalSoundHost> createSound=()=>new Sys4CanonicalSoundHost(vfs,prep.CopyIndex788(),worker,"e09309c56d34c91c454fae988559ce840792ce21934446e330cf24ae98d74f0b",codec,IntPtr.Zero,true,true,Sys4NativePcmPrecision.Single24,prep.SoundInput,vm.AudioState.NativeSavedSeManager729);
                 var ownedCatalog=Sys4CanonicalCatalogInputCapture.Capture(prep.CopyIndex788()).CreateInputs();
                 try
@@ -110,7 +110,9 @@ internal static class RestoreSession788Tests
                     Check(day.GetProperty("dayKnown").GetBoolean()&&day.GetProperty("modeKnown").GetBoolean()&&day.GetProperty("failedMode").GetInt32()==prep.SavedMode834,"recorded successor day witness knownness/mode");
                     afterDay915=day.GetProperty("failedDay").GetInt32();
                 }
-                if(saveBoundary943)CurrentSaveBoundary943Tests.Run(prep,packet,music,createSound,ownedFiles,ownedCatalog,output,captureFrames944);
+                if(capture945&&prep.SavedMode834==Sys4CanonicalRestoreModes837.Workshop871)NativeSaveCapture945Tests.Workshop(prep,packet,music,createSound,ownedFiles,ownedCatalog,output);
+                else if(capture945)NativeSaveCapture945Tests.Run(prep,packet,music,createSound,ownedFiles,ownedCatalog,output);
+                else if(saveBoundary943)CurrentSaveBoundary943Tests.Run(prep,packet,music,createSound,ownedFiles,ownedCatalog,output,captureFrames944);
                 else if(fontCosts934)RestoreFontCosts934Tests.Run(prep,packet,music,createSound,ownedFiles,ownedCatalog,output);
                 else if(workshopEffect919)PersistentWorkshop919Tests.Inspect(prep,packet,music,createSound,ownedFiles,ownedCatalog,dat,sharedIntegers919!,sharedStrings919!,output);
                 else if(stateAudit918)PersistentState918Tests.Inspect(prep,packet,music,createSound,ownedFiles,ownedCatalog,dat,output,rosterAudit921,assignmentAudit924);

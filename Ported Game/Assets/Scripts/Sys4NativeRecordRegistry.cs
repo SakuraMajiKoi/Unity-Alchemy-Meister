@@ -81,6 +81,16 @@ internal sealed partial class Sys4NativeRecordRegistry
     {
         RequireUsable();return records.TryGetValue(id,out var record)&&(record.Word(0)&1)!=0?unchecked((int)record.Word(4)):-1;
     }
+    // 42B010 reads VM+4AF9C+source*20 without an index guard. For source=-1
+    // this aliases VM+4AF88, within the SAME copied raw record whose base is
+    // VM+4ACB4 (40DF12/410AC6): offset2D4. Read its current word, never a
+    // fabricated missing-source default. Other out-of-bank aliases unadmitted.
+    internal bool TryReadSourceIdentity945(int source,out int identity)
+    {
+        RequireUsable();
+        if(source==-1){identity=unchecked((int)CopiedRecord.Word(0x2D4));return true;}
+        return Surfaces.TryReadResourceIdentity(source,out identity);
+    }
     internal uint QueryColor(int id)
     {RequireUsable();return records.TryGetValue(id,out var record)?record.Word(0x60):0xffffffffu;}
     internal void ReadVector(int id,bool position,out uint x,out uint y,out uint z)

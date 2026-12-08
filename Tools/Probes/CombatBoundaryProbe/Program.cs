@@ -34,6 +34,9 @@ if(args.Length==3&&args[2]=="--file-commit942"){DevelopmentSaveCommit942Tests.Ru
 if(args.Length==3&&args[2]=="--file-restart942"){DevelopmentSaveCommit942Tests.Run(args[0],args[1],true);return;}
 if(args.Length==3&&args[2]=="--save-boundary943"){RestoreSession788Tests.Run(args[0],args[1],true,true,owned832:true,fixture907:"Ported Game\\Saves\\NativeImport710\\InputsA\\SAVE\\SAVE05.DAT",saveBoundary943:true);return;}
 if(args.Length==3&&args[2]=="--save-boundary944"){RestoreSession788Tests.Run(args[0],args[1],true,true,owned832:true,fixture907:"Ported Game\\Saves\\NativeImport710\\InputsA\\SAVE\\SAVE05.DAT",saveBoundary943:true,captureFrames944:true);return;}
+if(args.Length==3&&args[2]=="--save-capture945"){RestoreSession788Tests.Run(args[0],args[1],true,true,owned832:true,fixture907:"Ported Game\\Saves\\NativeImport710\\InputsA\\SAVE\\SAVE02.DAT",capture945:true);return;}
+if(args.Length==3&&args[2]=="--workshop-save-capture945"){RestoreSession788Tests.Run(args[0],args[1],true,true,owned832:true,fixture907:"Ported Game\\Saves\\NativeImport710\\InputsA\\SAVE\\SAVE32.DAT",capture945:true);return;}
+if(args.Length==3&&args[2]=="--source-alias945"){SourceIdentityAlias945Tests.Run(args[1]);return;}
 if(args.Length==3&&args[2]=="--native-frame-capture944"){NativeFrameCapture944Tests.Run(args[1]);return;}
 if(args.Length==3&&args[2]=="--font-region940-original")
 {

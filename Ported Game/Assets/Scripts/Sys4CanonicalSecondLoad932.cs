@@ -39,6 +39,7 @@ internal sealed class Sys4CanonicalSecondLoad932:ISys4CanonicalRestoreDriver932
     private Sys4InputSnapshot input=Sys4InputSnapshot.AvailableIdle;
     private int phase,updates,studioPublication=-1,systemPublication=-1,savePublication=-1,clickedPublication;
     private bool changed,disposed;
+    private readonly Sys4CanonicalWorkshopSaveProbe945? save945;
     internal Sys4CanonicalSecondLoad932(string report,string saveRoot,IntPtr window,IReadOnlyVfs vfs,byte[] settings,int drawMode,
         Sys4CanonicalRuntimeFiles files,Sys4NativeLoadPreparation733 firstPreparation,Func<Sys4NativeLoadPreparation733,Sys4CanonicalSoundHost> soundFactory)
     {
@@ -47,6 +48,7 @@ internal sealed class Sys4CanonicalSecondLoad932:ISys4CanonicalRestoreDriver932
             throw new InvalidOperationException("Second932 requires its explicit guarded diagnostic and owned window.");
         this.report=report;this.saveRoot=saveRoot;this.window=window;this.vfs=vfs;index=(byte[])settings.Clone();this.drawMode=drawMode;this.files=files;this.firstPreparation=firstPreparation;this.soundFactory=soundFactory;
         fixture=Path.Combine(saveRoot,"NativeImport710","InputsA");
+        if(Sys4CanonicalWorkshopSaveProbe945.Requested)save945=new Sys4CanonicalWorkshopSaveProbe945(report,s=>input=s);
         if(report.Length!=0)journal=new Sys4CanonicalFrameJournal(Path.Combine(report,"restore932-first-frame-journal.tsv"));
     }
     public Sys4InputSnapshot Capture()=>input;
@@ -62,6 +64,7 @@ internal sealed class Sys4CanonicalSecondLoad932:ISys4CanonicalRestoreDriver932
         // external closure. Match the actual executing source instance.
         studio=firstPreparation.ReadPinnedSource788("STUDIO.BIN");system=s.Closure[17576].Script;
         CanonicalWorkshopSave709.ValidateSources(studio,system);Sys4CanonicalLoadCaller736.Validate(source);
+        if(save945!=null){save945.Attach(s);return;}
         Sys4CanonicalLoadCaller736.RequireSources(vfs);
         Sys4CanonicalLoadCaller736.ValidateConfirmation(s.Closure[17466].Script);
         Sys4CanonicalLoadCaller736.RequireFixture(Path.Combine(fixture,"SAVE"),Sys4CanonicalSecondLoadRequest932.SecondSlot);
@@ -100,6 +103,7 @@ internal sealed class Sys4CanonicalSecondLoad932:ISys4CanonicalRestoreDriver932
     {
         Require(first==null&&ReferenceEquals(attached,value.Outcome.Client.Session)&&value.Outcome.Client.Preparation834.SavedMode834==Sys4CanonicalRestoreModes837.Workshop871,"exact original32 first owner");
         first=value;trace=new RouteTrace(attached!.Core.Vm);
+        save945?.Bind(value);
     }
     public void Committed(Sys4CanonicalUnityActivation owner)
     {
@@ -133,6 +137,7 @@ internal sealed class Sys4CanonicalSecondLoad932:ISys4CanonicalRestoreDriver932
         var vm=attached!.Core.Vm;var t=view.LastTick!.Value.Trace;updates++;
         journal?.Record(view.LastUpdateMilliseconds,view.LastVmMilliseconds,view.LastFrameMilliseconds,view.LastFrameGate!=null,
             view.LastTick.Value.Status.ToString(),t,false,view.LastFrameGate,vm.NativeHostFlagsA5198,vm.NativeHostField635D8,vm.SceneControlState.NativeField9D73C,view.LastHostPasses);
+        if(save945!=null){save945.Updated(view,activation!,first!);return;}
         if(second!=null)
         {
             Require(t.StopLabel==Sys4Vm.NativeLoadHandoffLabel834,"second candidate requires exact paused caller");CommitSecond();return;
@@ -230,7 +235,7 @@ internal sealed class Sys4CanonicalSecondLoad932:ISys4CanonicalRestoreDriver932
     }
     public void Dispose()
     {
-        if(disposed)return;disposed=true;select?.Dispose();trace?.Detach();journal?.Dispose();
+        if(disposed)return;disposed=true;select?.Dispose();trace?.Detach();journal?.Dispose();save945?.Dispose();
         if(attached!=null&&managed!=null)attached.Core.Vm.ManagedInstruction-=managed;
     }
 }

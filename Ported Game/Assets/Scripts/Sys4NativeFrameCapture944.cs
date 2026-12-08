@@ -23,6 +23,14 @@ internal static class Sys4NativeFrameCapture944
     }
     internal static Sys4NativeSaveSlot710.Frame Encode(Sys4Script script,int parent,uint source,int? blockWord,int? callerCodeByte,
         ReadOnlySpan<int> returnsBottomFirst,bool cutoff)
+        =>EncodeCore(script,parent,source,blockWord,callerCodeByte,returnsBottomFirst,cutoff,false);
+    // Native40DB30..40DB68 stores only the matching bottom-first return prefix.
+    // Used solely by the authenticated authored19E cutoff capture. General944
+    // capture still refuses an unmatched required continuation.
+    internal static Sys4NativeSaveSlot710.Frame EncodeAuthoredCutoff945(Sys4Script script,int parent,uint source,int? blockWord,ReadOnlySpan<int> returnsBottomFirst)
+        =>EncodeCore(script,parent,source,blockWord,null,returnsBottomFirst,true,true);
+    private static Sys4NativeSaveSlot710.Frame EncodeCore(Sys4Script script,int parent,uint source,int? blockWord,int? callerCodeByte,
+        ReadOnlySpan<int> returnsBottomFirst,bool cutoff,bool nativePrefix)
     {
         if(script==null||!script.FooterTablesKnown944)throw new InvalidOperationException("Native frame capture requires all three source-pinned footer tables.");
         if(!blockWord.HasValue)throw new InvalidOperationException("Native block register knownness is required.");
@@ -40,7 +48,13 @@ internal static class Sys4NativeFrameCapture944
             code=First(script.CodeTable944,Word(callerCodeByte.Value,script),0,"code");
         }
         var returns=new int[returnsBottomFirst.Length];
-        for(int n=0;n<returns.Length;n++)returns[n]=First(script.ReturnTable944,Word(returnsBottomFirst[n],script),3,"return");
+        for(int n=0;n<returns.Length;n++)
+        {
+            int word=Word(returnsBottomFirst[n],script),index=-1;
+            for(int j=0;j<script.ReturnTable944.Count;j++)if((long)script.ReturnTable944[j]+3==word){index=j;break;}
+            if(index<0&&nativePrefix){Array.Resize(ref returns,n);break;}
+            returns[n]=index<0?First(script.ReturnTable944,word,3,"return"):index;
+        }
         return new Sys4NativeSaveSlot710.Frame(parent,source,returns,block,code);
     }
 }

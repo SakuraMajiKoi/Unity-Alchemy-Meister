@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "document_version": 21,
+  "document_version": 22,
   "client_date": "2026-11-07",
-  "checklist_version": 186,
+  "checklist_version": 187,
   "stages": [
     "native_storage_mapping",
     "canonical_runtime_owner",
@@ -1505,5 +1505,6 @@
       "evidence": "Tools/Artifacts/Save944/integration-result-A.json",
       "scope": "944verified: current originalTown05 values and nativeframeindices captured before/afterday0\u21921;exact944AactualTitle32\u2192Workshop SystemLoad05\u2192Town0\u21921 and guarded Visual Novel Mode66, Map Mode02\u2192Town, Field Mode01minimap/retirement allpass. Nativecapturebefore replacement andafterordinaryUnityinputPASS;no statefile/writer enabled. 5133frame-index+28currentcapture+3511existingvalue-ownerchecks;942storage92+10opaqueprocessreads retained,notgameplaysaving. 187known89scopedDONE98outstanding14blocked5P0;session98+1NEWX53\u22121closedW08=98. Fullgraph completeness notestablished;allA/B/Cnew-save/gameplay-restartstagesunverified. Loading remains tensofseconds andordinaryTitle/Workshop hardframes remainfailed;allslowthroughFB446. WSLunavailable;Windowsnativepipeline/MCPconnection verified.935accepted userprofileunchanged."
     }
-  }
+  },
+  "session_status": "945private verified: genuine originalWorkshop32 ordinary guarded System/Save/emptyrow0/confirmation reaches authored19E;exclusive in-memory value/native-frame capture after pin/execution unwind excludes child owners and uses native cutoff return prefix. 2052native216(-1) alias checks,16actualprivateSave-route checks,28Towncurrentcapture,5137frame/prefix and3511value-owner regressions PASS. Actual Unity945A build/verification pending. No gameplay save or complete packet/writer/restart enabled. Two new concrete dependencies X54,X55;98start+2new\u22120closed=100outstanding. Full graph completeness notestablished;23domain writer/restart stages remain unverified. WSL unavailable;935user profile unchanged."
 }

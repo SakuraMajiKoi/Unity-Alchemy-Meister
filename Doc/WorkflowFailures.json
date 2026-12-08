@@ -11793,6 +11793,28 @@
       "subsystem": "workflow",
       "test": "Save774 guessed-audio-path"
     },
+    "384b68da730008aab990f12f": {
+      "build": "frozen945HeadlessF",
+      "candidate_family": "fb33b9736aff6de67ecb906c",
+      "cause": null,
+      "classification": "Retained build/integration failure",
+      "normalized_signature": "",
+      "occurrences": {
+        "45919ea4ca9c3dec7d77511d": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save945/HeadlessF/failure.json",
+            "sha256": "7b76e003692c6ab30a4a7b4c04ed34dcd58cabf4b856b0754ef954137393acdb"
+          },
+          "measurements": {},
+          "raw_signature": "Traceback (most recent call last):\n  File \"D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Automation\\Build-Save945F.py\", line 39, in <module>\n    try:main()\n        ~~~~^^\n  File \"D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Automation\\Build-Save945F.py\", line 32, in main\n    print(run(name,[SDK,str(assembly),str(ROOT),str(dest),mode],180),flush=True)\n          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Automation\\Build-Save945F.py\", line 25, in run\n    raise RuntimeError(name+' failed;full emitted stdout/stderr retained in '+str(OUT)+'\\n'+('\\n'.join(errors) if errors else raw))\nRuntimeError: authoredCapture failed;full emitted stdout/stderr retained in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Artifacts\\Save945\\HeadlessF\n\nFAIL: System.IO.InvalidDataException: Captured native return word=1043 is absent from its source footer.\r\n   at Kamidori.Scripting.Sys4NativeFrameCapture944.First(IReadOnlyList`1 table, Int32 word, Int32 increment, String kind) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Ported Game\\Assets\\Scripts\\Sys4NativeFrameCapture944.cs:line 22\r\n   at Kamidori.Scripting.Sys4NativeFrameCapture944.Encode(Sys4Script script, Int32 parent, UInt32 source, Nullable`1 blockWord, Nullable`1 callerCodeByte, ReadOnlySpan`1 returnsBottomFirst, Boolean cutoff) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Ported Game\\Assets\\Scripts\\Sys4NativeFrameCapture944.cs:line 43\r\n   at Kamidori.Scripting.Sys4Vm.CollectNativeFrames945(Int32 cutoff) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Ported Game\\Assets\\Scripts\\Sys4Vm.NativeFrameCapture944.cs:line 56\r\n   at Kamidori.Scripting.Sys4Vm.StageNativeSaveCapture945(Limits limits) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Ported Game\\Assets\\Scripts\\Sys4Vm.NativeSaveCapture945.cs:line 95\r\n   at NativeSaveCapture945Tests.Workshop(Sys4NativeLoadPreparation733 preparation, Sys4NativeRestoreCaller788 caller, Snapshot730 music, Func`1 sound, Sys4CanonicalRuntimeFiles files, CatalogInputs catalog, String output) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Probes\\CombatBoundaryProbe\\NativeSaveCapture945Tests.cs:line 56\r\n   at RestoreSession788Tests.Run(String root, String output, Boolean calls791, Boolean preloads797, Boolean invalidGuard798, Boolean town811, Boolean ordinaryFrame824, Boolean ordinaryAction829, Boolean gameJoin831, Boolean owned832, Boolean map837, Boolean field855, Boolean workshop871, Boolean resources877, Boolean story879, Boolean storyFrame892, Boolean storyAction893, Boolean storyCanonical896, Boolean storyOwned897, String fixture907, Boolean firstFamily907, Boolean actionFamily910, Boolean stateAudit918, Boolean workshopEffect919, Boolean rosterAudit921, Boolean assignmentAudit924, Boolean fontCosts934, Boolean saveBoundary943, Boolean captureFrames944, Boolean capture945) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Probes\\CombatBoundaryProbe\\RestoreSession788Tests.cs:line 113\r\n   at Program.<Main>$(String[] args) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Probes\\CombatBoundaryProbe\\Program.cs:line 38\r\n\n",
+          "recorded_build": "frozen945HeadlessF",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-save-load",
+      "test": "945 authored WorkshopSave19E staging and capture regressions"
+    },
     "384e0b3da8da138636c181c4": {
       "build": "none",
       "candidate_family": "4b9e078a147901bef07e54fb",
@@ -15386,6 +15408,28 @@
       "resolution": "unresolved",
       "subsystem": "native-codec-residue-lookup",
       "test": "NativeResidueLook447StaticAudit"
+    },
+    "4cd84b71a8d9c8137669003c": {
+      "build": "source-only",
+      "candidate_family": "57f2d3ce401407cc34dfa7ee",
+      "cause": null,
+      "classification": "Guessed source path read",
+      "normalized_signature": "Guessed Sys4CanonicalNativeInput.cs missing; actual input bridge discovered",
+      "occurrences": {
+        "834bb817789fd4d82176748a": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save945/source-discovery-failure-A.json",
+            "sha256": "65b5f5da98b0da94725dba07824d8c674c3c85663a5358d0bbb23bd57da341b7"
+          },
+          "measurements": {},
+          "raw_signature": "rg: Ported Game/Assets/Scripts/Sys4CanonicalNativeInput.cs: path not found (OS error2). This path was guessed in a multi-path rg invocation; other existing paths were still searched. No source or game effects. Corrected by directory-scoped rg discovery; actual input bridge is Sys4CanonicalDevelopmentInput.cs.",
+          "recorded_build": "source-only",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "workflow",
+      "test": "945 bounded source discovery"
     },
     "4ce7a74589804079d50fea55": {
       "build": null,
@@ -24578,6 +24622,28 @@
       "subsystem": "native-save-load",
       "test": "Save805 INIT2 metadata identity"
     },
+    "8612792c79a3ea32b3c5bcd0": {
+      "build": "frozen945HeadlessB",
+      "candidate_family": "06fee2a0835fb416b05e253c",
+      "cause": null,
+      "classification": "Retained build/integration failure",
+      "normalized_signature": "",
+      "occurrences": {
+        "86816852063a84f9ff8d9876": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save945/HeadlessB/failure.json",
+            "sha256": "0bffbba747efcd274a1d41d16ac25a1bf8038738afca3881912e5744be1c20c8"
+          },
+          "measurements": {},
+          "raw_signature": "Traceback (most recent call last):\n  File \"D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Automation\\Build-Save945B.py\", line 39, in <module>\n    try:main()\n        ~~~~^^\n  File \"D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Automation\\Build-Save945B.py\", line 32, in main\n    print(run(name,[SDK,str(assembly),str(ROOT),str(dest),mode],180),flush=True)\n          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Automation\\Build-Save945B.py\", line 25, in run\n    raise RuntimeError(name+' failed;full emitted stdout/stderr retained in '+str(OUT)+'\\n'+('\\n'.join(errors) if errors else raw))\nRuntimeError: authoredCapture failed;full emitted stdout/stderr retained in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Artifacts\\Save945\\HeadlessB\n\nFAIL: System.IO.InvalidDataException: Capture945: real authored19E reached; synchronous capture emitted zero bytes\r\n   at NativeSaveCapture945Tests.<>c__DisplayClass1_0.<Run>g__Check|0(Boolean ok, String why) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Probes\\CombatBoundaryProbe\\NativeSaveCapture945Tests.cs:line 14\r\n   at NativeSaveCapture945Tests.Run(Sys4NativeLoadPreparation733 preparation, Sys4NativeRestoreCaller788 caller, Snapshot730 music, Func`1 sound, Sys4CanonicalRuntimeFiles files, CatalogInputs catalog, String output) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Probes\\CombatBoundaryProbe\\NativeSaveCapture945Tests.cs:line 46\r\n   at RestoreSession788Tests.Run(String root, String output, Boolean calls791, Boolean preloads797, Boolean invalidGuard798, Boolean town811, Boolean ordinaryFrame824, Boolean ordinaryAction829, Boolean gameJoin831, Boolean owned832, Boolean map837, Boolean field855, Boolean workshop871, Boolean resources877, Boolean story879, Boolean storyFrame892, Boolean storyAction893, Boolean storyCanonical896, Boolean storyOwned897, String fixture907, Boolean firstFamily907, Boolean actionFamily910, Boolean stateAudit918, Boolean workshopEffect919, Boolean rosterAudit921, Boolean assignmentAudit924, Boolean fontCosts934, Boolean saveBoundary943, Boolean captureFrames944, Boolean capture945) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Probes\\CombatBoundaryProbe\\RestoreSession788Tests.cs:line 113\r\n   at Program.<Main>$(String[] args) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Probes\\CombatBoundaryProbe\\Program.cs:line 37\r\n\n",
+          "recorded_build": "frozen945HeadlessB",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-save-load",
+      "test": "945 authored Map19E staging and capture regressions"
+    },
     "8617c6e0ae7b4ca55544b4eb": {
       "build": "CodexLoad935A",
       "candidate_family": "6749f40535ab66ef21f7979b",
@@ -26295,6 +26361,38 @@
       "subsystem": "Room708",
       "test": "CodexUnified708PlayerMusicG-performance"
     },
+    "8fff6d036777ad86454b7e4e": {
+      "build": "cebf5f9f8fc72860f3361a8fdce92ead795eb723672aa20b718b8329f428950b",
+      "candidate_family": "3ff7d04d980a66841344fd27",
+      "cause": null,
+      "classification": "Retained second-load/ownership/input failure",
+      "normalized_signature": "FAIL_EXCEPTION",
+      "occurrences": {
+        "1ccf39dc8a7987db592d90d7": {
+          "evidence": {
+            "path": "Tools/Artifacts/Frontend576/CodexLoad945SaveA/failure.json",
+            "sha256": "432c73d5bd992862bdd4d59405dc31e6806748367c40b04d65d4aef9ee110058"
+          },
+          "measurements": {},
+          "raw_signature": "Mono path[0] = 'D:/Downloads/Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)/Kamidori Alchemy Meister - Copy/Tools/Artifacts/Frontend576/CodexLoad945A/Build/KamidoriPort_Data/Managed'\nMono config path = 'D:/Downloads/Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)/Kamidori Alchemy Meister - Copy/Tools/Artifacts/Frontend576/CodexLoad945A/Build/MonoBleedingEdge/etc'\nCodeReloadManager initialized\nInput System module state changed to: Initialized.\n[Physics::Module] Initialized fallback backend.\n[Physics::Module] Id: 0xdecafbad\nInitialize engine version: 6000.5.8f1 (5cb7df797b7d)\n[Subsystems] Discovering subsystems at path D:/Downloads/Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)/Kamidori Alchemy Meister - Copy/Tools/Artifacts/Frontend576/CodexLoad945A/Build/KamidoriPort_Data/UnitySubsystems\n[D3D12 Device Filter] Vendor Name: NVIDIA\n[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 4050 Laptop GPU\n[D3D12 Device Filter] Driver Version: 32.0.16.1078\n[D3D12 Device Filter] Feature Level: 12.2\n[D3D12 Device Filter] Graphics Memory: 5920 MB\n[D3D12 Device Filter] Processor Count: 12\n[D3D12 Device Filter] Device Type: Discrete\nGfxDevice: creating device client; kGfxThreadingModeSplitJobs\nd3d12: failed to query info queue interface (0x80004002).\nDirect3D:\n    Version:         Direct3D 12 [level 12.2]\n    Renderer:        NVIDIA GeForce RTX 4050 Laptop GPU (ID=0x28a1)\n    Vendor:          NVIDIA\n    VRAM:            5920 MB\n    App VRAM Budget: 5152 MB\n    Driver:          32.0.16.1078\nBegin MonoManager ReloadAssembly\n- Finished resetting the current domain, in  0.567 seconds\n[Physics::Module] Selected backend.\n[Physics::Module] Name: PhysX\n[Physics::Module] Id: 0xf2b8ea05\n[Physics::Module] SDK Version: 4.1.2\n[Physics::Module] Integration Version: 1.0.0\n[Physics::Module] Threading Mode: Multi-Threaded\nCANONICAL_DIAGNOSTIC_QUIET audio=session-muted hideCalls=0\n<RI> Initializing input.\n\n<RI> Input initialized.\n\nUnloadTime: 0.935900 ms\nCANONICAL_THREADPOOL_MIN requested=256 workers=256 io=200 applied=True previous=12/12 max=1200/200\nCANONICAL_FRAME_JOURNAL D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Artifacts\\Frontend576\\CodexLoad945SaveA\\frame-journal.tsv\nCANONICAL_VFS append=[Original:APPEND01,Original:APPEND02,Original:APPEND03] patch=[Original:Patch] mods=[] mounted=1,2,3\nCANONICAL_SETUP_STAGE timing-ready elapsedMs=111 sinceStartupMs=896\nCANONICAL_SETUP_STAGE cold-resources elapsedMs=949 sinceStartupMs=1731\nCANONICAL_SETUP_STAGE script-closure elapsedMs=3635 sinceStartupMs=4418\nCANONICAL_SETUP_STAGE map-images elapsedMs=4890 sinceStartupMs=5672\nCANONICAL_SETUP_STAGE party-images elapsedMs=15630 sinceStartupMs=16413\nCANONICAL_SETUP_STAGE info-images elapsedMs=18425 sinceStartupMs=19208\nCANONICAL_SETUP_STAGE config-images elapsedMs=19656 sinceStartupMs=20438\nCANONICAL_SETUP_STAGE save-images elapsedMs=19736 sinceStartupMs=20519\nCANONICAL_SETUP_STAGE history-images elapsedMs=19766 sinceStartupMs=20549\nCANONICAL_SETUP_STAGE fonts elapsedMs=20751 sinceStartupMs=21534\nCANONICAL_SETUP_STAGE adv-text elapsedMs=28354 sinceStartupMs=29137\nCANONICAL_SETUP_STAGE session-built elapsedMs=30692 sinceStartupMs=31475\nCANONICAL_SETUP_STAGE opening-movies-prepared elapsedMs=33106 sinceStartupMs=33888\nCANONICAL_SETUP_STAGE se-retained elapsedMs=33162 sinceStartupMs=33945\nCANONICAL_SETUP_STAGE music-prepared elapsedMs=33163 sinceStartupMs=33945\nCANONICAL_SHARED_TEXT768 inputs=460 added=24 beforeFrames=True canonicalTextOwner=True guarded=True shippingLoad=False\nCANONICAL_SHARED_STARTUP767 source=Primary sha256=37df3a8f9722cf749339fa815446a60cb55a1d5c7eed59658b9814ef0aec8cd9 integers=125251 strings=460 beforeRoot=True canonicalMaps=True backupRefreshPending=True guarded=True shippingLoad=False\nCANONICAL_SETUP_STAGE bootstrap-returned elapsedMs=33165\nCANONICAL_TITLE_LOAD735_PREPARED headers=179 bytes=9666 guarded=True\nCANONICAL_SETUP_STAGE save-listing elapsedMs=33232\nCANONICAL_SETUP_STAGE font-selection elapsedMs=33620\nCANONICAL_FIELD_DEVELOPMENT_PREPARED setupMs=33627.1154\nCANONICAL_MANUAL836_STAGE source=LOGO.BIN opcode=21C byte=652 initializing=True handedOff=False publications=1 legacy=False guarded=True\nCANONICAL_OBSERVER932 milliseconds=29.055 source=LOGO.BIN byte=652 postFrameObserver=True diagnostic=True guarded=True\nCANONICAL_MANUAL836_STAGE source=OP.BIN opcode=20F byte=168 initializing=True handedOff=False publications=316 legacy=False guarded=True\nCANONICAL_MANUAL836_STAGE source=TITLE.BIN opcode=21C byte=9936 initializing=True handedOff=False publications=319 legacy=False guarded=True\nCANONICAL_TITLE688_READY; real local input at TITLE; shipping Save/Load disabled\nCANONICAL_OBSERVER932 milliseconds=54.1273 source=TITLE.BIN byte=1052 postFrameObserver=True diagnostic=True guarded=True\nCANONICAL_MANUAL836_TITLE_READY visible=True initializing=False inputHandedOff=True manualStartupBranch=True guarded=True\nCANONICAL_MANUAL836_STAGE source=SAVE.BIN opcode=C8 byte=2828 initializing=False handedOff=True publications=374 legacy=False guarded=True\nCANONICAL_TITLE_LOAD873_PAGE page=3 row=2 slot=32 guarded=True\nCANONICAL_MANUAL836_STAGE source=SBUNKIMOVE.BIN opcode=D5 byte=1656 initializing=False handedOff=True publications=381 legacy=False guarded=True\nCANONICAL_MANUAL836_STAGE source=SBUNKI.BIN opcode=C8 byte=3240 initializing=False handedOff=True publications=417 legacy=False guarded=True\nCANONICAL_TITLE_LOAD736_CONFIRM rows=2 row=0 guarded=True\nCANONICAL_MANUAL836_STAGE source=SBUNKIMOVE.BIN opcode=D5 byte=2304 initializing=False handedOff=True publications=421 legacy=False guarded=True\nCANONICAL_MANUAL836_STAGE source=SAVE.BIN opcode=D5 byte=33080 initializing=False handedOff=True publications=456 legacy=False guarded=True\nCANONICAL_TITLE_LOAD744_INPUT flushes=1 pending=0 inputSlot=2 guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD745_MANAGER polls=41 cursor=41 pending=0 guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD746_SORT sorts=1 rows=42 profile=nativeInput guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD742_CLOCK originSamplesDelta=1 observedPortTick=7083 originalEpochKnown=False guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD739_CALLER_COHERENT master=6100 music=7100 paired=7100 guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD740_PREPARED_SOUND_COHERENT beforePrivateDevices=True guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD762_SHARED integers=125251 strings=460 authoredPagePresent=True canonicalMapsBound=True nativePreservation=False guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD764_OWNERS readTextScripts=0 queue=0 capacity=256 primaryResources=0 secondaryResources=0 canonicalReadText=True independent=True metadataOnly=True nativePreservation=False guarded=True shippingLoad=False\nCANONICAL_LOAD934_STAGE mode=6 stage=timing milliseconds=6.1672 elapsed=6.1672 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=sound milliseconds=12.509 elapsed=18.6762 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=graphics-core milliseconds=136.963 elapsed=155.6392 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=stored-sound milliseconds=2.6073 elapsed=158.2465 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=cold-images milliseconds=33.8236 elapsed=192.0701 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=support-sources milliseconds=3.4464 elapsed=195.5165 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=script-closure milliseconds=1287.6776 elapsed=1483.1941 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=literal-targets milliseconds=18.4521 elapsed=1501.6462 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=town-images milliseconds=283.7713 elapsed=1785.4175 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=map-images milliseconds=225.7998 elapsed=2011.2173 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=shop-images milliseconds=172.5715 elapsed=2183.7888 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=arena-images milliseconds=29.7519 elapsed=2213.5407 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=workshop-images milliseconds=688.322 elapsed=2901.8627 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=workshop-saved-images milliseconds=20.9977 elapsed=2922.8604 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=party-images milliseconds=1295.3914 elapsed=4218.2518 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=save-images milliseconds=26.1551 elapsed=4244.4069 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=fonts milliseconds=1853.6415 elapsed=6098.0484 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=direct-text milliseconds=5130.2916 elapsed=11228.34 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=adv-text milliseconds=884.9425 elapsed=12113.2825 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=font-selection milliseconds=269.7519 elapsed=12383.0344 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=preload milliseconds=258.3708 elapsed=12641.4052 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=saved-resources milliseconds=0.3064 elapsed=12641.7116 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=session-ready milliseconds=0.0038 elapsed=12641.7154 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=prefix milliseconds=7.8085 elapsed=12649.5239 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=callback milliseconds=132.8369 elapsed=12782.3608 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=source-init milliseconds=148.9273 elapsed=12931.2881 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=saved-callers milliseconds=1.2041 elapsed=12932.4922 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=movies milliseconds=1.0457 elapsed=12933.5379 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=font-region milliseconds=12032.1284 elapsed=24965.6663 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=transition-audio milliseconds=140.4328 elapsed=25106.0991 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=load-ui milliseconds=5.1456 elapsed=25111.2447 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=first-frame milliseconds=80.443 elapsed=25191.6877 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=game-ready milliseconds=0.4398 elapsed=25192.1275 complete=True numericOnly=True guarded=True\nCANONICAL_LOAD934_STAGE mode=6 stage=factory-exit milliseconds=2.5185 elapsed=25194.646 complete=True numericOnly=True guarded=True\nCANONICAL_RESTORE835_FIRST complete=31 milliseconds=78.4449\nCANONICAL_RESTORE835_COST milliseconds=4.4519 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.0322 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.0149 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.029900000000000003 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.2218 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.063300000000000009 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.029500000000000002 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.0307 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.028300000000000002 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.038400000000000004 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.0195 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.0361 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.082200000000000009 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.029900000000000003 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.0134 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.0134 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.0397 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.11410000000000001 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.076 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.0324 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.034800000000000005 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.0334 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.0392 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.22710000000000002 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.0264 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.014700000000000001 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.0118 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.0111 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.019 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=0.013000000000000001 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=24.1373 source=STUDIO.BIN opcode=C8 byte=4288 complete=True guarded=True\nCANONICAL_RESTORE834_VERIFIED savedMode=6 savedDay=0 receiptReady=True firstUnityFrameReady=True callerUnchanged=True guarded=True shippingLoad=False\nCANONICAL_COST932 samples=4133 dropped=0 file=title932-vm-cost.tsv numericOnly=True diagnostic=True guarded=True\nCANONICAL_RESTORE835_REJECT rejected=True oldOwnerUnchanged=True candidateOnlyIntervention=True guarded=True shippingLoad=False\nCANONICAL_RESTORE835_WINDOW boundAfterOldRetirement=True sameDevice=True guarded=True shippingLoad=False\nCANONICAL_RESTORE835_DUPLICATE rejected=True activeOwnerUnchanged=True guarded=True shippingLoad=False\nCANONICAL_SECOND932_FIRST_COMMITTED mode=6 firstSlot=32 guarded=True\nCANONICAL_OBSERVER932 milliseconds=690.8712 source=SAVE.BIN byte=11560 postFrameObserver=True diagnostic=True guarded=True\nNotSupportedException: Native save root helper 0040B680 would create the missing save directory; the listing never writes.\n  at Kamidori.Scripting.Sys4NativeSaveListing.ReadSlotStatus (System.Int32 slot) [0x0000d] in <c8d0d5161c6449caa30591e5462fd74a>:0 \n  at Kamidori.Scripting.Sys4Vm.TrySaveSlotListingInstruction (Kamidori.Scripting.Sys4Instruction instruction, System.String& error) [0x000c1] in <c8d0d5161c6449caa30591e5462fd74a>:0 \n  at Kamidori.Scripting.Sys4Vm.TryExecuteServiceInstruction (Kamidori.Scripting.Sys4Script script, Kamidori.Scripting.Sys4Instruction instruction, System.Nullable`1[System.Int32]& nextInstructionPointer, System.String& error) [0x00ab1] in <c8d0d5161c6449caa30591e5462fd74a>:0 \n  at Kamidori.Scripting.Sys4Vm.TryExecuteInstruction (Kamidori.Scripting.Sys4Script script, Kamidori.Scripting.Sys4Instruction instruction, System.Nullable`1[System.Int32]& nextInstructionPointer, System.String& error) [0x00067] in <c8d0d5161c6449caa30591e5462fd74a>:0 \n  at Kamidori.Scripting.Sys4Vm.StepFrameCore824 (System.Int32 stepLimit) [0x00be1] in <c8d0d5161c6449caa30591e5462fd74a>:0 \n  at Kamidori.Scripting.Sys4Vm+<>c__DisplayClass228_0.<CreateNativeRestoreFrameStep824>b__0 (System.Int32 budget) [0x0009a] in <c8d0d5161c6449caa30591e5462fd74a>:0 \n  at Kamidori.Runtime.Sys4CanonicalGameSessionOwner.StepFrame (System.Int32 instructionBudget) [0x0000d] in <c8d0d5161c6449caa30591e5462fd74a>:0 \n  at Kamidori.Runtime.GameSession.StepFrame (System.Int32 stepLimit) [0x00063] in <c8d0d5161c6449caa30591e5462fd74a>:0 \n  at Kamidori.Runtime.GameSession.Tick (Kamidori.Scripting.Sys4InputSnapshot input) [0x00084] in <c8d0d5161c6449caa30591e5462fd74a>:0 \n  at Kamidori.Runtime.Sys4CanonicalUnityView.Update () [0x00246] in <c8d0d5161c6449caa30591e5462fd74a>:0 \nRethrow as AggregateException: Canonical Update and diagnostic observer both failed. (Native save root helper 0040B680 would create the missing save directory; the listing never writes.) (Second932: current first view)\n  at Kamidori.Runtime.Sys4CanonicalUnityView.Update () [0x002cc] in <c8d0d5161c6449caa30591e5462fd74a>:0 \n\n",
+          "recorded_build": "cebf5f9f8fc72860f3361a8fdce92ead795eb723672aa20b718b8329f428950b",
+          "supporting_manifests": []
+        },
+        "ad915d5137b53e0646daab4f": {
+          "evidence": {
+            "path": "Tools/Artifacts/Frontend576/CodexLoad945SaveB/failure.json",
+            "sha256": "516fd9f274d3a8dd81c48a1575c467de68b9feb3ee05a97699aa7f6c32f59155"
+          },
+          "measurements": {},
+          "raw_signature": "Mono path[0] = 'D:/Downloads/Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)/Kamidori Alchemy Meister - Copy/Tools/Artifacts/Frontend576/CodexLoad945A/Build/KamidoriPort_Data/Managed'\nMono config path = 'D:/Downloads/Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)/Kamidori Alchemy Meister - Copy/Tools/Artifacts/Frontend576/CodexLoad945A/Build/MonoBleedingEdge/etc'\nCodeReloadManager initialized\nInput System module state changed to: Initialized.\n[Physics::Module] Initialized fallback backend.\n[Physics::Module] Id: 0xdecafbad\nInitialize engine version: 6000.5.8f1 (5cb7df797b7d)\n[Subsystems] Discovering subsystems at path D:/Downloads/Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)/Kamidori Alchemy Meister - Copy/Tools/Artifacts/Frontend576/CodexLoad945A/Build/KamidoriPort_Data/UnitySubsystems\n[D3D12 Device Filter] Vendor Name: NVIDIA\n[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 4050 Laptop GPU\n[D3D12 Device Filter] Driver Version: 32.0.16.1078\n[D3D12 Device Filter] Feature Level: 12.2\n[D3D12 Device Filter] Graphics Memory: 5920 MB\n[D3D12 Device Filter] Processor Count: 12\n[D3D12 Device Filter] Device Type: Discrete\nGfxDevice: creating device client; kGfxThreadingModeSplitJobs\nd3d12: failed to query info queue interface (0x80004002).\nDirect3D:\n    Version:         Direct3D 12 [level 12.2]\n    Renderer:        NVIDIA GeForce RTX 4050 Laptop GPU (ID=0x28a1)\n    Vendor:          NVIDIA\n    VRAM:            5920 MB\n    App VRAM Budget: 5152 MB\n    Driver:          32.0.16.1078\nBegin MonoManager ReloadAssembly\n- Finished resetting the current domain, in  0.028 seconds\n[Physics::Module] Selected backend.\n[Physics::Module] Name: PhysX\n[Physics::Module] Id: 0xf2b8ea05\n[Physics::Module] SDK Version: 4.1.2\n[Physics::Module] Integration Version: 1.0.0\n[Physics::Module] Threading Mode: Multi-Threaded\nCANONICAL_DIAGNOSTIC_QUIET audio=session-muted hideCalls=0\n<RI> Initializing input.\n\n<RI> Input initialized.\n\nUnloadTime: 0.846400 ms\nCANONICAL_THREADPOOL_MIN requested=256 workers=256 io=200 applied=True previous=12/12 max=1200/200\nInvalidOperationException: Fresh workspace FIELD report directory required.\n  at Kamidori.Runtime.Sys4CanonicalFieldDevelopment.Prepare () [0x0008a] in <c8d0d5161c6449caa30591e5462fd74a>:0 \n  at Kamidori.Runtime.Sys4CanonicalUnityActivation.Initialize (System.Action suspendLegacy, System.Func`1[TResult] prepare, System.Action resume) [0x000f6] in <c8d0d5161c6449caa30591e5462fd74a>:0 \n  at Kamidori.Title.TitleScreen.Awake () [0x0002a] in <c8d0d5161c6449caa30591e5462fd74a>:0 \nUnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)\nUnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)\nUnityEngine.DebugLogHandler:LogException(Exception, Object)\nUnityEngine.Logger:LogException(Exception, Object)\nUnityEngine.Debug:LogException(Exception)\nKamidori.Title.TitleScreen:Awake()\nUnityEngine.GameObject:Internal_AddComponentWithType_Injected(IntPtr, Type)\nUnityEngine.GameObject:Internal_AddComponentWithType(Type)\nUnityEngine.GameObject:AddComponent(Type)\nUnityEngine.GameObject:.ctor(String, Type[])\nKamidori.Title.TitleScreen:Bootstrap()\n\n",
+          "recorded_build": "cebf5f9f8fc72860f3361a8fdce92ead795eb723672aa20b718b8329f428950b",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-save-load",
+      "test": "945actual Workshop Save19E current cutoff capture"
+    },
     "90392fbcdc9ac3e2dd2e6d23": {
       "build": "757UnityA",
       "candidate_family": "47c70f4717838c520ecbd855",
@@ -28005,6 +28103,28 @@
       "resolution": "unresolved",
       "subsystem": "Opcode707",
       "test": "Opcode707-discovery"
+    },
+    "9ac5267fe37b5eda04c69678": {
+      "build": "frozen945HeadlessA",
+      "candidate_family": "06fee2a0835fb416b05e253c",
+      "cause": null,
+      "classification": "Retained build/integration failure",
+      "normalized_signature": "",
+      "occurrences": {
+        "e12798603b724be8d64eb4e9": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save945/HeadlessA/failure.json",
+            "sha256": "acd27b25e1b845d0db61cfb8c39b76d6bb6f0e14c64bdd08c6d63c56b3ec514b"
+          },
+          "measurements": {},
+          "raw_signature": "Traceback (most recent call last):\n  File \"D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Automation\\Build-Save945.py\", line 39, in <module>\n    try:main()\n        ~~~~^^\n  File \"D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Automation\\Build-Save945.py\", line 32, in main\n    print(run(name,[SDK,str(assembly),str(ROOT),str(dest),mode],180),flush=True)\n          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Automation\\Build-Save945.py\", line 25, in run\n    raise RuntimeError(name+' failed;full emitted stdout/stderr retained in '+str(OUT)+'\\n'+('\\n'.join(errors) if errors else raw))\nRuntimeError: authoredCapture failed;full emitted stdout/stderr retained in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Artifacts\\Save945\\HeadlessA\n\nFAIL: System.IO.DirectoryNotFoundException: Could not find a part of the path 'D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Artifacts\\Frontend576\\CodexLoad814A\\Build\\KamidoriPort_Data\\StreamingAssets\\CanonicalRuntime\\Win32Movie657\\movie_graph_probe.exe'.\r\n   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)\r\n   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)\r\n   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)\r\n   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)\r\n   at System.IO.File.OpenRead(String path)\r\n   at Kamidori.Runtime.Sys4CanonicalRuntimeFiles.<.ctor>g__File|20_0(String name, String sha) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Ported Game\\Assets\\Scripts\\Sys4CanonicalRuntimeFiles.cs:line 31\r\n   at Kamidori.Runtime.Sys4CanonicalRuntimeFiles..ctor(String directory, String movieSha) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Ported Game\\Assets\\Scripts\\Sys4CanonicalRuntimeFiles.cs:line 36\r\n   at Kamidori.Runtime.Sys4CanonicalRuntimeFiles.LoadMovieVideo657(String directory) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Ported Game\\Assets\\Scripts\\Sys4CanonicalRuntimeFiles.cs:line 51\r\n   at RestoreSession788Tests.Run(String root, String output, Boolean calls791, Boolean preloads797, Boolean invalidGuard798, Boolean town811, Boolean ordinaryFrame824, Boolean ordinaryAction829, Boolean gameJoin831, Boolean owned832, Boolean map837, Boolean field855, Boolean workshop871, Boolean resources877, Boolean story879, Boolean storyFrame892, Boolean storyAction893, Boolean storyCanonical896, Boolean storyOwned897, String fixture907, Boolean firstFamily907, Boolean actionFamily910, Boolean stateAudit918, Boolean workshopEffect919, Boolean rosterAudit921, Boolean assignmentAudit924, Boolean fontCosts934, Boolean saveBoundary943, Boolean captureFrames944, Boolean capture945) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Probes\\CombatBoundaryProbe\\RestoreSession788Tests.cs:line 99\r\n   at Program.<Main>$(String[] args) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Probes\\CombatBoundaryProbe\\Program.cs:line 37\r\n\n",
+          "recorded_build": "frozen945HeadlessA",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-save-load",
+      "test": "945 authored Map19E staging and capture regressions"
     },
     "9acb74713d77dabc5b1e3253": {
       "build": "CodexRoom701D",
@@ -31165,6 +31285,28 @@
       "subsystem": "Room694",
       "test": "CodexRoom694PlayerViewerB-performance"
     },
+    "ac989d121b1095e28ae1c22c": {
+      "build": "frozen945HeadlessE",
+      "candidate_family": "fb33b9736aff6de67ecb906c",
+      "cause": null,
+      "classification": "Retained build/integration failure",
+      "normalized_signature": "",
+      "occurrences": {
+        "30c96f59fc5cced4534dc965": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save945/HeadlessE/failure.json",
+            "sha256": "dec53211b654a1cadeba4191acf95eefdc65efd275797a8b9467bb43dbc8f2ad"
+          },
+          "measurements": {},
+          "raw_signature": "Traceback (most recent call last):\n  File \"D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Automation\\Build-Save945E.py\", line 39, in <module>\n    try:main()\n        ~~~~^^\n  File \"D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Automation\\Build-Save945E.py\", line 32, in main\n    print(run(name,[SDK,str(assembly),str(ROOT),str(dest),mode],180),flush=True)\n          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Automation\\Build-Save945E.py\", line 25, in run\n    raise RuntimeError(name+' failed;full emitted stdout/stderr retained in '+str(OUT)+'\\n'+('\\n'.join(errors) if errors else raw))\nRuntimeError: authoredCapture failed;full emitted stdout/stderr retained in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Artifacts\\Save945\\HeadlessE\n\nFAIL: System.InvalidOperationException: Nullable object must have a value.\r\n   at System.Nullable`1.get_Value()\r\n   at Kamidori.Scripting.Sys4Vm.CollectNativeFrames945(Int32 cutoff) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Ported Game\\Assets\\Scripts\\Sys4Vm.NativeFrameCapture944.cs:line 49\r\n   at Kamidori.Scripting.Sys4Vm.StageNativeSaveCapture945(Limits limits) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Ported Game\\Assets\\Scripts\\Sys4Vm.NativeSaveCapture945.cs:line 95\r\n   at NativeSaveCapture945Tests.Workshop(Sys4NativeLoadPreparation733 preparation, Sys4NativeRestoreCaller788 caller, Snapshot730 music, Func`1 sound, Sys4CanonicalRuntimeFiles files, CatalogInputs catalog, String output) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Probes\\CombatBoundaryProbe\\NativeSaveCapture945Tests.cs:line 56\r\n   at RestoreSession788Tests.Run(String root, String output, Boolean calls791, Boolean preloads797, Boolean invalidGuard798, Boolean town811, Boolean ordinaryFrame824, Boolean ordinaryAction829, Boolean gameJoin831, Boolean owned832, Boolean map837, Boolean field855, Boolean workshop871, Boolean resources877, Boolean story879, Boolean storyFrame892, Boolean storyAction893, Boolean storyCanonical896, Boolean storyOwned897, String fixture907, Boolean firstFamily907, Boolean actionFamily910, Boolean stateAudit918, Boolean workshopEffect919, Boolean rosterAudit921, Boolean assignmentAudit924, Boolean fontCosts934, Boolean saveBoundary943, Boolean captureFrames944, Boolean capture945) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Probes\\CombatBoundaryProbe\\RestoreSession788Tests.cs:line 113\r\n   at Program.<Main>$(String[] args) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Probes\\CombatBoundaryProbe\\Program.cs:line 38\r\n\n",
+          "recorded_build": "frozen945HeadlessE",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-save-load",
+      "test": "945 authored WorkshopSave19E staging and capture regressions"
+    },
     "ad202ec68082541d5db3186e": {
       "build": "CodexCollection704E",
       "candidate_family": "eee773c4061ce3407ed502e0",
@@ -31822,6 +31964,28 @@
       "resolution": "unresolved",
       "subsystem": "workflow",
       "test": "925metadata review publication"
+    },
+    "b0db38433601978d233e7303": {
+      "build": "frozen945HeadlessC",
+      "candidate_family": "fb33b9736aff6de67ecb906c",
+      "cause": null,
+      "classification": "Retained build/integration failure",
+      "normalized_signature": "",
+      "occurrences": {
+        "261cf3550c3c6d1238b5386a": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save945/HeadlessC/failure.json",
+            "sha256": "075dd4e555f47049c219c10adf235fd5dac827dc672e509cf5657cfc5335f634"
+          },
+          "measurements": {},
+          "raw_signature": "Traceback (most recent call last):\n  File \"D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Automation\\Build-Save945C.py\", line 39, in <module>\n    try:main()\n        ~~~~^^\n  File \"D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Automation\\Build-Save945C.py\", line 32, in main\n    print(run(name,[SDK,str(assembly),str(ROOT),str(dest),mode],180),flush=True)\n          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Automation\\Build-Save945C.py\", line 25, in run\n    raise RuntimeError(name+' failed;full emitted stdout/stderr retained in '+str(OUT)+'\\n'+('\\n'.join(errors) if errors else raw))\nRuntimeError: authoredCapture failed;full emitted stdout/stderr retained in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Artifacts\\Save945\\HeadlessC\n\nFAIL: System.InvalidOperationException: Save945 route stopped: SAVE.BIN/2FA4/Native reload resource identity is not captured\r\n   at NativeSaveCapture945Tests.Workshop(Sys4NativeLoadPreparation733 preparation, Sys4NativeRestoreCaller788 caller, Snapshot730 music, Func`1 sound, Sys4CanonicalRuntimeFiles files, CatalogInputs catalog, String output) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Probes\\CombatBoundaryProbe\\NativeSaveCapture945Tests.cs:line 38\r\n   at RestoreSession788Tests.Run(String root, String output, Boolean calls791, Boolean preloads797, Boolean invalidGuard798, Boolean town811, Boolean ordinaryFrame824, Boolean ordinaryAction829, Boolean gameJoin831, Boolean owned832, Boolean map837, Boolean field855, Boolean workshop871, Boolean resources877, Boolean story879, Boolean storyFrame892, Boolean storyAction893, Boolean storyCanonical896, Boolean storyOwned897, String fixture907, Boolean firstFamily907, Boolean actionFamily910, Boolean stateAudit918, Boolean workshopEffect919, Boolean rosterAudit921, Boolean assignmentAudit924, Boolean fontCosts934, Boolean saveBoundary943, Boolean captureFrames944, Boolean capture945) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Probes\\CombatBoundaryProbe\\RestoreSession788Tests.cs:line 113\r\n   at Program.<Main>$(String[] args) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Probes\\CombatBoundaryProbe\\Program.cs:line 38\r\n\n",
+          "recorded_build": "frozen945HeadlessC",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-save-load",
+      "test": "945 authored WorkshopSave19E staging and capture regressions"
     },
     "b0f6c8cedfa32c8a9e815960": {
       "build": "tool-only",
@@ -37230,6 +37394,28 @@
       "subsystem": "Room701",
       "test": "CodexRoom701PlayerMusicD-performance"
     },
+    "c1b8dbdec17ed79e91b526f2": {
+      "build": "cebf5f9f8fc72860f3361a8fdce92ead795eb723672aa20b718b8329f428950b",
+      "candidate_family": "ad2081805c5397bb8c95b004",
+      "cause": null,
+      "classification": "Retained second-load/ownership/input failure",
+      "normalized_signature": "FAIL_VERIFIER",
+      "occurrences": {
+        "1478899730125b7b273a1bc5": {
+          "evidence": {
+            "path": "Tools/Artifacts/Frontend576/CodexLoad945SaveC/failure.json",
+            "sha256": "c20e8bc0d2025f5717d8b574254ee4ca347e6df9bd491221b12f9dc42586b2f0"
+          },
+          "measurements": {},
+          "raw_signature": "Traceback (most recent call last):\n  File \"D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Automation\\Test-WorkshopSaveCapture945.py\", line 37, in <module>\n    assert marker in log,marker\n           ^^^^^^^^^^^^^\nAssertionError: CANONICAL_RESTORE834_COMMITTED oldOwnerRetired=True firstFrameReady=True guarded=True shippingLoad=False\n",
+          "recorded_build": "cebf5f9f8fc72860f3361a8fdce92ead795eb723672aa20b718b8329f428950b",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-save-load",
+      "test": "945actual Workshop Save19E current cutoff capture"
+    },
     "c1e35b3cf59406731bd64031": {
       "build": {
         "assemblySha256": "13D7DAD78A49589D6D5AC1C22F59B611DE03BAD97028549ECF3A983A731B95D6",
@@ -39768,6 +39954,28 @@
       "resolution": "unresolved",
       "subsystem": "native-save-load",
       "test": "Save839 exact binary restoration controls"
+    },
+    "c489296412d1d483be39e16f": {
+      "build": "source-only",
+      "candidate_family": "61b36c5744712f66735d1650",
+      "cause": null,
+      "classification": "Evidence occurrence identity conflict",
+      "normalized_signature": "Multiple identities attempted for single immutable occurrence",
+      "occurrences": {
+        "dc56849da50367a062da21c3": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save945/failure-registry-failure-A.json",
+            "sha256": "11b1de18599f2aa8ad0ecc1d128050c7b9334a8978a139b9149bae0bae988300"
+          },
+          "measurements": {},
+          "raw_signature": "{\n  \"status\": \"FAIL_REGISTRATION\",\n  \"raw\": \"ValueError: Conflicting identity for existing occurrence: Tools/Artifacts/Save945/source-discovery-failure-B.json\",\n  \"cause\": \"Attempted two differently identified events with identical evidence path/hash. Registry mutation was only in discarded process memory;prior on-disk registry unchanged. Corrected by one composite retained occurrence with both read diagnostics.\"\n}\n",
+          "recorded_build": "source-only",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "workflow",
+      "test": "945 failure registration"
     },
     "c4a8f32fae0e1a3986a3e644": {
       "build": "a0e6f96cb9dcb83ba5fa3191678b3b8a652f193963402c8457adb639756836fa",
@@ -42973,6 +43181,28 @@
       "resolution": "unresolved",
       "subsystem": "native-text",
       "test": "native-direct-text-budget-failure322.json"
+    },
+    "d84b8f4b4fc2979a4cd7e429": {
+      "build": "frozen945HeadlessD",
+      "candidate_family": "fb33b9736aff6de67ecb906c",
+      "cause": null,
+      "classification": "Retained build/integration failure",
+      "normalized_signature": "",
+      "occurrences": {
+        "3f8e4d5b0c69c7a78029546b": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save945/HeadlessD/failure.json",
+            "sha256": "67556794fcc7bad871cb397cced9231a1517959fde054312823350927d0107b5"
+          },
+          "measurements": {},
+          "raw_signature": "Traceback (most recent call last):\n  File \"D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Automation\\Build-Save945D.py\", line 39, in <module>\n    try:main()\n        ~~~~^^\n  File \"D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Automation\\Build-Save945D.py\", line 32, in main\n    print(run(name,[SDK,str(assembly),str(ROOT),str(dest),mode],180),flush=True)\n          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Automation\\Build-Save945D.py\", line 25, in run\n    raise RuntimeError(name+' failed;full emitted stdout/stderr retained in '+str(OUT)+'\\n'+('\\n'.join(errors) if errors else raw))\nRuntimeError: authoredCapture failed;full emitted stdout/stderr retained in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Artifacts\\Save945\\HeadlessD\n\nFAIL: System.InvalidOperationException: Native direct record lookup requires proved existing slot.\r\n   at Kamidori.Scripting.Sys4NativeRecordRegistry.RequireExisting(Int32 id) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Ported Game\\Assets\\Scripts\\Sys4NativeRecordRegistry.cs:line 40\r\n   at NativeSaveCapture945Tests.<>c__DisplayClass1_0.<Workshop>b__5(Sys4Script s, Sys4Instruction i) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Probes\\CombatBoundaryProbe\\NativeSaveCapture945Tests.cs:line 29\r\n   at Kamidori.Scripting.Sys4Vm.StepFrameCore824(Int32 stepLimit) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Ported Game\\Assets\\Scripts\\Sys4Vm.cs:line 1147\r\n   at Kamidori.Scripting.Sys4Vm.<>c__DisplayClass1107_0.<CreateNativeRestoreFrameStep824>b__0(Int32 budget) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Ported Game\\Assets\\Scripts\\Sys4Vm.NativeRestoreFrame824.cs:line 32\r\n   at Kamidori.Runtime.Sys4CanonicalGameSessionOwner.StepFrame(Int32 instructionBudget) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Ported Game\\Assets\\Scripts\\Sys4CanonicalGameSessionOwner.cs:line 77\r\n   at Kamidori.Runtime.GameSession.StepFrame(Int32 stepLimit) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Ported Game\\Assets\\Scripts\\GameSession.cs:line 1033\r\n   at Kamidori.Runtime.GameSession.Tick(Sys4InputSnapshot input) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Ported Game\\Assets\\Scripts\\GameSession.cs:line 1057\r\n   at NativeSaveCapture945Tests.Workshop(Sys4NativeLoadPreparation733 preparation, Sys4NativeRestoreCaller788 caller, Snapshot730 music, Func`1 sound, Sys4CanonicalRuntimeFiles files, CatalogInputs catalog, String output) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Probes\\CombatBoundaryProbe\\NativeSaveCapture945Tests.cs:line 43\r\n   at RestoreSession788Tests.Run(String root, String output, Boolean calls791, Boolean preloads797, Boolean invalidGuard798, Boolean town811, Boolean ordinaryFrame824, Boolean ordinaryAction829, Boolean gameJoin831, Boolean owned832, Boolean map837, Boolean field855, Boolean workshop871, Boolean resources877, Boolean story879, Boolean storyFrame892, Boolean storyAction893, Boolean storyCanonical896, Boolean storyOwned897, String fixture907, Boolean firstFamily907, Boolean actionFamily910, Boolean stateAudit918, Boolean workshopEffect919, Boolean rosterAudit921, Boolean assignmentAudit924, Boolean fontCosts934, Boolean saveBoundary943, Boolean captureFrames944, Boolean capture945) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Probes\\CombatBoundaryProbe\\RestoreSession788Tests.cs:line 113\r\n   at Program.<Main>$(String[] args) in D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Probes\\CombatBoundaryProbe\\Program.cs:line 38\r\n\n",
+          "recorded_build": "frozen945HeadlessD",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-save-load",
+      "test": "945 authored WorkshopSave19E staging and capture regressions"
     },
     "d87a839e6417955e191ec058": {
       "build": "source investigation before build",
@@ -47033,6 +47263,28 @@
       "subsystem": "logo-modal-frame-budget",
       "test": "CombatBoundaryProbe --native-startup-title364 single dev run (LOGO modal movie frame budget)"
     },
+    "ed0c7a8487cdc875fc57364b": {
+      "build": "source-only",
+      "candidate_family": "d78ed919b03008b3780ead4c",
+      "cause": null,
+      "classification": "Two retained pre-discovery reads",
+      "normalized_signature": "Two retained reads: pending artifact and absent guessed source",
+      "occurrences": {
+        "5e7f5153768cffeac4bdacc4": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save945/source-discovery-failure-B.json",
+            "sha256": "288f1ba542690cb5403c4aa5c8166b3dad5efd88925bacd7c7d51ddc6a8addc5"
+          },
+          "measurements": {},
+          "raw_signature": "{\"status\": \"FAIL_SOURCE_DISCOVERY\", \"failures\": [{\"action\": \"Read pending authoredCapture.stderr.log during active HeadlessB run\", \"reason\": \"Runner publishes captured subprocess logs only after completion;path did not yet exist. Corrected by awaiting tracked session;complete emitted failure later read.\"}, {\"action\": \"Read guessed Sys4Vm.NativeLoadShared762.cs\", \"reason\": \"Path absent. Removed unnecessary read;no production effect. Future lookup uses directory-scoped rg and requires nonempty matching path.\"}]}",
+          "recorded_build": "source-only",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "workflow",
+      "test": "945 source/artifact read"
+    },
     "ed20ecafb9125ac38d0fe37d": {
       "build": "NativeSoundRing480BoundedCompared",
       "candidate_family": "311f436e7139245eddf432a8",
@@ -48076,6 +48328,28 @@
       "resolution": "unresolved",
       "subsystem": "workflow/reporting",
       "test": "Save752 seal manifest field lookup"
+    },
+    "f7ccf42f0b184b7bd72511e0": {
+      "build": "source-only",
+      "candidate_family": "8e39609e6004390b33efe217",
+      "cause": null,
+      "classification": "Retained three source-query errors",
+      "normalized_signature": "Surface registry filename and documentation paths not discovered before use",
+      "occurrences": {
+        "2a6ce3dee358747fb55f23bc": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save945/source-discovery-failure-C.json",
+            "sha256": "2204c5c6094d4033a54574053f536681f11d5ea47a5b7b59feaa390aff58d351"
+          },
+          "measurements": {},
+          "raw_signature": "{\"status\": \"FAIL_SOURCE_DISCOVERY\", \"failures\": [\"Guessed Sys4NativeSurfaceGeometryRegistry.cs absent; corrected exact class search discovers Sys4NativeSurfaceGeometry.cs.\", \"rg Doc/Canonical* was passed as a Windows path rather than glob and failed OS123; no results adopted.\", \"Guessed Doc/NativeSaveSurfaces789.md absent; no document contents inferred.\"], \"rule\": \"Only discovered literal paths may be read; directory-scoped rg with --glob. These failures changed no production/input/reference file.\"}",
+          "recorded_build": "source-only",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "workflow",
+      "test": "945 source discovery corrective batch"
     },
     "f8274b7d96e2d1bf1bbe1f95": {
       "build": "884",
@@ -49815,6 +50089,7 @@
     "14176cac592756dde7f73635": "pinned",
     "144711557b2375b44264bc17": "pinned",
     "1474665e28ff5d882864cf72": "pinned",
+    "1478899730125b7b273a1bc5": "pinned",
     "148ee234d9dd80ab19912d01": "pinned",
     "148f5342ad55cd76851ce121": "pinned",
     "14b1d337d64518ab9cfede95": "pinned",
@@ -49876,6 +50151,7 @@
     "1c79c998f59558ff9d702e33": "pinned",
     "1cae747f02af952f9e39d302": "pinned",
     "1cc9c376dd19341f96f846bd": "pinned",
+    "1ccf39dc8a7987db592d90d7": "pinned",
     "1d205f4243b68113147edbb7": "pinned",
     "1d9ac8878a9eafab07222642": "pinned",
     "1d9f6c53cb582c3b56c1ab7a": "pinned",
@@ -49934,6 +50210,7 @@
     "25e28536a5cac7b7012d1a50": "pinned",
     "26024d73dcae7e0cb08f8801": "pinned",
     "260eb58453760b5faa195291": "pinned",
+    "261cf3550c3c6d1238b5386a": "pinned",
     "262c7abcc581598be1533b2a": "pinned",
     "263cc98e840af97af040080e": "pinned",
     "2646678ab22611b2db97b280": "pinned",
@@ -49966,6 +50243,7 @@
     "2a34f4e43cd2b7dfcc45509c": "pinned",
     "2a48bf51e304c7b24f8dab3e": "pinned",
     "2a55617bf33ea95ff5ca04ed": "pinned",
+    "2a6ce3dee358747fb55f23bc": "pinned",
     "2a91dbad19347f4e9039bc02": "pinned",
     "2ad0c728b0a743a126f8cf45": "pinned",
     "2adac7ebebf9913665da6aff": "pinned",
@@ -50013,6 +50291,7 @@
     "305991aaa9d174a98e44a894": "pinned",
     "305f7bdc84894427abc1fd64": "pinned",
     "3089b464d306482fdc35a8d6": "pinned",
+    "30c96f59fc5cced4534dc965": "pinned",
     "30fc7d6f5abc43b730519cb2": "pinned",
     "312699fa84d5b2c7cb7a8574": "pinned",
     "31403c7dd42d9aae53cf562a": "pinned",
@@ -50109,6 +50388,7 @@
     "3f64617b9d2e2e7b3dcf62a8": "pinned",
     "3f8356b24ff8b43fba744b62": "pinned",
     "3f8b34165ff10d77144ee0e7": "pinned",
+    "3f8e4d5b0c69c7a78029546b": "pinned",
     "3fa5ffa1f343039eb3b6a66e": "pinned",
     "3fdd7f1adb6db5f307d01336": "pinned",
     "3feae5d501033ef78945e9ea": "pinned",
@@ -50147,6 +50427,7 @@
     "4546b9d2429f41c72b036cc4": "pinned",
     "454782c93236e5435c9ef6d3": "pinned",
     "456f6f510031d7c9ce5b1d74": "pinned",
+    "45919ea4ca9c3dec7d77511d": "pinned",
     "4591e24a79d2ec2de64c6713": "pinned",
     "45ba8eee90e629a13516bbfa": "pinned",
     "45cbd548ef6080bdd6b2264b": "pinned",
@@ -50335,6 +50616,7 @@
     "5de6be25a9d445363b460dda": "pinned",
     "5e34cb3bb0dae8a314e23480": "pinned",
     "5e7a9b82abffab487312f8f1": "pinned",
+    "5e7f5153768cffeac4bdacc4": "pinned",
     "5eb836490755029d3089b2ce": "pinned",
     "5ed8cf763cb51d6ee431cdd2": "pinned",
     "5f09b0696b0c2a6c4987c470": "pinned",
@@ -50584,6 +50866,7 @@
     "82fd4d601758b05d2e1aca35": "pinned",
     "83181933dc46b844c3e79368": "pinned",
     "833169457c2cd2998beca4e5": "pinned",
+    "834bb817789fd4d82176748a": "pinned",
     "835924e88d4864f70074c5cc": "pinned",
     "83779291e7782bb647e44dcf": "pinned",
     "8380c7cf7c02fb6d44b090c7": "pinned",
@@ -50604,6 +50887,7 @@
     "863325a293e4e94156ba6235": "pinned",
     "863c1e6eb8a3450675265a5e": "pinned",
     "86498d7ec9caa5f5db9a409c": "pinned",
+    "86816852063a84f9ff8d9876": "pinned",
     "8711e3744a51efeb270ece59": "pinned",
     "876704513955ec687efdfa56": "pinned",
     "87739c0f95d8ab678493fa49": "pinned",
@@ -50846,6 +51130,7 @@
     "ad481c29298159cf16f42b2e": "pinned",
     "ad4acafbce48e2bdcd1a0a89": "pinned",
     "ad739924414233de8b25d474": "pinned",
+    "ad915d5137b53e0646daab4f": "pinned",
     "adba204075ac27e7b190c32b": "pinned",
     "adf3afc0dd08f84a8a2c46ba": "pinned",
     "ae015c1723716212d7d11ce7": "pinned",
@@ -51173,6 +51458,7 @@
     "dbd09bdaa395f1cc69add196": "pinned",
     "dbe1fc9d2173bb8e2d80b994": "pinned",
     "dbf0616881ff7007a66fa2fb": "pinned",
+    "dc56849da50367a062da21c3": "pinned",
     "dc60b6a1b6b054cf7269db69": "pinned",
     "dca1d3718ceaf5c1ac47c1b2": "pinned",
     "dcae7e554bf8e660449cb805": "pinned",
@@ -51206,6 +51492,7 @@
     "e0cb6027ca5de98a8edf65e2": "pinned",
     "e0d708c913f604b9287d9616": "pinned",
     "e0f38d1c05a2ef93db488b9b": "pinned",
+    "e12798603b724be8d64eb4e9": "pinned",
     "e141c6bc5df013d7612b529a": "pinned",
     "e14e043f04bbf3407144cacd": "pinned",
     "e14f97c021bac370c835778b": "pinned",
@@ -51578,6 +51865,7 @@
     "14176cac592756dde7f73635": "7220549a7e8acf4f364daba7",
     "144711557b2375b44264bc17": "49dee71047570c20279902ba",
     "1474665e28ff5d882864cf72": "8aae4b0314337d6a065d1c22",
+    "1478899730125b7b273a1bc5": "c1b8dbdec17ed79e91b526f2",
     "148ee234d9dd80ab19912d01": "81f8969f6cb6c2bb45cfaad4",
     "148f5342ad55cd76851ce121": "16188014188b2c3c1f19c7e4",
     "14b1d337d64518ab9cfede95": "4f5e0523e7a611b03da9d6d3",
@@ -51644,6 +51932,7 @@
     "1c79c998f59558ff9d702e33": "47c155b1fb96fac7dcb5eeb3",
     "1cae747f02af952f9e39d302": "71be53f6cc5ffb4de10e7f3d",
     "1cc9c376dd19341f96f846bd": "a1a9d36780f04ac1e2972664",
+    "1ccf39dc8a7987db592d90d7": "8fff6d036777ad86454b7e4e",
     "1cd295d71872f2908b5b955b": "fe4a86c3fec4b4c847e3e2f7",
     "1d205f4243b68113147edbb7": "0d202078c4586581662dc9ab",
     "1d9ac8878a9eafab07222642": "3afdb0e16c4b40ed208c2a4d",
@@ -51705,6 +51994,7 @@
     "25e28536a5cac7b7012d1a50": "70ab0fb7f617f2b1b43b3e47",
     "26024d73dcae7e0cb08f8801": "628de865a244b3617f5138ae",
     "260eb58453760b5faa195291": "152b76fee22066f6d8512e4f",
+    "261cf3550c3c6d1238b5386a": "b0db38433601978d233e7303",
     "262c7abcc581598be1533b2a": "b6e69ed53cfdb6e4cda9029c",
     "263cc98e840af97af040080e": "ab13214161c1d37498f6c5f2",
     "2646678ab22611b2db97b280": "5e169ecd49a0fcf369a868df",
@@ -51739,6 +52029,7 @@
     "2a34f4e43cd2b7dfcc45509c": "a8f0d771e19d2ebe7ac66d91",
     "2a48bf51e304c7b24f8dab3e": "bed24d77aa89559154e0efeb",
     "2a55617bf33ea95ff5ca04ed": "0bf563be644baa58a672d110",
+    "2a6ce3dee358747fb55f23bc": "f7ccf42f0b184b7bd72511e0",
     "2a91dbad19347f4e9039bc02": "8a66a66feb1096f84be1a34a",
     "2ad0c728b0a743a126f8cf45": "bf282afb27421e76ca606d8e",
     "2adac7ebebf9913665da6aff": "e910c26a6c3c3d9654f1c00a",
@@ -51788,6 +52079,7 @@
     "305f7bdc84894427abc1fd64": "73f9a6a04dcc6172451c6b70",
     "3089b464d306482fdc35a8d6": "d46d1441c72f31630174279a",
     "308fe12902504c46bd736b8a": "140777387253ac4fff6f502e",
+    "30c96f59fc5cced4534dc965": "ac989d121b1095e28ae1c22c",
     "30fc7d6f5abc43b730519cb2": "663b715d05610c0c5fea8022",
     "312699fa84d5b2c7cb7a8574": "1eacc58fb6e8cc696ab1b4a1",
     "31403c7dd42d9aae53cf562a": "bb5e52d00ba79ea4f7336435",
@@ -51887,6 +52179,7 @@
     "3f64617b9d2e2e7b3dcf62a8": "c27990a2444b6d0b46c95837",
     "3f8356b24ff8b43fba744b62": "7b80b35960fa8b5fac69e1b5",
     "3f8b34165ff10d77144ee0e7": "3340c98668cff5cfd49ae1d3",
+    "3f8e4d5b0c69c7a78029546b": "d84b8f4b4fc2979a4cd7e429",
     "3fa5ffa1f343039eb3b6a66e": "0a15f6de8f5fc093e73277fe",
     "3fdd7f1adb6db5f307d01336": "ccfe1f551151fcaf7936a3e6",
     "3feae5d501033ef78945e9ea": "dfe6ad1e5e3f0d4d8693ad00",
@@ -51925,6 +52218,7 @@
     "4546b9d2429f41c72b036cc4": "ec4621fca8523fdd05b9fba6",
     "454782c93236e5435c9ef6d3": "cd64b71bc3394c9e294f6e16",
     "456f6f510031d7c9ce5b1d74": "7e7d6b7cea9cae897b49b0db",
+    "45919ea4ca9c3dec7d77511d": "384b68da730008aab990f12f",
     "4591e24a79d2ec2de64c6713": "43dd5c5a4a704de6b9909e4c",
     "45ba8eee90e629a13516bbfa": "801d79a870df43e87179f206",
     "45cbd548ef6080bdd6b2264b": "b35ec3c57568a3d4a8fa2791",
@@ -52121,6 +52415,7 @@
     "5de6be25a9d445363b460dda": "7fa72f25cf0448b0ea558e5b",
     "5e34cb3bb0dae8a314e23480": "d2648af634bfa4aa5800fdcd",
     "5e7a9b82abffab487312f8f1": "e23fdbbb96669b0e19631ef1",
+    "5e7f5153768cffeac4bdacc4": "ed0c7a8487cdc875fc57364b",
     "5eb836490755029d3089b2ce": "6ab44723a138c638e8631ea5",
     "5ed8cf763cb51d6ee431cdd2": "ad202ec68082541d5db3186e",
     "5f09b0696b0c2a6c4987c470": "eaa91d3460ae26b08cb2affd",
@@ -52379,6 +52674,7 @@
     "82fd4d601758b05d2e1aca35": "c71b5accced15b3a298eb8de",
     "83181933dc46b844c3e79368": "10d2231fd49d129cde6f0d90",
     "833169457c2cd2998beca4e5": "6768b9dbf381fecb137f349b",
+    "834bb817789fd4d82176748a": "4cd84b71a8d9c8137669003c",
     "835924e88d4864f70074c5cc": "e3576a983351e0dd646a0786",
     "83779291e7782bb647e44dcf": "a01b89a6ca0784a76405a96e",
     "8380c7cf7c02fb6d44b090c7": "26659b286cbb5ccaeaae3347",
@@ -52400,6 +52696,7 @@
     "863325a293e4e94156ba6235": "4c82fb4133ec53ea3948e75b",
     "863c1e6eb8a3450675265a5e": "b393eac82539040797e7796e",
     "86498d7ec9caa5f5db9a409c": "be69f169e9fff88da1642fd4",
+    "86816852063a84f9ff8d9876": "8612792c79a3ea32b3c5bcd0",
     "8711e3744a51efeb270ece59": "e0172192dba93ad752757edf",
     "876704513955ec687efdfa56": "ddc5762e9d0dcea716c5a23e",
     "87739c0f95d8ab678493fa49": "d1e7cf9da0988b52b76b5f99",
@@ -52653,6 +52950,7 @@
     "ad4acafbce48e2bdcd1a0a89": "47646d6c47c7063e7d8ffd71",
     "ad6ddd54e483424d1ba5b4d8": "a5f7726ca4cb343bd79e4197",
     "ad739924414233de8b25d474": "5219b2fe4fe397ee0998dc1c",
+    "ad915d5137b53e0646daab4f": "8fff6d036777ad86454b7e4e",
     "adba204075ac27e7b190c32b": "662ea0f96e33dfd8a67d645d",
     "adf3afc0dd08f84a8a2c46ba": "70fda9d618ac5d79dfb1aa28",
     "ae015c1723716212d7d11ce7": "4828cc3126e53424031b5a47",
@@ -52994,6 +53292,7 @@
     "dbd09bdaa395f1cc69add196": "44d7883a087482a745212a11",
     "dbe1fc9d2173bb8e2d80b994": "bfeb23910b8440f3484e7aaa",
     "dbf0616881ff7007a66fa2fb": "9f2f6f1df4a8df932c2e3773",
+    "dc56849da50367a062da21c3": "c489296412d1d483be39e16f",
     "dc60b6a1b6b054cf7269db69": "8d1942349942cb6b7f336824",
     "dca1d3718ceaf5c1ac47c1b2": "8300c20f2c2d214c7a64f857",
     "dcae7e554bf8e660449cb805": "d03b4df5cf6721a5caa1490a",
@@ -53028,6 +53327,7 @@
     "e0d708c913f604b9287d9616": "90392fbcdc9ac3e2dd2e6d23",
     "e0f38d1c05a2ef93db488b9b": "e6bd8fbdc386201cd6ea4aa7",
     "e0fa405fdc6d214b88ee0676": "e70892b6085bc8b1838d69ae",
+    "e12798603b724be8d64eb4e9": "9ac5267fe37b5eda04c69678",
     "e141c6bc5df013d7612b529a": "fc9938fedb6ea03d90ef8332",
     "e14e043f04bbf3407144cacd": "7c41f43ee9d32a8e3e6bbce0",
     "e14f97c021bac370c835778b": "651ef040474f496f5340461d",

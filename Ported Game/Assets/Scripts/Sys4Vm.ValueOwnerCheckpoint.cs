@@ -14,6 +14,15 @@ public sealed partial class Sys4Vm
     {
         using var capture=EnterOwnerCapture();
         if(writer==null||limits==null)throw new ArgumentNullException();
+        var graph=CollectValueOwnerGraph945(limits);
+        using var packet=new MemoryStream();
+        using(var staged=new BinaryWriter(packet,System.Text.Encoding.UTF8,true))Sys4ValueOwnerCheckpoint.Write(staged,graph,limits);
+        writer.Write(packet.ToArray());
+    }
+    // Caller holds the exclusive owner lease. The commit-boundary observer
+    // reuses this collector; it never weakens capture/execution exclusion.
+    private Sys4ValueOwnerCheckpoint.Graph CollectValueOwnerGraph945(Sys4ValueOwnerCheckpoint.Limits limits)
+    {
         var integer=CollectIntegerOwnerGraph(limits.Tables,limits.Roles);
         var floats=new List<Dictionary<uint,float>>();var strings=new List<Dictionary<uint,string>>();var pointers=new List<Dictionary<uint,Sys4StringAddress>>();
         int Id<T>(List<T> table,T value) where T:class
@@ -22,10 +31,7 @@ public sealed partial class Sys4Vm
         var global=Role(_globalFloats,_globalStrings,_globalStringPointers);var active=Role(_localFloats,_localStrings,_localStringPointers);
         var callers=_externalFrames.Select(f=>Role(f.LocalFloats,f.LocalStrings,f.LocalStringPointers)).ToArray();
         var contexts=_nativeContexts.OrderBy(x=>x.Key).Select(x=>new KeyValuePair<int,Sys4ValueOwnerCheckpoint.Role>(x.Key,Role(x.Value.LocalFloats,x.Value.LocalStrings,x.Value.LocalStringPointers))).ToArray();
-        var graph=new Sys4ValueOwnerCheckpoint.Graph(integer,floats.ToArray(),strings.ToArray(),pointers.ToArray(),global,active,callers,contexts);
-        using var packet=new MemoryStream();
-        using(var staged=new BinaryWriter(packet,System.Text.Encoding.UTF8,true))Sys4ValueOwnerCheckpoint.Write(staged,graph,limits);
-        writer.Write(packet.ToArray());
+        return new Sys4ValueOwnerCheckpoint.Graph(integer,floats.ToArray(),strings.ToArray(),pointers.ToArray(),global,active,callers,contexts);
     }
 }
 

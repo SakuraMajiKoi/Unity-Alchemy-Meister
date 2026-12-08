@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "document_version": 186,
-  "session": "20261106-936",
+  "document_version": 187,
+  "session": "20261107-945",
   "baseline": "Verified components through724; requirements recovered from709-724 and native-timing policy. Initial inventory is not a claim of graph completeness.",
   "graph_completeness": "not established",
   "counting": "Count stable requirement rows, not tests or weighted effort. Outstanding=all rows exceptdone, includingnew/blocked. Initial imported historical requirements are baseline, not discoveries this session. New child requirements retain parent IDs; never remove/merge existing rows.",
@@ -5660,8 +5660,8 @@
       "requirement": "Establish an authenticated authored19E capture/staging barrier for the complete required owner packet at the native cutoff,including SAVE child-context exclusion,aliases/knownness/source identities and input/audio/resource/clock/callback ownership. Reused owner capture refuses during VM execution;post-frame idle capture is not a writer permit. Refuse incomplete capture before filesystem IO.",
       "target_level": "integration",
       "stages": {
-        "implementation": "Existing exclusive owner-capture lease is reused;no19E barrier or complete packet/writer implemented.944retains source-pinned footer metadata and authenticated restored caller instruction separately from managed ResumeOffset;only quiescent restored Town frame subset admitted.",
-        "component": "943/944B actual private Town05 day0\u21921:37801236-byte value-owner packets decode/re-encode exactly and retain earlier graph;native block/caller/return indices independently read from pinned source.5133frame-index checks+28current-capture checks+3511existingvalue-owner checks pass. Nested execution capture refuses with zero caller bytes. All-owner/cutoff-child/error variants and actual19E capture remain unverified.",
+        "implementation": "945 scoped authenticated Workshop SAVE19E hold,exclusive capture after unwind,cutoff value/frame projection,guarded empty-row input and black thumbnail substitution. Complete native packet/input/audio/resource/clock/callback closure remains open;no writer.",
+        "component": "945HeadlessG passes16 genuine Workshop SaveUI/boundary/child-exclusion/refusal/retirement checks;28currentTown+5137frame/prefix+3511value-owner regressions. Distinct from actualUnity,completepacket and gameplay persistence.",
         "integration": "Not verified at actual19E/complete-owner staging. Fresh944AUnity five-mode and numeric frame-capture observation underway;no result claimed yet. No state file or candidate reconstruction from a new packet.;944AexactUnityactualTitle32\u2192SystemLoad05/currentmaps/master0/alpha16/verifiedreplacement/Town0\u21921/nativeframeindicesbeforeandafter/retirementPASS. SamebinaryguardedVisualNovel66,Map02andField01pass. Noactual19E/fullpacket/writer/new-packetrestoration/native/corpus/restart/performance/generalL6acceptance.",
         "gameplay": "Not accepted;no new current-progress save or resumed-gameplay process-restart round trip."
       },
@@ -5670,22 +5670,75 @@
         "Tools/Artifacts/Save944/HeadlessB/execution.json",
         "Tools/Artifacts/Save944/HeadlessB/currentBoundary/current-save-boundary943.json",
         "Tools/Artifacts/Save944/correction-B.json",
-        "Tools/Artifacts/Save944/integration-result-A.json"
+        "Tools/Artifacts/Save944/integration-result-A.json",
+        "Doc/CanonicalSaveCapture945.md"
       ],
       "introduced_session": "20261106-936",
       "revealed_by": [
         "W03",
         "W04"
       ],
-      "blocking_dependencies": [],
+      "blocking_dependencies": [
+        "X54",
+        "X55"
+      ],
       "selected_route_priority": "P2",
       "priority_scope": "Concrete functional-writer safety dependency revealed by real current-progress capture and execution-barrier refusal;not a new ordinary-original-load P0."
+    },
+    {
+      "id": "X54",
+      "group": "graphics",
+      "state": "unfinished",
+      "requirement": "Restore reached opcode216 source\u22121 alias through the current canonical copied graphics record word2D4,with pinned native address/reader/writer proof,raw signed-bit preservation and normal Workshop Save UI integration. Other unproved out-of-bank aliases remain refused.",
+      "target_level": "integration",
+      "stages": {
+        "implementation": "Implemented945 within stated selected scope;no writer permission.",
+        "component": "945HeadlessG2052 independent native-address/raw-word/knownness cases and genuine WorkshopSave route PASS;positive source semantics and strict unknowns preserved.",
+        "integration": "Actual Unity verification pending;headless private route only.",
+        "gameplay": "Not actual resumed gameplay from a newly written save;unverified."
+      },
+      "evidence": [
+        "Doc/CanonicalSaveCapture945.md"
+      ],
+      "introduced_session": "20261107-945",
+      "revealed_by": [
+        "X53",
+        "W03"
+      ],
+      "blocking_dependencies": [],
+      "selected_route_priority": "P2",
+      "priority_scope": "Concrete save-command safety/integration dependency newly exposed by ordinary Workshop Save;not a new original-load P0 or general native/C3 completion."
+    },
+    {
+      "id": "X55",
+      "group": "VM execution restoration",
+      "state": "unfinished",
+      "requirement": "Implement native matching return-prefix termination specifically at authenticated authored19E cutoff,with an independent captured return owner,unchanged live stack and strict general-capture refusal. Verify coherent cutoff frame/value projection through ordinary Workshop Save input.",
+      "target_level": "integration",
+      "stages": {
+        "implementation": "Implemented945 within stated selected scope;no writer permission.",
+        "component": "945HeadlessG5137existing+newprefix frame checks and16genuineWorkshopSave-route checks PASS. Writer40DB30\u201340DB68 ends prefix at first footer+3 no-match;later matches are not filtered back in;independent raw reader reconstructs encoded prefix.",
+        "integration": "Actual Unity verification pending;headless private route only.",
+        "gameplay": "Not actual resumed gameplay from a newly written save;unverified."
+      },
+      "evidence": [
+        "Doc/CanonicalSaveCapture945.md"
+      ],
+      "introduced_session": "20261107-945",
+      "revealed_by": [
+        "X53",
+        "W03",
+        "W04"
+      ],
+      "blocking_dependencies": [],
+      "selected_route_priority": "P2",
+      "priority_scope": "Concrete save-command safety/integration dependency newly exposed by ordinary Workshop Save;not a new original-load P0 or general native/C3 completion."
     }
   ],
-  "session_status": "944verified: current originalTown05 values and nativeframeindices captured before/afterday0\u21921;exact944AactualTitle32\u2192Workshop SystemLoad05\u2192Town0\u21921 and guarded Visual Novel Mode66, Map Mode02\u2192Town, Field Mode01minimap/retirement allpass. Nativecapturebefore replacement andafterordinaryUnityinputPASS;no statefile/writer enabled. 5133frame-index+28currentcapture+3511existingvalue-ownerchecks;942storage92+10opaqueprocessreads retained,notgameplaysaving. 187known89scopedDONE98outstanding14blocked5P0;session98+1NEWX53\u22121closedW08=98. Fullgraph completeness notestablished;allA/B/Cnew-save/gameplay-restartstagesunverified. Loading remains tensofseconds andordinaryTitle/Workshop hardframes remainfailed;allslowthroughFB446. WSLunavailable;Windowsnativepipeline/MCPconnection verified.935accepted userprofileunchanged.",
+  "session_status": "945private verified: genuine originalWorkshop32 ordinary guarded System/Save/emptyrow0/confirmation reaches authored19E;exclusive in-memory value/native-frame capture after pin/execution unwind excludes child owners and uses native cutoff return prefix. 2052native216(-1) alias checks,16actualprivateSave-route checks,28Towncurrentcapture,5137frame/prefix and3511value-owner regressions PASS. Actual Unity945A build/verification pending. No gameplay save or complete packet/writer/restart enabled. Two new concrete dependencies X54,X55;98start+2new\u22120closed=100outstanding. Full graph completeness notestablished;23domain writer/restart stages remain unverified. WSL unavailable;935user profile unchanged.",
   "critical_path": {
     "directive": "Doc/SaveLoadCriticalPathDirective20261028.md",
-    "selected_route": "Implement authenticated19E/cutoff-child capture staging X53 and complete required native packet owners,using verifiedcurrentvalues/restored-parentframeencoder/isolatednew-filecommit;keepcanonicalwriterdisableduntilcandidateverification.",
+    "selected_route": "Verify authenticated Workshop19E cutoff staging in exactUnity945A,then assemble the remaining required native packet owners and independent candidate reconstruction before any gameplay writer.",
     "milestones": {
       "L1": "Selected Town05/Map02/Field01/Workshop32 and guarded VisualNovel66 canonical firstframe/sameownedGameSession/Sound/Timing verified. Actual899Title rawmode1/day0/firstframe/source/resource/input/movie/guard/caller binding verified before replacement;otherprofiles/nativeknownness unknown.",
       "L2": "Town05day0to1,Map02toTown/day0,Field01minimap hide/restore/day1,Workshop32furnituretoTown/day0 physical entries confirmed on earlier875. Same899binary functional regressions pass. VisualNovel66 actual guardedTitle/receipt/outcome-before-replacement/normalUnity native dialogue acknowledgement0to1/choice/allownerretirement verified;normaluser physicalentry not yet offered,899Map hardbudget fails. No fullnative/allcorpus/normalstory acceptance.;901new separate originalVisualNovel66normaluser launcher passesactualCMDcheck-only;required physicalentry pending. This doesnot adopt899Map or close its hardbudget failure.;902userconfirmed901originalVisualNovel66normalstoryappearance and advancementtochoice. Allfive selected physicalmodeentry gates are now confirmed;fullnative/corpus/gameplayacceptance not inferred.",
@@ -5694,7 +5747,7 @@
       "L5": "not completed;942opaque numeric envelope survives separate-process readback only;no gameplay save/L5completion.",
       "L6": "not completed;932CsecondactualLoadfromrestoredWorkshop32viaSystemLoad05 verified,candidatebeforeadoption/fullcurrentmaps/preferences/emptyreadhistory/invalid+duplicate/retirement/Town0to1. Physicalsecondload/manualprofile notyetverified;notL6complete.;933separatepersistentmanual32->05profilebuilt/guardedcounterpart+103componentchecksand9actualCMDcheck-onlyPASS. Mustphysicalinputconfirmation;no generalL6completion.;934userconfirms933manualsecondload/Town0Days/1Day.935samefunctionalrouteafterglyphmemoPASS;newtiming/manualregressionpending. NotgeneralL6completion.;936useraccepts935manualshorterloadsandgameplay.Selected gate cleared;fullL6/writing/restart/native/corpus/performance remainopen."
     },
-    "first_concrete_failure": "X53authored19Ecomplete-owner snapshot barrier remainsunimplemented;post-frameTownvalue/framecapturedoesnotgrantwriterpermission. NativeframeclosureisrestoredTownonly;ordinarynew-call/otherowner variantsremainunadmitted. Actual944Afive-mode/framecapture passes,loading/ordinaryTitle/Workshop hardframes andfullgraph/native/corpus/C3remainopen.",
+    "first_concrete_failure": "Complete required native save packet and reconstructed-outcome verification remain absent.945private current-value/frame stage reaches actualSave19E;X54negative-source alias andX55return-prefix are now implemented/component-verified and await actualUnity. Other current input/audio/resource/clock/callback owners and fullgraph/2s/C3 remain open.",
     "outstanding_p0": 5
   }
 }

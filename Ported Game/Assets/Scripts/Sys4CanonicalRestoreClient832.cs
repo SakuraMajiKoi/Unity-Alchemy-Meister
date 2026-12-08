@@ -75,7 +75,7 @@ internal sealed class Sys4CanonicalRestoreClient832 : IDisposable
     // a partial device/stream owner or clock beneath an unretired session.
     internal static Sys4CanonicalRestoreClient832 Prepare(Sys4NativeLoadPreparation733 preparation,Sys4NativeRestoreCaller788 caller,
         Sys4NativeBgmFadeManager.Snapshot730 music,Func<Sys4CanonicalSoundHost> createSound,Sys4CanonicalRuntimeFiles files,
-        Sys4CanonicalFonts.CatalogInputs? catalog,Sys4PreparedNativeFontCatalog.Snapshot794? observedCatalog=null,Action<Sys4CanonicalSession>? beforeFirst834=null,bool prepareHostInput834=false,Action<Sys4CanonicalRestoreProbe828.Result>? observedFirst855=null,bool story897=false,bool userPresentation899=false,Sys4CanonicalLoadCosts934? costs934=null)
+        Sys4CanonicalFonts.CatalogInputs? catalog,Sys4PreparedNativeFontCatalog.Snapshot794? observedCatalog=null,Action<Sys4CanonicalSession>? beforeFirst834=null,bool prepareHostInput834=false,Action<Sys4CanonicalRestoreProbe828.Result>? observedFirst855=null,bool story897=false,bool userPresentation899=false,Sys4CanonicalLoadCosts934? costs934=null,Action<Sys4Vm>? heldSave945=null)
     {
         if(preparation==null||caller==null||music==null||createSound==null||files==null)throw new ArgumentNullException();
         var r=new Sys4CanonicalRestoreClient832(preparation,100000);
@@ -131,7 +131,7 @@ internal sealed class Sys4CanonicalRestoreClient832 : IDisposable
             costs934?.Record("transition-audio");
             beforeFirst834?.Invoke(r.session);
             costs934?.Record("load-ui");
-            r.First=Sys4CanonicalRestoreProbe828.FirstFrame(r.session,preparation,r.RetireResources,observedFirst855);
+            r.First=Sys4CanonicalRestoreProbe828.FirstFrame(r.session,preparation,r.RetireResources,observedFirst855,heldSave945);
             costs934?.Record("first-frame");
             if(!vm.TryGetGlobalInteger(0,out int restoredMode)||restoredMode!=mode||
                 !vm.TryGetGlobalInteger(Sys4CanonicalRestoreAction829.ElapsedDays,out int restoredDays)||restoredDays!=days)

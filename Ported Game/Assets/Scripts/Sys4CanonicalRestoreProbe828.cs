@@ -21,7 +21,7 @@ internal static class Sys4CanonicalRestoreProbe828
         internal Sys4VmTrace Trace=null!;internal int Polls,CompleteFrameCount;internal double Milliseconds,MaximumFrameMilliseconds;
         internal readonly List<FrameSample> CompleteFrames=new();
     }
-    internal static Result FirstFrame(Sys4CanonicalSession session,Sys4NativeLoadPreparation733 preparation,Action? retireOwnedResources832=null,Action<Result>? observed855=null)
+    internal static Result FirstFrame(Sys4CanonicalSession session,Sys4NativeLoadPreparation733 preparation,Action? retireOwnedResources832=null,Action<Result>? observed855=null,Action<Sys4Vm>? heldSave945=null)
     {
         session.BeginNativeRestoreWitness828();
         var result=new Result{Owner=session.CreatePrivateRestoreOwner824(preparation,retireOwnedResources832)};
@@ -32,6 +32,12 @@ internal static class Sys4CanonicalRestoreProbe828
         {
             int poll=result.Polls++;var elapsed=Stopwatch.StartNew();
             var trace=result.Trace=result.Owner.StepFrame(100000);
+            if(trace.StopLabel==Sys4Vm.NativeSaveCaptureLabel945)
+            {
+                if(heldSave945==null)throw new InvalidOperationException("Capture945 has no explicit staging observer;candidate stays unadopted.");
+                heldSave945(session.Core.Vm);
+                continue; // Held command is never a presentation/readiness point.
+            }
             if(trace.StopReason is not (Sys4VmStopReason.Waiting or Sys4VmStopReason.StepLimit or Sys4VmStopReason.Completed))
                 throw new InvalidOperationException("Private restore frame failed at "+trace.ActiveScriptName+"/"+trace.StopByteOffset+"/"+trace.StopOpcode+": "+trace.StopLabel);
             if(Sys4CanonicalFrameHost.IsInstructionBudgetPass(trace)||Sys4CanonicalFrameHost.IsBlockedHostPass(trace))continue;

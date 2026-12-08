@@ -29,7 +29,7 @@ internal sealed class Sys4CanonicalFrameHost
     }
 
     internal static bool IsBlockedHostPass(Sys4VmTrace trace) => Sys4CanonicalMovieStack.IsBlockedHostPass(trace)||
-        trace.StopReason==Sys4VmStopReason.Waiting&&trace.StopLabel==Sys4Vm.NativeLoadHandoffLabel834;
+        trace.StopReason==Sys4VmStopReason.Waiting&&(trace.StopLabel==Sys4Vm.NativeLoadHandoffLabel834||trace.StopLabel==Sys4Vm.NativeSaveCaptureLabel945);
     internal static bool IsInstructionBudgetPass(Sys4VmTrace trace)
         =>trace.StopReason==Sys4VmStopReason.StepLimit&&trace.StopLabel=="step-limit";
 

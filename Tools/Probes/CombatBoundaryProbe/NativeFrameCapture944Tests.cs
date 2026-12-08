@@ -44,6 +44,11 @@ internal static class NativeFrameCapture944Tests
         Check(Refuses(()=>Sys4NativeFrameCapture944.Encode(script,-1,7,15,92,Array.Empty<int>(),false)),"unmatched block refuses");
         Check(Refuses(()=>Sys4NativeFrameCapture944.Encode(script,-1,7,2,120,Array.Empty<int>(),false)),"unmatched caller refuses");
         Check(Refuses(()=>Sys4NativeFrameCapture944.Encode(script,-1,7,2,92,new[]{92,120},false)),"unmatched return refuses rather than silently truncating prefix");
+        var prefix=Sys4NativeFrameCapture944.EncodeAuthoredCutoff945(script,-1,7,2,new[]{92,120,108});
+        Check(prefix.ReturnIndices.SequenceEqual(new[]{0}),"only authenticated cutoff uses native first-unmatched prefix termination");
+        Check(Sys4NativeSaveFrame710.Resolve(prefix,raw).ReturnWords.SequenceEqual(new uint[]{8}),"independent reader reconstructs the accepted native prefix only");
+        Check(Sys4NativeFrameCapture944.EncodeAuthoredCutoff945(script,-1,7,2,new[]{120,92}).ReturnIndices.Length==0,"native prefix stops at first unmatched,not filtering later matches");
+        Check(Refuses(()=>Sys4NativeFrameCapture944.Encode(script,-1,7,2,null,new[]{120,92},true)),"idle/general cutoff refusal stays strict");
         Check(Refuses(()=>Sys4NativeFrameCapture944.Encode(script,-1,7,2,91,Array.Empty<int>(),false)),"misaligned caller refuses");
         Check(Refuses(()=>Sys4NativeFrameCapture944.Encode(script,-1,7,2,92,new int[Sys4IntegerReturnStack.NativeCapacity+1],false)),"return capacity stays native owner bound");
         var copy=(byte[])raw.Clone();var frozen=Sys4ScriptParser.Parse(copy);copy[frozen.Header.Tables[1].ByteOffset]^=0x7f;

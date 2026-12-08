@@ -14,6 +14,7 @@ internal sealed class Sys4CanonicalDevelopmentInput:ISys4NativeDeviceInputHost,I
     private Sys4Vm? vm;private Sys4Script? field;private Sys4Script? save;
     private bool deniedGesture,live,fieldGuard;
     private bool guardedLoad736;
+    private bool guardedSave945;
     private int guardedLoadSlot837=Sys4CanonicalLoadCaller736.SafeTownSlot;
     internal bool SaveInputBound736=>fieldGuard&&vm!=null&&save!=null;
     internal int GuardConfirmations{get;private set;}
@@ -47,11 +48,17 @@ internal sealed class Sys4CanonicalDevelopmentInput:ISys4NativeDeviceInputHost,I
     {
         if(!SaveInputBound736||!ReferenceEquals(vm,owner)||!ReferenceEquals(save,script)||owner.NativeSaveThumbnail735==null)
             throw new InvalidOperationException("Guarded load selection requires prebound same VM/SAVE/thumbnail owners.");
-        if(!Sys4CanonicalLoadCaller736.AdmittedSlot837(admittedSlot837)||guardedLoad736&&guardedLoadSlot837!=admittedSlot837)
+        if(guardedSave945||!Sys4CanonicalLoadCaller736.AdmittedSlot837(admittedSlot837)||guardedLoad736&&guardedLoadSlot837!=admittedSlot837)
             throw new InvalidOperationException("Guarded load slot is unadmitted or already bound.");
         guardedLoadSlot837=admittedSlot837;guardedLoad736=true;
     }
     internal static bool SaveEntryAllowed(int hit)=>hit==-1||hit>=SaveFirstPage&&hit<=SaveLastPage||hit==SaveCancel;
+    internal void EnableGuardedSaveCapture945(Sys4Vm owner,Sys4Script script)
+    {
+        if(!SaveInputBound736||guardedLoad736||guardedSave945||!ReferenceEquals(vm,owner)||!ReferenceEquals(save,script)||!owner.OwnsWorkshopSaveCapture945(script))
+            throw new InvalidOperationException("Save945 requires its exclusive prebound same-owner capture-only policy.");
+        guardedSave945=true;
+    }
     private bool InSave()=>save!=null&&fieldGuard&&vm!.IsExecutingScript(save);
     // Authored unwritten-zero cells (native integer reads give 0): insets L7..L10 and each rectangle's left/top
     // (L6F+4i, L6F+4i+2; SAVE setup 0x2F0..0x830 writes only +1/+3). Any other missing cell denies the gesture:
@@ -74,7 +81,7 @@ internal sealed class Sys4CanonicalDevelopmentInput:ISys4NativeDeviceInputHost,I
         return -1;
     }
     // Pointer hit and the script's current selection L14A must both be a page tab, cancel or nothing.
-    private bool AllowedSave(int hit)=>guardedLoad736?Sys4CanonicalLoadCaller736.EntryAllowed(vm!,hit,guardedLoadSlot837):SaveEntryAllowed(hit);
+    private bool AllowedSave(int hit)=>guardedSave945?Sys4CanonicalSaveCaller945.EntryAllowed(vm!,hit):guardedLoad736?Sys4CanonicalLoadCaller736.EntryAllowed(vm!,hit,guardedLoadSlot837):SaveEntryAllowed(hit);
     private bool DeniedSave()=>InSave()&&(!AllowedSave(SaveHit())||vm!.TryGetLocalInteger(0x14A,out var selected)&&!AllowedSave(selected));
     private bool DeniedFocus()=>save==null&&fieldGuard&&vm!.IsExecutingScript(field!)&&vm.TryGetLocalInteger(0x2F57,out var focus)&&(focus==13||focus==14);
     private bool DeniedPointer()

@@ -1,6 +1,6 @@
 # Persistent-state acceptance matrix
 
-Version 21; checklist version 186; 2026-11-07.
+Version 22; checklist version 187; 2026-11-07.
 
 This document retains every requested A/B/C domain and six independent proof stages. The [complete save/load checklist](SaveLoadChecklist.md) retains all eleven system groups, their stable requirements, blockers and discoveries. The entire restoration dependency graph has **not** been audited.
 
@@ -122,7 +122,7 @@ Readhistory is independent but empty(0scripts);populated live history remains un
 
 ## Counts and current validation
 
-Known requirements: **187**; scoped DONE: **89**; outstanding: **98** (including **14 blocked**); selected-route P0: **5**. This session discovered **1** requirements. Starting/ending outstanding counts and closures remain in the complete checklist history; these are unweighted rows, not a completion percentage.
+Known requirements: **189**; scoped DONE: **89**; outstanding: **100** (including **14 blocked**); selected-route P0: **5**. This session discovered **2** requirements. Starting/ending outstanding counts and closures remain in the complete checklist history; these are unweighted rows, not a completion percentage.
 
 Agent test:exact944Aactualoriginal32→SystemLoad05→verifiedreplacement→Town0→1,withnativeframecapturebeforeadoptionandafterordinaryUnityinput;guardedVisualNovel66/Map02/Field01regressionsandallretirementPASS.5133nativeframe-index+28privatecurrentcapture+3511existingownerchecksPASS. AllA/B/Cnew-save/gameplay-restartstagesremainunverified. Loading55.563ssetup/37.683and33.123sfactory;2stargetfails. OrdinaryTitle/Workshop hardframesremainfailed;allslowthroughFB446.
 
