@@ -219,7 +219,7 @@ Presentation cluster `0x2BD`, `0x197`, `0x08B`, `0x078` consumes one integer eac
 
 `0x03(scriptId)` pushes a separate script frame. Callee starts at `0x3C`, receives fresh local integer/string/pointer stores and subroutine stack, while global stores and engine subsystems remain shared. Native capacity is 40 active contexts. Opcode `0x02` restores the saved external caller; `0x05` returns only within the current script. `0x44F4` resolves through `SYS4INI` ordinal order to `GSMES.BIN`.
 
-`0x07F(destination)` saves current message speed, `0x1B5(value)` sets it, `0x06E(mode,text)` emits resolved text, and `0x06F(mode)` ends the line. Authentic `Begin Game` hover maps selection to `GSMES` tooltip index `0`, emits translated `Begin the game with the current settings.`, exits through `0x02`, restores the `GAMESTART.BIN` context, and reaches `0xC8 @ 0xC34` with external depth zero.
+`0x07F(destination)` saves current message speed, `0x1B5(value)` sets it, `0x06E(slot,text)` draws resolved text into the selected ADV layout, and `0x06F(slot)` ends a line in that layout. Authentic `Begin Game` hover maps selection to `GSMES` tooltip index `0`, emits translated `Begin the game with the current settings.`, exits through `0x02`, restores the `GAMESTART.BIN` context, and reaches `0xC8 @ 0xC34` with external depth zero.
 
 ## Resumable frame execution
 
@@ -397,15 +397,45 @@ Synthetic empty-owner and occupied-channel tests pass, including request/success
 
 `0x1BF` has no operands and sets progress one. If `+0x72098 & 0x10000` is nonzero, the handler clears the entire source field. It then writes `+0x72094=1` only when the resulting source low bit is clear; otherwise the target survives. Synthetic tests cover sources `0`, `1`, `0x10000`, and `0x10001`. Authentic SC0000 executes one call and reaches `0x072 @ 0x3518` after 1,068 instructions. Both hidden modes pass; boundary/phase hashes are `AF1068319388783A00893D8916EFB391D22207501AF9F9C4CFC78EF7147408D1` and `69BB150B7D33F9E84AF2B8001EA05C111E780C0C439FE84628F3747E249D0CDF`.
 
+### ADV text layout slots (`0x06E`, `0x06F`, `0x071`, `0x072`)
+
+The first operand selects a layout. Operand value `0` resolves to the current ADV layout, stored at text-manager `+0x4CC` and selected by `0x080`.
+
+| Opcode | Effect on the selected layout |
+|---|---|
+| `0x06E(slot,text)` — show text | Resolve the string and draw the text run. `0x1B5` controls message speed separately. |
+| `0x06F(slot)` — end text line | Return the horizontal cursor to the line origin and advance the vertical cursor. |
+| `0x071(slot)` — reset ADV text layout | Clear the layout's text surface and retained glyph objects, reset its cursor and bounds, and process the message history boundary. |
+| `0x072(slot)` — wait for input | Use the layout's wait indicator and handle acknowledgement, skip and auto-advance. The separate `0x071` opcode clears displayed text. |
+
+Kamidori's pinned SYS4433 handlers evaluate and pass the slot to their respective workers. OpenMaidEngine's Ghidra-backed SYS4422 registry documents the corresponding operand roles for that revision. The supplied cross-title comparison reports scenario reset slots of `{1, 2}` in LaDEA and Madou, `{1, 2, 8}` in Sankai, and `{1}` in VERITA and Megami Zero. [Kamidori native evidence](NativeOpcodeEvidence.md#opcode-0x071-reset-adv-text-layout) · [OpenMaidEngine opcode registry](https://openmaid.org/docs/reference/opcodes/)
+
+The census compares the same 317 numbered `SC*.BIN` and `SP*.BIN` names, including append prefixes, in the effective workspace selection and the original ALF reference copies. It checks every BIN hash against its source manifest and cross-checks effective per-script opcode totals against the retained call-site census. [Effective source manifest](../Tools/Artifacts/OpcodeCensus/Corpus/effective-sys4-scripts.csv) · [Readable BIN conversion manifest](Readable_BIN_Files/_bin_conversion_manifest.json)
+
+| Opcode | Slot | Original ALF copies | Effective workspace |
+|---|---:|---:|---:|
+| `0x06E` | 0 | 43,918 | 62,317 |
+| `0x06E` | 9 | 304 | 304 |
+| `0x06F` | 0 | 43,571 | 61,970 |
+| `0x071` | 1 | 43,423 | 43,423 |
+| `0x071` | 9 | 43,423 | 43,423 |
+| `0x072` | 0 | 43,423 | 43,423 |
+
+The supplied census reported 43,920 slot-zero writes and 43,425 resets per slot. The original workspace copies have two fewer calls in each of those categories. The counts above use effective manifest SHA-256 `bb3fe12c802554ecba0f58873814832b2b63cc85d7103972e0aa0e0e4877eb2c` and conversion manifest SHA-256 `554103c73b84332c0e6236c96200eee9ef52724aa52c3f0698fd15f8143f619c`.
+
+Every slot-9 `0x06E` has the same surrounding sequence. A preceding `0x12C` binds local string pointer 0 (type `14`) into the global string bank at `0x322`, `0x06E` dereferences that pointer, and `0x1B5` follows immediately. In effective `SC0000`, this sequence reaches `0x06E(9,text)` at byte offset `0x88080`. The earlier “empty mode-9 run” wording came from a legacy preview observation. The documented empty literal at `0x3F54` actually uses slot zero. For the slot-9 calls, emptiness depends on the resolved string at runtime. [SC0000 native reveal and wait evidence](NativeAdvText.md#progress506-native-0x72-wait-for-input-caret-and-read-text-database)
+
+From the workspace root, reproduce the metadata-only census with `python -I -S -B Tools/Automation/Check-AdvLayoutCensus.py`.
+
 ### Message wait/finalization (`0x072`)
 
-`0x072` has one evaluated operand and sets progress three. Native handler `0x0041C780` combines action bit `0x40`, force field `+0x13DC`, `message_ReadTextSkip`, latch `+0x7207C`, engine flag `0x08000000`, pending playback `+0x7209C/+0x720A0`, auto gate `+0x7208C`, and `message_AutoMessageTime1`. Normal path initializes message input/window state and sets engine flags `0x80000000/0x40000000`; skip path bypasses initialization and completes text immediately.
+`0x072` takes one evaluated layout slot and sets progress three. Native handler `0x0041C780` combines action bit `0x40`, force field `+0x13DC`, `message_ReadTextSkip`, latch `+0x7207C`, engine flag `0x08000000`, pending playback `+0x7209C/+0x720A0`, auto gate `+0x7208C`, and `message_AutoMessageTime1`. The normal path initializes the selected layout's wait indicator and sets engine flags `0x80000000/0x40000000`. The skip path bypasses initialization and completes text immediately.
 
 Visible runtime treats ordinary `0x072` as a cooperative boundary after initialization. Pending frames execute zero instructions until native message action `0x40`; host scene input maps a fresh confirm edge to that bit, flushes it after one acknowledgement, and resumes after the already-executed opcode. Read-skip and auto paths remain nonblocking. Deterministic analysis mode can retain synchronous execution for existing full-script golden traces.
 
 `Sys4MessagePresentationModel` projects pending text into a Unity-independent legacy-space view: current text, VM BGR color converted to RGB, clamped font size, configuration alpha, acknowledgement marker, and normalized bottom-window geometry. Unity presentation scales this from 1024×576 to the active stage. Geometry/backing remain explicitly provisional until original message-window resource/native placement evidence is recovered; text, style, visibility, and acknowledgement lifecycle come from VM state.
 
-Text may be emitted by several `0x06E` calls before one `0x071` block boundary. Runtime therefore retains ordered `(mode,text)` runs and concatenates their content for presentation; `LastText` alone is insufficient for translated wrapped lines. Authentic spoken blocks observed through message 70 begin with an empty mode-9 run and continue with quoted mode-0 text. No explicit speaker-name run has been observed.
+Several `0x06E` calls can contribute text before the next layout reset. The legacy preview retains ordered runs because `LastText` alone loses earlier portions of wrapped lines. Its `Mode` field stores the raw slot operand. The preview's speaker-name heuristic used slot-9 calls in the observed SC0000 blocks, while the native handler sends the resolved run to layout 9.
 
 At message 34 (`0x072 @ 0x5F7C`), current source `0x75` resolves to `CS005AAA.AGF`, a type-2 `440x590` character visual. Layer zero begins with primary alpha zero while the prior workshop backbuffer remains visible. `0x202` supplies the animated secondary ARGB endpoint plus delay/duration fields; `0x203` supplies the primary endpoint. Presentation advances elapsed field `+0x34` in deterministic 16 ms quanta, interpolates primary-to-secondary ARGB, commits the secondary endpoint, and clears animation bit `2`. Smaller external overlays retain an uncleared per-render-state backbuffer for their full lifetime. Render-target `Present` captures immutable layer/texture inputs so later source release does not erase composed evidence. Interactive full-screen transitions likewise block until duration completes and then clear native control bit `0x10` for `0x28` or `0x08` for `0x22/0x24/0x25`; analysis mode stays synchronous for golden traces.
 

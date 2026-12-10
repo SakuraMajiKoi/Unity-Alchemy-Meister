@@ -20,18 +20,18 @@ Message emission and direct surface drawing have different owners and lifecycle 
 
 | Opcode | Existing documented contract |
 | --- | --- |
-| `0x06E(mode,text)` | Resolve and emit a text run through the text backend. |
-| `0x06F(mode)` | End the current line. |
-| `0x071(mode)` | Initialize/reset a text block and copy text-engine state. Later canonical startup research separately recovers retained layout/surface/history reset ownership. |
-| `0x072(value)` | Message wait/finalization: merge input, skip/read-history, force, pending voice, and automatic-message conditions. |
+| `0x06E(slot,text)` | Resolve and draw a text run into the selected ADV layout. |
+| `0x06F(slot)` | End a line in the selected layout. |
+| `0x071(slot)` | Clear the selected text layout and reset its cursor, bounds, and retained glyphs. |
+| `0x072(slot)` | Use the selected layout's wait indicator and handle acknowledgement, skip, pending voice, and auto-advance. |
 | `0x07F(destination)` | Read/save current message speed. |
 | `0x1B5(value)` | Set message speed and persist its setting. |
-| `0x196(mode,base,reading)` | Furigana; resolve reading through a bounded 1024-byte temporary, then base, then mode. Entry progress is seven. |
+| `0x196(slot,base,reading)` | Draw furigana in the selected layout. The reading uses a bounded 1024-byte temporary. Entry progress is seven. |
 | `0x1BC` | Reset transient voice/text state, conditionally request channel-12 cleanup, and preserve the owner pointer. |
 | `0x1BF` | Clear the entire activity source if bit `0x10000` is set; then write the restore target only if the resulting low bit is clear. |
 | `0x1CF(source)` | Store the raw voice-activity source without performing `0x1BF`'s gate update. |
 
-Several `0x06E` calls can precede one block boundary. Consequently, `LastText` alone loses translated wrapped lines; the existing runtime retains ordered `(mode,text)` runs and concatenates them for presentation. In the documented spoken samples, an empty mode-9 run precedes mode-0 content. No explicit speaker-name run was observed in that sample scope; this is not proof that every scene lacks one.
+Slot zero selects the current layout. Several `0x06E` calls may contribute to a single block, so the legacy preview retains ordered runs to preserve wrapped lines. Across the scene corpus, slot-9 calls read through a local string pointer. The preview used the presence of a slot-9 run for its SC0000 speaker-name heuristic. [ADV slot census](Sys4ScriptFormat.md#adv-text-layout-slots-0x06e-0x06f-0x071-0x072)
 
 The interactive legacy path treats ordinary `0x072` as a cooperative boundary. While acknowledgement is pending, frames execute no additional instructions until message action `0x40`; a fresh host confirm edge is mapped to that action, consumed once, and execution resumes after the already-executed opcode. The documented analysis mode can execute synchronously for golden traces. These modes must not be confused when interpreting old traces.
 
@@ -147,11 +147,11 @@ The documented forecast defect came from missing authored configuration initiali
 
 The installed-script inventory records 2015 integer preference addresses and two string addresses. CONFIG2 identifies game font at string `0x279` and system font at `0x27A`; forecast uses `0x27A`. The old probe label `forecast_game_font` is inaccurate. The documented normalization of patched Gothic names is host-dependent, not a hardcoded replacement policy.
 
-Mode-seven CONFIG2 preview uses authored layer `0x11170 + 0x578`. CONFIG4 uses `0x11170 + 0x4B0 = 0x11620`, with source `(2,930,353,108)` and destination `(649,381)`. Reusing CONFIG2's anchor placed Character text over a row button. The repair selects the active authored CONFIG anchor and clips glyphs to its bounds, respecting bottom-up texture row indexing.
+The CONFIG2 preview uses layout slot 7 and authored layer `0x11170 + 0x578`. CONFIG4 uses `0x11170 + 0x4B0 = 0x11620`, with source `(2,930,353,108)` and destination `(649,381)`. Reusing CONFIG2's anchor placed Character text over a row button. The repair selects the active authored CONFIG anchor and clips glyphs to its bounds, respecting bottom-up texture row indexing.
 
 Character color storage is `0x3225 + character`; voice suppression storage is `0x2C84 + character`, with On writing zero and Off one. Colors persist through current-data opcode `0x1A2`. The preference repair did not establish complete native configuration bootstrap, portable font availability, disk-backed settings, or full native save parity. Auxiliary forecast clipping/readability remained an explicitly open comparison in that document.
 
-Sources: [CombatForecastFonts](CombatForecastFonts.md), [ConfigurationCharacterParity](ConfigurationCharacterParity.md), [NativeOpcodeEvidence](NativeOpcodeEvidence.md#config2-mode-7-text-and-manager-neutral-input-0x071-0x0cd).
+Sources: [CombatForecastFonts](CombatForecastFonts.md), [ConfigurationCharacterParity](ConfigurationCharacterParity.md), [NativeOpcodeEvidence](NativeOpcodeEvidence.md#config2-layout-slot-7-text-and-manager-neutral-input-0x071-0x0cd).
 
 ## 11. Scene/resource presentation dependencies
 

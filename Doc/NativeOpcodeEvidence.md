@@ -422,8 +422,7 @@ Confidence: high for operand, 40-context cap, numeric resolution, fresh locals, 
 
 - `0x07F(destination)` passes current runtime field `+0x14E98` through generic integer destination helper `0x00426750`; it saves message speed.
 - `0x1B5(value)` writes field `+0x14E98` and persists `message.MessageSpeed`; it sets message speed.
-- `0x06E(mode,text)` resolves the second operand through native string helper `0x00418FF0` and emits it through the text backend.
-- `0x06F(mode)` closes the current text line.
+- The tooltip draws with [`0x06E`](#opcode-0x06e-show-text-in-an-adv-layout) and ends its line with [`0x06F`](#opcode-0x06f-end-a-line-in-an-adv-layout).
 
 Authentic `Begin Game` hover enters translated loose `patch/GSMES.bin`. The caller's selection mapping supplies tooltip index `0`, not raw selection-path constant `2`. The script saves speed, sets zero delay, emits `Begin the game with the current settings.`, closes the line, restores speed, exits with `0x02`, and resumes `GAMESTART.BIN` at cooperative wait `0xC8 @ 0xC34`. Counters prove one external call/return, one emission, one line end, and depth zero.
 
@@ -660,9 +659,23 @@ Handler `0x004173F0` takes no operands and writes progress one. It first clears 
 
 Four synthetic combinations prove ordinary write, low-bit preserve, high-bit whole clear, and combined-bit clear-before-test ordering. Authentic SC0000 executes one call with source zero, producing target one, then reaches `0x072 @ 0x3518`: 1,068 instructions, call depth one. Explicit and automatic hidden modes pass. World-map SHA-256 remains `AF1068319388783A00893D8916EFB391D22207501AF9F9C4CFC78EF7147408D1`; phase SHA-256 is `69BB150B7D33F9E84AF2B8001EA05C111E780C0C439FE84628F3747E249D0CDF`.
 
+## Opcode `0x06E`: show text in an ADV layout
+
+Handler `0x0041C410` resolves operand two with `0x00418FF0` and passes evaluated operand one to `0x0045C1F0` for immediate drawing or `0x0045B710` for timed drawing. Both paths reach `0x0045B710`, which resolves slot zero from text-manager `+0x4CC` and selects the layout from the table at `+0x414`. Message speed and skip state select the drawing path. [Native handler export](<Game Systems/Opcodes/ExhaustivePass/Audit1/fresh-export/opcode-06E.txt>) · [Native ADV text evidence](NativeAdvText.md)
+
+## Opcode `0x06F`: end a line in an ADV layout
+
+Handler `0x0041C580` evaluates the slot and calls `0x0045B0A0`. The worker resolves zero from the current layout at text-manager `+0x4CC`, returns the horizontal cursor to the layout's line origin, and advances the vertical cursor using the font height and line spacing. [Native handler export](<Game Systems/Opcodes/ExhaustivePass/Audit1/fresh-export/opcode-06F.txt>) · [Native ADV text evidence](NativeAdvText.md)
+
+## Opcode `0x071`: reset ADV text layout
+
+Handler `0x0041C620` evaluates the slot and calls `0x00454A80`. The worker resolves zero from text-manager `+0x4CC`, resets the selected layout's cursor and bounds, clears its text surface, and erases its retained glyph objects. The handler also snapshots message state and drains pending read-text records. [Native handler export](<Game Systems/Opcodes/ExhaustivePass/Audit1/fresh-export/opcode-071.txt>) · [Scoped reset evidence](TextHandlerAndTextDrawFindings.md#3-retained-adv-initialization-and-reset)
+
 ## Opcode `0x072`: message wait/finalization
 
-Handler `0x0041C780` evaluates one operand and writes progress three. It merges input action bit `0x40` with native force field `+0x13DC`, applies `message_ReadTextSkip` matching through latch `+0x7207C` and engine flag `0x08000000`, conditionally completes pending playback `+0x7209C`, initializes message-input/window state under flags `0x80000000/0x40000000`, and optionally schedules `message_AutoMessageTime1` when `+0x7208C` permits. Active text-skip performs final text completion.
+Handler `0x0041C780` takes an evaluated layout slot and writes progress three. On the ordinary wait path `0x00452730` uses the selected layout's wait indicator, resolving zero from text-manager `+0x4CC`. [Native handler export](<Game Systems/Opcodes/ExhaustivePass/Audit1/fresh-export/opcode-072.txt>)
+
+The handler merges input action bit `0x40` with native force field `+0x13DC`, applies `message_ReadTextSkip` matching through latch `+0x7207C` and engine flag `0x08000000`, conditionally completes pending playback `+0x7209C`, initializes message-input/window state under flags `0x80000000/0x40000000`, and optionally schedules `message_AutoMessageTime1` when `+0x7208C` permits. Active text-skip performs final text completion.
 
 Synthetic tests prove normal, matching skip, forced-input, pending-completion, and automatic-delay branches. Authentic SC0000 executes six of 1,035 static sites, all with operand zero: six input resets/window initializations, no skip or automatic scheduling, final flags `0xC0000408`. Execution advances 462 instructions to `0x228 @ 0x3A40`: 1,530 instructions, call depth one. Both hidden modes pass. Boundary SHA-256 remains `AF1068319388783A00893D8916EFB391D22207501AF9F9C4CFC78EF7147408D1`; phase SHA-256 is `B1B1EFB12E0EFE2C2935AE65E89B3EB5D8E1266F0844BF347B6B8925D0DF4AE6`.
 
@@ -840,9 +853,9 @@ Synthetic exact-value proof passes. Foreground unchanged-checkpoint replay takes
 
 Confidence: high for handler mapping, arity, reverse evaluation order, active-layer gate, exact record writes, and authentic boundary crossing. Atlas frame-selection/update semantics remain unclaimed until native consumers of `+0x48/+0x5C/+0x234..+0x23C` are recovered.
 
-## CONFIG2 mode-7 text and manager neutral input (`0x071`, `0x0CD`)
+## CONFIG2 layout-slot-7 text and manager neutral input (`0x071`, `0x0CD`)
 
-Handler `0x071 @ 0x0041C620` initializes a native text block, copies text-engine state, resets the message parser, and evaluates the script mode through the normal operand reader. CONFIG2's call window supplies game font, size `0x16`, secondary size `8`, native field `0x08B=10`, colors, message speed zero, then mode seven plus furigana and two line endings. The authored preview frame is layer `0x11170+0x578` at logical `(0x289,0x17D)`; original parity capture supplies its measured text inset. Evidence: `Tools/Artifacts/OpcodeBatch/native-071-21D/opcode-071.txt`, `native-config-mode7/`, and `CONFIG2.BIN.txt @ 0x6F18..0x7558`.
+Handler `0x071 @ 0x0041C620` resets the selected ADV text layout and updates message state. CONFIG2's call window supplies game font, size `0x16`, secondary size `8`, native field `0x08B=10`, colors, and message speed zero, then resets layout slot 7 and emits furigana and two line endings. The authored preview frame is layer `0x11170+0x578` at logical `(0x289,0x17D)`. The original parity capture supplies its measured text inset. Evidence archived under `Tools/Artifacts/OpcodeBatch/native-071-21D/opcode-071.txt`, `native-config-mode7/`, and `CONFIG2.BIN.txt @ 0x6F18..0x7558`.
 
 Handler `0x0CD @ 0x00418810` consumes the single target selected by AGE's manager. SELFONT retains a periodic redraw timer while registering actions `0..10`; action seven targets cancel `0x745`, while action ten targets the debounce-release routine that writes local `0x3FC=0`. Physical logs proved that dispatching action seven while `0x3FC=1` repeatedly returns without exit. Delivering the neutral action once on neutral registration unlocks the script; fresh input then replaces the retained timer target and Escape reaches cancel, sets local `0x3F5=1`, and returns to CONFIG2. This is manager/input evidence, not a host Escape shortcut.
 
@@ -931,7 +944,7 @@ Later startup proof corrects the earlier consumer-only inference. Engine input i
 
 `0x204 @ 0x00420A60` evaluates Y/X/string/target (corrected by257 re-audit) and calls `0x0044F8A0`; `0x205 @ 0x00420AB0` formats its decimal operand into a 31-byte native buffer, adjusts origin, then calls the same renderer. `0x0044F8A0` validates the destination object and nonempty text, reads `TEXTMETRICA.tmAscent`, then selects plain helper `0x0045E4E0` or `+0x55C` helper `0x00460250`. Both helpers use Windows GDI `GetGlyphOutlineA`. Evidence: `Tools/Artifacts/OpcodeBatch/native-config2-glyph/` and prior handler exports under `native-config2/`.
 
-`0x2DC @ 0x0042BA80` computes 32-byte font-vector count and writes `-1` when empty. `0x2DD @ 0x0042D880` writes the bounded indexed font name or empty string. `0x2DE @ 0x0042BAC0` searches the collection and writes its index/`-1`. `SYS4INI.BIN` ordinal proof resolves `0x44EF` to `SELFONT.BIN`; CONFIG2 row 49 reaches it at external depth two. Managed rendering uses the same installed Windows-face dependency via GDI, not Unity GUI font substitution. Confidence: high for direct glyph source, command state, catalog contracts, numeric script identity, and entry route; decorated outline details, mode-7 preview text, and SELFONT physical return remain open.
+`0x2DC @ 0x0042BA80` computes 32-byte font-vector count and writes `-1` when empty. `0x2DD @ 0x0042D880` writes the bounded indexed font name or empty string. `0x2DE @ 0x0042BAC0` searches the collection and writes its index/`-1`. `SYS4INI.BIN` ordinal proof resolves `0x44EF` to `SELFONT.BIN`; CONFIG2 row 49 reaches it at external depth two. Managed rendering uses the same installed Windows-face dependency via GDI, not Unity GUI font substitution. Confidence: high for direct glyph source, command state, catalog contracts, numeric script identity, and entry route; decorated outline details, layout-slot-7 preview text, and SELFONT physical return remain open.
 
 ## CONFIG2 decorated glyphs and selector completion (2026-09-01)
 

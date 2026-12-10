@@ -9,8 +9,10 @@ Scope: canonical managed VM owner `Sys4NativeAdvText` (`Ported Game/Assets/Scrip
 | `0x7F(dst)` | `0x00426750` destination helper | writes current message speed (`+0x14E98`) to the integer destination |
 | `0x1B5(v)` | writes `+0x14E98` | sets message speed; config write recorded (`message.MessageSpeed`) |
 | `0x8B(v)` | `0x0041D390` | writes VM `+0x14E9C`. The text engine is embedded at VM `+0x14938` (`LEA ECX,[ESI+0x14938]` call sites), so this is text `+0x564`, the line-spacing addend read by 456490/459670/45B0A0 (corrected in 504; 503 had split it into a separate field) |
-| `0x6E(mode,text)` | `45C1F0`→`45B710`/`460250`/`450AC0` | immediate path: per-glyph vector entry, reveal SetDraw record and same-node self rebuild; retained line rect |
-| `0x6F(mode)` | `45B0A0` | closes the line (`LineEndCount`) |
+| `0x6E(slot,text)` | `45C1F0`→`45B710`/`460250`/`450AC0` | draw into the selected ADV layout. The immediate path builds per-glyph vector entries and reveal SetDraw records, rebuilds the same font node, and retains the line rectangle |
+| `0x6F(slot)` | `45B0A0` | end the line in the selected ADV layout (`LineEndCount`) |
+
+Slot zero resolves to the current ADV layout at text-manager `+0x4CC`. [ADV layout operand reference](Sys4ScriptFormat.md#adv-text-layout-slots-0x06e-0x06f-0x071-0x072)
 
 Immediate-path facts proven on the authentic GSMES call (`Begin the game with the current settings.`, 41 glyphs):
 
@@ -134,7 +136,7 @@ Evidence manifest: `Tools/Artifacts/CombatC3Animated/NativeWait506Acceptance.jso
   - SC0000 registers 11 mouse regions and begins tracking (0x94), so C6D4 is live at its waits. The cursor is on no region (C6E8 = −1), so the clicks mark.
   - Eight `0x72` waits are serviced by in-player `WM_LBUTTONDOWN/UP`: the first after 40 passes (10 caret frames at 64 ms, cell 9 = (270,0)-(300,30) at (359,491)), the rest after 2.
   - Read marks equal the footer-table ranks of the active `0x71` (1, 3, …, 15). They are drained by the next `0x71` into script 109's flags.
-  - 15 timed `0x6E` lines reveal one record per pass, equal to their byte lengths. The empty `0x6E` at 0x3F54 draws nothing.
+  - 15 timed `0x6E` lines reveal one record per pass, equal to their byte lengths. The empty literal at `0x3F54` uses slot zero and draws nothing.
   - Background FD41B = 113 is reached. **Frontier:** `0x196` display-furigana @0x3F68 (`0041D3C0`, secondary-font ruby) fails closed.
 
 Fail-closed: ReadTextSkip, AdvanceMesOnWheel, voice 7209C, auto mode 59390, 9D738 ≠ 1, region key/click/hover callbacks, right-click/wheel/backlog input, concurrent 00411A40 manager bits during a wait, 0x40000000 not armed by native `0x72`, a root script without a 57FF0 word (read mark), and the 46EBA0 read query.

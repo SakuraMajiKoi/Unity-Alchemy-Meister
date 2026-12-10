@@ -20,7 +20,7 @@ Status: CONFIG4 Character functional, visual, exhaustive callback, Default, and 
 
 ## Mode-7 preview placement — passed 2026-09-01
 
-Effective `CONFIG4.BIN` creates preview skin layer `0x11170+0x4B0 = 0x11620`, source `(2,930,353,108)`, destination `(649,381)`. CONFIG2 instead uses `base+0x578`; forcing that ID placed Character preview text over a row button. Runtime now chooses anchor by active authored CONFIG script and clips mode-7 glyph output to anchor-layer bounds. Clip copy uses Unity texture buffer's bottom-up row index. Exact build/full suite and real-window replay pass. Entry hash: `72650EF5AF0C6B1AFD83BA76A3BA1D98DFC5369543905D8BDA64D18576B46B1B`; changed-control hash: `B09F7DB10C1DEA7F1F42A18D0E80C88BC8CFC842C0CB227A8654616F8530AE98`. Evidence: `Ported Game/TestArtifacts/visible-configuration-character-preview-fixed/`.
+Effective `CONFIG4.BIN` creates preview skin layer `0x11170+0x4B0 = 0x11620`, source `(2,930,353,108)`, destination `(649,381)`. CONFIG2 instead uses `base+0x578`; forcing that ID placed Character preview text over a row button. Runtime now chooses anchor by active authored CONFIG script and clips layout-slot-7 glyph output to anchor-layer bounds. Clip copy uses Unity texture buffer's bottom-up row index. Exact build/full suite and real-window replay pass. Entry hash: `72650EF5AF0C6B1AFD83BA76A3BA1D98DFC5369543905D8BDA64D18576B46B1B`; changed-control hash: `B09F7DB10C1DEA7F1F42A18D0E80C88BC8CFC842C0CB227A8654616F8530AE98`. Evidence: `Ported Game/TestArtifacts/visible-configuration-character-preview-fixed/`.
 
 ## Shared tab hover — passed 2026-09-01
 
