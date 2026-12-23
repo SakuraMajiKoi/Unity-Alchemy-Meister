@@ -75,9 +75,12 @@ internal sealed partial class Sys4NativeAdvLayouts
     //Engine D24 0x48-byte text-history records (457A10 through 454E00).
     internal sealed class TextHistoryRecord
     {
-        internal readonly int Slot,Left,Top,Right,Bottom,Effect55C,Size313D4;internal readonly uint Flags,Color550,Color554,Color558;internal readonly string Text;
+        internal readonly int Slot,Left,Top,Right,Bottom,Effect55C,Size313D4;internal readonly uint Flags,Color550,Color554,Color558;private readonly string text="";
+        internal readonly Sys4NativeHistory950.Record? Restored950; //Opaque file bytes; never decoded for display.
+        internal string Text=>Restored950==null?text:throw new NotSupportedException("Restored message history is opaque");
+        internal TextHistoryRecord(Sys4NativeHistory950.Record r):this(r.Slot,r.Flags,r.Left,r.Top,r.Right,r.Bottom,r.Word550,r.Word554,r.Word558,r.Effect,r.Size,""){Restored950=r;}
         internal TextHistoryRecord(int slot,uint flags,int left,int top,int right,int bottom,uint c550,uint c554,uint c558,int effect,int size,string text)
-        {Slot=slot;Flags=flags;Left=left;Top=top;Right=right;Bottom=bottom;Color550=c550;Color554=c554;Color558=c558;Effect55C=effect;Size313D4=size;Text=text;}
+        {Slot=slot;Flags=flags;Left=left;Top=top;Right=right;Bottom=bottom;Color550=c550;Color554=c554;Color558=c558;Effect55C=effect;Size313D4=size;this.text=text;}
     }
     private readonly List<TextHistoryRecord> textHistory=new List<TextHistoryRecord>();
     internal int TextHistoryCount=>textHistory.Count;
@@ -96,15 +99,6 @@ internal sealed partial class Sys4NativeAdvLayouts
     //Text+4CC (VM+14E04): 1 after native layout reinitialization (458E6D); 0x80 (41CE30) writes it.
     internal int CurrentSlot {get;set;}=1;
     internal int HistoryCount=>history.Count;
-    internal int NativeHistoryClearCount811{get;private set;}
-    internal void ClearEmptyTextHistory811()
-    {
-        //455130 emptyD24 branch: resize D24/D34 to0, retaining capacities.
-        //454D50(0)/453890(0) do not reset cursor/group/layout/glyph fields.
-        //Nonempty D24 calls453240/4532D0; that cleanup remains unadmitted.
-        if(!freshBlockOwnership||textHistory.Count!=0)throw new NotSupportedException("Native history clear requires the proved empty-text branch.");
-        history.Clear();NativeHistoryClearCount811++;
-    }
     private int historyCursor,historySelection;
     private bool cursorKnown;
     private bool freshBlockOwnership;

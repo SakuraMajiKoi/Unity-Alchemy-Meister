@@ -945,6 +945,7 @@ public sealed partial class Sys4Vm
         _localStrings = new Dictionary<uint, string>();
         _localStringPointers = new Dictionary<uint, Sys4StringAddress>();
         ActivateRoot(script, logicalName);
+        NativeCatalogUse952?.MarkRoot(logicalName);
     }
 
     private void ActivateRoot(Sys4Script script, string logicalName)
@@ -1611,6 +1612,7 @@ public sealed partial class Sys4Vm
         error=null;
         var nativeRecords=_nativeRangeRenderPass?.NativeRecordRegistry;
         if(instruction.Opcode==0x32&&TryQuarantinedSaveCopy945(script,instruction))return true;
+        if(instruction.Opcode is 0x19E or 0x1AE&&OwnsSaveMenu956(script))return TryNativeSaveMenuResult956(instruction,out error);
         if(instruction.Opcode==0x19E&&ReferenceEquals(script,developmentMapSaveRefusal681))return TryDevelopmentMapSaveRefusal681(instruction,out error);
         if(instruction.Opcode==6&&nativeScriptLoadGuard!=null)return TryNativePreloadScript(instruction,out error);
         if(instruction.Opcode==0x25a&&nativeDisplayBackground!=null)return TryNativeDisplayBackground(instruction,out error);
@@ -1675,9 +1677,9 @@ public sealed partial class Sys4Vm
                 return false;
             }
             // Native handler 0x00416B50 writes context state 1, then 0x00455130
-            // commits/clears both pending presentation queues. Managed draw opcodes
-            // already update retained render state eagerly, so the observable host
-            // operation is a successful commit boundary rather than a second mutation.
+            // clears the message history (records D24, groups D34), not a render
+            // queue. The counter keeps its old name: TitleScreen checks read it.
+            if(nativeAdvLayouts!=null){EntryControlState.SetProgress(1);ClearNativeHistory950();}
             RenderQueueCommitCount++;
             return true;
         }
@@ -1754,6 +1756,7 @@ public sealed partial class Sys4Vm
                 error = "Resource cursor " + cursorResource + " has no proven loadable CUR source (native null-load path unrecovered).";
                 return false;
             }
+            MarkNativeResourceOpen952(cursorResource);
             InputState.ApplyResourceCursor(cursorResource);
             return true;
         }
@@ -3152,6 +3155,7 @@ public sealed partial class Sys4Vm
             error = $"call-script 0x{scriptId:X} resolution failed: {exception.Message}";
             return false;
         }
+        MarkNativeResourceOpen952(scriptId);
         if (resolved.Script.Instructions.Count == 0)
         {
             error = $"call-script 0x{scriptId:X} resolved empty script {resolved.LogicalId}";
@@ -3415,6 +3419,7 @@ public sealed partial class Sys4Vm
             if(ExternalScriptResolver==null){error="Native host callback script resolver is absent.";return false;}
             try{resolved=ExternalScriptResolver(resourceId);}
             catch(Exception exception){error=$"Native host callback resolution failed: {exception.Message}";return false;}
+            MarkNativeResourceOpen952(resourceId);
         }
         if(_activeScript==null||_instructionsByOffset==null||resolved.Script.Instructions.Count==0)
         {error="Native host callback requires nonempty started contexts.";return false;}
@@ -3787,6 +3792,7 @@ public sealed partial class Sys4Vm
         var resource = Read(instruction.Argument(0), out error);
         if (error != null) return false;
         MovieRuntime.Load(resource, surface);
+        MarkNativeResourceOpen952(resource);
         var flags = Read(instruction.Argument(2), out error);
         if (error != null) return false;
         MovieRuntime.Configure(surface, flags, AudioState);

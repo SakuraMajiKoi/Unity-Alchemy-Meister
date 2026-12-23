@@ -43,7 +43,7 @@ internal sealed class Sys4CanonicalAdvText
     internal readonly SortedDictionary<string, int> PartyReasons = new();
 
     private Sys4Vm vm = null!; private IReadOnlyVfs vfs = null!; private Dictionary<int, Sys4ResolvedScript> closure = null!; private SortedSet<int> unparsable = null!;
-    private Sys4PreparedNativeFontSession session = null!; private int[] scenarioNodes = Array.Empty<int>(); private HashSet<int> eventScenarios = new();
+    private Sys4PreparedNativeFontSession session = null!; private int[] scenarioNodes = Array.Empty<int>(); private HashSet<int> eventScenarios = new(); internal IReadOnlyCollection<int> EventScenarios946 => eventScenarios;
     private Sys4PreparedCachedImageLoader? loader; private Func<int, bool, Sys4NativeImageRgba>? prepareImage; private SortedSet<uint> directGlobals = null!; private List<uint[]> directBanks = null!;
     private Func<IReadOnlyCollection<string>, int[]>? prepareDirectStrings; private Action? beforeScenarioLoad; private Action<ScenarioLoad>? scenarioLoaded;
     private Sys4CanonicalScriptIdentityCatalog? scriptIdentities;
@@ -163,21 +163,24 @@ internal sealed class Sys4CanonicalAdvText
             Next(0, at.Size, at.Weight, at.Face); foreach (var z in plan.Sizes) Next(1, z, at.Weight, at.Face); foreach (var w in plan.Weights) Next(0, at.Size, w, at.Face); foreach (var f in faces) Next(2, at.Size, at.Weight, f);
         }
         PartyNodes = nodes.ToArray();
+        // 953: characters every node of this set already holds; a text made only of them has nothing left to prepare or refuse.
+        var everywhere = Text.BeginCoverage953();
         foreach (var sc in plan.Scripts)
         {
             foreach (var show in sc.Instructions.Where(i => i.Opcode == 0x6e && i.ArgumentCount == 2 && i.Argument(1).Type == 2))
             {
-                if (!sc.TryGetDataString(show.Argument(1).RawValue, out var literal)) continue; PartyShows++;
+                if (!sc.TryGetDataString(show.Argument(1).RawValue, out var literal)) continue; PartyShows++; if (everywhere.Holds(literal!)) continue; var refused = PartyRefused;
                 foreach (var n in nodes) { try { Text.PrepareText(n, literal); } catch (NotSupportedException e) { PartyRefused++; PartyReasons[e.Message] = PartyReasons.GetValueOrDefault(e.Message) + 1; } }
+                if (refused == PartyRefused) everywhere.Add(literal!);
             }
             foreach (var rb in sc.Instructions.Where(i => i.Opcode == 0x196 && i.ArgumentCount == 3 && i.Argument(1).Type == 2 && i.Argument(2).Type == 2))
             {
                 if (!sc.TryGetDataString(rb.Argument(1).RawValue, out var rubyBase) || !sc.TryGetDataString(rb.Argument(2).RawValue, out var reading)) continue; PartyRuby++;
-                foreach (var n in nodes) { try { Text.PrepareText(n, rubyBase); } catch (NotSupportedException e) { PartyRubyRefused++; PartyReasons["base:" + e.Message] = PartyReasons.GetValueOrDefault("base:" + e.Message) + 1; } }
+                if (!everywhere.Holds(rubyBase!)) foreach (var n in nodes) { try { Text.PrepareText(n, rubyBase); } catch (NotSupportedException e) { PartyRubyRefused++; PartyReasons["base:" + e.Message] = PartyReasons.GetValueOrDefault("base:" + e.Message) + 1; } }
                 try { Text.PrepareRuby(reading); } catch (NotSupportedException e) { PartyRubyRefused++; PartyReasons["reading:" + e.Message] = PartyReasons.GetValueOrDefault("reading:" + e.Message) + 1; }
             }
         }
-        foreach(var text in plan.UiStrings)foreach(var n in nodes)
+        foreach(var text in plan.UiStrings)if(!everywhere.Holds(text))foreach(var n in nodes)
         {try{Text.PrepareText(n,text);}catch(NotSupportedException e){PartyRefused++;PartyReasons[e.Message]=PartyReasons.GetValueOrDefault(e.Message)+1;}}
         PartyPackets = Text.PreparedPacketCount; PartyMilliseconds = watch.Elapsed.TotalMilliseconds;
     }

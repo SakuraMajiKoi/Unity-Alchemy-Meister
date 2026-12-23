@@ -36,6 +36,7 @@ internal sealed class Sys4NativeMusicBackends : ISys4NativeBgmFadeBackend, ISys4
     private readonly ISys4NativeBgmFadeBackend pcm;
     internal Sys4NativeNullMusicBackend Null { get; } = new();
     internal int Selector408 { get; set; }
+    internal ISys4NativeBgmFadeBackend Pcm952 => pcm;
 
     internal Sys4NativeMusicBackends(ISys4NativeBgmFadeBackend pcm, int selector)
     {

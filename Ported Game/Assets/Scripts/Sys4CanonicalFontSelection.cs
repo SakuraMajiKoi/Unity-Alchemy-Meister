@@ -53,16 +53,22 @@ internal sealed class Sys4CanonicalFontSelection
     internal bool OnMissing(Sys4NativeFontTransitionKey key)
     {
         if(key.Kind==2&&!CatalogPresent(key.Face))return false; // absent family stays fail-closed (native logging policy unrecovered)
-        Require(graph.Count<GraphNodeBound,"bounded development font graph");
+        Require(graph.Count<GraphNodeBound,"bounded development font graph");using var facts953=Sys4GdiFontFacts953.Begin();
         var watch=System.Diagnostics.Stopwatch.StartNew();var list=vm.IsExecutingScript(selfont);int regionFaces=0,regionVisited=0;
-        var begin=graph.BeginExtension();int start;
+        var begin=graph.BeginExtension();
         try
         {
-            start=graph.PrepareCanonicalTransition(key.From,key.Kind,key.Size,key.Weight,key.Aspect,key.Face);
-            if(!list)
+            string From(string stage,string[] faces)=>stage+":"+string.Join(",",new[]{key.From,key.Kind,key.Size,key.Weight,key.Aspect})+":"+Sys4CanonicalFonts.Key963(key.Face)+":"+string.Join(",",fonts.ClosureSizes)+":"+string.Join(",",fonts.ClosureWeights)+":"+string.Join(",",fonts.ClosureAspects)+":"+string.Join("/",faces.Select(Sys4CanonicalFonts.Key963));
+            if(list)graph.PrepareCanonicalTransition(key.From,key.Kind,key.Size,key.Weight,key.Aspect,key.Face);
+            else
             {
                 var faces=fonts.ClosureFaceNames.Concat(new[]{GlobalString(0x279),GlobalString(0x27A),GlobalString(0x2262),key.Face}).Where(CatalogPresent).Distinct(StringComparer.Ordinal).OrderBy(f=>f,StringComparer.Ordinal).ToArray();
-                var visited=Sys4CanonicalFonts.CloseOver(graph,new[]{start},fonts.ClosureSizes,fonts.ClosureWeights,fonts.ClosureAspects,faces,RegionBound);regionFaces=faces.Length;regionVisited=visited.Count;
+                // 963: a load that reaches the same region from the same kept graph takes the kept region.
+                regionVisited=graph.Stage963(From("region",faces),()=>
+                {
+                    var start=graph.PrepareCanonicalTransition(key.From,key.Kind,key.Size,key.Weight,key.Aspect,key.Face);
+                    return new[]{new[]{Sys4CanonicalFonts.CloseOver(graph,new[]{start},fonts.ClosureSizes,fonts.ClosureWeights,fonts.ClosureAspects,faces,RegionBound).Count}};
+                })[0][0];regionFaces=faces.Length;
             }
         }
         finally{graph.Seal();}

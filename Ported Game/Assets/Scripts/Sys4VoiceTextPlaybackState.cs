@@ -70,6 +70,8 @@ public sealed class Sys4VoiceTextPlaybackState
             NativeField14934 = 0; // 00490100 clears whole field, not just matching bits.
     }
 
+    // 0048FF60 opens the voice resource only with voice enabled (+414).
+    internal System.Action<int>? Opened952;
     internal bool DispatchIndexedVoice(int resourceId, int loopMode, bool suppressPresentation, Sys4AudioState audio)
     {
         // 0048FF60 returns 1 without state writes if either manager pointer is null.
@@ -77,7 +79,10 @@ public sealed class Sys4VoiceTextPlaybackState
         NativeField14930 = resourceId;
         NativeField14918 = loopMode;
         if (NativeField14914 != 0)
+        {
+            Opened952?.Invoke(resourceId);
             audio.PlayVoice(resourceId, loopMode, suppressPresentation);
+        }
         return true;
     }
 
@@ -176,6 +181,7 @@ public sealed class Sys4VoiceTextPlaybackState
         else
         {
             NativeField7209C = 0;
+            if (NativeField14914 != 0 && audioState.VoiceBackendAvailable) Opened952?.Invoke(voiceId);
             audioState.PlayVoice(voiceId, 0);
             VoiceDirectPlayCount++;
         }

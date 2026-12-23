@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "document_version": 187,
-  "session": "20261107-945",
+  "document_version": 190,
+  "session": "20261223-963",
   "baseline": "Verified components through724; requirements recovered from709-724 and native-timing policy. Initial inventory is not a claim of graph completeness.",
   "graph_completeness": "not established",
   "counting": "Count stable requirement rows, not tests or weighted effort. Outstanding=all rows exceptdone, includingnew/blocked. Initial imported historical requirements are baseline, not discoveries this session. New child requirements retain parent IDs; never remove/merge existing rows.",
@@ -146,15 +146,17 @@
       "requirement": "Numbered STH thumbnails/slot metadata relationship and permitted listing presentation under quarantine; original thumbnails remain opaque.",
       "target_level": "integration",
       "stages": {
-        "implementation": "partial or unassessed;735opt-in header-only BMP24black producer and native file-resource lifetime;default guards unchanged",
-        "component": "not complete;734Dnumeric header listing verified,STHnot read/decoded;actual canonical UI first1AF@6C5Crefusal retained;735B2346checks/331STHheaders,lifecycle/status/descriptor preservation;no original pixel read",
-        "integration": "not verified for original-save resume;734UnityA10original header queries inrealTitleLoad route,stoppedbeforepreview;complete menu/presentation not verified;735UnityBactualTitleLoad10DATheaders/10opaque thumbnails\u2192publishedSAVEB0Cpoll;full formats/pixel parity/load not verified",
+        "implementation": "partial or unassessed;735opt-in header-only BMP24black producer and native file-resource lifetime;default guards unchanged;946-961 (2026-12-23): 955 makes the slot picture; 959 shows a picture only if its origin is proved, else black. The user option shows all pictures.",
+        "component": "not complete;734Dnumeric header listing verified,STHnot read/decoded;actual canonical UI first1AF@6C5Crefusal retained;735B2346checks/331STHheaders,lifecycle/status/descriptor preservation;no original pixel read;946-961 (2026-12-23): save list picture and damaged file tests pass in milestone 960. Picture comparison of slots 74, 145, 200 and 201 finds no equal file, cause unknown (cf45df177272a47a19ceebff, f8453a132abc9f3d8045800c).",
+        "integration": "not verified for original-save resume;734UnityA10original header queries inrealTitleLoad route,stoppedbeforepreview;complete menu/presentation not verified;735UnityBactualTitleLoad10DATheaders/10opaque thumbnails\u2192publishedSAVEB0Cpoll;full formats/pixel parity/load not verified;946-961 (2026-12-23): Unity: not run after build 958B. After a restart, guarded runs show own pictures black again, because the origin proof is lost.",
         "gameplay": "not accepted"
       },
       "evidence": [
         "Doc/NativeSaveImport710.md",
         "Doc/NativeSaveListing734.md",
-        "Doc/NativeSaveThumbnail735.md"
+        "Doc/NativeSaveThumbnail735.md",
+        "Tools/Artifacts/Status961/files949-955.json",
+        "Tools/Artifacts/Status961/milestone959-960.json"
       ],
       "introduced_session": "baseline724",
       "revealed_by": [],
@@ -447,8 +449,8 @@
       "requirement": "Read-text/global history selection, merge/lifetime and live owner installation across DAT/BAK.",
       "target_level": "integration",
       "stages": {
-        "implementation": "partial or unassessed;764VMownsoneReadTextDB/layoutrequiresreferenceidentity. Fullobservedqueue/maps snapshot beforeVFS,one-shotcopyinto samefreshcandidateDB andwholeobservedcallercompare;no diskRTreapply/nativepreservation/adoptiongrant.",
-        "component": "not complete;760shared/read-text/INI root audit:15native functions1202instructions/40safetychecks/all8processesretired;2538graphchecks+2908handlerchecks. Reader-local integer reset/string update/read-text insertion-before-read and existing canonical owner gaps retained. Notcomplete restoration/semantic closure.;761native40CBB0caller primary/backupopen-decodefallback,primarysuccessbackupcopy andRT.DAT-onlybranch retained;NEW L07explicitread-initiatedwritetransaction gate;761consolidated327constructor+470fallback+2336sharedcallerchecks/128callercombinations;3930graphchecks. GraphH43roots359entries158pinned1890edges633frontiers,201missingexports. Explicitcalleecontracts/zeroentrycatalogscope;no whole-native/runtime/caller/transaction closure.;764506926headless+2666normal-contextsameDLLassertions:grown/compactedqueue/rawflags/staleslots/cursor/counters/nonalias/budget andactualVFSintervention/foreignlayoutownerrefusal;existingSkip/controls/history/timers/guardsregressions.",
+        "implementation": "partial or unassessed;764VMownsoneReadTextDB/layoutrequiresreferenceidentity. Fullobservedqueue/maps snapshot beforeVFS,one-shotcopyinto samefreshcandidateDB andwholeobservedcallercompare;no diskRTreapply/nativepreservation/adoptiongrant.;946-961 (2026-12-23): 952 imports and writes RT.DAT with backup from the live read-text owner; 950 keeps the message history of a save.",
+        "component": "not complete;760shared/read-text/INI root audit:15native functions1202instructions/40safetychecks/all8processesretired;2538graphchecks+2908handlerchecks. Reader-local integer reset/string update/read-text insertion-before-read and existing canonical owner gaps retained. Notcomplete restoration/semantic closure.;761native40CBB0caller primary/backupopen-decodefallback,primarysuccessbackupcopy andRT.DAT-onlybranch retained;NEW L07explicitread-initiatedwritetransaction gate;761consolidated327constructor+470fallback+2336sharedcallerchecks/128callercombinations;3930graphchecks. GraphH43roots359entries158pinned1890edges633frontiers,201missingexports. Explicitcalleecontracts/zeroentrycatalogscope;no whole-native/runtime/caller/transaction closure.;764506926headless+2666normal-contextsameDLLassertions:grown/compactedqueue/rawflags/staleslots/cursor/counters/nonalias/budget andactualVFSintervention/foreignlayoutownerrefusal;existingSkip/controls/history/timers/guardsregressions.;946-961 (2026-12-23): genuine shared files encode again without a content change; headless only.",
         "integration": "not verified for original-save resume;exact764AUnityTitle-slot5independentmatchingReadTextDB,0scripts/0queue/capacity256. NonzeroDBcoveragecomponentonly. Same12callbackinstructions/B7@228/outer1A1@2D28refusal/callerobservedunchanged/privateownersretired. FullRTstartup/merge/nativepreservation/gameplayremainunverified.",
         "gameplay": "not accepted"
       },
@@ -456,7 +458,8 @@
         "Doc/NativeSaveImport710.md",
         "Doc/SaveLoadDomains760.md",
         "Doc/SaveLoadStartup761.md",
-        "Doc/NativeLoadOwners764.md"
+        "Doc/NativeLoadOwners764.md",
+        "Tools/Artifacts/Status961/files949-955.json"
       ],
       "introduced_session": "baseline724",
       "revealed_by": [],
@@ -703,9 +706,7 @@
       "revealed_by": [
         "V07"
       ],
-      "blocking_dependencies": [
-        "X48"
-      ],
+      "blocking_dependencies": [],
       "selected_route_priority": "P0",
       "priority_scope": "Initial admitted ordinary SYSTEM4/TOWN construction and continuation; provisional pending corpus ranking. Proof stages and dependencies retained. P2 conditional/later writing; P3 adjacent/broad audit, not waived.;814source-established blocker:ordinary opcode2requires_externalFrames;restored cutoff1hasempty stack and wouldfinishinstead ofreturning to savedroot. Reconstruct exact evidenced caller chain before ordinary execution."
     },
@@ -891,13 +892,14 @@
       "requirement": "Visual Novel Mode event/choice/skip/auto/history/hide state, source return and guarded scene boundaries after resume.",
       "target_level": "gameplay",
       "stages": {
-        "implementation": "partial or unassessed",
+        "implementation": "partial or unassessed;946-961 (2026-12-23): a story event after a non-story load ends the session with a named refusal; see G15.",
         "component": "not complete",
         "integration": "not verified for original-save resume",
         "gameplay": "not accepted"
       },
       "evidence": [
-        "Doc/Save709.md"
+        "Doc/Save709.md",
+        "Tools/Artifacts/Status961/admission946.json"
       ],
       "introduced_session": "baseline724",
       "revealed_by": [],
@@ -947,14 +949,15 @@
       "target_level": "gameplay",
       "stages": {
         "implementation": "partial or unassessed;754verificationtoolingonly,753Bpreflight/runtimeunchanged. Native55C713callsHeapAlloc57417Cwithflags0andmax(size,1);successskipsnewhandler/errno/init/TLSerrorbranches. Actualheapinitialization/TLS55DA96/ownedlifetime/nonalias/error/callerclock/backend semantics remainopen;no newgameRNGowner or randomdraw;755heap5CD5E0producer568B19andcallercheck located;55DA96normalwarmlookup preserveslast-error. TLSfunctioncache differsfromselectedFLS/TLSobjectslot. NEW R11seed+14initialization/consumers andnative-vs-canonicalRNGcontinuityunfinished;M02pureencodingproofunchanged,notRNGcontinuitygrant. ColdCRT/error/destructor/lifetime graphseparatefromnormal-path effectjoin",
-        "component": "not complete;754prefixreturned15bitdomainprovedbynativemask/all32768inversewitnesses;admittedbankallocationprefix/suffixnonoverflow narrowed.208numericallocationchecks/80cases verifyABI/actualAPIargs/first-successpath;null/oversize/uninitializedheapstopbeforeunknownhandlers.327958assertions/295061cases total;2fixedstaticjobs4exports/40safetychecks/all8processesretired;755533numericassertions/105cases verifywarmselectedFLS/TLSlookup/cachefill/last-error/ABI andheapwordpublication/checkedfrontiers;all16startupavailabilitymasks.2fixedjobs6exports(fivefunctions+callerfragment)/40safetychecks/all8ownedprocessesretired. SyntheticAPIs,notliveOS/heap/CRTbootstrap/wholecallerpreservation",
+        "component": "not complete;754prefixreturned15bitdomainprovedbynativemask/all32768inversewitnesses;admittedbankallocationprefix/suffixnonoverflow narrowed.208numericallocationchecks/80cases verifyABI/actualAPIargs/first-successpath;null/oversize/uninitializedheapstopbeforeunknownhandlers.327958assertions/295061cases total;2fixedstaticjobs4exports/40safetychecks/all8processesretired;755533numericassertions/105cases verifywarmselectedFLS/TLSlookup/cachefill/last-error/ABI andheapwordpublication/checkedfrontiers;all16startupavailabilitymasks.2fixedjobs6exports(fivefunctions+callerfragment)/40safetychecks/all8ownedprocessesretired. SyntheticAPIs,notliveOS/heap/CRTbootstrap/wholecallerpreservation;946-961 (2026-12-23): three draws for an accepted save and three for the shared files, none for a refused save.",
         "integration": "not verified for original-save resume;no newUnity/frame run;753Bsource/binarypinsverified,prior13-siteplan/privateprefix/B7refusal scope retained. Notactualnativeheap/APIexecution or adoption;runtime753Bunchanged/source-binarypinsstable;no newUnity/frames. Normalstringassignment40AA90/recordinsertion40AF50/40AB90callee effectsremainbeforefullcallerpreservation/B7;no adoption/gameplay grant",
         "gameplay": "not accepted"
       },
       "evidence": [
         "Doc/NativePresentationSaveMigration.md",
         "Doc/NativeLoadAllocation754.md",
-        "Doc/NativeThreadHeap755.md"
+        "Doc/NativeThreadHeap755.md",
+        "Tools/Artifacts/Status961/packet947-954.json"
       ],
       "introduced_session": "baseline724",
       "revealed_by": [],
@@ -1084,14 +1087,15 @@
       "requirement": "Actual originalINI display/device/capability/format/resolution/fullscreen/mode1/reset/lost-device policy and target lifetime.",
       "target_level": "integration",
       "stages": {
-        "implementation": "partial or unassessed;743476EF0/476F30 corroborate existing181deviceSceneState owner;native original-load device/virtual/lifetime provenance stillunverified",
+        "implementation": "partial or unassessed;743476EF0/476F30 corroborate existing181deviceSceneState owner;native original-load device/virtual/lifetime provenance stillunverified;946-961 (2026-12-23): there is no recovery from a lost Direct3D device; any negative Present result ends the session. Three Town restores failed once with it, cause not proved (b4c0a34fb89f443f68d77e15).",
         "component": "not complete",
         "integration": "not verified for original-save resume",
         "gameplay": "not accepted"
       },
       "evidence": [
         "Doc/NativeSaveGraphics722.md",
-        "Doc/NativeLoadPrelude743.md"
+        "Doc/NativeLoadPrelude743.md",
+        "Tools/Artifacts/Status961/packet947-954.json"
       ],
       "introduced_session": "baseline724",
       "revealed_by": [],
@@ -1107,7 +1111,7 @@
       "target_level": "integration",
       "stages": {
         "implementation": "partial or unassessed;753pure13-sitebufferplanjoinedPrepareSlotbeforecallbackresolution/candidateconstruction:payload/count/offset/stride/copywidth/runtime-suffix/aggregatebudget admission. No nativepointer/RNG/copyexecution or adoptionpermit;783 same saved VM/registry/manager canonical core join and exact saved range/embedded view, unknown physical B5D0 retained;784 explicit scoped B7 private-owner continuation, no general execution/adoption grant;788\u2013790same saved VM/registry canonical device/input/ADV/UI/font/recorded Sound/raw-clock graph,complete callback return,shared configuration throughSYSTEM4@1644/3;failed/retired graph terminal. No normal frame/adoption.;791\u2013796guarded fresh temporary contexts/canonical call-return,typed config/shared strings/local pointers,observed catalog value clone(no fresh enumeration),font/layout/data/input/background initialization;native6retainedpreloads next.;797\u2013810observed constructor guard before preparation,three retained helpers,actual mounted append FIFO/slot37 return,fresh saved-source local pointers,bounded sort/activity/BGM and actually reached AE/source/Data transitions. Normal frames/adoption remain blocked.;811\u2013814owned fresh local string pointers/assignment/copy,bounded fill,actual1AD and proved empty-text native85history clear;raw pointers/nonempty cleanup remain refused.;815\u2013818completed-source caller frames reuse exact owners;scoped saved-child retirement;separate observed-empty nonmovie frame runtime;postboot Sound uses actual count/live flags;movie retirement precedes device. No ordinary frame/adoption grant.;819\u2013828samecanonicalcoldsource/font/direct/ADV/images+observedmessage/hostpolicy+privateordinaryframepermit;publiccandidate/adoption/writersremainblocked. Ownedfirst-framepublication/witnessretiredbeforedevice.",
-        "component": "not complete;75324251headlesschecks:17640geometry/331opaqueslots/59490records,3962preparation/329prepared/2protectedrefusals,2615observed/21boundary/13guard. Threefixednativeexports968rows/20safetychecks/all4processesretired. Allocationprefix/suffixalgebra conditional;actual558368RNGdomain/556878allocator/virtual/lifetime/error/nonaliasremainopen;767frozenB871542scopedchecks/fourauthenticsharedinputs/effectiveS4IC/strictbyte-roundtrip/freshthreadone-shotmaps/actualsynthetic1A3and1AA. Source-selectionreviewdefect corrected:invalidsuppliedprimaryrefuses,onlyunavailableprimaryselectsbackup;typednativedecodefailureselectionunfinished.;768frozenB873317checks incl1763new/allfoursharedstring sets/exactbytes/private-use literal/budget/thread/copy and12Workshopplannerregressions. Afixturecompiletypingfailurepreserved;freshBcorrectsnullarraytypeonly.;783B corpus329joins/331slots/15metadata representatives, view/guard regressions;784 exact binary retry advances authentic callback B7@228 to A0@240 with SYNTHETIC caller snapshot/private physical Sound. Not L1/L2 or actual Title caller/native preservation;frozen788A/789A/790A physical private graph/input/callback/source/37boundary/13guard checks;1369snapshot checks;constructor/music witness synthetic for Map Mode;terminal refusal/retirement guarded.;frozen796A/earlier scoped owner runs;71710315checks/331slots/664frames,7189889checks,actual private MapMode configuration/temporaryreturns/copy/catalog/input/background;synthetic caller/shared profile.792entry-only assertion failure retained/corrected793.;frozen810 genuine Map Mode source initialization crosses root AE toALLMAP@2456/85;constructor/shared-map/music caller synthetic. Full806\u2013808dependency proofs reused;810affected guard/callback/source/quarantine checks pass.;frozen814metadata-rankedMap and pinnedTown05eachcomplete2actualAEwithcutoff/current-context/completionwrite agreement;33selected checks each plus affected guards/callback/source. Synthetic caller/shared profile;not gameplay/adoption.;frozen818Map/Town44checks each plus affected guards/callback/source. Direct post-boundary return-service protocol test restores exact caller aliases and retires child,then candidate terminal;not authored2/first frame.;frozen828genuineMap/Townsharedprobe:firstnativePresent+ownedRGBA,43selectedchecks each and affected ordinaryhost/publication/guard chain. Syntheticcaller;no ordinaryaction/nativeparity.",
+        "component": "not complete;75324251headlesschecks:17640geometry/331opaqueslots/59490records,3962preparation/329prepared/2protectedrefusals,2615observed/21boundary/13guard. Threefixednativeexports968rows/20safetychecks/all4processesretired. Allocationprefix/suffixalgebra conditional;actual558368RNGdomain/556878allocator/virtual/lifetime/error/nonaliasremainopen;767frozenB871542scopedchecks/fourauthenticsharedinputs/effectiveS4IC/strictbyte-roundtrip/freshthreadone-shotmaps/actualsynthetic1A3and1AA. Source-selectionreviewdefect corrected:invalidsuppliedprimaryrefuses,onlyunavailableprimaryselectsbackup;typednativedecodefailureselectionunfinished.;768frozenB873317checks incl1763new/allfoursharedstring sets/exactbytes/private-use literal/budget/thread/copy and12Workshopplannerregressions. Afixturecompiletypingfailurepreserved;freshBcorrectsnullarraytypeonly.;783B corpus329joins/331slots/15metadata representatives, view/guard regressions;784 exact binary retry advances authentic callback B7@228 to A0@240 with SYNTHETIC caller snapshot/private physical Sound. Not L1/L2 or actual Title caller/native preservation;frozen788A/789A/790A physical private graph/input/callback/source/37boundary/13guard checks;1369snapshot checks;constructor/music witness synthetic for Map Mode;terminal refusal/retirement guarded.;frozen796A/earlier scoped owner runs;71710315checks/331slots/664frames,7189889checks,actual private MapMode configuration/temporaryreturns/copy/catalog/input/background;synthetic caller/shared profile.792entry-only assertion failure retained/corrected793.;frozen810 genuine Map Mode source initialization crosses root AE toALLMAP@2456/85;constructor/shared-map/music caller synthetic. Full806\u2013808dependency proofs reused;810affected guard/callback/source/quarantine checks pass.;frozen814metadata-rankedMap and pinnedTown05eachcomplete2actualAEwithcutoff/current-context/completionwrite agreement;33selected checks each plus affected guards/callback/source. Synthetic caller/shared profile;not gameplay/adoption.;frozen818Map/Town44checks each plus affected guards/callback/source. Direct post-boundary return-service protocol test restores exact caller aliases and retires child,then candidate terminal;not authored2/first frame.;frozen828genuineMap/Townsharedprobe:firstnativePresent+ownedRGBA,43selectedchecks each and affected ordinaryhost/publication/guard chain. Syntheticcaller;no ordinaryaction/nativeparity.;946-961 (2026-12-23): Windows shares one realized font for each face and size between programs, so foreign ClearType text changed glyph answers. Remedy of 953 with fix f2 is integrated and passes. A linked fallback font that changes during the process is not noticed.",
         "integration": "not verified for original-save resume;fresh753BexactUnitybinary actualTitleLoadslot5reports13sites/inlines23340/graphics740 before12callbackprefix/B7refusal;callerobservations unchanged/privateownersretired. Failed753Ainvalidmetadataretained/corrected,neverused. No fullcallback/AE/nativepreservation/adoption/gameplay/performance grant;767BfreshUnitybuildpassed;exactguardedplayer125251ints460stringsboundbeforeroot,thenSAVE17529opcode204@650CdirectFailure1unpreparednonliteralstring. Priorprivatecallbackproofnotreached. NEW X11preparedtext/glyphdependency. No resumedgameplay/adoption/nativewholelifecycle.;exact768AguardedUnity460sharedtextinputs/24newvocabentriesbeforeframes;priorSAVE204650Cpasses,actualTitleslot5/privatecandidate125251ints460strings/read-textindependent/zeroresources/12callbackinstructions/B7@228andouter1A1@2D28refusal;observedcallerunchanged/privateownersretired. No fullnative/sharedlifecycle/resumedgameplay/adoption grant.;790Aactual guarded Unity Title\u2192genuine Town05 private canonical graph/callback return/source@1644/3,nineblockresets,observedcallerunchanged,privateownersretired. Not full restored frame, warm native font/caller preservation or adoption.;fresh exact796Aactual guarded Title/Town05 restoresource8126instructions toSYSTEM4@2080/6,two temporarysources returned,observed catalogue copied,caller unchanged/privateownersretired. No AE/normal saved frame/adoption/gameplay.;exact guarded Unity810AactualTitle/Town05:103607source instructions,three helper/append callbacks,one actual rootAE\u2192TOWN@108/61(string pointer),callerunchanged/privateownersretired. No full source sequence/frame/gameplay/adoption acceptance.;814actual guarded Title/Town05completes both saved-source AE/redirects,304123instructions/129ordinary sources;Map component complete. No ordinary frame/adoption.;actual guarded Unity818A:sourceComplete2AE/callerdepth1/ordinaryFrames0;privateMovie count0/pendingfalse/modalAttachedfalse;callerunchanged/privateownersretired. No normal frame/gameplay/adoption.;actualUnity828AoriginalTown05/actualTitlecaller\u2192firstnativePresent+complete1024x576Townframe;callerunchanged/privateownersretired. Oldreset9verifierfailretained;offlineexact10revalidation passes. No adoption/ordinaryaction.;829firstpostdayframeprovedauthoredwhite21Ctransition,notsettledTown;NEW R21requiresTownC8inputreadiness+freshframe. Original PASSinput/state evidence retained;settled/L2notaccepted.;830selectedprivateTown05actualTitleordinarydayinput0\u21921+settledC8@BAC/freshownedTownframe/callerunchanged/retired verified. R21selectedintegrationclosed;normalGameSession/activeadoption/runtimevalidation and this row remaining scope unclosed.;853selected originalMap02/ordinaryTownentry and Town05day0\u21921 verified on same canonical GameSession/Unitybinary;physicalMap entry/native/allprofiles/persistence/writing/broader requirement scope remains unfinished.;862selected originalField01samecanonicalGraph/firstframe/normalUnityminimap toggle-restore/retirement verified.853physicalMapload/Townentry confirmed;Fieldphysicalentry required. Broad native/allprofiles/persistence/writing/2s scope stays unfinished.;869selectedFieldintermediate visibility corrected and actualUnitypixels/ordinary input checked before/after;Map/Town samebinary regression. Parent completeness/physical/native/corpus/persistence/writing/2s scope remains unfinished.;875selectedoriginalWorkshop32firstframe/furniture/nativeinput/Townreturn and actualTitle replacement/windowbind/allretirement verified,samebinaryField/Map/Townregressions. Parent native/allprofiles/persistence/writer/physical completeness remains unfinished.",
         "gameplay": "not accepted"
       },
@@ -1128,7 +1132,9 @@
         "Doc/CanonicalRestoreMap853.md",
         "Doc/CanonicalRestoreField862.md",
         "Doc/CanonicalRestoreMinimap869.md",
-        "Doc/CanonicalRestoreWorkshop875.md"
+        "Doc/CanonicalRestoreWorkshop875.md",
+        "Tools/Artifacts/Status961/restart956-958.json",
+        "Tools/Artifacts/Status961/milestone959-960.json"
       ],
       "introduced_session": "baseline724",
       "revealed_by": [],
@@ -1197,13 +1203,14 @@
       "target_level": "gameplay",
       "stages": {
         "implementation": "partial or unassessed;788\u2013790same saved VM/registry canonical device/input/ADV/UI/font/recorded Sound/raw-clock graph,complete callback return,shared configuration throughSYSTEM4@1644/3;failed/retired graph terminal. No normal frame/adoption.",
-        "component": "not complete;frozen788A/789A/790A physical private graph/input/callback/source/37boundary/13guard checks;1369snapshot checks;constructor/music witness synthetic for Map Mode;terminal refusal/retirement guarded.",
+        "component": "not complete;frozen788A/789A/790A physical private graph/input/callback/source/37boundary/13guard checks;1369snapshot checks;constructor/music witness synthetic for Map Mode;terminal refusal/retirement guarded.;946-961 (2026-12-23): the first frame after loading slots 74, 145, 200 and 201 differs locally from their saved pictures; cause unknown.",
         "integration": "not verified for original-save resume;790Aactual guarded Unity Title\u2192genuine Town05 private canonical graph/callback return/source@1644/3,nineblockresets,observedcallerunchanged,privateownersretired. Not full restored frame, warm native font/caller preservation or adoption.",
         "gameplay": "not accepted"
       },
       "evidence": [
         "Doc/NativePresentationSaveMigration.md",
-        "Doc/CanonicalRestoreSession790.md"
+        "Doc/CanonicalRestoreSession790.md",
+        "Tools/Artifacts/Status961/files949-955.json"
       ],
       "introduced_session": "baseline724",
       "revealed_by": [],
@@ -1524,7 +1531,7 @@
       "requirement": "Keyboard/mouse/controller held/edge/wheel/cursor/focus state and clock provenance with no global input or focus automation.",
       "target_level": "integration",
       "stages": {
-        "implementation": "partial or unassessed;744D5entryflush ordered;465DC0controller0may sampletimeGetTime/poll using5C939C/5C93A0globals/latches;full physical/controller nativeclock/order remains explicit dependency revealedbyA18/I06;745timedmanager consumes/clears per poll before clock/cancel dispatch;physical/controller clock and completehost/error/context ownership stillopen;747mode3 direct-CFG607instructions/53calls and652newnativeinstructions narrow caller/stream/parser receivers;403EA0no-call resets disjoint from music;44E710streamunlock;4309C0receiver410isVM+518C,not musicVM+A503C.55BA8B/transform/checksum/constructor/virtual/error/CRT/alias dependencies remain explicit;not native preservation or transfer permit;788\u2013790same saved VM/registry canonical device/input/ADV/UI/font/recorded Sound/raw-clock graph,complete callback return,shared configuration throughSYSTEM4@1644/3;failed/retired graph terminal. No normal frame/adoption.;791\u2013796guarded fresh temporary contexts/canonical call-return,typed config/shared strings/local pointers,observed catalog value clone(no fresh enumeration),font/layout/data/input/background initialization;native6retainedpreloads next.;797\u2013810observed constructor guard before preparation,three retained helpers,actual mounted append FIFO/slot37 return,fresh saved-source local pointers,bounded sort/activity/BGM and actually reached AE/source/Data transitions. Normal frames/adoption remain blocked.;811\u2013814owned fresh local string pointers/assignment/copy,bounded fill,actual1AD and proved empty-text native85history clear;raw pointers/nonempty cleanup remain refused.;815\u2013818completed-source caller frames reuse exact owners;scoped saved-child retirement;separate observed-empty nonmovie frame runtime;postboot Sound uses actual count/live flags;movie retirement precedes device. No ordinary frame/adoption grant.;819\u2013828samecanonicalcoldsource/font/direct/ADV/images+observedmessage/hostpolicy+privateordinaryframepermit;publiccandidate/adoption/writersremainblocked. Ownedfirst-framepublication/witnessretiredbeforedevice.",
+        "implementation": "partial or unassessed;744D5entryflush ordered;465DC0controller0may sampletimeGetTime/poll using5C939C/5C93A0globals/latches;full physical/controller nativeclock/order remains explicit dependency revealedbyA18/I06;745timedmanager consumes/clears per poll before clock/cancel dispatch;physical/controller clock and completehost/error/context ownership stillopen;747mode3 direct-CFG607instructions/53calls and652newnativeinstructions narrow caller/stream/parser receivers;403EA0no-call resets disjoint from music;44E710streamunlock;4309C0receiver410isVM+518C,not musicVM+A503C.55BA8B/transform/checksum/constructor/virtual/error/CRT/alias dependencies remain explicit;not native preservation or transfer permit;788\u2013790same saved VM/registry canonical device/input/ADV/UI/font/recorded Sound/raw-clock graph,complete callback return,shared configuration throughSYSTEM4@1644/3;failed/retired graph terminal. No normal frame/adoption.;791\u2013796guarded fresh temporary contexts/canonical call-return,typed config/shared strings/local pointers,observed catalog value clone(no fresh enumeration),font/layout/data/input/background initialization;native6retainedpreloads next.;797\u2013810observed constructor guard before preparation,three retained helpers,actual mounted append FIFO/slot37 return,fresh saved-source local pointers,bounded sort/activity/BGM and actually reached AE/source/Data transitions. Normal frames/adoption remain blocked.;811\u2013814owned fresh local string pointers/assignment/copy,bounded fill,actual1AD and proved empty-text native85history clear;raw pointers/nonempty cleanup remain refused.;815\u2013818completed-source caller frames reuse exact owners;scoped saved-child retirement;separate observed-empty nonmovie frame runtime;postboot Sound uses actual count/live flags;movie retirement precedes device. No ordinary frame/adoption grant.;819\u2013828samecanonicalcoldsource/font/direct/ADV/images+observedmessage/hostpolicy+privateordinaryframepermit;publiccandidate/adoption/writersremainblocked. Ownedfirst-framepublication/witnessretiredbeforedevice.;946-961 (2026-12-23): the canonical live input has no gamepad.",
         "component": "not complete;74736inventorychecks/20native safetychecks and fixedPEimport/receiver review;unchanged746source/binary pins retained,no new runtime/gameplay proof;frozen788A/789A/790A physical private graph/input/callback/source/37boundary/13guard checks;1369snapshot checks;constructor/music witness synthetic for Map Mode;terminal refusal/retirement guarded.;frozen796A/earlier scoped owner runs;71710315checks/331slots/664frames,7189889checks,actual private MapMode configuration/temporaryreturns/copy/catalog/input/background;synthetic caller/shared profile.792entry-only assertion failure retained/corrected793.;frozen810 genuine Map Mode source initialization crosses root AE toALLMAP@2456/85;constructor/shared-map/music caller synthetic. Full806\u2013808dependency proofs reused;810affected guard/callback/source/quarantine checks pass.;frozen814metadata-rankedMap and pinnedTown05eachcomplete2actualAEwithcutoff/current-context/completionwrite agreement;33selected checks each plus affected guards/callback/source. Synthetic caller/shared profile;not gameplay/adoption.;frozen818Map/Town44checks each plus affected guards/callback/source. Direct post-boundary return-service protocol test restores exact caller aliases and retires child,then candidate terminal;not authored2/first frame.;frozen828genuineMap/Townsharedprobe:firstnativePresent+ownedRGBA,43selectedchecks each and affected ordinaryhost/publication/guard chain. Syntheticcaller;no ordinaryaction/nativeparity.",
         "integration": "not verified for original-save resume;790Aactual guarded Unity Title\u2192genuine Town05 private canonical graph/callback return/source@1644/3,nineblockresets,observedcallerunchanged,privateownersretired. Not full restored frame, warm native font/caller preservation or adoption.;fresh exact796Aactual guarded Title/Town05 restoresource8126instructions toSYSTEM4@2080/6,two temporarysources returned,observed catalogue copied,caller unchanged/privateownersretired. No AE/normal saved frame/adoption/gameplay.;exact guarded Unity810AactualTitle/Town05:103607source instructions,three helper/append callbacks,one actual rootAE\u2192TOWN@108/61(string pointer),callerunchanged/privateownersretired. No full source sequence/frame/gameplay/adoption acceptance.;814actual guarded Title/Town05completes both saved-source AE/redirects,304123instructions/129ordinary sources;Map component complete. No ordinary frame/adoption.;actual guarded Unity818A:sourceComplete2AE/callerdepth1/ordinaryFrames0;privateMovie count0/pendingfalse/modalAttachedfalse;callerunchanged/privateownersretired. No normal frame/gameplay/adoption.;actualUnity828AoriginalTown05/actualTitlecaller\u2192firstnativePresent+complete1024x576Townframe;callerunchanged/privateownersretired. Oldreset9verifierfailretained;offlineexact10revalidation passes. No adoption/ordinaryaction.;830selectedprivateTown05actualTitleordinarydayinput0\u21921+settledC8@BAC/freshownedTownframe/callerunchanged/retired verified. R21selectedintegrationclosed;normalGameSession/activeadoption/runtimevalidation and this row remaining scope unclosed.;831sameprivateTownVM/owner joinedfreshGameSessionboundbeforeclock/input/audio. ActualUnityTitle\u2192normalTick/Present/ordinaryday0\u21921/settledC8andidentical830framehash/callerunchanged/retirementpass. No normalUnityUpdate/Titleadoption/runtimevalidator/allhostlifetime closure.;834actualguardedTitle\u2192rawsavedmode/day+coherentframe receipt beforeold1A1dispatch\u2192oldpause/retirement\u2192newnormalUnityUpdate1674passes/day0\u21921/settledC8/freshTownframe\u2192newallhostretirement. Positiveoneshotonly;failure/repeat/livephysicalinput/manual/fullnative scope remains unaccepted.;835actualTitle/verifiedtransaction/reject-old-unchanged/duplicate/windowbind/day/settledframe/retirement and negativeauthorityretention pass. R04/R05selectedintegrationclosed;manualphysicalentry/repeatednativeUI/otherprofiles/native acceptance remains unfinished.;835manualuserlaunchstaysblack/loadinglabel;NEW L08same-profile startup/handoff verification required. Existing automated-path proof retained,manualreadyclaiminvalidated.;836guarded same-manual-startup legacyrepro and corrected visibleTitle/productioninput/load/day/retirement passed. L08selectedintegrationclosed. Prior835manualreadyclaim superseded;physical/persistent userretest still MUST, no acceptance closure for this row.;853selected originalMap02/ordinaryTownentry and Town05day0\u21921 verified on same canonical GameSession/Unitybinary;physicalMap entry/native/allprofiles/persistence/writing/broader requirement scope remains unfinished.;862selected originalField01samecanonicalGraph/firstframe/normalUnityminimap toggle-restore/retirement verified.853physicalMapload/Townentry confirmed;Fieldphysicalentry required. Broad native/allprofiles/persistence/writing/2s scope stays unfinished.;869selectedFieldintermediate visibility corrected and actualUnitypixels/ordinary input checked before/after;Map/Town samebinary regression. Parent completeness/physical/native/corpus/persistence/writing/2s scope remains unfinished.;875selectedoriginalWorkshop32firstframe/furniture/nativeinput/Townreturn and actualTitle replacement/windowbind/allretirement verified,samebinaryField/Map/Townregressions. Parent native/allprofiles/persistence/writer/physical completeness remains unfinished.",
         "gameplay": "not accepted;2026-10-29user confirmed836manual startup/SAVE05/ordinaryday retest. Scoped offered entry/physical input confirmation only;broader native/allprofiles/persistence/writing/performance unchanged.;2026-10-30user confirms offered853originalMapload/Townentry physicalcheck. Selected entry gate clears;broader native/audio/corpus/persistence/writing/2s acceptance unchanged.;2026-11-04user confirmed corrected869minimap disappears and returns correctly. Selected physical Field visibility retest clears;fullnative/corpus/writing/2s/C3 unchanged.;2026-11-04user confirms875originalWorkshoploads/CityreturnsTown/day0. Selected physicalentry gate clears;broader native/corpus/writing/2s/C3 acceptance unchanged."
@@ -1553,7 +1560,8 @@
         "Doc/CanonicalRestoreMinimap869.md",
         "Tools/Artifacts/Save870/user-confirmation-A.json",
         "Doc/CanonicalRestoreWorkshop875.md",
-        "Tools/Artifacts/Save876/user-confirmation-A.json"
+        "Tools/Artifacts/Save876/user-confirmation-A.json",
+        "Tools/Artifacts/Status961/milestone959-960.json"
       ],
       "introduced_session": "baseline724",
       "revealed_by": [],
@@ -1830,12 +1838,13 @@
       "target_level": "integration",
       "stages": {
         "implementation": "partial or unassessed",
-        "component": "not complete",
-        "integration": "not verified for original-save resume",
+        "component": "not complete;946-961 (2026-12-23): a restored session has no movie owner: arranging furniture stops at command 0x236, ARRANGE@2BB8 (dcb9e5f670ba2eeb9dc61789).",
+        "integration": "not verified for original-save resume;960-963 (2026-12-23): feedback movies run after a load since 963 (X57); modal films do not (X65).",
         "gameplay": "not accepted"
       },
       "evidence": [
-        "Doc/NativePresentationSaveMigration.md"
+        "Doc/NativePresentationSaveMigration.md",
+        "Tools/Artifacts/Status961/menus957.json"
       ],
       "introduced_session": "baseline724",
       "revealed_by": [],
@@ -1924,8 +1933,8 @@
       "target_level": "integration",
       "stages": {
         "implementation": "partial or unassessed;818new815restored-caller cleanup flag and817frame-only movie origin need versioned persistence before writes;frame-only journal serialization refuses before output. No writer enabled.;824privatepermit/observedinteractivehostpolicy must be reconstructed under versioned persistence/admission before writers;828framebuffer witness is diagnostic,not saved gameplay state. No writer enabled.;834newhosthandoverreceipt/claim/pause/activationandentering-confirmrelease-latchstate requires explicit versioned persistence or proved excluded-save-boundary policy before any writer;not native-file payload and no writergrant.",
-        "component": "not complete;943/944BactualTown nativecutoff1/quiescent globals/source/aliases and live day0\u21921 value/frame capture verified within private scope. NEWX53 requires authenticated19Ecomplete-owner staging;idle proof alone is insufficient.",
-        "integration": "not verified for original-save resume;944AexactUnityactualTitle32\u2192SystemLoad05/currentmaps/master0/alpha16/verifiedreplacement/Town0\u21921/nativeframeindicesbeforeandafter/retirementPASS. SamebinaryguardedVisualNovel66,Map02andField01pass. Noactual19E/fullpacket/writer/new-packetrestoration/native/corpus/restart/performance/generalL6acceptance.",
+        "component": "not complete;943/944BactualTown nativecutoff1/quiescent globals/source/aliases and live day0\u21921 value/frame capture verified within private scope. NEWX53 requires authenticated19Ecomplete-owner staging;idle proof alone is insufficient.;946-961 (2026-12-23): every packet field at the held command 19E is proved or the save is refused (Workshop 32, Town 5).",
+        "integration": "not verified for original-save resume;944AexactUnityactualTitle32\u2192SystemLoad05/currentmaps/master0/alpha16/verifiedreplacement/Town0\u21921/nativeframeindicesbeforeandafter/retirementPASS. SamebinaryguardedVisualNovel66,Map02andField01pass. Noactual19E/fullpacket/writer/new-packetrestoration/native/corpus/restart/performance/generalL6acceptance.;945C actual19E subset staging verified for original Workshop32 only;complete owners and Town19E remain open.;946-961 (2026-12-23): Workshop 32 saved and Town 5 saved with return to the Title in build 958B, test raster library. Workshop and Town only; full owner audit still open.",
         "gameplay": "not accepted"
       },
       "evidence": [
@@ -1933,7 +1942,11 @@
         "Doc/CanonicalRestoreOwners818.md",
         "Doc/CanonicalRestoreActivation834.md",
         "Doc/CanonicalCurrentSaveCapture943.md",
-        "Tools/Artifacts/Save944/integration-result-A.json"
+        "Tools/Artifacts/Save944/integration-result-A.json",
+        "Doc/CanonicalSaveCapture945.md",
+        "Tools/Artifacts/Save945/UnitySaveVerifiedD/execution.json",
+        "Tools/Artifacts/Status961/packet947-954.json",
+        "Tools/Artifacts/Status961/restart956-958.json"
       ],
       "introduced_session": "baseline724",
       "revealed_by": [],
@@ -1946,8 +1959,8 @@
         "M15",
         "X53"
       ],
-      "selected_route_priority": "P2",
-      "priority_scope": "Initial admitted ordinary SYSTEM4/TOWN construction and continuation; provisional pending corpus ranking. Proof stages and dependencies retained. P2 conditional/later writing; P3 adjacent/broad audit, not waived."
+      "selected_route_priority": "P0",
+      "priority_scope": "Initial admitted ordinary SYSTEM4/TOWN construction and continuation; provisional pending corpus ranking. Proof stages and dependencies retained. P2 conditional/later writing; P3 adjacent/broad audit, not waived. Promoted P2 to P0 on 2026-12-21 for the functional-saving route: source-established dependency, because no runtime encoder for the native payload exists and L5 cannot be reached without one. Not an ordinary-load blocker."
     },
     {
       "id": "W04",
@@ -1956,14 +1969,20 @@
       "requirement": "Opt-in development current-progress serializer under Ported Game/Saves or isolated root, versioned and complete-owner refused.",
       "target_level": "integration",
       "stages": {
-        "implementation": "partial or unassessed;818new815restored-caller cleanup flag and817frame-only movie origin need versioned persistence before writes;frame-only journal serialization refuses before output. No writer enabled.;824privatepermit/observedinteractivehostpolicy must be reconstructed under versioned persistence/admission before writers;828framebuffer witness is diagnostic,not saved gameplay state. No writer enabled.",
-        "component": "not complete",
-        "integration": "not verified for original-save resume",
+        "implementation": "partial or unassessed;818new815restored-caller cleanup flag and817frame-only movie origin need versioned persistence before writes;frame-only journal serialization refuses before output. No writer enabled.;824privatepermit/observedinteractivehostpolicy must be reconstructed under versioned persistence/admission before writers;828framebuffer witness is diagnostic,not saved gameplay state. No writer enabled.;2026-12-21: no runtime encoder for the native payload exists (Sys4NativeSaveContainer710 only reads). A typed packet model and encoder are in progress and unverified.;946-961 (2026-12-23): the native packet encoder (947), live packet producer (948, 954), slot store (949), shared files (952) and picture (955) exist, are opt-in for development and refuse incomplete owners. This replaces the statement that no encoder exists. Saving starts from the authored menu of a restored Workshop or Town (956).",
+        "component": "not complete;946-961 (2026-12-23): all 331 original payloads encode again byte for byte (2645 checks). Milestones 952, 958 and 960 pass headless except their listed open failures.",
+        "integration": "not verified for original-save resume;946-961 (2026-12-23): build CodexLoad958B wrote slot 7 from Workshop 32 into an isolated test folder; a new process loaded it. The writing run has the formal verdict FAIL_VERIFIER: its plan expected a marker that only a load can print (12cfac25a06b7e87e5b59b77). The corrected plan has not run. The row stays open with its dependencies G11-G14, M14, M15.",
         "gameplay": "not accepted"
       },
       "evidence": [
         "Doc/Save709.md",
-        "Doc/CanonicalRestoreOwners818.md"
+        "Doc/CanonicalRestoreOwners818.md",
+        "Doc/CanonicalSaveCapture945.md",
+        "Tools/Artifacts/Status961/packet947-954.json",
+        "Tools/Artifacts/Status961/files949-955.json",
+        "Tools/Artifacts/Status961/restart956-958.json",
+        "Doc/CanonicalSavePacket954.md",
+        "Doc/CanonicalSaveFiles952.md"
       ],
       "introduced_session": "baseline724",
       "revealed_by": [],
@@ -1975,8 +1994,8 @@
         "M14",
         "M15"
       ],
-      "selected_route_priority": "P2",
-      "priority_scope": "Initial admitted ordinary SYSTEM4/TOWN construction and continuation; provisional pending corpus ranking. Proof stages and dependencies retained. P2 conditional/later writing; P3 adjacent/broad audit, not waived."
+      "selected_route_priority": "P0",
+      "priority_scope": "Initial admitted ordinary SYSTEM4/TOWN construction and continuation; provisional pending corpus ranking. Proof stages and dependencies retained. P2 conditional/later writing; P3 adjacent/broad audit, not waived. Promoted P2 to P0 on 2026-12-21 for the functional-saving route: source-established dependency, because no runtime encoder for the native payload exists and L5 cannot be reached without one. Not an ordinary-load blocker."
     },
     {
       "id": "W05",
@@ -1986,12 +2005,14 @@
       "target_level": "integration",
       "stages": {
         "implementation": "partial or unassessed",
-        "component": "not complete",
-        "integration": "not verified for original-save resume",
+        "component": "not complete;946-961 (2026-12-23): headless, all saved integers and strings are equal after a save, a process end and a load (956 workshop test, 954 reload).",
+        "integration": "not verified for original-save resume;946-961 (2026-12-23): first Unity round trip: save in the Workshop, normal exit, new process, load, one ordinary action (return to Town). Compared were only mode, day, money and item counts. A round trip that compares all saved values in Unity is open.",
         "gameplay": "not accepted"
       },
       "evidence": [
-        "Doc/Save709.md"
+        "Doc/Save709.md",
+        "Tools/Artifacts/Status961/restart956-958.json",
+        "Tools/Artifacts/Save958/compare-read.json"
       ],
       "introduced_session": "baseline724",
       "revealed_by": [],
@@ -2006,15 +2027,17 @@
       "requirement": "Native numbered DAT/STH/shared/read-text/INI export formats and overwrite/backup/quick/auto policy, where enabled by scope.",
       "target_level": "integration",
       "stages": {
-        "implementation": "partial or unassessed",
-        "component": "not complete;758batchedobservedrootgraph:16freshfunctions2921instructions/40safetychecks/all8processesretired;GraphC264entries/115pinned/1050edges/421frontierrecords. Notexhaustive/semanticclosure. NEW W10pairedslotcopy/delete revealed;oldrowretained;761startup/configuration/sharedlookupaudit:7fixedexports2263instructions/40safetychecks/all8processesretired.327syntheticconstructorchecks103integer+15stringregistrations;not effective config/runtime closure. NEW R12fallbackglobal lifecycle;fixedshared/read-texttemp-current-backup rotation paths retained.;761native40CBB0caller primary/backupopen-decodefallback,primarysuccessbackupcopy andRT.DAT-onlybranch retained;NEW L07explicitread-initiatedwritetransaction gate",
-        "integration": "not verified for original-save resume",
+        "implementation": "partial or unassessed;946-961 (2026-12-23): numbered DAT and STH, SAVE.DAT and RT.DAT with backup, overwrite after the authored question, recovery after an interrupted save. Quick, automatic and INI writing do not exist.",
+        "component": "not complete;758batchedobservedrootgraph:16freshfunctions2921instructions/40safetychecks/all8processesretired;GraphC264entries/115pinned/1050edges/421frontierrecords. Notexhaustive/semanticclosure. NEW W10pairedslotcopy/delete revealed;oldrowretained;761startup/configuration/sharedlookupaudit:7fixedexports2263instructions/40safetychecks/all8processesretired.327syntheticconstructorchecks103integer+15stringregistrations;not effective config/runtime closure. NEW R12fallbackglobal lifecycle;fixedshared/read-texttemp-current-backup rotation paths retained.;761native40CBB0caller primary/backupopen-decodefallback,primarysuccessbackupcopy andRT.DAT-onlybranch retained;NEW L07explicitread-initiatedwritetransaction gate;946-961 (2026-12-23): I/O errors, process end at every step, foreign writers and recovery pass headless. Open: the old picture stays when only the picture fails (D5); result 4 instead of native 1 when a slot cannot be opened (D3); a slot that another program changes right after writing can be dropped (D6).",
+        "integration": "not verified for original-save resume;946-961 (2026-12-23): only through the isolated Unity test folders of build 958B. The original game has not read these files.",
         "gameplay": "not accepted"
       },
       "evidence": [
         "Doc/NativeSaveImport710.md",
         "Doc/SaveLoadInvestigation758.md",
-        "Doc/SaveLoadStartup761.md"
+        "Doc/SaveLoadStartup761.md",
+        "Tools/Artifacts/Status961/files949-955.json",
+        "Tools/Artifacts/Status961/restart956-958.json"
       ],
       "introduced_session": "baseline724",
       "revealed_by": [],
@@ -2031,11 +2054,12 @@
       "stages": {
         "implementation": "partial or unassessed",
         "component": "not complete",
-        "integration": "not verified for original-save resume",
+        "integration": "not verified for original-save resume;946-961 (2026-12-23): shipping writes stay closed. Every write goes to an isolated test folder or needs the development launcher.",
         "gameplay": "not accepted"
       },
       "evidence": [
-        "Doc/Save709.md"
+        "Doc/Save709.md",
+        "Tools/Artifacts/Status961/milestone959-960.json"
       ],
       "introduced_session": "baseline724",
       "revealed_by": [],
@@ -2124,9 +2148,9 @@
       "requirement": "Select correct numbered DAT/STH/shared/read-text/INI combination, admission and failure diagnostics without protected preview exposure.",
       "target_level": "integration",
       "stages": {
-        "implementation": "partial or unassessed;opt-in734header-only metadata owner and actualVMoutputs,default663owner unchanged;735opt-in header-only BMP24black producer and native file-resource lifetime;default guards unchanged;736early inputguard/exactpinnedTownrow+nativeconfirmation diagnostic,1A1effect remainsrefused;737exactcaller/private733preparation diagnostic;783 same saved VM/registry/manager canonical core join and exact saved range/embedded view, unknown physical B5D0 retained;784 explicit scoped B7 private-owner continuation, no general execution/adoption grant",
-        "component": "not complete;733B read-only DAT/INI/effective-script/frame/callback preparation:329safe candidates and2protected refusals across331slots;shared/history/thumbnail completeness not established;734D6489original-header/alias/failure/source checks,331slots;735B2346checks/331STHheaders,lifecycle/status/descriptor preservation;no original pixel read;761native40CBB0caller primary/backupopen-decodefallback,primarysuccessbackupcopy andRT.DAT-onlybranch retained;NEW L07explicitread-initiatedwritetransaction gate;761consolidated327constructor+470fallback+2336sharedcallerchecks/128callercombinations;3930graphchecks. GraphH43roots359entries158pinned1890edges633frontiers,201missingexports. Explicitcalleecontracts/zeroentrycatalogscope;no whole-native/runtime/caller/transaction closure.;767frozenB871542scopedchecks/fourauthenticsharedinputs/effectiveS4IC/strictbyte-roundtrip/freshthreadone-shotmaps/actualsynthetic1A3and1AA. Source-selectionreviewdefect corrected:invalidsuppliedprimaryrefuses,onlyunavailableprimaryselectsbackup;typednativedecodefailureselectionunfinished.;768frozenB873317checks incl1763new/allfoursharedstring sets/exactbytes/private-use literal/budget/thread/copy and12Workshopplannerregressions. Afixturecompiletypingfailurepreserved;freshBcorrectsnullarraytypeonly.;783B corpus329joins/331slots/15metadata representatives, view/guard regressions;784 exact binary retry advances authentic callback B7@228 to A0@240 with SYNTHETIC caller snapshot/private physical Sound. Not L1/L2 or actual Title caller/native preservation",
-        "integration": "not verified for original-save resume;734UnityAactualTitleLoad\u219210header queries/2920bytes\u2192existing1AFguard;full file combination/loading not verified;735UnityBactualTitleLoad10DATheaders/10opaque thumbnails\u2192publishedSAVEB0Cpoll;full formats/pixel parity/load not verified;736UnityCactualTitleLoad\u2192slot5\u2192two-rowconfirmation\u2192metadata recheck/preload\u21921A1@2D28guard;default rowdenial independent samebinary;737UnityAactual guarded UI\u2192private candidate/services\u219212instructions/B7;normal1A1 remains guarded;767BfreshUnitybuildpassed;exactguardedplayer125251ints460stringsboundbeforeroot,thenSAVE17529opcode204@650CdirectFailure1unpreparednonliteralstring. Priorprivatecallbackproofnotreached. NEW X11preparedtext/glyphdependency. No resumedgameplay/adoption/nativewholelifecycle.;exact768AguardedUnity460sharedtextinputs/24newvocabentriesbeforeframes;priorSAVE204650Cpasses,actualTitleslot5/privatecandidate125251ints460strings/read-textindependent/zeroresources/12callbackinstructions/B7@228andouter1A1@2D28refusal;observedcallerunchanged/privateownersretired. No fullnative/sharedlifecycle/resumedgameplay/adoption grant.",
+        "implementation": "partial or unassessed;opt-in734header-only metadata owner and actualVMoutputs,default663owner unchanged;735opt-in header-only BMP24black producer and native file-resource lifetime;default guards unchanged;736early inputguard/exactpinnedTownrow+nativeconfirmation diagnostic,1A1effect remainsrefused;737exactcaller/private733preparation diagnostic;783 same saved VM/registry/manager canonical core join and exact saved range/embedded view, unknown physical B5D0 retained;784 explicit scoped B7 private-owner continuation, no general execution/adoption grant;946-961 (2026-12-23): 946 admits non-story saves by saved facts instead of pinned file hashes.",
+        "component": "not complete;733B read-only DAT/INI/effective-script/frame/callback preparation:329safe candidates and2protected refusals across331slots;shared/history/thumbnail completeness not established;734D6489original-header/alias/failure/source checks,331slots;735B2346checks/331STHheaders,lifecycle/status/descriptor preservation;no original pixel read;761native40CBB0caller primary/backupopen-decodefallback,primarysuccessbackupcopy andRT.DAT-onlybranch retained;NEW L07explicitread-initiatedwritetransaction gate;761consolidated327constructor+470fallback+2336sharedcallerchecks/128callercombinations;3930graphchecks. GraphH43roots359entries158pinned1890edges633frontiers,201missingexports. Explicitcalleecontracts/zeroentrycatalogscope;no whole-native/runtime/caller/transaction closure.;767frozenB871542scopedchecks/fourauthenticsharedinputs/effectiveS4IC/strictbyte-roundtrip/freshthreadone-shotmaps/actualsynthetic1A3and1AA. Source-selectionreviewdefect corrected:invalidsuppliedprimaryrefuses,onlyunavailableprimaryselectsbackup;typednativedecodefailureselectionunfinished.;768frozenB873317checks incl1763new/allfoursharedstring sets/exactbytes/private-use literal/budget/thread/copy and12Workshopplannerregressions. Afixturecompiletypingfailurepreserved;freshBcorrectsnullarraytypeonly.;783B corpus329joins/331slots/15metadata representatives, view/guard regressions;784 exact binary retry advances authentic callback B7@228 to A0@240 with SYNTHETIC caller snapshot/private physical Sound. Not L1/L2 or actual Title caller/native preservation;946-961 (2026-12-23): 220 admission checks. With 957, 150 of 151 non-story saves load headless; only save 60 is refused, by the 946 admission rule.",
+        "integration": "not verified for original-save resume;734UnityAactualTitleLoad\u219210header queries/2920bytes\u2192existing1AFguard;full file combination/loading not verified;735UnityBactualTitleLoad10DATheaders/10opaque thumbnails\u2192publishedSAVEB0Cpoll;full formats/pixel parity/load not verified;736UnityCactualTitleLoad\u2192slot5\u2192two-rowconfirmation\u2192metadata recheck/preload\u21921A1@2D28guard;default rowdenial independent samebinary;737UnityAactual guarded UI\u2192private candidate/services\u219212instructions/B7;normal1A1 remains guarded;767BfreshUnitybuildpassed;exactguardedplayer125251ints460stringsboundbeforeroot,thenSAVE17529opcode204@650CdirectFailure1unpreparednonliteralstring. Priorprivatecallbackproofnotreached. NEW X11preparedtext/glyphdependency. No resumedgameplay/adoption/nativewholelifecycle.;exact768AguardedUnity460sharedtextinputs/24newvocabentriesbeforeframes;priorSAVE204650Cpasses,actualTitleslot5/privatecandidate125251ints460strings/read-textindependent/zeroresources/12callbackinstructions/B7@228andouter1A1@2D28refusal;observedcallerunchanged/privateownersretired. No fullnative/sharedlifecycle/resumedgameplay/adoption grant.;946-961 (2026-12-23): slot 106 (Town, day 26) loaded in Unity build 946D and advanced one day.",
         "gameplay": "not accepted"
       },
       "evidence": [
@@ -2139,7 +2163,9 @@
         "Doc/SaveLoadStartup761.md",
         "Doc/NativeSharedStartup767.md",
         "Doc/NativeSharedText768.md",
-        "Doc/CanonicalRestoreConstruction783.md"
+        "Doc/CanonicalRestoreConstruction783.md",
+        "Tools/Artifacts/Status961/admission946.json",
+        "Tools/Artifacts/Status961/menus957.json"
       ],
       "introduced_session": "baseline724",
       "revealed_by": [],
@@ -2155,7 +2181,7 @@
       "target_level": "integration",
       "stages": {
         "implementation": "partial or unassessed;757 fixes existing caller observation gap:freezeRNG/hostflags/inputslot/framecount withaudio beforeVFSpreparation;checkbeforepublishingboundary. Scope remainsobservedmanagedfields,notfullcallerhash/nativepreservation/rollback. B7/adoption/writes stillguarded;762freezeobservedcanonicalcurrent-datamaps beforeVFS;copyintofreshcandidate actualdictionaryowners,one-shot/privateonly;no numberedglobalwrite;764VMownsoneReadTextDB/layoutrequiresreferenceidentity. Fullobservedqueue/maps snapshot beforeVFS,one-shotcopyinto samefreshcandidateDB andwholeobservedcallercompare;no diskRTreapply/nativepreservation/adoptiongrant.;819\u2013828samecanonicalcoldsource/font/direct/ADV/images+observedmessage/hostpolicy+privateordinaryframepermit;publiccandidate/adoption/writersremainblocked. Ownedfirst-framepublication/witnessretiredbeforedevice.",
-        "component": "not complete;756normal string/tree helpercontracts:257825syntheticassertions/7121cases,9numericfunctions675instructions(127new),40safetychecks/all8ownedprocessesretired. Mode3clearedstringaliasbranch empty;capacity/terminator/allocationwrapper andsignedtree/rawpayload/duplicate-retention verified withininitializedsyntheticownership. Actualheapaliases/lifetime/caller/resource/virtual/clock/backend/error closure remainseparate;no requirementclosed;757freshHeadlessB6613checks pass,includingactualVFSinterveningRNGmutation/refusal. FailedHeadlessAadapteromittedappendmountinterface;retained/correctedwithoutweakeningadmission. Sourcejoin maps756string/treewrites tofreshcandidate dictionaries/recordclones/frameowners;fullgraphunproven;761native40CBB0caller primary/backupopen-decodefallback,primarysuccessbackupcopy andRT.DAT-onlybranch retained;NEW L07explicitread-initiatedwritetransaction gate;7626632passingchecks onsinglefrozenDLLacrossretainedstages:12packet/30boundary/2615normal-contextobserved/3962preparation/13guards. InterveningVFSmapmutation/refusal,actual1A2/1A9stores,nonalias,budgets;restricteddevicefailure retained;764506926headless+2666normal-contextsameDLLassertions:grown/compactedqueue/rawflags/staleslots/cursor/counters/nonalias/budget andactualVFSintervention/foreignlayoutownerrefusal;existingSkip/controls/history/timers/guardsregressions.;frozen828genuineMap/Townsharedprobe:firstnativePresent+ownedRGBA,43selectedchecks each and affected ordinaryhost/publication/guard chain. Syntheticcaller;no ordinaryaction/nativeparity.",
+        "component": "not complete;756normal string/tree helpercontracts:257825syntheticassertions/7121cases,9numericfunctions675instructions(127new),40safetychecks/all8ownedprocessesretired. Mode3clearedstringaliasbranch empty;capacity/terminator/allocationwrapper andsignedtree/rawpayload/duplicate-retention verified withininitializedsyntheticownership. Actualheapaliases/lifetime/caller/resource/virtual/clock/backend/error closure remainseparate;no requirementclosed;757freshHeadlessB6613checks pass,includingactualVFSinterveningRNGmutation/refusal. FailedHeadlessAadapteromittedappendmountinterface;retained/correctedwithoutweakeningadmission. Sourcejoin maps756string/treewrites tofreshcandidate dictionaries/recordclones/frameowners;fullgraphunproven;761native40CBB0caller primary/backupopen-decodefallback,primarysuccessbackupcopy andRT.DAT-onlybranch retained;NEW L07explicitread-initiatedwritetransaction gate;7626632passingchecks onsinglefrozenDLLacrossretainedstages:12packet/30boundary/2615normal-contextobserved/3962preparation/13guards. InterveningVFSmapmutation/refusal,actual1A2/1A9stores,nonalias,budgets;restricteddevicefailure retained;764506926headless+2666normal-contextsameDLLassertions:grown/compactedqueue/rawflags/staleslots/cursor/counters/nonalias/budget andactualVFSintervention/foreignlayoutownerrefusal;existingSkip/controls/history/timers/guardsregressions.;frozen828genuineMap/Townsharedprobe:firstnativePresent+ownedRGBA,43selectedchecks each and affected ordinaryhost/publication/guard chain. Syntheticcaller;no ordinaryaction/nativeparity.;946-961 (2026-12-23): 150 non-story saves construct and publish a first frame headless; this is not continued play. Story events after such a load are refused (G15).",
         "integration": "not verified for original-save resume;757AfreshUnityexactbinaryTitle-slot5private12instructionprefix/B7guard;scopedcallerunchanged/privateownersretired. No resumedgameplay/adoption. FB092:1724rows/7slow/3>=33/max136.621ms retained;private368.9425msnotfullload;exact762BUnityTitle-slot5privatecandidate2017integer/2stringmaps,authored4F1entrypresent/countsmatch;completeobservedcallermapsunchanged throughpreparation/prefix. Same12instructions/B7@228/outer1A1@2D28refusal;notnativepreservation/fullprofileimport/AE/adoption;exact764AUnityTitle-slot5independentmatchingReadTextDB,0scripts/0queue/capacity256. NonzeroDBcoveragecomponentonly. Same12callbackinstructions/B7@228/outer1A1@2D28refusal/callerobservedunchanged/privateownersretired. FullRTstartup/merge/nativepreservation/gameplayremainunverified.;actualUnity828AoriginalTown05/actualTitlecaller\u2192firstnativePresent+complete1024x576Townframe;callerunchanged/privateownersretired. Oldreset9verifierfailretained;offlineexact10revalidation passes. No adoption/ordinaryaction.;830selectedprivateTown05actualTitleordinarydayinput0\u21921+settledC8@BAC/freshownedTownframe/callerunchanged/retired verified. R21selectedintegrationclosed;normalGameSession/activeadoption/runtimevalidation and this row remaining scope unclosed.;831sameprivateTownVM/owner joinedfreshGameSessionboundbeforeclock/input/audio. ActualUnityTitle\u2192normalTick/Present/ordinaryday0\u21921/settledC8andidentical830framehash/callerunchanged/retirementpass. No normalUnityUpdate/Titleadoption/runtimevalidator/allhostlifetime closure.;833selectedprivateTownsinglecanonicalgraph/Sound/rawTimingownedandretiredthroughGameSession verified(actualTitleUnity);R02selectedintegrationclosed. Thisrow/runtimevalidator/normalUnityUpdate/activeTitleadoption/native/persistence scope remains unclosed.;834actualguardedTitle\u2192rawsavedmode/day+coherentframe receipt beforeold1A1dispatch\u2192oldpause/retirement\u2192newnormalUnityUpdate1674passes/day0\u21921/settledC8/freshTownframe\u2192newallhostretirement. Positiveoneshotonly;failure/repeat/livephysicalinput/manual/fullnative scope remains unaccepted.;835actualTitle/verifiedtransaction/reject-old-unchanged/duplicate/windowbind/day/settledframe/retirement and negativeauthorityretention pass. R04/R05selectedintegrationclosed;manualphysicalentry/repeatednativeUI/otherprofiles/native acceptance remains unfinished.;853selected originalMap02/ordinaryTownentry and Town05day0\u21921 verified on same canonical GameSession/Unitybinary;physicalMap entry/native/allprofiles/persistence/writing/broader requirement scope remains unfinished.;862selected originalField01samecanonicalGraph/firstframe/normalUnityminimap toggle-restore/retirement verified.853physicalMapload/Townentry confirmed;Fieldphysicalentry required. Broad native/allprofiles/persistence/writing/2s scope stays unfinished.;869selectedFieldintermediate visibility corrected and actualUnitypixels/ordinary input checked before/after;Map/Town samebinary regression. Parent completeness/physical/native/corpus/persistence/writing/2s scope remains unfinished.;875selectedoriginalWorkshop32firstframe/furniture/nativeinput/Townreturn and actualTitle replacement/windowbind/allretirement verified,samebinaryField/Map/Townregressions. Parent native/allprofiles/persistence/writer/physical completeness remains unfinished.;913actualTitle61and66 selected guardedstory reconstruction/replacement/normalUnityoneack/retirement pass. BroaderSC0000rootcall/newsource/caller closure remainsX48;parent notclosed.;916selectedoriginal00 rootG4F6callto11543/SC2000 nowpreprepared/hashverified andnormalUnityoneack/day1/retirement pass. X45/X48selectedintegrationclosed;complete allowner/callback/source graph remains unproved.",
         "gameplay": "not accepted;2026-11-04user confirms875originalWorkshoploads/CityreturnsTown/day0. Selected physicalentry gate clears;broader native/corpus/writing/2s/C3 acceptance unchanged."
       },
@@ -2191,14 +2217,14 @@
         "Tools/Artifacts/Frontend576/CodexLoad916Story00PlayerA/execution.json",
         "Tools/Artifacts/Frontend576/CodexLoad916Story66PlayerA/execution.json",
         "Tools/Artifacts/Save916/BudgetA/execution.json",
-        "Tools/Artifacts/Save916/UnityBudgetA/execution.json"
+        "Tools/Artifacts/Save916/UnityBudgetA/execution.json",
+        "Tools/Artifacts/Status961/menus957.json"
       ],
       "introduced_session": "baseline724",
       "revealed_by": [],
       "blocking_dependencies": [
         "X45",
-        "X46",
-        "X48"
+        "X46"
       ],
       "selected_route_priority": "P0",
       "priority_scope": "Initial admitted ordinary SYSTEM4/TOWN construction and continuation; provisional pending corpus ranking. Proof stages and dependencies retained. P2 conditional/later writing; P3 adjacent/broad audit, not waived."
@@ -2210,15 +2236,17 @@
       "requirement": "Malformed/incompatible/missing resource and interrupted load preserve active session; reject before adoption.",
       "target_level": "integration",
       "stages": {
-        "implementation": "partial or unassessed;737scoped observed caller-state comparison after private prefix;738failedphysicalsettingattempt consumed;legacy prefix cannot bypass failedsetup",
-        "component": "not complete;73861newactual private Sound/owner/failure checks plus existing725/726regressionsPASS",
+        "implementation": "partial or unassessed;737scoped observed caller-state comparison after private prefix;738failedphysicalsettingattempt consumed;legacy prefix cannot bypass failedsetup;946-961 (2026-12-23): a failed load stops and joins the menu image reader (957); a damaged own picture no longer stops the session (959 fix-1).",
+        "component": "not complete;73861newactual private Sound/owner/failure checks plus existing725/726regressionsPASS;946-961 (2026-12-23): missing, locked, damaged, truncated and empty images, a failed load and a second load pass in milestone 960. Open: a damaged picture in the imported snapshot still stops the Title.",
         "integration": "not verified for original-save resume;737UnityAobserved RNG/frame/input/flags/fade/timer/backendidentity unchanged;full failure/adoption isolation remains open;61newcomponentchecks include pending-work refusal with no physical gain change/no binding;complete interrupted-load/active-session isolation remains open",
         "gameplay": "not accepted"
       },
       "evidence": [
         "Doc/Save709.md",
         "Doc/NativeLoadBoundary737.md",
-        "Doc/NativeSaveSound738.md"
+        "Doc/NativeSaveSound738.md",
+        "Tools/Artifacts/Status961/menus957.json",
+        "Tools/Artifacts/Status961/milestone959-960.json"
       ],
       "introduced_session": "baseline724",
       "revealed_by": [],
@@ -2272,8 +2300,8 @@
       "target_level": "gameplay",
       "stages": {
         "implementation": "partial or unassessed;762freezeobservedcanonicalcurrent-datamaps beforeVFS;copyintofreshcandidate actualdictionaryowners,one-shot/privateonly;no numberedglobalwrite;764VMownsoneReadTextDB/layoutrequiresreferenceidentity. Fullobservedqueue/maps snapshot beforeVFS,one-shotcopyinto samefreshcandidateDB andwholeobservedcallercompare;no diskRTreapply/nativepreservation/adoptiongrant.",
-        "component": "not complete;7626632passingchecks onsinglefrozenDLLacrossretainedstages:12packet/30boundary/2615normal-contextobserved/3962preparation/13guards. InterveningVFSmapmutation/refusal,actual1A2/1A9stores,nonalias,budgets;restricteddevicefailure retained;764506926headless+2666normal-contextsameDLLassertions:grown/compactedqueue/rawflags/staleslots/cursor/counters/nonalias/budget andactualVFSintervention/foreignlayoutownerrefusal;existingSkip/controls/history/timers/guardsregressions.;923Luna/primaryexisting-ownerreviewretainsactualsecondvalidatedloadboundary/currentmap transfer asL06dependency. Extra synthetic clone/consumer test overlaps762/767/920andwasnotrun. No newgame/ending/NG+/disklifetime inference.",
-        "integration": "not verified for original-save resume;exact762BUnityTitle-slot5privatecandidate2017integer/2stringmaps,authored4F1entrypresent/countsmatch;completeobservedcallermapsunchanged throughpreparation/prefix. Same12instructions/B7@228/outer1A1@2D28refusal;notnativepreservation/fullprofileimport/AE/adoption;exact764AUnityTitle-slot5independentmatchingReadTextDB,0scripts/0queue/capacity256. NonzeroDBcoveragecomponentonly. Same12callbackinstructions/B7@228/outer1A1@2D28refusal/callerobservedunchanged/privateownersretired. FullRTstartup/merge/nativepreservation/gameplayremainunverified.;932CactualfirstrestoredWorkshop32->authoredSystemLoad05:all125251sharedintegers/460strings includingpage3->0 survivebeforesecondreplacement,currentmaster0/alpha16preserved,independentemptyreadhistory/allownersretired/Town0to1PASS. Fullsemanticglobalsettings/CGcatalog/ending/NG+lifetime,newgame/restart/writer/corpus/native/performance notclosed.;933sameguardedsecond-loadregressionPASSaftermanualcounterpartintegrationandfirstrestoredindefinite-liveclockpolicy. Currentmaster/alpha/fullmaps preserved;emptyhistoryonly. Newseparate933manualCMDand8oldCMDcheck-onlyPASS;physicalinputmustbeforemanualacceptance.;935 same selected two-load route preserves outcome/current data/owners; factory49.329/48.927s\u219228.523/28.066s, setup31.925s;guarded66 regression pass. All slow FB386\u2013403;2s/ordinary hard intervals/writing/restart/native/fullgraph/corpus/C3 remain open.;940same-binary five selected mode continuations/guarded story/repeatedLoad/current maps/retirement verified. Factory26.833/25.138s,setup39.633s;2s open. OrdinaryTitle/Workshop/Map hard samples retained throughFB426;no new user adoption.942storage bytes do not promote gameplay persistence.;944AexactUnityactualTitle32\u2192SystemLoad05/currentmaps/master0/alpha16/verifiedreplacement/Town0\u21921/nativeframeindicesbeforeandafter/retirementPASS. SamebinaryguardedVisualNovel66,Map02andField01pass. Noactual19E/fullpacket/writer/new-packetrestoration/native/corpus/restart/performance/generalL6acceptance.",
+        "component": "not complete;7626632passingchecks onsinglefrozenDLLacrossretainedstages:12packet/30boundary/2615normal-contextobserved/3962preparation/13guards. InterveningVFSmapmutation/refusal,actual1A2/1A9stores,nonalias,budgets;restricteddevicefailure retained;764506926headless+2666normal-contextsameDLLassertions:grown/compactedqueue/rawflags/staleslots/cursor/counters/nonalias/budget andactualVFSintervention/foreignlayoutownerrefusal;existingSkip/controls/history/timers/guardsregressions.;923Luna/primaryexisting-ownerreviewretainsactualsecondvalidatedloadboundary/currentmap transfer asL06dependency. Extra synthetic clone/consumer test overlaps762/767/920andwasnotrun. No newgame/ending/NG+/disklifetime inference.;946-961 (2026-12-23): 956 quit, restart, load menu and return to the Title pass headless.",
+        "integration": "not verified for original-save resume;exact762BUnityTitle-slot5privatecandidate2017integer/2stringmaps,authored4F1entrypresent/countsmatch;completeobservedcallermapsunchanged throughpreparation/prefix. Same12instructions/B7@228/outer1A1@2D28refusal;notnativepreservation/fullprofileimport/AE/adoption;exact764AUnityTitle-slot5independentmatchingReadTextDB,0scripts/0queue/capacity256. NonzeroDBcoveragecomponentonly. Same12callbackinstructions/B7@228/outer1A1@2D28refusal/callerobservedunchanged/privateownersretired. FullRTstartup/merge/nativepreservation/gameplayremainunverified.;932CactualfirstrestoredWorkshop32->authoredSystemLoad05:all125251sharedintegers/460strings includingpage3->0 survivebeforesecondreplacement,currentmaster0/alpha16preserved,independentemptyreadhistory/allownersretired/Town0to1PASS. Fullsemanticglobalsettings/CGcatalog/ending/NG+lifetime,newgame/restart/writer/corpus/native/performance notclosed.;933sameguardedsecond-loadregressionPASSaftermanualcounterpartintegrationandfirstrestoredindefinite-liveclockpolicy. Currentmaster/alpha/fullmaps preserved;emptyhistoryonly. Newseparate933manualCMDand8oldCMDcheck-onlyPASS;physicalinputmustbeforemanualacceptance.;935 same selected two-load route preserves outcome/current data/owners; factory49.329/48.927s\u219228.523/28.066s, setup31.925s;guarded66 regression pass. All slow FB386\u2013403;2s/ordinary hard intervals/writing/restart/native/fullgraph/corpus/C3 remain open.;940same-binary five selected mode continuations/guarded story/repeatedLoad/current maps/retirement verified. Factory26.833/25.138s,setup39.633s;2s open. OrdinaryTitle/Workshop/Map hard samples retained throughFB426;no new user adoption.942storage bytes do not promote gameplay persistence.;944AexactUnityactualTitle32\u2192SystemLoad05/currentmaps/master0/alpha16/verifiedreplacement/Town0\u21921/nativeframeindicesbeforeandafter/retirementPASS. SamebinaryguardedVisualNovel66,Map02andField01pass. Noactual19E/fullpacket/writer/new-packetrestoration/native/corpus/restart/performance/generalL6acceptance.;946-961 (2026-12-23): Town 5 save, return to the Title by 009 and load ran in build 958B with exit 0, but the formal verdict is FAIL_VERIFIER because of the same plan fault (71ba2fd0ed12216fc2808fd8). The repeat with the corrected plan is open.",
         "gameplay": "not accepted;934userconfirms933physicalWorkshopSystemLoad05/Town0Days/1Dayactionworks. Selectedmanualgateaccepted;notgeneralreload/thirdload/TitleReturn/native/writer/restart/fullL6.;936 user confirms935selected32\u2192WorkshopSystemLoad05\u2192Town1Day loads visibly shorter and gameplay works. Selected partial correction accepted;not2s or general native/persistence/performance acceptance."
       },
       "evidence": [
@@ -2287,7 +2315,8 @@
         "Tools/Artifacts/Save935/integration-result-A.json",
         "Tools/Artifacts/Save936/user-acceptance-A.json",
         "Tools/Artifacts/Save942/integration-result-A.json",
-        "Tools/Artifacts/Save944/integration-result-A.json"
+        "Tools/Artifacts/Save944/integration-result-A.json",
+        "Tools/Artifacts/Status961/restart956-958.json"
       ],
       "introduced_session": "baseline724",
       "revealed_by": [],
@@ -2371,9 +2400,9 @@
       "requirement": "Every original save loads within2s or authored jingle/transition, measured action/launch to complete render/input/audio readiness.",
       "target_level": "gameplay",
       "stages": {
-        "implementation": "partial or unassessed;935 synchronous full-query glyph memo with independent captured packets; no cross-session cache, lazy gameplay work or writer.",
-        "component": "not complete;935145affectedchecks and genuine32 graph/profile/packet/refusal count equality pass;not native raster or full loading acceptance.",
-        "integration": "not verified for original-save resume;767failedguardedrouteapprox49.9ssetup,FB0961376complete/7slow/2>=33/max104.601ms/1partial. No readiness/performanceacceptance.;768FB0971461complete/7slow/3>=33/max94.133ms/0partial;35797.0132mssetup/347.4198msprivateintervalnotfullreadiness;no2s/33msacceptance.;790FB0981774complete/5slow/3>=33/max143.167ms/0partial;520.526msprivateinterval not totalreadiness;2s/33msgates remain.;796FB0991465complete/5slow/2>=33/max102.063ms/0partial;634.7965msprivateinterval not fullreadiness;startup/2s/33ms remain.;810FB1001924complete/6slow/3>=33/max108.743ms/0partial;not fullreadiness or resumed-gameplay acceptance.;814FB1011413complete/8slow/3>=33/max102.631ms/0partial;no gameplay/2s/33ms acceptance.;818FB1021441complete/8slow/3>=33/max104.512ms/0partial;not gameplay/2s/33ms acceptance.;828FB103headless2>=33max72.2079;FB104outer1756complete5slow2>=33max103.12;FB105private25complete1>=33max65.0523;private14.1006s/startup41.7723s,not2s/33msacceptance.;FB108\u2013111allslowrowsretained,830actualprivate68.3529msfirstframe/outer90.746ms;total2s/hard33msnotaccepted.;FB115\u2013118retainsallmeasuredslowrows;failed832ownedfirstcostsunexported/explicitunknown.833budgetpreflightinstrumented;actualprivatefirst69.304ms/outer100.653ms/private15.0823s/setup34.3115s not2s/33msacceptance.;FB119\u2013121allavailablemeasuredslowrowsledgered;restoredUpdate1674rows3slow0>=33max22.395ms,oldload15251.439ms. Privateprecommitfirst-probecostsunexported/explicitcoveragefailure;fixnextchangedprofile. No2s/broad33msacceptance.;FB122\u2013127allavailablecompletemeasurementsledgered;active1651rows2slow0>=33max18.685ms;privatefirst54.8024/45.4791ms,oldload14798.574/15479.333ms. Earlier834privatecostgapretained;no2s/broad33msacceptance.;836FB128\u2013131retain all complete >16.67ms,legacy1partialunknown;restored1826rows2slow0>=33/max19.017ms. Startupjournal36.96s/oldload14.77s/private72.96ms remain unaccepted;no2s/broad33ms closure.;853selected live Map25.545ms/Town25.37ms maxima,0>=33;allcomplete slow samples retained.849active124ms failure retained;loading/private/headless costs and838lost samples remain unaccepted/unknown. No whole-game/2s/native/C3 closure.;862Field/Map/Town active complete journals all below33ms/no partialrows;all retained slow samples ledgered. Private/setup/loading costs exceedtargets and remain scoped unaccepted,not hidden.2s/native/whole-game/C3remain open.;869normalField/Map/Town active journals below33ms/no partials;all retained863\u2013869slow complete setup/private/diagnostic/active measurements ledgered separately. Explicit GPU pixel diagnostic overhead excluded from normal profile. Startup/load still tensofseconds;2s/native/wholegame/C3 open.;875four normalactive complete journals all below33ms/no partialrows;allretained870\u2013875slow measurements ledgered. Setup/loading stilltensofseconds;2s/native/wholegame/C3 remain open.; 931sameguarded66route startup35540.9799ms/privateconstruct53481.42ms;prior93046037.823ms/51608.319ms. Not2s rendered-controllable readiness acceptance.;935 same selected two-load route preserves outcome/current data/owners; factory49.329/48.927s\u219228.523/28.066s, setup31.925s;guarded66 regression pass. All slow FB386\u2013403;2s/ordinary hard intervals/writing/restart/native/fullgraph/corpus/C3 remain open.;940same-binary five selected mode continuations/guarded story/repeatedLoad/current maps/retirement verified. Factory26.833/25.138s,setup39.633s;2s open. OrdinaryTitle/Workshop/Map hard samples retained throughFB426;no new user adoption.942storage bytes do not promote gameplay persistence.",
+        "implementation": "partial or unassessed;935 synchronous full-query glyph memo with independent captured packets; no cross-session cache, lazy gameplay work or writer.;946-961 (2026-12-23): 953 (integrated) keeps prepared fonts, texts and images for the process. 961 is NOT integrated: patches 1 and 2 accepted, patch 3 in review.",
+        "component": "not complete;935145affectedchecks and genuine32 graph/profile/packet/refusal count equality pass;not native raster or full loading acceptance.;946-961 (2026-12-23): on the Mono of player 958B, headless, medians: slot 32 first load 18.3 to 8.6 s, slots 5 and 106 repeated 13.0 to about 3.05 s with all three patches. This is not a Unity measurement. Cause proved: Mono hashes a string only up to the first zero character.",
+        "integration": "not verified for original-save resume;767failedguardedrouteapprox49.9ssetup,FB0961376complete/7slow/2>=33/max104.601ms/1partial. No readiness/performanceacceptance.;768FB0971461complete/7slow/3>=33/max94.133ms/0partial;35797.0132mssetup/347.4198msprivateintervalnotfullreadiness;no2s/33msacceptance.;790FB0981774complete/5slow/3>=33/max143.167ms/0partial;520.526msprivateinterval not totalreadiness;2s/33msgates remain.;796FB0991465complete/5slow/2>=33/max102.063ms/0partial;634.7965msprivateinterval not fullreadiness;startup/2s/33ms remain.;810FB1001924complete/6slow/3>=33/max108.743ms/0partial;not fullreadiness or resumed-gameplay acceptance.;814FB1011413complete/8slow/3>=33/max102.631ms/0partial;no gameplay/2s/33ms acceptance.;818FB1021441complete/8slow/3>=33/max104.512ms/0partial;not gameplay/2s/33ms acceptance.;828FB103headless2>=33max72.2079;FB104outer1756complete5slow2>=33max103.12;FB105private25complete1>=33max65.0523;private14.1006s/startup41.7723s,not2s/33msacceptance.;FB108\u2013111allslowrowsretained,830actualprivate68.3529msfirstframe/outer90.746ms;total2s/hard33msnotaccepted.;FB115\u2013118retainsallmeasuredslowrows;failed832ownedfirstcostsunexported/explicitunknown.833budgetpreflightinstrumented;actualprivatefirst69.304ms/outer100.653ms/private15.0823s/setup34.3115s not2s/33msacceptance.;FB119\u2013121allavailablemeasuredslowrowsledgered;restoredUpdate1674rows3slow0>=33max22.395ms,oldload15251.439ms. Privateprecommitfirst-probecostsunexported/explicitcoveragefailure;fixnextchangedprofile. No2s/broad33msacceptance.;FB122\u2013127allavailablecompletemeasurementsledgered;active1651rows2slow0>=33max18.685ms;privatefirst54.8024/45.4791ms,oldload14798.574/15479.333ms. Earlier834privatecostgapretained;no2s/broad33msacceptance.;836FB128\u2013131retain all complete >16.67ms,legacy1partialunknown;restored1826rows2slow0>=33/max19.017ms. Startupjournal36.96s/oldload14.77s/private72.96ms remain unaccepted;no2s/broad33ms closure.;853selected live Map25.545ms/Town25.37ms maxima,0>=33;allcomplete slow samples retained.849active124ms failure retained;loading/private/headless costs and838lost samples remain unaccepted/unknown. No whole-game/2s/native/C3 closure.;862Field/Map/Town active complete journals all below33ms/no partialrows;all retained slow samples ledgered. Private/setup/loading costs exceedtargets and remain scoped unaccepted,not hidden.2s/native/whole-game/C3remain open.;869normalField/Map/Town active journals below33ms/no partials;all retained863\u2013869slow complete setup/private/diagnostic/active measurements ledgered separately. Explicit GPU pixel diagnostic overhead excluded from normal profile. Startup/load still tensofseconds;2s/native/wholegame/C3 open.;875four normalactive complete journals all below33ms/no partialrows;allretained870\u2013875slow measurements ledgered. Setup/loading stilltensofseconds;2s/native/wholegame/C3 remain open.; 931sameguarded66route startup35540.9799ms/privateconstruct53481.42ms;prior93046037.823ms/51608.319ms. Not2s rendered-controllable readiness acceptance.;935 same selected two-load route preserves outcome/current data/owners; factory49.329/48.927s\u219228.523/28.066s, setup31.925s;guarded66 regression pass. All slow FB386\u2013403;2s/ordinary hard intervals/writing/restart/native/fullgraph/corpus/C3 remain open.;940same-binary five selected mode continuations/guarded story/repeatedLoad/current maps/retirement verified. Factory26.833/25.138s,setup39.633s;2s open. OrdinaryTitle/Workshop/Map hard samples retained throughFB426;no new user adoption.942storage bytes do not promote gameplay persistence.;946-961 (2026-12-23): Unity build 958B: one blocking load took up to 22.7 s (FB-503; test raster library, other programs running). The 2 s limit is NOT met.",
         "gameplay": "not accepted;936 user confirms935selected32\u2192WorkshopSystemLoad05\u2192Town1Day loads visibly shorter and gameplay works. Selected partial correction accepted;not2s or general native/persistence/performance acceptance."
       },
       "evidence": [
@@ -2396,7 +2425,9 @@
         "Tools/Artifacts/Save931/CheckOnlyA/execution.json",
         "Tools/Artifacts/Save935/integration-result-A.json",
         "Tools/Artifacts/Save936/user-acceptance-A.json",
-        "Tools/Artifacts/Save942/integration-result-A.json"
+        "Tools/Artifacts/Save942/integration-result-A.json",
+        "Tools/Artifacts/Status961/restart956-958.json",
+        "Tools/Artifacts/Status961/loadtime961.json"
       ],
       "introduced_session": "baseline724",
       "revealed_by": [],
@@ -2415,7 +2446,7 @@
       "stages": {
         "implementation": "partial or unassessed; 931zero-color-key scan removed only afterfreshclone;979existingimage/12extra output-isolation/frozen930comparisons/25rolechecks andexactUnity66pass. No deferred loading;startupobserved35.541s,2s prerequisite open.;935 synchronous full-query glyph memo with independent captured packets; no cross-session cache, lazy gameplay work or writer.",
         "component": "not complete;762FB094all10slow/1523completerows,3>=33/max106.969ms/0partialretained;private408.7995msnotfullreadiness/2sacceptance;764FB095all4slow/1721complete rows,2>=33/max100.314ms/0partial retained.381.6553msprivateintervalnotfullload2sacceptance.;935145affectedchecks and genuine32 graph/profile/packet/refusal count equality pass;not native raster or full loading acceptance.",
-        "integration": "not verified for original-save resume;742canonicalsetup37.920s/private404.147msdiagnostic,notfull loadreadiness/2sacceptance;744player timing retained in scoped artifacts;not full loadreadiness/2sacceptance;767failedguardedrouteapprox49.9ssetup,FB0961376complete/7slow/2>=33/max104.601ms/1partial. No readiness/performanceacceptance.;768FB0971461complete/7slow/3>=33/max94.133ms/0partial;35797.0132mssetup/347.4198msprivateintervalnotfullreadiness;no2s/33msacceptance.;790FB0981774complete/5slow/3>=33/max143.167ms/0partial;520.526msprivateinterval not totalreadiness;2s/33msgates remain.;796FB0991465complete/5slow/2>=33/max102.063ms/0partial;634.7965msprivateinterval not fullreadiness;startup/2s/33ms remain.;810FB1001924complete/6slow/3>=33/max108.743ms/0partial;not fullreadiness or resumed-gameplay acceptance.;814FB1011413complete/8slow/3>=33/max102.631ms/0partial;no gameplay/2s/33ms acceptance.;818FB1021441complete/8slow/3>=33/max104.512ms/0partial;not gameplay/2s/33ms acceptance.;828FB103headless2>=33max72.2079;FB104outer1756complete5slow2>=33max103.12;FB105private25complete1>=33max65.0523;private14.1006s/startup41.7723s,not2s/33msacceptance.;FB108\u2013111allslowrowsretained,830actualprivate68.3529msfirstframe/outer90.746ms;total2s/hard33msnotaccepted.;FB115\u2013118retainsallmeasuredslowrows;failed832ownedfirstcostsunexported/explicitunknown.833budgetpreflightinstrumented;actualprivatefirst69.304ms/outer100.653ms/private15.0823s/setup34.3115s not2s/33msacceptance.;FB119\u2013121allavailablemeasuredslowrowsledgered;restoredUpdate1674rows3slow0>=33max22.395ms,oldload15251.439ms. Privateprecommitfirst-probecostsunexported/explicitcoveragefailure;fixnextchangedprofile. No2s/broad33msacceptance.;FB122\u2013127allavailablecompletemeasurementsledgered;active1651rows2slow0>=33max18.685ms;privatefirst54.8024/45.4791ms,oldload14798.574/15479.333ms. Earlier834privatecostgapretained;no2s/broad33msacceptance.;836FB128\u2013131retain all complete >16.67ms,legacy1partialunknown;restored1826rows2slow0>=33/max19.017ms. Startupjournal36.96s/oldload14.77s/private72.96ms remain unaccepted;no2s/broad33ms closure.;849functional Map\u2192Town and Town0\u21921 pass;Map activeframe124.014ms failshard33ms. FB136\u2013152retain allcomplete slow measurements;838missingMaptimings remainunknown.850bounded metadata-only read attribution before any preparation change.;853selected live Map25.545ms/Town25.37ms maxima,0>=33;allcomplete slow samples retained.849active124ms failure retained;loading/private/headless costs and838lost samples remain unaccepted/unknown. No whole-game/2s/native/C3 closure.;862Field/Map/Town active complete journals all below33ms/no partialrows;all retained slow samples ledgered. Private/setup/loading costs exceedtargets and remain scoped unaccepted,not hidden.2s/native/whole-game/C3remain open.;869normalField/Map/Town active journals below33ms/no partials;all retained863\u2013869slow complete setup/private/diagnostic/active measurements ledgered separately. Explicit GPU pixel diagnostic overhead excluded from normal profile. Startup/load still tensofseconds;2s/native/wholegame/C3 open.;875four normalactive complete journals all below33ms/no partialrows;allretained870\u2013875slow measurements ledgered. Setup/loading stilltensofseconds;2s/native/wholegame/C3 remain open.;935 same selected two-load route preserves outcome/current data/owners; factory49.329/48.927s\u219228.523/28.066s, setup31.925s;guarded66 regression pass. All slow FB386\u2013403;2s/ordinary hard intervals/writing/restart/native/fullgraph/corpus/C3 remain open.;940same-binary five selected mode continuations/guarded story/repeatedLoad/current maps/retirement verified. Factory26.833/25.138s,setup39.633s;2s open. OrdinaryTitle/Workshop/Map hard samples retained throughFB426;no new user adoption.942storage bytes do not promote gameplay persistence.",
+        "integration": "not verified for original-save resume;742canonicalsetup37.920s/private404.147msdiagnostic,notfull loadreadiness/2sacceptance;744player timing retained in scoped artifacts;not full loadreadiness/2sacceptance;767failedguardedrouteapprox49.9ssetup,FB0961376complete/7slow/2>=33/max104.601ms/1partial. No readiness/performanceacceptance.;768FB0971461complete/7slow/3>=33/max94.133ms/0partial;35797.0132mssetup/347.4198msprivateintervalnotfullreadiness;no2s/33msacceptance.;790FB0981774complete/5slow/3>=33/max143.167ms/0partial;520.526msprivateinterval not totalreadiness;2s/33msgates remain.;796FB0991465complete/5slow/2>=33/max102.063ms/0partial;634.7965msprivateinterval not fullreadiness;startup/2s/33ms remain.;810FB1001924complete/6slow/3>=33/max108.743ms/0partial;not fullreadiness or resumed-gameplay acceptance.;814FB1011413complete/8slow/3>=33/max102.631ms/0partial;no gameplay/2s/33ms acceptance.;818FB1021441complete/8slow/3>=33/max104.512ms/0partial;not gameplay/2s/33ms acceptance.;828FB103headless2>=33max72.2079;FB104outer1756complete5slow2>=33max103.12;FB105private25complete1>=33max65.0523;private14.1006s/startup41.7723s,not2s/33msacceptance.;FB108\u2013111allslowrowsretained,830actualprivate68.3529msfirstframe/outer90.746ms;total2s/hard33msnotaccepted.;FB115\u2013118retainsallmeasuredslowrows;failed832ownedfirstcostsunexported/explicitunknown.833budgetpreflightinstrumented;actualprivatefirst69.304ms/outer100.653ms/private15.0823s/setup34.3115s not2s/33msacceptance.;FB119\u2013121allavailablemeasuredslowrowsledgered;restoredUpdate1674rows3slow0>=33max22.395ms,oldload15251.439ms. Privateprecommitfirst-probecostsunexported/explicitcoveragefailure;fixnextchangedprofile. No2s/broad33msacceptance.;FB122\u2013127allavailablecompletemeasurementsledgered;active1651rows2slow0>=33max18.685ms;privatefirst54.8024/45.4791ms,oldload14798.574/15479.333ms. Earlier834privatecostgapretained;no2s/broad33msacceptance.;836FB128\u2013131retain all complete >16.67ms,legacy1partialunknown;restored1826rows2slow0>=33/max19.017ms. Startupjournal36.96s/oldload14.77s/private72.96ms remain unaccepted;no2s/broad33ms closure.;849functional Map\u2192Town and Town0\u21921 pass;Map activeframe124.014ms failshard33ms. FB136\u2013152retain allcomplete slow measurements;838missingMaptimings remainunknown.850bounded metadata-only read attribution before any preparation change.;853selected live Map25.545ms/Town25.37ms maxima,0>=33;allcomplete slow samples retained.849active124ms failure retained;loading/private/headless costs and838lost samples remain unaccepted/unknown. No whole-game/2s/native/C3 closure.;862Field/Map/Town active complete journals all below33ms/no partialrows;all retained slow samples ledgered. Private/setup/loading costs exceedtargets and remain scoped unaccepted,not hidden.2s/native/whole-game/C3remain open.;869normalField/Map/Town active journals below33ms/no partials;all retained863\u2013869slow complete setup/private/diagnostic/active measurements ledgered separately. Explicit GPU pixel diagnostic overhead excluded from normal profile. Startup/load still tensofseconds;2s/native/wholegame/C3 open.;875four normalactive complete journals all below33ms/no partialrows;allretained870\u2013875slow measurements ledgered. Setup/loading stilltensofseconds;2s/native/wholegame/C3 remain open.;935 same selected two-load route preserves outcome/current data/owners; factory49.329/48.927s\u219228.523/28.066s, setup31.925s;guarded66 regression pass. All slow FB386\u2013403;2s/ordinary hard intervals/writing/restart/native/fullgraph/corpus/C3 remain open.;940same-binary five selected mode continuations/guarded story/repeatedLoad/current maps/retirement verified. Factory26.833/25.138s,setup39.633s;2s open. OrdinaryTitle/Workshop/Map hard samples retained throughFB426;no new user adoption.942storage bytes do not promote gameplay persistence.;946-961 (2026-12-23): startup is not examined in 961; 2 s stays open.",
         "gameplay": "not accepted;936 user confirms935selected32\u2192WorkshopSystemLoad05\u2192Town1Day loads visibly shorter and gameplay works. Selected partial correction accepted;not2s or general native/persistence/performance acceptance."
       },
       "evidence": [
@@ -2443,7 +2474,8 @@
         "Tools/Artifacts/Save931/CheckOnlyA/execution.json",
         "Tools/Artifacts/Save935/integration-result-A.json",
         "Tools/Artifacts/Save936/user-acceptance-A.json",
-        "Tools/Artifacts/Save942/integration-result-A.json"
+        "Tools/Artifacts/Save942/integration-result-A.json",
+        "Tools/Artifacts/Status961/loadtime961.json"
       ],
       "introduced_session": "baseline724",
       "revealed_by": [],
@@ -2485,7 +2517,7 @@
       "stages": {
         "implementation": "partial or unassessed;902opt-in immutableper-VMwall/preloop/nativeinteger/managed/overhead/current-threadCPUobserver,numeric-only guardedMaptest export;default/userprofiles unchanged.",
         "component": "not complete;762FB094all10slow/1523completerows,3>=33/max106.969ms/0partialretained;private408.7995msnotfullreadiness/2sacceptance;764FB095all4slow/1721complete rows,2>=33/max100.314ms/0partial retained.381.6553msprivateintervalnotfullload2sacceptance.;831first/action/outermeasurementsledgered;forced-budgetpreflight per-complete-pass costsunmeasured/retainedfailure. Instrumentnextchangedtestbuild;no performanceacceptance.;903790controlledaccounting/nesting/sensorfailure/actualself-threadAPI/on-off VM/nativekernel/clock/RNG/retirement assertions+existinghost/input/publication/guard/policy pass.902fixtureheaderprefixfailure retained,full-filevaliditycorrected only in903test.",
-        "integration": "not verified for original-save resume;767failedguardedrouteapprox49.9ssetup,FB0961376complete/7slow/2>=33/max104.601ms/1partial. No readiness/performanceacceptance.;768FB0971461complete/7slow/3>=33/max94.133ms/0partial;35797.0132mssetup/347.4198msprivateintervalnotfullreadiness;no2s/33msacceptance.;790FB0981774complete/5slow/3>=33/max143.167ms/0partial;520.526msprivateinterval not totalreadiness;2s/33msgates remain.;796FB0991465complete/5slow/2>=33/max102.063ms/0partial;634.7965msprivateinterval not fullreadiness;startup/2s/33ms remain.;810FB1001924complete/6slow/3>=33/max108.743ms/0partial;not fullreadiness or resumed-gameplay acceptance.;814FB1011413complete/8slow/3>=33/max102.631ms/0partial;no gameplay/2s/33ms acceptance.;818FB1021441complete/8slow/3>=33/max104.512ms/0partial;not gameplay/2s/33ms acceptance.;828FB103headless2>=33max72.2079;FB104outer1756complete5slow2>=33max103.12;FB105private25complete1>=33max65.0523;private14.1006s/startup41.7723s,not2s/33msacceptance.;FB108\u2013111allslowrowsretained,830actualprivate68.3529msfirstframe/outer90.746ms;total2s/hard33msnotaccepted.;FB115\u2013118retainsallmeasuredslowrows;failed832ownedfirstcostsunexported/explicitunknown.833budgetpreflightinstrumented;actualprivatefirst69.304ms/outer100.653ms/private15.0823s/setup34.3115s not2s/33msacceptance.;FB119\u2013121allavailablemeasuredslowrowsledgered;restoredUpdate1674rows3slow0>=33max22.395ms,oldload15251.439ms. Privateprecommitfirst-probecostsunexported/explicitcoveragefailure;fixnextchangedprofile. No2s/broad33msacceptance.;FB122\u2013127allavailablecompletemeasurementsledgered;active1651rows2slow0>=33max18.685ms;privatefirst54.8024/45.4791ms,oldload14798.574/15479.333ms. Earlier834privatecostgapretained;no2s/broad33msacceptance.;836FB128\u2013131retain all complete >16.67ms,legacy1partialunknown;restored1826rows2slow0>=33/max19.017ms. Startupjournal36.96s/oldload14.77s/private72.96ms remain unaccepted;no2s/broad33ms closure.;853selected live Map25.545ms/Town25.37ms maxima,0>=33;allcomplete slow samples retained.849active124ms failure retained;loading/private/headless costs and838lost samples remain unaccepted/unknown. No whole-game/2s/native/C3 closure.;862Field/Map/Town active complete journals all below33ms/no partialrows;all retained slow samples ledgered. Private/setup/loading costs exceedtargets and remain scoped unaccepted,not hidden.2s/native/whole-game/C3remain open.;869normalField/Map/Town active journals below33ms/no partials;all retained863\u2013869slow complete setup/private/diagnostic/active measurements ledgered separately. Explicit GPU pixel diagnostic overhead excluded from normal profile. Startup/load still tensofseconds;2s/native/wholegame/C3 open.;875four normalactive complete journals all below33ms/no partialrows;allretained870\u2013875slow measurements ledgered. Setup/loading stilltensofseconds;2s/native/wholegame/C3 remain open.;899Story normalguarded max24.332ms/Workshop16.95ms/Town18.286ms/plainFieldB31.62ms. MapAfunctionalPASSbut normalENTERMAP39.917ms failshardgate and remains unexplained. Single existing-hook MapB repeat target17.415ms/observedmax23.799ms,0>=33;not a resolution or normal acceptance. Allcomplete slow samples throughFB246. Full899consolidation refused;only independently scoped story userentry offered.;903exactoncebuiltUnityMapfunctionalinput/firstsettledhash/allretirement pass,12421numericVMpasses/dropped0. Target10.7887ms=preloop0.0042+kernel0.2702+managed10.4663+overhead0.048;largesthandlerTOWN BFmusic8.9935. Separate39.08msinterval(update8.592/VM0.029/present8.559/zeroGC) remains unattributed outsideupdate. Original899VM33.297ms cause unknown;no normal903/consolidation acceptance. Allslow FB247\u2013251 retained;CPU15.625ms quantization/boundaryskew cannot explain scheduling.;913normalguarded story61/66activejournals max15.146/15.267ms,0slow/0>=33,1430/277rows. Setup/privateallslow FB252\u2013297,including private33.5357ms91366firstframe and private44.4957/51.9811msSC0000,retained separately. No closure of original899/903Mapfailures,actualscene raster,wholegame/2s/C3performance.;916actualguardedoriginal00successor functionalPASS butnormalENTERMAP6E0 frame1259 interval45.482/update45.342/VM43.905/present1.434ms,zeroGC,FAIL33ms. 91666max22.14msno>=33. Every slowthroughFB311 retained;no commoncause with899/903 established. Next opt-in numericVM/header-preparation attribution before any00useroffering.; 930/931restoredactive245/312rowsmax14.909/19.928ms,no>=33;allslowsFB360-365. MixedTitlejournal containsnormalidle62.091/56.082ms and930SAVEpoll208.063/86.144ms;setup/privatecostsseparate,931private34.8143ms. Attribution/fullactive/native acceptance andearlierfailures remain open.",
+        "integration": "not verified for original-save resume;767failedguardedrouteapprox49.9ssetup,FB0961376complete/7slow/2>=33/max104.601ms/1partial. No readiness/performanceacceptance.;768FB0971461complete/7slow/3>=33/max94.133ms/0partial;35797.0132mssetup/347.4198msprivateintervalnotfullreadiness;no2s/33msacceptance.;790FB0981774complete/5slow/3>=33/max143.167ms/0partial;520.526msprivateinterval not totalreadiness;2s/33msgates remain.;796FB0991465complete/5slow/2>=33/max102.063ms/0partial;634.7965msprivateinterval not fullreadiness;startup/2s/33ms remain.;810FB1001924complete/6slow/3>=33/max108.743ms/0partial;not fullreadiness or resumed-gameplay acceptance.;814FB1011413complete/8slow/3>=33/max102.631ms/0partial;no gameplay/2s/33ms acceptance.;818FB1021441complete/8slow/3>=33/max104.512ms/0partial;not gameplay/2s/33ms acceptance.;828FB103headless2>=33max72.2079;FB104outer1756complete5slow2>=33max103.12;FB105private25complete1>=33max65.0523;private14.1006s/startup41.7723s,not2s/33msacceptance.;FB108\u2013111allslowrowsretained,830actualprivate68.3529msfirstframe/outer90.746ms;total2s/hard33msnotaccepted.;FB115\u2013118retainsallmeasuredslowrows;failed832ownedfirstcostsunexported/explicitunknown.833budgetpreflightinstrumented;actualprivatefirst69.304ms/outer100.653ms/private15.0823s/setup34.3115s not2s/33msacceptance.;FB119\u2013121allavailablemeasuredslowrowsledgered;restoredUpdate1674rows3slow0>=33max22.395ms,oldload15251.439ms. Privateprecommitfirst-probecostsunexported/explicitcoveragefailure;fixnextchangedprofile. No2s/broad33msacceptance.;FB122\u2013127allavailablecompletemeasurementsledgered;active1651rows2slow0>=33max18.685ms;privatefirst54.8024/45.4791ms,oldload14798.574/15479.333ms. Earlier834privatecostgapretained;no2s/broad33msacceptance.;836FB128\u2013131retain all complete >16.67ms,legacy1partialunknown;restored1826rows2slow0>=33/max19.017ms. Startupjournal36.96s/oldload14.77s/private72.96ms remain unaccepted;no2s/broad33ms closure.;853selected live Map25.545ms/Town25.37ms maxima,0>=33;allcomplete slow samples retained.849active124ms failure retained;loading/private/headless costs and838lost samples remain unaccepted/unknown. No whole-game/2s/native/C3 closure.;862Field/Map/Town active complete journals all below33ms/no partialrows;all retained slow samples ledgered. Private/setup/loading costs exceedtargets and remain scoped unaccepted,not hidden.2s/native/whole-game/C3remain open.;869normalField/Map/Town active journals below33ms/no partials;all retained863\u2013869slow complete setup/private/diagnostic/active measurements ledgered separately. Explicit GPU pixel diagnostic overhead excluded from normal profile. Startup/load still tensofseconds;2s/native/wholegame/C3 open.;875four normalactive complete journals all below33ms/no partialrows;allretained870\u2013875slow measurements ledgered. Setup/loading stilltensofseconds;2s/native/wholegame/C3 remain open.;899Story normalguarded max24.332ms/Workshop16.95ms/Town18.286ms/plainFieldB31.62ms. MapAfunctionalPASSbut normalENTERMAP39.917ms failshardgate and remains unexplained. Single existing-hook MapB repeat target17.415ms/observedmax23.799ms,0>=33;not a resolution or normal acceptance. Allcomplete slow samples throughFB246. Full899consolidation refused;only independently scoped story userentry offered.;903exactoncebuiltUnityMapfunctionalinput/firstsettledhash/allretirement pass,12421numericVMpasses/dropped0. Target10.7887ms=preloop0.0042+kernel0.2702+managed10.4663+overhead0.048;largesthandlerTOWN BFmusic8.9935. Separate39.08msinterval(update8.592/VM0.029/present8.559/zeroGC) remains unattributed outsideupdate. Original899VM33.297ms cause unknown;no normal903/consolidation acceptance. Allslow FB247\u2013251 retained;CPU15.625ms quantization/boundaryskew cannot explain scheduling.;913normalguarded story61/66activejournals max15.146/15.267ms,0slow/0>=33,1430/277rows. Setup/privateallslow FB252\u2013297,including private33.5357ms91366firstframe and private44.4957/51.9811msSC0000,retained separately. No closure of original899/903Mapfailures,actualscene raster,wholegame/2s/C3performance.;916actualguardedoriginal00successor functionalPASS butnormalENTERMAP6E0 frame1259 interval45.482/update45.342/VM43.905/present1.434ms,zeroGC,FAIL33ms. 91666max22.14msno>=33. Every slowthroughFB311 retained;no commoncause with899/903 established. Next opt-in numericVM/header-preparation attribution before any00useroffering.; 930/931restoredactive245/312rowsmax14.909/19.928ms,no>=33;allslowsFB360-365. MixedTitlejournal containsnormalidle62.091/56.082ms and930SAVEpoll208.063/86.144ms;setup/privatecostsseparate,931private34.8143ms. Attribution/fullactive/native acceptance andearlierfailures remain open.;946-961 (2026-12-23): 29 active frames of the 958 runs are at or above 33 ms, maximum 180.146 ms (FB-482 to FB-485; 6877103fdeff03c9ea86d420). Test library and loaded computer: not valid as acceptance, not a pass. No 960 frames exist.",
         "gameplay": "not accepted"
       },
       "evidence": [
@@ -2519,7 +2551,8 @@
         "Tools/Artifacts/Frontend576/CodexLoad931MessageA/execution.json",
         "Tools/Artifacts/Save931/HeadlessA/execution.json",
         "Tools/Artifacts/Save930/BudgetB/execution.json",
-        "Tools/Artifacts/Save931/CheckOnlyA/execution.json"
+        "Tools/Artifacts/Save931/CheckOnlyA/execution.json",
+        "Tools/Artifacts/Status961/restart956-958.json"
       ],
       "introduced_session": "baseline724",
       "revealed_by": [],
@@ -5330,7 +5363,7 @@
       "stages": {
         "implementation": "User2026-11-05explicit persistent-stateaudit;reuse existingowners/mappings,no systemrebuild or exhaustive nativecollection. See PersistentStateAudit918 six-stage matrix.",
         "component": "918genuine00/32 each297equipment IDs match canonicalVM;22nonzero vs1. This is roster equipment table only;active-unit gear/derivedstats/roster/levels/XP/abilities and recomputed assignmentbank effects remain unverified. Reuse621/622 source owner, no parallel state.;921frozenA validates effectiveORGANIZE/FELLOWequalexactReadablebytes andnumericstatus/definition/remap/level/selectedskillconsumers. Original00/32each99status/99definitions/99clothingbankIDs/396selectedskills match actualreconstructedVM;1/13eligible levels match withzero unknowns/differences. Original32definition11\u2192canonical36level32 is actuallyremapped;unit1level1vs41 andunit2level62 demonstrateprogressiondifference. No XP/derivedstats/recruitment/abilityeffect/writer/restart inference.;924original32derivedassignmentbank,whichisnotpersisted,nowmatchesindependent621equationinall2000existingGameSessionAPIvalues:21eligibleequippedreferences/21nonzeroitems,0nonzero linkedrefs,zero unknown/differences. No host helper entry/statewrites;original00notpromoted. Gameplay/stat/recruitment/writer/restart gates remain.",
-        "integration": "921realprivatecanonicalfirstframe namedroster/level/selectedabilityvalues verified on genuine00/32;not actualParty/Arena/UI/equipment/stat/ability effects. 920actualcraft/Cityproof doesnotclose roster/growth gameplay. Allwritings/restarts/fullnativeacceptanceunverified.",
+        "integration": "921realprivatecanonicalfirstframe namedroster/level/selectedabilityvalues verified on genuine00/32;not actualParty/Arena/UI/equipment/stat/ability effects. 920actualcraft/Cityproof doesnotclose roster/growth gameplay. Allwritings/restarts/fullnativeacceptanceunverified.;960-963 (2026-12-23): gear of one member (ring 1853 on, weapon off) is equal after save, exit, restart and load in player 963B; test raster library, private desktop: comparison, not acceptance.",
         "gameplay": "Observableeffects,newsavewritten andprocessrestart roundtrip unverified;shippingwritersdisabled."
       },
       "evidence": [
@@ -5434,7 +5467,7 @@
       "stages": {
         "implementation": "User2026-11-05explicit persistent-stateaudit;reuse existingowners/mappings,no systemrebuild or exhaustive nativecollection. See PersistentStateAudit918 six-stage matrix.;922agent-onlystrict17-checkrole andonceUnitybuildPASS;actualTitleReady nativeC6masterchange thenolder32privatecandidatephysicalmaster/C5query beforeReplacement testrunning. No preservation resultyet, default/userprofile unchanged.;922 actual Title C6master6100to0 safelyrefused at739 beforeprivatecandidate. NEWX50 retains exactdependency;923 correction/focusedtests underway.",
         "component": "91897checks same older00DAT/originalINI versus memory-only Volume0=0 input;other45preference values exact,zero script/frame execution.46INI keys independently inventoried:17display,15sound,10message,4system. Native/live preference precedence,physical/text/display/input effects/writing/restart remain unverified.;923knownC5banks0..4/nativecurrentinput/two-generationowner/refusals verified. Fullsettings matrix remains unfinished.",
-        "integration": "SelectedliveMaster6100to0\u2192olderoriginal32physicalSound/C5both0beforeReplacement andnormalCity/Town/day0 verified923A. Otheraudio/nativeprecedence/text/display/input policies and writing/restart remain unverified;X50 closesonlyitsselectedintegration scope.; 930/931 supplied actualTitle message-window-alpha16 reachesold66 known canonicalfield/native131before replacement andordinary guardedcontinuation. This is scoped currentcallertransfer,not originalINI/nativeprecedence/CONFIGmouse/visibleopacity/writer/restart acceptance;required931physicalcheck pending.;932userconfirms931CONFIGmostopaque\u2192old66 visibleopacityretained/dialogueadvancement. SelectedX34closes;otherconfiguration/nativeprecedence/writer/restartstages unchanged.;932CactualfirstrestoredWorkshop32->authoredSystemLoad05:all125251sharedintegers/460strings includingpage3->0 survivebeforesecondreplacement,currentmaster0/alpha16preserved,independentemptyreadhistory/allownersretired/Town0to1PASS. Fullsemanticglobalsettings/CGcatalog/ending/NG+lifetime,newgame/restart/writer/corpus/native/performance notclosed.;933sameguardedsecond-loadregressionPASSaftermanualcounterpartintegrationandfirstrestoredindefinite-liveclockpolicy. Currentmaster/alpha/fullmaps preserved;emptyhistoryonly. Newseparate933manualCMDand8oldCMDcheck-onlyPASS;physicalinputmustbeforemanualacceptance.",
+        "integration": "SelectedliveMaster6100to0\u2192olderoriginal32physicalSound/C5both0beforeReplacement andnormalCity/Town/day0 verified923A. Otheraudio/nativeprecedence/text/display/input policies and writing/restart remain unverified;X50 closesonlyitsselectedintegration scope.; 930/931 supplied actualTitle message-window-alpha16 reachesold66 known canonicalfield/native131before replacement andordinary guardedcontinuation. This is scoped currentcallertransfer,not originalINI/nativeprecedence/CONFIGmouse/visibleopacity/writer/restart acceptance;required931physicalcheck pending.;932userconfirms931CONFIGmostopaque\u2192old66 visibleopacityretained/dialogueadvancement. SelectedX34closes;otherconfiguration/nativeprecedence/writer/restartstages unchanged.;932CactualfirstrestoredWorkshop32->authoredSystemLoad05:all125251sharedintegers/460strings includingpage3->0 survivebeforesecondreplacement,currentmaster0/alpha16preserved,independentemptyreadhistory/allownersretired/Town0to1PASS. Fullsemanticglobalsettings/CGcatalog/ending/NG+lifetime,newgame/restart/writer/corpus/native/performance notclosed.;933sameguardedsecond-loadregressionPASSaftermanualcounterpartintegrationandfirstrestoredindefinite-liveclockpolicy. Currentmaster/alpha/fullmaps preserved;emptyhistoryonly. Newseparate933manualCMDand8oldCMDcheck-onlyPASS;physicalinputmustbeforemanualacceptance.;946-961 (2026-12-23): the INI still comes from the import and is not written. Unity comparison of preferences after a restart is open.",
         "gameplay": "Observableeffects,newsavewritten andprocessrestart roundtrip unverified;shippingwritersdisabled."
       },
       "evidence": [
@@ -5459,7 +5492,8 @@
         "Tools/Artifacts/Save931/CheckOnlyA/execution.json",
         "Tools/Artifacts/Save932/user-acceptance-A.json",
         "Tools/Artifacts/Frontend576/CodexLoad932SecondC/execution.json",
-        "Tools/Artifacts/Save933/integration-result-A.json"
+        "Tools/Artifacts/Save933/integration-result-A.json",
+        "Tools/Artifacts/Status961/restart956-958.json"
       ],
       "introduced_session": "20261104-902",
       "revealed_by": [
@@ -5660,9 +5694,9 @@
       "requirement": "Establish an authenticated authored19E capture/staging barrier for the complete required owner packet at the native cutoff,including SAVE child-context exclusion,aliases/knownness/source identities and input/audio/resource/clock/callback ownership. Reused owner capture refuses during VM execution;post-frame idle capture is not a writer permit. Refuse incomplete capture before filesystem IO.",
       "target_level": "integration",
       "stages": {
-        "implementation": "945 scoped authenticated Workshop SAVE19E hold,exclusive capture after unwind,cutoff value/frame projection,guarded empty-row input and black thumbnail substitution. Complete native packet/input/audio/resource/clock/callback closure remains open;no writer.",
-        "component": "945HeadlessG passes16 genuine Workshop SaveUI/boundary/child-exclusion/refusal/retirement checks;28currentTown+5137frame/prefix+3511value-owner regressions. Distinct from actualUnity,completepacket and gameplay persistence.",
-        "integration": "Not verified at actual19E/complete-owner staging. Fresh944AUnity five-mode and numeric frame-capture observation underway;no result claimed yet. No state file or candidate reconstruction from a new packet.;944AexactUnityactualTitle32\u2192SystemLoad05/currentmaps/master0/alpha16/verifiedreplacement/Town0\u21921/nativeframeindicesbeforeandafter/retirementPASS. SamebinaryguardedVisualNovel66,Map02andField01pass. Noactual19E/fullpacket/writer/new-packetrestoration/native/corpus/restart/performance/generalL6acceptance.",
+        "implementation": "945 scoped authenticated Workshop SAVE19E hold,exclusive capture after unwind,cutoff value/frame projection,guarded empty-row input and black thumbnail substitution. Complete native packet/input/audio/resource/clock/callback closure remains open;no writer.;946-961 (2026-12-23): the live producer takes values, frames, history and format tag at the held 19E and draws random numbers only for an accepted save.",
+        "component": "945HeadlessG passes16 genuine Workshop SaveUI/boundary/child-exclusion/refusal/retirement checks;28currentTown+5137frame/prefix+3511value-owner regressions. Distinct from actualUnity,completepacket and gameplay persistence.;946-961 (2026-12-23): a refused save leaves no draw and no clock record (Save954Review). --save-capture945 (Field, slot 2) still fails, cause unknown (1f5d28789756552b65049fb6).",
+        "integration": "Not verified at actual19E/complete-owner staging. Fresh944AUnity five-mode and numeric frame-capture observation underway;no result claimed yet. No state file or candidate reconstruction from a new packet.;944AexactUnityactualTitle32\u2192SystemLoad05/currentmaps/master0/alpha16/verifiedreplacement/Town0\u21921/nativeframeindicesbeforeandafter/retirementPASS. SamebinaryguardedVisualNovel66,Map02andField01pass. Noactual19E/fullpacket/writer/new-packetrestoration/native/corpus/restart/performance/generalL6acceptance.;945C actual Unity19E value/frame subset staged and re-verified for original Workshop32 only (X54,X55 closed). Complete packet, input/audio/resource/clock/callback owners, writer, reconstruction and restart remain unverified.;946-961 (2026-12-23): reached in Unity build 958B for one Workshop and one Town save. Field and Map are not covered; closing needs a review of the complete owner list.",
         "gameplay": "Not accepted;no new current-progress save or resumed-gameplay process-restart round trip."
       },
       "evidence": [
@@ -5671,34 +5705,42 @@
         "Tools/Artifacts/Save944/HeadlessB/currentBoundary/current-save-boundary943.json",
         "Tools/Artifacts/Save944/correction-B.json",
         "Tools/Artifacts/Save944/integration-result-A.json",
-        "Doc/CanonicalSaveCapture945.md"
+        "Doc/CanonicalSaveCapture945.md",
+        "Tools/Artifacts/Save945/UnitySaveVerifiedD/execution.json",
+        "Tools/Artifacts/Status961/packet947-954.json",
+        "Tools/Artifacts/Status961/restart956-958.json"
       ],
       "introduced_session": "20261106-936",
       "revealed_by": [
         "W03",
         "W04"
       ],
-      "blocking_dependencies": [
-        "X54",
-        "X55"
-      ],
-      "selected_route_priority": "P2",
-      "priority_scope": "Concrete functional-writer safety dependency revealed by real current-progress capture and execution-barrier refusal;not a new ordinary-original-load P0."
+      "blocking_dependencies": [],
+      "selected_route_priority": "P0",
+      "priority_scope": "Concrete functional-writer safety dependency revealed by real current-progress capture and execution-barrier refusal;not a new ordinary-original-load P0. Promoted P2 to P0 on 2026-12-21 for the functional-saving route: source-established dependency, because no runtime encoder for the native payload exists and L5 cannot be reached without one. Not an ordinary-load blocker."
     },
     {
       "id": "X54",
       "group": "graphics",
-      "state": "unfinished",
+      "state": "done",
       "requirement": "Restore reached opcode216 source\u22121 alias through the current canonical copied graphics record word2D4,with pinned native address/reader/writer proof,raw signed-bit preservation and normal Workshop Save UI integration. Other unproved out-of-bank aliases remain refused.",
       "target_level": "integration",
       "stages": {
         "implementation": "Implemented945 within stated selected scope;no writer permission.",
         "component": "945HeadlessG2052 independent native-address/raw-word/knownness cases and genuine WorkshopSave route PASS;positive source semantics and strict unknowns preserved.",
-        "integration": "Actual Unity verification pending;headless private route only.",
+        "integration": "Verified for its recorded scope: exact 945A player, original Workshop32, ordinary System/Save/empty row0/confirmation, passes SAVE@2FA4 and holds at 19E@33F0. The player logs no separate alias value; value proof stays component-level. Player runs A (missing listing root), B (report root pre-created) and C (verifier expected another driver's marker) all exited 1 and stay recorded. C itself completed; its retained log was re-verified offline (UnitySaveVerifiedD), without a new player run, and independently reviewed 2026-12-21.",
         "gameplay": "Not actual resumed gameplay from a newly written save;unverified."
       },
       "evidence": [
-        "Doc/CanonicalSaveCapture945.md"
+        "Doc/CanonicalSaveCapture945.md",
+        "Tools/Artifacts/Save945/HeadlessG/execution.json",
+        "Tools/Artifacts/Frontend576/CodexLoad945A/execution.json",
+        "Tools/Artifacts/Frontend576/CodexLoad945SaveA/failure.json",
+        "Tools/Artifacts/Frontend576/CodexLoad945SaveB/failure.json",
+        "Tools/Artifacts/Frontend576/CodexLoad945SaveC/failure.json",
+        "Tools/Artifacts/Frontend576/CodexLoad945SaveC/Player.log",
+        "Tools/Artifacts/Save945/UnitySaveVerifiedD/execution.json",
+        "Tools/Artifacts/Save945/UnityStagesD/stages.json"
       ],
       "introduced_session": "20261107-945",
       "revealed_by": [
@@ -5707,22 +5749,31 @@
       ],
       "blocking_dependencies": [],
       "selected_route_priority": "P2",
-      "priority_scope": "Concrete save-command safety/integration dependency newly exposed by ordinary Workshop Save;not a new original-load P0 or general native/C3 completion."
+      "priority_scope": "Concrete save-command safety/integration dependency newly exposed by ordinary Workshop Save;not a new original-load P0 or general native/C3 completion.",
+      "completed_session": "20261107-945"
     },
     {
       "id": "X55",
       "group": "VM execution restoration",
-      "state": "unfinished",
+      "state": "done",
       "requirement": "Implement native matching return-prefix termination specifically at authenticated authored19E cutoff,with an independent captured return owner,unchanged live stack and strict general-capture refusal. Verify coherent cutoff frame/value projection through ordinary Workshop Save input.",
       "target_level": "integration",
       "stages": {
         "implementation": "Implemented945 within stated selected scope;no writer permission.",
         "component": "945HeadlessG5137existing+newprefix frame checks and16genuineWorkshopSave-route checks PASS. Writer40DB30\u201340DB68 ends prefix at first footer+3 no-match;later matches are not filtered back in;independent raw reader reconstructs encoded prefix.",
-        "integration": "Actual Unity verification pending;headless private route only.",
+        "integration": "Verified for its recorded scope: exact 945A player holds at 19E, cutoff1/inputSlot3, two frames with empty encoded return prefixes, values re-read independently, child excluded, writer refused, owners retired. Player runs A (missing listing root), B (report root pre-created) and C (verifier expected another driver's marker) all exited 1 and stay recorded. C itself completed; its retained log was re-verified offline (UnitySaveVerifiedD), without a new player run, and independently reviewed 2026-12-21.",
         "gameplay": "Not actual resumed gameplay from a newly written save;unverified."
       },
       "evidence": [
-        "Doc/CanonicalSaveCapture945.md"
+        "Doc/CanonicalSaveCapture945.md",
+        "Tools/Artifacts/Save945/HeadlessG/execution.json",
+        "Tools/Artifacts/Frontend576/CodexLoad945A/execution.json",
+        "Tools/Artifacts/Frontend576/CodexLoad945SaveA/failure.json",
+        "Tools/Artifacts/Frontend576/CodexLoad945SaveB/failure.json",
+        "Tools/Artifacts/Frontend576/CodexLoad945SaveC/failure.json",
+        "Tools/Artifacts/Frontend576/CodexLoad945SaveC/Player.log",
+        "Tools/Artifacts/Save945/UnitySaveVerifiedD/execution.json",
+        "Tools/Artifacts/Save945/UnityStagesD/stages.json"
       ],
       "introduced_session": "20261107-945",
       "revealed_by": [
@@ -5732,22 +5783,396 @@
       ],
       "blocking_dependencies": [],
       "selected_route_priority": "P2",
-      "priority_scope": "Concrete save-command safety/integration dependency newly exposed by ordinary Workshop Save;not a new original-load P0 or general native/C3 completion."
+      "priority_scope": "Concrete save-command safety/integration dependency newly exposed by ordinary Workshop Save;not a new original-load P0 or general native/C3 completion.",
+      "completed_session": "20261107-945"
+    },
+    {
+      "id": "X56",
+      "group": "graphics",
+      "state": "unfinished",
+      "target_level": "gameplay",
+      "requirement": "After loading an ordinary Map, Town, Field or Workshop save, every reachable menu screen (Party, Info, Config, Fellow, stage lists, Organize, Field menus) finds its images and texts prepared. No protected picture is read and play reads no image file.",
+      "stages": {
+        "implementation": "957 revision 2, reviewed and accepted, integrated in base version 5.",
+        "component": "Milestone 960 MenusA 26 of 26 stages: entries, stage lists of seven saves, Organize, damaged files, failed and second load. 150 of 151 non-story saves load. No Gallery or Replay picture is read. Not covered: Field battle images, SAVE@312C, story presentation 899 with 957. The Party pass of save 5 at TOWN@215C took 59.7 ms headless, cause unknown.",
+        "integration": "Not run in Unity. Build 960A timed out, 960B has not run.;960-963 (2026-12-23): 960B and 963B ran in the player. Party page after a load and after a restart works in 963B; the other screens were not all visited. test raster library, private desktop: comparison, not acceptance.",
+        "gameplay": "Not accepted."
+      },
+      "evidence": [
+        "Tools/Artifacts/Status961/menus957.json",
+        "Tools/Artifacts/Status961/milestone959-960.json",
+        "Doc/CanonicalSavePacket954.md"
+      ],
+      "introduced_session": "20261223-961",
+      "revealed_by": [
+        "L03"
+      ],
+      "blocking_dependencies": [],
+      "selected_route_priority": "P1",
+      "priority_scope": "Found in the 954 review and proved in the 957 review: menus stopped after a load. Not needed for the first round trip (L5), needed for ordinary play after a load (L6)."
+    },
+    {
+      "id": "W12",
+      "group": "save writing",
+      "state": "unfinished",
+      "target_level": "gameplay",
+      "requirement": "A failed save is visible to the player like the original error box, blocks input until it is answered, and returns the native result codes.",
+      "stages": {
+        "implementation": "959 with fix-1 and fix-2, reviewed and accepted, integrated in base version 5. Texts are read from the user file at run time.",
+        "component": "Notice test passes in milestone 960. In one case the result is 4 where the original gives 1 (D3).",
+        "integration": "Look, font, position in front and clicks have not run in Unity.",
+        "gameplay": "Not accepted."
+      },
+      "evidence": [
+        "Tools/Artifacts/Status961/milestone959-960.json",
+        "Tools/Artifacts/Status961/restart956-958.json"
+      ],
+      "introduced_session": "20261223-961",
+      "revealed_by": [
+        "W04"
+      ],
+      "blocking_dependencies": [],
+      "selected_route_priority": "P1",
+      "priority_scope": "Found in the 956 review (D4). Needed for the user acceptance of saving (L6), not for the first round trip."
+    },
+    {
+      "id": "W13",
+      "group": "save writing",
+      "state": "unfinished",
+      "target_level": "integration",
+      "requirement": "Save from Map, Field and sessions that did not start from a restored Town or Workshop, including the direct call FIELD@A390, with the same complete boundary as W03, and load the result.",
+      "stages": {
+        "implementation": "Not started. The mode check refuses other modes.",
+        "component": "--save-capture945 (Field, slot 2) fails, cause unknown (1f5d28789756552b65049fb6).",
+        "integration": "Not verified.;960-963 (2026-12-23): unchanged: saving from Map and Field is not started.",
+        "gameplay": "Not accepted."
+      },
+      "evidence": [
+        "Tools/Artifacts/Status961/packet947-954.json",
+        "Tools/Artifacts/Status961/restart956-958.json",
+        "Doc/CanonicalSavePacket954.md"
+      ],
+      "introduced_session": "20261223-961",
+      "revealed_by": [
+        "W03",
+        "X53"
+      ],
+      "blocking_dependencies": [],
+      "selected_route_priority": "P2",
+      "priority_scope": "956 saves only from a restored Workshop or Town. Later coverage, not a blocker of the first round trip."
+    },
+    {
+      "id": "G15",
+      "group": "gameplay state",
+      "state": "unfinished",
+      "target_level": "gameplay",
+      "requirement": "Continue play through story events after a non-story save was loaded, with a proved presentation guard for agent runs, instead of ending the session.",
+      "stages": {
+        "implementation": "Not started. Only the refusal exists.",
+        "component": "The refusal is tested for every one of the 282 numbers.;960-963 (2026-12-23): script 11911 after a lost map is refused too and stops the session (G16).",
+        "integration": "Not verified.",
+        "gameplay": "Not accepted."
+      },
+      "evidence": [
+        "Doc/CanonicalLoadAdmission946.md",
+        "Tools/Artifacts/Status961/admission946.json"
+      ],
+      "introduced_session": "20261223-961",
+      "revealed_by": [
+        "L03",
+        "G06"
+      ],
+      "blocking_dependencies": [],
+      "selected_route_priority": "P1",
+      "priority_scope": "946 refuses all 282 known story scripts after such a load, because no text, voice and picture guard exists there. Ordinary play reaches them, for example the first Town destination of save 103."
+    },
+    {
+      "id": "X57",
+      "group": "runtime ownership",
+      "state": "unfinished",
+      "target_level": "gameplay",
+      "requirement": "Party actions (equip, remove, item use) and furniture changes work after a load: a restored session has the movie runtime that opcode 0x236 needs.",
+      "stages": {
+        "implementation": "Repaired by save963-equip.patch, in build CodexLoad963B.",
+        "component": "Headless passes for saves 5, 32 and 1; the same test without the repair stops at FELLOW.BIN@F2C0.",
+        "integration": "Player, test raster library, private desktop: comparison, not acceptance: ring on, weapon off, save, restart, weapon on. Furniture and item use headless only.",
+        "gameplay": "Not accepted. User test of 963B offered, no answer."
+      },
+      "evidence": [
+        "Tools/Artifacts/Save963Equip/state.txt",
+        "Tools/Artifacts/Save963Chain/result.md",
+        "Tools/Artifacts/Status963/milestone960-963.json"
+      ],
+      "introduced_session": "20261223-963",
+      "revealed_by": [
+        "R06",
+        "X56"
+      ],
+      "blocking_dependencies": [],
+      "selected_route_priority": "P1",
+      "priority_scope": "User-reported freeze of 960B at test step 3."
+    },
+    {
+      "id": "X58",
+      "group": "input",
+      "state": "unfinished",
+      "target_level": "gameplay",
+      "requirement": "Dragging the Field map or the world map works after a load (resource cursor owner, opcode 0x86).",
+      "stages": {
+        "implementation": "Repaired by save963-audit.patch, in build CodexLoad963B.",
+        "component": "Headless: base stops, repaired build passes (saves 1 and 5; the world map on an earlier version of the patch only).",
+        "integration": "Headless only; not run in the Unity player.",
+        "gameplay": "Not accepted. User test of 963B offered, no answer."
+      },
+      "evidence": [
+        "Tools/Artifacts/Save963Audit/table.md",
+        "Tools/Artifacts/Status963/milestone960-963.json"
+      ],
+      "introduced_session": "20261223-963",
+      "revealed_by": [
+        "X56",
+        "I02"
+      ],
+      "blocking_dependencies": [],
+      "selected_route_priority": "P1",
+      "priority_scope": "Table row 1: freeze on the first drag."
+    },
+    {
+      "id": "X59",
+      "group": "graphics",
+      "state": "unfinished",
+      "target_level": "gameplay",
+      "requirement": "A stage can be entered from a Town or Workshop save: map, portrait, sprite and skill-pattern images are found.",
+      "stages": {
+        "implementation": "Repaired by save963-audit.patch, in build CodexLoad963B.",
+        "component": "Headless stage entry passes for saves 5 and 32.",
+        "integration": "Headless only; not run in the Unity player.",
+        "gameplay": "Not accepted. User test of 963B offered, no answer."
+      },
+      "evidence": [
+        "Tools/Artifacts/Save963Audit/table.md",
+        "Tools/Artifacts/Status963/milestone960-963.json"
+      ],
+      "introduced_session": "20261223-963",
+      "revealed_by": [
+        "X56",
+        "G05"
+      ],
+      "blocking_dependencies": [],
+      "selected_route_priority": "P1",
+      "priority_scope": "Table row 2: freeze at stage entry."
+    },
+    {
+      "id": "X60",
+      "group": "graphics",
+      "state": "unfinished",
+      "target_level": "gameplay",
+      "requirement": "A battle works after a load of every ordinary save kind: battle images and targets 45 and 46 are prepared.",
+      "stages": {
+        "implementation": "Repaired by save963-audit.patch, in build CodexLoad963B.",
+        "component": "Headless: one enemy attack with battle, experience and reward passes for save 130; the test gave the opponents an attacking movement rule.",
+        "integration": "Headless only; not run in the Unity player.",
+        "gameplay": "Not accepted. User test of 963B offered, no answer."
+      },
+      "evidence": [
+        "Tools/Artifacts/Save963Audit/table.md",
+        "Tools/Artifacts/Status963/milestone960-963.json"
+      ],
+      "introduced_session": "20261223-963",
+      "revealed_by": [
+        "G05"
+      ],
+      "blocking_dependencies": [],
+      "selected_route_priority": "P1",
+      "priority_scope": "Table row 3: freeze at the first battle."
+    },
+    {
+      "id": "G16",
+      "group": "gameplay state",
+      "state": "unfinished",
+      "target_level": "gameplay",
+      "requirement": "Losing a map after a load continues play (story script 11911), and a session that must stop shows the player a visible notice instead of a silent freeze.",
+      "stages": {
+        "implementation": "Not started. The refusal of story scripts is intended; the view stops updating without a message.",
+        "component": "The stop is shown headless for script 11911 (play-battle24).",
+        "integration": "Not verified.",
+        "gameplay": "Not accepted. User test of 963B offered, no answer."
+      },
+      "evidence": [
+        "Tools/Artifacts/Save963Audit/table.md",
+        "Tools/Artifacts/Status963/milestone960-963.json"
+      ],
+      "introduced_session": "20261223-963",
+      "revealed_by": [
+        "G15",
+        "G05"
+      ],
+      "blocking_dependencies": [],
+      "selected_route_priority": "P1",
+      "priority_scope": "Table row 4 and hand-off step 2: a freeze that a player can still meet."
+    },
+    {
+      "id": "X67",
+      "group": "audio",
+      "state": "unfinished",
+      "target_level": "gameplay",
+      "requirement": "Music of map entry, battle start and battle end is prepared after a load, without a visible hitch.",
+      "stages": {
+        "implementation": "Not repaired.",
+        "component": "Headless: 110 to 180 ms each at ENTERMAP@4AAC, BTL@3FB0 and FIELD@23ADC.",
+        "integration": "Not measured in the player.",
+        "gameplay": "Not accepted. User test of 963B offered, no answer."
+      },
+      "evidence": [
+        "Tools/Artifacts/Save963Audit/table.md",
+        "Tools/Artifacts/Status963/milestone960-963.json"
+      ],
+      "introduced_session": "20261223-963",
+      "revealed_by": [
+        "G05",
+        "F07"
+      ],
+      "blocking_dependencies": [],
+      "selected_route_priority": "P1",
+      "priority_scope": "Table row 5."
+    },
+    {
+      "id": "X61",
+      "group": "graphics",
+      "state": "unfinished",
+      "target_level": "gameplay",
+      "requirement": "Feedback films (0x236), such as level-up and furniture films, start without a visible hitch after a load.",
+      "stages": {
+        "implementation": "Films are prepared in the passes after the load; use before that is not covered.",
+        "component": "Headless: ADDEXP up to 937 ms when reached before its preparation; each further grown value 140 to 567 ms. A fresh session was not measured.",
+        "integration": "Not measured in the player.",
+        "gameplay": "Not accepted. User test of 963B offered, no answer."
+      },
+      "evidence": [
+        "Tools/Artifacts/Save963Audit/table.md",
+        "Tools/Artifacts/Status963/milestone960-963.json"
+      ],
+      "introduced_session": "20261223-963",
+      "revealed_by": [
+        "X57",
+        "R06"
+      ],
+      "blocking_dependencies": [],
+      "selected_route_priority": "P1",
+      "priority_scope": "Table row 6."
+    },
+    {
+      "id": "X62",
+      "group": "graphics",
+      "state": "unfinished",
+      "target_level": "gameplay",
+      "requirement": "A restored session has the type-3 queue and shader level of a fresh session (fresh: level 2, on; restored: level 0, off; opcode 0x251).",
+      "stages": {
+        "implementation": "Not repaired.",
+        "component": "Probably a missing blur; AIM does not stop. STAGECLEAR was not reached.",
+        "integration": "Not verified.",
+        "gameplay": "Not accepted. User test of 963B offered, no answer."
+      },
+      "evidence": [
+        "Tools/Artifacts/Save963Audit/table.md",
+        "Tools/Artifacts/Status963/milestone960-963.json"
+      ],
+      "introduced_session": "20261223-963",
+      "revealed_by": [
+        "X56"
+      ],
+      "blocking_dependencies": [],
+      "selected_route_priority": "P1",
+      "priority_scope": "Table row 7: effect for the player suspected, not proved."
+    },
+    {
+      "id": "X63",
+      "group": "graphics",
+      "state": "unfinished",
+      "target_level": "gameplay",
+      "requirement": "The history screen after a load finds its images.",
+      "stages": {
+        "implementation": "Not prepared in a restored session.",
+        "component": "From source only. Which action opens it outside a story is not established.",
+        "integration": "Not verified.",
+        "gameplay": "Not accepted."
+      },
+      "evidence": [
+        "Tools/Artifacts/Save963Audit/table.md",
+        "Tools/Artifacts/Status963/milestone960-963.json"
+      ],
+      "introduced_session": "20261223-963",
+      "revealed_by": [
+        "X56",
+        "G06"
+      ],
+      "blocking_dependencies": [],
+      "selected_route_priority": "P2",
+      "priority_scope": "Table row 8."
+    },
+    {
+      "id": "X64",
+      "group": "completeness not established",
+      "state": "unfinished",
+      "target_level": "gameplay",
+      "requirement": "Classify the pictures that a fresh session prepares and a restored one does not (312 for saves 5 and 32, 183 for save 1).",
+      "stages": {
+        "implementation": "Not started.",
+        "component": "Inventory only. Many ids belong to story scripts; small ids also match ordinary numbers.",
+        "integration": "Not verified.",
+        "gameplay": "Not accepted."
+      },
+      "evidence": [
+        "Tools/Artifacts/Save963Audit/table.md",
+        "Tools/Artifacts/Status963/milestone960-963.json"
+      ],
+      "introduced_session": "20261223-963",
+      "revealed_by": [
+        "X56",
+        "G15"
+      ],
+      "blocking_dependencies": [],
+      "selected_route_priority": "P2",
+      "priority_scope": "Table row 9."
+    },
+    {
+      "id": "X65",
+      "group": "runtime ownership",
+      "state": "unfinished",
+      "target_level": "gameplay",
+      "requirement": "Endings after a load have the resource-exists resolver and the modal film owner (0x19D, 0x20F, only in ED.BIN).",
+      "stages": {
+        "implementation": "Not attached; needs the modal film owner as well.",
+        "component": "Inventory only.",
+        "integration": "Not verified.",
+        "gameplay": "Not accepted."
+      },
+      "evidence": [
+        "Tools/Artifacts/Save963Audit/table.md",
+        "Tools/Artifacts/Status963/milestone960-963.json"
+      ],
+      "introduced_session": "20261223-963",
+      "revealed_by": [
+        "G15"
+      ],
+      "blocking_dependencies": [],
+      "selected_route_priority": "P2",
+      "priority_scope": "Table row 10. Table rows 11 and 12 are harmless according to the audit and have no own row."
     }
   ],
-  "session_status": "945private verified: genuine originalWorkshop32 ordinary guarded System/Save/emptyrow0/confirmation reaches authored19E;exclusive in-memory value/native-frame capture after pin/execution unwind excludes child owners and uses native cutoff return prefix. 2052native216(-1) alias checks,16actualprivateSave-route checks,28Towncurrentcapture,5137frame/prefix and3511value-owner regressions PASS. Actual Unity945A build/verification pending. No gameplay save or complete packet/writer/restart enabled. Two new concrete dependencies X54,X55;98start+2new\u22120closed=100outstanding. Full graph completeness notestablished;23domain writer/restart stages remain unverified. WSL unavailable;935user profile unchanged.",
+  "session_status": "sessions 960 to 963, published 2026-12-23. The user test of 960B failed at step 3. 963B repairs the freeze and passes its focused chain, headless and in the player on a private desktop with the test raster library. Stage entry, battle and map drag are proved headless only. First load 4.4 to 4.7 s from click to controllable, so the 2 s limit is open. No user acceptance; L6 is open. 11 new rows from the audit of restored sessions, no row closed; full graph completeness not established",
   "critical_path": {
     "directive": "Doc/SaveLoadCriticalPathDirective20261028.md",
-    "selected_route": "Verify authenticated Workshop19E cutoff staging in exactUnity945A,then assemble the remaining required native packet owners and independent candidate reconstruction before any gameplay writer.",
+    "selected_route": "Functional saving to L5 and L6. Steps 1 to 5 pass headless as recorded in session 961. Step 6 (save, exit, restart, load in one build) passes in the player with 960B and 963B, test raster library. Step 7 (Save UI and user acceptance) is open: 960B failed the user test, 963B waits for the user. P0 rows are unchanged.",
     "milestones": {
       "L1": "Selected Town05/Map02/Field01/Workshop32 and guarded VisualNovel66 canonical firstframe/sameownedGameSession/Sound/Timing verified. Actual899Title rawmode1/day0/firstframe/source/resource/input/movie/guard/caller binding verified before replacement;otherprofiles/nativeknownness unknown.",
       "L2": "Town05day0to1,Map02toTown/day0,Field01minimap hide/restore/day1,Workshop32furnituretoTown/day0 physical entries confirmed on earlier875. Same899binary functional regressions pass. VisualNovel66 actual guardedTitle/receipt/outcome-before-replacement/normalUnity native dialogue acknowledgement0to1/choice/allownerretirement verified;normaluser physicalentry not yet offered,899Map hardbudget fails. No fullnative/allcorpus/normalstory acceptance.;901new separate originalVisualNovel66normaluser launcher passesactualCMDcheck-only;required physicalentry pending. This doesnot adopt899Map or close its hardbudget failure.;902userconfirmed901originalVisualNovel66normalstoryappearance and advancementtochoice. Allfive selected physicalmodeentry gates are now confirmed;fullnative/corpus/gameplayacceptance not inferred.",
       "L3": "Partial distinct representative Town/MapMode/FieldMode/WorkshopMode integration. VisualNovelMode/story/otherstate coverage and requirednative/audio/pixel/performance acceptance remain open;not L3completion.;913adds genuineSC2810two-reload actualTitle/normalUnity dialogue continuation on samecanonical graph,plusnineprivatefamilyacks. SC0000rootreturncall remains open;not all save variants.;916selectedoriginal00actualTitle/normalUnityoneackreturntoSC2000/day1/retirement verified,plus66samebinaryregression. Not fullnative/corpus/gameplayacceptance;newnormal45.482msfailure prevents00useroffering.;918namedsemantic values differ and match in genuine00/32:quantities,recipes,297equipmentIDs,balance.919genuine32all125251sharedints/460strings retained before ordinarycraft image failure. Not complete gameplay/persistence/native acceptance.;920addsactualoriginalWorkshop32Title/nativeinputcraft/notification/return/fullquantityandcurrencyaccounting,withsamebinaryCityregression/retirementandnormalactivebelow33ms. Notfullnative/gameplay/corpus/persistenceacceptance.;930/931actualold66 suppliednondefault caller alpha16/nativegetterbefore replacement/oneack/choice/retirement;visual/CONFIGmanualacceptancepending.;932userconfirms931physicalCONFIGmostopaque->old66opacityretained/dialoguechoice,closingselectedX34 only;otherstage/remainingsettings/native/persistence gates retained.",
-      "L4": "904single331immutable-file parse/sourceadmission/core join/currentform audit:329core,282mode-sourceformadmitted,47unregisteredstoryformrefused,2registeredprotectedrefused;allrawmode/dayknown. No callback/firstframe/continuation/replacement for those282 inferred. Additional source families X45 and resource/knownness variants require genuine bounded tests;fullcorpus gameplay unaccepted.;907/908per-preparation unregisteredstoryformnow329/2protectedrefused. 908ninefamilyprivatefirstoutcomes;910formerlyfailedSC2810firstoutcomepass. Ordinary tenfamily continuation running;notall329restored.;910tenrepresentative familyfirstoutcomes/9ordinaryacks;913actualTitle61and66 integration verified. No331-case reconstruction/boundedcontinuation acceptance;SC0000X48unfinished,registered2refusals unchanged.;Tenmetadata-ranked sourcefamilyfirstoutcomes/boundedprivateacks/retirement havewitnesses(nine910and91500);actual91361/91600/66Titleadoptionandnormalinput verified. Full331restoration/continuation/rollback/native acceptance stillopen;registered2refusals unchanged.",
-      "L5": "not completed;942opaque numeric envelope survives separate-process readback only;no gameplay save/L5completion.",
-      "L6": "not completed;932CsecondactualLoadfromrestoredWorkshop32viaSystemLoad05 verified,candidatebeforeadoption/fullcurrentmaps/preferences/emptyreadhistory/invalid+duplicate/retirement/Town0to1. Physicalsecondload/manualprofile notyetverified;notL6complete.;933separatepersistentmanual32->05profilebuilt/guardedcounterpart+103componentchecksand9actualCMDcheck-onlyPASS. Mustphysicalinputconfirmation;no generalL6completion.;934userconfirms933manualsecondload/Town0Days/1Day.935samefunctionalrouteafterglyphmemoPASS;newtiming/manualregressionpending. NotgeneralL6completion.;936useraccepts935manualshorterloadsandgameplay.Selected gate cleared;fullL6/writing/restart/native/corpus/performance remainopen."
+      "L4": "904single331immutable-file parse/sourceadmission/core join/currentform audit:329core,282mode-sourceformadmitted,47unregisteredstoryformrefused,2registeredprotectedrefused;allrawmode/dayknown. No callback/firstframe/continuation/replacement for those282 inferred. Additional source families X45 and resource/knownness variants require genuine bounded tests;fullcorpus gameplay unaccepted.;907/908per-preparation unregisteredstoryformnow329/2protectedrefused. 908ninefamilyprivatefirstoutcomes;910formerlyfailedSC2810firstoutcomepass. Ordinary tenfamily continuation running;notall329restored.;910tenrepresentative familyfirstoutcomes/9ordinaryacks;913actualTitle61and66 integration verified. No331-case reconstruction/boundedcontinuation acceptance;SC0000X48unfinished,registered2refusals unchanged.;Tenmetadata-ranked sourcefamilyfirstoutcomes/boundedprivateacks/retirement havewitnesses(nine910and91500);actual91361/91600/66Titleadoptionandnormalinput verified. Full331restoration/continuation/rollback/native acceptance stillopen;registered2refusals unchanged.;946-961: 150 of 151 non-story saves load headless with 957; save 60 is refused by the admission rule. First frame only, no continued play; not L4 completion.",
+      "L5": "first Unity proof, not accepted. Build CodexLoad958B saved slot 7 in Workshop 32, exited normally, a new process loaded it and returned to Town. Only mode, day, money and item counts were compared. Test raster library, private desktop: neither the shipped library nor frame times are proved. The writing run has the formal verdict FAIL_VERIFIER (plan fault, 12cfac25a06b7e87e5b59b77). The repeat with corrected plans (960) has not run;earlier record: not completed;942opaque numeric envelope survives separate-process readback only;no gameplay save/L5completion.;2026-12-21: 945 reaches19E staging only. Encoder and property-based load admission are in progress and unverified.;960-963 (2026-12-23): the round trip with corrected plans passes in 960B, and in 963B with changed gear: equal day, money, item count, stock hash and gear of one member after a restart. Not all saved values are compared. test raster library, private desktop: comparison, not acceptance; not accepted.",
+      "L6": "not completed;932CsecondactualLoadfromrestoredWorkshop32viaSystemLoad05 verified,candidatebeforeadoption/fullcurrentmaps/preferences/emptyreadhistory/invalid+duplicate/retirement/Town0to1. Physicalsecondload/manualprofile notyetverified;notL6complete.;933separatepersistentmanual32->05profilebuilt/guardedcounterpart+103componentchecksand9actualCMDcheck-onlyPASS. Mustphysicalinputconfirmation;no generalL6completion.;934userconfirms933manualsecondload/Town0Days/1Day.935samefunctionalrouteafterglyphmemoPASS;newtiming/manualregressionpending. NotgeneralL6completion.;936useraccepts935manualshorterloadsandgameplay.Selected gate cleared;fullL6/writing/restart/native/corpus/performance remainopen.;946-961: open. Save list pictures, notice of a failed save and user launcher (959) pass headless only; a user test needs a verified build after 960A.;960-963 (2026-12-23): open. The user test of 960B FAILED at step 3 (Party equip froze, X57). 963B repairs it and was offered; no answer yet."
     },
-    "first_concrete_failure": "Complete required native save packet and reconstructed-outcome verification remain absent.945private current-value/frame stage reaches actualSave19E;X54negative-source alias andX55return-prefix are now implemented/component-verified and await actualUnity. Other current input/audio/resource/clock/callback owners and fullgraph/2s/C3 remain open.",
-    "outstanding_p0": 5
+    "first_concrete_failure": "user test of 960B: equipping a ring after loading original save 5 froze the game (opcode 0x236 without a movie runtime, registry 75db84beec095a50a61d10b7). Repaired in 963B, not confirmed by the user. Next known stop: story scripts after a non-story load (G15, G16)",
+    "outstanding_p0": 8
   }
 }

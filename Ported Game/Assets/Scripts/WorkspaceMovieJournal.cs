@@ -38,6 +38,17 @@ public sealed class WorkspaceMovieJournal
         items.Add(new Item{Kind=Kind.NativeMoviePolicy,A=1});
         return new Runtime(this,vm,vfs,backend,false,0);
     }
+    // 963: ordinary playback in a restored session. Nothing is kept: this journal can be neither written nor replayed (817).
+    internal ISys4MovieRuntime RecordRestored963(Sys4Vm vm,IReadOnlyVfs vfs,ISys4MovieRuntime backend)
+    {
+        if(!restoreFrameOnly817||items.Count!=0||!vm.TryReadNativeInitialRootRun(out _)||
+            backend is not ISys4NativeDirectMovieRuntime||backend is not ISys4NativeMovieEffectsRuntime {NativeGraphicsWaitEnabled:true})
+            throw new InvalidOperationException("Restored movie playback requires an unused restore journal and native backend policy.");
+        if(backend is ISys4AuthoredMoviePass {DeferInstructionContinuation:true})
+            items.Add(new Item{Kind=Kind.ManagerPolicy,A=1});
+        items.Add(new Item{Kind=Kind.NativeMoviePolicy,A=1});
+        return new Runtime(this,vm,vfs,backend,false,0);
+    }
     internal void Write(BinaryWriter writer)
     {
         if(restoreFrameOnly817)throw new NotSupportedException("Restore frame-only movie ownership needs versioned persistence before writing.");
@@ -112,6 +123,7 @@ public sealed class WorkspaceMovieJournal
         }
         private void Add(Item item)
         {
+            if(journal.restoreFrameOnly817)return; // 963
             if(journal.items.Count>=MaximumObservations)throw new InvalidOperationException("Movie observation limit exceeded.");
             journal.items.Add(item);
         }

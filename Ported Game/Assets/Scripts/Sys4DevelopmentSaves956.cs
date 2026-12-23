@@ -1,0 +1,240 @@
+#nullable enable
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using System.Threading;
+using Kamidori.Scripting;
+using Kamidori.Vfs;
+using Store=Kamidori.Runtime.Sys4NativeSaveStore949;
+
+namespace Kamidori.Runtime
+{
+// Real saving for the opt-in development session: one save folder per process,
+// from start to exit. It owns the store, the shared state between sessions and
+// the decision which own slot may be loaded. Without the flag nothing here runs.
+//
+// Folder: a new one below Ported Game/Saves for the user, or an explicit folder
+// below Tools/Artifacts for tests. A new folder first gets copies of the user's
+// imported SAVE.DAT and RT.DAT; the import itself is only read.
+//
+// Shared files: a numbered save writes them before SAVE stores the slot's labels
+// (the authored order). Native writes them once more when the window closes
+// (48E0D2). This owner does it at quit, and also before a restart by opcode 009.
+internal sealed class Sys4DevelopmentSaves956
+{
+    internal const string Flag="--canonical-native-save956",RootFlag=Flag+"-root=",TestFlag=Flag+"-test=",PicturesFlag=Flag+"-user-pictures",Profile="manual956";
+    private const int Budget=64*1024*1024; // Host allocation ceiling, not a native constant.
+    internal enum Test{None,Save,Load,Title} // Title (958): save, the authored return to the Title by 009, load, in one process.
+    internal sealed class Request
+    {
+        internal readonly string? IsolatedRoot;internal readonly Test Test;internal readonly int Slot; //Slot only with a test.
+        internal readonly bool UserPictures; // 959: the user sees the pictures of the save list. Never with a test or an isolated folder.
+        internal Request(string? root,Test test,int slot,bool userPictures=false)
+        {
+            if(userPictures&&(root!=null||test!=Test.None))throw new ArgumentException("Only the user's own folder shows every picture.");
+            IsolatedRoot=root;Test=test;Slot=slot;UserPictures=userPictures;
+        }
+    }
+    // Null without the flag. Every other combination is explicit or refused.
+    internal static Request? ReadRequest(string[] args)
+    {
+        if(args==null)throw new ArgumentNullException(nameof(args));
+        bool user=false,pictures=false;string? root=null;Test test=Test.None;int slot=-1;
+        foreach(string arg in args)
+        {
+            if(!arg.StartsWith(Flag,StringComparison.Ordinal))continue;
+            if(arg==Flag&&!user)user=true;
+            else if(arg==PicturesFlag&&!pictures)pictures=true;
+            else if(arg.StartsWith(RootFlag,StringComparison.Ordinal)&&arg.Length>RootFlag.Length&&root==null)root=arg.Substring(RootFlag.Length);
+            else if(arg.StartsWith(TestFlag,StringComparison.Ordinal)&&test==Test.None)
+            {
+                string value=arg.Substring(TestFlag.Length);test=value.StartsWith("save:",StringComparison.Ordinal)?Test.Save:value.StartsWith("load:",StringComparison.Ordinal)?Test.Load:value.StartsWith("title:",StringComparison.Ordinal)?Test.Title:Test.None;
+                if(test==Test.None||!int.TryParse(value.Substring(value.IndexOf(':')+1),NumberStyles.None,CultureInfo.InvariantCulture,out slot)||slot>=Store.SlotCount)throw new ArgumentException("Save956 test needs save:<slot>, load:<slot> or title:<slot>, slot 0 to 199.");
+            }
+            else throw new ArgumentException("Unknown or repeated Save956 option: "+arg);
+        }
+        if(pictures&&!user)throw new ArgumentException("The pictures option belongs to the user folder.");
+        // The milestone runner gives every player both of these; so no automated run can show an unproved picture.
+        if(pictures&&(Array.IndexOf(args,"--registered-scene-safety")>=0||Array.IndexOf(args,"--canonical-diagnostic-quiet")>=0))throw new ArgumentException("A guarded or diagnostic player never shows every picture.");
+        if(!user&&root==null){if(test!=Test.None)throw new ArgumentException("A Save956 test needs its explicit isolated root.");return null;}
+        if(user&&root!=null)throw new ArgumentException("Save956 uses the user folder or one isolated folder, not both.");
+        bool Has(string flag)=>Array.IndexOf(args,flag)>=0;
+        bool manual=Has("--canonical-title-restore835-manual"),guarded=Has("--canonical-title-restore836-startup-test");
+        if(!Has("--canonical-title-development")||!manual&&!guarded)throw new ArgumentException("Save956 requires the Title manual startup or its guarded startup test.");
+        if(user&&(guarded||Has("-batchmode")||test!=Test.None))throw new ArgumentException("The user save folder is only for the manual startup.");
+        if(guarded&&test==Test.None)throw new ArgumentException("The guarded Save956 startup needs a save or load test.");
+        if(!guarded&&test!=Test.None)throw new ArgumentException("A Save956 test needs the guarded startup test.");
+        bool original=false;
+        foreach(string arg in args)
+        {
+            if(arg.StartsWith("--canonical-original-slot=",StringComparison.Ordinal)){original=true;continue;}
+            if(arg.StartsWith("--canonical-original-",StringComparison.Ordinal)||arg.StartsWith("--canonical-restore-",StringComparison.Ordinal)||
+                arg.StartsWith("--canonical-user-",StringComparison.Ordinal)||arg.StartsWith("--user-",StringComparison.Ordinal)||
+                arg is "--canonical-title-restore836-legacy-repro" or "--canonical-shared-title926-test" or "--canonical-workshop919-effects" or
+                    "--canonical-workshop-save-capture945" or "--canonical-load-preparation-cost934")
+                throw new ArgumentException("Save956 cannot share another original-save, repeat or observation profile: "+arg);
+        }
+        if((test==Test.Save||test==Test.Title)&&!original||test==Test.Load&&original)throw new ArgumentException("The save test starts from --canonical-original-slot; the load test starts from its own slot.");
+        return new Request(root,test,slot,pictures);
+    }
+
+    private readonly Store store;private readonly IReadOnlyVfs vfs;private readonly byte[] index,ini;private readonly Sys4NativeCatalogKey952 key;
+    private readonly Action<string> log;private readonly Func<ushort[]> localTime;
+    private readonly Dictionary<int,Sys4CanonicalLoadAdmission946?> admissions=new Dictionary<int,Sys4CanonicalLoadAdmission946?>();
+    // 959: slot -> STH hash of a picture that this process took from a proved
+    // ordinary scene. Not stored: after a restart the origin of a file is unknown.
+    private readonly Dictionary<int,string> pictures959=new Dictionary<int,string>();private readonly Func<int,string?> shown959;
+    internal string? ShownPicture959(int slot)=>shown959(slot);
+    // The one rule for every save list: the user's own presentation shows each
+    // picture, every other run only what proved names, by the hash of the file.
+    internal static Func<int,string?> PictureRule959(Request request,Func<int,string?> proved)=>request.UserPictures?_=>Sys4NativeSaveThumbnail735.AnyPicture959:proved;
+    // 959: shows a notice about a failed save; null in tests, where it is only
+    // logged. Returns the question whether the player has answered.
+    internal Func<Sys4SaveNotice959,Func<bool>>? ShowNotice959;
+    private Sys4SaveNotice959.NativeTexts? texts959;private bool textsRead959;
+    private Func<bool>? Notify959(Sys4CanonicalSaveOwner956.Attempt attempt)
+    {
+        if(!textsRead959){textsRead959=true;texts959=Sys4SaveNotice959.NativeTexts.FromInstallation(vfs);}
+        var notice=Sys4SaveNotice959.For(attempt,texts959);
+        log("CANONICAL_SAVE956_NOTICE slot="+notice.Slot+" kind="+notice.Kind+" nativeText="+notice.Native+" shown="+(ShowNotice959!=null));
+        return ShowNotice959?.Invoke(notice);
+    }
+    private Sys4NativeSharedProfile952? running;private Sys4CanonicalSession? session;private bool profileTaken,closed;
+    internal string DirectoryPath=>store.DirectoryPath;
+    internal string IniSha256{get;}
+    internal bool Seeded{get;}
+    internal Sys4CanonicalSaveOwner956? Owner=>session?.SaveOwner956;
+    internal Store.Outcome? LastClosing{get;private set;}
+    internal byte[] CopyIni()=>(byte[])ini.Clone();
+
+    // Process start, on the main thread. importRoot is NativeImport710/InputsA:
+    // SYS4REG.INI holds the settings of the player's installation. The port writes
+    // no INI yet, so every load of an own slot reads this file again.
+    internal Sys4DevelopmentSaves956(Request request,IReadOnlyVfs vfs,byte[] index,string importRoot,string workspace,Action<string> log,Func<ushort[]>? localTime=null,Action<Store.Step,string>? observe=null)
+    {
+        if(request==null)throw new ArgumentNullException(nameof(request));
+        this.vfs=vfs??throw new ArgumentNullException(nameof(vfs));this.index=(byte[])(index??throw new ArgumentNullException(nameof(index))).Clone();
+        shown959=PictureRule959(request,slot=>pictures959.TryGetValue(slot,out var sha)?sha:null);
+        this.log=log??throw new ArgumentNullException(nameof(log));this.localTime=localTime??ReadLocalTime;
+        string iniPath=Path.Combine(importRoot,"SYS4REG.INI");
+        if(!File.Exists(iniPath))throw new FileNotFoundException("Save956 needs the imported settings file SYS4REG.INI.",iniPath);
+        ini=File.ReadAllBytes(iniPath);IniSha256=Hash(ini);
+        key=Sys4NativeCatalogKey952.Generate(unchecked((uint)Environment.TickCount));
+        if(request.IsolatedRoot is {} isolated)
+        {
+            string allowed=Path.GetFullPath(Path.Combine(workspace,"Tools","Artifacts"))+Path.DirectorySeparatorChar;
+            isolated=Path.GetFullPath(Path.IsPathRooted(isolated)?isolated:Path.Combine(workspace,isolated)); // A relative path starts at the workspace.
+            if(!isolated.StartsWith(allowed,StringComparison.OrdinalIgnoreCase))throw new IOException("The Save956 test folder must be below Tools/Artifacts.");
+            store=Store.OpenIsolatedTest(true,isolated,observe);
+        }
+        else store=Store.OpenWorkspace(true,Profile);
+        try
+        {
+            foreach(var x in store.Recover())log("CANONICAL_SAVE956_RECOVERED slot="+x.Slot+" action="+x.Action);
+            if(store.ReadFile956("SAVE.DAT")==null&&store.ReadFile956("SAVE.BAK")==null)
+            {
+                string saves=Path.Combine(importRoot,"SAVE");
+                Seeded=store.SeedShared956(File.ReadAllBytes(Path.Combine(saves,"SAVE.DAT")),File.ReadAllBytes(Path.Combine(saves,"RT.DAT")));
+            }
+        }
+        catch{store.Close(0);throw;}
+        int slots=0;for(int n=0;n<Store.SlotCount;n++)if(File.Exists(Path.Combine(store.DirectoryPath,Sys4NativeSaveListing.SlotFileName(n))))slots++;
+        log("CANONICAL_SAVE956_OPEN userFolder="+(request.IsolatedRoot==null)+" seededFromImport="+Seeded+" slots="+slots+" iniSha256="+IniSha256+" iniSource=NativeImport710/InputsA/SYS4REG.INI shippingSave=False");
+    }
+
+    // The start state of the next session: files at process start (40CBB0 order),
+    // the running state after opcode 009.
+    internal Sys4NativeSharedProfile952 TakeProfile()
+    {
+        if(closed)throw new InvalidOperationException("The development saves are closed.");
+        if(running is {} kept){running=null;log("CANONICAL_SAVE956_PROFILE source=running");return kept;}
+        if(profileTaken)throw new InvalidOperationException("Only opcode 009 starts a second session in this process.");
+        profileTaken=true;
+        if(vfs is not LegacyGameVfs installed)throw new NotSupportedException("The catalog flags need the installed file system.");
+        byte[]? shared=store.ReadFile956("SAVE.DAT"),text=store.ReadFile956("RT.DAT");
+        var profile=Sys4NativeSharedProfile952.Prepare(shared,shared==null?store.ReadFile956("SAVE.BAK"):null,text,
+            Sys4NativeCatalogUse952.FromInstallation(installed,index,key),Sys4NativeGameAdmission711.FromIndex(index).GameIdentity.Span,Budget,Budget,Budget);
+        log("CANONICAL_SAVE956_PROFILE source=files shared="+profile.Origin.Shared+" readText="+profile.Origin.ReadText+" integers="+(profile.Maps?.IntegerCount??0)+" strings="+(profile.Maps?.StringCount??0)+" scripts="+profile.ReadTextScripts);
+        return profile;
+    }
+
+    // An own slot is loadable when its file passes the 946 inspection. Asked only
+    // for a pressed row; the answer holds until this process saves that slot.
+    internal Sys4CanonicalLoadAdmission946? Admission(int slot)
+    {
+        if(slot<0||slot>=Store.SlotCount)return null;
+        if(admissions.TryGetValue(slot,out var known))return known;
+        Sys4CanonicalLoadAdmission946? result=null;var clock=Stopwatch.StartNew();
+        try
+        {
+            if(ReadSlot(slot) is {} file)
+            {
+                result=Sys4CanonicalLoadAdmission946.Inspect(vfs,slot,file,ini);
+                log("CANONICAL_SAVE956_SLOT_ADMITTED slot="+slot+" mode="+result.Mode+" day="+result.Day+" datSha256="+result.DatSha+" iniSha256="+result.IniSha+" milliseconds="+clock.Elapsed.TotalMilliseconds.ToString("F1",CultureInfo.InvariantCulture));
+            }
+        }
+        catch(Exception e)when(e is IOException or InvalidDataException or NotSupportedException or InvalidOperationException or ArgumentException or UnauthorizedAccessException)
+        {log("CANONICAL_SAVE956_SLOT_REFUSED slot="+slot+" "+e.GetType().Name+": "+e.Message);}
+        admissions[slot]=result;return result;
+    }
+    internal byte[]? ReadSlot(int slot)=>store.ReadFile956(Sys4NativeSaveListing.SlotFileName(slot));
+
+    // A restored session gets its own save menu. Every new session replaces the
+    // former one; its owner has retired with it.
+    internal void Bind(Sys4CanonicalSession value,bool userPresentation)
+    {
+        if(closed||value==null)throw new InvalidOperationException("The development saves need an open folder and a session.");
+        var owner=new Sys4CanonicalSaveOwner956(value,store,localTime,userPresentation,slot=>{admissions.Remove(slot);pictures959.Remove(slot);},log){PictureProved959=(slot,sha)=>pictures959[slot]=sha,Notify959=Notify959};
+        (value.Clock??throw new InvalidOperationException("The development saves need the session clock.")).AllowUnrecordedDataSaves956();value.AttachNativeSaves956(owner);session=value;
+    }
+    // Between two passes, before the session's owners retire. restart: opcode 009,
+    // whose next session continues with the running shared state.
+    internal void Finish(bool restart)
+    {
+        var s=session;session=null;if(s==null)return;
+        s.SaveOwner956!.Retire();WriteShared(s);
+        if(restart)running=s.Core.Vm.CaptureNativeSharedRestart952(Budget)??throw new InvalidOperationException("The session lost its shared start profile.");
+    }
+    // Opcode 009 of this session, or of a Title session that never loaded a slot:
+    // that one has no admitted clock for a file header, so its shared state only
+    // continues in this process.
+    internal void Restart(Sys4Vm vm)
+    {
+        if(session!=null){Finish(true);return;}
+        running=vm.CaptureNativeSharedRestart952(Budget)??throw new InvalidOperationException("The session lost its shared start profile.");
+    }
+    private void WriteShared(Sys4CanonicalSession s)
+    {
+        var clock=Stopwatch.StartNew();LastClosing=null;
+        try
+        {
+            if(store.Poll() is {}||store.Unfinished956)foreach(var x in store.Recover())log("CANONICAL_SAVE956_RECOVERED slot="+x.Slot+" action="+x.Action);
+            var admission=s.BeginNativeSharedClose956(store,localTime);
+            if(admission!=Store.Admission.Accepted){log("CANONICAL_SAVE956_SHARED state=None admission="+admission);return;}
+            Store.Outcome? done;while((done=store.Poll())==null&&clock.ElapsedMilliseconds<10000)Thread.Sleep(1); // Host limit for a stuck disk.
+            LastClosing=done;
+            if(done!=null&&done.State is Store.State.Saved or Store.State.SavedUnverified or Store.State.Pending)s.Core.Vm.AcceptNativeSharedSave952(done.SharedSha256,done.ReadTextSha256);
+            log("CANONICAL_SAVE956_SHARED state="+(done==null?"TimedOut":done.State.ToString())+" reason="+(done==null?"None":done.Reason.ToString())+" sharedSha256="+(done==null||done.SharedSha256.Length==0?"none":done.SharedSha256)+
+                " readTextSha256="+(done==null||done.ReadTextSha256.Length==0?"none":done.ReadTextSha256)+" milliseconds="+clock.Elapsed.TotalMilliseconds.ToString("F1",CultureInfo.InvariantCulture)+(done?.Error==null?"":" error="+(done.Error.InnerException??done.Error).Message));
+        }
+        // The game still closes; the files of the last numbered save stay valid.
+        catch(Exception e)when(e is not OutOfMemoryException){log("CANONICAL_SAVE956_SHARED state=None refusal="+e.GetType().Name+": "+e.Message);}
+    }
+    // Window close. Repeatable.
+    internal void Close()
+    {
+        if(closed)return;
+        try{Finish(false);}finally{closed=true;log("CANONICAL_SAVE956_CLOSED stopped="+store.Close(10000));}
+    }
+    private static string Hash(byte[] bytes)
+    {using var sha=System.Security.Cryptography.SHA256.Create();return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();}
+    // GetLocalTime: year, month, day of week, day, hour, minute, second, millisecond.
+    private static ushort[] ReadLocalTime()
+    {
+        var t=DateTime.Now;
+        return new[]{(ushort)t.Year,(ushort)t.Month,(ushort)t.DayOfWeek,(ushort)t.Day,(ushort)t.Hour,(ushort)t.Minute,(ushort)t.Second,(ushort)t.Millisecond};
+    }
+}
+}

@@ -76,6 +76,7 @@ public sealed partial class Sys4PreparedNativeFont
             throw new InvalidOperationException("Native selected font/glyph was not prepared.");
         return glyph;
     }
+    internal bool HasGlyph953(uint character, int format) => glyphs.ContainsKey(Key(character, format));
     private static long Key(uint character, int format) => ((long)character << 32) | (uint)format;
 
     public static int SelectFormat(int native548, int native35584) => native548 == 0 ? 1 : native35584 == 1 ? 6 : 5;
@@ -84,6 +85,8 @@ public sealed partial class Sys4PreparedNativeFont
     public static Sys4PreparedNativeFont Prepare(byte[] selectedLogFont, uint[] packedAnsiCharacters, int[] formats)
     {
         ValidateQuery936(selectedLogFont,packedAnsiCharacters,formats);
+        var facts = Sys4GdiFontFacts953.Current;
+        if (facts != null) return PrepareFromFacts953(facts, selectedLogFont, packedAnsiCharacters, formats);
         var profile = (byte[])selectedLogFont.Clone();
         var prepared = new Dictionary<long, Glyph>();
         var metric = new byte[56];
@@ -96,7 +99,7 @@ public sealed partial class Sys4PreparedNativeFont
         {
             dc = CreateICA("DISPLAY", IntPtr.Zero, IntPtr.Zero, IntPtr.Zero); calls++;
             if (dc == IntPtr.Zero) throw new InvalidOperationException("Native DISPLAY information DC creation failed.");
-            font = CreateFontIndirectA(profile); calls++;
+            font = CreateFontIndirectA(Sys4GdiFontRequest953.Separate(profile)); calls++;
             if (font == IntPtr.Zero) throw new InvalidOperationException("Native selected ANSI font creation failed.");
             previous = SelectObject(dc, font); calls++;
             if (previous == IntPtr.Zero || previous == new IntPtr(-1))
@@ -148,6 +151,37 @@ public sealed partial class Sys4PreparedNativeFont
         return new Sys4PreparedNativeFont(profile, metric, prepared, calls);
     }
 
+    // 953: the same packet from the preparation scope's GDI answers. NativeCallCount stays the length of
+    // the native sequence above that produces this packet, so prepared packets are identical either way.
+    private static Sys4PreparedNativeFont PrepareFromFacts953(Sys4GdiFontFacts953 facts, byte[] selectedLogFont, uint[] packedAnsiCharacters, int[] formats)
+    {
+        var font = facts.Get(selectedLogFont); var prepared = new Dictionary<long, Glyph>(); var calls = FactOpenCalls953;
+        foreach (var character in packedAnsiCharacters)
+        foreach (var format in formats)
+        {
+            var key = Key(character, format);
+            if (!prepared.ContainsKey(key)) prepared.Add(key, FactGlyph953(facts, font, character, format, ref calls));
+        }
+        return new Sys4PreparedNativeFont(font.Raw, font.Metrics, prepared, calls);
+    }
+    // DPI, CreateIC, CreateFontIndirect, SelectObject, GetTextMetrics; then SelectObject, DeleteObject, DeleteDC, DPI.
+    internal const int FactOpenCalls953 = 9;
+    internal static Glyph FactGlyph953(Sys4GdiFontFacts953 facts, Sys4GdiFontFacts953.Font font, uint character, int format, ref int calls)
+    {
+        calls++; var outline = facts.Query(font, character, format, format == 0);
+        if (outline.Length == uint.MaxValue) throw new InvalidOperationException("Native ANSI glyph query failed or exceeded preparation bound.");
+        if (format == 0 || outline.Length != 0) calls++; // text extent, or the bitmap query
+        var glyph = outline.Glyph;
+        if (glyph == null)
+        {
+            glyph = new Glyph(format, outline.Gm, outline.Bitmap, outline.ExtentX, outline.ExtentY);
+            if (glyph.Width < 0 || glyph.Height < 0 || (outline.Bitmap.Length != 0 && checked((long)glyph.Stride * glyph.Height) > outline.Bitmap.Length))
+                throw new InvalidOperationException("Native ANSI glyph packet dimensions exceed bitmap.");
+            outline.Glyph = glyph;
+        }
+        return glyph;
+    }
+
     private static void ValidateQuery936(byte[] selectedLogFont,uint[] packedAnsiCharacters,int[] formats)
     {
         if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) throw new PlatformNotSupportedException();
@@ -179,7 +213,7 @@ public sealed partial class Sys4PreparedNativeFont
         {
             dc = CreateICA("DISPLAY", IntPtr.Zero, IntPtr.Zero, IntPtr.Zero);
             if (dc == IntPtr.Zero) throw new InvalidOperationException("Native DISPLAY information DC creation failed.");
-            font = CreateFontIndirectA((byte[])selectedLogFont.Clone());
+            font = CreateFontIndirectA(Sys4GdiFontRequest953.Separate(selectedLogFont));
             if (font == IntPtr.Zero) throw new InvalidOperationException("Native selected ANSI font creation failed.");
             previous = SelectObject(dc, font);
             if (previous == IntPtr.Zero || previous == new IntPtr(-1)) throw new InvalidOperationException("Native selected ANSI font binding failed.");

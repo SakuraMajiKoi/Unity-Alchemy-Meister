@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "946",
+  "subsystem": "native-save-load",
+  "changed": [
+    "Slot admission by saved facts and the manual/guarded Title startup option (946)",
+    "Story refusal around the restored VM script resolver (946)",
+    "Append map sheets in the canonical map planner (946)",
+    "Native message history restored, trimmed and cleared (950); blank graphics records no longer registered",
+    "Offline 947 save encoder (no runtime caller)"
+  ],
+  "pins": {
+    "sources": [
+      "Ported Game/Assets/Scripts/**/*.cs",
+      "Ported Game/Assets/Editor/*.cs"
+    ],
+    "protected": [
+      "Ported Game/Saves/NativeImport710/InputsA/**/*",
+      "Original Save Games/**/*"
+    ]
+  },
+  "run": "UnityD",
+  "title": "guarded canonical development build",
+  "scope": "946 single guarded canonical development Unity build of the 950-HeadlessA source pins. Guarded agent run only. No native, whole-corpus, physical-input, save-writing, 2 s, 33 ms or C3 acceptance. UnityA and UnityA2 stopped in preflight before the Editor launched (CLI missing from PATH, then no active licence).",
+  "unity": {
+    "name": "CodexLoad946D",
+    "reason": "The 945A player predates 946 and 950, so no existing binary can run or regress them.",
+    "reaches": "Compiles every pinned Unity source into one player."
+  }
+}

@@ -69,7 +69,7 @@ public sealed partial class Sys4Vm
         if(!nativeDirectMovies.OwnsCanonicalDestination(this,_nativeRangeRenderPass!.NativeRecordRegistry!.Surfaces,slot))
         {error="Native20F canonical movie destination absent.";return false;}
         var resource=Read(instruction.Argument(0),out error);if(error!=null)return false;
-        MovieRuntime!.Load(resource,slot);
+        MovieRuntime!.Load(resource,slot);MarkNativeResourceOpen952(resource);
         var flags=Read(instruction.Argument(2),out error);if(error!=null)return false;
         MovieRuntime.Configure(slot,flags,AudioState);
         nativeDirectMovies.SubmitNativeDirectStart(slot,flags);

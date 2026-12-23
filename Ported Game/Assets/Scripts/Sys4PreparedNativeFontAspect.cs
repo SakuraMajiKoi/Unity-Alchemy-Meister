@@ -36,7 +36,10 @@ internal sealed class Sys4PreparedNativeFontAspect
         bool FaceEquals(byte[] face)=>prior.AsSpan(28,length).SequenceEqual(face);
         var special=FaceEquals(ipa1)||FaceEquals(ipa2);var calls=0;
         IntPtr dc=IntPtr.Zero,stock=IntPtr.Zero,current=IntPtr.Zero;
-        var dpi=SetThreadDpiAwarenessContext(new IntPtr(-1));calls++;
+        // 953: inside a preparation scope the same sequence reads its pure GDI answers from the scope.
+        // The calls counter keeps counting the native sequence, so the packet is identical either way.
+        var facts=Sys4GdiFontFacts953.Current;Sys4GdiFontFacts953.Font chosen=null;
+        var dpi=facts!=null?new IntPtr(-1):SetThreadDpiAwarenessContext(new IntPtr(-1));calls++;
         if(dpi==IntPtr.Zero)throw new InvalidOperationException("Native aspect DPI context unavailable.");
         byte[] Font(bool reference,int height,int width)
         {
@@ -46,19 +49,27 @@ internal sealed class Sys4PreparedNativeFontAspect
         }
         void Select(byte[] font,bool twice=false)
         {
-            calls++;current=CreateFontIndirectA(font);if(current==IntPtr.Zero)throw new InvalidOperationException("Native aspect font creation failed.");
+            if(facts!=null){chosen=facts.Get(font);calls+=twice?3:2;return;}
+            calls++;current=CreateFontIndirectA(Sys4GdiFontRequest953.Separate(font));if(current==IntPtr.Zero)throw new InvalidOperationException("Native aspect font creation failed.");
             calls++;var old=SelectObject(dc,current);if(old==IntPtr.Zero||old==new IntPtr(-1))throw new InvalidOperationException("Native aspect font selection failed.");
             if(twice){calls++;SelectObject(dc,current);}
         }
-        void Retire(){calls++;SelectObject(dc,stock);calls++;if(!DeleteObject(current))throw new InvalidOperationException("Native aspect font retirement failed.");current=IntPtr.Zero;}
-        void Metrics(int at){var bytes=new byte[56];calls++;if(!GetTextMetricsA(dc,bytes))throw new InvalidOperationException("Native aspect metrics failed.");Buffer.BlockCopy(bytes,0,raw,at,56);}
-        void Geometry(uint code,int at){var bytes=new byte[20];var matrix=new Matrix{M11=0x10000,M22=0x10000};calls++;if(GetGlyphOutlineA(dc,code,0,bytes,0,IntPtr.Zero,ref matrix)==uint.MaxValue)throw new InvalidOperationException("Native aspect GGO failed.");Buffer.BlockCopy(bytes,0,raw,at,20);}
+        void Retire(){if(facts!=null){chosen=null;calls+=2;return;}calls++;SelectObject(dc,stock);calls++;if(!DeleteObject(current))throw new InvalidOperationException("Native aspect font retirement failed.");current=IntPtr.Zero;}
+        void Metrics(int at){if(facts!=null){calls++;Buffer.BlockCopy(chosen.Metrics,0,raw,at,56);return;}var bytes=new byte[56];calls++;if(!GetTextMetricsA(dc,bytes))throw new InvalidOperationException("Native aspect metrics failed.");Buffer.BlockCopy(bytes,0,raw,at,56);}
+        void Geometry(uint code,int at)
+        {
+            if(facts!=null){calls++;var known=facts.Query(chosen,code,0,false);if(known.Length==uint.MaxValue)throw new InvalidOperationException("Native aspect GGO failed.");Buffer.BlockCopy(known.Gm,0,raw,at,20);return;}
+            var bytes=new byte[20];var matrix=new Matrix{M11=0x10000,M22=0x10000};calls++;if(GetGlyphOutlineA(dc,code,0,bytes,0,IntPtr.Zero,ref matrix)==uint.MaxValue)throw new InvalidOperationException("Native aspect GGO failed.");Buffer.BlockCopy(bytes,0,raw,at,20);}
         int I(int at)=>BitConverter.ToInt32(raw,at);
         short S(int at)=>BitConverter.ToInt16(raw,at);
         try
         {
+            if(facts!=null)calls+=2;
+            else
+            {
             calls++;dc=CreateICA("DISPLAY",IntPtr.Zero,IntPtr.Zero,IntPtr.Zero);if(dc==IntPtr.Zero)throw new InvalidOperationException("Native aspect DISPLAY DC unavailable.");
             calls++;stock=GetCurrentObject(dc,6);if(stock==IntPtr.Zero)throw new InvalidOperationException("Native aspect selected owner unavailable.");
+            }
             if(aspect==1){Select(Font(true,-localSize,-(localSize/2)));Metrics(60);Geometry(0x8c83,116);Retire();}
             Select(Font(false,-localSize,0),aspect==1);Metrics(136);
             if(aspect==1)Geometry(character,192);
@@ -95,14 +106,18 @@ internal sealed class Sys4PreparedNativeFontAspect
                 }
                 byte[] CopyRaw(){var lf=new byte[60];Buffer.BlockCopy(raw,0,lf,0,60);return lf;}
             }
-            calls++;Word(332,GetCurrentObject(dc,6)==stock?1:0);
+            calls++;Word(332,facts!=null?chosen==null?1:0:GetCurrentObject(dc,6)==stock?1:0);
         }
         finally
         {
+            if(facts!=null)calls+=3;
+            else
+            {
             if(dc!=IntPtr.Zero&&stock!=IntPtr.Zero){calls++;SelectObject(dc,stock);}
             if(current!=IntPtr.Zero){calls++;DeleteObject(current);}
             if(dc!=IntPtr.Zero){calls++;DeleteDC(dc);}
             calls++;if(SetThreadDpiAwarenessContext(dpi)==IntPtr.Zero)throw new InvalidOperationException("Native aspect caller DPI restore failed.");
+            }
         }
         return new Sys4PreparedNativeFontAspect(raw,calls);
     }

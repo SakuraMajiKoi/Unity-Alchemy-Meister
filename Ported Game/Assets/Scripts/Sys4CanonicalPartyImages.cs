@@ -115,6 +115,7 @@ internal sealed class Sys4CanonicalPartyImages
     private static Sys4CanonicalPartyImages PrepareCandidates(IEnumerable<Candidate> candidates,Sys4PreparedCachedImageLoader loader,Func<int,bool,Sys4NativeImageRgba> prepareImage)
     {
         var result=new Sys4CanonicalPartyImages();result.Candidates.AddRange(candidates);
+        using var ahead953=loader.ReadAhead953(result.Candidates.Select(c=>c.Resource));
         foreach(var candidate in result.Candidates)
         {
             if(loader.HasVariant(candidate.Resource,0,false)){result.Reused++;continue;}

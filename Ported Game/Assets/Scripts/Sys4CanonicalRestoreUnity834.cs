@@ -28,8 +28,9 @@ internal sealed class Sys4CanonicalRestoreUnity834
     {
         if(boundary==null||createSound==null||files==null||catalog==null||observedCatalog==null||capture==null||stopped==null||updated==null)
             throw new ArgumentNullException();
-        if(guardedLoadUi932!=null&&!Sys4CanonicalSecondLoadRequest932.Read(Environment.GetCommandLineArgs())&&!Sys4CanonicalRepeatedLoadRequest933.Read(Environment.GetCommandLineArgs()))
-            throw new InvalidOperationException("Restored original-slot UI requires its explicit guarded second-load role.");
+        if(guardedLoadUi932!=null&&!Sys4CanonicalSecondLoadRequest932.Read(Environment.GetCommandLineArgs())&&!Sys4CanonicalRepeatedLoadRequest933.Read(Environment.GetCommandLineArgs())&&
+            Sys4DevelopmentSaves956.ReadRequest(Environment.GetCommandLineArgs())==null)
+            throw new InvalidOperationException("Restored original-slot UI requires its explicit guarded second-load or save role.");
         var costs934=Sys4CanonicalLoadCostRequest934.Read(Environment.GetCommandLineArgs())?new Sys4CanonicalLoadCosts934():null;
         bool complete934=false;
         boundary.RequireCallerUnchanged();Sys4CanonicalRestoreClient832? client=null;Sys4CanonicalSession? pixels=null;

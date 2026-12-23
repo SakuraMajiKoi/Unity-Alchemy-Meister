@@ -31,113 +31,245 @@ internal readonly struct Sys4NativeFontTransitionKey:IEquatable<Sys4NativeFontTr
 }
 internal sealed class Sys4PreparedNativeFontGraph
 {
- private readonly List<Sys4PreparedNativeFontNode> nodes=new List<Sys4PreparedNativeFontNode>();
- private readonly Dictionary<Sys4NativeFontTransitionKey,int> edges=new Dictionary<Sys4NativeFontTransitionKey,int>();
+ // 963: everything the graph grows. A finished stage (see Stage963) is kept for the process and never written
+ // again; a graph that uses it and has to grow continues on its own copy.
+ private sealed class Tables
+ {
+  internal readonly List<Sys4PreparedNativeFontNode> Nodes;internal readonly Dictionary<Sys4NativeFontTransitionKey,int> Edges;
+  internal readonly Dictionary<string,FaceFacts> Faces;internal readonly Dictionary<string,int> Classes;
+  internal readonly Dictionary<object,(int Input,int All)> LayoutClasses;internal readonly Dictionary<object,int> ObjectClasses;
+  internal readonly Dictionary<NodeContent,int> ContentIndex;internal readonly List<int> NodeKnown;internal readonly Dictionary<int,bool[]> KnownMasks;internal readonly Dictionary<(int,int),int> KnownAfter;
+  internal readonly Dictionary<(int,string),(Sys4PreparedNativeFontFamilyHistory Primary,Sys4PreparedNativeFontFamilyHistory History)> Histories;
+  internal readonly Dictionary<MemoInput,(Sys4PreparedNativeFontLayout Layout,Sys4PreparedNativeFontRebuild Gdi)> Memo;
+  internal int Indexed,NativeCalls,Merges,MemoHits;
+  internal Tables()
+  {Nodes=new();Edges=new();Faces=new(StringComparer.Ordinal);Classes=new(StringComparer.Ordinal);LayoutClasses=new(ByReference.Instance);ObjectClasses=new(ByReference.Instance);ContentIndex=new();NodeKnown=new();KnownMasks=new();KnownAfter=new();Histories=new();Memo=new();}
+  internal Tables(Tables o)
+  {Nodes=new(o.Nodes);Edges=new(o.Edges);Faces=new(o.Faces,StringComparer.Ordinal);Classes=new(o.Classes,StringComparer.Ordinal);LayoutClasses=new(o.LayoutClasses,ByReference.Instance);ObjectClasses=new(o.ObjectClasses,ByReference.Instance);
+   ContentIndex=new(o.ContentIndex);NodeKnown=new(o.NodeKnown);KnownMasks=new(o.KnownMasks);KnownAfter=new(o.KnownAfter);Histories=new(o.Histories);Memo=new(o.Memo);Indexed=o.Indexed;NativeCalls=o.NativeCalls;Merges=o.Merges;MemoHits=o.MemoHits;}
+ }
+ private Tables tables=new Tables();
+ private bool sharedTables;private long stage963; // 0: these tables are not the exact result of a kept stage
+ private List<Sys4PreparedNativeFontNode> nodes=>tables.Nodes;
+ private Dictionary<Sys4NativeFontTransitionKey,int> edges=>tables.Edges;
+ private void Own(){stage963=0;if(!sharedTables)return;tables=new Tables(tables);sharedTables=false;}
+
+ // 963: one stage of growth, kept with its result. The same stage on the same tables gives the same tables, because a
+ // transition reads only the graph and GDI answers. So a kept stage holds for the same start (all bytes of the initial
+ // node and the catalogue), the same stage inputs (key, written out by the caller) and the same GDI facts: same store,
+ // every font checked again in this scope, none discarded since. The result arrays are never handed out for writing.
+ private sealed class Kept{internal Tables? Tables;internal long Id,Generation;internal Sys4GdiFontFacts953 Facts=null!;internal int[][] Result=Array.Empty<int[]>();}
+ private const int KeptStages=8; // host bound
+ private static readonly Dictionary<(long From,string Key),Kept> kept963=new Dictionary<(long,string),Kept>();private static long lastStage963;
+ internal static long KeptHits963{get;private set;}internal static long KeptBuilds963{get;private set;}
+ internal static bool DiagnosticOriginal963;
+ internal static void ForgetKept963(){lock(kept963)kept963.Clear();}
+ private long Generation963()=>DiagnosticOriginal963?-1:Sys4GdiFontFacts953.Current?.Settled()??-1;
+ internal int[][] Stage963(string key,Func<int[][]> build)
+ {
+  var facts=Sys4GdiFontFacts953.Current;long generation=Generation963();
+  if(generation<0){Own();return build();}
+  if(stage963==0&&nodes.Count==1&&edges.Count==0)key=StartKey963()+key;
+  else if(stage963==0){Own();return build();}
+  long from=stage963;
+  lock(kept963)
+   if(kept963.TryGetValue((from,key),out var known))
+   {
+    if(ReferenceEquals(known.Facts,facts)&&known.Generation==generation){tables=known.Tables!;sharedTables=true;stage963=known.Id;KeptHits963++;return known.Result;}
+    kept963.Clear();
+   }
+  Own();var result=build();KeptBuilds963++;
+  lock(kept963)
+  {
+   if(facts!.Settled()!=generation)return result;
+   if(kept963.Count>=KeptStages)kept963.Clear();
+   var made=new Kept{Tables=tables,Id=++lastStage963,Generation=generation,Facts=facts,Result=result};
+   kept963[(from,key)]=made;sharedTables=true;stage963=made.Id;
+  }
+  return result;
+ }
+ private string StartKey963()
+ {
+  var s=new System.Text.StringBuilder("S");void Byte(int b)=>s.Append((char)(0x100|b));void Int(int v){s.Append(v.ToString(System.Globalization.CultureInfo.InvariantCulture)).Append(';');}
+  void Text(string v){Int(v.Length);foreach(var c in v)Int(c);}
+  var n=nodes[0];for(var i=0;i<356;i++)Byte(n.Layout.ReadByte(i));for(var i=0;i<444;i++)Byte(n.Gdi.ReadByte(i));foreach(var k in n.CopyRecordKnownness())s.Append(k?'1':'0');
+  foreach(var h in new[]{n.History,n.PrimaryHistory}){Int(h.PrimaryCount);for(var i=0;i<h.PrimaryCount;i++){var f=h.CopyPrimary(i);Int(f.Length);foreach(var b in f)Byte(b);}Int(h.RotatedCount);for(var i=0;i<h.RotatedCount;i++){var f=h.CopyRotated(i);Int(f.Length);foreach(var b in f)Byte(b);}}
+  Text(n.Face);Int(n.Size);Int(n.Weight);Int(n.Aspect);Int(n.CatalogIndex);Int(n.CatalogPitch);Int(sourceB61C);Int(displayAspect);Int(BitConverter.ToInt32(BitConverter.GetBytes(scaleX),0));Int(BitConverter.ToInt32(BitConverter.GetBytes(scaleY),0));
+  Int(catalog.NativeCount);Int(catalog.Count);for(var i=0;i<catalog.Count;i++){var f=catalog.CopyFace(i);Int(f.Length);foreach(var b in f)Byte(b);Int(catalog.Pitch(i));}
+  return s.Append('|').ToString();
+ }
  private readonly Sys4PreparedNativeFontCatalog catalog;
  private readonly int sourceB61C,displayAspect;
  private readonly float scaleX,scaleY;
  private bool sealedGraph;
- internal int NativeCallCount {get;private set;}
+ internal int NativeCallCount {get=>tables.NativeCalls;private set=>tables.NativeCalls=value;}
  internal int Count=>nodes.Count;
  internal Sys4PreparedNativeFontNode Node(int index)=>nodes[index];
  internal Sys4PreparedNativeFontGraph(Sys4PreparedNativeFontNode initial,Sys4PreparedNativeFontCatalog catalog,int sourceB61C,float scaleX,float scaleY,int displayAspect)
  {if(initial==null||catalog==null)throw new ArgumentNullException();nodes.Add(initial);this.catalog=catalog;this.sourceB61C=sourceB61C;this.scaleX=scaleX;this.scaleY=scaleY;this.displayAspect=displayAspect;}
  internal int PrepareTransition(int from,int kind,int size,int weight,int aspect,string face)
  {
+  var key=Admit(from,kind,size,weight,aspect,face);if(edges.TryGetValue(key,out var found))return found;Own();
+  var next=nodes.Count;nodes.Add(Make(nodes[from],key,Resolve(nodes[from],key)));edges.Add(key,next);return next;
+ }
+ private Sys4NativeFontTransitionKey Admit(int from,int kind,int size,int weight,int aspect,string face)
+ {
   if(sealedGraph||kind<0||kind>2||(uint)from>=(uint)nodes.Count||size<1||size>4096||(weight!=0&&weight!=700)||(uint)aspect>2)
    throw new InvalidOperationException("Inactive bounded prepared font graph required.");
-  var previous=nodes[from];var key=new Sys4NativeFontTransitionKey(from,kind,size,weight,aspect,face);if(edges.TryGetValue(key,out var found))return found;
-  if(kind!=1&&size!=previous.Size)throw new ArgumentException("Only163D0 changes requested size.");
-  if(kind!=2&&!string.Equals(previous.Face,face,StringComparison.Ordinal))throw new ArgumentException("Only2C080 changes selected face.");
+  return new Sys4NativeFontTransitionKey(from,kind,size,weight,aspect,face);
+ }
+ // 953: one face name's fixed facts (CP932 bytes and catalog row); the catalog never changes.
+ private readonly struct FaceFacts{internal readonly byte[] Ansi;internal readonly int Index,Pitch;internal FaceFacts(byte[] ansi,int index,int pitch){Ansi=ansi;Index=index;Pitch=pitch;}}
+ private Dictionary<string,FaceFacts> faceFacts=>tables.Faces;
+ private FaceFacts Face(string face)
+ {
+  if(faceFacts.TryGetValue(face,out var known))return known;
   var ansi=Sys4TextEncoding.ShiftJis.GetBytes(face);if(ansi.Length==0||ansi.Length>30||ansi[0]=='@'||Array.IndexOf(ansi,(byte)0)>=0)
    throw new NotSupportedException("Native empty/vertical/invalid family policy remains unrecovered.");
-  var index=catalog.FindAnsi(ansi,ansi.Length);if(index<0&&kind==2)throw new NotSupportedException("Native absent-family logging/selection policy requires explicit prepared error owner.");
+  var index=catalog.FindAnsi(ansi,ansi.Length);
   //423A50 returns-1 for the reached constructor-empty catalog;52080 has
   //an explicit index<0 path. Pitch is not read by that branch.
-  var pitch=index<0?0:catalog.Pitch(index);
-  var p=previous.Layout.CopyRecord(0);var r=previous.Layout.CopyRecord(1);Put(p,16,weight);var current=new byte[20];for(var b=0;b<20;b++)current[b]=previous.Layout.ReadByte(336+b);
-  var preceding=new byte[4][];for(var n=0;n<4;n++)preceding[n]=previous.Layout.CopyRecord(n);
+  known=new FaceFacts(ansi,index,index<0?0:catalog.Pitch(index));faceFacts.Add(face,known);return known;
+ }
+ // Everything a transition produces, before a node exists for it.
+ private struct Result{internal Sys4PreparedNativeFontLayout Layout;internal Sys4PreparedNativeFontRebuild Gdi;internal Sys4PreparedNativeFontFamilyHistory History,Primary;internal FaceFacts Face;}
+ private static Sys4PreparedNativeFontNode Make(Sys4PreparedNativeFontNode previous,Sys4NativeFontTransitionKey key,Result r)
+ {
+  var known=previous.CopyRecordKnownness();var ansi=r.Face.Ansi;if(key.Kind==2){Array.Fill(known,true,28,ansi.Length+1);Array.Fill(known,true,88,ansi.Length+2);Array.Fill(known,true,208,ansi.Length+1);}
+  return new Sys4PreparedNativeFontNode(r.Layout,r.Gdi,r.History,key.Face,key.Size,key.Weight,key.Aspect,r.Face.Index,r.Face.Pitch,r.Primary,known);
+ }
+ private Result Resolve(Sys4PreparedNativeFontNode previous,Sys4NativeFontTransitionKey key)
+ {
+  int kind=key.Kind,size=key.Size,weight=key.Weight,aspect=key.Aspect;var face=key.Face;
+  if(kind!=1&&size!=previous.Size)throw new ArgumentException("Only163D0 changes requested size.");
+  if(kind!=2&&!string.Equals(previous.Face,face,StringComparison.Ordinal))throw new ArgumentException("Only2C080 changes selected face.");
+  var r=new Result{Face=Face(face)};var ansi=r.Face.Ansi;var index=r.Face.Index;var pitch=r.Face.Pitch;
+  if(index<0&&kind==2)throw new NotSupportedException("Native absent-family logging/selection policy requires explicit prepared error owner.");
   // 664: layout/GDI preparation is a deterministic function of exactly these inputs (never of the family history), and the prepared
   // objects are immutable, so a byte-identical input reuses them (history variants of one font state share one GDI preparation).
-  var memoKey=MemoKey(kind,size,weight,aspect,index,pitch,ansi,preceding,current,previous.Layout.ReadIntReferenceBox());
-  Sys4PreparedNativeFontLayout layout;Sys4PreparedNativeFontRebuild gdi;
-  if(preparedMemo.TryGetValue(memoKey,out var memo)){layout=memo.Layout;gdi=memo.Gdi;MemoHits++;}
+  // 953: the preceding layout enters by the class of its bytes instead of a text copy of them.
+  var memoKey=new MemoInput(LayoutClass(previous.Layout).Input,kind,size,weight,aspect,index,pitch,face);
+  if(preparedMemo.TryGetValue(memoKey,out var memo)){r.Layout=memo.Layout;r.Gdi=memo.Gdi;MemoHits++;}
   else
   {
-  if(kind==1)
-  {
-   var prepared=Sys4PreparedNativeFontSizeTransition.Prepare(p,r,size,sourceB61C,scaleX,scaleY,displayAspect,aspect,weight,index,pitch,unchecked((uint)previous.Layout.ReadIntReferenceBox()),current);
-   layout=prepared.Layout;NativeCallCount+=prepared.NativeCallCount;
-  }
-  else
-  {
-   if(kind==2)
+   var p=previous.Layout.CopyRecord(0);var rotated=previous.Layout.CopyRecord(1);Put(p,16,weight);var current=new byte[20];for(var b=0;b<20;b++)current[b]=previous.Layout.ReadByte(336+b);
+   var preceding=new byte[4][];for(var n=0;n<4;n++)preceding[n]=previous.Layout.CopyRecord(n);
+   if(kind==1)
    {
-    Put(p,0,-size);Put(r,0,-size);Put(p,4,-(size/2));Put(r,4,-(size/2));
-    Buffer.BlockCopy(ansi,0,p,28,ansi.Length);p[28+ansi.Length]=0;r[28]=(byte)'@';Buffer.BlockCopy(ansi,0,r,29,ansi.Length);r[29+ansi.Length]=0;
+    var prepared=Sys4PreparedNativeFontSizeTransition.Prepare(p,rotated,size,sourceB61C,scaleX,scaleY,displayAspect,aspect,weight,index,pitch,unchecked((uint)previous.Layout.ReadIntReferenceBox()),current);
+    r.Layout=prepared.Layout;NativeCallCount+=prepared.NativeCallCount;
    }
-   layout=Sys4PreparedNativeFontLayout.Prepare(p,r,size,false,sourceB61C,scaleX,scaleY,displayAspect,aspect,weight,index,pitch);NativeCallCount+=layout.NativeCallCount;
+   else
+   {
+    if(kind==2)
+    {
+     Put(p,0,-size);Put(rotated,0,-size);Put(p,4,-(size/2));Put(rotated,4,-(size/2));
+     Buffer.BlockCopy(ansi,0,p,28,ansi.Length);p[28+ansi.Length]=0;rotated[28]=(byte)'@';Buffer.BlockCopy(ansi,0,rotated,29,ansi.Length);rotated[29+ansi.Length]=0;
+    }
+    r.Layout=Sys4PreparedNativeFontLayout.Prepare(p,rotated,size,false,sourceB61C,scaleX,scaleY,displayAspect,aspect,weight,index,pitch);NativeCallCount+=r.Layout.NativeCallCount;
+   }
+   r.Gdi=Sys4PreparedNativeFontRebuild.Prepare(15,preceding,r.Layout);NativeCallCount+=r.Gdi.NativeCallCount;
+   preparedMemo.Add(memoKey,(r.Layout,r.Gdi));
   }
-  gdi=Sys4PreparedNativeFontRebuild.Prepare(15,preceding,layout);NativeCallCount+=gdi.NativeCallCount;
-  preparedMemo.Add(memoKey,(layout,gdi));
-  }
-  var primaryHistory=kind==2?previous.History.PreparePrimaryAfterRebuild(ansi):previous.History;
-  var history=kind==2?primaryHistory.PrepareRotatedAfterRebuild(ansi):previous.History;
-  var known=previous.CopyRecordKnownness();if(kind==2){Array.Fill(known,true,28,ansi.Length+1);Array.Fill(known,true,88,ansi.Length+2);Array.Fill(known,true,208,ansi.Length+1);}
-  var next=nodes.Count;nodes.Add(new Sys4PreparedNativeFontNode(layout,gdi,history,face,size,weight,aspect,index,pitch,primaryHistory,known));edges.Add(key,next);return next;
+  if(kind!=2){r.Primary=r.History=previous.History;return r;}
+  var historyKey=(HistoryClass(previous.History),face);
+  if(!histories.TryGetValue(historyKey,out var after))
+  {var primary=previous.History.PreparePrimaryAfterRebuild(ansi);histories.Add(historyKey,after=(primary,primary.PrepareRotatedAfterRebuild(ansi)));}
+  r.Primary=after.Primary;r.History=after.History;return r;
  }
  // Same verified rebuild as PrepareTransition;when the resulting node is byte-identical (raw layout,GDI metrics,both family histories,scalars,
  // record knownness) to an already prepared node,the edge targets that node (generalizes the self-edge proof so repeated authored sequences close).
  internal int PrepareCanonicalTransition(int from,int kind,int size,int weight,int aspect,string face)
  {
   var key=new Sys4NativeFontTransitionKey(from,kind,size,weight,aspect,face);if(edges.TryGetValue(key,out var found))return found;
-  var next=PrepareTransition(from,kind,size,weight,aspect,face);if(next!=nodes.Count-1)return next;
-  // 664: candidates come from a content-hash index (every field SameContent compares); ids ascend in each bucket, so the lowest
-  // byte-identical node still wins, exactly as the former full scan. Nodes added before the index existed are indexed lazily.
-  IndexUpTo(next);var hash=ContentHash(nodes[next]);
-  if(contentIndex.TryGetValue(hash,out var bucket))foreach(var n in bucket)if(SameContent(nodes[n],nodes[next])){nodes.RemoveAt(next);edges[key]=n;CanonicalMergeCount++;return n;}
-  if(bucket==null)contentIndex.Add(hash,bucket=new List<int>());bucket.Add(next);indexed=next+1;
-  return next;
+  Admit(from,kind,size,weight,aspect,face);Own();var result=Resolve(nodes[from],key);
+  // 664: the lowest byte-identical node wins, exactly as the former full scan. 953: every compared field is first reduced to the
+  // class of its bytes, so equal keys mean equal content, and a duplicate is recognized before a node is built for it.
+  IndexUpTo(nodes.Count);
+  var known=KnownAfter(nodeKnown[from],kind==2?result.Face.Ansi.Length:-1);
+  var content=Content(result.Layout,result.Gdi,result.History,result.Primary,face,size,weight,aspect,result.Face.Index,result.Face.Pitch,known);
+  if(contentIndex.TryGetValue(content,out var same)){edges.Add(key,same);CanonicalMergeCount++;return same;}
+  var next=nodes.Count;nodes.Add(Make(nodes[from],key,result));nodeKnown.Add(known);contentIndex.Add(content,next);indexed=next+1;edges.Add(key,next);return next;
  }
- private readonly Dictionary<ulong,List<int>> contentIndex=new Dictionary<ulong,List<int>>();private int indexed;
+ // Byte classes: one number per distinct content. Objects are immutable, so an object's class is found once.
+ private readonly struct MemoInput:IEquatable<MemoInput>
+ {
+  private readonly int layout,kind,size,weight,aspect,index,pitch;private readonly string face;
+  internal MemoInput(int layout,int kind,int size,int weight,int aspect,int index,int pitch,string face){this.layout=layout;this.kind=kind;this.size=size;this.weight=weight;this.aspect=aspect;this.index=index;this.pitch=pitch;this.face=face;}
+  public bool Equals(MemoInput o)=>layout==o.layout&&kind==o.kind&&size==o.size&&weight==o.weight&&aspect==o.aspect&&index==o.index&&pitch==o.pitch&&string.Equals(face,o.face,StringComparison.Ordinal);
+  public override bool Equals(object? o)=>o is MemoInput m&&Equals(m);
+  public override int GetHashCode()=>unchecked(((((layout*31+kind)*31+size)*31+weight)*31+aspect)*31+index);
+ }
+ private readonly struct NodeContent:IEquatable<NodeContent>
+ {
+  private readonly int layout,gdi,history,primary,size,weight,aspect,index,pitch,known;private readonly string face;
+  internal NodeContent(int layout,int gdi,int history,int primary,int size,int weight,int aspect,int index,int pitch,int known,string face)
+  {this.layout=layout;this.gdi=gdi;this.history=history;this.primary=primary;this.size=size;this.weight=weight;this.aspect=aspect;this.index=index;this.pitch=pitch;this.known=known;this.face=face;}
+  public bool Equals(NodeContent o)=>layout==o.layout&&gdi==o.gdi&&history==o.history&&primary==o.primary&&size==o.size&&weight==o.weight&&aspect==o.aspect&&index==o.index&&pitch==o.pitch&&known==o.known&&string.Equals(face,o.face,StringComparison.Ordinal);
+  public override bool Equals(object? o)=>o is NodeContent n&&Equals(n);
+  public override int GetHashCode()=>unchecked((((((layout*31+gdi)*31+history)*31+primary)*31+known)*31+size)*31+weight+aspect*7);
+ }
+ private sealed class ByReference:IEqualityComparer<object>
+ {
+  internal static readonly ByReference Instance=new ByReference();
+  bool IEqualityComparer<object>.Equals(object? x,object? y)=>ReferenceEquals(x,y);
+  int IEqualityComparer<object>.GetHashCode(object value)=>System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(value);
+ }
+ private Dictionary<string,int> classes=>tables.Classes;
+ private Dictionary<object,(int Input,int All)> layoutClasses=>tables.LayoutClasses;
+ private Dictionary<object,int> objectClasses=>tables.ObjectClasses;
+ private readonly System.Text.StringBuilder content953=new System.Text.StringBuilder();
+ // The builder holds one tagged content, one character per byte. 961: never a zero character, because the string hash of
+ // Unity's Mono stops at the first one and most font bytes are zero; all contents would then share a few hash values.
+ private int TakeClass(){var text=content953.ToString();content953.Clear();if(!classes.TryGetValue(text,out var id))classes.Add(text,id=classes.Count+1);return id;}
+ private (int Input,int All) LayoutClass(Sys4PreparedNativeFontLayout layout)
+ {
+  if(layoutClasses.TryGetValue(layout,out var known))return known;
+  content953.Append('L');for(var n=0;n<356;n++)content953.Append((char)(0x100|layout.ReadByte(n)));var all=TakeClass();
+  // What a transition reads: the four records, the live geometry (336..355) and the reference box (316..319).
+  content953.Append('I');for(var n=0;n<240;n++)content953.Append((char)(0x100|layout.ReadByte(n)));for(var n=336;n<356;n++)content953.Append((char)(0x100|layout.ReadByte(n)));for(var n=316;n<320;n++)content953.Append((char)(0x100|layout.ReadByte(n)));
+  known=(TakeClass(),all);layoutClasses.Add(layout,known);return known;
+ }
+ private int GdiClass(Sys4PreparedNativeFontRebuild gdi)
+ {
+  if(objectClasses.TryGetValue(gdi,out var known))return known;
+  content953.Append('G');for(var n=0;n<444;n++)content953.Append((char)(0x100|gdi.ReadByte(n)));known=TakeClass();objectClasses.Add(gdi,known);return known;
+ }
+ private int HistoryClass(Sys4PreparedNativeFontFamilyHistory history)
+ {
+  if(objectClasses.TryGetValue(history,out var known))return known;
+  void Face(byte[] face){content953.Append((char)(face.Length+0x100));foreach(var b in face)content953.Append((char)(0x100|b));}
+  content953.Append('H').Append((char)(history.PrimaryCount+0x100));for(var n=0;n<history.PrimaryCount;n++)Face(history.CopyPrimary(n));
+  content953.Append((char)(history.RotatedCount+0x100));for(var n=0;n<history.RotatedCount;n++)Face(history.CopyRotated(n));
+  known=TakeClass();objectClasses.Add(history,known);return known;
+ }
+ private int KnownClass(bool[] mask){content953.Append('K');foreach(var known in mask)content953.Append(known?'1':'0');var id=TakeClass();if(!knownMasks.ContainsKey(id))knownMasks.Add(id,(bool[])mask.Clone());return id;}
+ private int KnownAfter(int before,int ansiLength)
+ {
+  if(ansiLength<0)return before;if(knownAfter.TryGetValue((before,ansiLength),out var id))return id;
+  var known=(bool[])knownMasks[before].Clone();Array.Fill(known,true,28,ansiLength+1);Array.Fill(known,true,88,ansiLength+2);Array.Fill(known,true,208,ansiLength+1);
+  id=KnownClass(known);knownAfter.Add((before,ansiLength),id);return id;
+ }
+ private NodeContent Content(Sys4PreparedNativeFontLayout layout,Sys4PreparedNativeFontRebuild gdi,Sys4PreparedNativeFontFamilyHistory history,Sys4PreparedNativeFontFamilyHistory primary,string face,int size,int weight,int aspect,int index,int pitch,int known)
+  =>new NodeContent(LayoutClass(layout).All,GdiClass(gdi),HistoryClass(history),HistoryClass(primary),size,weight,aspect,index,pitch,known,face);
+ private Dictionary<NodeContent,int> contentIndex=>tables.ContentIndex;private int indexed{get=>tables.Indexed;set=>tables.Indexed=value;}
+ private List<int> nodeKnown=>tables.NodeKnown;
+ private Dictionary<int,bool[]> knownMasks=>tables.KnownMasks;
+ private Dictionary<(int,int),int> knownAfter=>tables.KnownAfter;
+ private Dictionary<(int,string),(Sys4PreparedNativeFontFamilyHistory Primary,Sys4PreparedNativeFontFamilyHistory History)> histories=>tables.Histories;
+ // Nodes added by PrepareTransition are indexed lazily, in id order, so the lowest id of a content is the one kept.
  private void IndexUpTo(int end)
  {
-  for(;indexed<end;indexed++){var h=ContentHash(nodes[indexed]);if(!contentIndex.TryGetValue(h,out var b))contentIndex.Add(h,b=new List<int>());b.Add(indexed);}
+  for(;indexed<end;indexed++)
+  {
+   var a=nodes[indexed];nodeKnown.Add(KnownClass(a.CopyRecordKnownness()));
+   var content=Content(a.Layout,a.Gdi,a.History,a.PrimaryHistory,a.Face,a.Size,a.Weight,a.Aspect,a.CatalogIndex,a.CatalogPitch,nodeKnown[indexed]);
+   if(!contentIndex.ContainsKey(content))contentIndex.Add(content,indexed);
+  }
  }
- private static ulong ContentHash(Sys4PreparedNativeFontNode a)
- {
-  var h=14695981039346656037UL;void Mix(int v){unchecked{h^=(uint)v;h*=1099511628211UL;}}
-  Mix(a.Size);Mix(a.Weight);Mix(a.Aspect);Mix(a.CatalogIndex);Mix(a.CatalogPitch);foreach(var c in a.Face)Mix(c);
-  for(var n=0;n<356;n++)Mix(a.Layout.ReadByte(n));for(var n=0;n<444;n++)Mix(a.Gdi.ReadByte(n));
-  foreach(var k in a.CopyRecordKnownness())Mix(k?1:0);
-  void History(Sys4PreparedNativeFontFamilyHistory x){Mix(x.PrimaryCount);Mix(x.RotatedCount);for(var n=0;n<x.PrimaryCount;n++)foreach(var b in x.CopyPrimary(n))Mix(b);for(var n=0;n<x.RotatedCount;n++)foreach(var b in x.CopyRotated(n))Mix(b);}
-  History(a.History);History(a.PrimaryHistory);
-  return h;
- }
- internal int CanonicalMergeCount {get;private set;}
- internal int MemoHits {get;private set;}
- private readonly Dictionary<string,(Sys4PreparedNativeFontLayout Layout,Sys4PreparedNativeFontRebuild Gdi)> preparedMemo=new Dictionary<string,(Sys4PreparedNativeFontLayout,Sys4PreparedNativeFontRebuild)>();
- private static string MemoKey(int kind,int size,int weight,int aspect,int index,int pitch,byte[] face,byte[][] preceding,byte[] current,int referenceBox)
- {
-  var sb=new System.Text.StringBuilder();sb.Append(kind).Append('|').Append(size).Append('|').Append(weight).Append('|').Append(aspect).Append('|').Append(index).Append('|').Append(pitch).Append('|').Append(referenceBox).Append('|');
-  sb.Append(Convert.ToBase64String(face)).Append('|');foreach(var record in preceding)sb.Append(Convert.ToBase64String(record)).Append('|');sb.Append(Convert.ToBase64String(current));
-  return sb.ToString();
- }
- private static bool SameContent(Sys4PreparedNativeFontNode a,Sys4PreparedNativeFontNode b)
- {
-  if(a.Size!=b.Size||a.Weight!=b.Weight||a.Aspect!=b.Aspect||a.CatalogIndex!=b.CatalogIndex||a.CatalogPitch!=b.CatalogPitch||!string.Equals(a.Face,b.Face,StringComparison.Ordinal))return false;
-  for(var n=0;n<356;n++)if(a.Layout.ReadByte(n)!=b.Layout.ReadByte(n))return false;
-  for(var n=0;n<444;n++)if(a.Gdi.ReadByte(n)!=b.Gdi.ReadByte(n))return false;
-  if(!a.CopyRecordKnownness().AsSpan().SequenceEqual(b.CopyRecordKnownness()))return false;
-  return SameHistory(a.History,b.History)&&SameHistory(a.PrimaryHistory,b.PrimaryHistory);
- }
- private static bool SameHistory(Sys4PreparedNativeFontFamilyHistory a,Sys4PreparedNativeFontFamilyHistory b)
- {
-  if(a.PrimaryCount!=b.PrimaryCount||a.RotatedCount!=b.RotatedCount)return false;
-  for(var n=0;n<a.PrimaryCount;n++)if(!a.CopyPrimary(n).AsSpan().SequenceEqual(b.CopyPrimary(n)))return false;
-  for(var n=0;n<a.RotatedCount;n++)if(!a.CopyRotated(n).AsSpan().SequenceEqual(b.CopyRotated(n)))return false;
-  return true;
- }
+ internal int CanonicalMergeCount {get=>tables.Merges;private set=>tables.Merges=value;}
+ internal int MemoHits {get=>tables.MemoHits;private set=>tables.MemoHits=value;}
+ private Dictionary<MemoInput,(Sys4PreparedNativeFontLayout Layout,Sys4PreparedNativeFontRebuild Gdi)> preparedMemo=>tables.Memo;
  internal void PrepareRepeatedRebuild(int at)=>PrepareSelfTransition(at,0);
  // 163D0 re-selecting the node's own size (kind1) when it is proven not to change raw/GDI state.
  internal void PrepareRepeatedSizeRebuild(int at)=>PrepareSelfTransition(at,1);
@@ -148,7 +280,7 @@ internal sealed class Sys4PreparedNativeFontGraph
   var next=PrepareTransition(at,kind,node.Size,node.Weight,node.Aspect,node.Face);var candidate=nodes[next];
   for(var b=0;b<356;b++)if(node.Layout.ReadByte(b)!=candidate.Layout.ReadByte(b))throw new NotSupportedException("Native repeated rebuild changes raw profile; prepare its explicit next state.");
   for(var b=0;b<444;b++)if(node.Gdi.ReadByte(b)!=candidate.Gdi.ReadByte(b))throw new NotSupportedException("Native repeated rebuild changes GDI ownership metrics; prepare its explicit next state.");
-  edges[new Sys4NativeFontTransitionKey(at,kind,node.Size,node.Weight,node.Aspect,node.Face)]=at;
+  Own();edges[new Sys4NativeFontTransitionKey(at,kind,node.Size,node.Weight,node.Aspect,node.Face)]=at;
  }
  internal void Seal()=>sealedGraph=true;
  // 664 (development font selection): reopen a sealed graph to append prepared nodes/edges with the same verified

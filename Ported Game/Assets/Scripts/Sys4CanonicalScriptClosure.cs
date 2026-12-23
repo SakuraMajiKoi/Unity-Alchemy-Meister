@@ -52,7 +52,7 @@ internal static class Sys4CanonicalScriptClosure
     internal static Sys4ResolvedScript ReadInput(int id, IReadOnlyVfs vfs, Action<int,VfsEntry,byte[],Sys4Script>? observed = null,Sys4CanonicalScriptIdentityCatalog? identities=null)
     {
         var entry = vfs.ResolveNumeric(id); var bytes = entry.ReadAllBytes();
-        var script = Sys4ScriptParser.Parse(bytes);identities?.Record(script,id,entry,bytes); observed?.Invoke(id, entry, bytes, script);
+        var script = Sys4ScriptSources953.Parse(id, entry.LogicalId, bytes);identities?.Record(script,id,entry,bytes); observed?.Invoke(id, entry, bytes, script);
         return new Sys4ResolvedScript(id, entry.LogicalId, script);
     }
 
@@ -100,7 +100,7 @@ internal static class Sys4CanonicalScriptClosure
             var scriptResource = pending.Dequeue(); if (!seen.Add(scriptResource)) continue;
             if(o.ColdScriptAllowed!=null&&!o.ColdScriptAllowed(scriptResource))continue;
             var resolved = vm.ExternalScriptResolver(scriptResource);
-            foreach (var call in resolved.Script.Instructions.Where(i => i.Opcode == 3 && i.ArgumentCount == 1 && i.Argument(0).Type == 0)) pending.Enqueue(unchecked((int)call.Argument(0).RawValue));
+            foreach (var call in Sys4ScriptSources953.Calls(resolved.Script).LiteralCalls) pending.Enqueue(call);
         }
         if (o.PrepareOpening) vm.ExternalScriptResolver(Sys4CanonicalColdResources.LogoResource);
         if (o.FollowOp) vm.ExternalScriptResolver(o.OpResource);
@@ -152,7 +152,9 @@ internal static class Sys4CanonicalScriptClosure
                     Require(o.PrepareTownTransition,"Workshop Mode preparation requires town preparation");
                     pending.Enqueue(Sys4CanonicalWorkshopPreparation674.StudioResource(system4,vfs));
                 }
-            bool ScriptName(int id) { if(o.ColdScriptAllowed!=null&&!o.ColdScriptAllowed(id))return false;try { return vfs.ResolveNumeric(id).LogicalId.EndsWith(".BIN", StringComparison.OrdinalIgnoreCase); } catch (Exception e) when (e is System.IO.IOException or System.IO.InvalidDataException) { return false; } }
+            var scriptNames = new Dictionary<int, bool>(); // one resolution per resource and closure; exceptions are not kept
+            bool ScriptName(int id) { if (!scriptNames.TryGetValue(id, out var known)) scriptNames.Add(id, known = ResolveScriptName(id)); return known; }
+            bool ResolveScriptName(int id) { if(o.ColdScriptAllowed!=null&&!o.ColdScriptAllowed(id))return false;try { return vfs.ResolveNumeric(id).LogicalId.EndsWith(".BIN", StringComparison.OrdinalIgnoreCase); } catch (Exception e) when (e is System.IO.IOException or System.IO.InvalidDataException) { return false; } }
             while (pending.Count != 0)
             {
                 while (pending.Count != 0)
@@ -160,41 +162,31 @@ internal static class Sys4CanonicalScriptClosure
                     var scriptResource = pending.Dequeue(); if (!seen.Add(scriptResource)) continue;
                     if(o.ColdScriptAllowed!=null&&!o.ColdScriptAllowed(scriptResource))continue;
                     Sys4ResolvedScript resolvedClosure; try { resolvedClosure = vm.ExternalScriptResolver(scriptResource); } catch (Sys4FormatException) { unparsable.Add(scriptResource); continue; }
-                    foreach (var call in resolvedClosure.Script.Instructions.Where(i => i.Opcode == 3 && i.ArgumentCount == 1 && i.Argument(0).Type == 0)) pending.Enqueue(unchecked((int)call.Argument(0).RawValue));
+                    foreach (var call in Sys4ScriptSources953.Calls(resolvedClosure.Script).LiteralCalls) pending.Enqueue(call);
                 }
                 // SYSTEM4 call-script global-int[g] (0x13E0 global4F6) joins with SYSTEM4's own literal writes (0xC14 writes 109 on the New Game path).
                 // TITLE's alternate 4F6 writes belong to other menu entries (incl. protected collection paths) and stay unprepared/fail closed.
                 var dynamicGlobals = system4.Instructions.Where(i => i.Opcode == 3 && i.ArgumentCount == 1 && i.Argument(0).Type == 3).Select(i => i.Argument(0).RawValue).ToHashSet();
                 // Authored call tables: a 0x61/0x12C (1-D/2-D) index-int-pointer whose register feeds an opcode-3 call within the next three instructions names a global table base;
                 // literal 0x55 writes of .BIN resource ids into [base,base+4096) in prepared scripts join the closure (parse-only), to a fixpoint (CALCCC 3D4260, FIELD 3D4180, ...).
-                var callTables = scripts.Values.ToArray().SelectMany(r =>
-                {
-                    var ins = r.Script.Instructions; var bases = new List<uint>();
-                    for (var k = 0; k < ins.Count; k++)
-                    {
-                        var i = ins[k]; if (!(i.Opcode == 0x61 && i.ArgumentCount == 3 || i.Opcode == 0x12c && i.ArgumentCount == 5) || i.Argument(0).Type != 12 || i.Argument(1).Type != 3) continue;
-                        for (var m = k + 1; m < Math.Min(ins.Count, k + 4); m++) { var c = ins[m]; if (c.Opcode == 3 && c.ArgumentCount == 1 && c.Argument(0).Type == 12 && c.Argument(0).RawValue == i.Argument(0).RawValue) { bases.Add(i.Argument(1).RawValue); break; } }
-                    }
-                    return bases;
-                }).ToHashSet();
-                var tableWrites = scripts.Values.ToArray().SelectMany(r => r.Script.Instructions).Where(i => i.Opcode == 0x55 && i.ArgumentCount == 2 && i.Argument(0).Type==3 && (i.Argument(0).RawValue is >= 0x3D4260 and < 0x3D4280 || callTables.Any(b => i.Argument(0).RawValue >= b && i.Argument(0).RawValue < b + 4096))
-                        && i.Argument(1).Type == 0 && LiteralResource(i.Argument(1).RawValue) && ScriptName((int)i.Argument(1).RawValue))
-                    .Concat(system4.Instructions.Where(i => i.Opcode == 0x55 && i.ArgumentCount == 2 && dynamicGlobals.Contains(i.Argument(0).RawValue)));
+                var callTables = new HashSet<uint>(); foreach (var r in scripts.Values) callTables.UnionWith(Sys4ScriptSources953.Calls(r.Script).GlobalTables);
+                bool CallTable(uint cell) { if (cell is >= 0x3D4260 and < 0x3D4280) return true; foreach (var b in callTables) if (cell >= b && cell < b + 4096) return true; return false; }
                 // Local call tables (e.g. MVRTN 0x61 ptr0=local7[local2] -> call-script ptr0): literal .BIN writes into the same script's local range [base,base+256).
-                foreach (var r in scripts.Values.ToArray())
+                foreach (var r in scripts.Values)
                 {
-                    var ins = r.Script.Instructions; var localBases = new List<uint>();
-                    for (var k = 0; k < ins.Count; k++)
+                    var calls = Sys4ScriptSources953.Calls(r.Script); if (calls.LocalTables.Length == 0) continue;
+                    foreach (var w in calls.LocalWrites)
                     {
-                        var i = ins[k]; if (!(i.Opcode == 0x61 && i.ArgumentCount == 3 || i.Opcode == 0x12c && i.ArgumentCount == 5) || i.Argument(0).Type != 12 || i.Argument(1).Type != 9) continue;
-                        for (var m = k + 1; m < Math.Min(ins.Count, k + 4); m++) { var c = ins[m]; if (c.Opcode == 3 && c.ArgumentCount == 1 && c.Argument(0).Type == 12 && c.Argument(0).RawValue == i.Argument(0).RawValue) { localBases.Add(i.Argument(1).RawValue); break; } }
+                        var inside = false; foreach (var b in calls.LocalTables) if (w.Cell >= b && w.Cell < b + 256) { inside = true; break; }
+                        if (inside && ScriptName((int)w.Value) && !seen.Contains(unchecked((int)w.Value))) { pending.Enqueue(unchecked((int)w.Value)); localTableTargets.Add(unchecked((int)w.Value)); }
                     }
-                    foreach (var w in ins.Where(i => i.Opcode == 0x55 && i.ArgumentCount == 2 && i.Argument(0).Type == 9 && localBases.Any(b => i.Argument(0).RawValue >= b && i.Argument(0).RawValue < b + 256) && i.Argument(1).Type == 0
-                        && LiteralResource(i.Argument(1).RawValue) && ScriptName((int)i.Argument(1).RawValue)))
-                        if (!seen.Contains(unchecked((int)w.Argument(1).RawValue))) { pending.Enqueue(unchecked((int)w.Argument(1).RawValue)); localTableTargets.Add(unchecked((int)w.Argument(1).RawValue)); }
                 }
-                foreach (var table in tableWrites.Where(i => i.Opcode == 0x55 && i.ArgumentCount == 2 && i.Argument(0).Type == 3 && i.Argument(1).Type == 0))
-                    if (!seen.Contains(unchecked((int)table.Argument(1).RawValue))) pending.Enqueue(unchecked((int)table.Argument(1).RawValue));
+                foreach (var r in scripts.Values)
+                    foreach (var w in Sys4ScriptSources953.Calls(r.Script).GlobalWrites)
+                        if (CallTable(w.Cell) && ScriptName((int)w.Value) && !seen.Contains(unchecked((int)w.Value))) pending.Enqueue(unchecked((int)w.Value));
+                foreach (var i in system4.Instructions)
+                    if (i.Opcode == 0x55 && i.ArgumentCount == 2 && dynamicGlobals.Contains(i.Argument(0).RawValue) && i.Argument(0).Type == 3 && i.Argument(1).Type == 0
+                        && !seen.Contains(unchecked((int)i.Argument(1).RawValue))) pending.Enqueue(unchecked((int)i.Argument(1).RawValue));
             }
         }
         // SYSTEM4 0x13E0 call-script global4F6 loads the scheduled scenario synchronously (loader 0040E6B0 parses at call time): a non-registered SCINIT event-table

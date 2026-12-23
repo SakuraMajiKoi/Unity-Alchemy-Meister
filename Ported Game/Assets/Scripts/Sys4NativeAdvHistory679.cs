@@ -19,7 +19,7 @@ internal sealed partial class Sys4NativeAdvLayouts
     while(true)
     {
      if(--index<0)return missing;var record=history[index].RecordIndex;
-     if((textHistory[record].Flags&2)==0&&record!=reference)break;
+     if(record!=reference&&(HistoryFlags950(record)&2)==0)break;
      if(index==0)return missing;
     }
     remaining--;
@@ -35,18 +35,18 @@ internal sealed partial class Sys4NativeAdvLayouts
     {
      if(++index>=history.Count)return missing;var record=history[index].RecordIndex;
      if(record==history[history.Count-1].RecordIndex)return missing;
-     if((textHistory[record].Flags&2)==0&&record!=reference)break;
+     if(record!=reference&&(HistoryFlags950(record)&2)==0)break;
     }
    }
   }
-  return index<history.Count?history[index]:missing;
+  return index<history.Count&&!HideRestored950(history[index].RecordIndex)?history[index]:missing;
  }
  internal void AddHistoryMetadata(int slot,uint flags,int raw14,int raw18)
  {AddTextHistory(Resolve(slot),flags,0,0,0,0,0,0,unchecked((uint)raw14),unchecked((uint)raw18),0,"");}
  internal (bool Found,int Value) QueryHistoryMetadata(int start,int selector)
  {
   bool found=false;int value=0;
-  if((uint)start>=(uint)textHistory.Count)return(false,0);
+  if((uint)start>=(uint)textHistory.Count||HideRestored950(start))return(false,0);
   for(var n=start;n<textHistory.Count;n++)
   {
    if(n!=start&&(textHistory[n].Flags&1)!=0)break;var r=textHistory[n];
@@ -56,7 +56,7 @@ internal sealed partial class Sys4NativeAdvLayouts
  }
  internal (int Resource,int Loop) QueryHistoryVoice(int start)
  {
-  int resource=-1,loop=-1;if((uint)start>=(uint)textHistory.Count)return(resource,loop);
+  int resource=-1,loop=-1;if((uint)start>=(uint)textHistory.Count||HideRestored950(start))return(resource,loop);
   for(var n=start;n<textHistory.Count;n++)
   {
    if(n!=start&&(textHistory[n].Flags&1)!=0)break;var r=textHistory[n];
@@ -80,7 +80,8 @@ public sealed partial class Sys4Vm
   }
   if(i.Opcode==0x1d0)
   {
-   var delta=Read(i.Argument(2),out error);if(error!=null)return false;var pair=nativeAdvLayouts!.QueryHistory(delta);
+   var delta=Read(i.Argument(2),out error);if(error!=null)return false;(int Slot,int RecordIndex) pair;
+   try{pair=nativeAdvLayouts!.QueryHistory(delta);}catch(NotSupportedException e){error=e.Message;return false;}
    return TryWrite(i.Argument(0),pair.Slot,ref error)&&TryWrite(i.Argument(1),pair.RecordIndex,ref error);
   }
   var kind=0;if(i.Opcode==0x1d3){kind=Read(i.Argument(4),out error);if(error!=null)return false;}

@@ -455,6 +455,110 @@ Target 16.67 ms; hard gate below 33.0 ms.
 | FB-444 | open | Unity944family CodexLoad944FieldA-private | 37.77 | 1 |
 | FB-445 | open | Unity944family CodexLoad944FieldA-title-mixed | 51908.47 | 1 |
 | FB-446 | open | Unity944family CodexLoad944FieldA-single-active | 30.62 | 1 |
+| FB-447 | open | Unity945family CodexLoad945SaveA-private | 24.14 | 1 |
+| FB-448 | open | Unity945family CodexLoad945SaveA-title-mixed | 25396.61 | 1 |
+| FB-449 | open | Unity945family CodexLoad945SaveA-first-restored-mixed | 11.15 | 1 |
+| FB-450 | open | Unity945family CodexLoad945SaveA-post-frame-observer | 690.87 | 1 |
+| FB-451 | open | Unity945family CodexLoad945SaveC-private | 25.27 | 1 |
+| FB-452 | open | Unity945family CodexLoad945SaveC-title-mixed | 25353.72 | 1 |
+| FB-453 | open | Unity945family CodexLoad945SaveC-first-restored-mixed | 42.60 | 1 |
+| FB-454 | open | Unity945family CodexLoad945SaveC-post-frame-observer | 1748.77 | 1 |
+| FB-455 | open | Unity945family CodexLoad945CostsA-private | 24.46 | 1 |
+| FB-456 | open | Unity945family CodexLoad945CostsA-title-mixed | 24308.92 | 1 |
+| FB-457 | open | Unity945family CodexLoad945CostsA-first-restored-mixed | 23819.29 | 1 |
+| FB-458 | open | Unity945family CodexLoad945CostsA-second-active | 15.02 | 1 |
+| FB-459 | open | Unity945family CodexLoad945CostsA-second-private | 65.41 | 1 |
+| FB-460 | open | Unity945family CodexLoad945CostsA-post-frame-observer | 920.26 | 1 |
+| FB-461 | open | Unity945family CodexLoad945MessageA-private | 6.22 | 1 |
+| FB-462 | open | Unity945family CodexLoad945MessageA-title-mixed | 22595.48 | 1 |
+| FB-463 | open | Unity945family CodexLoad945MessageA-single-active | 22.61 | 1 |
+| FB-464 | open | Unity945family CodexLoad945MapA-private | 60.56 | 1 |
+| FB-465 | open | Unity945family CodexLoad945MapA-title-mixed | 23314.32 | 1 |
+| FB-466 | open | Unity945family CodexLoad945MapA-single-active | 17.28 | 1 |
+| FB-467 | open | Unity945family CodexLoad945FieldA-private | 65.42 | 1 |
+| FB-468 | open | Unity945family CodexLoad945FieldA-title-mixed | 29351.57 | 1 |
+| FB-469 | open | Unity945family CodexLoad945FieldA-single-active | 17.14 | 1 |
+| FB-470 | open | Save945 headless B-G first-outcome | 84.97 | 7 |
+| FB-471 | open | Save945 headless C-G action | 32.13 | 7 |
+| FB-472 | open | Baseline20261221 private first-outcome | 75.02 | 8 |
+| FB-473 | open | Baseline20261221 private action | 49.10 | 4 |
+| FB-474 | open | Milestone 946 CodexLoad946Slot106D Title/Save menu: TITLE.BIN at 0x41C | 77.48 | 1 |
+| FB-475 | open | Milestone 946 CodexLoad946Slot106D Title/Save menu: SAVE.BIN at 0xB0C | 57.59 | 2 |
+| FB-476 | open | Milestone 946 CodexLoad946Slot106D Title/Save menu: SBUNKIMOVE.BIN at 0x678 | 19.87 | 1 |
+| FB-477 | open | Milestone 946 CodexLoad946Slot106D Title/Save menu: SBUNKI.BIN at 0xCA8 | 22.01 | 1 |
+| FB-478 | open | Milestone 946 CodexLoad946Slot106D Title/Save menu: SBUNKIMOVE.BIN at 0x900 | 24.05 | 3 |
+| FB-479 | open | Milestone 946 CodexLoad946Slot106D Title/Save menu: SBUNKIMOVE.BIN at 0x5E0 | 33.24 | 3 |
+| FB-480 | open | Milestone 946 CodexLoad946Slot106D Title/Save menu: SAVE.BIN at 0x8138 | 32.95 | 12 |
+| FB-481 | open | Milestone 946 CodexLoad946Slot106D restored Town: TOWN.BIN at 0x1DE0 | 16.98 | 1 |
+| FB-482 | open | Milestone 958 Title/Save menu: SAVE.BIN at 0xB0C | 180.15 | 16 |
+| FB-483 | open | Milestone 958 Title/Save menu: TITLE.BIN at 0x41C | 85.88 | 9 |
+| FB-484 | open | Milestone 958 restored session: SAVE.BIN at 0xB0C | 59.83 | 4 |
+| FB-485 | open | Milestone 958 Title/Save menu: SAVE.BIN at 0x8138 | 33.56 | 93 |
+| FB-486 | open | Milestone 958 restored session: FIELD.BIN at 0x5284 | 31.73 | 3 |
+| FB-487 | open | Milestone 958 restored session: SAVE.BIN at 0x8138 | 29.17 | 9 |
+| FB-488 | open | Milestone 958 Title/Save menu: SBUNKIMOVE.BIN at 0x678 | 25.23 | 8 |
+| FB-489 | open | Milestone 958 restored session: SAVE.BIN at 0x33F0 | 25.19 | 1 |
+| FB-490 | open | Milestone 958 restored session: SBUNKIMOVE.BIN at 0x5E0 | 24.98 | 3 |
+| FB-491 | open | Milestone 958 Title/Save menu: SBUNKI.BIN at 0xCA8 | 24.70 | 3 |
+| FB-492 | open | Milestone 958 restored session: SBUNKIMOVE.BIN at 0x900 | 24.19 | 2 |
+| FB-493 | open | Milestone 958 Title/Save menu: TITLE.BIN at 0x26D0 | 23.12 | 1 |
+| FB-494 | open | Milestone 958 Title/Save menu: SBUNKIMOVE.BIN at 0x5E0 | 22.77 | 11 |
+| FB-495 | open | Milestone 958 Title/Save menu: SBUNKIMOVE.BIN at 0x900 | 22.76 | 5 |
+| FB-496 | open | Milestone 958 restored session: SBUNKI.BIN at 0xCA8 | 21.86 | 1 |
+| FB-497 | open | Milestone 958 restored session: ENTERMAP.BIN at 0x6E0 | 20.61 | 1 |
+| FB-498 | open | Milestone 958 restored session: TOWN.BIN at 0xBAC | 19.13 | 1 |
+| FB-499 | open | Milestone 958 restored session: TOWN.BIN at 0x1FD8 | 19.02 | 4 |
+| FB-500 | open | Milestone 958 restored session: STUDIO.BIN at 0x10C0 | 18.52 | 1 |
+| FB-501 | open | Milestone 958 restored session: TOWN.BIN at 0x1DE0 | 17.70 | 1 |
+| FB-502 | open | Milestone 958 restored session: SC1150.BIN at 0x14B48 | 17.61 | 1 |
+| FB-503 | open | Milestone 958 loading: private construction of the loaded session (SAVE.BIN at 0x2D28) | 22742.48 | 10 |
+| FB-504 | open | Milestone 958 save command: longest held update | 32.00 | 2 |
+| FB-505 | open | Milestone 958 closing: shared files at exit or return to the Title | 1225.50 | 4 |
+| FB-506 | open | Milestone 960 restored session: SAVE.BIN at 0xB0C | 191.31 | 6 |
+| FB-507 | open | Milestone 960 Title/Save menu: SAVE.BIN at 0xB0C | 178.28 | 15 |
+| FB-508 | open | Milestone 960 Title/Save menu: TITLE.BIN at 0x41C | 59.34 | 9 |
+| FB-509 | open | Milestone 960 restored session: FIELD.BIN at 0x5284 | 44.62 | 5 |
+| FB-510 | open | Milestone 960 Title/Save menu: SAVE.BIN at 0x8138 | 32.36 | 84 |
+| FB-511 | open | Milestone 960 restored session: ALLMAP.BIN at 0x1CB0 | 32.06 | 3 |
+| FB-512 | open | Milestone 960 restored session: ENTERMAP.BIN at 0x6E0 | 28.75 | 5 |
+| FB-513 | open | Milestone 960 restored session: SAVE.BIN at 0x8138 | 28.73 | 9 |
+| FB-514 | open | Milestone 960 Title/Save menu: SBUNKIMOVE.BIN at 0x5E0 | 28.26 | 9 |
+| FB-515 | open | Milestone 960 restored session: STUDIO.BIN at 0x10C0 | 27.10 | 7 |
+| FB-516 | open | Milestone 960 restored session: TOWN.BIN at 0x1FD8 | 26.91 | 3 |
+| FB-517 | open | Milestone 960 Title/Save menu: SBUNKIMOVE.BIN at 0x678 | 25.83 | 9 |
+| FB-518 | open | Milestone 960 restored session: TOWN.BIN at 0xBAC | 25.76 | 7 |
+| FB-519 | open | Milestone 960 restored session: SAVE.BIN at 0x33F0 | 24.36 | 1 |
+| FB-520 | open | Milestone 960 restored session: SBUNKIMOVE.BIN at 0x5E0 | 22.62 | 2 |
+| FB-521 | open | Milestone 960 restored session: SBUNKIMOVE.BIN at 0x900 | 22.15 | 2 |
+| FB-522 | open | Milestone 960 restored session: TOWN.BIN at 0x1DE0 | 20.14 | 2 |
+| FB-523 | open | Milestone 960 Title/Save menu: SBUNKI.BIN at 0xCA8 | 19.36 | 2 |
+| FB-524 | open | Milestone 960 Title/Save menu: TITLE.BIN at 0x26D0 | 18.87 | 5 |
+| FB-525 | open | Milestone 960 restored session: STUDIO5.BIN at 0x1C8 | 18.38 | 2 |
+| FB-526 | open | Milestone 960 Title/Save menu: SBUNKIMOVE.BIN at 0x900 | 17.49 | 3 |
+| FB-527 | open | Milestone 960 restored session: SBUNKI.BIN at 0xCA8 | 16.84 | 1 |
+| FB-528 | open | Milestone 960 startup: LOGO.BIN at 0x28C | 157.25 | 50 |
+| FB-529 | open | Milestone 960 startup: TITLE.BIN at 0x26D0 | 77.56 | 9 |
+| FB-530 | open | Milestone 960 loading: private construction of the loaded session (SAVE.BIN at 0x2D28) | 20759.66 | 10 |
+| FB-531 | open | Milestone 960 save command: longest held update | 31.90 | 2 |
+| FB-532 | open | Milestone 960 closing: shared files at exit or return to the Title | 1047.30 | 4 |
+| FB-533 | open | Milestone 963 restored session: SAVE.BIN at 0xB0C | 219.53 | 2 |
+| FB-534 | open | Milestone 963 Title/Save menu: SAVE.BIN at 0xB0C | 156.48 | 6 |
+| FB-535 | open | Milestone 963 restored session: FIELD.BIN at 0x5284 | 73.85 | 10 |
+| FB-536 | open | Milestone 963 Title/Save menu: TITLE.BIN at 0x41C | 70.99 | 4 |
+| FB-537 | open | Milestone 963 restored session: FELLOW.BIN at 0xEC0 | 48.05 | 10 |
+| FB-538 | open | Milestone 963 Title/Save menu: SAVE.BIN at 0x8138 | 34.90 | 37 |
+| FB-539 | open | Milestone 963 restored session: TOWN.BIN at 0xBAC | 34.47 | 2 |
+| FB-540 | open | Milestone 963 restored session: SAVE.BIN at 0x8138 | 30.74 | 13 |
+| FB-541 | open | Milestone 963 Title/Save menu: SBUNKIMOVE.BIN at 0x5E0 | 22.17 | 5 |
+| FB-542 | open | Milestone 963 restored session: STUDIO5.BIN at 0x1C8 | 21.61 | 1 |
+| FB-543 | open | Milestone 963 restored session: SBUNKIMOVE.BIN at 0x5E0 | 21.11 | 1 |
+| FB-544 | open | Milestone 963 Title/Save menu: SBUNKIMOVE.BIN at 0x678 | 20.64 | 4 |
+| FB-545 | open | Milestone 963 restored session: SBUNKIMOVE.BIN at 0x900 | 17.75 | 1 |
+| FB-546 | open | Milestone 963 Title/Save menu: SBUNKIMOVE.BIN at 0x900 | 17.48 | 2 |
+| FB-547 | open | Milestone 963 startup: LOGO.BIN at 0x28C | 129.95 | 14 |
+| FB-548 | open | Milestone 963 startup: TITLE.BIN at 0x26D0 | 23.55 | 4 |
+| FB-549 | open | Milestone 963 loading: private construction of the loaded session (SAVE.BIN at 0x2D28) | 7825.99 | 5 |
+| FB-550 | open | Milestone 963 loading: private construction of the loaded session (SETTOOLLIST.BIN at 0xB78) | 18.92 | 1 |
 
 ## FB-001: TITLE entry pass: first SE and BGM loads (open)
 
@@ -8250,3 +8354,1816 @@ Registered failures: `fcded49e81da5751b637fd41`
 | Run | ms | Note |
 |---|---|---|
 | Tools/Artifacts/Save944/BudgetA/CodexLoad944FieldA-single-active.json | 30.620 | {"count": 1200, "slow": 3, "above33": 0, "partial": 0} |
+
+## FB-447: Unity945family CodexLoad945SaveA-private (open)
+
+**Where:** Private candidate passes before replacement (first 64 plus every slow pass); not active gameplay. Source run failed (exit 1).
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames.
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad945SaveA/Player.log | 24.137 | {"count": 31, "slow": 1, "above33": 0, "partial": 0, "sha256": "ae8822e16670a616a77b60d91f95a81057605ca6c5b3d8f27f14fcbea6c38c2e", "slowFrames": "24.137 STUDIO.BIN@4288"} |
+
+## FB-448: Unity945family CodexLoad945SaveA-title-mixed (open)
+
+**Where:** Bootstrap, Title, SAVE and confirmation frames plus the labelled private construction handoff. Ordinary Title/SAVE frames stay hard-gate observations. Source run failed (exit 1).
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames. Hard-gate values are not yet in the failure registry (registry was outside this review).
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad945SaveA/frame-journal.tsv | 25396.614 | {"count": 4118, "slow": 23, "above33": 5, "partial": 0, "sha256": "494cd787d97a6b3ca2585af1456a4a1eaa303093c14486716859453b4b98e9bf", "ordinarySlow": 17, "ordinaryAbove33": 3, "slowFrames": "96.745 #1 LOGO.BIN@28C; 22.957 #2 LOGO.BIN@28C; 28.336 #44 LOGO.BIN@28C; 23.082 #54 LOGO.BIN@28C; 17.224 #138 LOGO.BIN@28C; 19.589 #1681 TITLE.BIN@26D0; 57.214 #1734 TITLE.BIN@41C; 35.551 #3158 SAVE.BIN@B0C; 37.443 #3600 SAVE.BIN@B0C; 18.527 #3841 SBUNKIMOVE.BIN@678; 18.204 #4043 SBUNKIMOVE.BIN@900; 21.597 #4057 SBUNKIMOVE.BIN@5E0; 30.952 #4077 SAVE.BIN@8138; 16.899 #4083 SAVE.BIN@8138; 16.968 #4088 SAVE.BIN@8138; 17.668 #4097 SAVE.BIN@8138; 17.122 #4102 SAVE.BIN@8138; 17.152 #4105 SAVE.BIN@8138; 16.881 #4108 SAVE.BIN@8138; 17.455 #4109 SAVE.BIN@8138; 17.688 #4111 SAVE.BIN@8138; 18.731 #4115 SAVE.BIN@8138; 25396.614 #4118 SAVE.BIN@2D28 handoff"} |
+
+## FB-449: Unity945family CodexLoad945SaveA-first-restored-mixed (open)
+
+**Where:** First restored Workshop/System/SAVE frames plus, in the two-load run, the labelled second construction handoff. Ordinary UI is not exempt. Source run failed (exit 1). One partial exception row is not accepted as a fast frame.
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames.
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad945SaveA/Reference/restore932-first-frame-journal.tsv | 11.153 | {"count": 3430, "slow": 0, "above33": 0, "partial": 1, "sha256": "1fbcc5cae87308ec48c74c6c16e3280c88cb3f4b2130c459238c81216a3405f7", "ordinarySlow": 0, "ordinaryAbove33": 0, "slowFrames": ""} |
+
+## FB-450: Unity945family CodexLoad945SaveA-post-frame-observer (open)
+
+**Where:** Post-frame diagnostic observer intervals above 16.67 ms; not VM or render time. Source run failed (exit 1).
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames. Hard-gate values are not yet in the failure registry (registry was outside this review).
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad945SaveA/Player.log | 690.871 | {"count": 3, "slow": 3, "above33": 2, "partial": 0, "sha256": "ae8822e16670a616a77b60d91f95a81057605ca6c5b3d8f27f14fcbea6c38c2e", "slowFrames": "29.055 LOGO.BIN@652; 54.127 TITLE.BIN@1052; 690.871 SAVE.BIN@11560"} |
+
+## FB-451: Unity945family CodexLoad945SaveC-private (open)
+
+**Where:** Private candidate passes before replacement (first 64 plus every slow pass); not active gameplay. Source run completed, first verifier failed (exit 1).
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames.
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad945SaveC/Player.log | 25.270 | {"count": 34, "slow": 1, "above33": 0, "partial": 0, "sha256": "3178f2972181159d385077aed39a1ad065b5d0ba2ba3bf636c8e2a849e2308a2", "slowFrames": "25.270 STUDIO.BIN@4288"} |
+
+## FB-452: Unity945family CodexLoad945SaveC-title-mixed (open)
+
+**Where:** Bootstrap, Title, SAVE and confirmation frames plus the labelled private construction handoff. Ordinary Title/SAVE frames stay hard-gate observations. Source run completed, first verifier failed (exit 1).
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames. Hard-gate values are not yet in the failure registry (registry was outside this review).
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad945SaveC/frame-journal.tsv | 25353.725 | {"count": 4507, "slow": 17, "above33": 4, "partial": 0, "sha256": "2e1e24bb015ed0697ed3b1b0084857e190118fa55d6fb9b6b258cc1706754936", "ordinarySlow": 13, "ordinaryAbove33": 2, "slowFrames": "96.822 #1 LOGO.BIN@28C; 21.551 #2 LOGO.BIN@28C; 18.991 #3 LOGO.BIN@28C; 19.089 #1428 TITLE.BIN@26D0; 58.659 #1481 TITLE.BIN@41C; 33.985 #3239 SAVE.BIN@B0C; 19.463 #3982 SBUNKIMOVE.BIN@678; 22.176 #4446 SBUNKIMOVE.BIN@5E0; 29.990 #4466 SAVE.BIN@8138; 17.036 #4472 SAVE.BIN@8138; 16.748 #4477 SAVE.BIN@8138; 16.899 #4480 SAVE.BIN@8138; 25.058 #4482 SAVE.BIN@8138; 16.742 #4490 SAVE.BIN@8138; 16.788 #4495 SAVE.BIN@8138; 17.735 #4503 SAVE.BIN@8138; 25353.725 #4507 SAVE.BIN@2D28 handoff"} |
+
+## FB-453: Unity945family CodexLoad945SaveC-first-restored-mixed (open)
+
+**Where:** First restored Workshop/System/SAVE frames plus, in the two-load run, the labelled second construction handoff. Ordinary UI is not exempt. Source run completed, first verifier failed (exit 1).
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames. Hard-gate values are not yet in the failure registry (registry was outside this review).
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad945SaveC/Reference/restore932-first-frame-journal.tsv | 42.604 | {"count": 4121, "slow": 7, "above33": 1, "partial": 0, "sha256": "ab385b0f4af8b7ffc40361dd8f37078d11bd20f9bd2e0184cb832c3e6746b828", "ordinarySlow": 7, "ordinaryAbove33": 1, "slowFrames": "17.520 #3908 SBUNKIMOVE.BIN@678; 19.715 #3911 SBUNKIMOVE.BIN@678; 22.520 #3923 SBUNKI.BIN@CA8; 42.604 #4090 SBUNKIMOVE.BIN@900; 17.481 #4091 SBUNKIMOVE.BIN@900; 21.518 #4101 SBUNKIMOVE.BIN@5E0; 18.085 #4121 SAVE.BIN@33F0"} |
+
+## FB-454: Unity945family CodexLoad945SaveC-post-frame-observer (open)
+
+**Where:** Post-frame diagnostic observer intervals above 16.67 ms; not VM or render time. Source run completed, first verifier failed (exit 1).
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames. Hard-gate values are not yet in the failure registry (registry was outside this review).
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad945SaveC/Player.log | 1748.772 | {"count": 4, "slow": 4, "above33": 3, "partial": 0, "sha256": "3178f2972181159d385077aed39a1ad065b5d0ba2ba3bf636c8e2a849e2308a2", "slowFrames": "25.783 LOGO.BIN@652; 55.663 TITLE.BIN@1052; 604.856 SAVE.BIN@11560; 1748.772 SAVE.BIN@13296"} |
+
+## FB-455: Unity945family CodexLoad945CostsA-private (open)
+
+**Where:** Private candidate passes before replacement (first 64 plus every slow pass); not active gameplay.
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames.
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad945CostsA/Player.log | 24.460 | {"count": 37, "slow": 1, "above33": 0, "partial": 0, "sha256": "c3cf93ca0c7413cccfb62b360bf4de2d94d3f44f539a10953c132f88209b068e", "slowFrames": "24.460 STUDIO.BIN@4288"} |
+
+## FB-456: Unity945family CodexLoad945CostsA-title-mixed (open)
+
+**Where:** Bootstrap, Title, SAVE and confirmation frames plus the labelled private construction handoff. Ordinary Title/SAVE frames stay hard-gate observations.
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames. Hard-gate values are not yet in the failure registry (registry was outside this review).
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad945CostsA/frame-journal.tsv | 24308.923 | {"count": 4346, "slow": 20, "above33": 4, "partial": 0, "sha256": "80dfe6b02631d2f00555e7433cc8821e0f08807f2df0a47cd87e60539488a79e", "ordinarySlow": 13, "ordinaryAbove33": 2, "slowFrames": "94.834 #1 LOGO.BIN@28C; 27.680 #2 LOGO.BIN@28C; 26.049 #22 LOGO.BIN@28C; 25.772 #48 LOGO.BIN@28C; 26.717 #115 LOGO.BIN@28C; 17.409 #722 LOGO.BIN@318; 20.265 #1341 TITLE.BIN@26D0; 22.504 #1342 TITLE.BIN@26D0; 57.513 #1394 TITLE.BIN@41C; 34.291 #3150 SAVE.BIN@B0C; 18.233 #3882 SBUNKIMOVE.BIN@678; 20.379 #4285 SBUNKIMOVE.BIN@5E0; 31.575 #4305 SAVE.BIN@8138; 18.761 #4311 SAVE.BIN@8138; 17.446 #4320 SAVE.BIN@8138; 16.714 #4323 SAVE.BIN@8138; 17.798 #4339 SAVE.BIN@8138; 17.660 #4341 SAVE.BIN@8138; 17.348 #4344 SAVE.BIN@8138; 24308.923 #4346 SAVE.BIN@2D28 handoff"} |
+
+## FB-457: Unity945family CodexLoad945CostsA-first-restored-mixed (open)
+
+**Where:** First restored Workshop/System/SAVE frames plus, in the two-load run, the labelled second construction handoff. Ordinary UI is not exempt.
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames. Hard-gate values are not yet in the failure registry (registry was outside this review).
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad945CostsA/Reference/restore932-first-frame-journal.tsv | 23819.288 | {"count": 5105, "slow": 16, "above33": 1, "partial": 0, "sha256": "dc0a559d6d52e382739089bfb516ed2b87dab15fae3c78d28df823d80ba77381", "ordinarySlow": 15, "ordinaryAbove33": 0, "slowFrames": "17.320 #4617 SAVE.BIN@B0C; 17.990 #4739 SBUNKIMOVE.BIN@678; 17.418 #4743 SBUNKIMOVE.BIN@678; 26.264 #4757 SBUNKI.BIN@CA8; 20.595 #5037 SBUNKIMOVE.BIN@900; 22.646 #5047 SBUNKIMOVE.BIN@5E0; 25.744 #5048 SBUNKIMOVE.BIN@5E0; 30.703 #5064 SAVE.BIN@8138; 17.278 #5074 SAVE.BIN@8138; 17.168 #5076 SAVE.BIN@8138; 17.187 #5084 SAVE.BIN@8138; 17.290 #5092 SAVE.BIN@8138; 17.159 #5096 SAVE.BIN@8138; 17.138 #5099 SAVE.BIN@8138; 17.615 #5101 SAVE.BIN@8138; 23819.288 #5105 SAVE.BIN@2D28 handoff"} |
+
+## FB-458: Unity945family CodexLoad945CostsA-second-active (open)
+
+**Where:** Second restored Town, normal active Unity frames.
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames.
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad945CostsA/Reference/second932/restore834-frame-journal.tsv | 15.021 | {"count": 1816, "slow": 0, "above33": 0, "partial": 0, "sha256": "3a33197f207c18c3dac4d1b3ffd910303bba386ace5eb3d7dab51a2aa181b0e3", "ordinarySlow": 0, "ordinaryAbove33": 0, "slowFrames": ""} |
+
+## FB-459: Unity945family CodexLoad945CostsA-second-private (open)
+
+**Where:** Second private candidate passes; not active gameplay.
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames. Hard-gate values are not yet in the failure registry (registry was outside this review).
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad945CostsA/Player.log | 65.409 | {"count": 31, "slow": 1, "above33": 1, "partial": 0, "sha256": "c3cf93ca0c7413cccfb62b360bf4de2d94d3f44f539a10953c132f88209b068e", "slowFrames": "65.409 TOWN.BIN@2988"} |
+
+## FB-460: Unity945family CodexLoad945CostsA-post-frame-observer (open)
+
+**Where:** Post-frame diagnostic observer intervals above 16.67 ms; not VM or render time.
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames. Hard-gate values are not yet in the failure registry (registry was outside this review).
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad945CostsA/Player.log | 920.261 | {"count": 5, "slow": 5, "above33": 4, "partial": 0, "sha256": "c3cf93ca0c7413cccfb62b360bf4de2d94d3f44f539a10953c132f88209b068e", "slowFrames": "23.933 LOGO.BIN@652; 54.454 TITLE.BIN@1052; 611.268 SAVE.BIN@11560; 920.261 SAVE.BIN@11560; 115.423 TOWN.BIN@2988"} |
+
+## FB-461: Unity945family CodexLoad945MessageA-private (open)
+
+**Where:** Private candidate passes before replacement (first 64 plus every slow pass); not active gameplay.
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames.
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad945MessageA/Player.log | 6.217 | {"count": 1, "slow": 0, "above33": 0, "partial": 0, "sha256": "c6a929b3fa53cee9a9ac50bbdd86c5b6189ae7e45b92859209ca1b6f8249b2e1", "slowFrames": ""} |
+
+## FB-462: Unity945family CodexLoad945MessageA-title-mixed (open)
+
+**Where:** Bootstrap, Title, SAVE and confirmation frames plus the labelled private construction handoff. Ordinary Title/SAVE frames stay hard-gate observations.
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames. Hard-gate values are not yet in the failure registry (registry was outside this review).
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad945MessageA/frame-journal.tsv | 22595.483 | {"count": 4935, "slow": 29, "above33": 3, "partial": 0, "sha256": "b5915f28919341928d33344af418b19efc6ecf72c25cf1249c51d1a387682015", "ordinarySlow": 21, "ordinaryAbove33": 1, "slowFrames": "90.267 #1 LOGO.BIN@28C; 28.201 #2 LOGO.BIN@28C; 22.031 #83 LOGO.BIN@28C; 18.932 #110 LOGO.BIN@28C; 18.784 #136 LOGO.BIN@28C; 21.641 #163 LOGO.BIN@28C; 18.617 #220 LOGO.BIN@28C; 19.432 #1602 TITLE.BIN@26D0; 55.059 #1655 TITLE.BIN@41C; 32.168 #3574 SAVE.BIN@B0C; 27.115 #4071 SAVE.BIN@B0C; 18.454 #4421 SBUNKIMOVE.BIN@678; 31.887 #4442 SBUNKIMOVE.BIN@900; 17.502 #4861 SBUNKIMOVE.BIN@900; 22.477 #4874 SBUNKIMOVE.BIN@5E0; 29.382 #4894 SAVE.BIN@8138; 17.210 #4895 SAVE.BIN@8138; 16.981 #4896 SAVE.BIN@8138; 16.844 #4898 SAVE.BIN@8138; 16.871 #4902 SAVE.BIN@8138; 18.024 #4909 SAVE.BIN@8138; 17.290 #4913 SAVE.BIN@8138; 17.330 #4915 SAVE.BIN@8138; 17.066 #4917 SAVE.BIN@8138; 16.744 #4923 SAVE.BIN@8138; 17.346 #4928 SAVE.BIN@8138; 17.305 #4930 SAVE.BIN@8138; 16.671 #4932 SAVE.BIN@8138; 22595.483 #4935 SAVE.BIN@2D28 handoff"} |
+
+## FB-463: Unity945family CodexLoad945MessageA-single-active (open)
+
+**Where:** Restored single-save session, normal active Unity frames; no protected output.
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames.
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad945MessageA/Reference/restore834-frame-journal.tsv | 22.607 | {"count": 269, "slow": 3, "above33": 0, "partial": 0, "sha256": "59bcd2d817a9ead3bbd812103a38e4be77e6b1c7daafd71ecaa23be604761c49", "ordinarySlow": 3, "ordinaryAbove33": 0, "slowFrames": "19.832 #227 SC1150.BIN@2F970; 22.607 #229 BUNKIMOVE.BIN@678; 20.700 #249 BUNKIMOVE.BIN@900"} |
+
+## FB-464: Unity945family CodexLoad945MapA-private (open)
+
+**Where:** Private candidate passes before replacement (first 64 plus every slow pass); not active gameplay.
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames. Hard-gate values are not yet in the failure registry (registry was outside this review).
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad945MapA/Player.log | 60.562 | {"count": 12, "slow": 1, "above33": 1, "partial": 0, "sha256": "4b281d5fc7613b500f9c9d528497dd3f49fdee5d7f24e6b1e4559e207a427c69", "slowFrames": "60.562 ALLMAP.BIN@7344"} |
+
+## FB-465: Unity945family CodexLoad945MapA-title-mixed (open)
+
+**Where:** Bootstrap, Title, SAVE and confirmation frames plus the labelled private construction handoff. Ordinary Title/SAVE frames stay hard-gate observations.
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames. Hard-gate values are not yet in the failure registry (registry was outside this review).
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad945MapA/frame-journal.tsv | 23314.316 | {"count": 4039, "slow": 20, "above33": 4, "partial": 0, "sha256": "5777248a38cdb1c8115690d87f8f16ca76898bf3cf74bd90499f56b3bdd51c32", "ordinarySlow": 14, "ordinaryAbove33": 2, "slowFrames": "91.042 #1 LOGO.BIN@28C; 27.049 #2 LOGO.BIN@28C; 18.865 #24 LOGO.BIN@28C; 21.432 #95 LOGO.BIN@28C; 25.330 #186 LOGO.BIN@28C; 20.228 #1228 TITLE.BIN@26D0; 60.263 #1281 TITLE.BIN@41C; 35.913 #3151 SAVE.BIN@B0C; 18.755 #3579 SBUNKIMOVE.BIN@678; 23.875 #3611 SBUNKI.BIN@CA8; 16.885 #3965 SBUNKIMOVE.BIN@900; 23.225 #3978 SBUNKIMOVE.BIN@5E0; 31.692 #3998 SAVE.BIN@8138; 16.869 #4002 SAVE.BIN@8138; 17.264 #4004 SAVE.BIN@8138; 17.286 #4006 SAVE.BIN@8138; 17.915 #4012 SAVE.BIN@8138; 17.608 #4014 SAVE.BIN@8138; 16.742 #4019 SAVE.BIN@8138; 23314.316 #4039 SAVE.BIN@2D28 handoff"} |
+
+## FB-466: Unity945family CodexLoad945MapA-single-active (open)
+
+**Where:** Restored single-save session, normal active Unity frames; no protected output.
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames.
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad945MapA/Reference/restore834-frame-journal.tsv | 17.278 | {"count": 2592, "slow": 1, "above33": 0, "partial": 0, "sha256": "180b6b7f6c9b31f2db226bad04b9d20436cf7ee9766909e7852b0f4b8b1af575", "ordinarySlow": 1, "ordinaryAbove33": 0, "slowFrames": "17.278 #1876 ENTERMAP.BIN@6E0"} |
+
+## FB-467: Unity945family CodexLoad945FieldA-private (open)
+
+**Where:** Private candidate passes before replacement (first 64 plus every slow pass); not active gameplay.
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames. Hard-gate values are not yet in the failure registry (registry was outside this review).
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad945FieldA/Player.log | 65.422 | {"count": 35, "slow": 1, "above33": 1, "partial": 0, "sha256": "85139f19c3e60c94d3d9e25cbda1c06f5e95af3ad8d7ee6edb1e74dc04a195ed", "slowFrames": "65.422 FIELD.BIN@21124"} |
+
+## FB-468: Unity945family CodexLoad945FieldA-title-mixed (open)
+
+**Where:** Bootstrap, Title, SAVE and confirmation frames plus the labelled private construction handoff. Ordinary Title/SAVE frames stay hard-gate observations.
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames. Hard-gate values are not yet in the failure registry (registry was outside this review).
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad945FieldA/frame-journal.tsv | 29351.567 | {"count": 3906, "slow": 27, "above33": 4, "partial": 0, "sha256": "a76f8cd02b87f8a73eb393cd419b5bb8831e857cdfa04e04e334434f633758f2", "ordinarySlow": 17, "ordinaryAbove33": 2, "slowFrames": "91.240 #1 LOGO.BIN@28C; 23.831 #2 LOGO.BIN@28C; 18.676 #50 LOGO.BIN@28C; 17.122 #154 LOGO.BIN@28C; 18.261 #193 LOGO.BIN@28C; 21.805 #206 LOGO.BIN@28C; 20.652 #231 LOGO.BIN@28C; 22.978 #272 LOGO.BIN@28C; 17.446 #298 LOGO.BIN@28C; 22.390 #1503 TITLE.BIN@26D0; 59.504 #1556 TITLE.BIN@41C; 34.732 #3031 SAVE.BIN@B0C; 19.955 #3518 SBUNKIMOVE.BIN@678; 21.690 #3845 SBUNKIMOVE.BIN@5E0; 32.278 #3865 SAVE.BIN@8138; 17.596 #3868 SAVE.BIN@8138; 16.822 #3873 SAVE.BIN@8138; 17.162 #3874 SAVE.BIN@8138; 16.983 #3876 SAVE.BIN@8138; 17.015 #3879 SAVE.BIN@8138; 16.894 #3881 SAVE.BIN@8138; 17.950 #3883 SAVE.BIN@8138; 17.111 #3886 SAVE.BIN@8138; 17.323 #3893 SAVE.BIN@8138; 16.932 #3901 SAVE.BIN@8138; 19.102 #3902 SAVE.BIN@8138; 29351.567 #3906 SAVE.BIN@2D28 handoff"} |
+
+## FB-469: Unity945family CodexLoad945FieldA-single-active (open)
+
+**Where:** Restored single-save session, normal active Unity frames; no protected output.
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames.
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad945FieldA/Reference/restore834-frame-journal.tsv | 17.140 | {"count": 3385, "slow": 2, "above33": 0, "partial": 0, "sha256": "d61c6e81ea0dfde874b90b4247437c448c753bfa819458cdaa2447050194645e", "ordinarySlow": 2, "ordinaryAbove33": 0, "slowFrames": "16.780 #1435 FIELD.BIN@5284; 17.140 #2972 FIELD.BIN@5284"} |
+
+## FB-470: Save945 headless B-G first-outcome (open)
+
+**Where:** Private headless passes, not Unity frames and not a controlled benchmark. First publication; includes the retained failed runs. A exported no costs.
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames. Hard-gate values are not yet in the failure registry (registry was outside this review).
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save945/HeadlessB/authoredCapture/capture945-first-costs.json | 79.339 | index 1 of 2 exported, ALLMAP.BIN, stop opcode C8 at byte 7344, sha256 b16ac6cdab3ed5576a861d427b4f84d74da2482b8a97893b818e41d7ca1f52ae |
+| Tools/Artifacts/Save945/HeadlessC/authoredCapture/capture945-first-costs.json | 84.971 | index 4 of 5 exported, STUDIO.BIN, stop opcode C8 at byte 4288, sha256 557481130adb771edc720ba753ff639683e9d94b01e48cf3dd2c6effb14cc0bc |
+| Tools/Artifacts/Save945/HeadlessD/authoredCapture/capture945-first-costs.json | 34.188 | index 4 of 5 exported, STUDIO.BIN, stop opcode C8 at byte 4288, sha256 040921fc476d60498bb28c233be15990143766f87263ac40d41509982e037bbe |
+| Tools/Artifacts/Save945/HeadlessE/authoredCapture/capture945-first-costs.json | 33.119 | index 4 of 5 exported, STUDIO.BIN, stop opcode C8 at byte 4288, sha256 270731edd0a7113be7711c6adc1d59cdb90958786793bc4747f3cbc18f943faf |
+| Tools/Artifacts/Save945/HeadlessF/authoredCapture/capture945-first-costs.json | 24.462 | index 4 of 5 exported, STUDIO.BIN, stop opcode C8 at byte 4288, sha256 35414cb2d96887977dd27a386649e4ab5dc8a4134a547b3f512be3d72f4cea4d |
+| Tools/Artifacts/Save945/HeadlessG/authoredCapture/capture945-first-costs.json | 27.988 | index 4 of 5 exported, STUDIO.BIN, stop opcode C8 at byte 4288, sha256 59ac06eed7fee966690b9bfb112d931a9865784f01111b6e5b6cc2b661e02442 |
+| Tools/Artifacts/Save945/HeadlessG/currentBoundary/capture-first-costs944.json | 68.149 | index 4 of 5 exported, TOWN.BIN, stop opcode C8 at byte 2988, sha256 16df7e51dad81efc25ce77191388f820c4de5c249239e11f3444fb767f09d149 |
+
+## FB-471: Save945 headless C-G action (open)
+
+**Where:** Private headless passes, not Unity frames and not a controlled benchmark. Ordinary Workshop Save route; includes the retained failed runs.
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames.
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save945/HeadlessC/authoredCapture/capture945-action-costs.json | 31.567 | index 55 of 151 exported, SBUNKIMOVE.BIN, stop opcode D5 at byte 1656, sha256 ccfefe28e6fa7cca03b7f7e01bac95e91a17a575c9340bccde841796b69774d2 |
+| Tools/Artifacts/Save945/HeadlessD/authoredCapture/capture945-action-costs.json | 30.903 | index 55 of 150 exported, SBUNKIMOVE.BIN, stop opcode D5 at byte 1656, sha256 513d6adcd9e7a3c0cb65390ff5fb520092b857c9fde70bfbdc11cffb4ecad0ec |
+| Tools/Artifacts/Save945/HeadlessD/authoredCapture/capture945-action-costs.json | 19.359 | index 85 of 150 exported, SBUNKIMOVE.BIN, stop opcode D5 at byte 2304, sha256 513d6adcd9e7a3c0cb65390ff5fb520092b857c9fde70bfbdc11cffb4ecad0ec |
+| Tools/Artifacts/Save945/HeadlessD/authoredCapture/capture945-action-costs.json | 16.725 | index 133 of 150 exported, SBUNKIMOVE.BIN, stop opcode D5 at byte 1504, sha256 513d6adcd9e7a3c0cb65390ff5fb520092b857c9fde70bfbdc11cffb4ecad0ec |
+| Tools/Artifacts/Save945/HeadlessE/authoredCapture/capture945-action-costs.json | 31.296 | index 53 of 147 exported, SBUNKIMOVE.BIN, stop opcode D5 at byte 1656, sha256 0b776069e8a601862b136ce0a026d94c58641e525596663e408cded117d393a1 |
+| Tools/Artifacts/Save945/HeadlessF/authoredCapture/capture945-action-costs.json | 32.126 | index 58 of 150 exported, SBUNKIMOVE.BIN, stop opcode D5 at byte 1656, sha256 bbc5b5156976cfe2dc57175dbd5c1dc4288c26d53977f6c50e23630b91b9fa20 |
+| Tools/Artifacts/Save945/HeadlessG/authoredCapture/capture945-action-costs.json | 30.983 | index 54 of 149 exported, SBUNKIMOVE.BIN, stop opcode D5 at byte 1656, sha256 8ea9737b588c873b4350a3386ede6a42a8ce61066afd554dd5b4ac73dd330335 |
+
+## FB-472: Baseline20261221 private first-outcome (open)
+
+**Where:** Private headless passes, not Unity frames and not a controlled benchmark. First publication in the 2026-12-21 baseline.
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames. Hard-gate values are not yet in the failure registry (registry was outside this review).
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Baseline20261221/packet-boundary944/capture-first-costs944.json | 63.938 | index 4 of 5 exported, TOWN.BIN, stop opcode C8 at byte 2988, sha256 7cf514e81b3bcd6d666c37e847593a1d7e37096e6a6c8e1a8f3ad8cfb7b539c6 |
+| Tools/Artifacts/Baseline20261221/packet-capture945/capture945-first-costs.json | 20.555 | index 0 of 5 exported, STUDIO.BIN, stop opcode C8 at byte 4288, sha256 4dbfca10e316358614018d1a6fd4125e07aa474af4e57ea222f03e9341c846c6 |
+| Tools/Artifacts/Baseline20261221/packet-capture945/capture945-first-costs.json | 74.109 | index 4 of 5 exported, STUDIO.BIN, stop opcode C8 at byte 4288, sha256 4dbfca10e316358614018d1a6fd4125e07aa474af4e57ea222f03e9341c846c6 |
+| Tools/Artifacts/Baseline20261221/restore-field855/restore-field855-first.json | 31.277 | index 0 of 5 exported, FIELD.BIN, stop opcode C8 at byte 21124, sha256 064bc387cfa05e40890928408042fc20b695ccad7b9b3c284424b330a72d47ad |
+| Tools/Artifacts/Baseline20261221/restore-field855/restore-field855-first.json | 62.685 | index 4 of 5 exported, FIELD.BIN, stop opcode C8 at byte 21124, sha256 064bc387cfa05e40890928408042fc20b695ccad7b9b3c284424b330a72d47ad |
+| Tools/Artifacts/Baseline20261221/restore-map837/restore-map839-first.json | 75.024 | index 2 of 3 exported, ALLMAP.BIN, stop opcode C8 at byte 7344, sha256 9482eed34de6a63e2832e9b68a8ad52cfb757ba74476bec78bb927f2527e7488 |
+| Tools/Artifacts/Baseline20261221/restore-town832/restore-frame824.json | 71.288 | index 4 of 5 exported, TOWN.BIN, stop opcode C8 at byte 2988, sha256 8b709e1e4fd78794ee8aaeceab7c4a6f1366892d48101012f35c00dfc32a7448 |
+| Tools/Artifacts/Baseline20261221/restore-workshop871/restore-workshop871-first.json | 25.537 | index 4 of 5 exported, STUDIO.BIN, stop opcode C8 at byte 4288, sha256 6e8112f4614ee17f3c2492ffa9c6869031aeeff1e867db4d495466aeddc34bf1 |
+
+## FB-473: Baseline20261221 private action (open)
+
+**Where:** Private headless passes, not Unity frames and not a controlled benchmark. Ordinary passes in the 2026-12-21 baseline, including the 17.5591 ms --save-boundary944 frame.
+
+**Likely cause:** Attribution not established. Setup, private construction and diagnostic observer cost are kept apart from ordinary UI frames. Hard-gate values are not yet in the failure registry (registry was outside this review).
+
+**Likely solution:** Attribute per source and stop before optimizing. No native, 2s or C3 acceptance and no closure of earlier performance failures.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Baseline20261221/packet-boundary944/capture-action-costs944.json | 17.559 | index 1 of 65 exported, TOWN.BIN, stop opcode C8 at byte 2988, sha256 ff7c0d51a0329dc2be38de870344a40326600eefd65b0f7d3011e8f3b1bb36f1 |
+| Tools/Artifacts/Baseline20261221/packet-capture945/capture945-action-costs.json | 31.301 | index 58 of 150 exported, SBUNKIMOVE.BIN, stop opcode D5 at byte 1656, sha256 c330b2c7e55d31d99e7f1285b690e1431c7140f8adab37213c283708dfa93e88 |
+| Tools/Artifacts/Baseline20261221/restore-map837/restore-map838-action.json | 49.105 | index 12 of 64 exported, SELSTAGE.BIN, stop opcode C8 at byte 764, sha256 684c6080e277960aaa3df4f22a072e6291b84668d87c13338a3d2e722117ae0a |
+| Tools/Artifacts/Baseline20261221/restore-workshop871/restore-workshop871-action.json | 20.297 | index 64 of 65 exported, ENTERMAP.BIN, stop opcode 21C at byte 1760, sha256 e60f68c407f97cf3361e7833f6e6c0d117f0dca47227106b04019a6cef2eeac1 |
+
+## FB-474: Milestone 946 CodexLoad946Slot106D Title/Save menu: TITLE.BIN at 0x41C (open)
+
+**Where:** Active displayed frames of the guarded slot 106 run on build CodexLoad946D. Title/Save menu: TITLE.BIN at 0x41C. Evidence: Tools/Artifacts/Save946/UnityMeasureB/proposed-ledger-slot106.json.
+
+**Likely cause:** Interval outside Update (update 1.6 ms); host or GPU side, not VM. Also in the 945 runs (55-60 ms). Measured under load from three other agents.
+
+**Likely solution:** Repeat on a quiet machine, then attribute before optimizing.
+
+Registered failures: `f6c31046529711f65ae2465f`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad946Slot106D/frame-journal.tsv | 77.484 | journal row 1256, measured under load |
+
+## FB-475: Milestone 946 CodexLoad946Slot106D Title/Save menu: SAVE.BIN at 0xB0C (open)
+
+**Where:** Active displayed frames of the guarded slot 106 run on build CodexLoad946D. Title/Save menu: SAVE.BIN at 0xB0C. Evidence: Tools/Artifacts/Save946/UnityMeasureB/proposed-ledger-slot106.json.
+
+**Likely cause:** VM work of the save listing page draw. Also in the 945 runs (32-36 ms). Measured under load from three other agents.
+
+**Likely solution:** Repeat on a quiet machine, then attribute before optimizing.
+
+Registered failures: `f6c31046529711f65ae2465f`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad946Slot106D/frame-journal.tsv | 57.591 | journal row 1951, measured under load |
+| Tools/Artifacts/Frontend576/CodexLoad946Slot106D/frame-journal.tsv | 18.226 | journal row 2145, measured under load |
+
+## FB-476: Milestone 946 CodexLoad946Slot106D Title/Save menu: SBUNKIMOVE.BIN at 0x678 (open)
+
+**Where:** Active displayed frames of the guarded slot 106 run on build CodexLoad946D. Title/Save menu: SBUNKIMOVE.BIN at 0x678. Evidence: Tools/Artifacts/Save946/UnityMeasureB/proposed-ledger-slot106.json.
+
+**Likely cause:** Not attributed. Measured under load from three other agents.
+
+**Likely solution:** Repeat on a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad946Slot106D/frame-journal.tsv | 19.870 | journal row 2260, measured under load |
+
+## FB-477: Milestone 946 CodexLoad946Slot106D Title/Save menu: SBUNKI.BIN at 0xCA8 (open)
+
+**Where:** Active displayed frames of the guarded slot 106 run on build CodexLoad946D. Title/Save menu: SBUNKI.BIN at 0xCA8. Evidence: Tools/Artifacts/Save946/UnityMeasureB/proposed-ledger-slot106.json.
+
+**Likely cause:** Not attributed. Measured under load from three other agents.
+
+**Likely solution:** Repeat on a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad946Slot106D/frame-journal.tsv | 22.008 | journal row 2292, measured under load |
+
+## FB-478: Milestone 946 CodexLoad946Slot106D Title/Save menu: SBUNKIMOVE.BIN at 0x900 (open)
+
+**Where:** Active displayed frames of the guarded slot 106 run on build CodexLoad946D. Title/Save menu: SBUNKIMOVE.BIN at 0x900. Evidence: Tools/Artifacts/Save946/UnityMeasureB/proposed-ledger-slot106.json.
+
+**Likely cause:** Not attributed. Measured under load from three other agents.
+
+**Likely solution:** Repeat on a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad946Slot106D/frame-journal.tsv | 24.050 | journal row 2371, measured under load |
+| Tools/Artifacts/Frontend576/CodexLoad946Slot106D/frame-journal.tsv | 22.982 | journal row 2376, measured under load |
+| Tools/Artifacts/Frontend576/CodexLoad946Slot106D/frame-journal.tsv | 22.080 | journal row 2377, measured under load |
+
+## FB-479: Milestone 946 CodexLoad946Slot106D Title/Save menu: SBUNKIMOVE.BIN at 0x5E0 (open)
+
+**Where:** Active displayed frames of the guarded slot 106 run on build CodexLoad946D. Title/Save menu: SBUNKIMOVE.BIN at 0x5E0. Evidence: Tools/Artifacts/Save946/UnityMeasureB/proposed-ledger-slot106.json.
+
+**Likely cause:** VM work of the confirmation close. 945 runs: 20-23 ms. Measured under load from three other agents.
+
+**Likely solution:** Repeat on a quiet machine, then attribute before optimizing.
+
+Registered failures: `f6c31046529711f65ae2465f`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad946Slot106D/frame-journal.tsv | 33.241 | journal row 2379, measured under load |
+| Tools/Artifacts/Frontend576/CodexLoad946Slot106D/frame-journal.tsv | 19.600 | journal row 2381, measured under load |
+| Tools/Artifacts/Frontend576/CodexLoad946Slot106D/frame-journal.tsv | 21.697 | journal row 2382, measured under load |
+
+## FB-480: Milestone 946 CodexLoad946Slot106D Title/Save menu: SAVE.BIN at 0x8138 (open)
+
+**Where:** Active displayed frames of the guarded slot 106 run on build CodexLoad946D. Title/Save menu: SAVE.BIN at 0x8138. Evidence: Tools/Artifacts/Save946/UnityMeasureB/proposed-ledger-slot106.json.
+
+**Likely cause:** VM work in the timed prelude before the load call. Also in the 945 runs (29-33 ms first frame, then about 17 ms). Measured under load from three other agents.
+
+**Likely solution:** Repeat on a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad946Slot106D/frame-journal.tsv | 32.948 | journal row 2396, measured under load |
+| Tools/Artifacts/Frontend576/CodexLoad946Slot106D/frame-journal.tsv | 16.717 | journal row 2399, measured under load |
+| Tools/Artifacts/Frontend576/CodexLoad946Slot106D/frame-journal.tsv | 16.772 | journal row 2401, measured under load |
+| Tools/Artifacts/Frontend576/CodexLoad946Slot106D/frame-journal.tsv | 17.180 | journal row 2403, measured under load |
+| Tools/Artifacts/Frontend576/CodexLoad946Slot106D/frame-journal.tsv | 17.052 | journal row 2407, measured under load |
+| Tools/Artifacts/Frontend576/CodexLoad946Slot106D/frame-journal.tsv | 17.575 | journal row 2408, measured under load |
+| Tools/Artifacts/Frontend576/CodexLoad946Slot106D/frame-journal.tsv | 17.970 | journal row 2413, measured under load |
+| Tools/Artifacts/Frontend576/CodexLoad946Slot106D/frame-journal.tsv | 17.638 | journal row 2416, measured under load |
+| Tools/Artifacts/Frontend576/CodexLoad946Slot106D/frame-journal.tsv | 17.186 | journal row 2422, measured under load |
+| Tools/Artifacts/Frontend576/CodexLoad946Slot106D/frame-journal.tsv | 17.169 | journal row 2425, measured under load |
+| Tools/Artifacts/Frontend576/CodexLoad946Slot106D/frame-journal.tsv | 17.102 | journal row 2430, measured under load |
+| Tools/Artifacts/Frontend576/CodexLoad946Slot106D/frame-journal.tsv | 17.111 | journal row 2433, measured under load |
+
+## FB-481: Milestone 946 CodexLoad946Slot106D restored Town: TOWN.BIN at 0x1DE0 (open)
+
+**Where:** Active displayed frames of the guarded slot 106 run on build CodexLoad946D. restored Town: TOWN.BIN at 0x1DE0. Evidence: Tools/Artifacts/Save946/UnityMeasureB/proposed-ledger-slot106.json.
+
+**Likely cause:** Not attributed. Measured under load from three other agents.
+
+**Likely solution:** Repeat on a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad946Slot106D/Reference/restore834-frame-journal.tsv | 16.976 | journal row 728, measured under load |
+
+## FB-482: Milestone 958 Title/Save menu: SAVE.BIN at 0xB0C (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad958B, Title/Save menu: SAVE.BIN at 0xB0C. Scope: test raster library, private desktop, other tests running at the same time; not valid for timing acceptance. Evidence: Tools/Artifacts/Save958/frames-*.json.
+
+**Likely cause:** VM work of the save listing page draw. In the slowest rows most of it is lock_source (texture upload, 19-131 ms) of the test raster library; 946 I and J show the same (up to 245 ms), 946 D with the shipped library 57.6 ms. Measured with the test raster library, private desktop, other tests running at the same time; not valid for timing acceptance.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+Registered failures: `6877103fdeff03c9ea86d420`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/frame-journal.tsv | 178.118 | journal row 2278, update 178.007 ms, vm 177.995 ms, present 0.01 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/frame-journal.tsv | 141.067 | journal row 2571, update 140.998 ms, vm 140.982 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MessageA/frame-journal.tsv | 175.418 | journal row 2671, update 174.888 ms, vm 174.876 ms, present 0.01 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MessageA/frame-journal.tsv | 114.114 | journal row 3102, update 113.964 ms, vm 113.947 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MessageA/frame-journal.tsv | 24.299 | journal row 3196, update 10.272 ms, vm 10.257 ms, present 0.012 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MapA/frame-journal.tsv | 167.889 | journal row 2696, update 167.839 ms, vm 167.828 ms, present 0.009 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958FieldA/frame-journal.tsv | 76.194 | journal row 1975, update 76.07 ms, vm 76.058 ms, present 0.01 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/frame-journal.tsv | 180.146 | journal row 2281, update 178.816 ms, vm 178.801 ms, present 0.011 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/frame-journal.tsv | 142.167 | journal row 2634, update 142.114 ms, vm 142.102 ms, present 0.012 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveWriteA/frame-journal.tsv | 167.417 | journal row 3001, update 166.32 ms, vm 166.309 ms, present 0.009 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveWriteA/frame-journal.tsv | 138.054 | journal row 3511, update 137.574 ms, vm 137.561 ms, present 0.012 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveReadA/frame-journal.tsv | 42.814 | journal row 2991, update 42.61 ms, vm 42.598 ms, present 0.009 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveReadA/frame-journal.tsv | 62.717 | journal row 3290, update 61.49 ms, vm 61.477 ms, present 0.01 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal-reset1.tsv | 36.575 | journal row 2010, update 36.524 ms, vm 36.515 ms, present 0.008 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal-reset1.tsv | 55.118 | journal row 2296, update 53.848 ms, vm 53.835 ms, present 0.01 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal.tsv | 110.269 | journal row 2459, update 110.165 ms, vm 110.153 ms, present 0.01 ms |
+
+## FB-483: Milestone 958 Title/Save menu: TITLE.BIN at 0x41C (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad958B, Title/Save menu: TITLE.BIN at 0x41C. Scope: test raster library, private desktop, other tests running at the same time; not valid for timing acceptance. Evidence: Tools/Artifacts/Save958/frames-*.json.
+
+**Likely cause:** Interval outside Update (update 1.5-2.3 ms in the inspected rows); host or GPU side, not VM. Also in 945 and 946 runs. Measured with the test raster library, private desktop, other tests running at the same time; not valid for timing acceptance.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+Registered failures: `6877103fdeff03c9ea86d420`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/frame-journal.tsv | 64.006 | journal row 1346, update 1.591 ms, vm 0.413 ms, present 0.012 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MessageA/frame-journal.tsv | 61.281 | journal row 1256, update 2.368 ms, vm 0.332 ms, present 0.011 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MapA/frame-journal.tsv | 62.112 | journal row 1189, update 1.564 ms, vm 0.489 ms, present 0.018 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958FieldA/frame-journal.tsv | 63.017 | journal row 1138, update 2.341 ms, vm 0.704 ms, present 0.022 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/frame-journal.tsv | 58.102 | journal row 1106, update 1.45 ms, vm 0.375 ms, present 0.012 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveWriteA/frame-journal.tsv | 58.506 | journal row 1312, update 1.702 ms, vm 0.679 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveReadA/frame-journal.tsv | 57.248 | journal row 1187, update 1.459 ms, vm 0.353 ms, present 0.012 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal-reset1.tsv | 52.265 | journal row 54, update 0.066 ms, vm 0.054 ms, present 0.009 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal.tsv | 85.878 | journal row 1185, update 1.494 ms, vm 0.382 ms, present 0.011 ms |
+
+## FB-484: Milestone 958 restored session: SAVE.BIN at 0xB0C (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad958B, restored session: SAVE.BIN at 0xB0C. Scope: test raster library, private desktop, other tests running at the same time; not valid for timing acceptance. Evidence: Tools/Artifacts/Save958/frames-*.json.
+
+**Likely cause:** VM work of the save listing page draw. In the slowest rows most of it is lock_source (texture upload, 19-131 ms) of the test raster library; 946 I and J show the same (up to 245 ms), 946 D with the shipped library 57.6 ms. Measured with the test raster library, private desktop, other tests running at the same time; not valid for timing acceptance.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+Registered failures: `6877103fdeff03c9ea86d420`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/Reference/restore932-first-frame-journal.tsv | 52.130 | journal row 3668, update 51.493 ms, vm 51.48 ms, present 0.009 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/Reference/restore932-first-frame-journal.tsv | 59.833 | journal row 4097, update 59.656 ms, vm 59.639 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/Reference/restore932-first-frame-journal.tsv | 23.200 | journal row 1875, update 23.144 ms, vm 23.133 ms, present 0.01 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/Reference/restore932-first-frame-journal.tsv | 36.513 | journal row 2184, update 35.408 ms, vm 35.393 ms, present 0.012 ms |
+
+## FB-485: Milestone 958 Title/Save menu: SAVE.BIN at 0x8138 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad958B, Title/Save menu: SAVE.BIN at 0x8138. Scope: test raster library, private desktop, other tests running at the same time; not valid for timing acceptance. Evidence: Tools/Artifacts/Save958/frames-*.json.
+
+**Likely cause:** Not attributed. Measured with the test raster library, private desktop, other tests running at the same time; not valid for timing acceptance.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+Registered failures: `6877103fdeff03c9ea86d420`
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/frame-journal.tsv | 33.243 | journal row 2892, update 30.964 ms, vm 30.941 ms, present 0.017 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/frame-journal.tsv | 17.521 | journal row 2899, update 16.819 ms, vm 16.802 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/frame-journal.tsv | 17.219 | journal row 2909, update 16.469 ms, vm 16.45 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/frame-journal.tsv | 17.008 | journal row 2912, update 15.825 ms, vm 15.802 ms, present 0.017 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/frame-journal.tsv | 16.769 | journal row 2915, update 16.028 ms, vm 16.01 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/frame-journal.tsv | 17.577 | journal row 2919, update 16.765 ms, vm 16.742 ms, present 0.019 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/frame-journal.tsv | 17.305 | journal row 2923, update 16.262 ms, vm 16.238 ms, present 0.019 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/frame-journal.tsv | 17.617 | journal row 2930, update 16.932 ms, vm 16.912 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MessageA/frame-journal.tsv | 27.801 | journal row 3743, update 26.739 ms, vm 26.721 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MessageA/frame-journal.tsv | 17.133 | journal row 3746, update 16.335 ms, vm 16.316 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MessageA/frame-journal.tsv | 16.838 | journal row 3750, update 16.242 ms, vm 16.225 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MessageA/frame-journal.tsv | 17.022 | journal row 3753, update 16.48 ms, vm 16.463 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MessageA/frame-journal.tsv | 16.769 | journal row 3757, update 15.969 ms, vm 15.948 ms, present 0.017 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MessageA/frame-journal.tsv | 16.834 | journal row 3762, update 16.179 ms, vm 16.162 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MessageA/frame-journal.tsv | 16.817 | journal row 3764, update 16.097 ms, vm 16.078 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MessageA/frame-journal.tsv | 17.274 | journal row 3767, update 16.628 ms, vm 16.606 ms, present 0.019 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MessageA/frame-journal.tsv | 16.783 | journal row 3773, update 16.163 ms, vm 16.146 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MessageA/frame-journal.tsv | 18.009 | journal row 3775, update 17.285 ms, vm 17.266 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MessageA/frame-journal.tsv | 18.524 | journal row 3780, update 17.945 ms, vm 17.916 ms, present 0.026 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MapA/frame-journal.tsv | 30.618 | journal row 3485, update 29.398 ms, vm 29.381 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MapA/frame-journal.tsv | 16.753 | journal row 3486, update 16.05 ms, vm 16.033 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MapA/frame-journal.tsv | 17.685 | journal row 3489, update 16.936 ms, vm 16.919 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MapA/frame-journal.tsv | 18.201 | journal row 3501, update 17.473 ms, vm 17.453 ms, present 0.017 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MapA/frame-journal.tsv | 17.614 | journal row 3504, update 16.949 ms, vm 16.932 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MapA/frame-journal.tsv | 17.284 | journal row 3506, update 16.533 ms, vm 16.466 ms, present 0.064 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MapA/frame-journal.tsv | 17.270 | journal row 3511, update 16.12 ms, vm 16.102 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MapA/frame-journal.tsv | 16.682 | journal row 3516, update 15.919 ms, vm 15.898 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MapA/frame-journal.tsv | 17.429 | journal row 3521, update 16.798 ms, vm 16.777 ms, present 0.017 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MapA/frame-journal.tsv | 16.757 | journal row 3523, update 16.098 ms, vm 16.078 ms, present 0.017 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MapA/frame-journal.tsv | 17.278 | journal row 3524, update 16.476 ms, vm 16.455 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958FieldA/frame-journal.tsv | 27.350 | journal row 2770, update 26.235 ms, vm 26.217 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958FieldA/frame-journal.tsv | 17.163 | journal row 2771, update 16.49 ms, vm 16.471 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958FieldA/frame-journal.tsv | 16.781 | journal row 2773, update 15.73 ms, vm 15.711 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958FieldA/frame-journal.tsv | 17.274 | journal row 2775, update 16.61 ms, vm 16.594 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958FieldA/frame-journal.tsv | 17.005 | journal row 2777, update 16.289 ms, vm 16.274 ms, present 0.012 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958FieldA/frame-journal.tsv | 16.837 | journal row 2780, update 16.146 ms, vm 16.127 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958FieldA/frame-journal.tsv | 17.331 | journal row 2783, update 16.651 ms, vm 16.635 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958FieldA/frame-journal.tsv | 16.882 | journal row 2786, update 16.003 ms, vm 15.985 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958FieldA/frame-journal.tsv | 16.846 | journal row 2789, update 16.228 ms, vm 16.21 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958FieldA/frame-journal.tsv | 19.372 | journal row 2792, update 18.674 ms, vm 18.644 ms, present 0.025 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958FieldA/frame-journal.tsv | 16.829 | journal row 2800, update 15.102 ms, vm 15.084 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958FieldA/frame-journal.tsv | 16.725 | journal row 2802, update 15.7 ms, vm 15.682 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958FieldA/frame-journal.tsv | 16.766 | journal row 2804, update 16.202 ms, vm 16.183 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958FieldA/frame-journal.tsv | 17.966 | journal row 2806, update 17.423 ms, vm 17.406 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/frame-journal.tsv | 31.847 | journal row 3086, update 30.482 ms, vm 30.46 ms, present 0.018 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/frame-journal.tsv | 17.487 | journal row 3093, update 16.771 ms, vm 16.742 ms, present 0.026 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/frame-journal.tsv | 16.792 | journal row 3101, update 16.182 ms, vm 16.166 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/frame-journal.tsv | 16.806 | journal row 3104, update 16.095 ms, vm 16.064 ms, present 0.027 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/frame-journal.tsv | 16.719 | journal row 3106, update 16.068 ms, vm 16.051 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/frame-journal.tsv | 16.691 | journal row 3109, update 15.908 ms, vm 15.891 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/frame-journal.tsv | 18.284 | journal row 3113, update 17.272 ms, vm 17.256 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/frame-journal.tsv | 16.729 | journal row 3115, update 15.974 ms, vm 15.956 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/frame-journal.tsv | 17.078 | journal row 3118, update 16.424 ms, vm 16.407 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/frame-journal.tsv | 16.821 | journal row 3122, update 15.938 ms, vm 15.922 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/frame-journal.tsv | 17.101 | journal row 3125, update 16.503 ms, vm 16.486 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveWriteA/frame-journal.tsv | 28.178 | journal row 4510, update 26.963 ms, vm 26.873 ms, present 0.086 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveWriteA/frame-journal.tsv | 17.270 | journal row 4512, update 16.931 ms, vm 16.914 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveWriteA/frame-journal.tsv | 17.626 | journal row 4523, update 16.945 ms, vm 16.924 ms, present 0.017 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveWriteA/frame-journal.tsv | 17.108 | journal row 4526, update 16.383 ms, vm 16.365 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveWriteA/frame-journal.tsv | 17.352 | journal row 4530, update 16.577 ms, vm 16.558 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveWriteA/frame-journal.tsv | 16.798 | journal row 4534, update 16.199 ms, vm 16.181 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveWriteA/frame-journal.tsv | 16.962 | journal row 4535, update 16.295 ms, vm 16.278 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveWriteA/frame-journal.tsv | 16.981 | journal row 4539, update 16.384 ms, vm 16.354 ms, present 0.026 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveWriteA/frame-journal.tsv | 16.953 | journal row 4542, update 16.174 ms, vm 16.157 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveReadA/frame-journal.tsv | 30.782 | journal row 3965, update 29.819 ms, vm 29.803 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveReadA/frame-journal.tsv | 18.230 | journal row 3969, update 17.641 ms, vm 17.625 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveReadA/frame-journal.tsv | 17.140 | journal row 3971, update 16.587 ms, vm 16.568 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveReadA/frame-journal.tsv | 16.739 | journal row 3973, update 16.188 ms, vm 16.171 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveReadA/frame-journal.tsv | 16.841 | journal row 3977, update 16.305 ms, vm 16.283 ms, present 0.019 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveReadA/frame-journal.tsv | 16.690 | journal row 3980, update 16.074 ms, vm 16.056 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveReadA/frame-journal.tsv | 18.148 | journal row 3984, update 17.06 ms, vm 17.04 ms, present 0.017 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveReadA/frame-journal.tsv | 17.198 | journal row 3987, update 16.556 ms, vm 16.535 ms, present 0.017 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveReadA/frame-journal.tsv | 16.862 | journal row 3990, update 16.286 ms, vm 16.269 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveReadA/frame-journal.tsv | 17.356 | journal row 3993, update 10.631 ms, vm 10.613 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveReadA/frame-journal.tsv | 16.750 | journal row 3995, update 16.038 ms, vm 16.02 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveReadA/frame-journal.tsv | 17.125 | journal row 4004, update 16.57 ms, vm 16.552 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal-reset1.tsv | 33.562 | journal row 2832, update 32.35 ms, vm 32.331 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal-reset1.tsv | 17.034 | journal row 2836, update 16.186 ms, vm 16.137 ms, present 0.046 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal-reset1.tsv | 17.774 | journal row 2847, update 17.022 ms, vm 17.006 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal-reset1.tsv | 17.405 | journal row 2850, update 16.819 ms, vm 16.799 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal-reset1.tsv | 17.520 | journal row 2854, update 16.943 ms, vm 16.926 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal-reset1.tsv | 16.785 | journal row 2856, update 16.075 ms, vm 16.06 ms, present 0.011 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal-reset1.tsv | 16.676 | journal row 2866, update 16.12 ms, vm 16.104 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal-reset1.tsv | 17.462 | journal row 2869, update 16.914 ms, vm 16.899 ms, present 0.012 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal-reset1.tsv | 16.703 | journal row 2871, update 15.872 ms, vm 15.855 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal.tsv | 30.140 | journal row 3244, update 28.8 ms, vm 28.765 ms, present 0.032 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal.tsv | 17.935 | journal row 3248, update 16.369 ms, vm 16.346 ms, present 0.019 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal.tsv | 16.781 | journal row 3251, update 15.96 ms, vm 15.943 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal.tsv | 16.764 | journal row 3256, update 16.192 ms, vm 16.176 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal.tsv | 16.688 | journal row 3258, update 16.101 ms, vm 16.085 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal.tsv | 16.875 | journal row 3268, update 16.29 ms, vm 16.273 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal.tsv | 17.661 | journal row 3276, update 16.867 ms, vm 16.838 ms, present 0.026 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal.tsv | 16.727 | journal row 3282, update 16.104 ms, vm 16.086 ms, present 0.015 ms |
+
+## FB-486: Milestone 958 restored session: FIELD.BIN at 0x5284 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad958B, restored session: FIELD.BIN at 0x5284. Scope: test raster library, private desktop, other tests running at the same time; not valid for timing acceptance. Evidence: Tools/Artifacts/Save958/frames-*.json.
+
+**Likely cause:** Not attributed. Measured with the test raster library, private desktop, other tests running at the same time; not valid for timing acceptance.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad958FieldA/Reference/restore834-frame-journal.tsv | 17.202 | journal row 1230, update 17.148 ms, vm 17.131 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958FieldA/Reference/restore834-frame-journal.tsv | 31.734 | journal row 2589, update 31.485 ms, vm 31.468 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958FieldA/Reference/restore834-frame-journal.tsv | 19.202 | journal row 2710, update 18.225 ms, vm 18.206 ms, present 0.016 ms |
+
+## FB-487: Milestone 958 restored session: SAVE.BIN at 0x8138 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad958B, restored session: SAVE.BIN at 0x8138. Scope: test raster library, private desktop, other tests running at the same time; not valid for timing acceptance. Evidence: Tools/Artifacts/Save958/frames-*.json.
+
+**Likely cause:** Not attributed. Measured with the test raster library, private desktop, other tests running at the same time; not valid for timing acceptance.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/Reference/restore932-first-frame-journal.tsv | 29.171 | journal row 4695, update 27.904 ms, vm 27.886 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/Reference/restore932-first-frame-journal.tsv | 17.326 | journal row 4699, update 16.691 ms, vm 16.672 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/Reference/restore932-first-frame-journal.tsv | 17.528 | journal row 4702, update 16.824 ms, vm 16.806 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/Reference/restore932-first-frame-journal.tsv | 17.385 | journal row 4704, update 16.794 ms, vm 16.776 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/Reference/restore932-first-frame-journal.tsv | 16.952 | journal row 4707, update 16.301 ms, vm 16.282 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/Reference/restore932-first-frame-journal.tsv | 17.598 | journal row 4719, update 16.905 ms, vm 16.886 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/Reference/restore932-first-frame-journal.tsv | 17.845 | journal row 4723, update 17.23 ms, vm 17.21 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/Reference/restore932-first-frame-journal.tsv | 17.149 | journal row 4730, update 16.463 ms, vm 16.439 ms, present 0.02 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/Reference/restore932-first-frame-journal.tsv | 17.227 | journal row 4733, update 16.485 ms, vm 16.463 ms, present 0.018 ms |
+
+## FB-488: Milestone 958 Title/Save menu: SBUNKIMOVE.BIN at 0x678 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad958B, Title/Save menu: SBUNKIMOVE.BIN at 0x678. Scope: test raster library, private desktop, other tests running at the same time; not valid for timing acceptance. Evidence: Tools/Artifacts/Save958/frames-*.json.
+
+**Likely cause:** Not attributed. Measured with the test raster library, private desktop, other tests running at the same time; not valid for timing acceptance.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/frame-journal.tsv | 25.227 | journal row 2728, update 25.098 ms, vm 25.066 ms, present 0.017 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MessageA/frame-journal.tsv | 21.597 | journal row 3370, update 21.545 ms, vm 21.518 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MapA/frame-journal.tsv | 22.531 | journal row 3121, update 21.958 ms, vm 21.931 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958FieldA/frame-journal.tsv | 20.977 | journal row 2419, update 20.818 ms, vm 20.789 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/frame-journal.tsv | 21.164 | journal row 2813, update 21.032 ms, vm 20.993 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveWriteA/frame-journal.tsv | 22.532 | journal row 3931, update 21.268 ms, vm 21.236 ms, present 0.017 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveReadA/frame-journal.tsv | 21.500 | journal row 3443, update 21.419 ms, vm 21.389 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal.tsv | 21.007 | journal row 2828, update 20.936 ms, vm 20.903 ms, present 0.017 ms |
+
+## FB-489: Milestone 958 restored session: SAVE.BIN at 0x33F0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad958B, restored session: SAVE.BIN at 0x33F0. Scope: test raster library, private desktop, other tests running at the same time; not valid for timing acceptance. Evidence: Tools/Artifacts/Save958/frames-*.json.
+
+**Likely cause:** Not attributed. Measured with the test raster library, private desktop, other tests running at the same time; not valid for timing acceptance.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/Reference/restore932-first-frame-journal.tsv | 25.189 | journal row 2621, update 23.222 ms, vm 23.216 ms, present 0.001 ms |
+
+## FB-490: Milestone 958 restored session: SBUNKIMOVE.BIN at 0x5E0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad958B, restored session: SBUNKIMOVE.BIN at 0x5E0. Scope: test raster library, private desktop, other tests running at the same time; not valid for timing acceptance. Evidence: Tools/Artifacts/Save958/frames-*.json.
+
+**Likely cause:** Not attributed. Measured with the test raster library, private desktop, other tests running at the same time; not valid for timing acceptance.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/Reference/restore932-first-frame-journal.tsv | 21.586 | journal row 4675, update 20.54 ms, vm 20.498 ms, present 0.037 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/Reference/restore932-first-frame-journal.tsv | 21.997 | journal row 2602, update 20.099 ms, vm 20.048 ms, present 0.046 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/Reference/restore932-first-frame-journal.tsv | 24.981 | journal row 2604, update 5.818 ms, vm 5.802 ms, present 0.012 ms |
+
+## FB-491: Milestone 958 Title/Save menu: SBUNKI.BIN at 0xCA8 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad958B, Title/Save menu: SBUNKI.BIN at 0xCA8. Scope: test raster library, private desktop, other tests running at the same time; not valid for timing acceptance. Evidence: Tools/Artifacts/Save958/frames-*.json.
+
+**Likely cause:** Not attributed. Measured with the test raster library, private desktop, other tests running at the same time; not valid for timing acceptance.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/frame-journal.tsv | 19.703 | journal row 2761, update 17.47 ms, vm 17.436 ms, present 0.029 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958FieldA/frame-journal.tsv | 18.175 | journal row 2458, update 17.083 ms, vm 17.058 ms, present 0.022 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal-reset1.tsv | 24.697 | journal row 2419, update 11.374 ms, vm 11.353 ms, present 0.018 ms |
+
+## FB-492: Milestone 958 restored session: SBUNKIMOVE.BIN at 0x900 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad958B, restored session: SBUNKIMOVE.BIN at 0x900. Scope: test raster library, private desktop, other tests running at the same time; not valid for timing acceptance. Evidence: Tools/Artifacts/Save958/frames-*.json.
+
+**Likely cause:** Not attributed. Measured with the test raster library, private desktop, other tests running at the same time; not valid for timing acceptance.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/Reference/restore932-first-frame-journal.tsv | 19.033 | journal row 4658, update 17.954 ms, vm 17.935 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/Reference/restore932-first-frame-journal.tsv | 24.190 | journal row 2589, update 24.071 ms, vm 24.053 ms, present 0.016 ms |
+
+## FB-493: Milestone 958 Title/Save menu: TITLE.BIN at 0x26D0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad958B, Title/Save menu: TITLE.BIN at 0x26D0. Scope: test raster library, private desktop, other tests running at the same time; not valid for timing acceptance. Evidence: Tools/Artifacts/Save958/frames-*.json.
+
+**Likely cause:** Not attributed. Measured with the test raster library, private desktop, other tests running at the same time; not valid for timing acceptance.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal-reset1.tsv | 23.125 | journal row 2, update 11.413 ms, vm 0.024 ms, present 11.383 ms |
+
+## FB-494: Milestone 958 Title/Save menu: SBUNKIMOVE.BIN at 0x5E0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad958B, Title/Save menu: SBUNKIMOVE.BIN at 0x5E0. Scope: test raster library, private desktop, other tests running at the same time; not valid for timing acceptance. Evidence: Tools/Artifacts/Save958/frames-*.json.
+
+**Likely cause:** Not attributed. Measured with the test raster library, private desktop, other tests running at the same time; not valid for timing acceptance.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/frame-journal.tsv | 20.919 | journal row 2872, update 19.149 ms, vm 19.082 ms, present 0.062 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MessageA/frame-journal.tsv | 22.706 | journal row 3723, update 21.012 ms, vm 20.957 ms, present 0.049 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MapA/frame-journal.tsv | 21.811 | journal row 3465, update 20.651 ms, vm 20.614 ms, present 0.033 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958FieldA/frame-journal.tsv | 22.369 | journal row 2750, update 20.91 ms, vm 20.873 ms, present 0.031 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/frame-journal.tsv | 22.768 | journal row 3069, update 21.02 ms, vm 20.949 ms, present 0.066 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/frame-journal.tsv | 20.127 | journal row 3076, update 19.318 ms, vm 19.301 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/frame-journal.tsv | 19.513 | journal row 3077, update 8.249 ms, vm 8.22 ms, present 0.025 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveWriteA/frame-journal.tsv | 21.523 | journal row 4490, update 20.254 ms, vm 20.209 ms, present 0.04 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveReadA/frame-journal.tsv | 22.045 | journal row 3945, update 21.031 ms, vm 20.987 ms, present 0.041 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal-reset1.tsv | 20.759 | journal row 2812, update 18.732 ms, vm 18.686 ms, present 0.042 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal.tsv | 21.568 | journal row 3224, update 20.393 ms, vm 20.339 ms, present 0.049 ms |
+
+## FB-495: Milestone 958 Title/Save menu: SBUNKIMOVE.BIN at 0x900 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad958B, Title/Save menu: SBUNKIMOVE.BIN at 0x900. Scope: test raster library, private desktop, other tests running at the same time; not valid for timing acceptance. Evidence: Tools/Artifacts/Save958/frames-*.json.
+
+**Likely cause:** Not attributed. Measured with the test raster library, private desktop, other tests running at the same time; not valid for timing acceptance.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/frame-journal.tsv | 22.763 | journal row 2861, update 22.628 ms, vm 22.605 ms, present 0.02 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958MessageA/frame-journal.tsv | 20.233 | journal row 3708, update 20.11 ms, vm 20.079 ms, present 0.029 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958FieldA/frame-journal.tsv | 17.956 | journal row 2731, update 16.425 ms, vm 16.393 ms, present 0.027 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/frame-journal.tsv | 18.669 | journal row 3055, update 18.485 ms, vm 18.468 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveReadA/frame-journal.tsv | 16.815 | journal row 3927, update 16.746 ms, vm 16.736 ms, present 0.009 ms |
+
+## FB-496: Milestone 958 restored session: SBUNKI.BIN at 0xCA8 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad958B, restored session: SBUNKI.BIN at 0xCA8. Scope: test raster library, private desktop, other tests running at the same time; not valid for timing acceptance. Evidence: Tools/Artifacts/Save958/frames-*.json.
+
+**Likely cause:** Not attributed. Measured with the test raster library, private desktop, other tests running at the same time; not valid for timing acceptance.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/Reference/restore932-first-frame-journal.tsv | 21.859 | journal row 2322, update 20.133 ms, vm 20.112 ms, present 0.018 ms |
+
+## FB-497: Milestone 958 restored session: ENTERMAP.BIN at 0x6E0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad958B, restored session: ENTERMAP.BIN at 0x6E0. Scope: test raster library, private desktop, other tests running at the same time; not valid for timing acceptance. Evidence: Tools/Artifacts/Save958/frames-*.json.
+
+**Likely cause:** Not attributed. Measured with the test raster library, private desktop, other tests running at the same time; not valid for timing acceptance.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad958SaveReadA/Reference/restore834-frame-journal.tsv | 20.615 | journal row 1153, update 20.306 ms, vm 8.719 ms, present 11.582 ms |
+
+## FB-498: Milestone 958 restored session: TOWN.BIN at 0xBAC (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad958B, restored session: TOWN.BIN at 0xBAC. Scope: test raster library, private desktop, other tests running at the same time; not valid for timing acceptance. Evidence: Tools/Artifacts/Save958/frames-*.json.
+
+**Likely cause:** Not attributed. Measured with the test raster library, private desktop, other tests running at the same time; not valid for timing acceptance.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/Reference/second932/restore834-frame-journal.tsv | 19.126 | journal row 612, update 16.585 ms, vm 16.557 ms, present 0.021 ms |
+
+## FB-499: Milestone 958 restored session: TOWN.BIN at 0x1FD8 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad958B, restored session: TOWN.BIN at 0x1FD8. Scope: test raster library, private desktop, other tests running at the same time; not valid for timing acceptance. Evidence: Tools/Artifacts/Save958/frames-*.json.
+
+**Likely cause:** Not attributed. Measured with the test raster library, private desktop, other tests running at the same time; not valid for timing acceptance.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/Reference/second932/restore834-frame-journal.tsv | 17.058 | journal row 589, update 14.995 ms, vm 0.03 ms, present 14.959 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/Reference/second932/restore834-frame-journal.tsv | 17.036 | journal row 597, update 14.522 ms, vm 0.029 ms, present 14.487 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/Reference/second932/restore834-frame-journal.tsv | 17.197 | journal row 598, update 10.503 ms, vm 0.035 ms, present 10.461 ms |
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/Reference/second932/restore834-frame-journal.tsv | 19.021 | journal row 603, update 16.156 ms, vm 0.037 ms, present 16.112 ms |
+
+## FB-500: Milestone 958 restored session: STUDIO.BIN at 0x10C0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad958B, restored session: STUDIO.BIN at 0x10C0. Scope: test raster library, private desktop, other tests running at the same time; not valid for timing acceptance. Evidence: Tools/Artifacts/Save958/frames-*.json.
+
+**Likely cause:** Not attributed. Measured with the test raster library, private desktop, other tests running at the same time; not valid for timing acceptance.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/Reference/restore932-first-frame-journal.tsv | 18.522 | journal row 91, update 18.367 ms, vm 18.344 ms, present 0.02 ms |
+
+## FB-501: Milestone 958 restored session: TOWN.BIN at 0x1DE0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad958B, restored session: TOWN.BIN at 0x1DE0. Scope: test raster library, private desktop, other tests running at the same time; not valid for timing acceptance. Evidence: Tools/Artifacts/Save958/frames-*.json.
+
+**Likely cause:** Not attributed. Measured with the test raster library, private desktop, other tests running at the same time; not valid for timing acceptance.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/Reference/second932/restore834-frame-journal.tsv | 17.696 | journal row 563, update 15.241 ms, vm 0.034 ms, present 15.2 ms |
+
+## FB-502: Milestone 958 restored session: SC1150.BIN at 0x14B48 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad958B, restored session: SC1150.BIN at 0x14B48. Scope: test raster library, private desktop, other tests running at the same time; not valid for timing acceptance. Evidence: Tools/Artifacts/Save958/frames-*.json.
+
+**Likely cause:** Not attributed. Measured with the test raster library, private desktop, other tests running at the same time; not valid for timing acceptance.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad958MessageA/Reference/restore834-frame-journal.tsv | 17.612 | journal row 12, update 0.704 ms, vm 0.043 ms, present 0.657 ms |
+
+## FB-503: Milestone 958 loading: private construction of the loaded session (SAVE.BIN at 0x2D28) (open)
+
+**Where:** Loading, not an active gameplay frame: one blocking update per load on build CodexLoad958B. Limit for loads 2 s: NOT met. Scope: test raster library, private desktop, other tests running at the same time; not valid for timing acceptance.
+
+**Likely cause:** Largest measured parts (CodexLoad958CostsA, stages 934): font-region 9.9 and 11.0 s, fonts 2.8 and 3.1 s, party images 0.7 and 1.2 s, script closure 0.7 and 0.5 s.
+
+**Likely solution:** Reduce the font-region and fonts stages first; repeat with the shipped library on a quiet machine.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/frame-journal.tsv | 17075.934 | journal row 2933, loading |
+| Tools/Artifacts/Frontend576/CodexLoad958CostsA/Reference/restore932-first-frame-journal.tsv | 19814.802 | journal row 4736, loading |
+| Tools/Artifacts/Frontend576/CodexLoad958MessageA/frame-journal.tsv | 14923.720 | journal row 3784, loading |
+| Tools/Artifacts/Frontend576/CodexLoad958MapA/frame-journal.tsv | 16889.867 | journal row 3526, loading |
+| Tools/Artifacts/Frontend576/CodexLoad958FieldA/frame-journal.tsv | 22742.476 | journal row 2811, loading |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveA/frame-journal.tsv | 17233.976 | journal row 3127, loading |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveWriteA/frame-journal.tsv | 14705.732 | journal row 4551, loading |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveReadA/frame-journal.tsv | 14311.866 | journal row 4006, loading |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal-reset1.tsv | 13287.228 | journal row 2873, loading |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/frame-journal.tsv | 15507.852 | journal row 3285, loading |
+
+## FB-504: Milestone 958 save command: longest held update (open)
+
+**Where:** Update that starts the save (opcode 19E held) in the player on build CodexLoad958B. The driver logs only the longest held update; the other frames of the restored session in SaveWriteA and in the first session of SaveTitleA have no frame journal and are unmeasured. Scope: test raster library, private desktop, other tests running at the same time; not valid for timing acceptance.
+
+**Likely cause:** Taking the save snapshot (beginMs 29.5 and 31.0 of the same runs).
+
+**Likely solution:** Measure with the shipped library, then split or shorten the snapshot.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad958SaveWriteA/Player.log | 30.500 | longestHeldUpdateMs; whole save 1626.4 ms over 4095 passes |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/Player.log | 32.000 | longestHeldUpdateMs; whole save 1424.1 ms over 4414 passes |
+
+## FB-505: Milestone 958 closing: shared files at exit or return to the Title (open)
+
+**Where:** Not an active gameplay frame: SAVE.DAT and RT.DAT are written when the session ends (CANONICAL_SAVE956_SHARED). Scope: test raster library, private desktop, other tests running at the same time; not valid for timing acceptance.
+
+**Likely cause:** Not attributed. The logged time covers the whole closing step.
+
+**Likely solution:** Attribute the closing step before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad958SaveWriteA/Player.log | 1024.700 | exit |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveReadA/Player.log | 1225.500 | exit |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/Player.log | 1002.500 | return to the Title by 009 |
+| Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/Player.log | 997.800 | exit |
+
+## FB-506: Milestone 960 restored session: SAVE.BIN at 0xB0C (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad960B, restored session: SAVE.BIN at 0xB0C. Same place as FB-484. Against 958 (FB-484: 4 frames, longest 59.8 ms) 960 has 6, longest 191.3 ms: worse. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Ledger960/frames960.json.
+
+**Likely cause:** Proved by the journal: 4 of 6 frames: more than half is lock_source (texture upload); 1 of 6 frames: no single raster call is more than half; the remaining part of the update is not attributed; 1 of 6 frames: more than half is read (read-back of the picture). Suspected: the texture upload cost belongs to the test raster library (FB-475 with the shipped library: 57.6 ms).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/Reference/restore932-first-frame-journal.tsv | 191.314 | journal row 993, update 191.244 ms, vm 191.233 ms, present 0.009 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/Reference/restore932-first-frame-journal.tsv | 23.429 | journal row 1121, update 23.363 ms, vm 23.349 ms, present 0.011 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/Reference/restore932-first-frame-journal.tsv | 148.075 | journal row 1127, update 147.998 ms, vm 147.986 ms, present 0.01 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/Reference/restore932-first-frame-journal.tsv | 28.172 | journal row 852, update 28.125 ms, vm 28.113 ms, present 0.011 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/Reference/restore932-first-frame-journal.tsv | 39.988 | journal row 945, update 39.565 ms, vm 39.552 ms, present 0.011 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/Reference/restore932-first-frame-journal.tsv | 17.433 | journal row 953, update 16.179 ms, vm 16.168 ms, present 0.009 ms |
+
+## FB-507: Milestone 960 Title/Save menu: SAVE.BIN at 0xB0C (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad960B, Title/Save menu: SAVE.BIN at 0xB0C. Same place as FB-475, FB-482. Against 958 (FB-482: 16 frames, longest 180.1 ms) 960 has 15, longest 178.3 ms: same within the noise of single runs. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Ledger960/frames960.json.
+
+**Likely cause:** Proved by the journal: 11 of 15 frames: more than half is lock_source (texture upload); 4 of 15 frames: no single raster call is more than half; the remaining part of the update is not attributed. Suspected: the texture upload cost belongs to the test raster library (FB-475 with the shipped library: 57.6 ms).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/frame-journal.tsv | 178.279 | journal row 3271, update 177.699 ms, vm 177.689 ms, present 0.008 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/frame-journal.tsv | 49.891 | journal row 3751, update 49.508 ms, vm 49.497 ms, present 0.009 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 168.996 | journal row 2962, update 168.945 ms, vm 168.934 ms, present 0.01 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 112.869 | journal row 3361, update 111.46 ms, vm 111.446 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/frame-journal.tsv | 117.660 | journal row 2972, update 117.597 ms, vm 117.584 ms, present 0.01 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/frame-journal.tsv | 169.068 | journal row 3301, update 168.676 ms, vm 168.665 ms, present 0.009 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/frame-journal.tsv | 178.227 | journal row 2878, update 178.179 ms, vm 178.168 ms, present 0.009 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/frame-journal.tsv | 57.914 | journal row 3327, update 57.774 ms, vm 57.76 ms, present 0.012 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/frame-journal.tsv | 75.748 | journal row 3231, update 75.704 ms, vm 75.693 ms, present 0.01 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/frame-journal.tsv | 49.000 | journal row 3890, update 48.952 ms, vm 48.94 ms, present 0.01 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal-reset1.tsv | 41.939 | journal row 1857, update 41.886 ms, vm 41.873 ms, present 0.011 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal-reset1.tsv | 58.442 | journal row 2161, update 56.61 ms, vm 56.59 ms, present 0.017 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal.tsv | 170.451 | journal row 3271, update 169.777 ms, vm 169.766 ms, present 0.009 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/frame-journal.tsv | 55.802 | journal row 3066, update 55.754 ms, vm 55.743 ms, present 0.01 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/frame-journal.tsv | 64.281 | journal row 3255, update 62.762 ms, vm 62.746 ms, present 0.013 ms |
+
+## FB-508: Milestone 960 Title/Save menu: TITLE.BIN at 0x41C (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad960B, Title/Save menu: TITLE.BIN at 0x41C. Same place as FB-474, FB-483. Against 958 (FB-483: 9 frames, longest 85.9 ms) 960 has 9, longest 59.3 ms: better. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Ledger960/frames960.json.
+
+**Likely cause:** Proved by the journal: 9 of 9 frames: more than half of the time is outside Update (host or GPU side, not VM). Unknown: what the host waits for; the same interval occurs in 945, 946 and 958.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/frame-journal.tsv | 57.761 | journal row 1459, update 1.392 ms, vm 0.337 ms, present 0.01 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 59.292 | journal row 1199, update 1.516 ms, vm 0.497 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/frame-journal.tsv | 59.192 | journal row 1406, update 1.56 ms, vm 0.388 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/frame-journal.tsv | 55.676 | journal row 1496, update 1.353 ms, vm 0.336 ms, present 0.011 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/frame-journal.tsv | 58.530 | journal row 1400, update 1.912 ms, vm 0.659 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/frame-journal.tsv | 59.345 | journal row 1434, update 1.379 ms, vm 0.344 ms, present 0.011 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal-reset1.tsv | 51.249 | journal row 54, update 0.065 ms, vm 0.052 ms, present 0.009 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal.tsv | 56.292 | journal row 1509, update 1.525 ms, vm 0.467 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/frame-journal.tsv | 57.036 | journal row 1496, update 1.756 ms, vm 0.582 ms, present 0.016 ms |
+
+## FB-509: Milestone 960 restored session: FIELD.BIN at 0x5284 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad960B, restored session: FIELD.BIN at 0x5284. Same place as FB-486. Against 958 (FB-486: 3 frames, longest 31.7 ms) 960 has 5, longest 44.6 ms: worse. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Ledger960/frames960.json.
+
+**Likely cause:** Correction 2026-12-23: the longest frame (44.6 ms, FieldA journal row 504) is a garbage collection: gc=1 in the journal, heap +129 MB in 354 ms against +12 MB in 958 (Tools/Artifacts/Save962Passes/state.txt). The cause of the other frames is not proved. Earlier text: Proved by the journal: 1 of 5 frames: first journal row, raster counters not usable; 2 of 5 frames: no single raster call is more than half; the remaining part of the update is not attributed; 2 of 5 frames: more than half is read (read-back of the picture). 3 of the frames are among the first three passes after a load. The same passes took at most 16.53 ms in all 958 runs, so these slow first passes are new in 960; the story load of MessageA has none. Suspected, not proved: 957 adopts menu images on the main thread during the authored idle sleep (2 ms budget, but one whole image is the unit), which 958 decoded during the load. The journal does not measure the adoption.
+
+**Likely solution:** Log the time of each image adoption (AdoptedWorstMilliseconds exists in the code) and compare with AheadEnabled off; if it is the cause, move the costly part of the adoption to the worker. Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/Reference/restore834-frame-journal.tsv | 24.814 | journal row 1, update 24.814 ms, vm 24.685 ms, present 0.012 ms, pass 1 after the load |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/Reference/restore834-frame-journal.tsv | 31.074 | journal row 2, update 25.449 ms, vm 25.432 ms, present 0.013 ms, pass 2 after the load |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/Reference/restore834-frame-journal.tsv | 19.767 | journal row 3, update 18.063 ms, vm 18.044 ms, present 0.015 ms, pass 3 after the load |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/Reference/restore834-frame-journal.tsv | 24.402 | journal row 219, update 23.83 ms, vm 23.814 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/Reference/restore834-frame-journal.tsv | 44.620 | journal row 504, update 44.568 ms, vm 44.553 ms, present 0.014 ms |
+
+## FB-510: Milestone 960 Title/Save menu: SAVE.BIN at 0x8138 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad960B, Title/Save menu: SAVE.BIN at 0x8138. Same place as FB-480, FB-485. Against 958 (FB-485: 93 frames, longest 33.6 ms) 960 has 84, longest 32.4 ms: same within the noise of single runs. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Ledger960/frames960.json.
+
+**Likely cause:** Proved by the journal: 84 of 84 frames: no single raster call is more than half; the remaining part of the update is not attributed. Cause of the rest: unknown.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/frame-journal.tsv | 27.827 | journal row 4747, update 26.859 ms, vm 26.844 ms, present 0.012 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/frame-journal.tsv | 16.691 | journal row 4752, update 16.079 ms, vm 16.062 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/frame-journal.tsv | 16.784 | journal row 4754, update 16.042 ms, vm 16.025 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/frame-journal.tsv | 16.817 | journal row 4759, update 16.134 ms, vm 16.118 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/frame-journal.tsv | 18.543 | journal row 4768, update 17.798 ms, vm 17.779 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/frame-journal.tsv | 16.922 | journal row 4773, update 16.236 ms, vm 16.217 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/frame-journal.tsv | 17.157 | journal row 4777, update 16.564 ms, vm 16.532 ms, present 0.028 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/frame-journal.tsv | 16.923 | journal row 4783, update 16.247 ms, vm 16.229 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 27.065 | journal row 4273, update 25.788 ms, vm 25.77 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 17.527 | journal row 4279, update 16.898 ms, vm 16.868 ms, present 0.026 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 17.500 | journal row 4282, update 16.764 ms, vm 16.745 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 16.874 | journal row 4286, update 16.22 ms, vm 16.201 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 17.433 | journal row 4288, update 16.575 ms, vm 16.556 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 17.348 | journal row 4293, update 16.527 ms, vm 16.503 ms, present 0.021 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 17.547 | journal row 4297, update 16.862 ms, vm 16.844 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 16.908 | journal row 4303, update 16.276 ms, vm 16.257 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 17.424 | journal row 4304, update 16.601 ms, vm 16.584 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 17.521 | journal row 4308, update 16.822 ms, vm 16.791 ms, present 0.028 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 17.436 | journal row 4312, update 16.829 ms, vm 16.803 ms, present 0.022 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/frame-journal.tsv | 32.246 | journal row 3844, update 30.716 ms, vm 30.699 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/frame-journal.tsv | 17.723 | journal row 3850, update 16.098 ms, vm 16.076 ms, present 0.018 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/frame-journal.tsv | 16.733 | journal row 3855, update 15.638 ms, vm 15.618 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/frame-journal.tsv | 16.919 | journal row 3858, update 16.29 ms, vm 16.271 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/frame-journal.tsv | 17.187 | journal row 3861, update 16.517 ms, vm 16.497 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/frame-journal.tsv | 17.274 | journal row 3878, update 16.373 ms, vm 16.353 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/frame-journal.tsv | 28.714 | journal row 4181, update 27.36 ms, vm 27.341 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/frame-journal.tsv | 17.082 | journal row 4182, update 16.32 ms, vm 16.305 ms, present 0.012 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/frame-journal.tsv | 17.167 | journal row 4185, update 16.518 ms, vm 16.502 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/frame-journal.tsv | 17.466 | journal row 4190, update 16.825 ms, vm 16.808 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/frame-journal.tsv | 17.414 | journal row 4197, update 16.739 ms, vm 16.715 ms, present 0.021 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/frame-journal.tsv | 17.371 | journal row 4200, update 16.056 ms, vm 16.034 ms, present 0.017 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/frame-journal.tsv | 17.399 | journal row 4207, update 16.718 ms, vm 16.688 ms, present 0.026 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/frame-journal.tsv | 16.804 | journal row 4211, update 15.961 ms, vm 15.942 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/frame-journal.tsv | 17.541 | journal row 4214, update 16.865 ms, vm 16.846 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/frame-journal.tsv | 17.230 | journal row 4216, update 16.536 ms, vm 16.519 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/frame-journal.tsv | 17.530 | journal row 4219, update 16.781 ms, vm 16.765 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/frame-journal.tsv | 27.837 | journal row 4145, update 26.511 ms, vm 26.494 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/frame-journal.tsv | 17.211 | journal row 4146, update 16.403 ms, vm 16.387 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/frame-journal.tsv | 17.039 | journal row 4149, update 16.089 ms, vm 16.072 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/frame-journal.tsv | 17.067 | journal row 4151, update 16.295 ms, vm 16.275 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/frame-journal.tsv | 16.785 | journal row 4165, update 16.104 ms, vm 16.087 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/frame-journal.tsv | 17.864 | journal row 4169, update 17.152 ms, vm 17.135 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/frame-journal.tsv | 17.449 | journal row 4172, update 16.803 ms, vm 16.784 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/frame-journal.tsv | 16.703 | journal row 4175, update 16.105 ms, vm 16.087 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/frame-journal.tsv | 16.732 | journal row 4177, update 16.04 ms, vm 16.022 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/frame-journal.tsv | 16.683 | journal row 4182, update 15.996 ms, vm 15.98 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/frame-journal.tsv | 27.882 | journal row 4801, update 26.019 ms, vm 26.0 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/frame-journal.tsv | 17.753 | journal row 4808, update 17.187 ms, vm 17.169 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/frame-journal.tsv | 16.761 | journal row 4814, update 15.601 ms, vm 15.584 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/frame-journal.tsv | 16.747 | journal row 4819, update 16.22 ms, vm 16.204 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/frame-journal.tsv | 17.247 | journal row 4821, update 16.643 ms, vm 16.62 ms, present 0.02 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/frame-journal.tsv | 16.927 | journal row 4824, update 16.062 ms, vm 16.044 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/frame-journal.tsv | 17.057 | journal row 4826, update 16.272 ms, vm 16.251 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/frame-journal.tsv | 16.987 | journal row 4837, update 16.357 ms, vm 16.339 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal-reset1.tsv | 32.003 | journal row 2685, update 30.328 ms, vm 30.305 ms, present 0.019 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal-reset1.tsv | 17.246 | journal row 2688, update 16.044 ms, vm 16.025 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal-reset1.tsv | 16.802 | journal row 2691, update 15.662 ms, vm 15.644 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal-reset1.tsv | 16.731 | journal row 2697, update 15.641 ms, vm 15.623 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal-reset1.tsv | 18.288 | journal row 2701, update 17.442 ms, vm 17.408 ms, present 0.028 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal-reset1.tsv | 17.465 | journal row 2705, update 16.832 ms, vm 16.814 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal-reset1.tsv | 17.236 | journal row 2709, update 16.245 ms, vm 16.229 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal-reset1.tsv | 16.816 | journal row 2712, update 15.834 ms, vm 15.806 ms, present 0.023 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal-reset1.tsv | 17.251 | journal row 2719, update 16.465 ms, vm 16.445 ms, present 0.017 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal-reset1.tsv | 16.674 | journal row 2724, update 15.605 ms, vm 15.587 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal.tsv | 27.820 | journal row 4361, update 26.825 ms, vm 26.807 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal.tsv | 17.272 | journal row 4365, update 16.476 ms, vm 16.458 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal.tsv | 16.766 | journal row 4370, update 16.099 ms, vm 16.081 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal.tsv | 16.725 | journal row 4375, update 16.135 ms, vm 16.116 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal.tsv | 16.803 | journal row 4377, update 16.081 ms, vm 16.061 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal.tsv | 16.841 | journal row 4380, update 16.006 ms, vm 15.986 ms, present 0.017 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal.tsv | 17.335 | journal row 4381, update 16.19 ms, vm 16.169 ms, present 0.017 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal.tsv | 16.805 | journal row 4385, update 16.122 ms, vm 16.103 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal.tsv | 17.150 | journal row 4392, update 16.573 ms, vm 16.548 ms, present 0.021 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/frame-journal.tsv | 32.360 | journal row 3736, update 31.076 ms, vm 31.058 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/frame-journal.tsv | 16.847 | journal row 3738, update 15.989 ms, vm 15.973 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/frame-journal.tsv | 18.097 | journal row 3740, update 17.491 ms, vm 17.448 ms, present 0.039 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/frame-journal.tsv | 16.777 | journal row 3745, update 15.99 ms, vm 15.973 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/frame-journal.tsv | 17.384 | journal row 3748, update 16.836 ms, vm 16.817 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/frame-journal.tsv | 16.982 | journal row 3752, update 16.411 ms, vm 16.393 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/frame-journal.tsv | 16.833 | journal row 3755, update 15.831 ms, vm 15.813 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/frame-journal.tsv | 17.899 | journal row 3759, update 17.363 ms, vm 17.328 ms, present 0.032 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/frame-journal.tsv | 16.733 | journal row 3761, update 15.692 ms, vm 15.675 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/frame-journal.tsv | 16.826 | journal row 3773, update 15.924 ms, vm 15.906 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/frame-journal.tsv | 17.634 | journal row 3774, update 17.077 ms, vm 17.057 ms, present 0.016 ms |
+
+## FB-511: Milestone 960 restored session: ALLMAP.BIN at 0x1CB0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad960B, restored session: ALLMAP.BIN at 0x1CB0. No entry for this place in 946 or 958. New against 958. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Ledger960/frames960.json.
+
+**Likely cause:** Proved by the journal: 1 of 3 frames: first journal row, raster counters not usable; 1 of 3 frames: no single raster call is more than half; the remaining part of the update is not attributed; 1 of 3 frames: more than half is read (read-back of the picture). 3 of the frames are among the first three passes after a load. The same passes took at most 16.53 ms in all 958 runs, so these slow first passes are new in 960; the story load of MessageA has none. Suspected, not proved: 957 adopts menu images on the main thread during the authored idle sleep (2 ms budget, but one whole image is the unit), which 958 decoded during the load. The journal does not measure the adoption.
+
+**Likely solution:** Log the time of each image adoption (AdoptedWorstMilliseconds exists in the code) and compare with AheadEnabled off; if it is the cause, move the costly part of the adoption to the worker. Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/Reference/restore834-frame-journal.tsv | 22.937 | journal row 1, update 22.937 ms, vm 22.827 ms, present 0.012 ms, pass 1 after the load |
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/Reference/restore834-frame-journal.tsv | 32.058 | journal row 2, update 25.289 ms, vm 25.273 ms, present 0.011 ms, pass 2 after the load |
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/Reference/restore834-frame-journal.tsv | 19.402 | journal row 3, update 17.24 ms, vm 17.224 ms, present 0.012 ms, pass 3 after the load |
+
+## FB-512: Milestone 960 restored session: ENTERMAP.BIN at 0x6E0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad960B, restored session: ENTERMAP.BIN at 0x6E0. Same place as FB-497. Against 958 (FB-497: 1 frames, longest 20.6 ms) 960 has 5, longest 28.8 ms: worse. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Ledger960/frames960.json.
+
+**Likely cause:** Proved by the journal: 2 of 5 frames: more than half is read (read-back of the picture); 3 of 5 frames: more than half of the time is outside Update (host or GPU side, not VM). Cause of the rest: unknown.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/Reference/restore834-frame-journal.tsv | 18.597 | journal row 441, update 15.713 ms, vm 0.033 ms, present 15.672 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/Reference/restore834-frame-journal.tsv | 19.778 | journal row 318, update 19.609 ms, vm 7.842 ms, present 11.762 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/Reference/restore834-frame-journal.tsv | 21.440 | journal row 320, update 9.378 ms, vm 0.021 ms, present 9.351 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/Reference/restore834-frame-journal.tsv | 24.256 | journal row 342, update 5.757 ms, vm 0.029 ms, present 5.722 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/Reference/restore834-frame-journal.tsv | 28.754 | journal row 369, update 6.688 ms, vm 0.028 ms, present 6.654 ms |
+
+## FB-513: Milestone 960 restored session: SAVE.BIN at 0x8138 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad960B, restored session: SAVE.BIN at 0x8138. Same place as FB-487. Against 958 (FB-487: 9 frames, longest 29.2 ms) 960 has 9, longest 28.7 ms: same within the noise of single runs. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Ledger960/frames960.json.
+
+**Likely cause:** Proved by the journal: 9 of 9 frames: no single raster call is more than half; the remaining part of the update is not attributed. Cause of the rest: unknown.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/Reference/restore932-first-frame-journal.tsv | 28.727 | journal row 1456, update 26.997 ms, vm 26.971 ms, present 0.021 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/Reference/restore932-first-frame-journal.tsv | 17.348 | journal row 1457, update 16.673 ms, vm 16.655 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/Reference/restore932-first-frame-journal.tsv | 16.948 | journal row 1459, update 16.174 ms, vm 16.155 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/Reference/restore932-first-frame-journal.tsv | 17.364 | journal row 1466, update 16.48 ms, vm 16.457 ms, present 0.019 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/Reference/restore932-first-frame-journal.tsv | 17.180 | journal row 1470, update 16.559 ms, vm 16.539 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/Reference/restore932-first-frame-journal.tsv | 17.120 | journal row 1477, update 16.559 ms, vm 16.54 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/Reference/restore932-first-frame-journal.tsv | 16.871 | journal row 1479, update 16.278 ms, vm 16.257 ms, present 0.018 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/Reference/restore932-first-frame-journal.tsv | 16.758 | journal row 1480, update 16.2 ms, vm 16.182 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/Reference/restore932-first-frame-journal.tsv | 17.063 | journal row 1485, update 16.508 ms, vm 16.486 ms, present 0.017 ms |
+
+## FB-514: Milestone 960 Title/Save menu: SBUNKIMOVE.BIN at 0x5E0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad960B, Title/Save menu: SBUNKIMOVE.BIN at 0x5E0. Same place as FB-479, FB-494. Against 958 (FB-494: 11 frames, longest 22.8 ms) 960 has 9, longest 28.3 ms: same within the noise of single runs. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Ledger960/frames960.json.
+
+**Likely cause:** Proved by the journal: 9 of 9 frames: no single raster call is more than half; the remaining part of the update is not attributed. Cause of the rest: unknown.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/frame-journal.tsv | 20.929 | journal row 4727, update 20.05 ms, vm 20.013 ms, present 0.034 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 20.976 | journal row 4253, update 19.572 ms, vm 19.529 ms, present 0.038 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/frame-journal.tsv | 23.287 | journal row 3824, update 22.199 ms, vm 22.145 ms, present 0.048 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/frame-journal.tsv | 21.695 | journal row 4161, update 20.604 ms, vm 20.572 ms, present 0.028 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/frame-journal.tsv | 21.507 | journal row 4125, update 20.093 ms, vm 20.058 ms, present 0.03 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/frame-journal.tsv | 24.874 | journal row 4781, update 23.512 ms, vm 23.477 ms, present 0.031 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal-reset1.tsv | 28.256 | journal row 2665, update 20.875 ms, vm 20.823 ms, present 0.048 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal.tsv | 21.887 | journal row 4341, update 20.911 ms, vm 20.863 ms, present 0.044 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/frame-journal.tsv | 21.263 | journal row 3716, update 19.287 ms, vm 19.243 ms, present 0.038 ms |
+
+## FB-515: Milestone 960 restored session: STUDIO.BIN at 0x10C0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad960B, restored session: STUDIO.BIN at 0x10C0. Same place as FB-500. Against 958 (FB-500: 1 frames, longest 18.5 ms) 960 has 7, longest 27.1 ms: worse. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Ledger960/frames960.json.
+
+**Likely cause:** Proved by the journal: 3 of 7 frames: first journal row, raster counters not usable; 3 of 7 frames: no single raster call is more than half; the remaining part of the update is not attributed; 1 of 7 frames: more than half is read (read-back of the picture). 7 of the frames are among the first three passes after a load. The same passes took at most 16.53 ms in all 958 runs, so these slow first passes are new in 960; the story load of MessageA has none. Suspected, not proved: 957 adopts menu images on the main thread during the authored idle sleep (2 ms budget, but one whole image is the unit), which 958 decoded during the load. The journal does not measure the adoption.
+
+**Likely solution:** Log the time of each image adoption (AdoptedWorstMilliseconds exists in the code) and compare with AheadEnabled off; if it is the cause, move the costly part of the adoption to the worker. Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/Reference/restore932-first-frame-journal.tsv | 27.104 | journal row 1, update 27.104 ms, vm 27.01 ms, present 0.013 ms, pass 1 after the load |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/Reference/restore932-first-frame-journal.tsv | 22.249 | journal row 2, update 19.184 ms, vm 19.169 ms, present 0.011 ms, pass 2 after the load |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/Reference/restore932-first-frame-journal.tsv | 22.711 | journal row 1, update 22.711 ms, vm 22.609 ms, present 0.012 ms, pass 1 after the load |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/Reference/restore932-first-frame-journal.tsv | 22.490 | journal row 2, update 19.162 ms, vm 19.147 ms, present 0.012 ms, pass 2 after the load |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/Reference/restore834-frame-journal.tsv | 27.004 | journal row 1, update 27.004 ms, vm 26.884 ms, present 0.012 ms, pass 1 after the load |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/Reference/restore834-frame-journal.tsv | 22.577 | journal row 2, update 19.817 ms, vm 19.801 ms, present 0.012 ms, pass 2 after the load |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/Reference/restore834-frame-journal.tsv | 18.190 | journal row 3, update 16.477 ms, vm 16.461 ms, present 0.012 ms, pass 3 after the load |
+
+## FB-516: Milestone 960 restored session: TOWN.BIN at 0x1FD8 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad960B, restored session: TOWN.BIN at 0x1FD8. Same place as FB-499. Against 958 (FB-499: 4 frames, longest 19.0 ms) 960 has 3, longest 26.9 ms: same within the noise of single runs. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Ledger960/frames960.json.
+
+**Likely cause:** Proved by the journal: 3 of 3 frames: more than half of the time is outside Update (host or GPU side, not VM). Cause of the rest: unknown.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/Reference/second932/restore834-frame-journal.tsv | 18.243 | journal row 430, update 5.441 ms, vm 0.026 ms, present 5.406 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/Reference/second932/restore834-frame-journal.tsv | 26.910 | journal row 443, update 6.572 ms, vm 0.023 ms, present 6.544 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/Reference-reset1/restore834-frame-journal.tsv | 21.437 | journal row 277, update 5.393 ms, vm 0.024 ms, present 5.365 ms |
+
+## FB-517: Milestone 960 Title/Save menu: SBUNKIMOVE.BIN at 0x678 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad960B, Title/Save menu: SBUNKIMOVE.BIN at 0x678. Same place as FB-476, FB-488. Against 958 (FB-488: 8 frames, longest 25.2 ms) 960 has 9, longest 25.8 ms: same within the noise of single runs. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Ledger960/frames960.json.
+
+**Likely cause:** Proved by the journal: 8 of 9 frames: no single raster call is more than half; the remaining part of the update is not attributed; 1 of 9 frames: more than half of the time is outside Update (host or GPU side, not VM). Cause of the rest: unknown.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/frame-journal.tsv | 19.956 | journal row 4175, update 19.886 ms, vm 19.858 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 19.641 | journal row 3696, update 19.588 ms, vm 19.497 ms, present 0.02 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/frame-journal.tsv | 19.561 | journal row 3439, update 19.495 ms, vm 19.466 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/frame-journal.tsv | 20.123 | journal row 3703, update 20.048 ms, vm 19.995 ms, present 0.013 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/frame-journal.tsv | 21.185 | journal row 3661, update 20.639 ms, vm 20.607 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/frame-journal.tsv | 19.087 | journal row 4241, update 19.006 ms, vm 18.978 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal-reset1.tsv | 20.535 | journal row 2234, update 5.572 ms, vm 5.56 ms, present 0.009 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal.tsv | 19.513 | journal row 3824, update 19.448 ms, vm 19.421 ms, present 0.016 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/frame-journal.tsv | 25.827 | journal row 3327, update 22.399 ms, vm 22.367 ms, present 0.014 ms |
+
+## FB-518: Milestone 960 restored session: TOWN.BIN at 0xBAC (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad960B, restored session: TOWN.BIN at 0xBAC. Same place as FB-498. Against 958 (FB-498: 1 frames, longest 19.1 ms) 960 has 7, longest 25.8 ms: worse. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Ledger960/frames960.json.
+
+**Likely cause:** Proved by the journal: 2 of 7 frames: first journal row, raster counters not usable; 3 of 7 frames: no single raster call is more than half; the remaining part of the update is not attributed; 2 of 7 frames: more than half is read (read-back of the picture). 5 of the frames are among the first three passes after a load. The same passes took at most 16.53 ms in all 958 runs, so these slow first passes are new in 960; the story load of MessageA has none. Suspected, not proved: 957 adopts menu images on the main thread during the authored idle sleep (2 ms budget, but one whole image is the unit), which 958 decoded during the load. The journal does not measure the adoption.
+
+**Likely solution:** Log the time of each image adoption (AdoptedWorstMilliseconds exists in the code) and compare with AheadEnabled off; if it is the cause, move the costly part of the adoption to the worker. Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/Reference/second932/restore834-frame-journal.tsv | 24.576 | journal row 1, update 24.576 ms, vm 24.561 ms, present 0.011 ms, pass 1 after the load |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/Reference/second932/restore834-frame-journal.tsv | 21.632 | journal row 2, update 19.938 ms, vm 19.921 ms, present 0.012 ms, pass 2 after the load |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/Reference/second932/restore834-frame-journal.tsv | 25.760 | journal row 459, update 20.878 ms, vm 20.863 ms, present 0.01 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/Reference-reset1/restore834-frame-journal.tsv | 25.199 | journal row 1, update 25.199 ms, vm 25.183 ms, present 0.012 ms, pass 1 after the load |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/Reference-reset1/restore834-frame-journal.tsv | 20.919 | journal row 2, update 19.195 ms, vm 19.18 ms, present 0.012 ms, pass 2 after the load |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/Reference-reset1/restore834-frame-journal.tsv | 24.674 | journal row 3, update 21.869 ms, vm 21.85 ms, present 0.014 ms, pass 3 after the load |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/Reference-reset1/restore834-frame-journal.tsv | 16.856 | journal row 303, update 14.847 ms, vm 14.818 ms, present 0.024 ms |
+
+## FB-519: Milestone 960 restored session: SAVE.BIN at 0x33F0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad960B, restored session: SAVE.BIN at 0x33F0. Same place as FB-489. Against 958 (FB-489: 1 frames, longest 25.2 ms) 960 has 1, longest 24.4 ms: same within the noise of single runs. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Ledger960/frames960.json.
+
+**Likely cause:** Proved by the journal: 1 of 1 frames: no single raster call is more than half; the remaining part of the update is not attributed. Cause of the rest: unknown.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/Reference/restore932-first-frame-journal.tsv | 24.355 | journal row 1247, update 22.594 ms, vm 22.588 ms, present 0.001 ms |
+
+## FB-520: Milestone 960 restored session: SBUNKIMOVE.BIN at 0x5E0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad960B, restored session: SBUNKIMOVE.BIN at 0x5E0. Same place as FB-490. Against 958 (FB-490: 3 frames, longest 25.0 ms) 960 has 2, longest 22.6 ms: same within the noise of single runs. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Ledger960/frames960.json.
+
+**Likely cause:** Proved by the journal: 2 of 2 frames: no single raster call is more than half; the remaining part of the update is not attributed. Cause of the rest: unknown.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/Reference/restore932-first-frame-journal.tsv | 21.099 | journal row 1436, update 19.925 ms, vm 19.873 ms, present 0.047 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/Reference/restore932-first-frame-journal.tsv | 22.622 | journal row 1227, update 20.449 ms, vm 20.403 ms, present 0.041 ms |
+
+## FB-521: Milestone 960 restored session: SBUNKIMOVE.BIN at 0x900 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad960B, restored session: SBUNKIMOVE.BIN at 0x900. Same place as FB-492. Against 958 (FB-492: 2 frames, longest 24.2 ms) 960 has 2, longest 22.1 ms: same within the noise of single runs. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Ledger960/frames960.json.
+
+**Likely cause:** Proved by the journal: 1 of 2 frames: more than half is read (read-back of the picture); 1 of 2 frames: more than half of the time is outside Update (host or GPU side, not VM). Cause of the rest: unknown.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/Reference/restore932-first-frame-journal.tsv | 19.309 | journal row 1215, update 18.759 ms, vm 18.742 ms, present 0.015 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/Reference/restore932-first-frame-journal.tsv | 22.149 | journal row 1220, update 5.833 ms, vm 5.821 ms, present 0.008 ms |
+
+## FB-522: Milestone 960 restored session: TOWN.BIN at 0x1DE0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad960B, restored session: TOWN.BIN at 0x1DE0. Same place as FB-501. Against 958 (FB-501: 1 frames, longest 17.7 ms) 960 has 2, longest 20.1 ms: same within the noise of single runs. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Ledger960/frames960.json.
+
+**Likely cause:** Proved by the journal: 1 of 2 frames: no single raster call is more than half; the remaining part of the update is not attributed; 1 of 2 frames: more than half of the time is outside Update (host or GPU side, not VM). Cause of the rest: unknown.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/Reference-reset1/restore834-frame-journal.tsv | 20.143 | journal row 240, update 17.537 ms, vm 0.03 ms, present 17.502 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/Reference-reset1/restore834-frame-journal.tsv | 18.987 | journal row 249, update 5.282 ms, vm 0.028 ms, present 5.25 ms |
+
+## FB-523: Milestone 960 Title/Save menu: SBUNKI.BIN at 0xCA8 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad960B, Title/Save menu: SBUNKI.BIN at 0xCA8. Same place as FB-477, FB-491. Against 958 (FB-491: 3 frames, longest 24.7 ms) 960 has 2, longest 19.4 ms: better. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Ledger960/frames960.json.
+
+**Likely cause:** Proved by the journal: 1 of 2 frames: more than half is read (read-back of the picture); 1 of 2 frames: no single raster call is more than half; the remaining part of the update is not attributed. Cause of the rest: unknown.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal-reset1.tsv | 19.361 | journal row 2260, update 17.746 ms, vm 17.72 ms, present 0.021 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/frame-journal.tsv | 19.191 | journal row 3361, update 17.734 ms, vm 17.699 ms, present 0.032 ms |
+
+## FB-524: Milestone 960 Title/Save menu: TITLE.BIN at 0x26D0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad960B, Title/Save menu: TITLE.BIN at 0x26D0. Same place as FB-493. Against 958 (FB-493: 1 frames, longest 23.1 ms) 960 has 5, longest 18.9 ms: same within the noise of single runs. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Ledger960/frames960.json.
+
+**Likely cause:** Proved by the journal: 3 of 5 frames: more than half is read (read-back of the picture); 2 of 5 frames: more than half of the time is outside Update (host or GPU side, not VM). Cause of the rest: unknown.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal-reset1.tsv | 17.091 | journal row 2, update 14.668 ms, vm 0.022 ms, present 14.639 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal-reset1.tsv | 17.487 | journal row 7, update 14.026 ms, vm 0.022 ms, present 13.998 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal-reset1.tsv | 17.691 | journal row 8, update 14.892 ms, vm 0.024 ms, present 14.862 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal-reset1.tsv | 17.498 | journal row 51, update 7.39 ms, vm 0.021 ms, present 7.364 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal.tsv | 18.870 | journal row 1477, update 5.121 ms, vm 0.029 ms, present 5.086 ms |
+
+## FB-525: Milestone 960 restored session: STUDIO5.BIN at 0x1C8 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad960B, restored session: STUDIO5.BIN at 0x1C8. No entry for this place in 946 or 958. New against 958. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Ledger960/frames960.json.
+
+**Likely cause:** Proved by the journal: 1 of 2 frames: more than half is read (read-back of the picture); 1 of 2 frames: no single raster call is more than half; the remaining part of the update is not attributed. Cause of the rest: unknown.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/Reference/restore932-first-frame-journal.tsv | 18.126 | journal row 862, update 18.071 ms, vm 18.059 ms, present 0.011 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/Reference/restore932-first-frame-journal.tsv | 18.379 | journal row 705, update 17.809 ms, vm 17.795 ms, present 0.011 ms |
+
+## FB-526: Milestone 960 Title/Save menu: SBUNKIMOVE.BIN at 0x900 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad960B, Title/Save menu: SBUNKIMOVE.BIN at 0x900. Same place as FB-478, FB-495. Against 958 (FB-495: 5 frames, longest 22.8 ms) 960 has 3, longest 17.5 ms: better. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Ledger960/frames960.json.
+
+**Likely cause:** Proved by the journal: 2 of 3 frames: no single raster call is more than half; the remaining part of the update is not attributed; 1 of 3 frames: more than half is read (read-back of the picture). Cause of the rest: unknown.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 16.898 | journal row 4234, update 16.818 ms, vm 16.802 ms, present 0.014 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/frame-journal.tsv | 16.914 | journal row 4262, update 10.347 ms, vm 10.32 ms, present 0.024 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal-reset1.tsv | 17.487 | journal row 2652, update 17.428 ms, vm 17.412 ms, present 0.015 ms |
+
+## FB-527: Milestone 960 restored session: SBUNKI.BIN at 0xCA8 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad960B, restored session: SBUNKI.BIN at 0xCA8. Same place as FB-496. Against 958 (FB-496: 1 frames, longest 21.9 ms) 960 has 1, longest 16.8 ms: better. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Ledger960/frames960.json.
+
+**Likely cause:** Proved by the journal: 1 of 1 frames: more than half is read (read-back of the picture). Cause of the rest: unknown.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/Reference/restore932-first-frame-journal.tsv | 16.839 | journal row 1068, update 14.758 ms, vm 14.738 ms, present 0.016 ms |
+
+## FB-528: Milestone 960 startup: LOGO.BIN at 0x28C (open)
+
+**Where:** Startup presentation, not active gameplay; counted separately: opening logo waits of the player runs on build CodexLoad960B. Same boundary as FB-017 and FB-022; not ledgered for 958. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Ledger960/frames960.json.
+
+**Likely cause:** Proved by the journal: 8 of 50 frames: first journal row, raster counters not usable; 13 of 50 frames: more than half is read (read-back of the picture); 28 of 50 frames: more than half of the time is outside Update (host or GPU side, not VM); 1 of 50 frames: no single raster call is more than half; the remaining part of the update is not attributed. The first logo publication of a run takes 126-157 ms in one update; its cause is unknown.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/frame-journal.tsv | 157.255 | journal row 1, update 157.255 ms, vm 122.067 ms, present 34.988 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/frame-journal.tsv | 33.370 | journal row 2, update 21.317 ms, vm 0.926 ms, present 20.386 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/frame-journal.tsv | 16.731 | journal row 3, update 6.065 ms, vm 0.031 ms, present 6.026 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/frame-journal.tsv | 16.722 | journal row 16, update 14.648 ms, vm 0.029 ms, present 14.613 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/frame-journal.tsv | 18.684 | journal row 213, update 4.253 ms, vm 0.029 ms, present 4.218 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 132.800 | journal row 1, update 132.8 ms, vm 105.587 ms, present 26.947 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 28.608 | journal row 2, update 16.345 ms, vm 1.132 ms, present 15.207 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 45.467 | journal row 3, update 5.797 ms, vm 0.02 ms, present 5.772 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 24.044 | journal row 10, update 12.364 ms, vm 0.019 ms, present 12.34 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 17.306 | journal row 31, update 6.385 ms, vm 0.02 ms, present 6.36 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 21.043 | journal row 57, update 6.628 ms, vm 0.024 ms, present 6.599 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 24.881 | journal row 112, update 7.272 ms, vm 0.018 ms, present 7.249 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 18.389 | journal row 161, update 4.516 ms, vm 0.022 ms, present 4.487 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/frame-journal.tsv | 137.236 | journal row 1, update 137.236 ms, vm 107.306 ms, present 29.753 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/frame-journal.tsv | 36.539 | journal row 2, update 24.327 ms, vm 0.716 ms, present 23.607 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/frame-journal.tsv | 21.328 | journal row 8, update 9.477 ms, vm 0.02 ms, present 9.452 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/frame-journal.tsv | 16.814 | journal row 14, update 14.857 ms, vm 0.022 ms, present 14.83 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/frame-journal.tsv | 23.890 | journal row 28, update 5.72 ms, vm 0.019 ms, present 5.694 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/frame-journal.tsv | 28.160 | journal row 53, update 5.611 ms, vm 0.022 ms, present 5.584 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/frame-journal.tsv | 27.778 | journal row 119, update 5.026 ms, vm 0.018 ms, present 5.004 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/frame-journal.tsv | 34.433 | journal row 158, update 4.762 ms, vm 0.02 ms, present 4.737 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/frame-journal.tsv | 16.674 | journal row 183, update 8.107 ms, vm 0.023 ms, present 8.078 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/frame-journal.tsv | 16.972 | journal row 210, update 4.477 ms, vm 0.023 ms, present 4.448 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/frame-journal.tsv | 24.869 | journal row 223, update 5.7 ms, vm 0.019 ms, present 5.676 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/frame-journal.tsv | 19.531 | journal row 300, update 4.289 ms, vm 0.021 ms, present 4.262 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/frame-journal.tsv | 125.595 | journal row 1, update 125.595 ms, vm 100.673 ms, present 24.751 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/frame-journal.tsv | 31.421 | journal row 2, update 19.543 ms, vm 1.031 ms, present 18.508 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/frame-journal.tsv | 22.850 | journal row 4, update 16.909 ms, vm 0.045 ms, present 16.86 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/frame-journal.tsv | 16.910 | journal row 8, update 13.5 ms, vm 0.023 ms, present 13.473 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/frame-journal.tsv | 20.016 | journal row 16, update 3.654 ms, vm 0.025 ms, present 3.625 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/frame-journal.tsv | 24.522 | journal row 94, update 3.816 ms, vm 0.022 ms, present 3.789 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/frame-journal.tsv | 138.143 | journal row 1, update 138.143 ms, vm 112.285 ms, present 25.611 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/frame-journal.tsv | 32.535 | journal row 2, update 20.705 ms, vm 0.816 ms, present 19.885 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/frame-journal.tsv | 17.416 | journal row 3, update 14.432 ms, vm 0.026 ms, present 14.401 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/frame-journal.tsv | 130.726 | journal row 1, update 130.726 ms, vm 99.158 ms, present 31.376 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/frame-journal.tsv | 32.483 | journal row 2, update 20.477 ms, vm 0.953 ms, present 19.519 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/frame-journal.tsv | 21.657 | journal row 3, update 7.513 ms, vm 0.024 ms, present 7.484 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/frame-journal.tsv | 17.643 | journal row 6, update 6.642 ms, vm 0.02 ms, present 6.618 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/frame-journal.tsv | 19.542 | journal row 63, update 5.71 ms, vm 0.02 ms, present 5.682 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/frame-journal.tsv | 25.196 | journal row 89, update 7.656 ms, vm 0.022 ms, present 7.629 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/frame-journal.tsv | 28.453 | journal row 114, update 4.588 ms, vm 0.021 ms, present 4.561 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/frame-journal.tsv | 19.050 | journal row 186, update 5.36 ms, vm 0.018 ms, present 5.337 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/frame-journal.tsv | 17.942 | journal row 262, update 3.825 ms, vm 0.023 ms, present 3.796 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal.tsv | 142.681 | journal row 1, update 142.681 ms, vm 110.921 ms, present 31.578 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal.tsv | 24.946 | journal row 2, update 12.098 ms, vm 1.089 ms, present 11.003 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal.tsv | 16.781 | journal row 39, update 8.084 ms, vm 0.025 ms, present 8.053 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/frame-journal.tsv | 132.476 | journal row 1, update 132.476 ms, vm 108.754 ms, present 23.537 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/frame-journal.tsv | 30.805 | journal row 2, update 19.294 ms, vm 0.774 ms, present 18.515 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/frame-journal.tsv | 17.131 | journal row 14, update 14.706 ms, vm 0.022 ms, present 14.68 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/frame-journal.tsv | 25.231 | journal row 60, update 7.446 ms, vm 0.018 ms, present 7.42 ms |
+
+## FB-529: Milestone 960 startup: TITLE.BIN at 0x26D0 (open)
+
+**Where:** Startup presentation, not active gameplay; counted separately: first Title publication of the player runs on build CodexLoad960B. Not ledgered for 958. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Ledger960/frames960.json.
+
+**Likely cause:** Proved by the journal: 8 of 9 frames: no single raster call is more than half; the remaining part of the update is not attributed; 1 of 9 frames: first journal row, raster counters not usable. Cause of the rest: unknown.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/frame-journal.tsv | 23.233 | journal row 1406, update 23.017 ms, vm 18.258 ms, present 4.756 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 21.321 | journal row 1146, update 21.079 ms, vm 15.845 ms, present 5.232 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/frame-journal.tsv | 23.236 | journal row 1353, update 23.052 ms, vm 17.742 ms, present 5.308 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/frame-journal.tsv | 20.339 | journal row 1443, update 20.093 ms, vm 16.066 ms, present 4.022 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/frame-journal.tsv | 21.019 | journal row 1347, update 20.758 ms, vm 15.61 ms, present 5.141 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/frame-journal.tsv | 20.276 | journal row 1381, update 19.584 ms, vm 15.208 ms, present 4.373 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal-reset1.tsv | 77.559 | journal row 1, update 77.559 ms, vm 61.165 ms, present 16.388 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal.tsv | 20.950 | journal row 1456, update 20.513 ms, vm 15.754 ms, present 4.756 ms |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/frame-journal.tsv | 20.235 | journal row 1443, update 20.051 ms, vm 14.938 ms, present 5.109 ms |
+
+## FB-530: Milestone 960 loading: private construction of the loaded session (SAVE.BIN at 0x2D28) (open)
+
+**Where:** Loading, not an active gameplay frame: one blocking update per load on build CodexLoad960B. Same place as FB-503 (958: 13.3-22.7 s). Limit for loads 2 s: NOT met. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate.
+
+**Likely cause:** Proved for the three loads with a stage log (CostsA, SaveA; stages 934): font-region is the largest stage, 7.3-7.9 s (958: 9.9-11.0 s). Suspected for the lower totals: menu images left out of the load by 957, and a quieter machine than for 958; the shares are unknown.
+
+**Likely solution:** Reduce the font-region stage first; repeat with the shipped library on a quiet machine.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/frame-journal.tsv | 13254.610 | journal row 4788, loading |
+| Tools/Artifacts/Frontend576/CodexLoad960CostsA/Reference/restore932-first-frame-journal.tsv | 12523.285 | journal row 1497, loading |
+| Tools/Artifacts/Frontend576/CodexLoad960MessageA/frame-journal.tsv | 13492.639 | journal row 4314, loading |
+| Tools/Artifacts/Frontend576/CodexLoad960MapA/frame-journal.tsv | 13825.020 | journal row 3885, loading |
+| Tools/Artifacts/Frontend576/CodexLoad960FieldA/frame-journal.tsv | 20759.658 | journal row 4222, loading |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveA/frame-journal.tsv | 13703.007 | journal row 4186, loading |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/frame-journal.tsv | 13587.780 | journal row 4842, loading |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal-reset1.tsv | 12540.888 | journal row 2726, loading |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/frame-journal.tsv | 13550.895 | journal row 4402, loading |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/frame-journal.tsv | 13577.553 | journal row 3777, loading |
+
+## FB-531: Milestone 960 save command: longest held update (open)
+
+**Where:** Update that starts the save (opcode 19E held) in the player on build CodexLoad960B. Same place as FB-504 (958: 30.5 and 32.0 ms). The driver logs only the longest held update; the other frames of the restored session in SaveWriteA and in the first session of SaveTitleA have no frame journal and are unmeasured. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate.
+
+**Likely cause:** Suspected: taking the save snapshot (beginMs 28.8 and 30.9 of the same runs).
+
+**Likely solution:** Measure with the shipped library, then split or shorten the snapshot.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/Player.log | 29.700 | longestHeldUpdateMs; whole save 1425.3 ms over 4341 passes |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/Player.log | 31.900 | longestHeldUpdateMs; whole save 1510.1 ms over 3922 passes |
+
+## FB-532: Milestone 960 closing: shared files at exit or return to the Title (open)
+
+**Where:** Not an active gameplay frame: SAVE.DAT and RT.DAT are written when the session ends (CANONICAL_SAVE956_SHARED). Same place as FB-505 (958: 997.8-1225.5 ms). Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate.
+
+**Likely cause:** Unknown. The logged time covers the whole closing step.
+
+**Likely solution:** Attribute the closing step before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad960SaveWriteA/Player.log | 945.300 | exit |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveReadA/Player.log | 977.900 | exit |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/Player.log | 1047.300 | return to the Title by 009 |
+| Tools/Artifacts/Frontend576/CodexLoad960SaveTitleA/Player.log | 937.600 | exit |
+
+## FB-533: Milestone 963 restored session: SAVE.BIN at 0xB0C (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad963B, restored session: SAVE.BIN at 0xB0C. Same place as FB-506 (960: 6 values, longest 191.3 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Status963/frames963.json.
+
+**Likely cause:** Unknown. The journal shows: 2 of 2 frames contain a garbage collection (its share of the time is not measured); in 0 of 2 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/Reference/restore932-first-frame-journal.tsv | 219.531 | journal row 125, update 219.39 ms, vm 219.378 ms, present 0.009 ms, instructions 8130, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/Reference/restore932-first-frame-journal.tsv | 66.274 | journal row 142, update 66.047 ms, vm 66.027 ms, present 0.017 ms, instructions 5918, gc 0/0/0 |
+
+## FB-534: Milestone 963 Title/Save menu: SAVE.BIN at 0xB0C (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad963B, Title/Save menu: SAVE.BIN at 0xB0C. Same place as FB-507 (960: 15 values, longest 178.3 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Status963/frames963.json.
+
+**Likely cause:** Unknown. The journal shows: 6 of 6 frames contain a garbage collection (its share of the time is not measured); in 0 of 6 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/frame-journal.tsv | 77.126 | journal row 3155, update 77.079 ms, vm 77.068 ms, present 0.009 ms, instructions 8174, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipLoadC/frame-journal.tsv | 33.975 | journal row 3332, update 33.911 ms, vm 33.901 ms, present 0.009 ms, instructions 7391, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipLoadC/frame-journal.tsv | 53.411 | journal row 3696, update 52.199 ms, vm 52.184 ms, present 0.012 ms, instructions 151, gc 1/1/1 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/frame-journal.tsv | 106.844 | journal row 2631, update 106.748 ms, vm 106.737 ms, present 0.009 ms, instructions 8174, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/frame-journal.tsv | 82.261 | journal row 3073, update 82.133 ms, vm 82.12 ms, present 0.011 ms, instructions 5918, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/frame-journal.tsv | 156.481 | journal row 3271, update 156.027 ms, vm 156.016 ms, present 0.009 ms, instructions 8174, gc 0/0/0 |
+
+## FB-535: Milestone 963 restored session: FIELD.BIN at 0x5284 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad963B, restored session: FIELD.BIN at 0x5284. Same place as FB-509 (960: 5 values, longest 44.6 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Status963/frames963.json.
+
+**Likely cause:** Unknown. The journal shows: 10 of 10 frames contain a garbage collection (its share of the time is not measured); in 1 of 10 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/Reference/restore834-frame-journal.tsv | 18.808 | journal row 1, update 18.808 ms, vm 14.021 ms, present 4.701 ms, instructions 58, gc 29/29/29 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/Reference/restore834-frame-journal.tsv | 45.119 | journal row 5, update 15.836 ms, vm 15.77 ms, present 0.061 ms, instructions 92, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/Reference/restore834-frame-journal.tsv | 18.119 | journal row 25, update 17.826 ms, vm 17.739 ms, present 0.082 ms, instructions 5, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/Reference/restore834-frame-journal.tsv | 28.433 | journal row 27, update 28.132 ms, vm 28.072 ms, present 0.055 ms, instructions 170, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/Reference/restore834-frame-journal.tsv | 22.456 | journal row 32, update 22.152 ms, vm 22.09 ms, present 0.057 ms, instructions 58, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/Reference/restore834-frame-journal.tsv | 26.526 | journal row 33, update 25.677 ms, vm 25.556 ms, present 0.115 ms, instructions 5, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/Reference/restore834-frame-journal.tsv | 73.853 | journal row 42, update 73.558 ms, vm 73.431 ms, present 0.116 ms, instructions 5553, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/Reference/restore834-frame-journal.tsv | 16.783 | journal row 43, update 15.639 ms, vm 15.535 ms, present 0.099 ms, instructions 45, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/Reference/restore834-frame-journal.tsv | 34.060 | journal row 48, update 33.724 ms, vm 33.616 ms, present 0.103 ms, instructions 5, gc 1/1/1 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/Reference/restore834-frame-journal.tsv | 21.396 | journal row 49, update 21.115 ms, vm 21.046 ms, present 0.064 ms, instructions 84, gc 0/0/0 |
+
+## FB-536: Milestone 963 Title/Save menu: TITLE.BIN at 0x41C (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad963B, Title/Save menu: TITLE.BIN at 0x41C. Same place as FB-508 (960: 9 values, longest 59.3 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Status963/frames963.json.
+
+**Likely cause:** Unknown. The journal shows: 4 of 4 frames contain a garbage collection (its share of the time is not measured); in 4 of 4 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/frame-journal.tsv | 54.718 | journal row 1337, update 1.5 ms, vm 0.346 ms, present 0.01 ms, instructions 14, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipLoadC/frame-journal.tsv | 55.697 | journal row 1505, update 1.32 ms, vm 0.322 ms, present 0.01 ms, instructions 14, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/frame-journal.tsv | 70.987 | journal row 1241, update 1.455 ms, vm 0.365 ms, present 0.011 ms, instructions 14, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/frame-journal.tsv | 56.354 | journal row 1517, update 1.852 ms, vm 0.323 ms, present 0.01 ms, instructions 14, gc 0/0/0 |
+
+## FB-537: Milestone 963 restored session: FELLOW.BIN at 0xEC0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad963B, restored session: FELLOW.BIN at 0xEC0. No entry for this place in 960. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Status963/frames963.json.
+
+**Likely cause:** Unknown. The journal shows: 10 of 10 frames contain a garbage collection (its share of the time is not measured); in 0 of 10 more than half of the time is outside Update. Two of the frames of 33 ms or more run about 58000 instructions and one has a collection; the others are unknown (Tools/Artifacts/Save963Chain/result.md).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/Reference/equip963-frame-journal.tsv | 35.174 | journal row 32, update 34.882 ms, vm 34.863 ms, present 0.013 ms, instructions 57478, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/Reference/equip963-frame-journal.tsv | 19.425 | journal row 70, update 18.354 ms, vm 18.316 ms, present 0.034 ms, instructions 4, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/Reference/equip963-frame-journal.tsv | 36.507 | journal row 133, update 36.253 ms, vm 36.234 ms, present 0.015 ms, instructions 5676, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/Reference/equip963-frame-journal.tsv | 24.258 | journal row 162, update 24.071 ms, vm 24.052 ms, present 0.015 ms, instructions 32127, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/Reference/equip963-frame-journal.tsv | 17.086 | journal row 177, update 16.884 ms, vm 16.861 ms, present 0.018 ms, instructions 31, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/Reference/equip963-frame-journal.tsv | 27.305 | journal row 240, update 27.072 ms, vm 27.056 ms, present 0.013 ms, instructions 5180, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/Reference/equip963-frame-journal.tsv | 44.856 | journal row 269, update 44.64 ms, vm 44.601 ms, present 0.034 ms, instructions 32684, gc 1/1/1 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipLoadC/Reference/equip963-frame-journal.tsv | 38.389 | journal row 28, update 38.18 ms, vm 38.162 ms, present 0.014 ms, instructions 58041, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipLoadC/Reference/equip963-frame-journal.tsv | 48.051 | journal row 153, update 47.844 ms, vm 47.829 ms, present 0.012 ms, instructions 5404, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipLoadC/Reference/equip963-frame-journal.tsv | 31.027 | journal row 173, update 30.844 ms, vm 30.827 ms, present 0.013 ms, instructions 32695, gc 0/0/0 |
+
+## FB-538: Milestone 963 Title/Save menu: SAVE.BIN at 0x8138 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad963B, Title/Save menu: SAVE.BIN at 0x8138. Same place as FB-510 (960: 84 values, longest 32.4 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Status963/frames963.json.
+
+**Likely cause:** Unknown. The journal shows: 37 of 37 frames contain a garbage collection (its share of the time is not measured); in 3 of 37 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/frame-journal.tsv | 28.826 | journal row 4178, update 27.815 ms, vm 27.797 ms, present 0.015 ms, instructions 53, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/frame-journal.tsv | 17.687 | journal row 4182, update 16.863 ms, vm 16.847 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/frame-journal.tsv | 17.111 | journal row 4187, update 16.512 ms, vm 16.495 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/frame-journal.tsv | 22.405 | journal row 4189, update 21.565 ms, vm 14.597 ms, present 6.962 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/frame-journal.tsv | 17.274 | journal row 4192, update 16.397 ms, vm 16.379 ms, present 0.013 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/frame-journal.tsv | 17.586 | journal row 4197, update 13.87 ms, vm 13.855 ms, present 0.011 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/frame-journal.tsv | 16.827 | journal row 4204, update 16.086 ms, vm 16.069 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/frame-journal.tsv | 17.856 | journal row 4208, update 17.202 ms, vm 17.184 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/frame-journal.tsv | 17.786 | journal row 4213, update 5.464 ms, vm 5.45 ms, present 0.011 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipLoadC/frame-journal.tsv | 27.362 | journal row 4391, update 26.199 ms, vm 26.181 ms, present 0.015 ms, instructions 53, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipLoadC/frame-journal.tsv | 17.080 | journal row 4398, update 16.408 ms, vm 16.39 ms, present 0.015 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipLoadC/frame-journal.tsv | 16.905 | journal row 4399, update 16.147 ms, vm 16.13 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipLoadC/frame-journal.tsv | 16.688 | journal row 4403, update 15.974 ms, vm 15.958 ms, present 0.011 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipLoadC/frame-journal.tsv | 17.916 | journal row 4407, update 17.376 ms, vm 17.35 ms, present 0.023 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipLoadC/frame-journal.tsv | 16.747 | journal row 4410, update 15.974 ms, vm 15.953 ms, present 0.016 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipLoadC/frame-journal.tsv | 17.119 | journal row 4415, update 16.558 ms, vm 16.536 ms, present 0.018 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipLoadC/frame-journal.tsv | 16.803 | journal row 4418, update 16.253 ms, vm 16.234 ms, present 0.015 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipLoadC/frame-journal.tsv | 18.459 | journal row 4421, update 17.895 ms, vm 17.878 ms, present 0.013 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipLoadC/frame-journal.tsv | 16.789 | journal row 4425, update 15.918 ms, vm 15.901 ms, present 0.013 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/frame-journal.tsv | 34.896 | journal row 3866, update 33.633 ms, vm 33.607 ms, present 0.022 ms, instructions 53, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/frame-journal.tsv | 17.333 | journal row 3867, update 16.647 ms, vm 16.629 ms, present 0.015 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/frame-journal.tsv | 16.681 | journal row 3871, update 15.437 ms, vm 15.421 ms, present 0.013 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/frame-journal.tsv | 17.581 | journal row 3876, update 16.733 ms, vm 16.716 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/frame-journal.tsv | 17.150 | journal row 3879, update 16.535 ms, vm 16.52 ms, present 0.012 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/frame-journal.tsv | 16.949 | journal row 3886, update 16.195 ms, vm 16.176 ms, present 0.015 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/frame-journal.tsv | 18.089 | journal row 3889, update 17.485 ms, vm 17.467 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/frame-journal.tsv | 18.446 | journal row 3893, update 8.095 ms, vm 8.082 ms, present 0.01 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/frame-journal.tsv | 27.518 | journal row 4305, update 26.319 ms, vm 26.302 ms, present 0.014 ms, instructions 53, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/frame-journal.tsv | 18.049 | journal row 4306, update 17.321 ms, vm 17.303 ms, present 0.013 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/frame-journal.tsv | 17.076 | journal row 4309, update 16.538 ms, vm 16.522 ms, present 0.013 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/frame-journal.tsv | 17.288 | journal row 4311, update 16.675 ms, vm 16.659 ms, present 0.013 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/frame-journal.tsv | 18.228 | journal row 4317, update 17.211 ms, vm 17.193 ms, present 0.015 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/frame-journal.tsv | 17.701 | journal row 4324, update 7.2 ms, vm 7.182 ms, present 0.015 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/frame-journal.tsv | 16.780 | journal row 4331, update 15.952 ms, vm 15.93 ms, present 0.019 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/frame-journal.tsv | 18.249 | journal row 4339, update 17.597 ms, vm 17.581 ms, present 0.013 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/frame-journal.tsv | 17.790 | journal row 4342, update 17.222 ms, vm 17.204 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/frame-journal.tsv | 17.209 | journal row 4344, update 16.688 ms, vm 16.672 ms, present 0.013 ms, instructions 119, gc 0/0/0 |
+
+## FB-539: Milestone 963 restored session: TOWN.BIN at 0xBAC (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad963B, restored session: TOWN.BIN at 0xBAC. Same place as FB-518 (960: 7 values, longest 25.8 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Status963/frames963.json.
+
+**Likely cause:** Unknown. The journal shows: 2 of 2 frames contain a garbage collection (its share of the time is not measured); in 0 of 2 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/Reference/equip963-frame-journal.tsv | 34.468 | journal row 296, update 34.31 ms, vm 34.292 ms, present 0.014 ms, instructions 291, gc 1/1/1 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipLoadC/Reference/equip963-frame-journal.tsv | 20.092 | journal row 231, update 19.844 ms, vm 19.826 ms, present 0.015 ms, instructions 291, gc 0/0/0 |
+
+## FB-540: Milestone 963 restored session: SAVE.BIN at 0x8138 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad963B, restored session: SAVE.BIN at 0x8138. Same place as FB-513 (960: 9 values, longest 28.7 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Status963/frames963.json.
+
+**Likely cause:** Unknown. The journal shows: 13 of 13 frames contain a garbage collection (its share of the time is not measured); in 0 of 13 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/Reference/restore932-first-frame-journal.tsv | 30.737 | journal row 248, update 29.796 ms, vm 29.78 ms, present 0.013 ms, instructions 53, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/Reference/restore932-first-frame-journal.tsv | 16.883 | journal row 252, update 15.914 ms, vm 15.896 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/Reference/restore932-first-frame-journal.tsv | 17.343 | journal row 256, update 16.583 ms, vm 16.566 ms, present 0.013 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/Reference/restore932-first-frame-journal.tsv | 17.927 | journal row 258, update 17.133 ms, vm 17.116 ms, present 0.013 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/Reference/restore932-first-frame-journal.tsv | 16.937 | journal row 260, update 16.329 ms, vm 16.31 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/Reference/restore932-first-frame-journal.tsv | 16.786 | journal row 261, update 16.186 ms, vm 16.167 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/Reference/restore932-first-frame-journal.tsv | 16.993 | journal row 265, update 16.405 ms, vm 16.385 ms, present 0.015 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/Reference/restore932-first-frame-journal.tsv | 17.177 | journal row 266, update 16.542 ms, vm 16.523 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/Reference/restore932-first-frame-journal.tsv | 17.089 | journal row 267, update 16.422 ms, vm 16.403 ms, present 0.015 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/Reference/restore932-first-frame-journal.tsv | 17.434 | journal row 279, update 16.841 ms, vm 16.823 ms, present 0.013 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/Reference/restore932-first-frame-journal.tsv | 16.745 | journal row 282, update 15.863 ms, vm 15.846 ms, present 0.013 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/Reference/restore932-first-frame-journal.tsv | 17.055 | journal row 284, update 16.483 ms, vm 16.466 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/Reference/restore932-first-frame-journal.tsv | 16.797 | journal row 287, update 16.216 ms, vm 16.195 ms, present 0.017 ms, instructions 119, gc 0/0/0 |
+
+## FB-541: Milestone 963 Title/Save menu: SBUNKIMOVE.BIN at 0x5E0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad963B, Title/Save menu: SBUNKIMOVE.BIN at 0x5E0. Same place as FB-514 (960: 9 values, longest 28.3 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Status963/frames963.json.
+
+**Likely cause:** Unknown. The journal shows: 5 of 5 frames contain a garbage collection (its share of the time is not measured); in 1 of 5 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/frame-journal.tsv | 20.310 | journal row 4158, update 19.246 ms, vm 19.216 ms, present 0.026 ms, instructions 7, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipLoadC/frame-journal.tsv | 22.166 | journal row 4371, update 19.834 ms, vm 19.798 ms, present 0.033 ms, instructions 7, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/frame-journal.tsv | 22.057 | journal row 3847, update 20.978 ms, vm 20.94 ms, present 0.034 ms, instructions 7, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/frame-journal.tsv | 19.577 | journal row 3863, update 5.465 ms, vm 5.452 ms, present 0.011 ms, instructions 7, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/frame-journal.tsv | 21.881 | journal row 4285, update 20.893 ms, vm 20.862 ms, present 0.028 ms, instructions 7, gc 0/0/0 |
+
+## FB-542: Milestone 963 restored session: STUDIO5.BIN at 0x1C8 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad963B, restored session: STUDIO5.BIN at 0x1C8. Same place as FB-525 (960: 2 values, longest 18.4 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Status963/frames963.json.
+
+**Likely cause:** Unknown. The journal shows: 1 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/Reference/restore932-first-frame-journal.tsv | 21.609 | journal row 84, update 12.898 ms, vm 12.879 ms, present 0.014 ms, instructions 4, gc 0/0/0 |
+
+## FB-543: Milestone 963 restored session: SBUNKIMOVE.BIN at 0x5E0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad963B, restored session: SBUNKIMOVE.BIN at 0x5E0. Same place as FB-520 (960: 2 values, longest 22.6 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Status963/frames963.json.
+
+**Likely cause:** Unknown. The journal shows: 1 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/Reference/restore932-first-frame-journal.tsv | 21.109 | journal row 228, update 20.191 ms, vm 20.158 ms, present 0.03 ms, instructions 7, gc 0/0/0 |
+
+## FB-544: Milestone 963 Title/Save menu: SBUNKIMOVE.BIN at 0x678 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad963B, Title/Save menu: SBUNKIMOVE.BIN at 0x678. Same place as FB-517 (960: 9 values, longest 25.8 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Status963/frames963.json.
+
+**Likely cause:** Unknown. The journal shows: 4 of 4 frames contain a garbage collection (its share of the time is not measured); in 0 of 4 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/frame-journal.tsv | 19.686 | journal row 3661, update 18.571 ms, vm 18.54 ms, present 0.014 ms, instructions 352, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipLoadC/frame-journal.tsv | 20.179 | journal row 3841, update 19.697 ms, vm 19.675 ms, present 0.012 ms, instructions 352, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/frame-journal.tsv | 20.642 | journal row 3356, update 20.555 ms, vm 20.526 ms, present 0.014 ms, instructions 352, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/frame-journal.tsv | 20.136 | journal row 3751, update 19.668 ms, vm 19.64 ms, present 0.014 ms, instructions 352, gc 0/0/0 |
+
+## FB-545: Milestone 963 restored session: SBUNKIMOVE.BIN at 0x900 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad963B, restored session: SBUNKIMOVE.BIN at 0x900. Same place as FB-521 (960: 2 values, longest 22.1 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Status963/frames963.json.
+
+**Likely cause:** Unknown. The journal shows: 1 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/Reference/restore932-first-frame-journal.tsv | 17.753 | journal row 210, update 17.608 ms, vm 17.596 ms, present 0.009 ms, instructions 128, gc 0/0/0 |
+
+## FB-546: Milestone 963 Title/Save menu: SBUNKIMOVE.BIN at 0x900 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad963B, Title/Save menu: SBUNKIMOVE.BIN at 0x900. Same place as FB-526 (960: 3 values, longest 17.5 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Status963/frames963.json.
+
+**Likely cause:** Unknown. The journal shows: 2 of 2 frames contain a garbage collection (its share of the time is not measured); in 1 of 2 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/frame-journal.tsv | 16.680 | journal row 3832, update 16.471 ms, vm 16.457 ms, present 0.012 ms, instructions 128, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/frame-journal.tsv | 17.480 | journal row 3841, update 4.494 ms, vm 4.482 ms, present 0.009 ms, instructions 12, gc 0/0/0 |
+
+## FB-547: Milestone 963 startup: LOGO.BIN at 0x28C (open)
+
+**Where:** Startup presentation, not active gameplay, of the player runs on build CodexLoad963B, startup: LOGO.BIN at 0x28C. Same place as FB-528 (960: 50 values, longest 157.3 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Status963/frames963.json.
+
+**Likely cause:** Unknown. The journal shows: 14 of 14 frames contain a garbage collection (its share of the time is not measured); in 5 of 14 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/frame-journal.tsv | 122.833 | journal row 1, update 122.833 ms, vm 99.099 ms, present 23.53 ms, instructions 103561, gc 110/110/110 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/frame-journal.tsv | 21.430 | journal row 2, update 14.763 ms, vm 0.714 ms, present 14.045 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/frame-journal.tsv | 16.777 | journal row 31, update 7.777 ms, vm 0.017 ms, present 7.756 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipLoadC/frame-journal.tsv | 117.753 | journal row 1, update 117.753 ms, vm 93.368 ms, present 24.201 ms, instructions 103561, gc 110/110/110 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipLoadC/frame-journal.tsv | 26.280 | journal row 2, update 19.051 ms, vm 0.797 ms, present 18.248 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipLoadC/frame-journal.tsv | 16.991 | journal row 16, update 8.836 ms, vm 0.022 ms, present 8.81 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipLoadC/frame-journal.tsv | 22.260 | journal row 72, update 7.389 ms, vm 0.019 ms, present 7.364 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/frame-journal.tsv | 129.948 | journal row 1, update 129.948 ms, vm 101.702 ms, present 27.991 ms, instructions 103561, gc 89/89/89 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/frame-journal.tsv | 16.909 | journal row 2, update 7.946 ms, vm 1.321 ms, present 6.62 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/frame-journal.tsv | 20.919 | journal row 268, update 4.58 ms, vm 0.025 ms, present 4.55 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/frame-journal.tsv | 112.891 | journal row 1, update 112.891 ms, vm 89.752 ms, present 22.695 ms, instructions 103561, gc 85/85/85 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/frame-journal.tsv | 25.481 | journal row 2, update 18.748 ms, vm 0.699 ms, present 18.045 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/frame-journal.tsv | 19.408 | journal row 25, update 11.958 ms, vm 0.03 ms, present 11.922 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/frame-journal.tsv | 16.768 | journal row 213, update 4.881 ms, vm 0.092 ms, present 4.785 ms, instructions 0, gc 0/0/0 |
+
+## FB-548: Milestone 963 startup: TITLE.BIN at 0x26D0 (open)
+
+**Where:** Startup presentation, not active gameplay, of the player runs on build CodexLoad963B, startup: TITLE.BIN at 0x26D0. Same place as FB-529 (960: 9 values, longest 77.6 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Status963/frames963.json.
+
+**Likely cause:** Unknown. The journal shows: 4 of 4 frames contain a garbage collection (its share of the time is not measured); in 0 of 4 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/frame-journal.tsv | 18.628 | journal row 1284, update 18.419 ms, vm 13.99 ms, present 4.426 ms, instructions 63, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipLoadC/frame-journal.tsv | 18.801 | journal row 1452, update 18.616 ms, vm 14.5 ms, present 4.114 ms, instructions 63, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/frame-journal.tsv | 19.838 | journal row 1188, update 19.599 ms, vm 14.332 ms, present 5.263 ms, instructions 63, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/frame-journal.tsv | 23.552 | journal row 1464, update 23.374 ms, vm 16.322 ms, present 7.05 ms, instructions 63, gc 0/0/0 |
+
+## FB-549: Milestone 963 loading: private construction of the loaded session (SAVE.BIN at 0x2D28) (open)
+
+**Where:** Loading, not an active gameplay frame (limit 2 s), of the player runs on build CodexLoad963B, loading: private construction of the loaded session (SAVE.BIN at 0x2D28). Same place as FB-530 (960: 10 values, longest 20759.7 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Status963/frames963.json.
+
+**Likely cause:** Partly known: about 1.15 s of a first load are new glyph outlines (Tools/Artifacts/Workflow/handoff-20261223-2320.md). The Field load of 7.8 s was not examined.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/frame-journal.tsv | 3188.683 | journal row 4219, update 3187.531 ms, vm 3187.527 ms, present 0.001 ms, instructions 5, gc 16/16/16 |
+| Tools/Artifacts/Frontend576/CodexLoad963EquipLoadC/frame-journal.tsv | 3538.646 | journal row 4432, update 3537.512 ms, vm 3537.509 ms, present 0.001 ms, instructions 5, gc 16/16/16 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/frame-journal.tsv | 3348.174 | journal row 3907, update 3345.905 ms, vm 3345.9 ms, present 0.001 ms, instructions 5, gc 16/16/16 |
+| Tools/Artifacts/Frontend576/CodexLoad963CostsA/Reference/restore932-first-frame-journal.tsv | 1620.577 | journal row 289, update 1619.456 ms, vm 1619.452 ms, present 0.001 ms, instructions 5, gc 5/5/5 |
+| Tools/Artifacts/Frontend576/CodexLoad963FieldA/frame-journal.tsv | 7825.991 | journal row 4346, update 7824.593 ms, vm 7824.589 ms, present 0.001 ms, instructions 5, gc 31/31/31 |
+
+## FB-550: Milestone 963 loading: private construction of the loaded session (SETTOOLLIST.BIN at 0xB78) (open)
+
+**Where:** Loading, not an active gameplay frame (limit 2 s), of the player runs on build CodexLoad963B, loading: private construction of the loaded session (SETTOOLLIST.BIN at 0xB78). No entry for this place in 960. Scope: private desktop, test raster library (not the shipped one), single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Status963/frames963.json.
+
+**Likely cause:** Partly known: about 1.15 s of a first load are new glyph outlines (Tools/Artifacts/Workflow/handoff-20261223-2320.md). The Field load of 7.8 s was not examined.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/Reference/equip963-frame-journal.tsv | 18.920 | journal row 268, update 18.741 ms, vm 18.737 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |

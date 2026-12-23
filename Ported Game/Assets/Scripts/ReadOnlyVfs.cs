@@ -46,6 +46,23 @@ public sealed class VfsEntry
     // Opt-in metadata-only probe. Normal hosts leave this null; no bytes or
     // decoded content are supplied and existing VFS/source guards still run.
     internal static Action<VfsEntry>? DiagnosticReadObserver850;
+    // 963: whole-entry bytes that several loads of one process read again. Bounded; the key is the exact entry with the
+    // file length and write time of this resolution, so a changed file is read again. The array is shared: never write to it.
+    private const long SharedBytesBound963=192L<<20;private static long sharedBytes963;
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<(string Path,long Offset,int Length,long FileLength,long Ticks),byte[]> shared963=new();
+    // The identity under which anything made from this entry's bytes may be kept; null without file metadata.
+    internal (string Path,long Offset,int Length,long FileLength,long Ticks)? Identity963=>SourceFileStamp is {} s?(SourcePath,Offset,Length,s.Length,s.LastWriteTicks):null;
+    internal static long SharedBytes963=>System.Threading.Interlocked.Read(ref sharedBytes963);
+    internal static void ForgetShared963(){shared963.Clear();System.Threading.Interlocked.Exchange(ref sharedBytes963,0);}
+    internal byte[] ReadSharedBytes963()
+    {
+        if(SourceFileStamp is not {} stamp||DiagnosticReadObserver850!=null)return ReadAllBytes();
+        var key=(SourcePath,Offset,Length,stamp.Length,stamp.LastWriteTicks);
+        if(shared963.TryGetValue(key,out var known))return known;
+        var bytes=ReadAllBytes();
+        if(System.Threading.Interlocked.Add(ref sharedBytes963,Length)<=SharedBytesBound963&&shared963.TryAdd(key,bytes))return bytes;
+        System.Threading.Interlocked.Add(ref sharedBytes963,-Length);return bytes;
+    }
     public byte[] ReadAllBytes()
     {
         System.Threading.Interlocked.Add(ref DiagnosticBytesRead, Length);
@@ -87,8 +104,23 @@ public interface IReadOnlyVfsAppendMounts
     IReadOnlyList<int> MountedAppendNamespaces { get; }
 }
 
-public sealed class LegacyGameVfs : IReadOnlyVfs, IReadOnlyVfsResourceCatalog, IReadOnlyVfsAppendMounts
+// Declares that resolution and entry reads may run on several threads at once.
+public interface IReadOnlyVfsConcurrentReads953
 {
+    bool ConcurrentReads953 { get; }
+}
+
+// One synchronous preparation may ask that each file's metadata is read once and
+// then kept until the returned scope ends. Later resolutions are fresh again.
+public interface IReadOnlyVfsFileStamps953
+{
+    IDisposable? KeepFileStamps953();
+}
+
+public sealed class LegacyGameVfs : IReadOnlyVfs, IReadOnlyVfsResourceCatalog, IReadOnlyVfsAppendMounts, IReadOnlyVfsConcurrentReads953, IReadOnlyVfsFileStamps953
+{
+    // Immutable tables, concurrent path caches and per-object file stamps.
+    public bool ConcurrentReads953 => true;
     private readonly System.Collections.Concurrent.ConcurrentDictionary<(string Root,string Relative),string> _safePaths=new();
     private readonly string _gameDataRoot;
     private readonly IReadOnlyList<VfsLayer> _layers;
@@ -107,6 +139,7 @@ public sealed class LegacyGameVfs : IReadOnlyVfs, IReadOnlyVfsResourceCatalog, I
     public int UniqueArchiveEntryCount => _archiveEntries.Count;
     public bool HasActiveAppendLayers => _mounts.Count!=0 || System.Linq.Enumerable.Any(_layers,l=>l.Kind==VfsLayerKind.Append);
     public IReadOnlyList<int> MountedAppendNamespaces => System.Linq.Enumerable.ToArray(System.Linq.Enumerable.OrderBy(_mounts.Keys, k => k));
+    internal int AppendEntryCount952(int ns)=>_mounts[ns].EntryCount;
     public string GetNumericLogicalId(int sourceId)
     {
         var ns=unchecked((uint)sourceId)>>24;
@@ -349,7 +382,47 @@ public sealed class LegacyGameVfs : IReadOnlyVfs, IReadOnlyVfsResourceCatalog, I
     // freshness while avoiding repeated absolute-path normalization/allocation.
     private const int FileInfoPathCapacity=4096; // bounded private path storage
     private readonly System.Collections.Concurrent.ConcurrentDictionary<string,FileInfo> _fileInfoPaths=new(StringComparer.Ordinal);
+    private volatile System.Collections.Concurrent.ConcurrentDictionary<string,(bool Exists,long Length,long LastWriteTicks)>? _keptStamps953;
+    // 963: inside such a scope most questions are about override files that do not exist. One listing per folder answers
+    // them; a listed file still has its own metadata read. Unusual names are asked directly.
+    private volatile System.Collections.Concurrent.ConcurrentDictionary<string,Lazy<HashSet<string>>>? _listings963;
+    private static bool PlainName963(string path,int from)
+    {
+        for(int n=from;n<path.Length;n++)if(path[n]<=' '||path[n]>'}'||path[n] is ':' or '*' or '?' or '"' or '<' or '>' or '|')return false;
+        return from>0&&from<path.Length&&path[path.Length-1]!='.';
+    }
+    private static HashSet<string> List963(string folder)
+    {
+        var names=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        try{foreach(var file in Directory.EnumerateFiles(folder))names.Add(Path.GetFileName(file));}
+        catch(DirectoryNotFoundException){}
+        return names;
+    }
+    private bool Absent963(string path)
+    {
+        var listings=_listings963;if(listings==null)return false;
+        int at=path.LastIndexOf(Path.DirectorySeparatorChar)+1;if(at<4||!PlainName963(path,at))return false; // '~' is above '}': short names are asked directly
+        return !listings.GetOrAdd(path.Substring(0,at-1),folder=>new Lazy<HashSet<string>>(()=>List963(folder))).Value.Contains(path.Substring(at));
+    }
+    private sealed class StampScope953:IDisposable
+    {
+        private readonly LegacyGameVfs owner;
+        internal StampScope953(LegacyGameVfs owner){this.owner=owner;}
+        public void Dispose(){owner._keptStamps953=null;owner._listings963=null;}
+    }
+    public IDisposable? KeepFileStamps953()
+    {
+        if(_keptStamps953!=null)return null; // an outer scope owns them
+        _listings963=new System.Collections.Concurrent.ConcurrentDictionary<string,Lazy<HashSet<string>>>(StringComparer.Ordinal);
+        _keptStamps953=new System.Collections.Concurrent.ConcurrentDictionary<string,(bool,long,long)>(StringComparer.Ordinal);return new StampScope953(this);
+    }
     private (bool Exists,long Length,long LastWriteTicks) FreshFileStamp(string path)
+    {
+        var kept=_keptStamps953;if(kept==null)return ReadFileStamp953(path);
+        if(!kept.TryGetValue(path,out var stamp))kept.TryAdd(path,stamp=Absent963(path)?default:ReadFileStamp953(path));
+        return stamp;
+    }
+    private (bool Exists,long Length,long LastWriteTicks) ReadFileStamp953(string path)
     {
         if(!_fileInfoPaths.TryGetValue(path,out var file))
         {

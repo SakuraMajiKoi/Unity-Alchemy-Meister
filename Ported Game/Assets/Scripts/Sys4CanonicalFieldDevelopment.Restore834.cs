@@ -14,7 +14,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
     private static void PrepareHandoff834(Sys4NativeLoadBoundary737 boundary,Func<Sys4CanonicalSoundHost> sound,Sys4CanonicalRuntimeFiles files,string saveRoot,Sys4Vm caller,ISys4CanonicalRestoreDriver932? selected932=null)
     {
         if(pendingRestore834!=null||restoreDriver834!=null||restoreLive835!=null)throw new InvalidOperationException("A restore handover is already pending.");
-        ISys4CanonicalRestoreDriver932? driver=selected932??(restoreManual835&&!restoreStartupTest836?null:new Sys4CanonicalRestoreViewDriver834(reportDirectory));
+        ISys4CanonicalRestoreDriver932? driver=selected932??Driver956()??(restoreManual835&&!restoreStartupTest836?null:new Sys4CanonicalRestoreViewDriver834(reportDirectory));
         var live=restoreManual835||restoreInputTest835?new Sys4CanonicalRestoreLive835(ownedWindow,driver,
             useDriverInput:!(selected932 is Sys4CanonicalSecondLoad932 manual933&&manual933.ManualUser933)):null;
         Sys4CanonicalRestoreUnity834? next=null;
@@ -26,9 +26,10 @@ internal static partial class Sys4CanonicalFieldDevelopment
             saveRoot,live!=null?live.Capture:driver!.Capture,live!=null?live.Stopped:driver!.Stopped,live!=null?live.Updated:driver!.Updated,
             afterPreviousRetired:restoreFailure835?()=>throw new InjectedHandoffFailure835():live==null?null:live.AfterPreviousRetired,
             sampleInput:live==null?null:live.Sample,releaseBorrowed:live==null?null:live.Dispose,story897:restoreStory897,userPresentation899:userStoryPresentation899,
-            guardedLoadUi932:selected932 is Sys4CanonicalSecondLoad932 second932?second932.AttachFirstUi:null);
+            guardedLoadUi932:selected932 is Sys4CanonicalSecondLoad932 second932?second932.AttachFirstUi:AttachSaves956());
         RequireRestoredPreference922(next.Outcome.Client);
         RequireRestoredMessage930(next.Outcome.Client);
+        RequireStoryRefusal946(next.Outcome.Client);
         if(live!=null)live.Bind(next);else driver!.Bind(next);
         boundary.RequireCallerUnchanged();caller.RequestNativeLoadHandoff834(boundary,next.Outcome);
         pendingRestore834=next;restoreDriver834=driver;restoreLive835=live;

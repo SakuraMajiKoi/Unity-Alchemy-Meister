@@ -29,7 +29,7 @@ internal sealed class Sys4CanonicalColdResources
     {
         internal Func<int,bool>? ExcludedPixelSource693;
         internal bool ResetBlocks, PrepareInitialRootRun, PrepareStartupImages, PrepareOpening, ResumeOpening, FollowOp, FollowTitle, BootSoundPresent,
-            PrepareTitleImages, PrepareSharedCanvas, PrepareScriptSlots, PrepareBackground, PrepareDeviceBindings, FollowConfig;
+            PrepareTitleImages, PrepareSharedCanvas, PrepareScriptSlots, PrepareBackground, PrepareDeviceBindings, FollowConfig, DeferImages963;
     }
 
     internal readonly struct ImageFact
@@ -110,6 +110,7 @@ internal sealed class Sys4CanonicalColdResources
         Loader = new Sys4PreparedCachedImageLoader(sources, host); sources.PrepareLoader(Loader);
         var images = Images = new Sys4PreparedNativeImagePreparation(vfs, raster, host, Loader, 32, 128);
         images.ExcludedPixelSource693=o.ExcludedPixelSource693;
+        if(o.DeferImages963)images.EnableDeferral963();
         foreach (var item in system4.Instructions.Where(i => i.Opcode == 0x1f9))
         {
             Require(item.ArgumentCount == 3 && item.Argument(0).Type == 0 && item.Argument(1).Type == 0 && item.Argument(2).Type == 9 && item.Argument(2).RawValue == 0, "authored startup literal ordinary image recipe and zero key");
@@ -230,6 +231,7 @@ internal sealed class Sys4CanonicalColdResources
         ScenarioImageIds.AddRange(sc0000.Instructions.Where(i => i.Opcode == 0x55 && i.ArgumentCount == 2 && i.Argument(0).Type == 3 && i.Argument(0).RawValue == 0xFD41B && i.Argument(1).Type == 0)
             .Select(i => unchecked((int)i.Argument(1).RawValue)).Distinct().OrderBy(x => x));
         var watch = System.Diagnostics.Stopwatch.StartNew();
+        if(images.Deferred963!=null)images.Deferred963.Planning=true; // from here on; the session ends it after its last picture plan
         foreach (var id in ScenarioImageIds)
         {
             // The isolated Gallery profile must not decode catalog CGs merely

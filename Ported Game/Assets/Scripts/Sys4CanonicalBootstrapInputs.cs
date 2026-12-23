@@ -22,7 +22,7 @@ internal sealed class Sys4CanonicalBootstrapInputs
         internal Identity(VfsEntry entry,byte[] bytes)
         {
             LogicalId=entry.LogicalId;SourcePath=entry.SourcePath;Kind=entry.SourceKind;Offset=entry.Offset;Length=bytes.Length;
-            using var hash=SHA256.Create();Sha256=BitConverter.ToString(hash.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();
+            Sha256=BitConverter.ToString(Sys4Sha256Bytes961.Hash(bytes)).Replace("-","").ToLowerInvariant();
         }
     }
     private readonly byte[] settings;

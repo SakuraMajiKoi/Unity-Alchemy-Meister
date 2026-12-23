@@ -31,7 +31,7 @@ internal sealed class WorkspaceHostClockJournal
     private const byte PolicyVersion=1;
     private const byte RawPolicyVersion770=2;
     private readonly List<Observation> observations=new();
-    private bool developmentLiveUnrecorded;
+    private bool developmentLiveUnrecorded,unrecordedDataSaves956;
     private readonly int activationInput;
     private readonly uint hostOrigin;
     private readonly ulong virtualOrigin;
@@ -68,6 +68,15 @@ internal sealed class WorkspaceHostClockJournal
             RequireNoDataTransaction778();
             if(IsReplay||journal.developmentLiveUnrecorded)throw new InvalidOperationException("Only a live development clock can detach its initialization journal once.");
             journal.developmentLiveUnrecorded=true;
+        }
+        // 956: a session that really saves needs the play time of the header
+        // (430500) also after its journal was detached. The value still comes from
+        // the same admitted raw source; only its journal row is missing, so such a
+        // session keeps having no replay. Initialization and completion stay refused.
+        internal void AllowUnrecordedDataSaves956()
+        {
+            if(IsReplay||journal.rawSource770==Sys4RawClockSource770.Unavailable)throw new InvalidOperationException("Development saves require the live admitted raw clock.");
+            journal.unrecordedDataSaves956=true;
         }
         internal uint NativeSample=>lastHost;
         internal ISys4RecordedHostClock Bind(Func<int> inputIndex)=>new BoundClock(this,inputIndex);
@@ -265,7 +274,7 @@ internal sealed class WorkspaceHostClockJournal
             RequireNoDataTransaction778();
             if(purpose is not (Purpose.DataInitialization770 or Purpose.DataCompletion770 or Purpose.DataSave770))
                 throw new ArgumentException("A raw Data observation requires its explicit operation.",nameof(purpose));
-            if(journal.rawSource770==Sys4RawClockSource770.Unavailable||journal.developmentLiveUnrecorded)
+            if(journal.rawSource770==Sys4RawClockSource770.Unavailable||journal.developmentLiveUnrecorded&&!(journal.unrecordedDataSaves956&&purpose==Purpose.DataSave770))
                 throw new InvalidOperationException("Recorded raw Data-clock provenance is unavailable.");
             if(input<lastInput)throw new InvalidDataException("Host-clock input order regressed.");
             // Refuse before an external query. Ordinary normalized observations

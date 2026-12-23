@@ -48,6 +48,7 @@ public sealed partial class Sys4Vm
             if(sound.Se.ReadIdentity(channel)!=nativeSavedSeIdentities729[channel])
                 throw new InvalidOperationException("Saved SE identities changed before resource admission.");
         NativeSavedSeReloadAttempted729=true; //Partial resource failure cannot retry as a fresh candidate.
+        AttachNativeSoundOpens952(sound.Se,sound.Music);
         sound.Se.RestoreSavedIdentities728(nativeSavedSeIdentities729);
     }
     internal Sys4NativeInitializationResult718 RunNativeSaveInitialization724(int instructionLimit,int maximumEraseSpan)

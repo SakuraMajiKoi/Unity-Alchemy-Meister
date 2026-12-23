@@ -79,6 +79,8 @@ internal sealed class Sys4CanonicalRestoreClient832 : IDisposable
     {
         if(preparation==null||caller==null||music==null||createSound==null||files==null)throw new ArgumentNullException();
         var r=new Sys4CanonicalRestoreClient832(preparation,100000);
+        using var facts953=Sys4GdiFontFacts953.Begin(true); // 963: all installed fonts are checked beside the load's first stages
+        using var stamps963=(preparation.GuardedVfs788 as Kamidori.Vfs.IReadOnlyVfsFileStamps953)?.KeepFileStamps953(); // one metadata read per file for the whole load
         try
         {
             var vm=preparation.Candidate;
@@ -95,6 +97,8 @@ internal sealed class Sys4CanonicalRestoreClient832 : IDisposable
             costs934?.Record("timing");
             r.sound=createSound()??throw new InvalidOperationException("Private Sound factory returned no owner.");
             costs934?.Record("sound");
+            // 963: the callback starts the saved music. Its first buffers are decoded meanwhile; a live start that asks for anything else decodes for itself as before.
+            if(vm.AudioState.NativeSavedMusicTrackKnown724)r.sound.PrepareMusic(vm.AudioState.NativeSavedMusicIdentity785,1);
             r.session=Sys4CanonicalSession.CreateNativeRestore788(preparation,caller,clock.Clock,r.sound,music,()=>r.Game.NativeInputOrdinal,
                 catalog793:catalog,observedCatalog794:observedCatalog,prepareContinuation820:true,prepareHostInput834:prepareHostInput834,
                 guardedStory907:story897&&!userPresentation899,costs934:costs934);
@@ -125,9 +129,11 @@ internal sealed class Sys4CanonicalRestoreClient832 : IDisposable
             }
             r.session.AttachNativeRestoreMovieFrame817(preparation,files);
             costs934?.Record("movies");
+            // 963: the codec workers decode the first music buffers while the fonts are prepared; no VM step lies between.
+            var music963=r.StartTransitionAudio963();
             r.session.PrepareNativeRestoreFontRegion838();
             costs934?.Record("font-region");
-            r.PrepareTransitionAudio851();
+            r.PrepareTransitionAudio851(music963);
             costs934?.Record("transition-audio");
             beforeFirst834?.Invoke(r.session);
             costs934?.Record("load-ui");
@@ -136,6 +142,7 @@ internal sealed class Sys4CanonicalRestoreClient832 : IDisposable
             if(!vm.TryGetGlobalInteger(0,out int restoredMode)||restoredMode!=mode||
                 !vm.TryGetGlobalInteger(Sys4CanonicalRestoreAction829.ElapsedDays,out int restoredDays)||restoredDays!=days)
                 throw new InvalidOperationException("Owned restored first outcome changed the saved town/day witness.");
+            r.session.AttachRestoredPlayback963();
             Sys4CanonicalRestoreGame831.Attach(r.Game,r.session,r.First);
             costs934?.Record("game-ready");
             return r;
@@ -150,15 +157,20 @@ internal sealed class Sys4CanonicalRestoreClient832 : IDisposable
             throw;
         }
     }
-    private void PrepareTransitionAudio851()
+    private (Sys4CanonicalLoopMusicPreparation Loops,int[] Ids,List<System.Threading.Tasks.Task> Joins,int Track,int Mode) StartTransitionAudio963()
     {
-        var s=Session;var host=Sound;var vm=s.Core.Vm;
-        int track=vm.AudioState.BgmSoundId,mode=host.Pcm.Mode40C;
+        var s=Session;var host=Sound;
+        int track=s.Core.Vm.AudioState.BgmSoundId,mode=host.Pcm.Mode40C;
         var ids=Sys4CanonicalTownTransition673.PlanTransitionMusic851(s.Closure);
         // Same owned coordinator, candidate cache and setup deadline as the
         // canonical bootstrap. No live start, VM step, input or clock sample.
         var loops=new Sys4CanonicalLoopMusicPreparation(host.PrepareBattleMusicCandidate,host.Streams.IsPendingOrUnclaimed,60000);
-        loops.PrepareIds(ids);
+        return (loops,ids,loops.Start(ids),track,mode);
+    }
+    private void PrepareTransitionAudio851((Sys4CanonicalLoopMusicPreparation Loops,int[] Ids,List<System.Threading.Tasks.Task> Joins,int Track,int Mode) started)
+    {
+        var s=Session;var host=Sound;var vm=s.Core.Vm;var (loops,ids,joins,track,mode)=started;
+        loops.JoinAll(joins);
         var retained=new HashSet<int>();
         foreach(var source in s.Closure.Values.Where(x=>x.LogicalId is "TOWN.BIN" or "ALLMAP.BIN"))
         foreach(var i in source.Script.Instructions)

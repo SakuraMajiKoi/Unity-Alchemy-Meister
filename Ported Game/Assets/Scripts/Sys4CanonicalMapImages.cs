@@ -14,6 +14,7 @@ namespace Kamidori.Scripting
 internal sealed class Sys4CanonicalMapImages
 {
     internal const int SetMapTex = 17553, ReadIcon = 17496, DrawCh = 17493, DrawMiniMap = 17523, DrawChp = 13362, Field = 17735, Btl = 17551, SetHallTex = 17554;
+    internal const uint AppendMapSheet282 = 0x0300047C, AppendMapSheet283 = 0x0300047D; // SETMAPTEX 0x7CC/0x804 literals ($3$ append namespace).
 
     internal enum FactKind { Map, Portrait, Sprite, Column8, BattleLiteral, Battler, Column9, Column15 }
     internal readonly struct Fact
@@ -35,7 +36,7 @@ internal sealed class Sys4CanonicalMapImages
 
     internal static Sys4CanonicalMapImages Prepare(IReadOnlyDictionary<int, Sys4ResolvedScript> scripts, Sys4CanonicalDeviceStack device, Sys4PreparedTargetRaster raster, Sys4PreparedSpriteRasterHost sprite,
         Sys4PreparedNativeSurfaceCreation creator, Sys4PreparedCachedImageLoader? loader, Func<int, bool, Sys4NativeImageRgba> prepareImage, Func<int, uint, Sys4NativeImageRgba> prepareKeyedImage,
-        Sys4HostKeyCursor keys, bool prepareBattle)
+        Sys4HostKeyCursor keys, bool prepareBattle, Action? battlePart963 = null)
     {
         var r = new Sys4CanonicalMapImages();
         if (!scripts.TryGetValue(SetMapTex, out var setMapTex)) return r;
@@ -45,14 +46,17 @@ internal sealed class Sys4CanonicalMapImages
         bool Lookup(int o, uint b) => At(o).Opcode == 0x61 && At(o).Argument(1).Type == 3 && At(o).Argument(1).RawValue == b;
         Require(Load(At(0x58), 0x1f9, 3, 0x140414, 0, 62) && Load(At(0x90), 0x1f9, 3, 0x140415, 0, 63) && Load(At(0xC8), 0x1f9, 0, 13360, 0, 64) && Load(At(0x100), 0x1f9, 0, 17566, 0, 65) && At(0x320).Argument(2).RawValue == 20
             && Lookup(0x358, 0x140432) && Lookup(0x3AC, 0x140432) && Lookup(0x47C, 0x2A3629) && At(0x400).Opcode == 0x1f9 && At(0x4D0).Opcode == 0x1f9 && At(0x55C).Argument(2).RawValue == 50 && Lookup(0x594, 0x1404AA)
-            && Lookup(0x650, 0x2A363E) && Lookup(0x688, 0x2A363E) && At(0x6C0).Opcode == 0x249 && At(0x7CC).Opcode == 0x1f9 && At(0x804).Opcode == 0x1f9,
-            "SETMAPTEX authors map 0x140414/5->62/63, literals 13360/17566, layer loop 1..19 over 0x140432 (alternate 0x2A3629) into 82+i, 0x249 object textures from 0x2A363E[0x1404AA[k]], guarded append 282/283");
+            && Lookup(0x650, 0x2A363E) && Lookup(0x688, 0x2A363E) && At(0x6C0).Opcode == 0x249
+            // The option bit is a persisted flag, so both sheets are prepared whether or not it is set now.
+            && At(0x778).Opcode == 0x56 && At(0x778).ArgumentCount == 3 && At(0x778).Argument(1).Type == 3 && At(0x778).Argument(1).RawValue == 0x321E && At(0x778).Argument(2).Type == 0 && At(0x778).Argument(2).RawValue == 0x20
+            && Load(At(0x7CC), 0x1f9, 0, AppendMapSheet282, 0, 282) && Load(At(0x804), 0x1f9, 0, AppendMapSheet283, 0, 283),
+            "SETMAPTEX authors map 0x140414/5->62/63, literals 13360/17566, layer loop 1..19 over 0x140432 (alternate 0x2A3629) into 82+i, 0x249 object textures from 0x2A363E[0x1404AA[k]], append literals 0x0300047C/0x0300047D->282/283 only when 0x321E&0x20");
         // Table extents end at the next authored indexed base (0x2A363E, 0x2A36A2 per the effective 0x61 base inventory).
         bool In(uint g, uint lo, uint count) => g >= lo && g < lo + count;
         var writes = scripts.Values.ToArray().SelectMany(s => s.Script.Instructions.Where(i => i.Opcode == 0x55 && i.ArgumentCount == 2 && i.Argument(0).Type == 3 && i.Argument(1).Type == 0).Select(i => (s.Script, i))).ToArray();
         IEnumerable<int> MasterColumn(Func<uint, bool> column) => writes.Where(w => w.i.Argument(0).RawValue is var g && (g >= 0x2B10BC && g < 0x2B570C && column((g - 0x2B10BC) % 17) || g >= 0x2D3018 && g < 0x2DB4E8 && column((g - 0x2D3018) % 17)))
             .Select(w => unchecked((int)w.i.Argument(1).RawValue)).Where(v => v > 0);
-        var plain = writes.Where(w => In(w.i.Argument(0).RawValue, 0x140414, 2) || In(w.i.Argument(0).RawValue, 0x140433, 19) || In(w.i.Argument(0).RawValue, 0x2A3629, 0x2A363E - 0x2A3629)).Select(w => unchecked((int)w.i.Argument(1).RawValue)).Where(v => v > 0).Concat(new[] { 13360, 17566 });
+        var plain = writes.Where(w => In(w.i.Argument(0).RawValue, 0x140414, 2) || In(w.i.Argument(0).RawValue, 0x140433, 19) || In(w.i.Argument(0).RawValue, 0x2A3629, 0x2A363E - 0x2A3629)).Select(w => unchecked((int)w.i.Argument(1).RawValue)).Where(v => v > 0).Concat(new[] { 13360, 17566, unchecked((int)AppendMapSheet282), unchecked((int)AppendMapSheet283) });
         // READICON (called by SETMAPTEX and DRAWCHP after literal FD42D=6) loads 0x2D3018[0x642C9[..]][FD42D] or 0x2B10BC[0x2A9B8B][FD42D] (stride17) into slot FD437, key -1;
         // reload skipped when 0x216 reports the same resource. Image ids: literal writes into column6 of either table (extent to the next indexed base 0x2DB4E8/0x2B570C).
         if (scripts.TryGetValue(ReadIcon, out var readIcon))
@@ -179,6 +183,7 @@ internal sealed class Sys4CanonicalMapImages
         if (r.TargetCreations > 0) device.Targets.SelectCurrent(-1);
         r.MapSummaryPixels = r.MapPixels; r.MapMilliseconds = mapWatch.Elapsed.TotalMilliseconds;
         if (!prepareBattle || !scripts.TryGetValue(Btl, out var btl)) return r;
+        battlePart963?.Invoke(); // the map part ends here
         var bi = btl.Script.Instructions; Sys4Instruction B(int o) => bi.Single(i => i.ByteOffset == o);
         // BTL loads four literal images whose key operand is set to -1 by the immediately preceding `sub local,0,1` (0x1F9@0x1354 13360->64, 0x1F9@0x3E0C 13363->43,
         // 0x249@0x67EC 13366->192, 0x249@0x6824 13367->193). Key -1 is the plain (0) variant, 0x249 the divided loader. Only that proven pattern is prepared.

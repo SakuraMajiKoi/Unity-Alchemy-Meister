@@ -14,6 +14,24 @@
 #include "../TargetBlendProbe/target_device_scene.h"
 
 namespace {
+// TEST ONLY, off by default: Direct3D 9Ex for automated players on a separate desktop, where plain Direct3D 9 cannot create a device.
+// Built only by Tools/Automation/Build-TestRasterEx9.py under another identity. It never proves the shipped library.
+#ifdef KAMIDORI_TEST_RASTER_EX9
+#include "test_raster_ex9.h"
+#define RASTER_DIRECT3D() testCreateDirect3D()
+#define RASTER_DEVICE(type,parameters) testCreateDevice(context.api.p,type,context.window,context.creationFlags,parameters,context.device.put())
+#define RASTER_PRESENT(device) testPresent(device)
+#define RASTER_SOURCE_USAGE D3DUSAGE_DYNAMIC
+#define RASTER_SOURCE_POOL D3DPOOL_DEFAULT // Ex has no managed pool
+#define RASTER_CREATED_CONTENT(texture,height) check(testCreatedContent(texture,height));
+#else
+#define RASTER_DIRECT3D() Direct3DCreate9(D3D_SDK_VERSION)
+#define RASTER_DEVICE(type,parameters) context.api.p->CreateDevice(D3DADAPTER_DEFAULT,type,context.window,context.creationFlags,parameters,context.device.put())
+#define RASTER_PRESENT(device) device->Present(nullptr,nullptr,nullptr,nullptr)
+#define RASTER_SOURCE_USAGE 0
+#define RASTER_SOURCE_POOL D3DPOOL_MANAGED
+#define RASTER_CREATED_CONTENT(texture,height) // As 0046B020: created in the managed pool, no clear.
+#endif
 thread_local int initializationStage=0;
 struct Failure {HRESULT result;};
 void check(HRESULT result){if(FAILED(result))throw Failure{result};}
@@ -79,7 +97,7 @@ void initialize(Context& context,const NativeParameters* native=nullptr,int requ
  initializationStage=1;
  context.window=CreateWindowExW(0,L"STATIC",L"Owned prepared target raster",WS_OVERLAPPED,0,0,32,32,nullptr,nullptr,GetModuleHandleW(nullptr),nullptr);
  if(!context.window)throw Failure{HRESULT_FROM_WIN32(GetLastError())};
- initializationStage=2;context.api.p=Direct3DCreate9(D3D_SDK_VERSION);if(!context.api.p)throw Failure{E_FAIL};
+ initializationStage=2;context.api.p=RASTER_DIRECT3D();if(!context.api.p)throw Failure{E_FAIL};
  D3DPRESENT_PARAMETERS parameters{};parameters.Windowed=TRUE;parameters.SwapEffect=D3DSWAPEFFECT_DISCARD;
  parameters.hDeviceWindow=context.window;parameters.BackBufferWidth=32;parameters.BackBufferHeight=32;
  parameters.BackBufferFormat=D3DFMT_UNKNOWN;parameters.PresentationInterval=D3DPRESENT_INTERVAL_IMMEDIATE;
@@ -103,7 +121,7 @@ void initialize(Context& context,const NativeParameters* native=nullptr,int requ
    for(int vertex=firstVertex;vertex<=lastVertex;++vertex){
     const DWORD mode=vertex==1?D3DCREATE_HARDWARE_VERTEXPROCESSING:vertex==2?D3DCREATE_SOFTWARE_VERTEXPROCESSING:D3DCREATE_MIXED_VERTEXPROCESSING;
     context.creationFlags=mode|D3DCREATE_MULTITHREADED|D3DCREATE_FPU_PRESERVE;
-    auto attempt=parameters;created=context.api.p->CreateDevice(0,type==1?D3DDEVTYPE_HAL:D3DDEVTYPE_REF,context.window,context.creationFlags,&attempt,context.device.put());
+    auto attempt=parameters;created=RASTER_DEVICE(type==1?D3DDEVTYPE_HAL:D3DDEVTYPE_REF,&attempt);
     if(created==S_OK)break;
     if(context.device.p){context.device.p->Release();context.device.p=nullptr;}
    }
@@ -112,7 +130,7 @@ void initialize(Context& context,const NativeParameters* native=nullptr,int requ
  }else{
   for(DWORD mode:{D3DCREATE_HARDWARE_VERTEXPROCESSING,D3DCREATE_MIXED_VERTEXPROCESSING,D3DCREATE_SOFTWARE_VERTEXPROCESSING}){
    context.creationFlags=mode|D3DCREATE_MULTITHREADED|D3DCREATE_FPU_PRESERVE;
-   created=context.api.p->CreateDevice(D3DADAPTER_DEFAULT,D3DDEVTYPE_HAL,context.window,context.creationFlags,&parameters,context.device.put());
+   created=RASTER_DEVICE(D3DDEVTYPE_HAL,&parameters);
    if(SUCCEEDED(created))break;
    if(context.device.p){context.device.p->Release();context.device.p=nullptr;}
   }
@@ -165,7 +183,7 @@ API HRESULT sys4_target_prepare_backbuffer(Context* c,std::uint64_t key,UINT* wi
   *width=desc.Width;*height=desc.Height;*format=static_cast<UINT>(desc.Format);c->targets.emplace(key,std::move(target));
  });
 }
-API HRESULT sys4_target_present_default(Context* c){return c?c->device.p->Present(nullptr,nullptr,nullptr,nullptr):E_POINTER;}
+API HRESULT sys4_target_present_default(Context* c){return c?RASTER_PRESENT(c->device.p):E_POINTER;}
 // 537: host warm-up outside frames. Moves each managed-pool source texture into video memory now (IDirect3DResource9::PreLoad), instead of at its first
 // draw inside a frame. No pixels, draw state, selection or native-visible owner changes; render-target sources are DEFAULT pool (PreLoad has no effect).
 API HRESULT sys4_target_preload_sources(Context* c,int* count){if(!c||!count)return E_POINTER;return guarded([&](){int n=0;for(auto& s:c->sources)for(auto& child:s.second->children)if(child->texture.p){child->texture.p->PreLoad();n++;}*count=n;});}
@@ -315,7 +333,7 @@ API HRESULT sys4_target_prepare_source(Context* c,std::uint64_t key,int width,in
    // Padded native upload semantics remain unreviewed. Fail before adopting an approximation.
    if(physical.width!=w||physical.height!=h)throw Failure{D3DERR_NOTAVAILABLE};
    auto child=std::make_unique<Child>();
-   check(c->device.p->CreateTexture(w,h,1,0,D3DFMT_A8R8G8B8,D3DPOOL_MANAGED,child->texture.put(),nullptr));
+   check(c->device.p->CreateTexture(w,h,1,RASTER_SOURCE_USAGE,D3DFMT_A8R8G8B8,RASTER_SOURCE_POOL,child->texture.put(),nullptr));
    D3DSURFACE_DESC desc{};check(child->texture.p->GetLevelDesc(0,&desc));child->width=desc.Width;child->height=desc.Height;
    if(desc.Width!=w||desc.Height!=h)throw Failure{D3DERR_NOTAVAILABLE};
    D3DLOCKED_RECT locked{};check(child->texture.p->LockRect(0,&locked,nullptr,0));
@@ -342,9 +360,10 @@ API HRESULT sys4_target_prepare_created_source(Context* c,std::uint64_t key,int 
   const auto physical=target_raster::source_dimensions(width,height,c->caps);
   if(physical.width!=width||physical.height!=height)throw Failure{D3DERR_NOTAVAILABLE};
   auto source=std::make_unique<Source>();auto child=std::make_unique<Child>();
-  check(c->device.p->CreateTexture(width,height,1,0,D3DFMT_A8R8G8B8,D3DPOOL_MANAGED,child->texture.put(),nullptr));
+  check(c->device.p->CreateTexture(width,height,1,RASTER_SOURCE_USAGE,D3DFMT_A8R8G8B8,RASTER_SOURCE_POOL,child->texture.put(),nullptr));
   D3DSURFACE_DESC desc{};check(child->texture.p->GetLevelDesc(0,&desc));
   if(desc.Width!=width||desc.Height!=height)throw Failure{D3DERR_NOTAVAILABLE};child->width=desc.Width;child->height=desc.Height;
+  RASTER_CREATED_CONTENT(child->texture.p,height)
   source->copyScratch.resize(std::size_t(width)*height*4);
   source->children.push_back(std::move(child));c->sources[key]=std::move(source); //No LockRect, clear or upload.
  });

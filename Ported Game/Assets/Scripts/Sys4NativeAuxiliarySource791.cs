@@ -10,13 +10,13 @@ internal sealed class Sys4NativeAuxiliarySource791
     internal readonly Sys4NativeInstructionBoundaries711 Boundaries;
     internal readonly int MaximumNativeWords;
     private readonly byte[] bytes;
-    internal Sys4NativeAuxiliarySource791(int id,string name,ReadOnlySpan<byte> source,int maximumNativeWords)
+    internal Sys4NativeAuxiliarySource791(int id,string name,ReadOnlySpan<byte> source,int maximumNativeWords,Func<Sys4Script>? parse953=null)
     {
         bytes=source.ToArray();MaximumNativeWords=maximumNativeWords;
         int? Arity(uint op)=>Sys4StartupOpcodeCatalog.TryGet(op,out var row)?row.ArgumentCount:null;
         Boundaries=Sys4NativeInstructionBoundaries711.Read(bytes,Arity);
         Sys4NativeLocalBanks714.MeasureNativeWords(bytes,Boundaries,maximumNativeWords);
-        var script=Sys4ScriptParser.Parse(bytes);
+        var script=parse953!=null?parse953():Sys4ScriptParser.Parse(bytes);
         if(!script.TryGetInstruction(Sys4Header.Size,out _))throw new InvalidOperationException("Auxiliary source lacks authored entry.");
         Resolved=new Sys4ResolvedScript(id,name,script);
     }

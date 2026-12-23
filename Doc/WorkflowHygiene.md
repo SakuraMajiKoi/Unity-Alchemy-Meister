@@ -2,7 +2,7 @@
 
 This toolkit replaces duplicate selection/evidence bookkeeping. It never runs tests, changes runtime behavior, promotes verification stages or closes C3. C3 remains open and C4 gated; all native/Unity/save/replay/performance/user requirements apply.
 
-No generated handoff is required. After compaction or instructed continuation, reload workspace instructions and current progress/plan boundary. Retrieve evidence by the question and dependency, not by directory or journal length. Do not try to predict quota exhaustion.
+No generated handoff is required. After compaction or instructed continuation, reload workspace instructions and current progress/plan boundary. Retrieve evidence by the question and dependency, not by directory or journal length. Check measured allowance as the workspace policy section "Usage-aware development" describes; do not extrapolate a percentage from token counts.
 
 ## Conservative test selection
 
@@ -46,7 +46,7 @@ Deliver one verified finding, falsified hypothesis or documented unknown, with e
 
 ## Low-overhead session measurements
 
-`python Tools/Automation/Workflow-Hygiene.py metrics --input <session.json>` stores one immutable local record under `Tools/Artifacts/WorkflowHygiene/sessions/`. Record at a natural completed boundary, not every tool call/change. No live quota monitor or automatic handoff is added.
+`python Tools/Automation/Workflow-Hygiene.py metrics --input <session.json>` stores one immutable local record under `Tools/Artifacts/WorkflowHygiene/sessions/`. Record at a natural completed boundary, not every tool call/change. `Usage-Status.py --record` stores allowance measurements in the same store. It runs on request only; no background monitor or automatic handoff is added.
 
 Fields: `session_id`, `usage_allowance_consumed`, `working_seconds`, `coordination_seconds` (null where unavailable), `provenance`, `verified_results`, `accepted_integrations`, `failure_ids`, `subagents`, and optional measured automation observations. Actual quota/token counters must come from the environment; wall time is not token consumption. Measurement window is distinct from full-session working time. No estimated savings or invented counters.
 

@@ -50,6 +50,23 @@ internal sealed class Sys4NativeShared710
         if(count<0)throw new InvalidDataException("Unterminated shared save string.");
         var result=p.Slice(at,count);at+=count+1;return result;
     }
+    // 963: which keys were seen, by their exact bytes. A key ends at its first zero
+    // byte, so up to12 bytes with zeros behind them stay distinct; longer keys
+    // keep the text form.
+    private readonly struct ShortKey963:IEquatable<ShortKey963>
+    {
+        private readonly ulong head;private readonly uint tail;
+        internal ShortKey963(ReadOnlySpan<byte> key)
+        {ulong h=0;uint t=0;for(int n=0;n<key.Length;n++)if(n<8)h|=(ulong)key[n]<<n*8;else t|=(uint)key[n]<<(n-8)*8;head=h;tail=t;}
+        public bool Equals(ShortKey963 other)=>head==other.head&&tail==other.tail;
+        public override bool Equals(object? other)=>other is ShortKey963 key&&Equals(key);
+        public override int GetHashCode(){ulong h=unchecked((head^tail*0x9E3779B97F4A7C15UL)*0xD6E8FEB86659FD93UL);return (int)(h>>32);}
+    }
+    private sealed class Seen963
+    {
+        private readonly HashSet<ShortKey963> small=new HashSet<ShortKey963>();private readonly HashSet<string> large=new HashSet<string>(StringComparer.Ordinal);
+        internal bool Add(ReadOnlySpan<byte> key)=>key.Length<=12?small.Add(new ShortKey963(key)):large.Add(BitConverter.ToString(key.ToArray()));
+    }
     internal static Sys4NativeShared710 Read(Sys4NativeSaveContainer710.Document document,ReadOnlySpan<byte> gameId)
     {
         Sys4NativeIdentity710.RequireGame(document.Header.Span,gameId);
@@ -57,23 +74,22 @@ internal sealed class Sys4NativeShared710
         int catalogWords=Word(p,ref at);var catalog=Bytes(p,ref at,(long)catalogWords*4);
         int integerCount=Word(p,ref at);
         if(integerCount>(p.Length-at)/16)throw new InvalidDataException("Shared integer count exceeds payload.");
-        var integers=new IntegerEntry[integerCount];var seen=new HashSet<string>(StringComparer.Ordinal);
+        var integers=new IntegerEntry[integerCount];var seen=new Seen963();
         for(int n=0;n<integerCount;n++)
         {
             var entry=Bytes(p,ref at,16);int length=entry.Span.Slice(0,12).IndexOf((byte)0);
             if(length<0)throw new InvalidDataException("Unterminated shared integer key.");
             var key=entry.Slice(0,length);
-            // Hex is only an internal byte-identity key, never decoded game text.
-            if(!seen.Add(BitConverter.ToString(key.ToArray())))throw new InvalidDataException("Duplicate shared integer key refused.");
+            if(!seen.Add(key.Span))throw new InvalidDataException("Duplicate shared integer key refused.");
             integers[n]=new IntegerEntry(key,Sys4NativeSaveContainer710.U(entry.Span,12));
         }
         int stringCount=Word(p,ref at),stringWords=Word(p,ref at);var blob=Bytes(p,ref at,(long)stringWords*4);
         if(stringCount>blob.Length/2)throw new InvalidDataException("Shared string count exceeds blob.");
-        var strings=new StringEntry[stringCount];seen.Clear();int cursor=0;
+        var strings=new StringEntry[stringCount];seen=new Seen963();int cursor=0;
         for(int n=0;n<stringCount;n++)
         {
             var key=CString(blob,ref cursor);var value=CString(blob,ref cursor);
-            if(!seen.Add(BitConverter.ToString(key.ToArray())))throw new InvalidDataException("Duplicate shared string key refused.");
+            if(!seen.Add(key.Span))throw new InvalidDataException("Duplicate shared string key refused.");
             strings[n]=new StringEntry(key,value);
         }
         // Native3.20 includes256 selector words and an extended DWORD array.

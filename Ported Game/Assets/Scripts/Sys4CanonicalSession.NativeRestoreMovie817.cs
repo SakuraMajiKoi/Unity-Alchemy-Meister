@@ -7,7 +7,7 @@ internal sealed partial class Sys4CanonicalSession
 {
     private bool restoreMovieRetired817;
     internal bool RestoreMovieFrameLive817=>RestoreGraphics788!=null&&Movies is {RestoreFrameOnly817:true}&&!restoreMovieRetired817&&
-        !Core.Vm.NativeRestoreFaulted817&&Core.Vm.MovieRuntime==null;
+        !Core.Vm.NativeRestoreFaulted817&&OwnsMovieRuntime963;
     internal void AttachNativeRestoreMovieFrame817(Sys4NativeLoadPreparation733 preparation,Sys4CanonicalRuntimeFiles files)
     {
         if(preparation==null||files==null||!ReferenceEquals(preparation.Candidate,Core.Vm)||Movies!=null||failedMovieConstruction!=null||

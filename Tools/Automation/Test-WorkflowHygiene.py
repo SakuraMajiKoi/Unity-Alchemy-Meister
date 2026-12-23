@@ -81,6 +81,28 @@ class HygieneContracts(unittest.TestCase):
         h.record_failure(self.root, dict(first, build='build-B', evidence=third), self.registry)
         self.assertEqual(h.summary(self.registry)['entries'], 2)
 
+    def test_signature_names_the_error_and_blank_is_refused(self):
+        net = 'RuntimeError: case: \nFAIL: System.InvalidOperationException: stopped at 12/34\n   at A.B(C c)\n   at Program.<Main>$(String[] args)\n\n\n'
+        python = 'Traceback (most recent call last):\n  File "x.py", line 3, in <module>\n    assert a == b\n           ^^^^^^\nAssertionError\n \n'
+        build = 'RuntimeError: build failed\nP.cs(3,4): error CS0103: The name X does not exist\n    1 Error(s)\n\nTime Elapsed 00:00:13.80\n\n'
+        unity = 'InvalidOperationException: owner\n  at X.Update () [0x0] in <0>:0 \nRethrow as AggregateException: both failed.\nUnityEngine.Debug:LogException(Exception)\n\n(Filename:  Line: 1)\n\n'
+        for raw, expected in ((net, 'FAIL: System.InvalidOperationException: stopped at 12/34'), (python, 'AssertionError: assert a == b'),
+                              (build, 'P.cs(3,4): error CS0103: The name X does not exist'), (unity, 'Rethrow as AggregateException: both failed.'), ('plain refusal\n\n', 'plain refusal')):
+            self.assertEqual(h.failure_signature(raw), expected)
+        ready = json.dumps(dict(status='READY', reason='license active'), indent=2)
+        for raw, expected in (('build exited with code 1\n' + json.dumps(dict(status='BLOCKED', reason='no CLI'), indent=2) + '\n' + json.dumps(dict(status='BLOCKED', exit=None), indent=2) + '\n', 'no CLI'),
+                              (ready + '\n' + json.dumps(dict(status='FAIL_MARKER', nested=dict(status='PASS', reason='inner')), indent=2), 'FAIL_MARKER'),
+                              (json.dumps(dict(reason='only a reason'), indent=2), 'only a reason'), ('{\n  "exit": 3\n}\n', '"exit": 3'),
+                              ('{\n  "status": "CUT",\n}\n', '"status": "CUT",'), (ready + '\nplain refusal\n', 'plain refusal')):
+            self.assertEqual(h.failure_signature(raw), expected)
+        for blank in ('', ' \n\n', '   at A.B()\n\n'):
+            with self.assertRaisesRegex(ValueError, 'no meaningful line'):
+                h.failure_signature(blank)
+        for blank in ('', '  \n', None):
+            with self.assertRaisesRegex(ValueError, 'Blank failure signature refused'):
+                h.record_failure(self.root, dict(self.event, normalized_signature=blank), self.registry)
+        self.assertEqual(self.registry['entries'], {})
+
     def test_missing_changed_failure_evidence_never_erased(self):
         h.record_failure(self.root, self.event, self.registry)
         (self.root / 'proof.json').unlink()

@@ -29,12 +29,14 @@ internal sealed class Sys4CanonicalSessionCore
     internal delegate ISys4NativeRangeRenderHost RangeHostFactory(Sys4PreparedConfiguredViewHost view, Sys4NativeGraphicsWaitState manager, Sys4NativeConfiguredViewState state, Sys4NativeRecordRegistry registry);
 
     internal static readonly Sys4NativeWindowGeometry CanonicalWindowGeometry = new Sys4NativeWindowGeometry(1, 0, 0, 0, 1, 1);
-    internal static Sys4CanonicalSessionCore Create(Sys4Script system4, string rootName, bool initialRootRun, bool freshDescriptors, RangeHostFactory rangeHost, int initialRootRunValue = 1, Sys4NativeSharedStartup767? sharedStartup767 = null)
+    internal static Sys4CanonicalSessionCore Create(Sys4Script system4, string rootName, bool initialRootRun, bool freshDescriptors, RangeHostFactory rangeHost, int initialRootRunValue = 1, Sys4NativeSharedStartup767? sharedStartup767 = null, Sys4NativeSharedProfile952? sharedProfile952 = null)
     {
         if (system4 == null) throw new ArgumentNullException(nameof(system4));
         if (rangeHost == null) throw new ArgumentNullException(nameof(rangeHost));
         var vm = new Sys4Vm();
+        if(sharedStartup767!=null&&sharedProfile952!=null)throw new ArgumentException("One shared start owner only.",nameof(sharedProfile952));
         if(sharedStartup767!=null)vm.BindNativeSharedStartup767(sharedStartup767);
+        if(sharedProfile952!=null)vm.BindNativeSharedProfile952(sharedProfile952);
         vm.OpcodeAudit707=Sys4OpcodeAudit707.AttachFromCommandLine(); vm.EnableNativeInputBankShadow(); vm.StartRootScript(system4, rootName);
         if (initialRootRun) vm.InitializeNativeInitialRootRun(initialRootRunValue);
         var manager = new Sys4NativeGraphicsWaitState(vm.TransitionState);

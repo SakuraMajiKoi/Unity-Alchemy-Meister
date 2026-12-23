@@ -98,8 +98,7 @@ public sealed class Sys4NativeMovieBridgeProbe
         cancellation.ThrowIfCancellationRequested();var bytes=(byte[])source.Clone();
         return Task.Run(async ()=>
         {
-            using(var hash=SHA256.Create())
-                if(BitConverter.ToString(hash.ComputeHash(bytes)).Replace("-",string.Empty)!=key.PayloadSha256||(!runtime&&key.PayloadSha256!=KnownOrdinaryFixtureSha256)||key.SurfaceGeneration<=0)
+                if(BitConverter.ToString(Kamidori.Scripting.Sys4Sha256Bytes961.Hash(bytes)).Replace("-",string.Empty)!=key.PayloadSha256||(!runtime&&key.PayloadSha256!=KnownOrdinaryFixtureSha256)||key.SurfaceGeneration<=0)
                     throw new InvalidOperationException("Native research bridge requires approved source and positive generation.");
             cancellation.ThrowIfCancellationRequested();
             var value=new Sys4NativeMovieBridgeProbe(executable,key,bytes,controls,runtime,systemClock,observeFrames);

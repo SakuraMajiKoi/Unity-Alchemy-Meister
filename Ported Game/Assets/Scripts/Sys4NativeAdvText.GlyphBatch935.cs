@@ -18,11 +18,28 @@ internal sealed partial class Sys4NativeAdvText
         internal readonly Sys4PreparedGlyphBatch935<Sys4PreparedNativeDirectGlyph> Prepared=new(p=>p.CloneCaptured939(),
             p=>p.Glyph.HasBitmap&&!p.WritesCurrentReference&&p.Calibrated==(p.Character<0x100));
         private bool disposed;
+        private readonly Sys4GdiFontFacts953.Scope facts953=Sys4GdiFontFacts953.Begin();
+        private string? lastText953;private Sys4PreparedTextInput940? lastInput953;
+        private readonly Dictionary<string,Dictionary<uint,Sys4PreparedNativeDirectGlyph>> templates953=new(StringComparer.Ordinal);
+        internal int TemplateHits953;
         internal GlyphBatchScope935(Sys4NativeAdvText owner){this.owner=owner;}
+        // 953: packets by character for one complete set of glyph-query inputs. Nodes with byte-identical inputs share
+        // it. A descriptor is immutable (its arrays are private and only copied out), so packets share the instance.
+        internal Dictionary<uint,Sys4PreparedNativeDirectGlyph> Templates953(GlyphInputs935 input,bool wide,int format)
+        {
+            ref var known=ref (wide?ref input.WideTemplates953:ref input.PrimaryTemplates953);if(known!=null)return known;
+            var node=input.Node;
+            var key=(wide?"W":"P")+Convert.ToBase64String(wide?input.Wide:input.Primary)+Convert.ToBase64String(input.Reference)+"|"+node.Layout.Field(2)+"|"+node.Size+"|"+node.Aspect+"|"+input.Weight+"|"+
+                node.CatalogIndex+"|"+node.CatalogPitch+"|"+node.Layout.ReadIntReferenceBox()+"|"+format+"|"+System.Threading.Thread.CurrentThread.ManagedThreadId;
+            if(!templates953.TryGetValue(key,out var shared))templates953.Add(key,shared=new Dictionary<uint,Sys4PreparedNativeDirectGlyph>());
+            return known=shared;
+        }
         internal Sys4PreparedTextInput940 Encode(string text)
         {
             if(text==null)return new Sys4PreparedTextInput940(Sys4TextEncoding.ShiftJis.GetBytes(text!));
-            if(!encoded.TryGetValue(text,out var bytes)){bytes=new Sys4PreparedTextInput940(Sys4TextEncoding.ShiftJis.GetBytes(text));encoded.Add(text,bytes);}return bytes;
+            if(ReferenceEquals(text,lastText953))return lastInput953!; // one text is prepared for every node in turn
+            if(!encoded.TryGetValue(text,out var bytes)){bytes=new Sys4PreparedTextInput940(Sys4TextEncoding.ShiftJis.GetBytes(text));encoded.Add(text,bytes);}
+            lastText953=text;lastInput953=bytes;return bytes;
         }
         internal GlyphInputs935 Inputs(int id,Sys4PreparedNativeFontNode node)
         {
@@ -47,8 +64,8 @@ internal sealed partial class Sys4NativeAdvText
         {
             if(disposed)return;
             if(!ReferenceEquals(owner.glyphBatch935,this))throw new InvalidOperationException("ADV glyph batch owner changed.");
-            owner.GlyphBatchHits935+=Prepared.Hits;owner.GlyphBatchQueries935+=Prepared.Queries;
-            owner.glyphBatch935=null;disposed=true;
+            owner.GlyphBatchHits935+=Prepared.Hits+TemplateHits953;owner.GlyphBatchQueries935+=Prepared.Queries;
+            owner.glyphBatch935=null;disposed=true;facts953.Dispose();
         }
     }
     private sealed class GlyphInputs935
@@ -56,6 +73,7 @@ internal sealed partial class Sys4NativeAdvText
         internal readonly Sys4PreparedNativeFontNode Node;
         internal readonly byte[] Primary,Reference;
         internal readonly int Weight;
+        internal Dictionary<uint,Sys4PreparedNativeDirectGlyph>? PrimaryTemplates953,WideTemplates953;
         private byte[]? wide;
         internal byte[] Wide=>wide??=Node.Layout.CopyRecord(3);
         internal GlyphInputs935(Sys4PreparedNativeFontNode node)

@@ -23,6 +23,7 @@ internal sealed class Sys4NativeSeManager : ISys4NativeSeOwner
     private ISys4NativePcmSound? sound408;
     private ISys4NativePcmCatalog? resources40C;
     private object? context410;
+    internal Action<int>? Opened952; // 0044EAB0 marks the resource as used in the file database.
     internal int Enabled414 { get; set; } = 1; // 00489FB0; later writers unassessed.
     internal bool Bound => sound408 != null && resources40C != null;
     internal bool SoundBound408 => sound408 != null; // engine+14424 as tested by 00408460.
@@ -53,7 +54,7 @@ internal sealed class Sys4NativeSeManager : ISys4NativeSeOwner
             int saved=identity4BC[channel];
             if(saved<=0)continue;
             int temporary=saved;
-            var resource=resources40C.Resolve(context410,unchecked((uint)saved),ref temporary);
+            var resource=resources40C.Resolve(context410,unchecked((uint)saved),ref temporary);Opened952?.Invoke(saved);
             sound408.LoadChannel(channel,resources40C,resource);
         }
     }
@@ -64,7 +65,7 @@ internal sealed class Sys4NativeSeManager : ISys4NativeSeOwner
     {
         if (sound408 == null || resources40C == null) return 1;
         int temporary = soundId; // 0044EAB0 output argument aliases the stack operand.
-        var resource = resources40C.Resolve(context410, unchecked((uint)soundId), ref temporary);
+        var resource = resources40C.Resolve(context410, unchecked((uint)soundId), ref temporary); Opened952?.Invoke(soundId);
         if (sound408.LoadChannel(channel, resources40C, resource) != 1)
         {
             (resource as ISys4NativeResourceHandle)?.Close();

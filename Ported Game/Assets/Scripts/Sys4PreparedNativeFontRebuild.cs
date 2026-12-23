@@ -23,11 +23,13 @@ internal sealed class Sys4PreparedNativeFontRebuild
         if(precedingOwners>15||previous==null||previous.Length!=4||next==null)throw new ArgumentException("Explicit font owner/capture records required.");
         foreach(var record in previous)if(record==null||record.Length!=60||Array.IndexOf(record,(byte)0,28,32)<0)throw new ArgumentException("Native captured font record requires60 bytes/terminated face.");
         var records=new byte[4][];for(var n=0;n<4;n++)records[n]=next.CopyRecord(n);
+        var facts=Sys4GdiFontFacts953.Current;
+        if(facts!=null&&precedingOwners==15&&facts.Rebuild!=null)return Compose953(facts,facts.Rebuild,previous,records);
         var packet=new byte[444];var calls=0;
         IntPtr dc=IntPtr.Zero,stock=IntPtr.Zero,primary=IntPtr.Zero,rotated=IntPtr.Zero,reference=IntPtr.Zero,scaled=IntPtr.Zero;
         void Observe(int index,int value){var raw=unchecked((uint)value);for(var n=0;n<4;n++)packet[412+index*4+n]=(byte)(raw>>(n*8));}
         void Metric(int owner){var bytes=new byte[56];calls++;if(!GetTextMetricsA(dc,bytes))throw new InvalidOperationException("Native selected-font metrics failed.");Buffer.BlockCopy(bytes,0,packet,owner*56,56);}
-        IntPtr Create(byte[] raw){calls++;var handle=CreateFontIndirectA(raw);if(handle==IntPtr.Zero)throw new InvalidOperationException("Native captured font creation failed.");return handle;}
+        IntPtr Create(byte[] raw){calls++;var handle=CreateFontIndirectA(Sys4GdiFontRequest953.Separate(raw));if(handle==IntPtr.Zero)throw new InvalidOperationException("Native captured font creation failed.");return handle;}
         IntPtr Select(IntPtr font){calls++;return SelectObject(dc,font);}
         bool Delete(IntPtr font){calls++;return DeleteObject(font);}
         int ReturnKind(IntPtr result)=>result==IntPtr.Zero?0:result==new IntPtr(-1)?-1:1;
@@ -71,7 +73,29 @@ internal sealed class Sys4PreparedNativeFontRebuild
             if(dc!=IntPtr.Zero){DeleteDC(dc);calls++;}
             calls++;if(SetThreadDpiAwarenessContext(dpi)==IntPtr.Zero)throw new InvalidOperationException("Native font rebuild DPI restore failed.");
         }
+        if(facts!=null&&precedingOwners==15&&facts.Rebuild==null)
+        {
+            // Compose later rebuilds only when this native run shows the ordinary pattern and composes to itself.
+            var pattern=new Sys4GdiFontFacts953.RebuildPattern(packet.AsSpan(412,32).ToArray(),packet.AsSpan(0,56).ToArray(),calls);
+            if(Compose953(facts,pattern,previous,records).packet.AsSpan().SequenceEqual(packet))facts.Rebuild=pattern;
+        }
         return new Sys4PreparedNativeFontRebuild(packet,calls);
+    }
+    // 953: every metric block above is the TEXTMETRICA of one selected record: 0 stock, 1 preceding primary,
+    // 2 next reference (with its 8c83 geometry), 3 stock again after the retired handle is refused, 4-6 next
+    // primary/rotated/scaled. The handle observations are those of this process's first native four-owner run.
+    private static Sys4PreparedNativeFontRebuild Compose953(Sys4GdiFontFacts953 facts,Sys4GdiFontFacts953.RebuildPattern pattern,byte[][] previous,byte[][] records)
+    {
+        var packet=new byte[444];
+        void Metric(int owner,byte[] bytes)=>Buffer.BlockCopy(bytes,0,packet,owner*56,56);
+        // The native sequence creates all four preceding fonts; each must still be a creatable record.
+        for(var n=1;n<4;n++)facts.Get(previous[n]);
+        var reference=facts.Get(records[2]);var geometry=facts.Query(reference,0x8c83,0,false);
+        if(geometry.Length==uint.MaxValue)throw new InvalidOperationException("Native reference geometry failed.");
+        Metric(0,pattern.Stock);Metric(1,facts.Get(previous[0]).Metrics);Metric(2,reference.Metrics);Metric(3,pattern.Stock);
+        Metric(4,facts.Get(records[0]).Metrics);Metric(5,facts.Get(records[1]).Metrics);Metric(6,facts.Get(records[3]).Metrics);
+        Buffer.BlockCopy(geometry.Gm,0,packet,392,20);Buffer.BlockCopy(pattern.Observations,0,packet,412,32);
+        return new Sys4PreparedNativeFontRebuild(packet,pattern.Calls);
     }
     [StructLayout(LayoutKind.Sequential)] private struct Matrix {public int M11,M12,M21,M22;}
     [DllImport("user32.dll",ExactSpelling=true)] private static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);

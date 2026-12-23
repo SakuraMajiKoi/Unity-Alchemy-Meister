@@ -12,7 +12,7 @@ internal sealed class CanonicalTitleLoad736:IDisposable
     private readonly int selectedSlot837;
     private readonly Action<string> log;private RouteTableClick? click;private int phase,passes,denials;private bool complete;
     internal CanonicalTitleLoad736(Sys4Vm vm,Sys4CanonicalDevelopmentInput guard,Action<Sys4InputSnapshot> input,bool deny,Action<string> log,int selectedSlot837=Sys4CanonicalLoadCaller736.SafeTownSlot)
-    {this.vm=vm;this.guard=guard;this.input=input;this.deny=deny;this.log=log;this.selectedSlot837=selectedSlot837;if(!Sys4CanonicalLoadCaller736.AdmittedSlot837(selectedSlot837))throw new ArgumentException("Unadmitted test slot.");trace=new RouteTrace(vm);}
+    {CanonicalInputTimes963.Title();this.vm=vm;this.guard=guard;this.input=CanonicalInputTimes963.Watch(input);this.deny=deny;this.log=log;this.selectedSlot837=selectedSlot837;if(!Sys4CanonicalLoadCaller736.AdmittedSlot837(selectedSlot837))throw new ArgumentException("Unadmitted test slot.");trace=new RouteTrace(vm);}
     private int L(uint k)=>vm.TryGetLocalInteger(k,out int value)?value:Sys4CanonicalDevelopmentInput.SaveUnwrittenZero(k)?0:throw new InvalidOperationException("Load736missinggeometry "+k.ToString("X"));
     private void Click(int entry)
     {var point=CanonicalWorkshop674.Point(L,entry,7,0x6f,0x0b,0x3d,0x137);click=new RouteTableClick("Load736row"+entry,point,entry,1,input);click.Step(vm,trace,passes,false);}

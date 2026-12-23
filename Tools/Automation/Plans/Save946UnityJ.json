@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "id": "946",
+  "subsystem": "native-save-load",
+  "changed": [
+    "Slot admission by saved facts and the manual/guarded Title startup option (946)",
+    "Story refusal around the restored VM script resolver (946)",
+    "Append map sheets in the canonical map planner (946)",
+    "Native message history restored, trimmed and cleared (950); blank graphics records no longer registered",
+    "Offline 947 save encoder (no runtime caller)",
+    "Player launch on a separate Windows desktop with a foreground gate (runner only; no Unity source)",
+    "Automated players use the Direct3D 9Ex test raster library on the private desktop (no Unity source change)",
+    "Shorter name of the copied test-raster folder and a path length refusal, after the UnityH launch failure (runner only)",
+    "The library report is read from Player.log as well as stdout.log, after the UnityI verdict failure (runner only)"
+  ],
+  "pins": {
+    "sources": [
+      "Ported Game/Assets/Scripts/**/*.cs",
+      "Ported Game/Assets/Editor/*.cs"
+    ],
+    "protected": [
+      "Ported Game/Saves/NativeImport710/InputsA/**/*",
+      "Original Save Games/**/*"
+    ]
+  },
+  "run": "UnityJ",
+  "title": "slot 106 Town load and one-day advance, test raster library, private desktop",
+  "scope": "946 guarded actual Title load of original slot 106 (Town, day 26) admitted by saved facts, then one ordinary day advance and retirement on the frozen 946D player. Guarded agent run only. No native, whole-corpus, physical-input, save-writing, 2 s, 33 ms or C3 acceptance. Run label: test raster library, private desktop. It shows the port with the Direct3D 9Ex library, never the shipped raster library or frame times.",
+  "unity": {
+    "name": "CodexLoad946D",
+    "reuse": true,
+    "reason": "The 945A player predates the slot admission, story refusal and map sheets, so no existing binary can run or regress them.",
+    "reaches": "Compiles every pinned Unity source into one player.",
+    "testRaster": {
+      "identity": "Tools/Artifacts/Save946/TestRasterB/identity.json",
+      "librarySha256": "68bfbe8b010a60ee17d2a5546cabd58cc1250aa77f811d7e572020131e0a8d4a",
+      "reason": "Plain Direct3D 9 cannot create a device on the private desktop (UnityG); 183 raster operations of the Ex library were byte-identical to the shipped library.",
+      "reaches": "Replaces only sys4_target_raster.dll in a copied build folder."
+    }
+  },
+  "players": [
+    {
+      "name": "CodexLoad946Slot106J",
+      "timeoutSeconds": 600,
+      "reason": "UnityI completed the whole route, but the runner looked for the library report only in stdout.log, while Unity writes it to Player.log; the runner now reads both. No accepted runner result exists yet. Only a player run shows whether the whole port runs there with the Ex test library.",
+      "reaches": "Title Load screen page 10 row 6 (slot 106, Town day 26), admission, live story refusal, replacement, the one-day action, retirement. Same binary, arguments and route as 106D; only the launch differs.",
+      "capturePolicy": "Only the safe title688.png and the settled Town restore834.rgba. No Town destination, story event, thumbnail, focus, global input or desktop capture.",
+      "driver": {
+        "flag": "--canonical-title-restore836-startup-test",
+        "sources": [
+          "Ported Game/Assets/Scripts/Sys4CanonicalLoadAdmission946.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Manual836.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Restore834.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreLive835.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreViewDriver834.cs",
+          "Ported Game/Assets/Scripts/DevelopmentFixtures/CanonicalTitleLoad736.cs"
+        ]
+      },
+      "args": [
+        "-screen-fullscreen",
+        "0",
+        "-screen-width",
+        "1024",
+        "-screen-height",
+        "576",
+        "-logFile",
+        "{run}/Player.log",
+        "--canonical-diagnostic-quiet",
+        "--canonical-field-development",
+        "--canonical-frame-journal",
+        "{run}/frame-journal.tsv",
+        "--canonical-field-report",
+        "{run}/Reference",
+        "--canonical-title-development",
+        "--canonical-appends",
+        "--canonical-title-restore790-test",
+        "--canonical-shared-startup767-test",
+        "--canonical-title-restore836-startup-test",
+        "--registered-scene-safety",
+        "--canonical-original-slot=106"
+      ],
+      "verify": {
+        "complete": "CANONICAL_RESTORE834_COMPLETE newOwnerRetired=True soundRetired=True timingRetired=True guarded=True shippingLoad=False",
+        "expectExit": false,
+        "markers": [
+          {
+            "id": "inspected",
+            "pattern": "CANONICAL_LOAD946_INSPECTED slot=106 mode=3 day=26 datSha256=(?P<datA>[0-9a-f]{64}) iniSha256=(?P<iniA>[0-9a-f]{64}) metadataOnly=True storyRefusal=required shippingLoad=False",
+            "example": "CANONICAL_LOAD946_INSPECTED slot=106 mode=3 day=26 datSha256=0000000000000000000000000000000000000000000000000000000000000000 iniSha256=0000000000000000000000000000000000000000000000000000000000000000 metadataOnly=True storyRefusal=required shippingLoad=False",
+            "count": 1
+          },
+          {
+            "id": "title",
+            "text": "CANONICAL_MANUAL836_TITLE_READY visible=True initializing=False inputHandedOff=True manualStartupBranch=True guarded=True",
+            "count": 1
+          },
+          {
+            "id": "page",
+            "text": "CANONICAL_TITLE_LOAD873_PAGE page=10 row=6 slot=106 guarded=True",
+            "count": 1
+          },
+          {
+            "id": "confirm",
+            "text": "CANONICAL_TITLE_LOAD736_CONFIRM rows=2 row=0 guarded=True",
+            "count": 1
+          },
+          {
+            "id": "admitted",
+            "pattern": "CANONICAL_LOAD946_ADMITTED slot=106 mode=3 day=26 datSha256=(?P<datB>[0-9a-f]{64}) iniSha256=(?P<iniB>[0-9a-f]{64}) sourcesPinned=True beforePrivateDevices=True storyRefusal=required seMusicFurnitureIdsChecked=False shippingLoad=False",
+            "example": "CANONICAL_LOAD946_ADMITTED slot=106 mode=3 day=26 datSha256=0000000000000000000000000000000000000000000000000000000000000000 iniSha256=0000000000000000000000000000000000000000000000000000000000000000 sourcesPinned=True beforePrivateDevices=True storyRefusal=required seMusicFurnitureIdsChecked=False shippingLoad=False",
+            "count": 1
+          },
+          {
+            "id": "refusal",
+            "text": "CANONICAL_LOAD946_STORY_REFUSAL slot=106 refusedScripts=282 scheduledCallRefused=True beforeResolution=True beforeReplacement=True guarded=True shippingLoad=False",
+            "count": 1
+          },
+          {
+            "id": "verified",
+            "text": "CANONICAL_RESTORE834_VERIFIED savedMode=3 savedDay=26 receiptReady=True firstUnityFrameReady=True callerUnchanged=True guarded=True shippingLoad=False",
+            "count": 1
+          },
+          {
+            "id": "reject",
+            "text": "CANONICAL_RESTORE835_REJECT rejected=True oldOwnerUnchanged=True candidateOnlyIntervention=True guarded=True shippingLoad=False",
+            "count": 1
+          },
+          {
+            "id": "window",
+            "text": "CANONICAL_RESTORE835_WINDOW boundAfterOldRetirement=True sameDevice=True guarded=True shippingLoad=False",
+            "count": 1
+          },
+          {
+            "id": "duplicate",
+            "text": "CANONICAL_RESTORE835_DUPLICATE rejected=True activeOwnerUnchanged=True guarded=True shippingLoad=False",
+            "count": 1
+          },
+          {
+            "id": "committed",
+            "text": "CANONICAL_RESTORE834_COMMITTED oldOwnerRetired=True firstFrameReady=True guarded=True shippingLoad=False",
+            "count": 1
+          },
+          {
+            "id": "outcome",
+            "pattern": "CANONICAL_RESTORE834_OUTCOME before=(?P<before>\\d+) after=(?P<after>\\d+) updates=(?P<updates>\\d+) complete=(?P<completed>\\d+) ordinal=(?P<ordinal>\\d+) publications=(?P<publications>\\d+) source=TOWN\\.BIN opcode=C8 byte=2988 sha256=(?P<frame>[0-9a-f]{64}) milliseconds=(?P<milliseconds>[0-9.]+) ordinaryUnityUpdate=True guarded=True shippingLoad=False",
+            "example": "CANONICAL_RESTORE834_OUTCOME before=26 after=27 updates=9 complete=9 ordinal=9 publications=9 source=TOWN.BIN opcode=C8 byte=2988 sha256=0000000000000000000000000000000000000000000000000000000000000000 milliseconds=1.5 ordinaryUnityUpdate=True guarded=True shippingLoad=False",
+            "count": 1
+          }
+        ],
+        "order": [
+          "inspected",
+          "title",
+          "page",
+          "confirm",
+          "admitted",
+          "refusal",
+          "verified",
+          "reject",
+          "window",
+          "duplicate",
+          "committed",
+          "outcome",
+          "complete"
+        ],
+        "checks": [
+          "before == 26",
+          "after == 27",
+          "updates > 1",
+          "ordinal > 0",
+          "publications > 1",
+          "datA == datB",
+          "iniA == iniB"
+        ],
+        "files": [
+          {
+            "path": "Reference/restore834.rgba",
+            "bytes": 2359296,
+            "sha256": "frame"
+          }
+        ],
+        "images": [
+          "Reference/title688.png",
+          "Reference/restore834.rgba"
+        ]
+      },
+      "frameCostsOmitted": "Private-desktop frames with the test library are not valid for timing acceptance; they are compared in UnityIsolation only."
+    }
+  ]
+}

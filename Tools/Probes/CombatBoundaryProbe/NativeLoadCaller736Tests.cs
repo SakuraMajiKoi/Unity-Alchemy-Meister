@@ -80,7 +80,29 @@ internal static class NativeLoadCaller736Tests
         vm.SetLocalInteger(0x13b,6);Check(!Sys4CanonicalLoadCaller736.InternalCallAllowed(vm,call,66),"story row mustnot substitute for absolute slot66");
         foreach(int page in new[]{-1,0,1,3,7,20}){vm.SetGlobalInteger(0x4f1,page);Check(!Sys4CanonicalLoadCaller736.EntryAllowed(vm,6,66)&&!Sys4CanonicalLoadCaller736.InternalCallAllowed(vm,call,66),"story wrong pages refuse");}
         vm.SetGlobalInteger(0x4f1,0);
-        for(int slot=0;slot<40;slot++)if(slot!=0&&slot!=1&&slot!=2&&slot!=5&&slot!=32)Check(!Sys4CanonicalLoadCaller736.EntryAllowed(vm,slot,slot)&&!Sys4CanonicalLoadCaller736.InternalCallAllowed(vm,call,slot),"unadmitted profile IDs fail closed");
+        // 946: AdmittedSlot837 now bounds the UI row only (0..209). Which slot may
+        // load without an inspected admission is the separate PinnedSlot list.
+        foreach(int slot in new[]{int.MinValue,-10,-1,210,215,int.MaxValue})
+        {
+            vm.SetLocalInteger(0x13b,slot);
+            Check(!Sys4CanonicalLoadCaller736.AdmittedSlot837(slot)&&!Sys4CanonicalLoadCaller736.LoadContext(vm,slot)&&!Sys4CanonicalLoadCaller736.EntryAllowed(vm,slot,slot)&&!Sys4CanonicalLoadCaller736.EntryAllowed(vm,Sys4CanonicalDevelopmentInput.SaveCancel,slot)&&
+                !Sys4CanonicalLoadCaller736.InternalCallAllowed(vm,call,slot),"out-of-range profile IDs fail closed");
+        }
+        for(int slot=-5;slot<=215;slot++)
+        {
+            Check(Sys4CanonicalLoadCaller736.PinnedSlot(slot)==(slot is 0 or 1 or 2 or 5 or 32 or 61 or 66),"exact hash-pinned slot list");
+            if(!Sys4CanonicalLoadCaller736.PinnedSlot(slot))Refuse(()=>Sys4CanonicalLoadCaller736.RequireFixture(Path.Combine(root,"Ported Game/Saves/NativeImport710/InputsA/SAVE"),slot),"unpinned slot has no hash fixture");
+        }
+        for(int slot=0;slot<=209;slot++)
+        {
+            int page=slot/10,row=slot%10;
+            vm.SetGlobalInteger(0x4f1,page);vm.SetLocalInteger(0x13b,slot);
+            Check(Sys4CanonicalLoadCaller736.EntryAllowed(vm,row,slot)&&!Sys4CanonicalLoadCaller736.EntryAllowed(vm,(row+1)%10,slot)&&Sys4CanonicalLoadCaller736.InternalCallAllowed(vm,call,slot),"selected slot admits only its own page/row/stored slot");
+            vm.SetLocalInteger(0x13b,slot==0?1:slot-1);Check(!Sys4CanonicalLoadCaller736.InternalCallAllowed(vm,call,slot),"another stored slot refuses the selected call");
+            vm.SetGlobalInteger(0x4f1,(page+1)%21);vm.SetLocalInteger(0x13b,slot);
+            Check(!Sys4CanonicalLoadCaller736.EntryAllowed(vm,row,slot)&&!Sys4CanonicalLoadCaller736.InternalCallAllowed(vm,call,slot),"another page refuses the selected row/call");
+        }
+        vm.SetGlobalInteger(0x4f1,0);
         Sys4CanonicalLoadCaller736.RequireFixture(Path.Combine(root,"Ported Game/Saves/NativeImport710/InputsA/SAVE"),Sys4CanonicalStoryRequest916.Slot);checks++;
         vm.SetLocalInteger(0x13b,Sys4CanonicalStoryRequest916.Slot);
         Check(Sys4CanonicalLoadCaller736.EntryAllowed(vm,0,0)&&Sys4CanonicalLoadCaller736.InternalCallAllowed(vm,call,0),"hash-pinned original00firstpage/firstrow actual absolute0 admitted only in its profile");

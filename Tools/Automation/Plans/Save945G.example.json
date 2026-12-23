@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "id": "945",
+  "run": "ExampleHeadlessG",
+  "title": "authored WorkshopSave19E staging and capture regressions",
+  "scope": "945 authenticated original Map02 authored19E pre-effect staging and unchanged refusal/firstframe;944current Town regression;source,alias and capture exclusion preserved. Windows-native,metadata only;no writer or complete packet or gameplay save acceptance.",
+  "subsystem": "native-save-load",
+  "changed": [
+    "Shared VM pre-effect hold and source216 alias; full writer unchanged and disabled",
+    "Cutoff frame/value projection and authenticated native prefix"
+  ],
+  "pins": {
+    "sources": [
+      "Ported Game/Assets/Scripts/**/*.cs",
+      "Ported Game/Assets/Editor/*.cs",
+      "Tools/Probes/CombatBoundaryProbe/*.cs",
+      "Tools/Probes/CombatBoundaryProbe/CombatBoundaryProbe.csproj",
+      "Doc/Game Systems/OpcodeInventory.json",
+      "Ported Game/Assets/Plugins/x86_64/sys4_integer_kernel.dll",
+      "Ported Game/Assets/Plugins/x86_64/sys4_target_raster.dll",
+      "Ported Game/Build/KamidoriPort_Data/Managed/I18N.dll",
+      "Ported Game/Build/KamidoriPort_Data/Managed/I18N.CJK.dll"
+    ]
+  },
+  "headless": {
+    "dotnet": "C:/Program Files/dotnet/dotnet.exe",
+    "sdkVersion": "8.0.403",
+    "project": "Tools/Probes/CombatBoundaryProbe/CombatBoundaryProbe.csproj",
+    "assembly": "CombatBoundaryProbe.dll",
+    "timeoutSeconds": 180,
+    "reason": "One frozen probe binary for every 945 headless stage. 945 changed the shared interpreter pre-effect hold, source216 alias and cutoff capture, so the 944 binary cannot prove it.",
+    "reaches": "CombatBoundaryProbe compiles the changed runtime sources.",
+    "stages": [
+      {
+        "name": "sourceAlias",
+        "mode": "--source-alias945",
+        "timeoutSeconds": 180,
+        "reason": "945 changed the shared interpreter pre-effect hold, source216 alias and cutoff capture, so the 944 binary cannot prove it.",
+        "reaches": "Runs the source216 alias contract directly."
+      },
+      {
+        "name": "authoredCapture",
+        "mode": "--workshop-save-capture945",
+        "timeoutSeconds": 180,
+        "reason": "945 changed the shared interpreter pre-effect hold, source216 alias and cutoff capture, so the 944 binary cannot prove it.",
+        "reaches": "Reaches authored 19E from the original Workshop save and captures before its effect."
+      },
+      {
+        "name": "currentBoundary",
+        "mode": "--save-boundary944",
+        "timeoutSeconds": 180,
+        "reason": "945 changed the shared interpreter pre-effect hold, source216 alias and cutoff capture, so the 944 binary cannot prove it.",
+        "reaches": "Replays the 944 Town05 day0 to day1 boundary through the changed interpreter."
+      },
+      {
+        "name": "frameIndices",
+        "mode": "--native-frame-capture944",
+        "timeoutSeconds": 180,
+        "reason": "945 changed the shared interpreter pre-effect hold, source216 alias and cutoff capture, so the 944 binary cannot prove it.",
+        "reaches": "Checks the frame-index subset that the cutoff projection reuses."
+      },
+      {
+        "name": "valueOwners",
+        "mode": "--value-owner-checkpoint617",
+        "timeoutSeconds": 180,
+        "reason": "945 changed the shared interpreter pre-effect hold, source216 alias and cutoff capture, so the 944 binary cannot prove it.",
+        "reaches": "Round-trips the value owners that the capture reads."
+      },
+      {
+        "name": "saveBoundary",
+        "mode": "--save709-audit",
+        "timeoutSeconds": 180,
+        "reason": "945 changed the shared interpreter pre-effect hold, source216 alias and cutoff capture, so the 944 binary cannot prove it.",
+        "reaches": "Checks that the writer still refuses."
+      }
+    ]
+  }
+}

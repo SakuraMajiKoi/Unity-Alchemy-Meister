@@ -77,6 +77,7 @@ public sealed partial class Sys4Vm
             var resource=Read(instruction.Argument(0),out error);if(error!=null)return false;
             var image=surfaces.ResolveImageForCommand(resource);
             if(image==null){error="Native prepared archive/source loader is unavailable";return false;}
+            MarkNativeResourceOpen952(resource);
             try
             {
                 var rawKey=Read(instruction.Argument(2),out error);if(error!=null)return false;

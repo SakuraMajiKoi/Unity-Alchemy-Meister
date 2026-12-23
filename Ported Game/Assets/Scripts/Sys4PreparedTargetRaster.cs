@@ -112,10 +112,13 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
         Check(sys4_target_native_device_profile(Native,adapterFormat41C,out var shaderVersion,out var deviceType,out var opaqueResult));
         return new Sys4NativeDeviceProfile(shaderVersion,adapterFormat41C,deviceType,opaqueResult);
     }
-    internal void PrepareSource(ulong key,int width,int height,int edge,byte[] rgba)
+    internal void PrepareSource(ulong key,int width,int height,int edge,byte[] rgba)=>PrepareSource(key,width,height,edge,rgba,rgba.Length);
+    // 963: length bytes from the start of a reused array that may be larger.
+    internal void PrepareSource(ulong key,int width,int height,int edge,byte[] rgba,int length)
     {
+        if(length>rgba.Length)throw new ArgumentOutOfRangeException(nameof(length));
         Ready();if(sources.TryGetValue(key,out var alias)&&alias.RenderTargetAlias)throw new InvalidOperationException("Render-target source cannot be replaced by ordinary preparation.");if(sources.TryGetValue(key,out var existing)&&existing.WriteLocked)throw new InvalidOperationException("Locked source cannot be replaced.");
-        Check(sys4_target_prepare_source(Native,key,width,height,edge,rgba,rgba.Length));
+        Check(sys4_target_prepare_source(Native,key,width,height,edge,rgba,length));
         sources[key]=new SourceToken(width,height,edge);SourcePreparationCount++;
     }
     internal void PrepareMutableSource(ulong key,int width,int height,byte[] capturedRgba)

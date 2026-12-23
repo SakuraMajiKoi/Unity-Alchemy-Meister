@@ -29,9 +29,14 @@ public sealed partial class Sys4Vm
         var top=restoreAuxiliary791.Peek();
         if(_nativeInputSlot!=top.Slot||_activeNativeContextId!=top.Slot||!_nativeContexts.TryGetValue(top.Slot,out var active)||
             !ReferenceEquals(active,top.Context))return false;
-        var frames=_externalFrames.ToArray();var chain=restoreAuxiliary791.ToArray();
-        for(int i=0;i<chain.Length;i++)if(!ReferenceEquals(frames[i],chain[i].Caller)||frames[i].IsNativeHostCallback!=chain[i].HostCallback||frames[i].IsNativeActivation)return false;
-        var root=frames[frames.Length-1];var activation=nativeSavedActivation717.Value;
+        // 963: asked several times for each source instruction; both stacks are walked from the top without copying them.
+        var frames=_externalFrames.GetEnumerator();Sys4ExternalFrame root=null!;
+        foreach(var link in restoreAuxiliary791)
+        {
+            if(!frames.MoveNext())return false;root=frames.Current;
+            if(!ReferenceEquals(root,link.Caller)||root.IsNativeHostCallback!=link.HostCallback||root.IsNativeActivation)return false;
+        }
+        var activation=nativeSavedActivation717.Value;
         return root.NativeContextId==activation.Slot&&root.NativeInputSlot==activation.Slot&&
             ReferenceEquals(root.LocalIntegers,activation.Frame.Owner.LocalIntegers)&&
             ReferenceEquals(root.ReturnStack,activation.Frame.Owner.Returns)&&ReferenceEquals(root.EntryControlState,activation.Frame.LocalBanks714!.Entry);

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "960",
+  "run": "GlyphA",
+  "title": "glyph suites, run alone",
+  "scope": "960 integration of 957 and 959 with two review fixes on composed base 958 version 4. Headless only, isolated folders: no Unity, native, frame-time, power-loss, shipping-save or gameplay acceptance.",
+  "subsystem": "native-save-load",
+  "changed": [
+    "957 menu images decoded outside the load, restored text, image cancellation; load admission and image oracle tests",
+    "959 save list pictures of proved origin only, notice of a failed save, user launcher, empty created surfaces in the test raster library, with review fixes 1 (damaged own picture file, pictures option refused in plans) and 2 (notice in front)",
+    "960 test only: at least 300 images recorded at load, stage names for the 957 suites"
+  ],
+  "pins": {
+    "sources": [
+      "Ported Game/Assets/Scripts/**/*.cs",
+      "Ported Game/Assets/Editor/*.cs",
+      "Tools/Probes/CombatBoundaryProbe/*.cs",
+      "Tools/Probes/CombatBoundaryProbe/CombatBoundaryProbe.csproj",
+      "Doc/Game Systems/OpcodeInventory.json",
+      "Ported Game/Assets/Plugins/x86_64/sys4_integer_kernel.dll",
+      "Ported Game/Assets/Plugins/x86_64/sys4_target_raster.dll",
+      "Ported Game/Build/KamidoriPort_Data/Managed/I18N.dll",
+      "Ported Game/Build/KamidoriPort_Data/Managed/I18N.CJK.dll"
+    ]
+  },
+  "headless": {
+    "dotnet": "C:/Program Files/dotnet/dotnet.exe",
+    "sdkVersion": "8.0.403",
+    "project": "Tools/Probes/CombatBoundaryProbe/CombatBoundaryProbe.csproj",
+    "assembly": "CombatBoundaryProbe.dll",
+    "timeoutSeconds": 240,
+    "reason": "One frozen probe binary for every stage. 957 and 959 changed runtime sources, so no earlier binary proves this state.",
+    "reaches": "CombatBoundaryProbe compiles the changed runtime sources.",
+    "stages": [
+      {
+        "name": "glyphRealization953",
+        "mode": "--stage952-glyph-realization953",
+        "timeoutSeconds": 600,
+        "reason": "953 changed every GDI glyph request.",
+        "reaches": "Requests of all providers against the original request while foreign text is drawn, 100 repeats."
+      },
+      {
+        "name": "glyphFacts953",
+        "mode": "--glyph-facts953",
+        "timeoutSeconds": 300,
+        "reason": "953 keeps glyph answers in memory.",
+        "reaches": "A realization changed by foreign text is not kept."
+      }
+    ]
+  }
+}

@@ -15,7 +15,10 @@ internal static class Sys4CanonicalLoadCaller736
     internal const int SafeFieldSlot855=1; // Authenticated854metadata selection;not all Field saves.
     internal const int SafeWorkshopSlot873=32; // Authenticated870rawmode6/day0/source17736.
     internal const int SafeStorySlot888=66; //876metadata/887complete source/caller construction;diagnostic only.
-    internal static bool AdmittedSlot837(int slot)=>slot==SafeTownSlot||slot==SafeMapSlot837||slot==SafeFieldSlot855||slot==SafeWorkshopSlot873||slot==SafeStorySlot888||slot==Sys4CanonicalStoryRequest911.Slot||slot==Sys4CanonicalStoryRequest916.Slot;
+    // Bounds the selectable row only. Page, row and stored-slot matches below,
+    // plus PinnedSlot or an inspected946 admission, still decide the actual load.
+    internal static bool AdmittedSlot837(int slot)=>slot>=0&&slot<=Sys4CanonicalLoadAdmission946.MaximumSlot;
+    internal static bool PinnedSlot(int slot)=>slot==SafeTownSlot||slot==SafeMapSlot837||slot==SafeFieldSlot855||slot==SafeWorkshopSlot873||slot==SafeStorySlot888||slot==Sys4CanonicalStoryRequest911.Slot||slot==Sys4CanonicalStoryRequest916.Slot;
     internal static int Page873(int slot)=>slot/Sys4CanonicalDevelopmentInput.SaveRows;
     internal static int Row873(int slot)=>slot%Sys4CanonicalDevelopmentInput.SaveRows;
     internal static void RequireSources(IReadOnlyVfs vfs)
@@ -30,7 +33,7 @@ internal static class Sys4CanonicalLoadCaller736
     }
     internal static void RequireFixture(string root,int admittedSlot837=SafeTownSlot)
     {
-        if(!AdmittedSlot837(admittedSlot837))throw new InvalidOperationException("Unadmitted development load slot.");
+        if(!PinnedSlot(admittedSlot837))throw new InvalidOperationException("Unadmitted development load slot.");
         using var file=new FileStream(Path.Combine(root,Sys4NativeSaveListing.SlotFileName(admittedSlot837)),FileMode.Open,FileAccess.Read,FileShare.None);
         using var hash=SHA256.Create();var actual=BitConverter.ToString(hash.ComputeHash(file)).Replace("-","").ToLowerInvariant();
         string expected=admittedSlot837 switch
@@ -52,7 +55,7 @@ internal static class Sys4CanonicalLoadCaller736
                 throw new InvalidOperationException("Guarded story INI differs from its admitted immutable fixture.");
         }
     }
-    internal static bool LoadContext(Sys4Vm vm,int admittedSlot837=SafeTownSlot)=>AdmittedSlot837(admittedSlot837)&&vm.NativeSaveThumbnail735 is {Loads:>0}&&vm.NativeSaveListing is ISys4NativeSaveMetadataListing734&&
+    internal static bool LoadContext(Sys4Vm vm,int admittedSlot837=SafeTownSlot)=>AdmittedSlot837(admittedSlot837)&&vm.NativeSaveThumbnail735 is {Answered956:true}&&vm.NativeSaveListing is ISys4NativeSaveMetadataListing734&&
         vm.TryGetGlobalInteger(0xfd40f,out int mode)&&mode==1&&vm.TryGetGlobalInteger(0x4f1,out int page)&&page==Page873(admittedSlot837);
     internal static bool EntryAllowed(Sys4Vm vm,int hit,int admittedSlot837=SafeTownSlot)=>AdmittedSlot837(admittedSlot837)&&(Sys4CanonicalDevelopmentInput.SaveEntryAllowed(hit)||hit==Row873(admittedSlot837)&&LoadContext(vm,admittedSlot837));
     internal static bool InternalCallAllowed(Sys4Vm vm,Sys4Instruction instruction,int admittedSlot837=SafeTownSlot)=>AdmittedSlot837(admittedSlot837)&&instruction.ByteOffset==0x27e0&&instruction.Opcode==0x8f&&instruction.ArgumentCount==1&&

@@ -14,7 +14,7 @@ internal sealed class Sys4DevelopmentSaveCommit942
     private const string Namespace="CanonicalDevelopment942";
     private const int Version=1;
     internal const int MaximumPayloadBytes=256*1024*1024; // Host allocation bound, not a native format constant.
-    private const int WriteChunkBytes=64*1024; // Host I/O chunk, independent of VM scheduling.
+    internal const int WriteChunkBytes=64*1024; // Host I/O chunk, independent of VM scheduling.
     private static readonly byte[] Magic=Encoding.ASCII.GetBytes("KMDEVCOMMIT942");
     private readonly string root;
     internal string DirectoryPath=>root;
@@ -36,12 +36,12 @@ internal sealed class Sys4DevelopmentSaveCommit942
         {TemporaryPath=temporary;TargetPath=target;Published=published;PublicationKnown=publicationKnown;LastPhase=phase;}
     }
     private Sys4DevelopmentSaveCommit942(string root){this.root=root;}
-    private static void Name(string name)
+    internal static void Name(string name)
     {
         if(string.IsNullOrEmpty(name)||name.Length>80)throw new ArgumentException("Explicit bounded development name required.");
         foreach(var c in name)if(!(c>='A'&&c<='Z'||c>='a'&&c<='z'||c>='0'&&c<='9'||c=='_'||c=='-'))throw new ArgumentException("Development name must be one ASCII path component.");
     }
-    private static void NoLinks(string path)
+    internal static void NoLinks(string path)
     {
         // Cooperative local-workspace confinement; not an ACL or protection
         // against a hostile same-user directory replacement race.
@@ -69,9 +69,9 @@ internal sealed class Sys4DevelopmentSaveCommit942
         return new Sys4DevelopmentSaveCommit942(path);
     }
     private static string FileName(string name){Name(name);return "slot-"+name+".state";}
-    private static string Hex(byte[] bytes)=>BitConverter.ToString(bytes).Replace("-","").ToLowerInvariant();
-    private static byte[] Hash(byte[] bytes){using var hash=SHA256.Create();return hash.ComputeHash(bytes);}
-    private static bool Same(byte[] a,byte[] b)
+    internal static string Hex(byte[] bytes)=>BitConverter.ToString(bytes).Replace("-","").ToLowerInvariant();
+    internal static byte[] Hash(byte[] bytes)=>Kamidori.Scripting.Sys4Sha256Bytes961.Hash(bytes);
+    internal static bool Same(byte[] a,byte[] b)
     {if(a.Length!=b.Length)return false;var difference=0;for(var i=0;i<a.Length;i++)difference|=a[i]^b[i];return difference==0;}
     // The observer is an internal, synchronous fault seam. No production caller
     // supplies it. Payload ownership is captured before the first observer runs.

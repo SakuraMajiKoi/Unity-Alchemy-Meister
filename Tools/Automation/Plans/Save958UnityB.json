@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "id": "958",
+  "subsystem": "native-save-load",
+  "changed": [
+    "946 slot admission, story refusal and Append map sheets; 950 message history; 947, 948/954, 949/952 and 955 save packet, truth, files and picture",
+    "956 real saving from the authored Save menu of a restored session, with fixes d1 and d2",
+    "953 glyph requests, image read-ahead, font facts and plans, with fix f2",
+    "958 test only: save test title:<slot>"
+  ],
+  "pins": {
+    "sources": [
+      "Ported Game/Assets/Scripts/**/*.cs",
+      "Ported Game/Assets/Editor/*.cs"
+    ],
+    "protected": [
+      "Ported Game/Saves/NativeImport710/InputsA/**/*",
+      "Original Save Games/**/*"
+    ]
+  },
+  "run": "UnityB",
+  "title": "second process: load of the save written by CodexLoad958SaveWriteA; test raster library, private desktop",
+  "scope": "958 second process of save, exit, restart, load on the frozen build 958A, with the isolated folder of CodexLoad958SaveWriteA. Run label: test raster library, private desktop. It shows the port with the Direct3D 9Ex library, never the shipped raster library, frame times, focus or physical input. No shipping save, native, whole-corpus, 2 s, 33 ms, C3 or user acceptance.",
+  "unity": {
+    "name": "CodexLoad958A",
+    "reason": "The next combined build contains the reviewed 946, 950, 953 and 956 patches; no existing binary can run them.",
+    "reaches": "Compiles every pinned Unity source into one player.",
+    "testRaster": {
+      "identity": "Tools/Artifacts/Save946/TestRasterB/identity.json",
+      "librarySha256": "68bfbe8b010a60ee17d2a5546cabd58cc1250aa77f811d7e572020131e0a8d4a",
+      "reason": "Plain Direct3D 9 cannot create a device on the private desktop. The raster source is unchanged since this library was built; the runner compares the source hashes.",
+      "reaches": "Replaces only sys4_target_raster.dll in a copied build folder."
+    },
+    "reuse": true
+  },
+  "players": [
+    {
+      "name": "CodexLoad958SaveReadA",
+      "timeoutSeconds": 600,
+      "reason": "Second process of the mandatory save-exit-restart-load check. Run directly after SaveWrite; it needs that stage's folder.",
+      "reaches": "Title lists the own folder, Load, page 0, row 7, question, load; state compared with process 1; authored return from the Workshop to Town; exit. A new process; run after copy-slots958.py kept the files of SaveWrite.",
+      "capturePolicy": "Only safe title688.png and the Workshop main menu. No story, Room, Gallery or save picture, no focus, global input or desktop capture.",
+      "driver": {
+        "flag": "--canonical-title-restore836-startup-test",
+        "sources": [
+          "Ported Game/Assets/Scripts/Sys4DevelopmentSaves956.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalSaveOwner956.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalSaveDriver956.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Save956.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalLoadAdmission946.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Manual836.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Restore834.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreLive835.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreViewDriver834.cs",
+          "Ported Game/Assets/Scripts/DevelopmentFixtures/CanonicalTitleLoad736.cs",
+          "Ported Game/Assets/Scripts/DevelopmentFixtures/CanonicalSave956.cs"
+        ]
+      },
+      "args": [
+        "-screen-fullscreen",
+        "0",
+        "-screen-width",
+        "1024",
+        "-screen-height",
+        "576",
+        "-logFile",
+        "{run}/Player.log",
+        "--canonical-diagnostic-quiet",
+        "--canonical-field-development",
+        "--canonical-frame-journal",
+        "{run}/frame-journal.tsv",
+        "--canonical-field-report",
+        "{run}/Reference",
+        "--canonical-title-development",
+        "--canonical-appends",
+        "--canonical-title-restore790-test",
+        "--canonical-shared-startup767-test",
+        "--canonical-title-restore836-startup-test",
+        "--registered-scene-safety",
+        "--canonical-native-save956-root=Tools/Artifacts/Frontend576/CodexLoad958SaveWriteA/Slots",
+        "--canonical-native-save956-test=load:7"
+      ],
+      "verify": {
+        "complete": "CANONICAL_SAVE956_TEST_COMPLETE shippingSave=False",
+        "expectExit": true,
+        "markers": [
+          {
+            "id": "open",
+            "pattern": "CANONICAL_SAVE956_OPEN userFolder=False seededFromImport=False slots=1 iniSha256=80572ef02779de243a612401d857843aabfbe45d4f10687b7d291c409f697f50 iniSource=NativeImport710/InputsA/SYS4REG\\.INI shippingSave=False",
+            "example": "CANONICAL_SAVE956_OPEN userFolder=False seededFromImport=False slots=1 iniSha256=80572ef02779de243a612401d857843aabfbe45d4f10687b7d291c409f697f50 iniSource=NativeImport710/InputsA/SYS4REG.INI shippingSave=False",
+            "count": 1
+          },
+          {
+            "id": "title",
+            "text": "CANONICAL_MANUAL836_TITLE_READY visible=True initializing=False inputHandedOff=True manualStartupBranch=True guarded=True",
+            "count": 1
+          },
+          {
+            "id": "page",
+            "text": "CANONICAL_TITLE_LOAD873_PAGE page=0 row=7 slot=7 guarded=True",
+            "count": 1
+          },
+          {
+            "id": "slot",
+            "pattern": "CANONICAL_SAVE956_SLOT_ADMITTED slot=7 mode=6 day=0 datSha256=(?P<datA>[0-9a-f]{64}) iniSha256=80572ef02779de243a612401d857843aabfbe45d4f10687b7d291c409f697f50 milliseconds=(?P<inspectMs>[0-9.]+)",
+            "example": "CANONICAL_SAVE956_SLOT_ADMITTED slot=7 mode=6 day=0 datSha256=0000000000000000000000000000000000000000000000000000000000000000 iniSha256=80572ef02779de243a612401d857843aabfbe45d4f10687b7d291c409f697f50 milliseconds=1.0",
+            "count": 1
+          },
+          {
+            "id": "confirm",
+            "text": "CANONICAL_TITLE_LOAD736_CONFIRM rows=2 row=0 guarded=True",
+            "count": 1
+          },
+          {
+            "id": "refusal",
+            "text": "CANONICAL_LOAD946_STORY_REFUSAL slot=7 refusedScripts=282 scheduledCallRefused=True beforeResolution=True beforeReplacement=True guarded=True shippingLoad=False",
+            "count": 1
+          },
+          {
+            "id": "loaded",
+            "pattern": "CANONICAL_SAVE956_LOADED slot=7 mode=6 day=0 money=(?P<money>\\d+) items=(?P<items>\\d+) datSha256=(?P<datB>[0-9a-f]{64}) stateSha256=(?P<state>[0-9a-f]{64}) sameAsSaved=True",
+            "example": "CANONICAL_SAVE956_LOADED slot=7 mode=6 day=0 money=1 items=2 datSha256=0000000000000000000000000000000000000000000000000000000000000000 stateSha256=0000000000000000000000000000000000000000000000000000000000000000 sameAsSaved=True",
+            "count": 1
+          },
+          {
+            "id": "committed",
+            "text": "CANONICAL_RESTORE834_COMMITTED oldOwnerRetired=True firstFrameReady=True guarded=True shippingLoad=False",
+            "count": 1
+          },
+          {
+            "id": "action",
+            "text": "CANONICAL_RESTORE873_WORKSHOP_ACTION savedMode=6 afterMode=3 daysUnchanged=True ordinaryInput=True guarded=True shippingLoad=False",
+            "count": 1
+          },
+          {
+            "id": "shared",
+            "pattern": "CANONICAL_SAVE956_SHARED state=Saved reason=None sharedSha256=(?P<sharedHash>[0-9a-f]{64}) readTextSha256=(?P<textHash>[0-9a-f]{64}) milliseconds=(?P<sharedMs>[0-9.]+)",
+            "example": "CANONICAL_SAVE956_SHARED state=Saved reason=None sharedSha256=0000000000000000000000000000000000000000000000000000000000000000 readTextSha256=0000000000000000000000000000000000000000000000000000000000000000 milliseconds=1.0",
+            "count": 1
+          },
+          {
+            "id": "closed",
+            "text": "CANONICAL_SAVE956_CLOSED stopped=True",
+            "count": 1
+          },
+          {
+            "id": "retired",
+            "text": "CANONICAL_RESTORE834_COMPLETE newOwnerRetired=True soundRetired=True timingRetired=True guarded=True shippingLoad=False",
+            "count": 1
+          }
+        ],
+        "order": [
+          "open",
+          "title",
+          "page",
+          "slot",
+          "confirm",
+          "refusal",
+          "loaded",
+          "committed",
+          "action",
+          "shared",
+          "closed",
+          "retired",
+          "complete"
+        ],
+        "checks": [
+          "datA == datB"
+        ],
+        "files": [
+          {
+            "path": "Reference/restore834.rgba",
+            "bytes": 2359296
+          }
+        ],
+        "images": [
+          "Reference/title688.png",
+          "Reference/restore873-first-workshop.rgba",
+          "Reference/restore834.rgba"
+        ]
+      },
+      "frameCostsOmitted": "Private-desktop frames with the test library are not valid for timing acceptance."
+    }
+  ]
+}

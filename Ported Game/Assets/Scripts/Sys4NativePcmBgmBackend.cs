@@ -41,6 +41,7 @@ internal sealed class Sys4NativePcmBgmBackend : ISys4NativeBgmFadeBackend
     private ISys4NativePcmSound? sound;
     private ISys4NativePcmCatalog? catalog;
     internal object? MusicControl408 { get; set; }
+    internal Action<int>? Opened952; // 0044EAB0 marks the table's resource as used; preparation does not.
     internal int Mode40C { get; private set; } // MusicBase0046AC10: zero.
     internal int LastStartResult { get; private set; }
     internal Sys4NativePcmBgmBackend(ISys4NativePcmMusicTables tables)
@@ -95,6 +96,7 @@ internal sealed class Sys4NativePcmBgmBackend : ISys4NativeBgmFadeBackend
         // Resolver output points at stack argument, not retained field40C.
         var temporaryMode = mode;
         var resolved = catalog.Resolve(MusicControl408, word, ref temporaryMode);
+        if (word is uint opened) Opened952?.Invoke(unchecked((int)opened));
         if (sound.LoadChannel(11, catalog, resolved) == 0) return 0;
         return sound.StartChannel(11, Mode40C);
     }

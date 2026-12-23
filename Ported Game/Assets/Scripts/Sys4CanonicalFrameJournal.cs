@@ -47,12 +47,14 @@ internal sealed class Sys4CanonicalFrameJournal : IDisposable
     {
         rows = new StreamWriter(new FileStream(file, FileMode.CreateNew, FileAccess.Write, FileShare.Read), new UTF8Encoding(false), 1 << 16);
         summaryPath = Path.ChangeExtension(file, ".summary.txt");
+        Sys4CanonicalMenuImages957.DiagnosticWorst962 = default; // the load before this journal is not part of it
         rows.WriteLine("tMs\tintervalMs\tupdateMs\tvmMs\tpresentMs\tpresented\tstatus\tscript\tname\toffset\tstopLabel\tinstructions\tuser\tbeforePresentMs\tnativePresentMs\trasterOps\trangePhases\tframeGate");
     }
 
     private static double Ms(long ticks) => ticks * 1000.0 / Stopwatch.Frequency;
 
     private int lastGc0 = GC.CollectionCount(0), lastGc1 = GC.CollectionCount(1), lastGc2 = GC.CollectionCount(2); private long lastVfsRead; private int lastOggRecords; private long lastHeap = GC.GetTotalMemory(false), lastMainAllocated = GC.GetAllocatedBytesForCurrentThread();
+    private long lastMenuImages962 = Sys4CanonicalMenuImages957.DiagnosticAdopted962, lastMenuTicks962 = Sys4CanonicalMenuImages957.DiagnosticTicks962;
     private long lastPasses = Sys4NativeMovieWaitManagerPass.CompletedPasses, lastPicturePasses = Sys4NativeMovieWaitManagerPass.PicturePasses;
     internal void Record(double updateMs, double vmMs, double presentMs, bool presented, string status, Sys4VmTrace trace, bool user,
         Sys4CanonicalFrameHost.GatedResult? gate = null, uint hostFlags = 0, int host635D8 = 0, int view9D73C = 0, int hostPasses = 1)
@@ -123,6 +125,14 @@ internal sealed class Sys4CanonicalFrameJournal : IDisposable
         var vfsRead = System.Threading.Interlocked.Read(ref Kamidori.Vfs.VfsEntry.DiagnosticBytesRead); var oggRecords = Sys4NativeOggPreparedStreams.DiagnosticRecords;
         rows.Write(";vfsKB="); rows.Write(((vfsRead - lastVfsRead) / 1024).ToString(CultureInfo.InvariantCulture)); rows.Write(";ogg="); rows.Write((oggRecords - lastOggRecords).ToString(CultureInfo.InvariantCulture));
         lastVfsRead = vfsRead; lastOggRecords = oggRecords;
+        // 962: menu images adopted since the previous row: number / ms / the longest one (ms:resource:width x height).
+        var menuImages = Sys4CanonicalMenuImages957.DiagnosticAdopted962; var menuTicks = Sys4CanonicalMenuImages957.DiagnosticTicks962; var worst = Sys4CanonicalMenuImages957.DiagnosticWorst962;
+        if (menuImages != lastMenuImages962)
+        {
+            rows.Write(";menuImages="); rows.Write((menuImages - lastMenuImages962).ToString(CultureInfo.InvariantCulture)); rows.Write('/'); rows.Write(F(Ms(menuTicks - lastMenuTicks962)));
+            rows.Write('/'); rows.Write(F(Ms(worst.Ticks))); rows.Write(':'); rows.Write(worst.Resource.ToString(CultureInfo.InvariantCulture)); rows.Write(':'); rows.Write(worst.Width.ToString(CultureInfo.InvariantCulture)); rows.Write('x'); rows.Write(worst.Height.ToString(CultureInfo.InvariantCulture));
+        }
+        lastMenuImages962 = menuImages; lastMenuTicks962 = menuTicks; Sys4CanonicalMenuImages957.DiagnosticWorst962 = default;
         lastPasses = Sys4NativeMovieWaitManagerPass.CompletedPasses; lastPicturePasses = Sys4NativeMovieWaitManagerPass.PicturePasses;
         rows.WriteLine();
         Rows++;

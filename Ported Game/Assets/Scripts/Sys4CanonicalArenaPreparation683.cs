@@ -21,6 +21,8 @@ internal static class Sys4CanonicalArenaPreparation683
   return loads.Select(i=>unchecked((int)i.Argument(0).RawValue)).Distinct().OrderBy(x=>x).ToArray();
  }
  internal static void PrepareImages(IReadOnlyDictionary<int,Sys4ResolvedScript> scripts,Sys4PreparedCachedImageLoader loader,Func<int,bool,Sys4NativeImageRgba> prepare)
- {foreach(var id in PlanImages(scripts.Values.Single(s=>s.LogicalId=="ARENA.BIN").Script))if(!loader.HasVariant(id,0,false))prepare(id,false);}
+ {
+  var ids=PlanImages(scripts.Values.Single(s=>s.LogicalId=="ARENA.BIN").Script).ToArray();using var ahead953=loader.ReadAhead953(ids);
+  foreach(var id in ids)if(!loader.HasVariant(id,0,false))prepare(id,false);}
 }
 }

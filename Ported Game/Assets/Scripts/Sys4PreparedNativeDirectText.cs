@@ -40,18 +40,42 @@ internal sealed class Sys4PreparedNativeDirectTextState
     internal long PacketIndexOracleVisits {get;private set;}
     private sealed class PacketSelection
     {
-        internal int Scanned,VerifiedCount937=-1;
+        internal int Scanned,Taken953,VerifiedCount937=-1;
         internal readonly Sys4GlyphPacketSelection937 Selected=new();
     }
-    private readonly Dictionary<(string Raw,int Size,int Aspect,bool Query,int Index,int Pitch,uint Box),PacketSelection> selections=new();
+    private readonly Dictionary<(Sys4GdiFontFacts953.Record Raw,int Size,int Aspect,bool Query,int Index,int Pitch,uint Box),PacketSelection> selections=new();
+    // 953: packet IDs by the exact query that matches them (MatchesQuery at flag0), in append order. A full query
+    // visits only its own packets; the base query still scans the pool, because it spans several of these lists.
+    private readonly Dictionary<(Sys4GdiFontFacts953.Record Raw,int Size,int Aspect,int Index,int Pitch,uint Box),List<int>> queryPackets953=new();
+    private int grouped953;
+    private void GroupPackets953()
+    {
+        for(;grouped953<packets.Count;grouped953++)
+        {
+            var p=packets[grouped953];if(p.LocalSize!=p.RequestedSize||p.Native31478!=0)continue;
+            var key=(p.BaseRecord953,p.RequestedSize,p.Aspect,p.CatalogIndex,p.CatalogPitch,p.ReferenceBox);
+            if(!queryPackets953.TryGetValue(key,out var ids))queryPackets953.Add(key,ids=new List<int>());
+            ids.Add(grouped953+1);
+        }
+    }
     internal Sys4GlyphPacketSelection937.Snapshot SelectPackets(byte[] raw,int size,int aspect,bool query,int index,int pitch,uint box)
     {
         if(!sources.SourceSetupAllowed)throw new InvalidOperationException("Packet index selection requires inactive source setup.");
-        var key=(BitConverter.ToString(raw),size,aspect,query,query?index:0,query?pitch:0,query?box:0u);
+        var record=new Sys4GdiFontFacts953.Record(raw);var key=(record,size,aspect,query,query?index:0,query?pitch:0,query?box:0u);
         if(!selections.TryGetValue(key,out var selection)){selection=new PacketSelection();selections.Add(key,selection);}
         bool Matches(Sys4PreparedNativeDirectGlyph p)=>query?p.MatchesQuery(raw,size,aspect,0,index,pitch,box):p.MatchesBase(raw,size,aspect,0);
         PacketIndexQueries++;
-        for(var n=selection.Scanned+1;n<=packets.Count;n++)
+        if(query)
+        {
+            if(selection.Scanned<packets.Count)
+            {
+                GroupPackets953();
+                if(queryPackets953.TryGetValue((record,size,aspect,index,pitch,box),out var ids))
+                    for(;selection.Taken953<ids.Count;selection.Taken953++)
+                    {var n=ids[selection.Taken953];PacketIndexVisits++;selection.Selected.Set(Packet(n).Character,n);}
+            }
+        }
+        else for(var n=selection.Scanned+1;n<=packets.Count;n++)
         {
             var packet=Packet(n);PacketIndexVisits++;
             if(Matches(packet))selection.Selected.Set(packet.Character,n);
@@ -98,6 +122,12 @@ internal sealed class Sys4PreparedNativeDirectText:ISys4PreparedNativeTextComman
     private Sys4GlyphPacketSelection937.Snapshot selectedPackets=null!;
     private readonly Dictionary<string,byte[]> strings=new Dictionary<string,byte[]>(StringComparer.Ordinal);
     private PreparedVocabulary? preparedVocabulary;
+    private PreparedVocabulary[] appendedVocabularies953=Array.Empty<PreparedVocabulary>(); // 953: shared tables of strings appended later
+    private bool TryAppended953(string text,out byte[] bytes)
+    {
+        foreach(var vocabulary in appendedVocabularies953)if(vocabulary.TryGet(text,out bytes))return true;
+        bytes=null!;return false;
+    }
     private string[][] numericTemplates=Array.Empty<string[]>();
     internal sealed class PreparedNumericTemplates
     {
@@ -230,7 +260,7 @@ internal sealed class Sys4PreparedNativeDirectText:ISys4PreparedNativeTextComman
     {
         if(drawing||!sources.SourceSetupAllowed||!CanPrepare())throw new InvalidOperationException("Inactive current direct text owner required.");
         if(encoded==null)throw new ArgumentNullException(nameof(encoded));
-        if(strings.ContainsKey(encoded.Text)||preparedVocabulary!=null&&preparedVocabulary.Contains(encoded.Text))return;
+        if(strings.ContainsKey(encoded.Text)||preparedVocabulary!=null&&preparedVocabulary.Contains(encoded.Text)||TryAppended953(encoded.Text,out _))return;
         Preflight(encoded.Bytes,encoded.Length);strings.Add(encoded.Text,encoded.Bytes);
     }
     // Shared immutable admission only, scoped to the exact native packet pool,
@@ -251,6 +281,13 @@ internal sealed class Sys4PreparedNativeDirectText:ISys4PreparedNativeTextComman
             }
             admitted=pending; // publish only after the complete batch succeeds
         }
+        // 953: the same admission decided once per distinct character of the panel. A string is refused exactly when one
+        // of its characters is, so any refusal runs the ordered scan above, which raises the original first error.
+        internal PreparedVocabulary(Sys4PreparedNativeDirectText proof,PreparedPanel953 panel)
+        {
+            this.proof=proof;packetGeneration=proof.shared.PacketCount;
+            admitted=proof.AdmitsAll953(panel)?panel.Admitted:new PreparedVocabulary(proof,panel.Encoded).admitted;
+        }
         internal bool Contains(string text)=>admitted.ContainsKey(text);
         internal bool TryGet(string text,out byte[] bytes)=>admitted.TryGetValue(text,out bytes!);
         internal bool Matches(Sys4PreparedNativeDirectText target)
@@ -264,6 +301,46 @@ internal sealed class Sys4PreparedNativeDirectText:ISys4PreparedNativeTextComman
             return true;
         }
     }
+    // One immutable encoded string set shared by every profile: its lookup table and its distinct characters.
+    internal sealed class PreparedPanel953
+    {
+        internal readonly EncodedString[] Encoded;
+        internal readonly Dictionary<string,byte[]> Admitted=new Dictionary<string,byte[]>(StringComparer.Ordinal); // never written after construction
+        internal readonly uint[] Characters;internal readonly bool Complete;
+        internal PreparedPanel953(EncodedString[] encoded)
+        {
+            Encoded=encoded;Complete=true;var seen=new bool[65536];var characters=new List<uint>();
+            foreach(var item in encoded)
+            {
+                if(Admitted.ContainsKey(item.Text))continue;Admitted.Add(item.Text,item.Bytes);
+                for(var at=0;at<item.Length&&item.Bytes[at]!=0;)
+                {
+                    uint character=item.Bytes[at++];
+                    if(!(character<0x80||character>=0xa0&&character<=0xdf)){if(at>=item.Length){Complete=false;break;}character=(character<<8)|item.Bytes[at++];}
+                    if(!seen[character]){seen[character]=true;characters.Add(character);}
+                }
+            }
+            Characters=characters.ToArray();
+        }
+    }
+    private bool AdmitsAll953(PreparedPanel953 panel)
+    {
+        if(!panel.Complete)return false;
+        foreach(var character in panel.Characters)
+        {
+            if(Blank(character))
+            {
+                if(extentMode==1&&(effect==0||aspect<=1)&&(character<0x20||character==0x7f||!baseFont.HasGlyph953(character,0)))return false;
+            }
+            else if(!selectedPackets.TryGetValue(character,out var id)||effect!=0&&!shared.Packet(id).Glyph.HasBitmap)return false;
+        }
+        return true;
+    }
+    internal PreparedVocabulary PrepareVocabulary(PreparedPanel953 panel)
+    {
+        if(drawing||!sources.SourceSetupAllowed||!CanPrepare()||panel==null)throw new InvalidOperationException("Inactive current vocabulary preparation required.");
+        return new PreparedVocabulary(this,panel);
+    }
     internal PreparedVocabulary PrepareVocabulary(IEnumerable<EncodedString> encoded)
     {
         if(drawing||!sources.SourceSetupAllowed||!CanPrepare()||encoded==null)throw new InvalidOperationException("Inactive current vocabulary preparation required.");
@@ -274,6 +351,15 @@ internal sealed class Sys4PreparedNativeDirectText:ISys4PreparedNativeTextComman
         if(drawing||!sources.SourceSetupAllowed||!CanPrepare()||preparedVocabulary!=null||vocabulary==null||!vocabulary.Matches(this))
             throw new InvalidOperationException("Prepared vocabulary requires exact inactive packet/metrics/profile identity.");
         preparedVocabulary=vocabulary;
+    }
+    // 953: strings appended after the panel, admitted once per exact packet/metrics/profile identity and shared by
+    // its profiles instead of copied into each. Null: refused; the caller then runs the ordered per-profile path.
+    internal PreparedVocabulary? TryPrepareAppended953(PreparedPanel953 panel)=>AdmitsAll953(panel)?PrepareVocabulary(panel):null;
+    internal void UseAppendedVocabulary953(PreparedVocabulary vocabulary)
+    {
+        if(drawing||!sources.SourceSetupAllowed||!CanPrepare()||vocabulary==null||!vocabulary.Matches(this))
+            throw new InvalidOperationException("Appended vocabulary requires exact inactive packet/metrics/profile identity.");
+        Array.Resize(ref appendedVocabularies953,appendedVocabularies953.Length+1);appendedVocabularies953[appendedVocabularies953.Length-1]=vocabulary;
     }
     internal sealed class EncodedString
     {
@@ -319,7 +405,7 @@ internal sealed class Sys4PreparedNativeDirectText:ISys4PreparedNativeTextComman
     {
         if(!sources.TryReadTextSource(slot,out var geometry))return false;
         if(geometry==null||text.Length==0||text[0]=='\0')return true;
-        if(!strings.TryGetValue(text,out var bytes)&&!(preparedVocabulary!=null&&preparedVocabulary.TryGet(text,out bytes))&&!TryAdmitNumeric(text,out bytes)){LastDrawFailure=1;return false;}var length=Array.IndexOf(bytes,(byte)0);if(length<0)length=bytes.Length;
+        if(!strings.TryGetValue(text,out var bytes)&&!(preparedVocabulary!=null&&preparedVocabulary.TryGet(text,out bytes))&&!TryAppended953(text,out bytes)&&!TryAdmitNumeric(text,out bytes)){LastDrawFailure=1;return false;}var length=Array.IndexOf(bytes,(byte)0);if(length<0)length=bytes.Length;
         return Draw(slot,geometry,x,y,bytes,length);
     }
     public bool DrawAnsi(int slot,int x,int y,byte[] bytes,int length)

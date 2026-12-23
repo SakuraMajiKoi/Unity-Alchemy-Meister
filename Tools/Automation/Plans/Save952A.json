@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "id": "952",
+  "run": "HeadlessB",
+  "title": "numbered save, shared files and thumbnail written together, new and review suites",
+  "scope": "952 integration of 949 (slot store), 952 (shared files SAVE.DAT and RT.DAT, live save route) and 955 (thumbnail) on top of 954. Headless only, isolated folders: no player wiring, no shipping save, no Unity, native, frame-time, power-loss or gameplay acceptance.",
+  "subsystem": "native-save-load",
+  "changed": [
+    "Sys4NativeSaveStore949 and .Shared952: slot, shared-file and thumbnail publication, recovery, Abandon952",
+    "Sys4NativeSharedCapture952, Sys4NativeSharedPacket952 and Sys4NativeSharedProfile952: shared-file owners and encoder; startup import and catalog use",
+    "Sys4CanonicalSession.NativeSave952: Begin, Poll, Abandon",
+    "Sys4NativeSaveThumbnail955 and Sys4NativeSaveThumbnailCapture955: encoder and picture source",
+    "Review fixes G1 to G4 with corrections"
+  ],
+  "pins": {
+    "sources": [
+      "Ported Game/Assets/Scripts/**/*.cs",
+      "Ported Game/Assets/Editor/*.cs",
+      "Tools/Probes/CombatBoundaryProbe/*.cs",
+      "Tools/Probes/CombatBoundaryProbe/CombatBoundaryProbe.csproj",
+      "Doc/Game Systems/OpcodeInventory.json",
+      "Ported Game/Assets/Plugins/x86_64/sys4_integer_kernel.dll",
+      "Ported Game/Assets/Plugins/x86_64/sys4_target_raster.dll",
+      "Ported Game/Build/KamidoriPort_Data/Managed/I18N.dll",
+      "Ported Game/Build/KamidoriPort_Data/Managed/I18N.CJK.dll"
+    ]
+  },
+  "headless": {
+    "dotnet": "C:/Program Files/dotnet/dotnet.exe",
+    "sdkVersion": "8.0.403",
+    "project": "Tools/Probes/CombatBoundaryProbe/CombatBoundaryProbe.csproj",
+    "assembly": "CombatBoundaryProbe.dll",
+    "timeoutSeconds": 240,
+    "reason": "One frozen probe binary for every stage. 949, 952 and 955 changed runtime sources, so no earlier binary proves this state.",
+    "reaches": "CombatBoundaryProbe compiles the changed runtime sources.",
+    "stages": [
+      {
+        "name": "packet952",
+        "mode": "--shared-roundtrip952",
+        "timeoutSeconds": 300,
+        "reason": "Shared files are written by a new encoder.",
+        "reaches": "Genuine shared files read, encoded and read again."
+      },
+      {
+        "name": "storeBase952",
+        "mode": "--stage952-store-base",
+        "timeoutSeconds": 600,
+        "reason": "The numbered, shared and thumbnail files are published by the changed store.",
+        "reaches": "Order, refusals (also a slot appearing during the wait), Abandon952 and operating system errors in isolated folders."
+      },
+      {
+        "name": "storeIo952",
+        "mode": "--stage952-store-io",
+        "timeoutSeconds": 600,
+        "reason": "The numbered, shared and thumbnail files are published by the changed store.",
+        "reaches": "An I/O error at every labelled step, then recovery."
+      },
+      {
+        "name": "storeCode952",
+        "mode": "--stage952-store-code",
+        "timeoutSeconds": 600,
+        "reason": "The numbered, shared and thumbnail files are published by the changed store.",
+        "reaches": "A code fault at every labelled step, then recovery."
+      },
+      {
+        "name": "storeCancel952",
+        "mode": "--stage952-store-cancel",
+        "timeoutSeconds": 600,
+        "reason": "The numbered, shared and thumbnail files are published by the changed store.",
+        "reaches": "Cancellation at every labelled step."
+      },
+      {
+        "name": "storeKills952",
+        "mode": "--stage952-store-kills",
+        "timeoutSeconds": 600,
+        "reason": "The numbered, shared and thumbnail files are published by the changed store.",
+        "reaches": "Process end at every labelled step, recovery in a new process."
+      },
+      {
+        "name": "storeRandom952",
+        "mode": "--stage952-store-random",
+        "timeoutSeconds": 900,
+        "reason": "The numbered, shared and thumbnail files are published by the changed store.",
+        "reaches": "Process end at random times during repeated saves."
+      },
+      {
+        "name": "liveContracts952",
+        "mode": "--stage952-live-contracts",
+        "timeoutSeconds": 300,
+        "reason": "BeginNativeSave952 and PollNativeSave952 are new.",
+        "reaches": "Session contracts at the held 19E instruction."
+      },
+      {
+        "name": "liveInstalled952",
+        "mode": "--stage952-live-installed",
+        "timeoutSeconds": 400,
+        "reason": "The live owners feed the shared files.",
+        "reaches": "Restored save, save to an isolated copy of the installed set, restart in a new process and load."
+      },
+      {
+        "name": "liveNew952",
+        "mode": "--stage952-live-new",
+        "timeoutSeconds": 400,
+        "reason": "As before, with an empty save folder.",
+        "reaches": "First save creates shared files; restart and load."
+      },
+      {
+        "name": "liveFailures952",
+        "mode": "--stage952-live-failures",
+        "timeoutSeconds": 400,
+        "reason": "Failure results of the live route.",
+        "reaches": "Failed saves leave the folder and the session unchanged."
+      },
+      {
+        "name": "reviewForeign952",
+        "mode": "--stage952-review-foreign",
+        "timeoutSeconds": 400,
+        "reason": "Independent review case G1 as permanent regression.",
+        "reaches": "Files changed by another program during the wait."
+      },
+      {
+        "name": "reviewLost952",
+        "mode": "--stage952-review-lost",
+        "timeoutSeconds": 400,
+        "reason": "Independent review case as permanent regression.",
+        "reaches": "Lost and damaged shared files."
+      },
+      {
+        "name": "reviewRecover952",
+        "mode": "--stage952-review-recover",
+        "timeoutSeconds": 600,
+        "reason": "Independent review case as permanent regression.",
+        "reaches": "Recovery from every mixture of old and new files."
+      },
+      {
+        "name": "reviewLive32",
+        "mode": "--stage952-review-live32",
+        "timeoutSeconds": 400,
+        "reason": "Independent review of the live route.",
+        "reaches": "Guard and picture decisions, repeated saves, slot 32."
+      },
+      {
+        "name": "reviewLive5",
+        "mode": "--stage952-review-live5",
+        "timeoutSeconds": 400,
+        "reason": "Independent review of the live route.",
+        "reaches": "Guard and picture decisions, repeated saves, slot 5."
+      },
+      {
+        "name": "picture955",
+        "mode": "--save-thumbnail955",
+        "timeoutSeconds": 300,
+        "reason": "New thumbnail encoder and scaler.",
+        "reaches": "Encoder, scaler, refusals and opaque picture rules."
+      },
+      {
+        "name": "pictureStore955",
+        "mode": "--save-thumbnail955-store949",
+        "timeoutSeconds": 300,
+        "reason": "Thumbnail written together with slot and shared files (test adapted to 952).",
+        "reaches": "Picture through the store, isolated folder."
+      },
+      {
+        "name": "pictureGame",
+        "mode": "--stage952-picture-game",
+        "timeoutSeconds": 400,
+        "reason": "New picture source at the save instruction.",
+        "reaches": "Unguarded admitted scene; hashes and counts only."
+      },
+      {
+        "name": "pictureGuarded",
+        "mode": "--stage952-picture-guarded",
+        "timeoutSeconds": 400,
+        "reason": "New picture source at the save instruction.",
+        "reaches": "Guarded session gives a black picture."
+      },
+      {
+        "name": "pictureGuardedLate",
+        "mode": "--stage952-picture-guarded-late",
+        "timeoutSeconds": 400,
+        "reason": "New picture source at the save instruction.",
+        "reaches": "Guard set after the copy gives a black picture."
+      },
+      {
+        "name": "pictureUnproved",
+        "mode": "--stage952-picture-unproved",
+        "timeoutSeconds": 400,
+        "reason": "New picture source at the save instruction.",
+        "reaches": "Missing proof gives a black picture."
+      },
+      {
+        "name": "pictureUser",
+        "mode": "--stage952-picture-user",
+        "timeoutSeconds": 400,
+        "reason": "New picture source at the save instruction.",
+        "reaches": "User presentation profile."
+      },
+      {
+        "name": "pictureOverdrawn",
+        "mode": "--stage952-picture-overdrawn",
+        "timeoutSeconds": 400,
+        "reason": "New picture source at the save instruction.",
+        "reaches": "Surface drawn over after the native copy."
+      },
+      {
+        "name": "pairs955",
+        "mode": "--stage952-pairs-eight",
+        "timeoutSeconds": 900,
+        "reason": "Scaler and encoder against genuine files.",
+        "reaches": "First frame of eight restored saves against the genuine thumbnails; four must match byte for byte."
+      }
+    ]
+  },
+  "pending": [
+    {
+      "name": "saveCapture945",
+      "reason": "Open failure older than 952: --save-capture945 (Field, slot 02) already failed on the workspace before this integration; cause unknown. Not an expected pass."
+    },
+    {
+      "name": "pairsField955",
+      "reason": "Open failure of 955: slots 74 and 145 have no whole-file match (local differences, cause unknown). Run separately as Save952 PairsFieldA; it fails and is not an expected pass."
+    },
+    {
+      "name": "pairsMap955",
+      "reason": "Open failure of 955: slots 200 and 201 have no whole-file match (local differences, cause unknown). Run separately as Save952 PairsMapA; it fails and is not an expected pass."
+    }
+  ]
+}

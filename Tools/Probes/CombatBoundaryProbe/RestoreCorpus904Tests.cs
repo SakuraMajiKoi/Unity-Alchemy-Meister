@@ -8,7 +8,7 @@ internal static class RestoreCorpus904Tests
     private sealed record Row(string Fixture,string DatSha256,string IniSha256,int? SavedMode,int? SavedDays,
         string Source,string SourceSha256,int PrimaryReloads,int SecondaryReloads,bool ProfileFormAdmitted,string? FirstRefusal,
         uint RootSourceId,int Cutoff,int SourceCount,int? RootResumeByte,uint? RootOpcode,uint? RootOperandType,uint? RootOperand,
-        int? SavedResumeByte,uint? SavedResumeOpcode,string? ResumeInspectionFailure,SavedResource[] Reloads);
+        int? SavedResumeByte,uint? SavedResumeOpcode,string? ResumeInspectionFailure,SavedResource[] Reloads,string? Sources946);
     internal static void Run(string root,string output)
     {
         var rows=new List<Row>();int checks=0;
@@ -42,8 +42,11 @@ internal static class RestoreCorpus904Tests
                 var row=prep.SavedResources764.SecondaryRecords[n];
                 if(row.Reload)reloads.Add(new SavedResource(n,row.Id,row.Parameter));
             }
+            string? sources946=null;
+            try{_ = Sys4CanonicalLoadAdmission946.CheckSources(prep);}
+            catch(NotSupportedException e){sources946=e.GetType().Name+": "+e.Message;}
             rows.Add(new(fixture,dat,ini,prep.SavedMode834,prep.SavedDays834,source.LogicalId,source.Sha256,primary,secondary,refusal==null,refusal,
-                prep.RootScriptId,prep.Cutoff,prep.Sources.Count,rootResume,rootOpcode,rootType,rootOperand,savedResume,savedOpcode,inspection,reloads.ToArray()));
+                prep.RootScriptId,prep.Cutoff,prep.Sources.Count,rootResume,rootOpcode,rootType,rootOperand,savedResume,savedOpcode,inspection,reloads.ToArray(),sources946));
         });
         File.WriteAllText(Path.Combine(output,"profile-cases904.json"),JsonSerializer.Serialize(rows,new JsonSerializerOptions{WriteIndented=true}));
         using var core=JsonDocument.Parse(File.ReadAllBytes(Path.Combine(coreOutput,"restore-corpus783.json")));
@@ -63,6 +66,34 @@ internal static class RestoreCorpus904Tests
                 Check(rows.Any(x=>x.DatSha256==dat&&x.IniSha256==ini&&x.ProfileFormAdmitted),"each previously offered selected DATA/INI pair remains form-admitted");
             }
         }
+
+        // 946 property decision for all files, including the registered ones the
+        // core pass refuses. Counts are written before they are compared.
+        var counting=new LoadAdmission946Tests.CountingVfs(LoadAdmission946Tests.Vfs(root,output));
+        var decisions=new List<LoadAdmission946Tests.Decision>();var iniBytes=new Dictionary<string,byte[]>();
+        foreach(var entry in core.RootElement.GetProperty("cases").EnumerateArray())
+        {
+            string fixture=entry.GetProperty("Fixture").GetString()!,path=Path.Combine(root,fixture),iniPath=Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(path)!)!,"SYS4REG.INI");
+            byte[] dat=File.ReadAllBytes(path);
+            if(!iniBytes.TryGetValue(iniPath,out var ini))iniBytes.Add(iniPath,ini=File.ReadAllBytes(iniPath));
+            Check(LoadAdmission946Tests.Hash(dat)==entry.GetProperty("DatSha256").GetString()&&LoadAdmission946Tests.Hash(ini)==entry.GetProperty("IniSha256").GetString(),"946 decides the same bytes as the core pass");
+            var decision=LoadAdmission946Tests.Decide(counting,fixture,dat,ini);
+            var row=rows.SingleOrDefault(x=>x.Fixture==fixture);
+            if(decision.Result=="admitted"&&(row==null||row.Sources946!=null||row.SavedMode!=decision.Mode||row.SavedDays!=decision.Day))
+                decision=decision with{Result="source-refused",Refusal=row?.Sources946??"prepared mode/day differs"};
+            Check(decision.RegistryOnly,"946 decision resolved only registry metadata: "+fixture);
+            decisions.Add(decision);
+            Check(LoadAdmission946Tests.Hash(File.ReadAllBytes(path))==entry.GetProperty("DatSha256").GetString(),"946 input DAT unchanged");
+        }
+        foreach(var (path,ini) in iniBytes)Check(File.ReadAllBytes(path).AsSpan().SequenceEqual(ini),"946 input INI unchanged");
+        int Count946(string result,bool inputsA)=>decisions.Count(d=>d.Result==result&&(!inputsA||d.Fixture.StartsWith("Ported Game",StringComparison.Ordinal)));
+        object Summary946(bool inputsA)=>new{total=decisions.Count(d=>!inputsA||d.Fixture.StartsWith("Ported Game",StringComparison.Ordinal)),admitted=Count946("admitted",inputsA),story=Count946("story",inputsA),savedImages=Count946("saved-images",inputsA),registered=Count946("registered",inputsA),
+            other=decisions.Count(d=>d.Result is not ("admitted" or "story" or "saved-images" or "registered")&&(!inputsA||d.Fixture.StartsWith("Ported Game",StringComparison.Ordinal)))};
+        File.WriteAllText(Path.Combine(output,"admission946-corpus.json"),JsonSerializer.Serialize(new{inputsA=Summary946(true),all=Summary946(false),decisions,
+            scope="Property admission decision and pinned effective sources only; no callback, frame, Unity or gameplay acceptance."},new JsonSerializerOptions{WriteIndented=true}));
+        string Line946(bool inputsA)=>$"admitted{Count946("admitted",inputsA)}/story{Count946("story",inputsA)}/images{Count946("saved-images",inputsA)}/registered{Count946("registered",inputsA)}";
+        Console.WriteLine("ADMISSION946 inputsA:"+Line946(true)+" all:"+Line946(false)+" total"+decisions.Count);
+        Check(Line946(true)=="admitted150/story27/images1/registered1"&&Line946(false)=="admitted274/story53/images2/registered2"&&decisions.Count==331,"946 corpus decision counts");
         var families=rows.GroupBy(x=>new{x.SavedMode,x.Source,x.SourceSha256,x.PrimaryReloads,x.SecondaryReloads})
             .Select(g=>new{g.Key,count=g.Count(),admitted=g.Count(x=>x.ProfileFormAdmitted),firstRefusal=g.FirstOrDefault(x=>!x.ProfileFormAdmitted)?.FirstRefusal,
                 representative=g.OrderBy(x=>x.Fixture,StringComparer.Ordinal).First().Fixture}).ToArray();

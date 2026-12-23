@@ -28,7 +28,13 @@ internal sealed class Sys4CanonicalRestoreLive835:IDisposable
         UnityEngine.Debug.Log("CANONICAL_RESTORE835_WINDOW boundAfterOldRetirement=True sameDevice=True guarded=True shippingLoad=False");
     }
     internal void Committed(Sys4CanonicalUnityActivation activation)=>test?.Committed(activation);
-    internal void Stopped(GameTickResult tick)=>throw new InvalidOperationException("Restored user session stopped: "+tick.Status+"/"+tick.Trace.StopLabel);
+    internal void Stopped(GameTickResult tick)
+    {
+        if(test is Sys4CanonicalSaveDriver956 saves956){saves956.Stopped(tick);return;} // Its Title test expects 009.
+        // 009 returns to the Title, but only a session with development saves can hand its shared state over.
+        if(candidate!=null&&test==null&&Sys4CanonicalFieldDevelopment.Restart956(tick,candidate.Outcome.Client.Session.Core.Vm,true))return;
+        throw new InvalidOperationException("Restored user session stopped: "+tick.Status+"/"+tick.Trace.StopLabel);
+    }
     internal void Updated(Sys4CanonicalUnityView view)
     {
         if(test!=null){test.Updated(view);if(useDriverInput)return;}

@@ -27,11 +27,7 @@ public sealed partial class Sys4Vm
                 if(!NativeRestoreCallerBound788||nativeAdvLayouts==null||!nativeAdvLayouts.FreshBlockOwnership||
                     _nativeRangeRenderPass?.NativeRecordRegistry==null||_nativeInputCallbacks==null||_nativeInputShadowInvalid)
                     return Stop(Sys4NativeInitializationStop718.UnadmittedGraphics,at.Opcode);
-                if(at.Opcode==0x85)
-                {
-                    if(nativeAdvLayouts.TextHistoryCount!=0)return Stop(Sys4NativeInitializationStop718.UnadmittedGraphics,at.Opcode);
-                }
-                else
+                if(at.Opcode!=0x85)
                 {
                     int slot=values[0]==0?nativeAdvLayouts.CurrentSlot:values[0];
                     if((uint)slot>=10||at.Opcode==0x70&&(values[1]<=0||values[2]<=0||values[1]>=8388608||values[2]>=8388608))
@@ -41,7 +37,7 @@ public sealed partial class Sys4Vm
             try
             {
                 if(at.Opcode==0x85)
-                {EntryControlState.SetProgress(1);nativeAdvLayouts!.ClearEmptyTextHistory811();RenderQueueCommitCount++;}
+                {EntryControlState.SetProgress(1);ClearNativeHistory950();RenderQueueCommitCount++;}
                 else
                 {
                     string? error;bool ok=at.Opcode==0x21b?TrySceneControlInstruction(at,out error):

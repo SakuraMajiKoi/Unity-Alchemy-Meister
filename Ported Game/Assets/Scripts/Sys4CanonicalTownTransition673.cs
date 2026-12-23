@@ -35,7 +35,9 @@ internal static class Sys4CanonicalTownTransition673
     }
     internal static void PrepareImages(IReadOnlyDictionary<int,Sys4ResolvedScript> scripts,Sys4PreparedCachedImageLoader loader,Func<int,bool,Sys4NativeImageRgba> prepare)
     {
-        foreach(var item in PlanImages(scripts))if(!Sys4CanonicalScriptClosure.AppendUnmounted(item.Resource,scripts)&&!loader.HasVariant(item.Resource,0,item.Divided))prepare(item.Resource,item.Divided);
+        var items=PlanImages(scripts).Where(i=>!Sys4CanonicalScriptClosure.AppendUnmounted(i.Resource,scripts)).ToArray();
+        using var ahead953=loader.ReadAhead953(items);
+        foreach(var item in items)if(!loader.HasVariant(item.Resource,0,item.Divided))prepare(item.Resource,item.Divided);
     }
     internal static int[] PlanTransitionMusic851(IReadOnlyDictionary<int,Sys4ResolvedScript> scripts)
     {

@@ -65,7 +65,7 @@ public sealed partial class Sys4Vm
         if(slot<0||slot==_nativeInputSlot)return false;
         foreach(var frame in _externalFrames)if(frame.NativeInputSlot==slot)return false;
         if(!nativePreloadOccurrences.TryGetValue((slot,resource),out var pool)||pool.Count==0)return false;
-        var context=pool.Dequeue();
+        var context=pool.Dequeue();MarkNativeResourceOpen952(resource);
         DisposeNativeContextRecord(slot); //40E6B0 ->40E380.
         context.NativePreloaded=true;context.NativeLoadParent57FEC=_nativeInputSlot;
         context.NativeRestoreFlag59524=0;context.NativeFirstHistory71F30=-1;context.NativeLastHistory71FD0=-1;

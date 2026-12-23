@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "952",
+  "run": "CostB",
+  "title": "suites of the 952 integration that measure time",
+  "scope": "952 integration of 949 (slot store), 952 (shared files SAVE.DAT and RT.DAT, live save route) and 955 (thumbnail) on top of 954. Headless only, isolated folders: no player wiring, no shipping save, no Unity, native, frame-time, power-loss or gameplay acceptance.",
+  "subsystem": "native-save-load",
+  "changed": [
+    "Sys4NativeSaveStore949 and .Shared952: slot, shared-file and thumbnail publication, recovery, Abandon952",
+    "Sys4NativeSharedCapture952, Sys4NativeSharedPacket952 and Sys4NativeSharedProfile952: shared-file owners and encoder; startup import and catalog use",
+    "Sys4CanonicalSession.NativeSave952: Begin, Poll, Abandon",
+    "Sys4NativeSaveThumbnail955 and Sys4NativeSaveThumbnailCapture955: encoder and picture source",
+    "Review fixes G1 to G4 with corrections"
+  ],
+  "pins": {
+    "sources": [
+      "Ported Game/Assets/Scripts/**/*.cs",
+      "Ported Game/Assets/Editor/*.cs",
+      "Tools/Probes/CombatBoundaryProbe/*.cs",
+      "Tools/Probes/CombatBoundaryProbe/CombatBoundaryProbe.csproj",
+      "Doc/Game Systems/OpcodeInventory.json",
+      "Ported Game/Assets/Plugins/x86_64/sys4_integer_kernel.dll",
+      "Ported Game/Assets/Plugins/x86_64/sys4_target_raster.dll",
+      "Ported Game/Build/KamidoriPort_Data/Managed/I18N.dll",
+      "Ported Game/Build/KamidoriPort_Data/Managed/I18N.CJK.dll"
+    ]
+  },
+  "headless": {
+    "dotnet": "C:/Program Files/dotnet/dotnet.exe",
+    "sdkVersion": "8.0.403",
+    "project": "Tools/Probes/CombatBoundaryProbe/CombatBoundaryProbe.csproj",
+    "assembly": "CombatBoundaryProbe.dll",
+    "timeoutSeconds": 240,
+    "reason": "One frozen probe binary for every stage. 949, 952 and 955 changed runtime sources, so no earlier binary proves this state.",
+    "reaches": "CombatBoundaryProbe compiles the changed runtime sources.",
+    "stages": [
+      {
+        "name": "store949",
+        "mode": "--save-store949",
+        "timeoutSeconds": 600,
+        "reason": "The numbered-file store of 949 is the base of 952.",
+        "reaches": "Genuine packets, refusals, concurrency, faults, kills and wait times of the 949 route."
+      },
+      {
+        "name": "storeCost952",
+        "mode": "--stage952-store-cost",
+        "timeoutSeconds": 400,
+        "reason": "The numbered, shared and thumbnail files are published by the changed store.",
+        "reaches": "Cost of the save steps, run without other load."
+      },
+      {
+        "name": "pictureCost",
+        "mode": "--stage952-picture-cost",
+        "timeoutSeconds": 400,
+        "reason": "New picture source at the save instruction.",
+        "reaches": "Cost of taking and encoding the picture."
+      }
+    ]
+  }
+}

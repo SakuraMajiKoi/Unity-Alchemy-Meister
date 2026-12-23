@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "id": "960",
+  "run": "MenusA",
+  "title": "957 menus after a load",
+  "scope": "960 integration of 957 and 959 with two review fixes on composed base 958 version 4. Headless only, isolated folders: no Unity, native, frame-time, power-loss, shipping-save or gameplay acceptance.",
+  "subsystem": "native-save-load",
+  "changed": [
+    "957 menu images decoded outside the load, restored text, image cancellation; load admission and image oracle tests",
+    "959 save list pictures of proved origin only, notice of a failed save, user launcher, empty created surfaces in the test raster library, with review fixes 1 (damaged own picture file, pictures option refused in plans) and 2 (notice in front)",
+    "960 test only: at least 300 images recorded at load, stage names for the 957 suites"
+  ],
+  "pins": {
+    "sources": [
+      "Ported Game/Assets/Scripts/**/*.cs",
+      "Ported Game/Assets/Editor/*.cs",
+      "Tools/Probes/CombatBoundaryProbe/*.cs",
+      "Tools/Probes/CombatBoundaryProbe/CombatBoundaryProbe.csproj",
+      "Doc/Game Systems/OpcodeInventory.json",
+      "Ported Game/Assets/Plugins/x86_64/sys4_integer_kernel.dll",
+      "Ported Game/Assets/Plugins/x86_64/sys4_target_raster.dll",
+      "Ported Game/Build/KamidoriPort_Data/Managed/I18N.dll",
+      "Ported Game/Build/KamidoriPort_Data/Managed/I18N.CJK.dll"
+    ]
+  },
+  "headless": {
+    "dotnet": "C:/Program Files/dotnet/dotnet.exe",
+    "sdkVersion": "8.0.403",
+    "project": "Tools/Probes/CombatBoundaryProbe/CombatBoundaryProbe.csproj",
+    "assembly": "CombatBoundaryProbe.dll",
+    "timeoutSeconds": 240,
+    "reason": "One frozen probe binary for every stage. 957 and 959 changed runtime sources, so no earlier binary proves this state.",
+    "reaches": "CombatBoundaryProbe compiles the changed runtime sources.",
+    "stages": [
+      {
+        "name": "entries1",
+        "mode": "--stage952-menu957-entries-1",
+        "timeoutSeconds": 500,
+        "reason": "957 leaves the menu images to play and reads them ahead.",
+        "reaches": "Field save 1: every menu entry opens; no preparation after input is ready."
+      },
+      {
+        "name": "entries2",
+        "mode": "--stage952-menu957-entries-2",
+        "timeoutSeconds": 500,
+        "reason": "957 leaves the menu images to play and reads them ahead.",
+        "reaches": "Map save 2: every menu entry opens; no preparation after input is ready."
+      },
+      {
+        "name": "entries5",
+        "mode": "--stage952-menu957-entries-5",
+        "timeoutSeconds": 500,
+        "reason": "957 leaves the menu images to play and reads them ahead.",
+        "reaches": "Town save 5: every menu entry opens; no preparation after input is ready."
+      },
+      {
+        "name": "entries32",
+        "mode": "--stage952-menu957-entries-32",
+        "timeoutSeconds": 500,
+        "reason": "957 leaves the menu images to play and reads them ahead.",
+        "reaches": "Workshop save 32: every menu entry opens; no preparation after input is ready."
+      },
+      {
+        "name": "equivalence1",
+        "mode": "--stage952-menu957-equivalence-1",
+        "timeoutSeconds": 500,
+        "reason": "957 leaves the menu images to play and reads them ahead.",
+        "reaches": "Field save 1: menu frames equal those with every image prepared at load."
+      },
+      {
+        "name": "equivalence2",
+        "mode": "--stage952-menu957-equivalence-2",
+        "timeoutSeconds": 500,
+        "reason": "957 leaves the menu images to play and reads them ahead.",
+        "reaches": "Map save 2: menu frames equal those with every image prepared at load."
+      },
+      {
+        "name": "equivalence32",
+        "mode": "--stage952-menu957-equivalence-32",
+        "timeoutSeconds": 500,
+        "reason": "957 leaves the menu images to play and reads them ahead.",
+        "reaches": "Workshop save 32: menu frames equal those with every image prepared at load."
+      },
+      {
+        "name": "admission957",
+        "mode": "--stage952-menu957-admission",
+        "timeoutSeconds": 300,
+        "reason": "957 leaves the menu images to play and reads them ahead.",
+        "reaches": "Admission and refusals of menu images."
+      },
+      {
+        "name": "text957",
+        "mode": "--stage952-menu957-text",
+        "timeoutSeconds": 500,
+        "reason": "957 leaves the menu images to play and reads them ahead.",
+        "reaches": "Restored text cells of six saves."
+      },
+      {
+        "name": "textUnusual957",
+        "mode": "--stage952-menu957-text-unusual",
+        "timeoutSeconds": 300,
+        "reason": "957 leaves the menu images to play and reads them ahead.",
+        "reaches": "Unusual saved strings."
+      },
+      {
+        "name": "closure2",
+        "mode": "--stage952-menu957-closure-2",
+        "timeoutSeconds": 300,
+        "reason": "957 leaves the menu images to play and reads them ahead.",
+        "reaches": "Image closure of save 2."
+      },
+      {
+        "name": "closure5",
+        "mode": "--stage952-menu957-closure-5",
+        "timeoutSeconds": 300,
+        "reason": "957 leaves the menu images to play and reads them ahead.",
+        "reaches": "Image closure of save 5."
+      },
+      {
+        "name": "closure32",
+        "mode": "--stage952-menu957-closure-32",
+        "timeoutSeconds": 300,
+        "reason": "957 leaves the menu images to play and reads them ahead.",
+        "reaches": "Image closure of save 32."
+      },
+      {
+        "name": "closure133",
+        "mode": "--stage952-menu957-closure-133",
+        "timeoutSeconds": 300,
+        "reason": "957 leaves the menu images to play and reads them ahead.",
+        "reaches": "Image closure of save 133."
+      },
+      {
+        "name": "stageLists",
+        "mode": "--stage952-menu957-stage-lists",
+        "timeoutSeconds": 600,
+        "reason": "957 leaves the menu images to play and reads them ahead.",
+        "reaches": "Stage lists of seven saves."
+      },
+      {
+        "name": "organize23",
+        "mode": "--stage952-menu957-organize-23",
+        "timeoutSeconds": 500,
+        "reason": "957 leaves the menu images to play and reads them ahead.",
+        "reaches": "ORGANIZE of save 23."
+      },
+      {
+        "name": "organize41",
+        "mode": "--stage952-menu957-organize-41",
+        "timeoutSeconds": 500,
+        "reason": "957 leaves the menu images to play and reads them ahead.",
+        "reaches": "ORGANIZE of save 41."
+      },
+      {
+        "name": "reader-failed-load",
+        "mode": "--stage952-menu957-reader-failed-load",
+        "timeoutSeconds": 300,
+        "reason": "957 leaves the menu images to play and reads them ahead.",
+        "reaches": "Menu image reader, case failed-load."
+      },
+      {
+        "name": "reader-second-load",
+        "mode": "--stage952-menu957-reader-second-load",
+        "timeoutSeconds": 300,
+        "reason": "957 leaves the menu images to play and reads them ahead.",
+        "reaches": "Menu image reader, case second-load."
+      },
+      {
+        "name": "reader-dispose",
+        "mode": "--stage952-menu957-reader-dispose",
+        "timeoutSeconds": 300,
+        "reason": "957 leaves the menu images to play and reads them ahead.",
+        "reaches": "Menu image reader, case dispose."
+      },
+      {
+        "name": "reader-missing",
+        "mode": "--stage952-menu957-reader-missing",
+        "timeoutSeconds": 300,
+        "reason": "957 leaves the menu images to play and reads them ahead.",
+        "reaches": "Menu image reader, case missing."
+      },
+      {
+        "name": "reader-locked",
+        "mode": "--stage952-menu957-reader-locked",
+        "timeoutSeconds": 300,
+        "reason": "957 leaves the menu images to play and reads them ahead.",
+        "reaches": "Menu image reader, case locked."
+      },
+      {
+        "name": "reader-garbage",
+        "mode": "--stage952-menu957-reader-garbage",
+        "timeoutSeconds": 300,
+        "reason": "957 leaves the menu images to play and reads them ahead.",
+        "reaches": "Menu image reader, case garbage."
+      },
+      {
+        "name": "reader-truncated",
+        "mode": "--stage952-menu957-reader-truncated",
+        "timeoutSeconds": 300,
+        "reason": "957 leaves the menu images to play and reads them ahead.",
+        "reaches": "Menu image reader, case truncated."
+      },
+      {
+        "name": "reader-empty",
+        "mode": "--stage952-menu957-reader-empty",
+        "timeoutSeconds": 300,
+        "reason": "957 leaves the menu images to play and reads them ahead.",
+        "reaches": "Menu image reader, case empty."
+      }
+    ]
+  }
+}

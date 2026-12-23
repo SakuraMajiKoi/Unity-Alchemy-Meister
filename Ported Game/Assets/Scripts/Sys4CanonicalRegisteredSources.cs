@@ -91,8 +91,11 @@ internal sealed class Sys4CanonicalRegisteredSources
         if(ns!=0&&!mounted.Contains(ns))throw new AdmissionFailure("Append resource access requires its mounted namespace.");
     }
     internal IReadOnlyVfs Guard(IReadOnlyVfs vfs)=>new Guarded(vfs,this);
-    private sealed class Guarded : IReadOnlyVfs,IReadOnlyVfsResourceCatalog,IReadOnlyVfsAppendMounts
+    private sealed class Guarded : IReadOnlyVfs,IReadOnlyVfsResourceCatalog,IReadOnlyVfsAppendMounts,IReadOnlyVfsConcurrentReads953,IReadOnlyVfsFileStamps953
     {
+        public IDisposable? KeepFileStamps953()=>(inner as IReadOnlyVfsFileStamps953)?.KeepFileStamps953();
+        // The admission tables are complete before a guard exists and only read by it.
+        public bool ConcurrentReads953=>inner is IReadOnlyVfsConcurrentReads953 {ConcurrentReads953:true};
         private readonly IReadOnlyVfs inner;private readonly Sys4CanonicalRegisteredSources admission;
         internal Guarded(IReadOnlyVfs inner,Sys4CanonicalRegisteredSources admission){this.inner=inner;this.admission=admission;}
         private void DemandName(string logicalId)

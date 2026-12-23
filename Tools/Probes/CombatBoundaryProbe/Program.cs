@@ -8,6 +8,7 @@ using Kamidori.Vfs;
 try
 {
 ProbeProcessSafety.Initialize();
+args=StageModes952.Expand(args);
 if(args.Length==3&&args[2]=="--persistent-config918"){PersistentConfig918Tests.Run(args[0],args[1]);return;}
 if(args.Length==3&&args[2]=="--persistent-state918"){PersistentState918Tests.Run(args[0],args[1]);return;}
 if(args.Length==3&&args[2]=="--persistent-effects919"){PersistentWorkshop919Tests.Run(args[0],args[1]);return;}
@@ -26,6 +27,8 @@ if(args.Length==3&&args[2]=="--repeat-load-role933"){RepeatedLoadRole933Tests.Ru
 if(args.Length==3&&args[2]=="--load-cost934"){LoadCosts934Tests.Run(args[1]);return;}
 if(args.Length==3&&args[2]=="--glyph-batch935"){GlyphBatch935Tests.Run(args[1]);return;}
 if(args.Length==3&&args[2]=="--font-query936"){FontQuery936Tests.Run(args[1]);return;}
+if(args.Length==4&&args[2]=="--glyph-realization953"){GlyphRealization953Tests.Run(args[3]);return;}
+if(args.Length==3&&args[2]=="--glyph-facts953"){GlyphRealization953Tests.Facts();return;}
 if(args.Length==3&&args[2]=="--packet-selection937"){PacketSelection937Tests.Run(args[1]);return;}
 if(args.Length==3&&args[2]=="--immutable-glyph939"){ImmutableGlyph939Tests.Run(args[1]);return;}
 if(args.Length==3&&args[2]=="--text-tokens940"){TextTokens940Tests.Run(args[1]);return;}
@@ -36,6 +39,14 @@ if(args.Length==3&&args[2]=="--save-boundary943"){RestoreSession788Tests.Run(arg
 if(args.Length==3&&args[2]=="--save-boundary944"){RestoreSession788Tests.Run(args[0],args[1],true,true,owned832:true,fixture907:"Ported Game\\Saves\\NativeImport710\\InputsA\\SAVE\\SAVE05.DAT",saveBoundary943:true,captureFrames944:true);return;}
 if(args.Length==3&&args[2]=="--save-capture945"){RestoreSession788Tests.Run(args[0],args[1],true,true,owned832:true,fixture907:"Ported Game\\Saves\\NativeImport710\\InputsA\\SAVE\\SAVE02.DAT",capture945:true);return;}
 if(args.Length==3&&args[2]=="--workshop-save-capture945"){RestoreSession788Tests.Run(args[0],args[1],true,true,owned832:true,fixture907:"Ported Game\\Saves\\NativeImport710\\InputsA\\SAVE\\SAVE32.DAT",capture945:true);return;}
+if(args.Length==4&&args[2]=="--review952-live"){NativeSaveReload954Tests.Review(args[0],args[1],int.Parse(args[3]));return;}
+if(args.Length==3&&args[2]=="--review952-cost"){NativeSaveReload954Tests.ReviewCost(args[0],args[1]);return;}
+if(args.Length==4&&args[2]=="--review952-files"){NativeSaveStore949Tests.Review(args[0],args[1],args[3]);return;}
+if(args.Length==3&&args[2]=="--save-thumbnail955-store949"){SaveThumbnail955StoreTests.Run(args[0],args[1]);return;}
+if(args.Length>=3&&args[2].StartsWith("--save-store949",StringComparison.Ordinal)){NativeSaveStore949Tests.Run(args);return;}
+if(args.Length>=3&&args[2].StartsWith("--shared-store952",StringComparison.Ordinal)){NativeSaveStore949Tests.Run952(args);return;}
+if(args.Length>=3&&args[2].StartsWith("--shared-live952",StringComparison.Ordinal)){NativeSaveReload954Tests.Live952(args);return;}
+if(args.Length==3&&args[2]=="--shared-roundtrip952"){NativeSharedSave952Tests.RoundTrip(args[0],args[1]);return;}
 if(args.Length==3&&args[2]=="--source-alias945"){SourceIdentityAlias945Tests.Run(args[1]);return;}
 if(args.Length==3&&args[2]=="--native-frame-capture944"){NativeFrameCapture944Tests.Run(args[1]);return;}
 if(args.Length==3&&args[2]=="--font-region940-original")
@@ -72,6 +83,51 @@ if(args.Length==3&&args[2]=="--restore-text910"){RestoreText910Tests.Run(args[0]
 if(args.Length==3&&args[2]=="--restore-story-actions910"){RestoreStoryFamily907Tests.Run(args[0],args[1],true);return;}
 if(args.Length==4&&args[2]=="--restore-story-case909"){RestoreSession788Tests.Run(args[0],args[1],true,true,owned832:true,story879:true,fixture907:args[3],firstFamily907:true);return;}
 if(args.Length==3&&args[2]=="--restore-story-families907"){RestoreStoryFamily907Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--save-thumbnail955"){SaveThumbnail955Tests.Run(args[0],args[1]);return;}
+if(args.Length==4&&args[2]=="--save-thumbnail955-live"){SaveThumbnail955Tests.Live(args[0],args[1],args[3]);return;}
+if(args.Length==4&&args[2]=="--save-thumbnail955-pairs"){SaveThumbnail955PairTests.Run(args[0],args[1],args[3]);return;}
+if(args.Length==3&&args[2]=="--load-admission946"){LoadAdmission946Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--restore-modes-corpus946"){RestoreModes946Tests.Run(args[0],args[1]);return;}
+if(args.Length==4&&args[2]=="--restore-modes-corpus946"){RestoreModes946Tests.Run(args[0],args[1],args[3]);return;}
+if(args.Length==3&&args[2]=="--restore-field-batch946"){RestoreModes946Tests.Run(args[0],args[1],"field");return;}
+if(args.Length==3&&args[2]=="--native-save-roundtrip947"){NativeSaveRoundtrip947Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--native-save-live948"){NativeSaveLive948Tests.Start(args[0],args[1]);return;}
+if(args.Length>=3&&args[2].StartsWith("--save956",StringComparison.Ordinal)){NativeSaveReload954Tests.Run956(args);return;}
+if(args.Length==3&&args[2]=="--native-save-reload954"){NativeSaveReload954Tests.Start(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--native-save-town954"){NativeSaveReload954Tests.StartTown(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--native-save-truth954"){NativeSaveTruth954Tests.Run(args[0],args[1]);return;}
+if(args.Length==4&&args[2]=="--menu-image-closure957"){MenuImageClosure957Tests.Run(args[0],args[1],args[3]);return;}
+if(args.Length==4&&args[2]=="--menu-image-cost957"){MenuImageClosure957Tests.Cost(args[0],args[1],args[3]);return;}
+if(args.Length==4&&args[2]=="--menu-image-reader957"){MenuImageReader957Tests.Run(args[0],args[1],args[3]);return;}
+if(args.Length==4&&args[2]=="--menu-image-passes962"){MenuImagePasses962Tests.Run(args[0],args[1],args[3]);return;}
+if(args.Length==4&&args[2]=="--menu-stage-lists957"){MenuImageReader957Tests.StageLists(args[0],args[1],args[3]);return;}
+if(args.Length==4&&args[2]=="--menu-organize957"){MenuImageReader957Tests.Organize(args[0],args[1],args[3]);return;}
+if(args.Length==4&&args[2]=="--menu-equivalence957"){MenuEntries957Tests.Equivalence(args[0],args[1],args[3]);return;}
+if(args.Length==4&&args[2]=="--menu-admission957"){MenuEntries957Tests.Admission(args[0],args[1],args[3]);return;}
+if(args.Length==3&&args[2]=="--menu-furniture-saves957"){MenuEntries957Tests.FurnitureSaves(args[0]);return;}
+if(args.Length==4&&args[2]=="--menu-furniture957"){MenuEntries957Tests.Furniture(args[0],args[1],args[3]);return;}
+if(args.Length==4&&args[2]=="--restored-text957"){RestoredText957Tests.Run(args[0],args[1],args[3]);return;}
+if(args.Length==4&&args[2]=="--restored-text-unusual957"){RestoredText957Tests.Unusual(args[0],args[1],int.Parse(args[3]));return;}
+if(args.Length==4&&args[2]=="--menu-entries957"){MenuEntries957Tests.Run(args[0],args[1],args[3]);return;}
+if(args.Length==4&&args[2]=="--audit963-coverage"){Audit963Tests.Coverage(args[0],args[1],args[3]);return;}
+if(args.Length==3&&args[2]=="--audit963-ahead"){Audit963Tests.Ahead(args[0]);return;}
+if(args.Length==4&&args[2]=="--audit963-fields"){Audit963Tests.Run(args[0],args[1],args[3]);return;}
+if(args.Length==4&&args[2]=="--restored-play963"){RestoredPlay963Tests.Run(args[0],args[1],args[3]);return;}
+if(args.Length==3&&args[2]=="--equip-route963"){RestoredMovies963Tests.Route(args[0],args[1]);return;}
+if(args.Length==4&&args[2]=="--restored-movies963"){RestoredMovies963Tests.Run(args[0],args[1],args[3]);return;}
+if(args.Length==3&&args[2]=="--town-menu-tabs954"){TownMenuTabs954Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--story-refusal946"){StoryRefusal946Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--admitted-play946"){StoryRefusal946Tests.Play(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--map-sheets946"){MapSheets946Tests.Run(args[0],args[1]);return;}
+if(args.Length==4&&args[2]=="--load-cost953"){LoadCost953Tests.Run(args[0],args[1],args[3]);return;}
+if(args.Length==3&&args[2]=="--load-caches963"){LoadCaches963Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--save-costs963"){SaveCosts963Tests.Run(args[0]);return;}
+if(args.Length==3&&args[2]=="--sha256-bytes961"){Sha256Bytes961Tests.Run();return;}
+if(args.Length==4&&args[2]=="--font-graph-keys961"){int bad961=0;foreach(int slot in args[3].Split(',').Select(int.Parse))LoadCost953Tests.Load(args[0],Path.Combine(args[1],"g"+slot),slot,0,null,s=>bad961+=FontGraphKeys961Tests.Check(s.Fonts!.Session.Graph));if(bad961!=0)throw new InvalidDataException("Graph961 failures: "+bad961);return;}
+if(args.Length==3&&args[2]=="--load-oracles953"){LoadOracles953Tests.Run(args[0],args[1]);return;}
+if(args.Length==4&&args[2]=="--load-state953"){LoadCost953Tests.State(args[0],args[1],args[3]);return;}
+if(args.Length==4&&args[2]=="--glyph-stability953"){GlyphStability953Tests.Run(args[0],args[1],args[3]);return;}
+if(args.Length==4&&args[2]=="--load-textures953"){LoadCost953Tests.Textures(args[0],args[1],args[3]);return;}
 if(args.Length==3&&args[2]=="--restore-corpus904"){RestoreCorpus904Tests.Run(args[0],args[1]);return;}
 if(args.Length==3&&args[2]=="--vm-cost902"){VmCost902Tests.Run(args[0],args[1]);return;}
 if(args.Length==3&&args[2]=="--saved-image-reload877"){SavedImageReload877Tests.Run(args[0],args[1]);return;}
@@ -205,6 +261,10 @@ if(args.Length==3&&args[2]=="--arena684-audit"){Arena684Audit.Run(args[0],args[1
 if(args.Length==3&&args[2]=="--scenario-deferred683"){CanonicalScenarioStages606Tests.Run(args[1],true);return;}
 if(args.Length==3&&args[2]=="--vn679-audit"){VisualNovel679Audit.Run(args[0],args[1]);return;}
 if(args.Length==3&&args[2]=="--vn679-image-table"){VisualNovel679Audit.ImageTable(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--native-history950"){History950Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--native-history950-sessions"){History950SessionTests.All(args[0],args[1]);return;}
+if(args.Length==4&&args[2] is "--native-history950-session" or "--native-history950-story"){History950SessionTests.Start(args[0],args[1],args[3],args[2].EndsWith("story"));return;}
+if(args.Length==4&&args[2]=="--native-history950-registry"){History950SessionTests.Registry(args[0],args[1],args[3]);return;}
 if(args.Length==3&&args[2]=="--vn679-controls"){VisualNovel679ControlTests.Run(args[0],args[1]);VisualNovel679HistoryTests.Run(args[1]);return;}
 if(args.Length==3&&args[2]=="--workshop678-skip"){Workshop678SkipTests.Run(args[0],args[1]);return;}
 if(args.Length==3&&args[2]=="--workshop677-text"){Workshop677TextTests.Run(args[0],args[1]);return;}

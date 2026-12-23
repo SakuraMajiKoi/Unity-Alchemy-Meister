@@ -15,7 +15,7 @@ internal static class RestoreStoryFrame892Tests
         Check(black.Where((v,n)=>v!=(n%4==3?255:0)).Count()==0&&guard.Captures==1,"black evidence supplied independently of real framebuffer readback");
         bool refused=false;try{vm.StepFrame(1);}catch(InvalidOperationException){refused=true;}
         Check(refused,"public incomplete candidate still refuses normal execution");
-        var files=Sys4CanonicalRuntimeFiles.LoadMovieVideo657(Path.Combine(root,"Tools/Artifacts/Frontend576/CodexLoad814A/Build/KamidoriPort_Data/StreamingAssets",Sys4CanonicalRuntimeFiles.MovieVideo657Directory));
+        var files=Sys4CanonicalRuntimeFiles.LoadMovieVideo657(Path.Combine(root,"Tools/Artifacts/Frontend576/CodexLoad945A/Build/KamidoriPort_Data/StreamingAssets",Sys4CanonicalRuntimeFiles.MovieVideo657Directory));
         session.AttachNativeRestoreMovieFrame817(preparation,files);session.PrepareNativeRestoreFontRegion838();
         Sys4CanonicalRestoreProbe828.Result? result=null;
         try

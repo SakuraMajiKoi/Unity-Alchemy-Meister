@@ -25,6 +25,7 @@ internal sealed class Sys4NativeLoadBoundary737
     private readonly Sys4NativeSharedSnapshot762 shared;
     private readonly Sys4NativeReadTextDb.Snapshot764 readText;
     private readonly Sys4NativeSoundPreferenceSnapshot923 preferences923;
+    private readonly Sys4NativeCatalogUse952? catalog952; //Independent copy of the caller's set at the load.
     private Sys4NativeLoadBoundary737(Sys4Vm vm,Sys4Script script,Sys4Instruction at,
         Sys4NativeBgmFadeManager.Snapshot730 snapshot,Sys4NativeLoadPreparation733 preparation,
         uint random,uint hostFlags,int slot,long frameCount,Sys4NativeSharedSnapshot762 sharedSnapshot,Sys4NativeReadTextDb.Snapshot764 readTextSnapshot,int observedVoice14908,
@@ -37,10 +38,12 @@ internal sealed class Sys4NativeLoadBoundary737
         preferences923=preferences;
         voice14908=observedVoice14908;
         Runtime788=runtime;callerDevice788=device;callerView788=view;
+        catalog952=vm.NativeCatalogUse952?.Copy();
     }
     internal static Sys4NativeLoadBoundary737 Prepare(Sys4Vm caller,Sys4Script source,Sys4Instruction at,
         IReadOnlyVfs vfs,ReadOnlySpan<byte> dat,ReadOnlySpan<byte> ini,int maximumBytes,int maximumSourceBytes,
-        Sys4NativeDeviceInput? device788=null,Sys4PreparedConfiguredViewHost? view788=null,int admittedSlot837=Sys4CanonicalLoadCaller736.SafeTownSlot)
+        Sys4NativeDeviceInput? device788=null,Sys4PreparedConfiguredViewHost? view788=null,int admittedSlot837=Sys4CanonicalLoadCaller736.SafeTownSlot,
+        Sys4CanonicalLoadAdmission946? admission946=null)
     {
         if(caller==null||source==null||at==null)throw new ArgumentNullException();
         var observed=caller.CaptureNativeLoadCaller737(source,at);
@@ -53,13 +56,18 @@ internal sealed class Sys4NativeLoadBoundary737
         var shared=caller.CaptureNativeLoadShared762(source,at,maximumBytes);
         var readText=caller.CaptureNativeLoadReadText764(source,at,maximumBytes);
         var preferences=caller.AudioState.CaptureNativeSoundPreferences923(maximumBytes);
-        if(!Sys4CanonicalLoadCaller736.AdmittedSlot837(admittedSlot837)||!Sys4CanonicalLoadCaller736.LoadContext(caller,admittedSlot837)||
+        // Without an inspected admission only the hash-pinned fixtures qualify.
+        if(!(admission946==null?Sys4CanonicalLoadCaller736.PinnedSlot(admittedSlot837):Sys4CanonicalLoadCaller736.AdmittedSlot837(admittedSlot837))||!Sys4CanonicalLoadCaller736.LoadContext(caller,admittedSlot837)||
             !caller.TryGetLocalInteger(0x13b,out int slot)||slot!=admittedSlot837)
             throw new InvalidOperationException("Private diagnostic requires its admitted Title Load slot.");
+        admission946?.RequireInput(admittedSlot837,dat,ini);
         int? Arity(uint op)=>Sys4StartupOpcodeCatalog.TryGet(op,out var row)?row.ArgumentCount:null;
-        var prepared=Sys4NativeLoadPreparation733.Prepare(vfs,dat,ini,Arity,maximumBytes,maximumSourceBytes,preferences);
+        var prepared=Sys4NativeLoadPreparation733.Prepare(vfs,dat,ini,Arity,maximumBytes,maximumSourceBytes,preferences,admission946==null?null:admission946.RequireFrames);
+        if(admission946!=null&&Sys4CanonicalLoadAdmission946.CheckSources(prepared)!=admission946.Mode)
+            throw new InvalidOperationException("Slot946 prepared mode differs from its inspection.");
         prepared.Candidate.BindNativeSavedShared762(shared);
         prepared.Candidate.BindNativeSavedReadText764(readText);
+        prepared.Candidate.BindNativeSavedProfile952(caller,prepared);
         var boundary=new Sys4NativeLoadBoundary737(caller,source,at,observed,prepared,random,hostFlags,input,frameCount,shared,readText,voice14908,runtime,device788,view788,preferences);
         boundary.RequireCallerUnchanged(); // Refuse before publishing a changed observation.
         return boundary;
@@ -85,6 +93,7 @@ internal sealed class Sys4NativeLoadBoundary737
         caller.RequireNativeLoadSharedUnchanged762(source,instruction,shared);
         caller.RequireNativeLoadReadTextUnchanged764(source,instruction,readText);
         caller.AudioState.RequireNativeSoundPreferencesUnchanged923(preferences923);
+        if(catalog952!=null&&!catalog952.Matches(caller.NativeCatalogUse952!))throw new InvalidOperationException("Private load changed the observed caller catalog flags.");
         caller.RequireNativeRestoreCallerUnchanged788(Runtime788,source,instruction,callerDevice788,callerView788);
     }
     internal void RequireCaller834(Sys4Vm owner)

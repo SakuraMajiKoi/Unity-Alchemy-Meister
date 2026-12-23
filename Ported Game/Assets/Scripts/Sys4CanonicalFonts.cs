@@ -50,6 +50,7 @@ internal sealed class Sys4CanonicalFonts
     // FIELD-side font closure: from the start nodes, every authored state op (0x75 sizes, 0x2BD weights, 0x2DB aspects, 0x1A5 catalog-present
     // faces, plain kind0 rebuild) is prepared canonically (byte-identical results reuse the existing node) to a fixpoint. Used at startup and by
     // 664 development font-selection extensions on an unsealed graph.
+    internal static string Key963(string text)=>string.Join("-",text.Select(c=>((int)c).ToString(System.Globalization.CultureInfo.InvariantCulture)));
     internal static HashSet<int> CloseOver(Sys4PreparedNativeFontGraph graph, IEnumerable<int> starts, int[] sizes, int[] weights, int[] aspects, string[] faces, int bound = 4096)
     {
         var pending = new Queue<int>(starts); var visited = new HashSet<int>();
@@ -67,6 +68,7 @@ internal sealed class Sys4CanonicalFonts
         bool followInit2, bool prepareCatalog, Func<CatalogInputs>? catalogInputs,bool prepareRestoreClosure789=false,CatalogInputs? restoreCatalog793=null,string[]? restoreFaces793=null,
         Sys4PreparedNativeFontCatalog.Snapshot794? observedCatalog794=null,bool prepareRestoreText820=false)
     {
+        using var facts953 = Sys4GdiFontFacts953.Begin();
         var r = new Sys4CanonicalFonts();
         var font = Sys4IndexReader.ReadStartupValue(settings, "Font")!;
         Require(font != null && font.AsSpan().SequenceEqual(Sys4TextEncoding.ShiftJis.GetBytes(ProfileFace)), "effective compiled Font is the supported profile face");
@@ -105,51 +107,64 @@ internal sealed class Sys4CanonicalFonts
         var gdi = Sys4PreparedNativeFontRebuild.Prepare(0, Enumerable.Range(0, 4).Select(layout.CopyRecord).ToArray(), layout);
         var initial = r.Initial = new Sys4PreparedNativeFontNode(layout, gdi, Sys4PreparedNativeFontFamilyHistory.PrepareBootstrap(font), ProfileFace, 24, 0, 0, -1, 0, recordKnownness: bootstrap.CopyFontLayoutKnownness());
         var graph = r.Graph = new Sys4PreparedNativeFontGraph(initial, catalog, 0, 1, 1, 0);
-        var node = graph.PrepareTransition(0, 0, 24, 0, 0, initial.Face); node = graph.PrepareTransition(node, 0, 24, 0, 1, initial.Face); graph.PrepareRepeatedRebuild(node);
-        if (followInit2)
-        {
-            var sizedNode = graph.PrepareTransition(node, 1, 22, 0, 1, initial.Face);
-            var colorNode = graph.PrepareTransition(sizedNode, 0, 22, 0, 1, initial.Face);
-            var weightNode = graph.PrepareTransition(colorNode, 0, 22, 0, 1, initial.Face);
-            graph.PrepareRepeatedRebuild(weightNode);
-            if (prepareCatalog)
-                foreach (var preparedFace in r.AuthoredFaces.Append(initial.Face).Distinct())
-                {
-                    var ansiFace = Sys4TextEncoding.ShiftJis.GetBytes(preparedFace); if (catalog.FindAnsi(ansiFace, ansiFace.Length) < 0) continue;
-                    var familyNode = graph.PrepareTransition(weightNode, 2, 22, 0, 1, preparedFace); var boldNode = graph.PrepareTransition(familyNode, 0, 22, 700, 1, preparedFace);
-                    var boldFollow = graph.PrepareTransition(boldNode, 0, 22, 700, 1, preparedFace); graph.PrepareRepeatedRebuild(boldFollow);
-                    // GAMESTART hover word0x187D: 0x75(22) re-selects size22 on the reached bold node, then 0x76/0x77 colour rebuilds.
-                    var gsSized = graph.PrepareTransition(boldFollow, 1, 22, 700, 1, preparedFace); graph.PrepareRepeatedRebuild(gsSized); r.SizedNodes.Add(gsSized);
-                    // SYSTEM4 ADV loop label_47E 0x75(22)@0x125C re-selects size22 on that node every iteration (306C==2 skips set-font).
-                    graph.PrepareRepeatedSizeRebuild(gsSized);
-                }
-        }
+        // 963: the inputs of all startup transitions come first, so that a later load can take the kept result of the same ones.
         // FIELD-side font closure: from the reached sized nodes, every authored state op of the prepared script closure (0x75 literal sizes, 0x2BD weights 0/700,
         // 0x1A5 catalog-present configured faces, plain kind0 colour/0x78 rebuilds) is prepared canonically (byte-identical results reuse the existing node) to a fixpoint.
         var fontClosureWatch = System.Diagnostics.Stopwatch.StartNew();
-        if (r.SizedNodes.Count > 0)
+        bool sized963 = followInit2 && prepareCatalog && r.AuthoredFaces.Append(initial.Face).Distinct().Any(f => { var b = Sys4TextEncoding.ShiftJis.GetBytes(f); return catalog.FindAnsi(b, b.Length) >= 0; });
+        int[] sizes = Array.Empty<int>(), weights = sizes, aspects = sizes; string[] faces = Array.Empty<string>();
+        if (sized963)
         {
             var ins = closure.Values.SelectMany(s => s.Script.Instructions).ToArray();
-            var sizes = ins.Where(i => i.Opcode == 0x75 && i.ArgumentCount == 1 && i.Argument(0).Type == 0).Select(i => unchecked((int)i.Argument(0).RawValue)).Distinct().OrderBy(x => x).ToArray();
-            var weights = ins.Where(i => i.Opcode == 0x2bd && i.ArgumentCount == 1 && i.Argument(0).Type == 0).Select(i => i.Argument(0).RawValue != 0 ? 700 : 0).Distinct().OrderBy(x => x).ToArray();
-            var aspects = ins.Where(i => i.Opcode == 0x2db && i.ArgumentCount == 1).Select(i => { Require(i.Argument(0).Type == 0, "literal 0x2DB aspect"); return unchecked((int)i.Argument(0).RawValue); }).Distinct().OrderBy(x => x).ToArray();
+            sizes = ins.Where(i => i.Opcode == 0x75 && i.ArgumentCount == 1 && i.Argument(0).Type == 0).Select(i => unchecked((int)i.Argument(0).RawValue)).Distinct().OrderBy(x => x).ToArray();
+            weights = ins.Where(i => i.Opcode == 0x2bd && i.ArgumentCount == 1 && i.Argument(0).Type == 0).Select(i => i.Argument(0).RawValue != 0 ? 700 : 0).Distinct().OrderBy(x => x).ToArray();
+            aspects = ins.Where(i => i.Opcode == 0x2db && i.ArgumentCount == 1).Select(i => { Require(i.Argument(0).Type == 0, "literal 0x2DB aspect"); return unchecked((int)i.Argument(0).RawValue); }).Distinct().OrderBy(x => x).ToArray();
             // SELFONT.BIN@0x2E68 (config font chooser) selects an enumerated local face string: not cold-preparable, fails closed if reached.
             Require(closure.Values.Where(s => s.LogicalId != "SELFONT.BIN").SelectMany(s => s.Script.Instructions).Where(i => i.Opcode == 0x1a5).All(i => i.Argument(0).Type == 5 && i.Argument(0).RawValue is 0x279 or 0x27A),
                 "prepared closure 0x1A5 operands are only the configured faces 0x279/0x27A");
-            var faces = r.AuthoredFaces.Distinct().Where(f => { var b = Sys4TextEncoding.ShiftJis.GetBytes(f); return catalog.FindAnsi(b, b.Length) >= 0; }).OrderBy(f => f, StringComparer.Ordinal).ToArray();
-            var visited = CloseOver(graph, r.SizedNodes, sizes, weights, aspects, faces);
-            if(prepareRestoreText820)r.RestoreTextNodes820=visited.OrderBy(n=>n).ToArray();
-            r.ClosurePrepared = true; r.ClosureNodes = visited.Count; r.ClosureFaceNames = faces; r.ClosureGraphNodes = graph.Count; r.ClosureMerges = graph.CanonicalMergeCount; r.ClosureSizes = sizes; r.ClosureWeights = weights; r.ClosureAspects = aspects; r.ClosureFaces = faces.Length;
+            faces = r.AuthoredFaces.Distinct().Where(f => { var b = Sys4TextEncoding.ShiftJis.GetBytes(f); return catalog.FindAnsi(b, b.Length) >= 0; }).OrderBy(f => f, StringComparer.Ordinal).ToArray();
+        }
+        var sizedNodes = r.SizedNodes;
+        var kept963 = graph.Stage963("startup:" + followInit2 + ":" + prepareCatalog + ":" + string.Join("/", r.AuthoredFaces.Select(Key963)) + ":" + string.Join(",", sizes) + ":" + string.Join(",", weights) + ":" + string.Join(",", aspects) + ":" + string.Join("/", faces.Select(Key963)), () =>
+        {
+            var node = graph.PrepareTransition(0, 0, 24, 0, 0, initial.Face); node = graph.PrepareTransition(node, 0, 24, 0, 1, initial.Face); graph.PrepareRepeatedRebuild(node);
+            if (followInit2)
+            {
+                var sizedNode = graph.PrepareTransition(node, 1, 22, 0, 1, initial.Face);
+                var colorNode = graph.PrepareTransition(sizedNode, 0, 22, 0, 1, initial.Face);
+                var weightNode = graph.PrepareTransition(colorNode, 0, 22, 0, 1, initial.Face);
+                graph.PrepareRepeatedRebuild(weightNode);
+                if (prepareCatalog)
+                    foreach (var preparedFace in r.AuthoredFaces.Append(initial.Face).Distinct())
+                    {
+                        var ansiFace = Sys4TextEncoding.ShiftJis.GetBytes(preparedFace); if (catalog.FindAnsi(ansiFace, ansiFace.Length) < 0) continue;
+                        var familyNode = graph.PrepareTransition(weightNode, 2, 22, 0, 1, preparedFace); var boldNode = graph.PrepareTransition(familyNode, 0, 22, 700, 1, preparedFace);
+                        var boldFollow = graph.PrepareTransition(boldNode, 0, 22, 700, 1, preparedFace); graph.PrepareRepeatedRebuild(boldFollow);
+                        // GAMESTART hover word0x187D: 0x75(22) re-selects size22 on the reached bold node, then 0x76/0x77 colour rebuilds.
+                        var gsSized = graph.PrepareTransition(boldFollow, 1, 22, 700, 1, preparedFace); graph.PrepareRepeatedRebuild(gsSized); sizedNodes.Add(gsSized);
+                        // SYSTEM4 ADV loop label_47E 0x75(22)@0x125C re-selects size22 on that node every iteration (306C==2 skips set-font).
+                        graph.PrepareRepeatedSizeRebuild(gsSized);
+                    }
+            }
+            Require(sized963 == sizedNodes.Count > 0, "sized nodes follow from the catalogue");
+            return new[] { sizedNodes.ToArray(), sized963 ? CloseOver(graph, sizedNodes, sizes, weights, aspects, faces).OrderBy(n => n).ToArray() : Array.Empty<int>() };
+        });
+        if (sized963)
+        {
+            if (sizedNodes.Count == 0) sizedNodes.AddRange(kept963[0]);
+            var visited = kept963[1];
+            if(prepareRestoreText820)r.RestoreTextNodes820=(int[])visited.Clone();
+            r.ClosurePrepared = true; r.ClosureNodes = visited.Length; r.ClosureFaceNames = faces; r.ClosureGraphNodes = graph.Count; r.ClosureMerges = graph.CanonicalMergeCount; r.ClosureSizes = sizes; r.ClosureWeights = weights; r.ClosureAspects = aspects; r.ClosureFaces = faces.Length;
         }
         r.ClosureMilliseconds = fontClosureWatch.Elapsed.TotalMilliseconds;
         if(prepareRestoreClosure789&&!prepareRestoreText820)
         {
             var instructions=closure.Values.SelectMany(s=>s.Script.Instructions).ToArray();
-            var sizes=instructions.Where(i=>i.Opcode==0x75&&i.ArgumentCount==1&&i.Argument(0).Type==0).Select(i=>unchecked((int)i.Argument(0).RawValue)).Distinct().ToArray();
-            var aspects=instructions.Where(i=>i.Opcode==0x2db&&i.ArgumentCount==1&&i.Argument(0).Type==0).Select(i=>unchecked((int)i.Argument(0).RawValue)).Distinct().ToArray();
-            var faces=(restoreFaces793??Array.Empty<string>()).Append(initial.Face).Distinct().Where(face=>{
+            var sizes789=instructions.Where(i=>i.Opcode==0x75&&i.ArgumentCount==1&&i.Argument(0).Type==0).Select(i=>unchecked((int)i.Argument(0).RawValue)).Distinct().ToArray();
+            var aspects789=instructions.Where(i=>i.Opcode==0x2db&&i.ArgumentCount==1&&i.Argument(0).Type==0).Select(i=>unchecked((int)i.Argument(0).RawValue)).Distinct().ToArray();
+            var faces789=(restoreFaces793??Array.Empty<string>()).Append(initial.Face).Distinct().Where(face=>{
                 var raw=Sys4TextEncoding.ShiftJis.GetBytes(face);return catalog.EnumerationPrepared&&catalog.FindAnsi(raw,raw.Length)>=0;}).ToArray();
-            r.RestoreTextNodes820=CloseOver(graph,new[]{0},sizes,new[]{0,700},aspects,faces).OrderBy(n=>n).ToArray();
+            r.RestoreTextNodes820=CloseOver(graph,new[]{0},sizes789,new[]{0,700},aspects789,faces789).OrderBy(n=>n).ToArray();
         }
         if(prepareRestoreText820)Require(prepareRestoreClosure789&&r.RestoreTextNodes820.Length>0,
             "restoration text uses the ordinary prepared font recipe, not a Cartesian bootstrap closure");

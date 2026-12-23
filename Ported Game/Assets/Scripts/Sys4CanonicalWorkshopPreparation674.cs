@@ -43,6 +43,8 @@ internal static class Sys4CanonicalWorkshopPreparation674
         return result.Distinct().OrderBy(x=>x).ToArray();
     }
     internal static void PrepareImages(IReadOnlyDictionary<int,Sys4ResolvedScript> scripts,Sys4PreparedCachedImageLoader loader,Func<int,bool,Sys4NativeImageRgba> prepare)
-    {foreach(var id in PlanImages(scripts))if(!loader.HasVariant(id,0,false))prepare(id,false);}
+    {
+        var ids=PlanImages(scripts).ToArray();using var ahead953=loader.ReadAhead953(ids);
+        foreach(var id in ids)if(!loader.HasVariant(id,0,false))prepare(id,false);}
 }
 }

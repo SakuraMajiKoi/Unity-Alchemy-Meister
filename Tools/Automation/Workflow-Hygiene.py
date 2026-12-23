@@ -114,6 +114,57 @@ def select(root, change, catalog):
 
 REGISTRY = 'Doc/WorkflowFailures.json'
 
+# A line that opens with an exception or assertion type (Python, .NET, Unity rethrow, probe "FAIL:" prefix).
+EXCEPTION_LINE = re.compile(r'^\W*(?:(?:FAIL|Unhandled exception|Rethrow as)\b[:.]?\s*)*(?:[A-Za-z_]\w*\.)*'
+                            r'[A-Za-z_]\w*(?:Exception|Error|Exit|Interrupt|TimeoutExpired)(?:`\d+)?\s*(?::|$)')
+COMPILER_LINE = re.compile(r'\berror\s+[A-Z]{2,}\d+\s*:')
+# Stack frames, source carets, separators and build timers describe a failure's surroundings, not the failure.
+NOISE_LINE = re.compile(r'^\s*(?:at\s.*|File ".*|[-=~^\s]*|--- .* ---|Traceback \(most recent call last\):|'
+                        r'(?:Time Elapsed|Verstrichene Zeit)\b.*|\d+ (?:Warning|Error)\(s\)|\(Filename: .*)$')
+
+
+def json_reason(raw):
+    """Reason, else status, of the last status-bearing JSON object that starts a line; None without one."""
+    found, at, decoder = [], 0, json.JSONDecoder()
+    for start in re.finditer(r'(?m)^\s*\{', raw):
+        if start.start() < at:
+            continue  # nested in an object that was already read
+        try:
+            value, at = decoder.raw_decode(raw, start.end() - 1)
+        except ValueError:
+            continue
+        found.append(value)
+    status = next((x['status'] for x in reversed(found) if isinstance(x.get('status'), str) and x['status'].strip()), None)
+    # A reason belongs to the failure only if it came with that status, or if no object has a status.
+    return next((x['reason'] for x in reversed(found) if x.get('status') == status and isinstance(x.get('reason'), str) and x['reason'].strip()), status)
+
+
+def failure_signature(raw):
+    """Last meaningful exception, assertion or compiler-error line of a complete diagnostic; never blank.
+
+    Trailing blank lines, stack frames and build timers are skipped. The line itself is kept verbatim so contract,
+    operand and workload distinctions survive; the full diagnostic still belongs in raw_signature.
+    """
+    lines = raw.splitlines()
+    hits = [n for n, line in enumerate(lines)
+            if (EXCEPTION_LINE.search(line) or COMPILER_LINE.search(line)) and not NOISE_LINE.match(line)]
+    if hits:
+        n = hits[-1]
+        line = lines[n].strip()
+        if re.fullmatch(r'[\w.]+:?', line):
+            # "AssertionError" alone names no contract; the traceback prints the failing source line just above it.
+            code = [x.strip() for x in lines[max(0, n - 3):n] if not NOISE_LINE.match(x)]
+            if code:
+                line = line.rstrip(':') + ': ' + code[-1]
+        return line
+    rest = [line.strip() for line in lines if not NOISE_LINE.match(line)]
+    if not rest:
+        raise ValueError('Failure diagnostic has no meaningful line; retain and name the actual error')
+    if re.search(r'\w', rest[-1]):
+        return rest[-1]
+    # Only a bracket: the end of a multi-line JSON diagnostic.
+    return json_reason(raw) or next((line for line in reversed(rest) if re.search(r'\w', line)), rest[-1])
+
 
 def record_failure(root, event, registry):
     ref = event['evidence']
@@ -124,6 +175,8 @@ def record_failure(root, event, registry):
     # Unknown build is NOT a wildcard. Separate unidentifiable runs by occurrence.
     build_key = event.get('build') or 'unknown:' + occurrence_id
     signature = event['normalized_signature']
+    if not isinstance(signature, str) or not signature.strip():
+        raise ValueError('Blank failure signature refused; use failure_signature(raw) for ' + ref['path'])
     ident = key([event['test'], build_key, event['subsystem'], signature])
     family = key([event['test'], event['subsystem'], signature])
     owner = registry.setdefault('occurrence_owners', {})

@@ -27,6 +27,8 @@ internal sealed partial class Sys4CanonicalSession
             throw new InvalidOperationException("Continuation preparation requires observed message and font configuration.");
         if(preparation.PrefixAttempted||journal.IsReplay||journal.Time!=caller.Time)
             throw new NotSupportedException("Restore construction requires a fresh live development route.");
+        if(preparation.RefuseStory946&&(guardedStory907||!prepareContinuation820))
+            throw new NotSupportedException("Slot946 restores only an ordinary continuation with its story refusal.");
         if(guardedStory907)
         {
             if(!prepareContinuation820)throw new InvalidOperationException("Early guarded story requires its continuation services.");
@@ -39,6 +41,7 @@ internal sealed partial class Sys4CanonicalSession
             Vfs=preparation.GuardedVfs788,System4=system4,Settings=preparation.CopyIndex788(),DrawMode=1,InputOrdinal=ordinal}};
         try
         {
+            r.BindNativeEngine954();
             var vm=preparation.Candidate;
             if(guardedStory907)
             {
@@ -78,8 +81,13 @@ internal sealed partial class Sys4CanonicalSession
                     ResetBlocks=true,PrepareStartupImages=true,PrepareBackground=true,PrepareDeviceBindings=true,
                     PrepareSharedCanvas=true,PrepareScriptSlots=true,PrepareOpening=false});
             costs934?.Record("cold-images");
-            if(prepareContinuation820)Sys4CanonicalAdvText.ResetBlocks(vm,r.Cold.AdvLayouts,core.Registry);
-            else r.Cold.AdvLayouts.InitializeFreshBlockOwnership();
+            // Not ResetBlocks: it also adds blank graphics records0 and1, a cold
+            // startup fixture without a native counterpart in the load. The saved
+            // registry stays exact (950); authored commands create their records.
+            r.Cold.AdvLayouts.InitializeFreshBlockOwnership();
+            if(prepareContinuation820)vm.TextState.SetNativeField7207C(1);
+            // Native1A1 loads the history (40FC5A) before CALLBACK_LOAD can run.
+            r.Cold.AdvLayouts.RestoreHistory950(preparation.SavedHistory950);
             var identity=preparation.Sources.Single(s=>string.Equals(s.LogicalId,"SYSTEM4.BIN",StringComparison.OrdinalIgnoreCase));
             r.Closure.Add(unchecked((int)identity.Id),new Sys4ResolvedScript(unchecked((int)identity.Id),identity.LogicalId,system4));
             var faces=new System.Collections.Generic.List<string>();
@@ -99,6 +107,7 @@ internal sealed partial class Sys4CanonicalSession
             if(prepareContinuation820)r.PrepareNativeRestoreContinuation820(preparation,caller,faces.ToArray(),catalog793,observedCatalog794,opaqueRestoreStory908:guardedStory907,costs934:costs934);
             else r.Fonts=Sys4CanonicalFonts.Prepare(vm,core.Registry.Surfaces,r.seams.Settings,r.Closure,false,false,null,
                 prepareRestoreClosure789:true,restoreCatalog793:catalog793,restoreFaces793:faces.ToArray(),observedCatalog794:observedCatalog794);
+            if(preparation.RefuseStory946)r.InstallStoryRefusal946(preparation); // Before any saved or callback instruction runs.
             r.SavedImageReload877=savedImages877;
             if(guardedStory907)r.InstallNativeRestoreStoryEarly907(preparation);
             savedImages877.Apply(core.Registry.Surfaces,(id,key)=>{

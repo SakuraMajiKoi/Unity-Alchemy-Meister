@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "id": "946",
+  "subsystem": "native-save-load",
+  "changed": [
+    "Slot admission by saved facts and the manual/guarded Title startup option (946)",
+    "Story refusal around the restored VM script resolver (946)",
+    "Append map sheets in the canonical map planner (946)",
+    "Native message history restored, trimmed and cleared (950); blank graphics records no longer registered",
+    "Offline 947 save encoder (no runtime caller)"
+  ],
+  "pins": {
+    "sources": [
+      "Ported Game/Assets/Scripts/**/*.cs",
+      "Ported Game/Assets/Editor/*.cs"
+    ],
+    "protected": [
+      "Ported Game/Saves/NativeImport710/InputsA/**/*",
+      "Original Save Games/**/*"
+    ]
+  },
+  "run": "UnityF",
+  "title": "pinned load regressions and Workshop capture",
+  "scope": "946 two-load, guarded story 66, Map, Field and Workshop save-capture 945 regressions on the frozen 946D player. Guarded agent run only. No native, whole-corpus, physical-input, save-writing, 2 s, 33 ms or C3 acceptance.",
+  "unity": {
+    "name": "CodexLoad946D",
+    "reuse": true,
+    "reason": "The 945A player predates the slot admission, story refusal and map sheets, so no existing binary can run or regress them.",
+    "reaches": "Compiles every pinned Unity source into one player."
+  },
+  "players": [
+    {
+      "name": "CodexLoad946CostsD",
+      "timeoutSeconds": 680,
+      "script": "Tools/Automation/Test-TitleRestore944Frames.py",
+      "reason": "Shared restore preparation, load boundary, Title startup and map planner changed after 945A; its binary cannot show that this pinned route still works.",
+      "reaches": "Title 32 Workshop, System/Load 05 Town, one day, both retirements; the 934 observer exports load stages.",
+      "driver": {
+        "flag": "--canonical-restore-second-load932",
+        "sources": [
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Manual836.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Restore834.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreLive835.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreViewDriver834.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalSecondLoad932.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalSecondLoadRequest932.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFrameCapture944Probe.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreUnity834.cs"
+        ]
+      },
+      "frameCostsOmitted": "Frames are measured from the exported journals into this milestone's UnityMeasure folder as proposed ledger entries; the shared FrameBudgetLedger is written by its owner, not by this run."
+    },
+    {
+      "name": "CodexLoad946MessageD",
+      "timeoutSeconds": 680,
+      "script": "Tools/Automation/Test-TitleRestore930Message.py",
+      "reason": "Shared restore preparation, load boundary, Title startup and map planner changed after 945A; its binary cannot show that this pinned route still works.",
+      "reaches": "Guarded Title 66: black before publication, one acknowledgement, choice, retirement.",
+      "driver": {
+        "flag": "--canonical-original-story897",
+        "sources": [
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Manual836.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Restore834.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreLive835.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreViewDriver834.cs"
+        ]
+      },
+      "frameCostsOmitted": "Frames are measured from the exported journals into this milestone's UnityMeasure folder as proposed ledger entries; the shared FrameBudgetLedger is written by its owner, not by this run."
+    },
+    {
+      "name": "CodexLoad946MapD",
+      "timeoutSeconds": 680,
+      "script": "Tools/Automation/Test-TitleRestore940Modes.py",
+      "reason": "Shared restore preparation, load boundary, Title startup and map planner changed after 945A; its binary cannot show that this pinned route still works.",
+      "reaches": "Title 02 Map Mode with the new map-sheet preparation, then Town, retirement.",
+      "driver": {
+        "flag": "--canonical-original-map837",
+        "sources": [
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Manual836.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Restore834.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreLive835.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreViewDriver834.cs"
+        ]
+      },
+      "frameCostsOmitted": "Frames are measured from the exported journals into this milestone's UnityMeasure folder as proposed ledger entries; the shared FrameBudgetLedger is written by its owner, not by this run.",
+      "scriptArgs": [
+        "map"
+      ]
+    },
+    {
+      "name": "CodexLoad946FieldD",
+      "timeoutSeconds": 680,
+      "script": "Tools/Automation/Test-TitleRestore940Modes.py",
+      "reason": "Shared restore preparation, load boundary, Title startup and map planner changed after 945A; its binary cannot show that this pinned route still works.",
+      "reaches": "Title 01 Field Mode, minimap action, retirement.",
+      "driver": {
+        "flag": "--canonical-original-field855",
+        "sources": [
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Manual836.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Restore834.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreLive835.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreViewDriver834.cs"
+        ]
+      },
+      "frameCostsOmitted": "Frames are measured from the exported journals into this milestone's UnityMeasure folder as proposed ledger entries; the shared FrameBudgetLedger is written by its owner, not by this run.",
+      "scriptArgs": [
+        "field"
+      ]
+    },
+    {
+      "name": "CodexLoad946SaveD",
+      "timeoutSeconds": 600,
+      "reason": "Shared restore preparation, load boundary, Title startup and map planner changed after 945A; its binary cannot show that this pinned route still works.",
+      "reaches": "Title original32, Workshop/System/Save, empty row 0, confirmation, 19E through the production bridge.",
+      "capturePolicy": "Only safe title688.png and save945-first-workshop.rgba. No framebuffer thumbnail copy, protected entry, focus, global input or desktop capture.",
+      "driver": {
+        "flag": "--canonical-workshop-save-capture945",
+        "sources": [
+          "Ported Game/Assets/Scripts/Sys4CanonicalWorkshopSaveProbe945.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalSecondLoad932.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Manual836.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Restore834.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreLive835.cs",
+          "Ported Game/Assets/Scripts/DevelopmentFixtures/CanonicalTitleLoad736.cs"
+        ],
+        "retainedLogs": [
+          "Tools/Artifacts/Frontend576/CodexLoad945SaveC/Player.log"
+        ]
+      },
+      "args": [
+        "-screen-fullscreen",
+        "0",
+        "-screen-width",
+        "1024",
+        "-screen-height",
+        "576",
+        "-logFile",
+        "{run}/Player.log",
+        "--canonical-diagnostic-quiet",
+        "--canonical-field-development",
+        "--canonical-frame-journal",
+        "{run}/frame-journal.tsv",
+        "--canonical-field-report",
+        "{run}/Reference",
+        "--canonical-title-development",
+        "--canonical-appends",
+        "--canonical-title-restore790-test",
+        "--canonical-shared-startup767-test",
+        "--canonical-title-restore836-startup-test",
+        "--canonical-original-workshop873",
+        "--canonical-restore-second-load932",
+        "--canonical-load-preparation-cost934",
+        "--registered-scene-safety",
+        "--canonical-workshop-save-capture945"
+      ],
+      "verify": {
+        "complete": "CANONICAL_SAVE945_COMPLETE ownerRetired=True soundRetired=True timingRetired=True guarded=True",
+        "expectExit": true,
+        "markers": [
+          {
+            "id": "title",
+            "text": "CANONICAL_MANUAL836_TITLE_READY visible=True initializing=False inputHandedOff=True manualStartupBranch=True guarded=True"
+          },
+          {
+            "id": "page",
+            "text": "CANONICAL_TITLE_LOAD873_PAGE page=3 row=2 slot=32 guarded=True"
+          },
+          {
+            "id": "verified",
+            "text": "CANONICAL_RESTORE834_VERIFIED savedMode=6 savedDay=0 receiptReady=True firstUnityFrameReady=True callerUnchanged=True guarded=True shippingLoad=False"
+          },
+          {
+            "id": "window",
+            "text": "CANONICAL_RESTORE835_WINDOW boundAfterOldRetirement=True sameDevice=True guarded=True shippingLoad=False",
+            "count": 1
+          },
+          {
+            "id": "first",
+            "text": "CANONICAL_SECOND932_FIRST_COMMITTED mode=6 firstSlot=32 guarded=True"
+          },
+          {
+            "id": "staged",
+            "pattern": "CANONICAL_SAVE945_STAGED source=SAVE\\.BIN byte=13296 cutoff=(?P<cutoff>\\d+) inputSlot=(?P<inputSlot>\\d+) slot=0 frames=(?P<frames>\\d+) valueBytes=(?P<valueBytes>\\d+) hash=(?P<valueHash>[0-9a-f]{64}) childExcluded=True nativeReader=True quarantinedCopy=True writerRefused=True completePacket=False stateFileWritten=False ordinaryUnityUpdate=True guarded=True",
+            "example": "CANONICAL_SAVE945_STAGED source=SAVE.BIN byte=13296 cutoff=1 inputSlot=3 slot=0 frames=2 valueBytes=37778791 hash=0000000000000000000000000000000000000000000000000000000000000000 childExcluded=True nativeReader=True quarantinedCopy=True writerRefused=True completePacket=False stateFileWritten=False ordinaryUnityUpdate=True guarded=True",
+            "count": 1
+          }
+        ],
+        "order": [
+          "title",
+          "verified",
+          "window",
+          "first",
+          "staged",
+          "complete"
+        ],
+        "checks": [
+          "cutoff < inputSlot",
+          "frames == cutoff + 1",
+          "valueBytes > 0"
+        ],
+        "files": [
+          {
+            "path": "Reference/save945-first-workshop.rgba",
+            "bytes": 2359296
+          },
+          {
+            "path": "Reference/save945-stage.txt",
+            "contains": [
+              "completePacket=False stateFileWritten=False writerRefused=True",
+              "source=17736 parent=0 block=0 code=-1"
+            ]
+          },
+          {
+            "path": "Reference/EmptyListing945",
+            "emptyDirectory": true
+          }
+        ],
+        "images": [
+          "Reference/title688.png",
+          "Reference/save945-first-workshop.rgba"
+        ],
+        "onMarker": [
+          {
+            "text": "CANONICAL_FIELD_DEVELOPMENT_PREPARED",
+            "createDirectory": "Reference/EmptyListing945"
+          }
+        ]
+      },
+      "frameCostsOmitted": "Frames are measured from the exported journals into this milestone's UnityMeasure folder as proposed ledger entries; the shared FrameBudgetLedger is written by its owner, not by this run."
+    }
+  ]
+}

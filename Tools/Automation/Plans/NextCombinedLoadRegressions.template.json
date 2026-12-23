@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "id": "<ID>",
+  "subsystem": "native-save-load",
+  "changed": [
+    "<FILL: what the combined build changes, one line each>"
+  ],
+  "pins": {
+    "sources": [
+      "Ported Game/Assets/Scripts/**/*.cs",
+      "Ported Game/Assets/Editor/*.cs"
+    ],
+    "protected": [
+      "Ported Game/Saves/NativeImport710/InputsA/**/*",
+      "Original Save Games/**/*"
+    ]
+  },
+  "run": "<RUN>",
+  "title": "five mandatory load regressions, test raster library, private desktop",
+  "scope": "<ID> five guarded regressions (two loads, story 66, map, field, Workshop save capture) on the next combined build. Run label: test raster library, private desktop. It shows the port with the Direct3D 9Ex library, never the shipped raster library, frame times, focus or physical input. No save writing, native, whole-corpus, 2 s, 33 ms or C3 acceptance.",
+  "unity": {
+    "name": "CodexLoad<ID><BUILD>",
+    "reason": "The next combined build contains the reviewed 946, 950 and save patches; no existing binary can regress them.",
+    "reaches": "Compiles every pinned Unity source into one player.",
+    "testRaster": {
+      "identity": "<FILL: identity.json of a fresh Build-TestRasterEx9.py run>",
+      "librarySha256": "<FILL: librarySha256 of that identity>",
+      "reason": "Plain Direct3D 9 cannot create a device on the private desktop.",
+      "reaches": "Replaces only sys4_target_raster.dll in a copied build folder."
+    }
+  },
+  "players": [
+    {
+      "name": "CodexLoad<ID>Costs<RUN>",
+      "timeoutSeconds": 680,
+      "script": "Tools/Automation/Test-TitleRestore944Frames.py",
+      "reason": "Mandatory open regression: shared restore preparation, load boundary, Title startup and map planner changed after 945A, and no 946 build has run this route.",
+      "reaches": "Title 32 Workshop, System/Load 05 Town, one day, both retirements; the 934 observer exports load stages.",
+      "driver": {
+        "flag": "--canonical-restore-second-load932",
+        "sources": [
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Manual836.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Restore834.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreLive835.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreViewDriver834.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalSecondLoad932.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalSecondLoadRequest932.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFrameCapture944Probe.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreUnity834.cs"
+        ]
+      },
+      "frameCostsOmitted": "Private-desktop frames with the test library are not valid for timing acceptance."
+    },
+    {
+      "name": "CodexLoad<ID>Message<RUN>",
+      "timeoutSeconds": 680,
+      "script": "Tools/Automation/Test-TitleRestore930Message.py",
+      "reason": "Mandatory open regression: shared restore preparation, load boundary, Title startup and map planner changed after 945A, and no 946 build has run this route.",
+      "reaches": "Guarded Title 66: black before publication, one acknowledgement, choice, retirement.",
+      "driver": {
+        "flag": "--canonical-original-story897",
+        "sources": [
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Manual836.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Restore834.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreLive835.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreViewDriver834.cs"
+        ]
+      },
+      "frameCostsOmitted": "Private-desktop frames with the test library are not valid for timing acceptance."
+    },
+    {
+      "name": "CodexLoad<ID>Map<RUN>",
+      "timeoutSeconds": 680,
+      "script": "Tools/Automation/Test-TitleRestore940Modes.py",
+      "reason": "Mandatory open regression: shared restore preparation, load boundary, Title startup and map planner changed after 945A, and no 946 build has run this route.",
+      "reaches": "Title 02 Map Mode with the new map-sheet preparation, then Town, retirement.",
+      "driver": {
+        "flag": "--canonical-original-map837",
+        "sources": [
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Manual836.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Restore834.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreLive835.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreViewDriver834.cs"
+        ]
+      },
+      "frameCostsOmitted": "Private-desktop frames with the test library are not valid for timing acceptance.",
+      "scriptArgs": [
+        "map"
+      ]
+    },
+    {
+      "name": "CodexLoad<ID>Field<RUN>",
+      "timeoutSeconds": 680,
+      "script": "Tools/Automation/Test-TitleRestore940Modes.py",
+      "reason": "Mandatory open regression: shared restore preparation, load boundary, Title startup and map planner changed after 945A, and no 946 build has run this route.",
+      "reaches": "Title 01 Field Mode, minimap action, retirement.",
+      "driver": {
+        "flag": "--canonical-original-field855",
+        "sources": [
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Manual836.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Restore834.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreLive835.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreViewDriver834.cs"
+        ]
+      },
+      "frameCostsOmitted": "Private-desktop frames with the test library are not valid for timing acceptance.",
+      "scriptArgs": [
+        "field"
+      ]
+    },
+    {
+      "name": "CodexLoad<ID>Save<RUN>",
+      "timeoutSeconds": 600,
+      "reason": "Mandatory open regression: shared restore preparation, load boundary, Title startup and map planner changed after 945A, and no 946 build has run this route.",
+      "reaches": "Title original32, Workshop/System/Save, empty row 0, confirmation, 19E through the production bridge.",
+      "capturePolicy": "Only safe title688.png and save945-first-workshop.rgba. No framebuffer thumbnail copy, protected entry, focus, global input or desktop capture.",
+      "driver": {
+        "flag": "--canonical-workshop-save-capture945",
+        "sources": [
+          "Ported Game/Assets/Scripts/Sys4CanonicalWorkshopSaveProbe945.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalSecondLoad932.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Manual836.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Restore834.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreLive835.cs",
+          "Ported Game/Assets/Scripts/DevelopmentFixtures/CanonicalTitleLoad736.cs"
+        ],
+        "retainedLogs": [
+          "Tools/Artifacts/Frontend576/CodexLoad945SaveC/Player.log"
+        ]
+      },
+      "args": [
+        "-screen-fullscreen",
+        "0",
+        "-screen-width",
+        "1024",
+        "-screen-height",
+        "576",
+        "-logFile",
+        "{run}/Player.log",
+        "--canonical-diagnostic-quiet",
+        "--canonical-field-development",
+        "--canonical-frame-journal",
+        "{run}/frame-journal.tsv",
+        "--canonical-field-report",
+        "{run}/Reference",
+        "--canonical-title-development",
+        "--canonical-appends",
+        "--canonical-title-restore790-test",
+        "--canonical-shared-startup767-test",
+        "--canonical-title-restore836-startup-test",
+        "--canonical-original-workshop873",
+        "--canonical-restore-second-load932",
+        "--canonical-load-preparation-cost934",
+        "--registered-scene-safety",
+        "--canonical-workshop-save-capture945"
+      ],
+      "verify": {
+        "complete": "CANONICAL_SAVE945_COMPLETE ownerRetired=True soundRetired=True timingRetired=True guarded=True",
+        "expectExit": true,
+        "markers": [
+          {
+            "id": "title",
+            "text": "CANONICAL_MANUAL836_TITLE_READY visible=True initializing=False inputHandedOff=True manualStartupBranch=True guarded=True"
+          },
+          {
+            "id": "page",
+            "text": "CANONICAL_TITLE_LOAD873_PAGE page=3 row=2 slot=32 guarded=True"
+          },
+          {
+            "id": "verified",
+            "text": "CANONICAL_RESTORE834_VERIFIED savedMode=6 savedDay=0 receiptReady=True firstUnityFrameReady=True callerUnchanged=True guarded=True shippingLoad=False"
+          },
+          {
+            "id": "window",
+            "text": "CANONICAL_RESTORE835_WINDOW boundAfterOldRetirement=True sameDevice=True guarded=True shippingLoad=False",
+            "count": 1
+          },
+          {
+            "id": "first",
+            "text": "CANONICAL_SECOND932_FIRST_COMMITTED mode=6 firstSlot=32 guarded=True"
+          },
+          {
+            "id": "staged",
+            "pattern": "CANONICAL_SAVE945_STAGED source=SAVE\\.BIN byte=13296 cutoff=(?P<cutoff>\\d+) inputSlot=(?P<inputSlot>\\d+) slot=0 frames=(?P<frames>\\d+) valueBytes=(?P<valueBytes>\\d+) hash=(?P<valueHash>[0-9a-f]{64}) childExcluded=True nativeReader=True quarantinedCopy=True writerRefused=True completePacket=False stateFileWritten=False ordinaryUnityUpdate=True guarded=True",
+            "example": "CANONICAL_SAVE945_STAGED source=SAVE.BIN byte=13296 cutoff=1 inputSlot=3 slot=0 frames=2 valueBytes=37778791 hash=0000000000000000000000000000000000000000000000000000000000000000 childExcluded=True nativeReader=True quarantinedCopy=True writerRefused=True completePacket=False stateFileWritten=False ordinaryUnityUpdate=True guarded=True",
+            "count": 1
+          }
+        ],
+        "order": [
+          "title",
+          "verified",
+          "window",
+          "first",
+          "staged",
+          "complete"
+        ],
+        "checks": [
+          "cutoff < inputSlot",
+          "frames == cutoff + 1",
+          "valueBytes > 0"
+        ],
+        "files": [
+          {
+            "path": "Reference/save945-first-workshop.rgba",
+            "bytes": 2359296
+          },
+          {
+            "path": "Reference/save945-stage.txt",
+            "contains": [
+              "completePacket=False stateFileWritten=False writerRefused=True",
+              "source=17736 parent=0 block=0 code=-1"
+            ]
+          },
+          {
+            "path": "Reference/EmptyListing945",
+            "emptyDirectory": true
+          }
+        ],
+        "images": [
+          "Reference/title688.png",
+          "Reference/save945-first-workshop.rgba"
+        ],
+        "onMarker": [
+          {
+            "text": "CANONICAL_FIELD_DEVELOPMENT_PREPARED",
+            "createDirectory": "Reference/EmptyListing945"
+          }
+        ]
+      },
+      "frameCostsOmitted": "Private-desktop frames with the test library are not valid for timing acceptance."
+    }
+  ],
+  "pending": [
+    {
+      "name": "save-exit-restart-load",
+      "reason": "Mandatory, not implemented: save, exit the process, start again and load that save. Needs an enabled guarded writer and its driver. Until this entry is replaced by a real stage the milestone ends INCOMPLETE."
+    }
+  ]
+}

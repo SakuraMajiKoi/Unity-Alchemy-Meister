@@ -49,6 +49,7 @@ internal sealed partial class Sys4NativeAdvText
  internal void RenderHistory(int slot,int first,uint flags)
  {
   if((uint)first>=(uint)layouts.TextHistoryCount)return;
+  layouts.DemandDisplayable950(first);
   if(flags!=0)throw new NotSupportedException("Native history render flags outside verified zero domain");
   if(!sealedPreparation||Device9D738!=1||Native548==0||vm.TextState.NativeField313D0!=1||font.Graph.SourceB61C!=0)
    throw new NotSupportedException("Native history render requires sealed current D3D aspect1 prepared font");

@@ -12,7 +12,7 @@ internal static class RestoreSession788Tests
         public void ApplyPhysicalVolume(int v){Calls++;}public void Start(int id,int mode){Calls++;}
         public bool IsPlaying(){Calls++;return false;}public void Stop(){Calls++;}
     }
-    internal static void Run(string root,string output,bool calls791=false,bool preloads797=false,bool invalidGuard798=false,bool town811=false,bool ordinaryFrame824=false,bool ordinaryAction829=false,bool gameJoin831=false,bool owned832=false,bool map837=false,bool field855=false,bool workshop871=false,bool resources877=false,bool story879=false,bool storyFrame892=false,bool storyAction893=false,bool storyCanonical896=false,bool storyOwned897=false,string? fixture907=null,bool firstFamily907=false,bool actionFamily910=false,bool stateAudit918=false,bool workshopEffect919=false,bool rosterAudit921=false,bool assignmentAudit924=false,bool fontCosts934=false,bool saveBoundary943=false,bool captureFrames944=false,bool capture945=false)
+    internal static void Run(string root,string output,bool calls791=false,bool preloads797=false,bool invalidGuard798=false,bool town811=false,bool ordinaryFrame824=false,bool ordinaryAction829=false,bool gameJoin831=false,bool owned832=false,bool map837=false,bool field855=false,bool workshop871=false,bool resources877=false,bool story879=false,bool storyFrame892=false,bool storyAction893=false,bool storyCanonical896=false,bool storyOwned897=false,string? fixture907=null,bool firstFamily907=false,bool actionFamily910=false,bool stateAudit918=false,bool workshopEffect919=false,bool rosterAudit921=false,bool assignmentAudit924=false,bool fontCosts934=false,bool saveBoundary943=false,bool captureFrames944=false,bool capture945=false,bool modes946=false,bool admitted946=false,Action<Sys4NativeLoadPreparation733,Sys4NativeRestoreCaller788,Sys4NativeBgmFadeManager.Snapshot730,Func<Sys4CanonicalSoundHost>,Sys4CanonicalRuntimeFiles,Sys4CanonicalFonts.CatalogInputs,LoadAdmission946Tests.CountingVfs>? live946=null)
     {
         const int Budget=64*1024*1024;int checks=0;
         void Check(bool b,string why){checks++;if(!b)throw new InvalidDataException("Restore788: "+why);}
@@ -37,7 +37,11 @@ internal static class RestoreSession788Tests
         if(fixturePin907!=null&&Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(dat)).ToLowerInvariant()!=fixturePin907)
             throw new InvalidDataException("Family907 fixture differs from immutable corpus identity.");
         int? Arity(uint op)=>Sys4StartupOpcodeCatalog.TryGet(op,out var row)?row.ArgumentCount:null;
-        var prep=Sys4NativeLoadPreparation733.Prepare(vfs,dat,ini,Arity,Budget,Budget);var vm=prep.Candidate;
+        // Property-admitted runs pass the same frame admission as the real load
+        // boundary, so the restored session carries its story refusal.
+        bool property946=modes946||admitted946||live946!=null;var counting946=live946==null?null:new LoadAdmission946Tests.CountingVfs(vfs);
+        var prep=Sys4NativeLoadPreparation733.Prepare(counting946==null?vfs:counting946,dat,ini,Arity,Budget,Budget,null,property946?(slot,names)=>Sys4CanonicalLoadAdmission946.CheckFrames(slot,names):null);var vm=prep.Candidate;
+        if(property946)Sys4CanonicalLoadAdmission946.CheckSources(prep);
         var game831=gameJoin831?Sys4CanonicalRestoreGame831.Create(prep,100000):null;
         NativeMessageSnapshot819Tests.Run(prep.CopyIndex788(),output);
         // A real canonical constructor witness, but deliberately NOT an actual
@@ -57,7 +61,7 @@ internal static class RestoreSession788Tests
         {
             // Explicit synthetic fresh caller map witness, not actual Title
             // shared configuration or an assertion about the saved profile.
-            if(stateAudit918||workshopEffect919||fontCosts934||saveBoundary943||capture945)
+            if(stateAudit918||workshopEffect919||fontCosts934||saveBoundary943||capture945||modes946||live946!=null)
             {
                 var shared=Sys4NativeSharedStartup767.Prepare(File.ReadAllBytes(Path.Combine(Path.GetDirectoryName(path)!,"SAVE.DAT")),File.ReadAllBytes(Path.Combine(Path.GetDirectoryName(path)!,"SAVE.BAK")),Sys4NativeGameAdmission711.FromIndex(prep.CopyIndex788()).GameIdentity.ToArray(),Budget,Budget,Budget);
                 var integers=new Dictionary<uint,int>();var strings=new Dictionary<uint,string>();shared.CopyToFresh(integers,strings);
@@ -110,12 +114,15 @@ internal static class RestoreSession788Tests
                     Check(day.GetProperty("dayKnown").GetBoolean()&&day.GetProperty("modeKnown").GetBoolean()&&day.GetProperty("failedMode").GetInt32()==prep.SavedMode834,"recorded successor day witness knownness/mode");
                     afterDay915=day.GetProperty("failedDay").GetInt32();
                 }
-                if(capture945&&prep.SavedMode834==Sys4CanonicalRestoreModes837.Workshop871)NativeSaveCapture945Tests.Workshop(prep,packet,music,createSound,ownedFiles,ownedCatalog,output);
+                if(live946!=null)live946(prep,packet,music,createSound,ownedFiles,ownedCatalog,counting946!);
+                else if(capture945&&prep.SavedMode834==Sys4CanonicalRestoreModes837.Workshop871)NativeSaveCapture945Tests.Workshop(prep,packet,music,createSound,ownedFiles,ownedCatalog,output);
+                else if(modes946)RestoreModes946Tests.First(prep,packet,music,createSound,ownedFiles,ownedCatalog,output);
                 else if(capture945)NativeSaveCapture945Tests.Run(prep,packet,music,createSound,ownedFiles,ownedCatalog,output);
                 else if(saveBoundary943)CurrentSaveBoundary943Tests.Run(prep,packet,music,createSound,ownedFiles,ownedCatalog,output,captureFrames944);
                 else if(fontCosts934)RestoreFontCosts934Tests.Run(prep,packet,music,createSound,ownedFiles,ownedCatalog,output);
                 else if(workshopEffect919)PersistentWorkshop919Tests.Inspect(prep,packet,music,createSound,ownedFiles,ownedCatalog,dat,sharedIntegers919!,sharedStrings919!,output);
                 else if(stateAudit918)PersistentState918Tests.Inspect(prep,packet,music,createSound,ownedFiles,ownedCatalog,dat,output,rosterAudit921,assignmentAudit924);
+                else if(History950SessionTests.Requested)History950SessionTests.Run(prep,packet,music,createSound,ownedFiles,ownedCatalog,output);
                 else if(firstFamily907)RestoreStoryFamily907Tests.First(prep,packet,music,createSound,ownedFiles,ownedCatalog,output,actionFamily910,afterDay915);
                 else if(storyOwned897)RestoreStoryOwned897Tests.Run(prep,packet,music,createSound,ownedFiles,ownedCatalog,output);
                 else if(workshop871)RestoreWorkshop871Tests.Run(prep,packet,music,createSound,ownedFiles,ownedCatalog,output);
@@ -127,6 +134,8 @@ internal static class RestoreSession788Tests
                 {
                 Check(backend.Calls==calls&&inputBefore.Matches788(input)&&bankBefore.Matches788(bank),"owned restore leaves its synthetic caller untouched,including failure");
                 Check(File.ReadAllBytes(path).AsSpan().SequenceEqual(dat)&&File.ReadAllBytes(iniPath).AsSpan().SequenceEqual(ini),"owned immutable fixtures unchanged");
+                if(property946)Check(prep.StoryRefusal946!=null&&(live946!=null||prep.StoryRefusal946.Refusals==0),"property-admitted play installs its story refusal and never meets it");
+                else Check(!prep.RefuseStory946&&prep.StoryRefusal946==null,"pinned profiles carry no 946 story refusal");
                 Check(packet.MessageWindowAlpha882==callerVm.MessageWindowAlpha&&packet.Host59390_883==callerVm.NativeField59390&&packet.Message7207C_884==callerVm.TextState.NativeField7207C&&packet.Message73D14_884==callerVm.TextState.NativeField73D14&&packet.Mouse886!.Matches(callerVm.MouseRegionState)&&packet.Pointer886!.Value.Matches(callerVm.InputState),"owned observed caller config/mouse/pointer retained");
                 }
                 return;
@@ -135,6 +144,7 @@ internal static class RestoreSession788Tests
             var catalog793=calls791?Sys4CanonicalCatalogInputCapture.Capture(prep.CopyIndex788()).CreateInputs():null;
             bool continuation820=preloads797&&!invalidGuard798;
             using var session=Sys4CanonicalSession.CreateNativeRestore788(prep,packet,clock.Clock,sound,music,()=>game831?.NativeInputOrdinal??0,catalog793,prepareContinuation820:continuation820);
+            if(continuation820&&History950SessionTests.AfterConstruction(prep,session,output))return;
             if(resources877||story879)
             {
                 Exception? reachedFailure=null;
@@ -216,7 +226,7 @@ internal static class RestoreSession788Tests
                 vm.StageNativeRestoreCallers815(session);
                 Check(vm.NativeRestoreCallerDepth815==prep.Cutoff,"completed saved-source chain owns exact ordinary caller depth");
                 Refuse(()=>vm.StageNativeRestoreCallers815(session),"duplicate caller graph refuses before mutation");
-                var files=Sys4CanonicalRuntimeFiles.LoadMovieVideo657(Path.Combine(root,"Tools/Artifacts/Frontend576/CodexLoad814A/Build/KamidoriPort_Data/StreamingAssets",Sys4CanonicalRuntimeFiles.MovieVideo657Directory));
+                var files=Sys4CanonicalRuntimeFiles.LoadMovieVideo657(Path.Combine(root,"Tools/Artifacts/Frontend576/CodexLoad945A/Build/KamidoriPort_Data/StreamingAssets",Sys4CanonicalRuntimeFiles.MovieVideo657Directory));
                 session.AttachNativeRestoreMovieFrame817(prep,files);
                 Check(session.RestoreMovieFrameLive817&&session.Movies!.Runtime.CurrentPlaybackCount==0&&!session.Movies.Runtime.HasPendingHostWork&&vm.MovieRuntime==null,
                     "actual empty private movie frame owner has no root/modal playback grant");
@@ -282,12 +292,10 @@ internal static class RestoreSession788Tests
                 //Separate post-boundary owner checks; never adopted or rendered.
                 var layouts=session.Cold.AdvLayouts;int cursor=layouts.ReadHistoryCursor(),slot=layouts.CurrentSlot;
                 var groups=Enumerable.Range(0,10).Select(i=>layouts.GroupStart(i)).ToArray();
-                layouts.ClearEmptyTextHistory811();
+                layouts.AddTextHistory(1,0,0,0,0,0,1,0,0,0,0,"opaque-fixture");groups=Enumerable.Range(0,10).Select(i=>layouts.GroupStart(i)).ToArray(); //The append consumed its slot's pending start.
+                layouts.ClearHistory950();
                 Check(layouts.HistoryCount==0&&layouts.TextHistoryCount==0&&layouts.ReadHistoryCursor()==cursor&&layouts.CurrentSlot==slot&&
-                    groups.SequenceEqual(Enumerable.Range(0,10).Select(i=>layouts.GroupStart(i))),"empty history clear preserves native cursor/group/layout fields");
-                layouts.AddTextHistory(1,0,0,0,0,0,1,0,0,0,0,"opaque-fixture");int clears=layouts.NativeHistoryClearCount811;
-                bool refused=false;try{layouts.ClearEmptyTextHistory811();}catch(NotSupportedException){refused=true;}
-                Check(refused&&layouts.TextHistoryCount==1&&layouts.NativeHistoryClearCount811==clears,"nonempty text-history cleanup refuses before mutation");
+                    groups.SequenceEqual(Enumerable.Range(0,10).Select(i=>layouts.GroupStart(i))),"history clear preserves native cursor/group/layout fields");
             }
             if(!ordinaryFrame824&&entry.Stop==Sys4NativeInitializationStop718.SequenceComplete806&&prep.Cutoff>0)
             {

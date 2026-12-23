@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "id": "958",
+  "run": "RegressionB",
+  "title": "regressions of loading, saving, music, sound and startup owners",
+  "scope": "958 integration of 956, d1, d2 and the 953 glyph, image and font patches with f2 on composed base 952 version 3, without 957. Headless only, isolated folders: no Unity, native, frame-time, power-loss, shipping-save or gameplay acceptance.",
+  "subsystem": "native-save-load",
+  "changed": [
+    "956 real saving from the authored Save menu of a restored session, with fixes d1 (settled marker after 009) and d2 (a foreign or damaged slot file is not replaced)",
+    "953 glyph requests that do not share a Windows font realization with other programs",
+    "953 load cost: image read-ahead and decoder, VFS file stamps; font facts, direct-text plans and script store with fix f2",
+    "958 test only: child launch through dotnet, save test title:<slot> (Town menu, Title entry, opcode 009, load in the same process), stage names"
+  ],
+  "pins": {
+    "sources": [
+      "Ported Game/Assets/Scripts/**/*.cs",
+      "Ported Game/Assets/Editor/*.cs",
+      "Tools/Probes/CombatBoundaryProbe/*.cs",
+      "Tools/Probes/CombatBoundaryProbe/CombatBoundaryProbe.csproj",
+      "Doc/Game Systems/OpcodeInventory.json",
+      "Ported Game/Assets/Plugins/x86_64/sys4_integer_kernel.dll",
+      "Ported Game/Assets/Plugins/x86_64/sys4_target_raster.dll",
+      "Ported Game/Build/KamidoriPort_Data/Managed/I18N.dll",
+      "Ported Game/Build/KamidoriPort_Data/Managed/I18N.CJK.dll"
+    ]
+  },
+  "headless": {
+    "dotnet": "C:/Program Files/dotnet/dotnet.exe",
+    "sdkVersion": "8.0.403",
+    "project": "Tools/Probes/CombatBoundaryProbe/CombatBoundaryProbe.csproj",
+    "assembly": "CombatBoundaryProbe.dll",
+    "timeoutSeconds": 240,
+    "reason": "One frozen probe binary for every stage. 953 and 956 changed runtime sources, so no earlier binary proves this state.",
+    "reaches": "CombatBoundaryProbe compiles the changed runtime sources.",
+    "stages": [
+      {
+        "name": "picture735",
+        "mode": "--native-thumbnail735",
+        "timeoutSeconds": 300,
+        "reason": "Thumbnail reader and lifecycle next to the new writer.",
+        "reaches": "All 331 admitted thumbnail headers and the VM dispatch."
+      },
+      {
+        "name": "bootstrapSound565",
+        "mode": "--bootstrap-sound565",
+        "timeoutSeconds": 300,
+        "reason": "952 changed the shared music, sound, voice or startup owners.",
+        "reaches": "Sound owner at bootstrap."
+      },
+      {
+        "name": "callerSound739",
+        "mode": "--native-caller-sound739",
+        "timeoutSeconds": 300,
+        "reason": "952 changed the shared music, sound, voice or startup owners.",
+        "reaches": "Caller sound state."
+      },
+      {
+        "name": "preparedSound740",
+        "mode": "--native-prepared-sound740",
+        "timeoutSeconds": 300,
+        "reason": "952 changed the shared music, sound, voice or startup owners.",
+        "reaches": "Prepared sound state of a load."
+      },
+      {
+        "name": "pcmOwner365",
+        "mode": "--native-pcm-owner365",
+        "timeoutSeconds": 300,
+        "reason": "952 changed the shared music, sound, voice or startup owners.",
+        "reaches": "PCM owner lifetime."
+      },
+      {
+        "name": "owners764",
+        "mode": "--native-owners764",
+        "timeoutSeconds": 300,
+        "reason": "952 changed the shared music, sound, voice or startup owners.",
+        "reaches": "Owner graph."
+      },
+      {
+        "name": "sharedStartup767",
+        "mode": "--native-shared-startup767",
+        "timeoutSeconds": 300,
+        "reason": "952 changed the shared music, sound, voice or startup owners.",
+        "reaches": "Shared state at startup."
+      },
+      {
+        "name": "soundPreferences923",
+        "mode": "--sound-preferences923",
+        "timeoutSeconds": 300,
+        "reason": "952 changed the shared music, sound, voice or startup owners.",
+        "reaches": "Sound preferences."
+      },
+      {
+        "name": "mapInput666",
+        "mode": "--debug-map-input666",
+        "timeoutSeconds": 300,
+        "reason": "952 changed the shared music, sound, voice or startup owners.",
+        "reaches": "Map input."
+      },
+      {
+        "name": "live948",
+        "mode": "--native-save-live948",
+        "timeoutSeconds": 300,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "Every packet field at the held Save command of Workshop 32, refusals and draws."
+      },
+      {
+        "name": "truth954",
+        "mode": "--native-save-truth954",
+        "timeoutSeconds": 400,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "Workshop 32 and Town 5: a refused save leaves no draw or clock observation; the packet holds the live values."
+      },
+      {
+        "name": "townTabs954",
+        "mode": "--town-menu-tabs954",
+        "timeoutSeconds": 1800,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "Six Town restores (5, 8, 31, 144, 146, 147), each with menu tabs 1-4 and return."
+      },
+      {
+        "name": "reload954",
+        "mode": "--native-save-reload954",
+        "timeoutSeconds": 600,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "Two complete save-reload cycles in memory, Workshop 32."
+      },
+      {
+        "name": "reloadTown954",
+        "mode": "--native-save-town954",
+        "timeoutSeconds": 400,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "One save-reload cycle in memory, Town 5."
+      },
+      {
+        "name": "history950",
+        "mode": "--native-history950",
+        "timeoutSeconds": 400,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "Codec over all 331 original slots, malformed trailers, owner rules, queries, save/load cycles, refused loads."
+      },
+      {
+        "name": "sessions950",
+        "mode": "--native-history950-sessions",
+        "timeoutSeconds": 600,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "Five complete private restorations: Workshop 19 and 63, Map 02, guarded story 66 and Workshop 19 again; also exact registry after construction."
+      },
+      {
+        "name": "roundtrip947",
+        "mode": "--native-save-roundtrip947",
+        "timeoutSeconds": 600,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "Container encoder with the original trailers over all 331 slots."
+      },
+      {
+        "name": "admission946",
+        "mode": "--load-admission946",
+        "timeoutSeconds": 300,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "Property admission and refusals pass through the changed preparation."
+      },
+      {
+        "name": "storyRefusal946",
+        "mode": "--story-refusal946",
+        "timeoutSeconds": 400,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "Restored Town choice into the story refusal."
+      },
+      {
+        "name": "preparation733",
+        "mode": "--native-load-preparation733",
+        "timeoutSeconds": 400,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "The changed preparation owner."
+      },
+      {
+        "name": "corpus904",
+        "mode": "--restore-corpus904",
+        "timeoutSeconds": 600,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "Preparation of every corpus save, now with its history trailer."
+      },
+      {
+        "name": "modes946",
+        "mode": "--restore-modes-corpus946",
+        "timeoutSeconds": 900,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "Twelve genuine saves to their first complete frame without the blank records; frame hashes are compared with 946."
+      },
+      {
+        "name": "field855",
+        "mode": "--restore-field855",
+        "timeoutSeconds": 400,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "Pinned Field profile."
+      },
+      {
+        "name": "map837",
+        "mode": "--restore-map837",
+        "timeoutSeconds": 300,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "Pinned Map profile; ALLMAP executes opcode 85."
+      },
+      {
+        "name": "workshop871",
+        "mode": "--restore-workshop871",
+        "timeoutSeconds": 400,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "Pinned Workshop profile."
+      },
+      {
+        "name": "storyOwned897",
+        "mode": "--restore-story-owned897",
+        "timeoutSeconds": 400,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "Guarded story: first frame, message, choice and retirement."
+      },
+      {
+        "name": "storyFrame892",
+        "mode": "--restore-story-frame892",
+        "timeoutSeconds": 400,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "Second test with the repaired movie helper path; guarded story first frame."
+      },
+      {
+        "name": "town811",
+        "mode": "--restore-town811",
+        "timeoutSeconds": 300,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "Repaired movie helper path; TOWN executes opcode 85; real layout reset then history clear."
+      },
+      {
+        "name": "preloads797",
+        "mode": "--restore-preloads797",
+        "timeoutSeconds": 300,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "Repaired movie helper path and history clear after the complete saved sequence."
+      },
+      {
+        "name": "boundary944",
+        "mode": "--save-boundary944",
+        "timeoutSeconds": 300,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "Ordinary Town day advance after a restore."
+      },
+      {
+        "name": "capture945",
+        "mode": "--workshop-save-capture945",
+        "timeoutSeconds": 300,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "Workshop capture route."
+      },
+      {
+        "name": "vn679",
+        "mode": "--vn679-controls",
+        "timeoutSeconds": 400,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "Backlog queries, history rendering and voice lookup of live messages."
+      },
+      {
+        "name": "advStartup334",
+        "mode": "--native-adv-startup334",
+        "timeoutSeconds": 400,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "Ordinary cold startup layouts and history."
+      },
+      {
+        "name": "advReset336",
+        "mode": "--native-adv-reset336",
+        "timeoutSeconds": 400,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "Ordinary cold startup with ResetBlocks and opcode 71."
+      },
+      {
+        "name": "mapSheets946",
+        "mode": "--map-sheets946",
+        "timeoutSeconds": 300,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "Map images of restored sessions; the restore preparation changed."
+      },
+      {
+        "name": "frames944",
+        "mode": "--native-frame-capture944",
+        "timeoutSeconds": 120,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "Frame index and source ownership rules used by the producer."
+      },
+      {
+        "name": "boundary737",
+        "mode": "--native-boundary737",
+        "timeoutSeconds": 120,
+        "reason": "The runtime sources changed in 954, so no earlier binary proves this route.",
+        "reaches": "Caller observation and preparation; the normal load stays refused."
+      }
+    ]
+  }
+}

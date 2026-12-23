@@ -34,6 +34,16 @@ internal sealed class Sys4PreparedCachedImageLoader:ISys4PreparedNativeSurfaceLo
     private readonly Sys4PreparedRecordRasterHost host;
     private readonly Dictionary<int,Image> images=new();
     private readonly Dictionary<(int Slot,int Source,uint Key),PrivateVariant> privateVariants=new();
+    // Read-ahead of a planned list; dispose after the last planned image.
+    internal Func<int[],IDisposable?>? Ahead953;
+    internal IDisposable? ReadAhead953(IEnumerable<int> ids)=>ReadAhead953(System.Linq.Enumerable.Select(ids,id=>(id,false)));
+    internal IDisposable? ReadAhead953(IEnumerable<(int Resource,bool Divided)> images)
+    {
+        if(Ahead953==null)return null;
+        var seen=new HashSet<int>();var planned=new List<int>();
+        foreach(var (id,divided) in images)if(!HasVariant(id,0,divided)&&seen.Add(id))planned.Add(id);
+        return Ahead953(planned.ToArray());
+    }
     internal int ResolveCount {get;private set;}internal int InitializeCount {get;private set;}
     internal int BindCount {get;private set;}internal int RetirementCount {get;private set;}internal int ReleaseCount {get;private set;}
     internal int QuarantinedResolves693 {get;private set;}
@@ -60,7 +70,9 @@ internal sealed class Sys4PreparedCachedImageLoader:ISys4PreparedNativeSurfaceLo
     }
     internal void RequirePreparationHost(Sys4PreparedRecordRasterHost candidate){if(!ReferenceEquals(candidate,host)||!sources.SourceSetupAllowed)throw new InvalidOperationException("Cached image preparation requires matching inactive physical/source owner.");}
     // Pure query: an immutable key/mode variant of the source is already cached (no state change).
-    internal bool HasVariant(int sourceId,uint key,bool divided)=>images.TryGetValue(sourceId,out var image)&&image.Variants.ContainsKey((key,divided));
+    // 963: a deferred picture counts; it is prepared before the command that loads it.
+    internal bool HasVariant(int sourceId,uint key,bool divided)=>images.TryGetValue(sourceId,out var image)&&image.Variants.ContainsKey((key,divided))||Deferred963?.Has(sourceId,key,divided)==true;
+    internal Sys4CanonicalDeferredImages963? Deferred963;
     //Explicit inactive read of an already prepared image, with no VFS lookup or
     //decode. Appendix691 uses only the policy's known ROOM background source.
     internal (int Width,int Height,byte[] Pixels) CopyPreparedImageForSetup(int sourceId,uint key,Sys4PreparedTargetRaster raster)
@@ -116,7 +128,12 @@ internal sealed class Sys4PreparedCachedImageLoader:ISys4PreparedNativeSurfaceLo
     }
     public bool Initialize(Sys4NativeCreatedSurface source,Sys4NativeResolvedImage image,uint key,bool divided)
     {
-        var lease=RequireLease(image);if(!lease.Image.Variants.TryGetValue((key,divided),out var payload))return false;
+        var lease=RequireLease(image);
+        if(!lease.Image.Variants.TryGetValue((key,divided),out var payload))
+        {
+            if(Deferred963?.Has(image.SourceId,key,divided)==true)throw new InvalidOperationException("Deferred picture reached its command unprepared: resource="+image.SourceId);
+            return false;
+        }
         if(source.BackendBinding is not LoadedBinding binding)throw new InvalidOperationException("Cached image requires its constructed private source owner.");
         host.RequirePayload(payload);source.Geometry.InitializeCreated(lease.Image.Width,lease.Image.Height,divided?3:0);
         if(!divided&&privateVariants.TryGetValue((binding.Slot,image.SourceId,key),out var variant))

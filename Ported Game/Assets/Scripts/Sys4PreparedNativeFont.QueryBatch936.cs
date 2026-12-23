@@ -36,7 +36,7 @@ public sealed partial class Sys4PreparedNativeFont
             Release();
             NativeCallCount936++;dc=CreateICA("DISPLAY",IntPtr.Zero,IntPtr.Zero,IntPtr.Zero);
             if(dc==IntPtr.Zero)throw new InvalidOperationException("Native DISPLAY information DC creation failed.");
-            NativeCallCount936++;font=CreateFontIndirectA(profile);
+            NativeCallCount936++;font=CreateFontIndirectA(Sys4GdiFontRequest953.Separate(profile));
             if(font==IntPtr.Zero)throw new InvalidOperationException("Native selected ANSI font creation failed.");
             NativeCallCount936++;previous=SelectObject(dc,font);
             if(previous==IntPtr.Zero||previous==new IntPtr(-1))throw new InvalidOperationException("Native selected ANSI font binding failed.");

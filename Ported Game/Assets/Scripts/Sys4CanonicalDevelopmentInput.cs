@@ -14,7 +14,8 @@ internal sealed class Sys4CanonicalDevelopmentInput:ISys4NativeDeviceInputHost,I
     private Sys4Vm? vm;private Sys4Script? field;private Sys4Script? save;
     private bool deniedGesture,live,fieldGuard;
     private bool guardedLoad736;
-    private bool guardedSave945;
+    private bool guardedSave945,saveMenu956;
+    private Func<int,bool>? ownLoads956; // Not null: rows of the own save folder decide by their inspected slot.
     private int guardedLoadSlot837=Sys4CanonicalLoadCaller736.SafeTownSlot;
     internal bool SaveInputBound736=>fieldGuard&&vm!=null&&save!=null;
     internal int GuardConfirmations{get;private set;}
@@ -48,16 +49,30 @@ internal sealed class Sys4CanonicalDevelopmentInput:ISys4NativeDeviceInputHost,I
     {
         if(!SaveInputBound736||!ReferenceEquals(vm,owner)||!ReferenceEquals(save,script)||owner.NativeSaveThumbnail735==null)
             throw new InvalidOperationException("Guarded load selection requires prebound same VM/SAVE/thumbnail owners.");
-        if(guardedSave945||!Sys4CanonicalLoadCaller736.AdmittedSlot837(admittedSlot837)||guardedLoad736&&guardedLoadSlot837!=admittedSlot837)
+        if(guardedSave945||saveMenu956||ownLoads956!=null||!Sys4CanonicalLoadCaller736.AdmittedSlot837(admittedSlot837)||guardedLoad736&&guardedLoadSlot837!=admittedSlot837)
             throw new InvalidOperationException("Guarded load slot is unadmitted or already bound.");
         guardedLoadSlot837=admittedSlot837;guardedLoad736=true;
     }
     internal static bool SaveEntryAllowed(int hit)=>hit==-1||hit>=SaveFirstPage&&hit<=SaveLastPage||hit==SaveCancel;
     internal void EnableGuardedSaveCapture945(Sys4Vm owner,Sys4Script script)
     {
-        if(!SaveInputBound736||guardedLoad736||guardedSave945||!ReferenceEquals(vm,owner)||!ReferenceEquals(save,script)||!owner.OwnsWorkshopSaveCapture945(script))
+        if(!SaveInputBound736||guardedLoad736||guardedSave945||saveMenu956||ownLoads956!=null||!ReferenceEquals(vm,owner)||!ReferenceEquals(save,script)||!owner.OwnsWorkshopSaveCapture945(script))
             throw new InvalidOperationException("Save945 requires its exclusive prebound same-owner capture-only policy.");
         guardedSave945=true;
+    }
+    // 956: every numbered row of the authored Save menu, in this restored session.
+    internal void EnableSaveMenu956(Sys4Vm owner,Sys4Script script)
+    {
+        if(!SaveInputBound736||guardedLoad736||guardedSave945||saveMenu956||ownLoads956!=null||!ReferenceEquals(vm,owner)||!ReferenceEquals(save,script)||!owner.OwnsSaveMenu956(script))
+            throw new InvalidOperationException("Save956 requires its exclusive prebound same-owner policy.");
+        saveMenu956=true;
+    }
+    // 956: Title Load of the own save folder. admits inspects the pressed slot.
+    internal void EnableOwnLoads956(Sys4Vm owner,Sys4Script script,Func<int,bool> admits)
+    {
+        if(admits==null||!SaveInputBound736||guardedLoad736||guardedSave945||saveMenu956||ownLoads956!=null||!ReferenceEquals(vm,owner)||!ReferenceEquals(save,script)||owner.NativeSaveThumbnail735==null)
+            throw new InvalidOperationException("Own-slot loading requires prebound same VM/SAVE/thumbnail owners.");
+        ownLoads956=admits;
     }
     private bool InSave()=>save!=null&&fieldGuard&&vm!.IsExecutingScript(save);
     // Authored unwritten-zero cells (native integer reads give 0): insets L7..L10 and each rectangle's left/top
@@ -81,7 +96,7 @@ internal sealed class Sys4CanonicalDevelopmentInput:ISys4NativeDeviceInputHost,I
         return -1;
     }
     // Pointer hit and the script's current selection L14A must both be a page tab, cancel or nothing.
-    private bool AllowedSave(int hit)=>guardedSave945?Sys4CanonicalSaveCaller945.EntryAllowed(vm!,hit):guardedLoad736?Sys4CanonicalLoadCaller736.EntryAllowed(vm!,hit,guardedLoadSlot837):SaveEntryAllowed(hit);
+    private bool AllowedSave(int hit)=>saveMenu956?Sys4CanonicalSaveCaller956.SaveEntryAllowed(vm!,hit):ownLoads956!=null?Sys4CanonicalSaveCaller956.LoadEntryAllowed(vm!,hit,ownLoads956):guardedSave945?Sys4CanonicalSaveCaller945.EntryAllowed(vm!,hit):guardedLoad736?Sys4CanonicalLoadCaller736.EntryAllowed(vm!,hit,guardedLoadSlot837):SaveEntryAllowed(hit);
     private bool DeniedSave()=>InSave()&&(!AllowedSave(SaveHit())||vm!.TryGetLocalInteger(0x14A,out var selected)&&!AllowedSave(selected));
     private bool DeniedFocus()=>save==null&&fieldGuard&&vm!.IsExecutingScript(field!)&&vm.TryGetLocalInteger(0x2F57,out var focus)&&(focus==13||focus==14);
     private bool DeniedPointer()

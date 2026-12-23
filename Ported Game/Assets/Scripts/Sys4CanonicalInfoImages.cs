@@ -81,6 +81,7 @@ internal sealed class Sys4CanonicalInfoImages
     internal static Sys4CanonicalInfoImages Prepare(IReadOnlyDictionary<int,Sys4ResolvedScript> scripts,Sys4PreparedCachedImageLoader loader,Func<int,bool,Sys4NativeImageRgba> prepareImage)
     {
         var plan=Plan(scripts);var result=new Sys4CanonicalInfoImages();result.Candidates.AddRange(plan.Candidates);result.AppendUnprepared.UnionWith(plan.AppendUnprepared);
+        using var ahead953=loader.ReadAhead953(result.Candidates.Select(c=>c.Resource));
         foreach(var candidate in result.Candidates)
         {
             if(loader.HasVariant(candidate.Resource,0,false)){result.Reused++;continue;}

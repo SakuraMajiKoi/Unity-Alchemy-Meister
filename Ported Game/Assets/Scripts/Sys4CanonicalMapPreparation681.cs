@@ -38,6 +38,9 @@ internal static class Sys4CanonicalMapPreparation681
   return images.OrderBy(x=>x.Item1).ThenBy(x=>x.Item2).ToArray();
  }
  internal static void PrepareImages(IReadOnlyDictionary<int,Sys4ResolvedScript> scripts,Sys4PreparedCachedImageLoader loader,Func<int,bool,Sys4NativeImageRgba> prepare)
- {foreach(var image in PlanImages(scripts))if(!Sys4CanonicalScriptClosure.AppendUnmounted(image.Resource,scripts)&&!loader.HasVariant(image.Resource,0,image.Divided))prepare(image.Resource,image.Divided);}
+ {
+  var images=PlanImages(scripts).Where(i=>!Sys4CanonicalScriptClosure.AppendUnmounted(i.Resource,scripts)).ToArray();
+  using var ahead953=loader.ReadAhead953(images);
+  foreach(var image in images)if(!loader.HasVariant(image.Resource,0,image.Divided))prepare(image.Resource,image.Divided);}
 }
 }

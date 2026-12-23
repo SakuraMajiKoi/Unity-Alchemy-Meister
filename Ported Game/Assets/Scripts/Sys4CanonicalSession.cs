@@ -33,6 +33,7 @@ internal sealed partial class Sys4CanonicalSession : IDisposable
         internal bool PrepareGallery693;internal bool PrepareReplay696;internal bool PrepareReplayPlayback698;
         internal bool UserRoomPresentation700;
         internal bool UseNativeType3;
+        internal bool DeferImages963; // see Sys4CanonicalDeferredImages963
     internal bool PrepareWorkshopTransition;
         // 667: VM+5927C value at session start: 1 = process start (LOGO/OP play), 0 = restart after a native 0x009 engine reset.
         internal int InitialRootRunValue = 1;
@@ -53,7 +54,7 @@ internal sealed partial class Sys4CanonicalSession : IDisposable
         internal Sys4NativeSoundInput724? StoredInput739;
         internal void Attach(Sys4Vm vm,WorkspaceHostClockJournal.Clock journal,Func<int> inputOrdinal,Func<int> currentMovies)
         {
-            vm.AudioState.AttachNativeSe(Se);
+            vm.AudioState.AttachNativeSe(Se);vm.AttachNativeSoundOpens952(Se,Music);
             // 00415A20 stores the normalized sound:Voice into voice owner +414 (engine +14914), as it does SE +414.
             if(VoiceEnabled414 is int voice)vm.VoiceTextPlaybackState.NativeField14914=voice;
             if(Pcm!=null)
@@ -78,6 +79,7 @@ internal sealed partial class Sys4CanonicalSession : IDisposable
         internal ISys4NativeDeviceInputHost? DeviceInput; internal ISys4NativeFlaggedInputHost FallbackInput = null!; internal ISys4NativeBgmFadeBackend FallbackBgm = null!;
         internal SoundSeam? Sound;
         internal Sys4NativeSharedStartup767? SharedStartup767;
+        internal Sys4NativeSharedProfile952? SharedProfile952; // Complete shared start state; excludes SharedStartup767.
         internal Func<Sys4CanonicalSessionCore, OffscreenOwners>? Offscreen;
         internal Sys4CanonicalDeviceStack.PresentHooks? PresentHooks; internal Action<string> TransitionReports = _ => { };
         internal Sys4NativeConstructorRandom? ConstructorRandom;
@@ -152,7 +154,7 @@ internal sealed partial class Sys4CanonicalSession : IDisposable
     internal static Sys4CanonicalSession Build(Seams s, Options o, Action<string, Sys4CanonicalSession>? stage = null)
     {
         var r = new Sys4CanonicalSession { seams = s, options = o };
-        try { r.BuildCore(stage); r.Preload(); return r; }
+        try { r.BindNativeEngine954(); r.BuildCore(stage); r.Preload(); return r; }
         catch(Exception setup)
         {
             try { r.Dispose(); }
@@ -170,7 +172,7 @@ internal sealed partial class Sys4CanonicalSession : IDisposable
         var s = seams; var o = options;
         if (o.PrepareInitialRootRun) Require(o.PrepareCatalog, "initial root query requires native boot catalog prefix");
         s.SharedStartup767?.RequireIdentity(Sys4NativeGameAdmission711.FromIndex(s.Settings).GameIdentity.Span);
-        var core = Core = Sys4CanonicalSessionCore.Create(s.System4, "SYSTEM4.BIN", o.PrepareInitialRootRun, o.ResetBlocks, s.RangeHost, o.InitialRootRunValue,s.SharedStartup767);
+        var core = Core = Sys4CanonicalSessionCore.Create(s.System4, "SYSTEM4.BIN", o.PrepareInitialRootRun, o.ResetBlocks, s.RangeHost, o.InitialRootRunValue,s.SharedStartup767,s.SharedProfile952);
         var vm = core.Vm; var sources = core.Registry.Surfaces;
         vm.ResourceExistsResolver=s.ResourceExists;
         if(s.DeviceInput is ISys4NativeInputSkipAlias skipAlias)inputSkipAlias=skipAlias.BindSkipLevel(()=>vm.TextState.NativeField13DC!=0);
@@ -211,8 +213,10 @@ internal sealed partial class Sys4CanonicalSession : IDisposable
         {
             ResetBlocks = o.ResetBlocks, PrepareInitialRootRun = o.PrepareInitialRootRun, PrepareStartupImages = o.PrepareStartupImages, PrepareOpening = o.PrepareOpening, ResumeOpening = o.ResumeOpening,ExcludedPixelSource693=o.UserRoomPresentation700||gallerySources693==null?null:gallerySources693.IsProtected,
             FollowOp = o.FollowOp, FollowTitle = o.FollowTitle, BootSoundPresent = s.Sound != null, PrepareTitleImages = o.PrepareTitleImages, PrepareSharedCanvas = o.PrepareSharedCanvas,
-            PrepareScriptSlots = o.PrepareScriptSlots, PrepareBackground = o.PrepareBackground, PrepareDeviceBindings = o.PrepareDeviceBindings, FollowConfig = o.FollowConfig
+            PrepareScriptSlots = o.PrepareScriptSlots, PrepareBackground = o.PrepareBackground, PrepareDeviceBindings = o.PrepareDeviceBindings, FollowConfig = o.FollowConfig, DeferImages963 = o.DeferImages963
         });
+        var deferred963 = cold.Images?.Deferred963; Action? finishMenus963 = null;
+        Require(!o.DeferImages963 || !o.PrepareRoomOverview689 && !o.PrepareGallery693 && !o.UserRoomPresentation700, "deferred pictures belong to a Title start without Room owners");
         if (cold.Images != null) { var images = cold.Images; var packedKey = cold.PackedKey; PrepareImage = (id, divided) => images.Prepare(id, packedKey, divided, keys.Next()); PrepareKeyedImage = (id, k) => images.Prepare(id, k, false, keys.Next()); }
         if (o.PrepareStartupFont)
         {
@@ -234,17 +238,9 @@ internal sealed partial class Sys4CanonicalSession : IDisposable
                 if(o.PrepareReplay696)Replay696=new Sys4CanonicalReplay696(vm,Closure.Values.Single(s=>s.LogicalId=="ROOM.BIN").Script,Host,Gallery693,!o.UserRoomPresentation700);
             }
             // 666 0x086: a resource cursor is admitted only when it resolves through the single VFS to a CUR that decodes; decoded cursors are kept for the host presenter.
-            vm.ResourceCursorAvailable = id =>
-            {
-                if (Cursors.ContainsKey(id)) return true;
-                try
-                {
-                    var entry = s.Vfs.ResolveNumeric(id);
-                    if (!entry.LogicalId.EndsWith(".CUR", StringComparison.OrdinalIgnoreCase)) return false;
-                    Cursors[id] = Sys4CursorResource.Decode(entry.ReadAllBytes()); return true;
-                }
-                catch (Exception e) when (e is System.IO.IOException or System.IO.InvalidDataException or FormatException) { return false; }
-            };
+            vm.ResourceCursorAvailable = CursorAvailable963;
+            if (o.DeferImages963 && o.PlayOpening && o.ResumeOpening && s.Vfs is IReadOnlyVfsConcurrentReads953 { ConcurrentReads953: true })
+                startedMovies963 = Sys4CanonicalMovieStack.Start963(vm, s.Vfs, s.MovieHelper, OpeningMovieSources(), out openingMovies963);
             if (o.FollowInit2 && o.PrepareTitleImages && PrepareImage != null && Closure.ContainsKey(Sys4CanonicalMapImages.SetMapTex))
             {
                 stage?.Invoke("map-images", this);
@@ -299,6 +295,15 @@ internal sealed partial class Sys4CanonicalSession : IDisposable
                 Appendix691=new Sys4CanonicalAppendix691(vm,Closure.Values.Single(s=>s.LogicalId=="ROOM.BIN").Script,Sys4CanonicalDeviceStack.Width,Sys4CanonicalDeviceStack.Height,bg.Width,bg.Height,bg.Pixels,()=>Sys4CanonicalAppendix691.NativeBackgroundProvenance(core.Registry,Sys4CanonicalDeviceStack.Width,Sys4CanonicalDeviceStack.Height));
                 Host.SuppressPhysicalRecords691=()=>Appendix691.Guarded;
             }
+            if(deferred963!=null)
+            {
+                // The Title's Load and Config menus use these large sheets: decoded by workers during the text preparation below.
+                deferred963.Planning=false;deferred963.Attach(vm,Closure[Sys4CanonicalColdResources.GameStartResource].Script);
+                finishMenus963=deferred963.Begin(new[]{Sys4CanonicalSaveImages.Image,Sys4CanonicalConfigImages.Image});
+            }
+            // Joined before the "fonts" stage, where the host starts its music workers: starting those among the movie helpers delayed every helper's first frame.
+            // A failure or a missed deadline is reported by AttachMovies, as without the early start.
+            if(openingMovies963!=null)System.Threading.Tasks.Task.WaitAny(new[]{openingMovies963},s.OpeningMovieDeadlineMilliseconds);
             stage?.Invoke("fonts", this);
             var fonts = Fonts = Sys4CanonicalFonts.Prepare(vm, sources, s.Settings, Closure, o.FollowInit2, o.PrepareCatalog, o.PrepareCatalog ? s.CatalogInputs : null);
             if (fonts.SizedNodes.Count > 0) Direct = Sys4CanonicalDirectText.Prepare(vm, sources, Writer, fonts.Session, fonts.Graph, Closure, DirectGlobals, DirectBanks);
@@ -322,6 +327,7 @@ internal sealed partial class Sys4CanonicalSession : IDisposable
             if(o.ResumeOpening&&o.RenderOpening)
                 vm.AttachNativeSkipInputPolicy(()=>Adv.Text.Config.CancelMesSkipOnClick,()=>17625,()=>vm.TextState.ReadTextSkipEnabled=false);
         }
+        finishMenus963?.Invoke();
         if(o.PrepareReplayPlayback698)
         {
             Require(o.PrepareReplay696&&Adv!=null&&s.RegisteredAdmission698!=null,"Guarded Replay requires complete canonical owners");
@@ -367,6 +373,19 @@ internal sealed partial class Sys4CanonicalSession : IDisposable
         fieldMovieNext += batch.Length; fieldMovieCurrent = batch; fieldMovieBatch = runtime.PrepareSourcesAsync(batch, 1);
         return false;
     }
+    // 963: the movie runtime started during Build, until AttachMovies hands it to the movie stack.
+    private Sys4PreparedBattleMovieRuntime? startedMovies963;
+    private System.Threading.Tasks.Task? openingMovies963;
+    private List<Sys4BattleMovieCatalog.Source> OpeningMovieSources()
+    {
+        var s = seams; var o = options;
+        var logo = Sys4ScriptParser.Parse(s.Vfs.ResolveNumeric(Sys4CanonicalColdResources.LogoResource).ReadAllBytes());
+        var sources = new List<Sys4BattleMovieCatalog.Source> { ModalSource(logo) };
+        if (o.FollowOp) sources.Add(ModalSource(s.Op!));
+        if(o.PrepareInteractiveParty)sources.AddRange(Sys4CanonicalPartyMovies.Inspect(Closure).Sources);
+        if(o.PrepareTownTransition)sources.AddRange(Sys4CanonicalEnhanceMovies706.Inspect(Closure));
+        return sources;
+    }
     internal void AttachMovies()
     {
         if(failedMovieConstruction!=null)throw new InvalidOperationException("Movie construction retry refused while retirement is unproved.",failedMovieConstruction);
@@ -374,26 +393,27 @@ internal sealed partial class Sys4CanonicalSession : IDisposable
         var s = seams; var o = options;
         if (!o.PlayOpening) return;
         Require(o.ResumeOpening, "actual modal entry requires complete canonical authored wait/resume profile");
-        var logo = Sys4ScriptParser.Parse(s.Vfs.ResolveNumeric(Sys4CanonicalColdResources.LogoResource).ReadAllBytes());
-        var sources = new List<Sys4BattleMovieCatalog.Source> { ModalSource(logo) };
-        if (o.FollowOp) sources.Add(ModalSource(s.Op!));
-        if(o.PrepareInteractiveParty)sources.AddRange(Sys4CanonicalPartyMovies.Inspect(Closure).Sources);
-        if(o.PrepareTownTransition)sources.AddRange(Sys4CanonicalEnhanceMovies706.Inspect(Closure));
+        var sources = OpeningMovieSources();
         // 666: FIELD map-effect movies (enemy/ally action, capture, skill effects), FIELD development profile only.
         // Not part of the opening set (24 MPG sources exceed its deadline, 666E): the host pumps PumpFieldMoviePreparation after the opening.
         if(o.PrepareInteractiveParty)FieldMovies=Sys4CanonicalFieldMovies.Inspect(Closure);
         Sys4CanonicalMovieStack movies;
-        try { movies = Movies = Sys4CanonicalMovieStack.Create(Core, Device!, s.Vfs, s.MovieHelper, sources, s.OpeningMovieDeadlineMilliseconds, true); }
+        var started963 = startedMovies963; startedMovies963 = null; // from here Create owns its retirement
+        try { movies = Movies = Sys4CanonicalMovieStack.Create(Core, Device!, s.Vfs, s.MovieHelper, sources, s.OpeningMovieDeadlineMilliseconds, true, started963); }
         catch(Sys4CanonicalMovieStack.ConstructionCleanupFailure failure) { RetainFailedMovieConstruction(failure);throw; }
         if (FieldMovies != null)
         {
             // 667: FIELD map-effect movies are prepared in the background after the opening, also after the development handoff; a load that arrives
-            // first waits once for that source (bounded, recorded in DevelopmentLoadWaits). Only FIELD plan sources are admitted.
-            var plan = FieldMovies;
-            movies.Runtime.DevelopmentLoadWaitMilliseconds = 15000;
-            movies.Runtime.DevelopmentWaitAllowed = (id, w, h) => w == Sys4CanonicalFieldMovies.Width && h == Sys4CanonicalFieldMovies.Height && plan.Sources.Any(f => f.ResourceId == id);
+            // first waits once for that source (bounded, recorded in DevelopmentLoadWaits). Only audited sources are admitted.
+            // 963: the audited feedback movies of the menus and of a level-up are admitted in the same way.
+            AdmitFirstUseMovies963(movies);
         }
-        if (o.PrepareBattle && Closure.TryGetValue(Sys4CanonicalMapImages.Btl, out var btl))
+        if (o.PrepareBattle && Closure.TryGetValue(Sys4CanonicalMapImages.Btl, out var btl)) AttachBattleMovies963(movies, btl);
+    }
+    // Shared by a session from the Title and a restored session (963).
+    private void AttachBattleMovies963(Sys4CanonicalMovieStack movies, Sys4ResolvedScript btl)
+    {
+        var s = seams;
         {
             // 669I: the closure's own BTANINIT instance (the one the VM executes) is observed for its run-time row; absent from the closure, only BTL entry plans.
             // Families come from base BTANINIT then the mounted $n$BTANINIT scripts in namespace order (BTL's 3D41A0 dispatch loop).
@@ -417,6 +437,14 @@ internal sealed partial class Sys4CanonicalSession : IDisposable
 
     public void Dispose()
     {
+        MenuImages957?.Stop();Cold?.Images?.Deferred963?.Stop();
+        if(startedMovies963!=null)
+        {
+            var started=startedMovies963;var retired=started.RetireAsync();
+            if(!retired.Wait(15000))throw new TimeoutException("Owned movie retirement deadline");
+            retired.GetAwaiter().GetResult();startedMovies963=null;
+        }
+        SaveOwner956?.Retire();AbandonNativeSave952();
         if(failedMovieConstruction!=null)throw new InvalidOperationException("Device retirement refused while movie retirement is unproved.",failedMovieConstruction);
         if(RestoreGraphics788!=null){Core.Vm.FaultNativeRestoreConstruction790();RetireRestoreWitness828();RetireNativeRestoreMovie817();}
         Core?.Vm.RetireNativeIndexedOwners881();

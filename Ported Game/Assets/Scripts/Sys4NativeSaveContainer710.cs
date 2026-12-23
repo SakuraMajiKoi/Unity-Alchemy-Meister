@@ -12,6 +12,28 @@ internal static class Sys4NativeSaveContainer710
 {
     internal const int HeaderBytes=0x138;
     private static readonly uint[] MsbTable=Table(false),LsbTable=Table(true);
+    private static readonly uint[] MsbTables963=Tables963(MsbTable,false),LsbTables963=Tables963(LsbTable,true);
+    // Entry k*256+n: byte n followed by k zero bytes.
+    private static uint[] Tables963(uint[] one,bool reflected)
+    {
+        var all=new uint[1024];Array.Copy(one,all,256);
+        for(int n=256;n<1024;n++){uint v=all[n-256];all[n]=reflected?(v>>8)^one[v&255]:(v<<8)^one[v>>24];}
+        return all;
+    }
+    // 963: 42FD60 and42FDB0 over the same bytes, four bytes a step.
+    internal static void Checksums963(ReadOnlySpan<byte> bytes,out uint msb,out uint lsb)
+    {
+        uint a=uint.MaxValue,b=uint.MaxValue;var m=MsbTables963;var l=LsbTables963;
+        var words=System.Runtime.InteropServices.MemoryMarshal.Cast<byte,uint>(bytes);
+        if(!BitConverter.IsLittleEndian)words=default;
+        foreach(uint word in words)
+        {
+            a^=BinaryPrimitives.ReverseEndianness(word);a=m[768+(int)(a>>24)]^m[512+(int)(a>>16&255)]^m[256+(int)(a>>8&255)]^m[(int)(a&255)];
+            b^=word;b=l[768+(int)(b&255)]^l[512+(int)(b>>8&255)]^l[256+(int)(b>>16&255)]^l[(int)(b>>24)];
+        }
+        foreach(byte value in bytes.Slice(words.Length*4)){a=(a<<8)^m[(int)((a>>24)^value)];b=(b>>8)^l[(int)((b^value)&255)];}
+        msb=~a;lsb=~b;
+    }
     internal sealed class Document
     {
         internal readonly ReadOnlyMemory<byte> Header,Payload,Trailer;
@@ -60,7 +82,7 @@ internal static class Sys4NativeSaveContainer710
         Check(expanded.AsSpan(8),U(expanded,0),U(expanded,4));
         return new Document(file.Slice(0,0x124).ToArray(),expanded,file.Slice((int)end).ToArray(),version,subtype);
     }
-    private static byte[] Expand(ReadOnlySpan<byte> source,int length)
+    internal static byte[] Expand(ReadOnlySpan<byte> source,int length)
     {
         var ring=new byte[0x1000];var known=new bool[0x1000];
         // 42FB13 zeroes only0xFEE bytes. Do not invent the remaining initial
@@ -106,9 +128,8 @@ internal static class Sys4NativeSaveContainer710
     }
     private static void Check(ReadOnlySpan<byte> bytes,uint expectedMsb,uint expectedLsb)
     {
-        uint msb=uint.MaxValue,lsb=uint.MaxValue;
-        foreach(byte value in bytes){msb=(msb<<8)^MsbTable[(msb>>24)^value];lsb=(lsb>>8)^LsbTable[(lsb^value)&255];}
-        if(~msb!=expectedMsb||~lsb!=expectedLsb)throw new InvalidDataException("Native save CRC mismatch.");
+        Checksums963(bytes,out uint msb,out uint lsb);
+        if(msb!=expectedMsb||lsb!=expectedLsb)throw new InvalidDataException("Native save CRC mismatch.");
     }
 }
 }

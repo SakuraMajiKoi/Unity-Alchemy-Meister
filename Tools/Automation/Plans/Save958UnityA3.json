@@ -1,0 +1,279 @@
+{
+  "schema": 1,
+  "id": "958",
+  "subsystem": "native-save-load",
+  "changed": [
+    "946 slot admission, story refusal and Append map sheets; 950 message history; 947, 948/954, 949/952 and 955 save packet, truth, files and picture",
+    "956 real saving from the authored Save menu of a restored session, with fixes d1 and d2",
+    "953 glyph requests, image read-ahead, font facts and plans, with fix f2",
+    "958 test only: save test title:<slot>"
+  ],
+  "pins": {
+    "sources": [
+      "Ported Game/Assets/Scripts/**/*.cs",
+      "Ported Game/Assets/Editor/*.cs"
+    ],
+    "protected": [
+      "Ported Game/Saves/NativeImport710/InputsA/**/*",
+      "Original Save Games/**/*"
+    ]
+  },
+  "run": "UnityA3",
+  "title": "return to the Title by 009 on the frozen build 958B; test raster library, private desktop",
+  "scope": "958 combined development build; five guarded regressions (two loads, story 66, map, field, Workshop save capture), then real saves into isolated test folders from Workshop 32 and Town 05, the latter with the authored return to the Title and a load there. Run label: test raster library, private desktop. It shows the port with the Direct3D 9Ex library, never the shipped raster library, frame times, focus or physical input. No shipping save, native, whole-corpus, 2 s, 33 ms, C3 or user acceptance.",
+  "unity": {
+    "name": "CodexLoad958B",
+    "reason": "The next combined build contains the reviewed 946, 950, 953 and 956 patches; no existing binary can run them.",
+    "reaches": "Compiles every pinned Unity source into one player.",
+    "testRaster": {
+      "identity": "Tools/Artifacts/Save946/TestRasterB/identity.json",
+      "librarySha256": "68bfbe8b010a60ee17d2a5546cabd58cc1250aa77f811d7e572020131e0a8d4a",
+      "reason": "Plain Direct3D 9 cannot create a device on the private desktop. The raster source is unchanged since this library was built; the runner compares the source hashes.",
+      "reaches": "Replaces only sys4_target_raster.dll in a copied build folder."
+    },
+    "reuse": true
+  },
+  "players": [
+    {
+      "name": "CodexLoad958SaveTitleA",
+      "timeoutSeconds": 900,
+      "reason": "No player has run opcode 009 from a restored session; the 956 stages do not reach it.",
+      "reaches": "Title, imported slot 05 (Town), one day, right-click menu, Save tab, slot 7, Title tab, question, opcode 009, shared files, new Title in the same process with the own folder, Load, slot 7, state compared, one more day, retirement, exit.",
+      "capturePolicy": "Only safe title688.png of both Titles and settled Town frames. No Town destination, story, Room, Gallery or save picture, no focus, global input or desktop capture.",
+      "driver": {
+        "flag": "--canonical-title-restore836-startup-test",
+        "sources": [
+          "Ported Game/Assets/Scripts/Sys4DevelopmentSaves956.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalSaveOwner956.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalSaveDriver956.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Save956.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalLoadAdmission946.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Manual836.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Restore834.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreLive835.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreViewDriver834.cs",
+          "Ported Game/Assets/Scripts/DevelopmentFixtures/CanonicalTitleLoad736.cs",
+          "Ported Game/Assets/Scripts/DevelopmentFixtures/CanonicalSave956.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalDevelopmentRestarter.cs"
+        ]
+      },
+      "args": [
+        "-screen-fullscreen",
+        "0",
+        "-screen-width",
+        "1024",
+        "-screen-height",
+        "576",
+        "-logFile",
+        "{run}/Player.log",
+        "--canonical-diagnostic-quiet",
+        "--canonical-field-development",
+        "--canonical-frame-journal",
+        "{run}/frame-journal.tsv",
+        "--canonical-field-report",
+        "{run}/Reference",
+        "--canonical-title-development",
+        "--canonical-appends",
+        "--canonical-title-restore790-test",
+        "--canonical-shared-startup767-test",
+        "--canonical-title-restore836-startup-test",
+        "--registered-scene-safety",
+        "--canonical-native-save956-root=Tools/Artifacts/Frontend576/CodexLoad958SaveTitleA/Slots",
+        "--canonical-original-slot=5",
+        "--canonical-native-save956-test=title:7"
+      ],
+      "verify": {
+        "complete": "CANONICAL_SAVE956_TEST_COMPLETE shippingSave=False",
+        "expectExit": true,
+        "markers": [
+          {
+            "id": "open",
+            "pattern": "CANONICAL_SAVE956_OPEN userFolder=False seededFromImport=True slots=0 iniSha256=80572ef02779de243a612401d857843aabfbe45d4f10687b7d291c409f697f50 iniSource=NativeImport710/InputsA/SYS4REG\\.INI shippingSave=False",
+            "example": "CANONICAL_SAVE956_OPEN userFolder=False seededFromImport=True slots=0 iniSha256=80572ef02779de243a612401d857843aabfbe45d4f10687b7d291c409f697f50 iniSource=NativeImport710/InputsA/SYS4REG.INI shippingSave=False",
+            "count": 1
+          },
+          {
+            "id": "title",
+            "text": "CANONICAL_MANUAL836_TITLE_READY visible=True initializing=False inputHandedOff=True manualStartupBranch=True guarded=True",
+            "count": 2
+          },
+          {
+            "id": "refusal",
+            "text": "CANONICAL_LOAD946_STORY_REFUSAL slot=5 refusedScripts=282 scheduledCallRefused=True beforeResolution=True beforeReplacement=True guarded=True shippingLoad=False",
+            "count": 1
+          },
+          {
+            "id": "start",
+            "pattern": "CANONICAL_SAVE956_TEST_START slot=7 mode=3 day=(?P<daystart>\\d+) money=(?P<moneyA>\\d+) items=(?P<itemsA>\\d+) stateSha256=(?P<stateA>[0-9a-f]{64})",
+            "example": "CANONICAL_SAVE956_TEST_START slot=7 mode=3 day=1 money=1 items=2 stateSha256=0000000000000000000000000000000000000000000000000000000000000000",
+            "count": 1
+          },
+          {
+            "id": "committed",
+            "text": "CANONICAL_RESTORE834_COMMITTED oldOwnerRetired=True firstFrameReady=True guarded=True shippingLoad=False",
+            "count": 2
+          },
+          {
+            "id": "changed",
+            "pattern": "CANONICAL_SAVE956_TEST_CHANGED mode=3 day=(?P<daychanged>\\d+) money=(?P<moneyB>\\d+) items=(?P<itemsB>\\d+) stateSha256=(?P<stateB>[0-9a-f]{64})",
+            "example": "CANONICAL_SAVE956_TEST_CHANGED mode=3 day=1 money=1 items=2 stateSha256=0000000000000000000000000000000000000000000000000000000000000000",
+            "count": 1
+          },
+          {
+            "id": "begin",
+            "pattern": "CANONICAL_SAVE956_BEGIN slot=7 existed=False black=False milliseconds=(?P<begunMs>[0-9.]+)",
+            "example": "CANONICAL_SAVE956_BEGIN slot=7 existed=False black=False milliseconds=1.0",
+            "count": 1
+          },
+          {
+            "id": "result",
+            "pattern": "CANONICAL_SAVE956_RESULT slot=7 result=0 picture=0 state=Saved reason=None existed=False retired=False datSha256=(?P<datA>[0-9a-f]{64}) passes=(?P<passes>\\d+) beginMs=(?P<beginMs>[0-9.]+) longestPollMs=(?P<pollMs>[0-9.]+) totalMs=(?P<totalMs>[0-9.]+)",
+            "example": "CANONICAL_SAVE956_RESULT slot=7 result=0 picture=0 state=Saved reason=None existed=False retired=False datSha256=0000000000000000000000000000000000000000000000000000000000000000 passes=9 beginMs=1.0 longestPollMs=1.0 totalMs=1.0",
+            "count": 1
+          },
+          {
+            "id": "saved",
+            "pattern": "CANONICAL_SAVE956_TEST_SAVED slot=7 datSha256=(?P<datB>[0-9a-f]{64}) stateSha256=(?P<stateC>[0-9a-f]{64}) asked=(?P<asked>True|False) heldUpdates=(?P<heldUpdates>\\d+) longestHeldUpdateMs=(?P<heldMs>[0-9.]+)",
+            "example": "CANONICAL_SAVE956_TEST_SAVED slot=7 datSha256=0000000000000000000000000000000000000000000000000000000000000000 stateSha256=0000000000000000000000000000000000000000000000000000000000000000 asked=False heldUpdates=9 longestHeldUpdateMs=1.0",
+            "count": 1
+          },
+          {
+            "id": "continued",
+            "pattern": "CANONICAL_SAVE956_TEST_CONTINUED menu=TOWN\\.BIN updates=(?P<updates>\\d+) sha256=(?P<frame>[0-9a-f]{64}) sameState=True ordinaryInput=True",
+            "example": "CANONICAL_SAVE956_TEST_CONTINUED menu=TOWN.BIN updates=9 sha256=0000000000000000000000000000000000000000000000000000000000000000 sameState=True ordinaryInput=True",
+            "count": 1
+          },
+          {
+            "id": "reset",
+            "pattern": "CANONICAL_ENGINE_RESET_REQUESTED script=\\d+ offset=70C resets=1 restored=True",
+            "example": "CANONICAL_ENGINE_RESET_REQUESTED script=54 offset=70C resets=1 restored=True",
+            "count": 1
+          },
+          {
+            "id": "shared",
+            "pattern": "CANONICAL_SAVE956_SHARED state=Saved reason=None sharedSha256=(?P<sharedHash>[0-9a-f]{64}) readTextSha256=(?P<textHash>[0-9a-f]{64}) milliseconds=(?P<sharedMs>[0-9.]+)",
+            "example": "CANONICAL_SAVE956_SHARED state=Saved reason=None sharedSha256=0000000000000000000000000000000000000000000000000000000000000000 readTextSha256=0000000000000000000000000000000000000000000000000000000000000000 milliseconds=1.0",
+            "count": 2
+          },
+          {
+            "id": "running",
+            "text": "CANONICAL_SAVE956_PROFILE source=running",
+            "count": 1
+          },
+          {
+            "id": "page",
+            "text": "CANONICAL_TITLE_LOAD873_PAGE page=0 row=7 slot=7 guarded=True",
+            "count": 1
+          },
+          {
+            "id": "slot",
+            "pattern": "CANONICAL_SAVE956_SLOT_ADMITTED slot=7 mode=3 day=(?P<dayAdmitted>\\d+) datSha256=(?P<datAdmitted>[0-9a-f]{64}) iniSha256=[0-9a-f]{64}",
+            "example": "CANONICAL_SAVE956_SLOT_ADMITTED slot=7 mode=3 day=1 datSha256=0000000000000000000000000000000000000000000000000000000000000000 iniSha256=0000000000000000000000000000000000000000000000000000000000000000",
+            "count": 1
+          },
+          {
+            "id": "refusal2",
+            "text": "CANONICAL_LOAD946_STORY_REFUSAL slot=7 refusedScripts=282 scheduledCallRefused=True beforeResolution=True beforeReplacement=True guarded=True shippingLoad=False",
+            "count": 1
+          },
+          {
+            "id": "loaded",
+            "pattern": "CANONICAL_SAVE956_LOADED slot=7 mode=3 day=(?P<dayLoaded>\\d+) money=\\d+ items=\\d+ datSha256=(?P<datLoaded>[0-9a-f]{64}) stateSha256=(?P<stateLoaded>[0-9a-f]{64}) sameAsSaved=True",
+            "example": "CANONICAL_SAVE956_LOADED slot=7 mode=3 day=1 money=1 items=2 datSha256=0000000000000000000000000000000000000000000000000000000000000000 stateSha256=0000000000000000000000000000000000000000000000000000000000000000 sameAsSaved=True",
+            "count": 1
+          },
+          {
+            "id": "outcome",
+            "pattern": "CANONICAL_RESTORE834_OUTCOME before=(?P<before>\\d+) after=(?P<after>\\d+) updates=\\d+ complete=\\d+ ordinal=\\d+ publications=\\d+ source=TOWN\\.BIN opcode=C8 byte=2988",
+            "example": "CANONICAL_RESTORE834_OUTCOME before=1 after=2 updates=9 complete=9 ordinal=9 publications=9 source=TOWN.BIN opcode=C8 byte=2988",
+            "count": 1
+          },
+          {
+            "id": "closed",
+            "text": "CANONICAL_SAVE956_CLOSED stopped=True",
+            "count": 1
+          }
+        ],
+        "order": [
+          "open",
+          "title",
+          "refusal",
+          "start",
+          "committed",
+          "changed",
+          "begin",
+          "result",
+          "saved",
+          "continued",
+          "shared",
+          "reset",
+          "running",
+          "page",
+          "slot",
+          "refusal2",
+          "loaded",
+          "outcome",
+          "closed",
+          "complete"
+        ],
+        "checks": [
+          "stateA != stateB",
+          "stateB == stateC",
+          "datA == datB",
+          "daychanged == daystart + 1",
+          "datA == datLoaded",
+          "stateB == stateLoaded",
+          "dayLoaded == daychanged",
+          "before == daychanged",
+          "after == before + 1"
+        ],
+        "files": [
+          {
+            "path": "Slots/SAVE07.STH",
+            "bytes": 248886
+          },
+          {
+            "path": "Slots/SAVE07.DAT",
+            "sha256": "datA"
+          },
+          {
+            "path": "Slots.expected956.txt",
+            "contains": [
+              "slot=7"
+            ]
+          },
+          {
+            "path": "Reference/save956-after.rgba",
+            "bytes": 2359296,
+            "sha256": "frame"
+          },
+          {
+            "path": "Reference-reset1/title688.png"
+          },
+          {
+            "path": "Reference-reset1/restore834.rgba",
+            "bytes": 2359296
+          }
+        ],
+        "images": [
+          "Reference/title688.png",
+          "Reference/save956-after.rgba",
+          "Reference-reset1/title688.png",
+          "Reference-reset1/restore834.rgba"
+        ]
+      },
+      "frameCostsOmitted": "Private-desktop frames with the test library are not valid for timing acceptance."
+    }
+  ],
+  "pending": [
+    {
+      "name": "saveWrite",
+      "reason": "CodexLoad958SaveWriteA has verdict FAIL_VERIFIER in UnityA2 (planned marker cannot occur on the save route); open until the plan expectation is decided."
+    },
+    {
+      "name": "saveRead",
+      "reason": "The second process of save, exit, restart, load is plan Save958UnityB.json. Until it passes, the round trip is not proved."
+    }
+  ]
+}

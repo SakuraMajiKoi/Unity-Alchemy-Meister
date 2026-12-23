@@ -248,11 +248,20 @@ internal static class Lzss
 {
     public static byte[] Decompress(ReadOnlySpan<byte> input, int expectedLength)
     {
+        var output = new byte[expectedLength];
+        Decompress(input, output, expectedLength);
+        return output;
+    }
+
+    // 963: into the first length bytes of the caller's array; its former contents are never read.
+    internal static void Decompress(ReadOnlySpan<byte> input, byte[] buffer, int length963)
+    {
         const int windowSize = 4096;
         const int maxMatch = 18;
-        var output = new byte[expectedLength];
-        var window = new byte[windowSize];
-        var windowCursor = windowSize - maxMatch;
+        var output = new Span<byte>(buffer, 0, length963);
+        // The 4096-byte window always holds the last output bytes (zero before
+        // the first), so matches copy from the output itself.
+        const int windowStart = windowSize - maxMatch;
         var inputCursor = 0;
         var outputCursor = 0;
         uint flags = 0;
@@ -266,8 +275,6 @@ internal static class Lzss
             {
                 var value = input[inputCursor++];
                 output[outputCursor++] = value;
-                window[windowCursor] = value;
-                windowCursor = (windowCursor + 1) % windowSize;
                 continue;
             }
             if (inputCursor + 1 >= input.Length)
@@ -276,17 +283,14 @@ internal static class Lzss
             var second = input[inputCursor++];
             var position = first | ((second & 0xF0) << 4);
             var length = (second & 0x0F) + 3;
-            for (var i = 0; i < length && outputCursor < output.Length; i++)
-            {
-                var value = window[(position + i) % windowSize];
-                output[outputCursor++] = value;
-                window[windowCursor] = value;
-                windowCursor = (windowCursor + 1) % windowSize;
-            }
+            var distance = (windowStart + outputCursor - position) & (windowSize - 1);
+            if (distance == 0) distance = windowSize;
+            var end = Math.Min(outputCursor + length, output.Length);
+            for (var source = outputCursor - distance; outputCursor < end; source++)
+                output[outputCursor++] = source < 0 ? (byte)0 : output[source];
         }
         if (outputCursor != output.Length)
             throw new InvalidDataException($"LZSS output short: {outputCursor}/{output.Length}.");
-        return output;
     }
 }
 }

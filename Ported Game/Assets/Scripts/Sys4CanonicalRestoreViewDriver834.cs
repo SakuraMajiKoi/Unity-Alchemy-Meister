@@ -55,6 +55,7 @@ internal sealed class Sys4CanonicalRestoreViewDriver834:ISys4CanonicalRestoreDri
         if(report.Length!=0)journal=new Sys4CanonicalFrameJournal(Path.Combine(report,"restore834-frame-journal.tsv"));
     }
     public Sys4InputSnapshot Capture()=>input;
+    internal bool Finished=>finished;
     public void Bind(Sys4CanonicalRestoreUnity834 next)
     {
         if(candidate!=null)throw new InvalidOperationException("Restore view driver already bound.");
@@ -318,6 +319,7 @@ internal sealed class Sys4CanonicalRestoreViewDriver834:ISys4CanonicalRestoreDri
         UnityEngine.Debug.Log("CANONICAL_RESTORE834_OUTCOME before="+before+" after="+days+" updates="+updates+" complete="+complete+" ordinal="+ordinal+
             " publications="+publications+" source="+t.ActiveScriptName+" opcode="+t.StopOpcode.ToString("X")+" byte="+t.StopByteOffset+" sha256="+hash+
             " milliseconds="+elapsed.Elapsed.TotalMilliseconds.ToString("R",CultureInfo.InvariantCulture)+" ordinaryUnityUpdate=True guarded=True shippingLoad=False");
+        Sys4CanonicalFieldDevelopment.CloseSaves956(); // Writes the shared files while the session lives; nothing without that flag.
         activation.Dispose();
         if(!c.Lifetime.Complete||c.Game.HasCanonicalSession||!c.Sound.Retired729)throw new InvalidOperationException("Restored activated hosts did not retire.");
         UnityEngine.Debug.Log("CANONICAL_RESTORE834_COMPLETE newOwnerRetired=True soundRetired=True timingRetired=True guarded=True shippingLoad=False");

@@ -54,7 +54,7 @@ internal sealed partial class Sys4NativeAdvText
     private readonly Sys4PreparedNativeDirectTextState shared;
     private readonly Sys4NativeRecordRegistry records;
     private readonly float f38;
-    private readonly Dictionary<(int Node,uint Character),int> packetIds=new Dictionary<(int,uint),int>();
+    private readonly Sys4PreparedPacketIds953 packetIds=new Sys4PreparedPacketIds953();
     //45C560 tables:004588D0 strcpy_s 0x80 from age.exe VA57D1A0 into T+31484 (index0) and VA57D184 into T+31504 (index1);
     //raw 00556970 substring search of the {lead,trail} key. Index0 lists closing punctuation, index1 opening brackets.
     private static readonly byte[][] CentringTables={
@@ -124,12 +124,19 @@ internal sealed partial class Sys4NativeAdvText
         if(sealedPreparation||!sources.SourceSetupAllowed||profile==null)throw new InvalidOperationException("Inactive ADV ellipse preparation required.");
         ellipses[EllipseKey(profile.RadiusX,profile.RadiusY)]=profile;
     }
+    // One text is prepared for every node in turn: keep its last encoding (read only).
+    private string? encodedText953;private byte[] encodedBytes953=Array.Empty<byte>();
+    private byte[] Encode953(string text)
+    {
+        if(text!=null&&ReferenceEquals(text,encodedText953))return encodedBytes953;
+        encodedBytes953=Sys4TextEncoding.ShiftJis.GetBytes(text!);encodedText953=text;return encodedBytes953;
+    }
     // Prepares 51B70(4D0 copy, -35590) glyph packets for every single-byte nonblank
     // character of text at the given prepared font node.
     internal void PrepareText(int nodeId,string text)
     {
         if(sealedPreparation||!sources.SourceSetupAllowed)throw new InvalidOperationException("Inactive ADV text preparation required.");
-        var node=font.PreparedNode(nodeId);var cached=glyphBatch935?.Encode(text);var bytes=cached==null?Sys4TextEncoding.ShiftJis.GetBytes(text):cached.Bytes;
+        var node=font.PreparedNode(nodeId);var cached=glyphBatch935?.Encode(text);var bytes=cached==null?Encode953(text):cached.Bytes;
         if(node.Aspect!=1)throw new NotSupportedException("Native ADV aspect0/2 glyph preparation remains unrecovered.");
         if(glyphBatch935!=null&&!DiagnosticOriginalTextScan940){PrepareBatchText940(nodeId,node,cached!);return;}
         GlyphInputs935? inputs=null; // Raw immutable inputs are needed only for a missing packet.

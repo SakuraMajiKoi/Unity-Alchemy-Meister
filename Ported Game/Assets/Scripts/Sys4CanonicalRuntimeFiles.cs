@@ -28,8 +28,7 @@ internal sealed class Sys4CanonicalRuntimeFiles
         string File(string name,string sha)
         {
             var path=Path.Combine(DirectoryPath,name);
-            using var stream=System.IO.File.OpenRead(path);using var hash=SHA256.Create();
-            var actual=BitConverter.ToString(hash.ComputeHash(stream)).Replace("-","");
+            var actual=BitConverter.ToString(Kamidori.Scripting.Sys4Sha256Bytes961.Hash(System.IO.File.ReadAllBytes(path))).Replace("-","");
             if(!string.Equals(actual,sha,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("Canonical runtime file identity differs: "+name);
             return path;
         }

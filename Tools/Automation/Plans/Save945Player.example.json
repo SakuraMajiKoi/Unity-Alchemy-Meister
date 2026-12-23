@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "id": "945",
+  "run": "ExampleUnity",
+  "title": "actual Workshop Save19E capture and Field regression",
+  "scope": "945 guarded Title32, Workshop/System/Save, authored19E capture and retirement on the frozen 945A player, plus the Field Mode regression. No gameplay save, restart, physical input, whole-corpus, native, 2 s or C3 acceptance. Run label: test raster library, private desktop.",
+  "subsystem": "native-save-load",
+  "changed": [
+    "Shared VM pre-effect hold and source216 alias; full writer unchanged and disabled",
+    "Cutoff frame/value projection and authenticated native prefix",
+    "Agent-only WorkshopSave input, thumbnail quarantine, staging and retirement"
+  ],
+  "pins": {
+    "sources": [
+      "Ported Game/Assets/Scripts/**/*.cs"
+    ]
+  },
+  "unity": {
+    "name": "CodexLoad945A",
+    "reuse": true,
+    "reason": "The player stages need the exact guarded 945A binary.",
+    "reaches": "Contains every pinned Unity source.",
+    "testRaster": {
+      "identity": "Tools/Artifacts/Save946/TestRasterB/identity.json",
+      "librarySha256": "68bfbe8b010a60ee17d2a5546cabd58cc1250aa77f811d7e572020131e0a8d4a",
+      "reason": "Plain Direct3D 9 cannot create a device on the private desktop (UnityG); 183 raster operations of the Ex library were byte-identical to the shipped library.",
+      "reaches": "Replaces only sys4_target_raster.dll in a copied build folder."
+    }
+  },
+  "players": [
+    {
+      "name": "CodexLoad945ExampleSave",
+      "timeoutSeconds": 600,
+      "reason": "First Unity run of authored19E staging, child exclusion and value/frame reading; headless cannot prove production input and frame integration.",
+      "reaches": "Title original32, Workshop/System/Save, empty row 0, confirmation, 19E through the production bridge.",
+      "capturePolicy": "Only safe title688.png and save945-first-workshop.rgba. No framebuffer thumbnail copy, protected entry, focus, global input or desktop capture.",
+      "driver": {
+        "flag": "--canonical-workshop-save-capture945",
+        "sources": [
+          "Ported Game/Assets/Scripts/Sys4CanonicalWorkshopSaveProbe945.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalSecondLoad932.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Manual836.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Restore834.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreLive835.cs",
+          "Ported Game/Assets/Scripts/DevelopmentFixtures/CanonicalTitleLoad736.cs"
+        ],
+        "retainedLogs": [
+          "Tools/Artifacts/Frontend576/CodexLoad945SaveC/Player.log"
+        ]
+      },
+      "args": [
+        "-screen-fullscreen",
+        "0",
+        "-screen-width",
+        "1024",
+        "-screen-height",
+        "576",
+        "-logFile",
+        "{run}/Player.log",
+        "--canonical-diagnostic-quiet",
+        "--canonical-field-development",
+        "--canonical-frame-journal",
+        "{run}/frame-journal.tsv",
+        "--canonical-field-report",
+        "{run}/Reference",
+        "--canonical-title-development",
+        "--canonical-appends",
+        "--canonical-title-restore790-test",
+        "--canonical-shared-startup767-test",
+        "--canonical-title-restore836-startup-test",
+        "--canonical-original-workshop873",
+        "--canonical-restore-second-load932",
+        "--canonical-load-preparation-cost934",
+        "--registered-scene-safety",
+        "--canonical-workshop-save-capture945"
+      ],
+      "verify": {
+        "complete": "CANONICAL_SAVE945_COMPLETE ownerRetired=True soundRetired=True timingRetired=True guarded=True",
+        "expectExit": true,
+        "markers": [
+          {
+            "id": "title",
+            "text": "CANONICAL_MANUAL836_TITLE_READY visible=True initializing=False inputHandedOff=True manualStartupBranch=True guarded=True"
+          },
+          {
+            "id": "page",
+            "text": "CANONICAL_TITLE_LOAD873_PAGE page=3 row=2 slot=32 guarded=True"
+          },
+          {
+            "id": "verified",
+            "text": "CANONICAL_RESTORE834_VERIFIED savedMode=6 savedDay=0 receiptReady=True firstUnityFrameReady=True callerUnchanged=True guarded=True shippingLoad=False"
+          },
+          {
+            "id": "window",
+            "text": "CANONICAL_RESTORE835_WINDOW boundAfterOldRetirement=True sameDevice=True guarded=True shippingLoad=False",
+            "count": 1
+          },
+          {
+            "id": "first",
+            "text": "CANONICAL_SECOND932_FIRST_COMMITTED mode=6 firstSlot=32 guarded=True"
+          },
+          {
+            "id": "staged",
+            "pattern": "CANONICAL_SAVE945_STAGED source=SAVE\\.BIN byte=13296 cutoff=(?P<cutoff>\\d+) inputSlot=(?P<inputSlot>\\d+) slot=0 frames=(?P<frames>\\d+) valueBytes=(?P<valueBytes>\\d+) hash=(?P<valueHash>[0-9a-f]{64}) childExcluded=True nativeReader=True quarantinedCopy=True writerRefused=True completePacket=False stateFileWritten=False ordinaryUnityUpdate=True guarded=True",
+            "example": "CANONICAL_SAVE945_STAGED source=SAVE.BIN byte=13296 cutoff=1 inputSlot=3 slot=0 frames=2 valueBytes=37778791 hash=0000000000000000000000000000000000000000000000000000000000000000 childExcluded=True nativeReader=True quarantinedCopy=True writerRefused=True completePacket=False stateFileWritten=False ordinaryUnityUpdate=True guarded=True",
+            "count": 1
+          }
+        ],
+        "order": [
+          "title",
+          "verified",
+          "window",
+          "first",
+          "staged",
+          "complete"
+        ],
+        "checks": [
+          "cutoff < inputSlot",
+          "frames == cutoff + 1",
+          "valueBytes > 0"
+        ],
+        "files": [
+          {
+            "path": "Reference/save945-first-workshop.rgba",
+            "bytes": 2359296
+          },
+          {
+            "path": "Reference/save945-stage.txt",
+            "contains": [
+              "completePacket=False stateFileWritten=False writerRefused=True",
+              "source=17736 parent=0 block=0 code=-1"
+            ]
+          },
+          {
+            "path": "Reference/EmptyListing945",
+            "emptyDirectory": true
+          }
+        ],
+        "images": [
+          "Reference/title688.png",
+          "Reference/save945-first-workshop.rgba"
+        ],
+        "onMarker": [
+          {
+            "text": "CANONICAL_FIELD_DEVELOPMENT_PREPARED",
+            "createDirectory": "Reference/EmptyListing945"
+          }
+        ]
+      },
+      "frameCosts": {
+        "logs": [
+          {
+            "label": "private",
+            "pattern": "CANONICAL_RESTORE835_COST milliseconds=(?P<ms>[0-9.]+) source=(?P<source>\\S+) opcode=(?P<opcode>[0-9A-F]+) byte=(?P<offset>\\d+) complete=True guarded=True",
+            "total": "CANONICAL_RESTORE835_FIRST complete=(?P<count>\\d+) milliseconds=",
+            "scope": "Private candidate passes before replacement: first 64 plus every slow pass. Not active or 2 s acceptance."
+          }
+        ],
+        "journals": [
+          {
+            "file": "frame-journal.tsv",
+            "label": "title-mixed",
+            "active": false,
+            "private": {
+              "stopLabel": "verified-native-load-handoff834",
+              "name": "SAVE.BIN"
+            },
+            "ordinaryNames": [
+              "TITLE.BIN",
+              "SAVE.BIN",
+              "SBUNKI.BIN",
+              "SBUNKIMOVE.BIN"
+            ],
+            "scope": "Bootstrap, Title and SAVE intervals plus labelled private construction. Ordinary Title/SAVE intervals stay hard-gate observations."
+          },
+          {
+            "file": "Reference/restore932-first-frame-journal.tsv",
+            "label": "first-restored-mixed",
+            "active": true,
+            "private": {
+              "stopLabel": "verified-native-load-handoff834",
+              "name": "SAVE.BIN"
+            },
+            "scope": "First restored Workshop/System/SAVE intervals; ordinary UI is not exempt."
+          }
+        ]
+      }
+    },
+    {
+      "name": "CodexLoad945ExampleField",
+      "timeoutSeconds": 680,
+      "script": "Tools/Automation/Test-TitleRestore940Modes.py",
+      "scriptArgs": [
+        "field"
+      ],
+      "reason": "The shared interpreter and host-pass boundary changed; the 944 binary cannot show that Field Mode still restores.",
+      "reaches": "Title original01, Field Mode, current entry, ordinary action, retirement.",
+      "driver": {
+        "flag": "--canonical-original-field855",
+        "sources": [
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Manual836.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalFieldDevelopment.Restore834.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreLive835.cs",
+          "Ported Game/Assets/Scripts/Sys4CanonicalRestoreViewDriver834.cs"
+        ]
+      },
+      "frameCosts": {
+        "journals": [
+          {
+            "file": "frame-journal.tsv",
+            "label": "title-mixed",
+            "active": false,
+            "private": {
+              "stopLabel": "verified-native-load-handoff834",
+              "name": "SAVE.BIN"
+            },
+            "scope": "Bootstrap, Title and SAVE intervals plus labelled private construction."
+          },
+          {
+            "file": "Reference/restore834-frame-journal.tsv",
+            "label": "single-active",
+            "active": true,
+            "scope": "Restored single-save active intervals."
+          }
+        ]
+      }
+    }
+  ]
+}

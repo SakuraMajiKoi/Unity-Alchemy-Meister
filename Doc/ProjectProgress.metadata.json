@@ -5680,10 +5680,175 @@
         "acceptance": "935physicalselectedload/gameplayaccepted;nonewuseradoption.Writing/restart/native/fullgraph/corpus/2s/33ms/C3remainopen."
       },
       "blockers": "X53actual19Ecomplete-ownerstaging/fullpacket/candidatereconstruction;98outstanding/14blocked/5P0;allA/B/Cnew-save/gameplayrestartunverified."
+    },
+    {
+      "id": "Save945 authored save command, subset in memory",
+      "manifest": "Tools/Artifacts/Status961/capture945.json",
+      "sha256": "ffc523d27c645e85e6ef8b33bd42537bd95a3b0b3798e6d8bde0105c3a8ffbd6",
+      "scope": "Workshop 32 reaches 19E through the ordinary menu; the value and frame subset is staged in memory, the writer refuses.",
+      "stages": {
+        "native": "Existing pinned evidence reused.",
+        "oracle": "Independent raw reader of the prefix; no original gameplay oracle.",
+        "managed": "8 headless stages pass.",
+        "unity": "945A: runs A, B and C exited 1; C re-verified offline.",
+        "production": "No writer.",
+        "acceptance": "No user acceptance. Shipped raster library, valid frame times, 2 s, 33 ms, native comparison and C3 stay open."
+      },
+      "blockers": "X53, W03, W04 stay open. Recorded late, on 2026-12-23."
+    },
+    {
+      "id": "Save946 load admission by saved facts",
+      "manifest": "Tools/Artifacts/Status961/admission946.json",
+      "sha256": "b6bff7c5294b20b1c1f378df36145ee63794585dc964204733f00469c8096c38",
+      "scope": "Non-story saves are admitted by saved facts; 282 story scripts are refused.",
+      "stages": {
+        "native": "Pinned scripts read.",
+        "oracle": "None from the original game.",
+        "managed": "19 of 19 stages.",
+        "unity": "Slot 106 loaded and advanced one day in 946D and in 946J with the test library; UnityA, A2, G, H and I are retained failures.",
+        "production": "Development start option only.",
+        "acceptance": "No user acceptance. Shipped raster library, valid frame times, 2 s, 33 ms, native comparison and C3 stay open."
+      },
+      "blockers": "G15 (story events after a load); player window handling only solved by the private desktop."
+    },
+    {
+      "id": "Save947-954 native packet, history and in-memory reload",
+      "manifest": "Tools/Artifacts/Status961/packet947-954.json",
+      "sha256": "d1e0e05a7c83a8cc73b072805506a694fd2e33df058519c60dfe22af5e8122e3",
+      "scope": "Encoder, live packet, history, format tag, reload from memory in Workshop 32 and Town 5.",
+      "stages": {
+        "native": "Static reading of existing exports and the format tag; no native execution.",
+        "oracle": "Byte comparison with all 331 original payloads; live packet against the original for Workshop 32 only.",
+        "managed": "947: 8, 950: 21, 954: 29 stages pass.",
+        "unity": "None for this boundary alone; see Save956-958.",
+        "production": "Development only.",
+        "acceptance": "No user acceptance. Shipped raster library, valid frame times, 2 s, 33 ms, native comparison and C3 stay open."
+      },
+      "blockers": "Map and Field saving (W13); lost device recovery (X05)."
+    },
+    {
+      "id": "Save949-955 slot files, shared files and picture",
+      "manifest": "Tools/Artifacts/Status961/files949-955.json",
+      "sha256": "5b1d9ae95fcc43ec789fabe747091b02ad685ac0e14225011340063b43f4dfbd",
+      "scope": "DAT, STH, SAVE.DAT and RT.DAT written together, with recovery.",
+      "stages": {
+        "native": "Order and backup rule confirmed in listings; differences from the original documented in CanonicalSaveFiles952.",
+        "oracle": "Original files read back unchanged; pictures compared with original STH.",
+        "managed": "26 of 26 and 38 of 38 stages pass; the picture comparisons of slots 74, 145, 200, 201 and --save-capture945 fail, cause unknown.",
+        "unity": "None for this boundary alone; see Save956-958.",
+        "production": "Development only; shipping save closed.",
+        "acceptance": "No user acceptance. Shipped raster library, valid frame times, 2 s, 33 ms, native comparison and C3 stay open."
+      },
+      "blockers": "Power loss, full disk, reading by the original game, D3, D5, D6."
+    },
+    {
+      "id": "Save956-958 first save, exit, restart and load in Unity",
+      "manifest": "Tools/Artifacts/Status961/restart956-958.json",
+      "sha256": "dbae010bdbab3dde0f9edd745db65776d3b5358079ba0d6afdcd9d4b25947557",
+      "scope": "One Workshop save written by build CodexLoad958B, loaded by a new process, followed by one ordinary action.",
+      "stages": {
+        "native": "Result codes read statically.",
+        "oracle": "None from the original game.",
+        "managed": "958: 36, 38 and 3 stages pass; listed open failures remain.",
+        "unity": "Five load regressions and SaveRead pass. SaveWrite and SaveTitle have the formal verdict FAIL_VERIFIER; cause proved in the plan, not in the port; the corrected plan has not run.",
+        "production": "Opt-in development build, test raster library, private desktop.",
+        "acceptance": "No user acceptance. Shipped raster library, valid frame times, 2 s, 33 ms, native comparison and C3 stay open."
+      },
+      "blockers": "Only mode, day, money and item counts compared. 29 active frames at or above 33 ms. Loads up to 22.7 s."
+    },
+    {
+      "id": "Save957 menus after a load",
+      "manifest": "Tools/Artifacts/Status961/menus957.json",
+      "sha256": "cfded562dbab284b745f2cad679a1326827cc10a80010355551052324d009d83",
+      "scope": "Menu images and texts for Map, Town, Field and Workshop saves.",
+      "stages": {
+        "native": "Script contracts pinned.",
+        "oracle": "Pixel comparison with the unpatched build for ordinary menus.",
+        "managed": "150 of 151 non-story saves load; stages of milestone 960 pass. Reviewed and accepted.",
+        "unity": "Not run.",
+        "production": "Integrated in base version 5, no player.",
+        "acceptance": "No user acceptance. Shipped raster library, valid frame times, 2 s, 33 ms, native comparison and C3 stay open."
+      },
+      "blockers": "Furniture movie (R06), story presentation 899 with 957, slow Party pass without known cause."
+    },
+    {
+      "id": "Save959-960 pictures, failed-save notice, launcher; milestone 960",
+      "manifest": "Tools/Artifacts/Status961/milestone959-960.json",
+      "sha256": "4d542903637b3a994d823cb2adef1c66e1f8de8f9fd4ee716663a785b23cf3c3",
+      "scope": "Base version 5: 957R2, four 959 patches, two review fixes.",
+      "stages": {
+        "native": "Error box read statically.",
+        "oracle": "None from the original game.",
+        "managed": "SaveA 39, MenusA 26, RegressionA 38, GlyphA 3 stages pass; SaveA is INCOMPLETE because of listed open failures.",
+        "unity": "NOT PROVED. Build CodexLoad960A: FAIL_TIMEOUT after 360 s, cause suspected only. CodexLoad960B has not run.",
+        "production": "Integrated, no player. The user launcher has only refused builds so far.",
+        "acceptance": "No user acceptance. Shipped raster library, valid frame times, 2 s, 33 ms, native comparison and C3 stay open."
+      },
+      "blockers": "Unity build and players of 960, frame ledger for 960, user test."
+    },
+    {
+      "id": "Save961 load time patches, not integrated",
+      "manifest": "Tools/Artifacts/Status961/loadtime961.json",
+      "sha256": "255357ef545298ac23efeff13d83ca61748defa2854df6531e92017a1d32de25",
+      "scope": "Patches 1 and 2 accepted, patch 3 in review; none integrated.",
+      "stages": {
+        "native": "Not applicable.",
+        "oracle": "State and textures equal to the unpatched build except clocks, counters and sound worker fields.",
+        "managed": "On the player Mono, headless: first load 18.3 to 8.6 s, repeats 13.0 to about 3.05 s (medians, all three patches).",
+        "unity": "Not run.",
+        "production": "Not integrated.",
+        "acceptance": "No user acceptance. Shipped raster library, valid frame times, 2 s, 33 ms, native comparison and C3 stay open."
+      },
+      "blockers": "2 s limit open; review of patch 3; Unity measurement; startup not examined."
+    },
+    {
+      "id": "Save960 build 960B: round trip and failed user test",
+      "manifest": "Tools/Artifacts/Status963/milestone960-963.json",
+      "sha256": "4502dd082e9865163c7d3e630eff48035e872217713e65153df66b0766221d50",
+      "scope": "Base version 5 in the player.",
+      "stages": {
+        "native": "Not applicable.",
+        "oracle": "None from the original game.",
+        "managed": "See Save959-960.",
+        "unity": "Build and 11 stages pass, test raster library, private desktop: comparison, not acceptance.",
+        "production": "Integrated, superseded by 963B.",
+        "acceptance": "User test FAILED at step 3 (equip froze). No user acceptance. Shipped raster library, valid frame times, 2 s, 33 ms, native comparison and C3 stay open."
+      },
+      "blockers": "Repaired by 963."
+    },
+    {
+      "id": "Save962 menu image passes",
+      "manifest": "Tools/Artifacts/Status963/milestone960-963.json",
+      "sha256": "4502dd082e9865163c7d3e630eff48035e872217713e65153df66b0766221d50",
+      "scope": "Menu images are adopted after the authored sleep starts.",
+      "stages": {
+        "native": "Not applicable.",
+        "oracle": "None from the original game.",
+        "managed": "Focused headless tests pass; the new test fails on the base.",
+        "unity": "In build 963B; no separate player comparison.",
+        "production": "Integrated in base version 6.",
+        "acceptance": "No user acceptance. Shipped raster library, valid frame times, 2 s, 33 ms, native comparison and C3 stay open."
+      },
+      "blockers": "Effect in the player not isolated."
+    },
+    {
+      "id": "Save963 restored-session repairs, start and load time",
+      "manifest": "Tools/Artifacts/Status963/milestone960-963.json",
+      "sha256": "4502dd082e9865163c7d3e630eff48035e872217713e65153df66b0766221d50",
+      "scope": "Equip, map drag, stage entry, first battle; pictures on demand; load caches.",
+      "stages": {
+        "native": "Not applicable.",
+        "oracle": "None from the original game.",
+        "managed": "Focused headless chain passes. Stage entry, battle and map drag are proved here only.",
+        "unity": "Build 963B: load, equip, save, exit, restart, load pass. Title 8.1 s, first load 4.4 to 4.7 s, second load update 1.6 s, Field load update 7.8 s, save 2.0 s; test raster library, private desktop: comparison, not acceptance.",
+        "production": "Integrated as base version 6, 187 files.",
+        "acceptance": "No user acceptance. Shipped raster library, valid frame times, 2 s, 33 ms, native comparison and C3 stay open."
+      },
+      "blockers": "User answer on 963B; story stops G15 and G16; load time; review findings before a release."
     }
   ],
-  "decisions": "Fresh native-timing save preference is resolved (2026-10-08); no additional decision identified in current baseline. Mandatory original-versus-port C3 comparison remains outstanding until an agent-verified corrected build exists. User2026-10-22: exclusive Luna/Medium-or-lower subagents, explicit routing and observed identity; fresh/minimal context and recorded input/cache usage. Primary model unrestricted. User2026-10-22 confirms680 Backlog restoration and681 Map Mode zoom/movement/Town entry; reported Church\u2192Shop stop reproduced and corrected under682. Physical corrected Shop entry/cancel test required before transaction milestone. User2026-10-22 confirms682 Shop entry/exit, Buy/Sell/Uncurse and reported9,999,999 Sell ceiling without retaining more; this is not native save proof. Clarified clicking Church again stops the game; both repeat Church and Arena entry corrected under683, physical recheck required. User2026-10-23 confirms683 Arena selection/equipment/loss/retry/victory/next-match unlock; requests highest-level units for agent tests. Old choice flash occurs after combat and includes box plus text, too brief to assess interaction. These visual reports remain open;684 adds a separate verified trace-entry launcher, no native/combat/performance acceptance. Arena685 user confirmation localizes stale boxes to Mission/StageClear; exact685A diagnostic reproduces missing canonical251 worker. No fix/adoption: selected native shader/fallback, FP/render-state join remains prerequisite under C014. Existing user trace requirement fulfilled; no repeat reproduction requested. Hard33ms/native/C3 remain open. Arena686 recovered native first-run PixelShader=-1 constructor/caller, resolving the selection part of685 blocker. Shared canonical251 now captures/executes native203 in development Map profile; exact686C Mission ghost removed and608ms endpoint verified. Required user StageClear/post-battle timing check uses new Arena Transition command; prior launchers preserved. Version1 captures refuse new profile; native/performance/C3 stay open. Arena687 recorded-time user launches both684J; no686C user test established. Corrected familiar Arena Trace alias to verified686 helper after similar-launcher ambiguity; actual check-only passes, original686C runtime/payload pins unchanged. User must retest same command now686C; native/performance/C3 remain open. User2026-10-23 confirms box gone on actual686C; remaining order Extra Stories, Eushully Room, Enhance in Workshop Mode, then Save/Load, completeness check, Luna-suitable tool interface and background playtest. Requested opt-in auto battle, recorded godmode after loss, manual control and craft/unlock directives; stop/flag freezes, preserve native/cheat distinction and quarantine. Only initial Extra Stories entry verified under688; deeper check pending. User2026-10-23 confirms688C Extra Stories starts and reaches a Field Map. Current Eushully Room scope explicitly includes four sections, Return and item selection in each. Under689 only overview/Music/Return have canonical agent verification; Gallery/Replay/Appendix and native/shared collection persistence remain open. New Room launcher is a development profile; older Workshop/Map/Extra launchers preserved. User2026-10-23 confirms689F Room overview/Music/Return and requires substantially reduced/original-on-par loading before background playtesting.690B measured development setup~53s to~33s; original parity and current physical timing check remain open. Gallery/Replay/Appendix still pending/cold-refused. See Doc/EushullyRoom690.md. User2026-10-23 confirms690B works/a little faster; every loading path including startup must be1\u20132s maximum2s end-to-end, before background playtesting.691D ~33s setup remains unaccepted. New canonical Appendix background-only entry/return requires current manual confirmation; Gallery/Replay and deeper choices pending. See Doc/EushullyRoom691.md. User confirms691D Appendix background-only/right return;692A agent proves both opaque outcomes/repeat/explicit top and nested Cancel/re-entry/RMB; current launcher remains691D. See Doc/EushullyRoom692.md. No collection/native/loading acceptance.693D adds canonical Gallery black shell/source guard; exact entry/cancel and scoped regressions PASS, current mandatory physical/visual Gallery entry check before deeper selection. Room launcher693D only. Startup preparation~38s remains over2s; no background playtester. See Doc/EushullyRoom693.md. User confirms693D Gallery shell/Room return.694E agent proves opaque full-viewer first selection/next/Cancel lifecycle; physical viewer check MUST, page/category/pan and Replay remain. Loading2s/native/hard33ms/C3 open; no playtester. See Doc/EushullyRoom694.md. User confirms694E Gallery full viewer/next/return.695 corrects category presentation50332358 pre-pixel admission and early metadata-black leases, verifies page/category and fitted-image pan/return; current corrected category physical test MUST. Replay refused, loading2s/native/hard33ms/C3 open; no playtester. See Doc/EushullyRoom695.md. User confirms695F Gallery navigation.696A adds guarded Replay shell/return; initial physical entry MUST before deeper playback. Registered playback remains refused; loading2s/native/hard33ms/C3 open. No background playtester. See Doc/EushullyRoom696.md. User confirms696A Replay shell/return.697 verifies native shell page/category navigation; current physical route MUST, no entry selection. Canonical producer isolation is required before registered source admission. Loading2s/performance/native/C3 remain open. See Doc/EushullyRoom697.md. User confirms697A navigation.698 guarded first entry/native progression/return and canonical0x21 mode0 correction verified; first physical black/silent entry MUST before deeper Replay. Other registered entries refused; loading2s/hard33ms/native/C3 open, no playtester. See Doc/EushullyRoom698.md. User confirms698D guarded entry.699D repeated native held-skip/release/Confirm lifecycle PASS; physical Ctrl/reentry check MUST before broader admission. Loading<=2s/hard33ms/native/C3 remain open. User confirms699D and requests normal unguarded user tests while agents always guarded.700 separates profiles and blocks diagnostic capture in user mode. Guarded proofs PASS; actual user visual/audio pending. Source admission/loading/native/C3 unchanged. User confirms Appendix700A; Gallery/Replay reported stalled.701 corrects native packed colour key cache identity. User normal correction check remains mandatory; agents always guarded. No loading/native/C3/save promotion. User confirms Gallery701D; remaining Replay failure reproduced in guarded common preparation and music metadata source re-admission corrected702B. Normal first Replay user retest mandatory. No broader/native/loading/save promotion. User confirms702B first Replay;703 admits reviewed initial-category slots1..3, general guards unchanged. New roots require normal user confirmation; later roots/native/loading/save not accepted. User2026-10-24 requests full52 Replay/1122CG/wardrobe batch, no piecemeal entry unlocks.704 verifies all reviewed roots and24 live outfits; no new shipping save or performance acceptance. User2026-10-24 confirms704 and sets complete Enhance scope: clothes/progress/board/page/Gems/distance price/options/permanent Skills/return start.705 closes only initial entry/rendered board gate; no transaction or reset acceptance inferred. User2026-10-24 confirms705 entry.706 verifies all30 initial-outfit purchases/full board and native return31; manual confirmation and broader edge/native/loading/performance/save gates retained. User2026-10-24 requests one-build opcode audit before Save/Load/performance after Workshop Church stall.707 separates reached from fully native-verified, retains failed autonomous Arena attempt and open coverage. User2026-10-24 requests complete shared build/opcode audit before Save/Load/performance.708G consolidates11 launchers; all437 semantic states remain explicit.",
-  "delegation": "Current user policy2026-10-22: exclusively explicitly configured and runtime-verified gpt-6-luna/Medium-or-lower; fresh or minimal context, no full-history fallback; requested/observed models, context and available input/cache tokens recorded. Model/config/context audit and correction: Doc/DelegationModelAudit20261022.md. Six inherited Sol/Medium and seven explicit Luna/High historical sessions retained; actual new Luna/Low assignment and strict read-only resolved project defaults verified. Platform approval guardians tracked separately and safeguards preserved. Final29-session context/model/input/cache snapshot: Tools/Artifacts/DelegationAudit20261022/final-context-usage.json; all4 new sessions fresh and recorded Luna (2Low/2Medium). Cost benefit remains unmeasured. Historical scoped review records (not a complete usage inventory): Explicit gpt-6-luna focused-context read-only policy review completed in this workflow session. All required policy clauses were confirmed; no native/runtime verification or edits by the subagent. Cost benefit remains unmeasured; then-current delegation policy was conditional. Recheck model availability each session. Focused gpt-6-luna read-only360/363 and native title audio reviews completed; primary verified referenced native exports. Review found sound pair codec gap, corrected and tested; no agent tests/edits or independent physical audio acceptance. Focused read-only gpt-6-luna367-370 reviews: primary verified retirement hazard/empty PCM profile guard and corrected both; no subagent tests or production acceptance.2026-10-16 durable substantial-milestone delegation policy: three explicit Luna read-only bootstrap reviews, isolated save test delegated then primary-integrated; follow-up guard reviewer usage-limited, preserved with no model reroute. Benefit/cost unmeasured. Subsequent680/681 evidence: three new explicitly fresh Luna/Medium read-only investigations, observed turn_context checked, requested/observed/context and reported cumulative input/cache provenance in Tools/Artifacts/MapMode681/context-usage.json. Primary rejected unsupported overlap/gate claims and recovered native20A, DEBUGAM and19E-refusal contracts; no model substitution/full-history inheritance. Cumulative counters do not establish cost or savings. Arena685 one explicit fresh Luna/Medium read-only capability audit, observed rollout identity and cumulative input/cache counters in Tools/Artifacts/Arena685/delegation-usage.json. Primary rejected wrong-path preliminary finding; corrected exact reads accepted as scoped native unknowns. No model/cost inference. Arena686 no new delegated session; primary retained native/canonical queue/device/preparation integration ownership. 932: one fresh-context gpt-6-luna/low read-only review,explicitrequested/recordedturn_contextassignmentverified;usage/context sourceatTools/Artifacts/Save932/delegation-A.json. Two lifecycleclaims independentlyrejected;no backend/costsavingclaim. Primaryowneddependent933input/integration;no furtherdelegate.",
+  "decisions": "Fresh native-timing save preference is resolved (2026-10-08); no additional decision identified in current baseline. Mandatory original-versus-port C3 comparison remains outstanding until an agent-verified corrected build exists. User2026-10-22: exclusive Luna/Medium-or-lower subagents, explicit routing and observed identity; fresh/minimal context and recorded input/cache usage. Primary model unrestricted. User2026-10-22 confirms680 Backlog restoration and681 Map Mode zoom/movement/Town entry; reported Church\u2192Shop stop reproduced and corrected under682. Physical corrected Shop entry/cancel test required before transaction milestone. User2026-10-22 confirms682 Shop entry/exit, Buy/Sell/Uncurse and reported9,999,999 Sell ceiling without retaining more; this is not native save proof. Clarified clicking Church again stops the game; both repeat Church and Arena entry corrected under683, physical recheck required. User2026-10-23 confirms683 Arena selection/equipment/loss/retry/victory/next-match unlock; requests highest-level units for agent tests. Old choice flash occurs after combat and includes box plus text, too brief to assess interaction. These visual reports remain open;684 adds a separate verified trace-entry launcher, no native/combat/performance acceptance. Arena685 user confirmation localizes stale boxes to Mission/StageClear; exact685A diagnostic reproduces missing canonical251 worker. No fix/adoption: selected native shader/fallback, FP/render-state join remains prerequisite under C014. Existing user trace requirement fulfilled; no repeat reproduction requested. Hard33ms/native/C3 remain open. Arena686 recovered native first-run PixelShader=-1 constructor/caller, resolving the selection part of685 blocker. Shared canonical251 now captures/executes native203 in development Map profile; exact686C Mission ghost removed and608ms endpoint verified. Required user StageClear/post-battle timing check uses new Arena Transition command; prior launchers preserved. Version1 captures refuse new profile; native/performance/C3 stay open. Arena687 recorded-time user launches both684J; no686C user test established. Corrected familiar Arena Trace alias to verified686 helper after similar-launcher ambiguity; actual check-only passes, original686C runtime/payload pins unchanged. User must retest same command now686C; native/performance/C3 remain open. User2026-10-23 confirms box gone on actual686C; remaining order Extra Stories, Eushully Room, Enhance in Workshop Mode, then Save/Load, completeness check, Luna-suitable tool interface and background playtest. Requested opt-in auto battle, recorded godmode after loss, manual control and craft/unlock directives; stop/flag freezes, preserve native/cheat distinction and quarantine. Only initial Extra Stories entry verified under688; deeper check pending. User2026-10-23 confirms688C Extra Stories starts and reaches a Field Map. Current Eushully Room scope explicitly includes four sections, Return and item selection in each. Under689 only overview/Music/Return have canonical agent verification; Gallery/Replay/Appendix and native/shared collection persistence remain open. New Room launcher is a development profile; older Workshop/Map/Extra launchers preserved. User2026-10-23 confirms689F Room overview/Music/Return and requires substantially reduced/original-on-par loading before background playtesting.690B measured development setup~53s to~33s; original parity and current physical timing check remain open. Gallery/Replay/Appendix still pending/cold-refused. See Doc/EushullyRoom690.md. User2026-10-23 confirms690B works/a little faster; every loading path including startup must be1\u20132s maximum2s end-to-end, before background playtesting.691D ~33s setup remains unaccepted. New canonical Appendix background-only entry/return requires current manual confirmation; Gallery/Replay and deeper choices pending. See Doc/EushullyRoom691.md. User confirms691D Appendix background-only/right return;692A agent proves both opaque outcomes/repeat/explicit top and nested Cancel/re-entry/RMB; current launcher remains691D. See Doc/EushullyRoom692.md. No collection/native/loading acceptance.693D adds canonical Gallery black shell/source guard; exact entry/cancel and scoped regressions PASS, current mandatory physical/visual Gallery entry check before deeper selection. Room launcher693D only. Startup preparation~38s remains over2s; no background playtester. See Doc/EushullyRoom693.md. User confirms693D Gallery shell/Room return.694E agent proves opaque full-viewer first selection/next/Cancel lifecycle; physical viewer check MUST, page/category/pan and Replay remain. Loading2s/native/hard33ms/C3 open; no playtester. See Doc/EushullyRoom694.md. User confirms694E Gallery full viewer/next/return.695 corrects category presentation50332358 pre-pixel admission and early metadata-black leases, verifies page/category and fitted-image pan/return; current corrected category physical test MUST. Replay refused, loading2s/native/hard33ms/C3 open; no playtester. See Doc/EushullyRoom695.md. User confirms695F Gallery navigation.696A adds guarded Replay shell/return; initial physical entry MUST before deeper playback. Registered playback remains refused; loading2s/native/hard33ms/C3 open. No background playtester. See Doc/EushullyRoom696.md. User confirms696A Replay shell/return.697 verifies native shell page/category navigation; current physical route MUST, no entry selection. Canonical producer isolation is required before registered source admission. Loading2s/performance/native/C3 remain open. See Doc/EushullyRoom697.md. User confirms697A navigation.698 guarded first entry/native progression/return and canonical0x21 mode0 correction verified; first physical black/silent entry MUST before deeper Replay. Other registered entries refused; loading2s/hard33ms/native/C3 open, no playtester. See Doc/EushullyRoom698.md. User confirms698D guarded entry.699D repeated native held-skip/release/Confirm lifecycle PASS; physical Ctrl/reentry check MUST before broader admission. Loading<=2s/hard33ms/native/C3 remain open. User confirms699D and requests normal unguarded user tests while agents always guarded.700 separates profiles and blocks diagnostic capture in user mode. Guarded proofs PASS; actual user visual/audio pending. Source admission/loading/native/C3 unchanged. User confirms Appendix700A; Gallery/Replay reported stalled.701 corrects native packed colour key cache identity. User normal correction check remains mandatory; agents always guarded. No loading/native/C3/save promotion. User confirms Gallery701D; remaining Replay failure reproduced in guarded common preparation and music metadata source re-admission corrected702B. Normal first Replay user retest mandatory. No broader/native/loading/save promotion. User confirms702B first Replay;703 admits reviewed initial-category slots1..3, general guards unchanged. New roots require normal user confirmation; later roots/native/loading/save not accepted. User2026-10-24 requests full52 Replay/1122CG/wardrobe batch, no piecemeal entry unlocks.704 verifies all reviewed roots and24 live outfits; no new shipping save or performance acceptance. User2026-10-24 confirms704 and sets complete Enhance scope: clothes/progress/board/page/Gems/distance price/options/permanent Skills/return start.705 closes only initial entry/rendered board gate; no transaction or reset acceptance inferred. User2026-10-24 confirms705 entry.706 verifies all30 initial-outfit purchases/full board and native return31; manual confirmation and broader edge/native/loading/performance/save gates retained. User2026-10-24 requests one-build opcode audit before Save/Load/performance after Workshop Church stall.707 separates reached from fully native-verified, retains failed autonomous Arena attempt and open coverage. User2026-10-24 requests complete shared build/opcode audit before Save/Load/performance.708G consolidates11 launchers; all437 semantic states remain explicit. Status 2026-12-23: user decisions 2026-12-21 to 12-23 on artifact cleanup, orchestration by the primary agent with at most four subagents, usage levels and hand-offs are recorded in the workspace policy. The user approved stopping the waiting build chain of 960; the Unity build 960B runs after the user reports that drive D is free. Mandatory user test of saving and loading follows a verified 960 build. Open user decisions: lift the Luna-only rule for Codex subagents; LZSS licence terms before any publication; deletion of the large folders Save957/RegressionFinal*. User decisions 2026-12-23 (later): a broad or full regression run needs the explicit permission of the user for that run, with a justification; short focused tests are used otherwise, and unchecked parts are reported as unchecked. The user tests only when it is quick, so measured times accompany every test request. 960B was tested and failed at step 3; 963B is offered.",
+  "delegation": "Current user policy2026-10-22: exclusively explicitly configured and runtime-verified gpt-6-luna/Medium-or-lower; fresh or minimal context, no full-history fallback; requested/observed models, context and available input/cache tokens recorded. Model/config/context audit and correction: Doc/DelegationModelAudit20261022.md. Six inherited Sol/Medium and seven explicit Luna/High historical sessions retained; actual new Luna/Low assignment and strict read-only resolved project defaults verified. Platform approval guardians tracked separately and safeguards preserved. Final29-session context/model/input/cache snapshot: Tools/Artifacts/DelegationAudit20261022/final-context-usage.json; all4 new sessions fresh and recorded Luna (2Low/2Medium). Cost benefit remains unmeasured. Historical scoped review records (not a complete usage inventory): Explicit gpt-6-luna focused-context read-only policy review completed in this workflow session. All required policy clauses were confirmed; no native/runtime verification or edits by the subagent. Cost benefit remains unmeasured; then-current delegation policy was conditional. Recheck model availability each session. Focused gpt-6-luna read-only360/363 and native title audio reviews completed; primary verified referenced native exports. Review found sound pair codec gap, corrected and tested; no agent tests/edits or independent physical audio acceptance. Focused read-only gpt-6-luna367-370 reviews: primary verified retirement hazard/empty PCM profile guard and corrected both; no subagent tests or production acceptance.2026-10-16 durable substantial-milestone delegation policy: three explicit Luna read-only bootstrap reviews, isolated save test delegated then primary-integrated; follow-up guard reviewer usage-limited, preserved with no model reroute. Benefit/cost unmeasured. Subsequent680/681 evidence: three new explicitly fresh Luna/Medium read-only investigations, observed turn_context checked, requested/observed/context and reported cumulative input/cache provenance in Tools/Artifacts/MapMode681/context-usage.json. Primary rejected unsupported overlap/gate claims and recovered native20A, DEBUGAM and19E-refusal contracts; no model substitution/full-history inheritance. Cumulative counters do not establish cost or savings. Arena685 one explicit fresh Luna/Medium read-only capability audit, observed rollout identity and cumulative input/cache counters in Tools/Artifacts/Arena685/delegation-usage.json. Primary rejected wrong-path preliminary finding; corrected exact reads accepted as scoped native unknowns. No model/cost inference. Arena686 no new delegated session; primary retained native/canonical queue/device/preparation integration ownership. 932: one fresh-context gpt-6-luna/low read-only review,explicitrequested/recordedturn_contextassignmentverified;usage/context sourceatTools/Artifacts/Save932/delegation-A.json. Two lifecycleclaims independentlyrejected;no backend/costsavingclaim. Primaryowneddependent933input/integration;no furtherdelegate. 946-961: Claude subagents (recorded model claude-opus-5-6) implemented and reviewed under orchestration by the primary; reviewers differ from authors for 950, 952, 953, 954, 955, 956, 957R2 and 959; verdicts in the review folders. No cost or saving claim.",
   "test_evidence": [
     {
       "path": "Tools/Artifacts/CombatC3Animated/NativeDirect358Unity/native-font-gpu-tests.json",
@@ -7826,6 +7991,12 @@
       "sha256": "13f89f0380a2aa9a2da295b5912ee9468d3aff027e13609dce4fb3b3924ebe2b",
       "category": "Save943\u2013944 current native frame subset",
       "scope": "944verified: current originalTown05 values and nativeframeindices captured before/afterday0\u21921;exact944AactualTitle32\u2192Workshop SystemLoad05\u2192Town0\u21921 and guarded Visual Novel Mode66, Map Mode02\u2192Town, Field Mode01minimap/retirement allpass. Nativecapturebefore replacement andafterordinaryUnityinputPASS;no statefile/writer enabled. 5133frame-index+28currentcapture+3511existingvalue-ownerchecks;942storage92+10opaqueprocessreads retained,notgameplaysaving. 187known89scopedDONE98outstanding14blocked5P0;session98+1NEWX53\u22121closedW08=98. Fullgraph completeness notestablished;allA/B/Cnew-save/gameplay-restartstagesunverified. Loading remains tensofseconds andordinaryTitle/Workshop hardframes remainfailed;allslowthroughFB446. WSLunavailable;Windowsnativepipeline/MCPconnection verified.935accepted userprofileunchanged."
+    },
+    {
+      "path": "Tools/Artifacts/Save963Chain/result.md",
+      "sha256": "00c885883e0748c1bb246b084e7cbae0ed3c033c9a288baf30167f0a61189a88",
+      "category": "Save963 focused chain",
+      "scope": "Build CodexLoad963B, headless and player, test raster library, private desktop: comparison, not acceptance. No broad run."
     }
   ]
 }

@@ -65,7 +65,7 @@ internal sealed partial class Sys4PreparedNativeFontCatalog
         try
         {
             dc=CreateICA("DISPLAY",IntPtr.Zero,IntPtr.Zero,IntPtr.Zero);calls++;if(dc==IntPtr.Zero)throw new InvalidOperationException("Native font catalog DC unavailable.");
-            stock=GetCurrentObject(dc,6);calls++;current=CreateFontIndirectA(currentPrimary);calls++;
+            stock=GetCurrentObject(dc,6);calls++;current=CreateFontIndirectA(Sys4GdiFontRequest953.Separate(currentPrimary));calls++;
             if(current==IntPtr.Zero)throw new InvalidOperationException("Native catalog preceding font unavailable.");
             SelectObject(dc,current);calls++;
             var query=new byte[60];query[23]=128;query[24]=8;
@@ -87,7 +87,7 @@ internal sealed partial class Sys4PreparedNativeFontCatalog
             for(var n=0;n<list.Count;)
             {
                 var raw=new byte[60];Put(raw,0,-64);Put(raw,4,-32);raw[23]=1;Buffer.BlockCopy(list[n].Face,0,raw,28,32);
-                candidate=CreateFontIndirectA(raw);calls++;if(candidate==IntPtr.Zero)throw new InvalidOperationException("Native candidate font unavailable.");
+                candidate=CreateFontIndirectA(Sys4GdiFontRequest953.Separate(raw));calls++;if(candidate==IntPtr.Zero)throw new InvalidOperationException("Native candidate font unavailable.");
                 SelectObject(dc,candidate);calls++;var erase=false;
                 foreach(var character in requiredGlyphs)
                 {

@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "id": "947",
+  "run": "HeadlessA",
+  "title": "offline native save encoder integration",
+  "scope": "947 offline packet and container encoder in the integrated tree with 946 admission, refusal and boundary regressions. No live-session source, file writer, save UI, Unity, native or gameplay acceptance.",
+  "subsystem": "native-save-load",
+  "changed": [
+    "Sys4NativeSavePacket947 and Sys4NativeSaveEncoder947: new, no runtime caller",
+    "Probe Program.cs entry for the 947 round trip, merged with the 946 entries"
+  ],
+  "pins": {
+    "sources": [
+      "Ported Game/Assets/Scripts/**/*.cs",
+      "Ported Game/Assets/Editor/*.cs",
+      "Tools/Probes/CombatBoundaryProbe/*.cs",
+      "Tools/Probes/CombatBoundaryProbe/CombatBoundaryProbe.csproj",
+      "Doc/Game Systems/OpcodeInventory.json",
+      "Ported Game/Assets/Plugins/x86_64/sys4_integer_kernel.dll",
+      "Ported Game/Assets/Plugins/x86_64/sys4_target_raster.dll",
+      "Ported Game/Build/KamidoriPort_Data/Managed/I18N.dll",
+      "Ported Game/Build/KamidoriPort_Data/Managed/I18N.CJK.dll"
+    ]
+  },
+  "headless": {
+    "dotnet": "C:/Program Files/dotnet/dotnet.exe",
+    "sdkVersion": "8.0.403",
+    "project": "Tools/Probes/CombatBoundaryProbe/CombatBoundaryProbe.csproj",
+    "assembly": "CombatBoundaryProbe.dll",
+    "timeoutSeconds": 240,
+    "reason": "One frozen probe binary for every 947 stage. The 947 encoder and its merged probe entry are new in this tree, so the 946 binary cannot prove it. The encoder has no runtime caller; the long 946 batches are reused.",
+    "reaches": "CombatBoundaryProbe compiles the changed runtime sources.",
+    "stages": [
+      {
+        "name": "roundtrip947",
+        "mode": "--native-save-roundtrip947",
+        "timeoutSeconds": 600,
+        "reaches": "Encodes all 331 original slots from typed packets and compares payload, stored stream and read-back; matcher oracle, refusals and concurrency.",
+        "reason": "The 947 encoder and its merged probe entry are new in this tree, so the 946 binary cannot prove it. The encoder has no runtime caller; the long 946 batches are reused."
+      },
+      {
+        "name": "admission",
+        "mode": "--load-admission946",
+        "timeoutSeconds": 300,
+        "reason": "The 947 encoder and its merged probe entry are new in this tree, so the 946 binary cannot prove it. The encoder has no runtime caller; the long 946 batches are reused.",
+        "reaches": "Runs the property admission rule and every refusal over all InputsA saves and changed copies."
+      },
+      {
+        "name": "storyRefusal",
+        "mode": "--story-refusal946",
+        "timeoutSeconds": 400,
+        "reason": "The 947 encoder and its merged probe entry are new in this tree, so the 946 binary cannot prove it. The encoder has no runtime caller; the long 946 batches are reused.",
+        "reaches": "Drives a genuine restored Town choice through SYSTEM4 0x13E0 into the refusal; counting stubs cover all 282 refused IDs."
+      },
+      {
+        "name": "boundary737",
+        "mode": "--native-boundary737",
+        "timeoutSeconds": 300,
+        "reason": "The 947 encoder and its merged probe entry are new in this tree, so the 946 binary cannot prove it. The encoder has no runtime caller; the long 946 batches are reused.",
+        "reaches": "Runs the changed load boundary owner."
+      },
+      {
+        "name": "map837",
+        "mode": "--restore-map837",
+        "timeoutSeconds": 300,
+        "reason": "The 947 encoder and its merged probe entry are new in this tree, so the 946 binary cannot prove it. The encoder has no runtime caller; the long 946 batches are reused.",
+        "reaches": "Pinned Map profile through the changed preparation."
+      },
+      {
+        "name": "boundary944",
+        "mode": "--save-boundary944",
+        "timeoutSeconds": 300,
+        "reason": "The 947 encoder and its merged probe entry are new in this tree, so the 946 binary cannot prove it. The encoder has no runtime caller; the long 946 batches are reused.",
+        "reaches": "Town day boundary on the pinned profile."
+      },
+      {
+        "name": "capture945",
+        "mode": "--workshop-save-capture945",
+        "timeoutSeconds": 300,
+        "reason": "The 947 encoder and its merged probe entry are new in this tree, so the 946 binary cannot prove it. The encoder has no runtime caller; the long 946 batches are reused.",
+        "reaches": "Workshop capture on the pinned profile."
+      }
+    ]
+  }
+}

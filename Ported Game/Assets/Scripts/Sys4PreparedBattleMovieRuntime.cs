@@ -244,8 +244,7 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
         var data=await Task.Run(()=>
         {
             var entry=vfs.ResolveNumeric(source.ResourceId);var bytes=entry.ReadAllBytes();
-            using var hash=SHA256.Create();
-            var sha=BitConverter.ToString(hash.ComputeHash(bytes)).Replace("-","");
+            var sha=BitConverter.ToString(Sys4Sha256Bytes961.Hash(bytes)).Replace("-","");
             return (entry.LogicalId,bytes,sha);
         },cancellation.Token).ConfigureAwait(false);
         var key=new Sys4PreparedMovieFrames.Identity(data.LogicalId,data.sha,source.ResourceId,0,epoch,source.Width,source.Height);
@@ -306,6 +305,7 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
             var watch=System.Diagnostics.Stopwatch.StartNew();
             if(leases==null){PrepareSourcesAsync(new[]{new Sys4BattleMovieCatalog.Source(resourceId,width,height)},1);pools.TryGetValue((resourceId,width,height),out leases);}
             var pending=leases!.Find(candidate=>!candidate.Leased);
+            if(pending==null){pending=new Pool{Ready=Prepare(new Sys4BattleMovieCatalog.Source(resourceId,width,height),checked(++generation))};leases.Add(pending);} // 963: every lease plays (one movie per grown value)
             if(pending!=null&&pending.Ready.Wait(DevelopmentLoadWaitMilliseconds)&&pending.Ready.Status==TaskStatus.RanToCompletion)pool=pending;
             DevelopmentLoadWaits.Add(resourceId+":"+Math.Round(watch.Elapsed.TotalMilliseconds)+"ms"+(pool==null?":timeout":""));
         }

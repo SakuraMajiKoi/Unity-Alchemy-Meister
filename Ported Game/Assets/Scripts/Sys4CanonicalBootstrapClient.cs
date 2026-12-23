@@ -37,6 +37,7 @@ internal sealed class Sys4CanonicalBootstrapClient : IDisposable
         internal bool AllowHiddenSoundFixtureWindow, DiagnosticMute;
         internal Sys4NativePcmPrecision? MainThreadPrecision;
         internal Sys4NativeSoundInput724? StoredSoundInput739; // Explicit development-only original-input startup.
+        internal Sys4NativeSharedProfile952? SharedProfile952; // Maps, catalog use and read text of one process start; excludes SharedStartup767.
         internal Sys4NativeSharedStartup767? SharedStartup767; // Prepared immutable development-only maps; no file writes.
         // An explicit projection, not a recovered native absolute epoch. The
         // caller must retain its provenance; no silent origin1000 default.
@@ -114,8 +115,7 @@ internal sealed class Sys4CanonicalBootstrapClient : IDisposable
     private static void CheckFile(string path,string expected)
     {
         if(string.IsNullOrWhiteSpace(path) || expected.Length != 64) throw new ArgumentException("Explicit helper path and SHA256 are required.");
-        using var file = File.OpenRead(path); using var hash = SHA256.Create();
-        var actual = BitConverter.ToString(hash.ComputeHash(file)).Replace("-","");
+        var actual = BitConverter.ToString(Sys4Sha256Bytes961.Hash(File.ReadAllBytes(path))).Replace("-","");
         if(!string.Equals(actual,expected,StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException("Bootstrap helper identity mismatch.");
     }
 
@@ -160,6 +160,8 @@ internal sealed class Sys4CanonicalBootstrapClient : IDisposable
         var settings = Inputs.CopySettings();
         if(host.StoredSoundInput739!=null&&host.Development==null)throw new InvalidOperationException("Stored Sound739 requires an explicit development profile.");
         if(host.SharedStartup767!=null&&host.Development==null)throw new InvalidOperationException("Shared startup767 requires an explicit development profile.");
+        if(host.SharedProfile952!=null&&(host.Development==null||host.SharedStartup767!=null))throw new InvalidOperationException("Shared profile952 requires an explicit development profile and is the only shared start owner.");
+        host.SharedProfile952?.Maps?.RequireIdentity(Sys4NativeGameAdmission711.FromIndex(settings).GameIdentity.Span);
         host.SharedStartup767?.RequireIdentity(Sys4NativeGameAdmission711.FromIndex(settings).GameIdentity.Span);
         timing = new Sys4NativeTimingHost();
         if(!timing.Ready.Wait(60000)) throw new TimeoutException("Owned startup timing worker readiness deadline.");
@@ -168,6 +170,7 @@ internal sealed class Sys4CanonicalBootstrapClient : IDisposable
         // independently of the later journal origin. Cold preparation is not frozen.
         ConstructorMilliseconds = host.Development?.ConstructorMilliseconds??timing.Sample();
         if(host.Development!=null)DevelopmentTiming=new Sys4CanonicalDevelopmentTiming(host.Development,timing.Sample,timing.StartShortSleep,timing.ShortSleepCompleted,timing.SleepTail,timing.SleepModal,timing.SleepTimedBranch);
+        var titleMusic963=new List<System.Threading.Tasks.Task>();
         if(battle)
         {
             sound = new Sys4CanonicalSoundHost(vfs,settings,host.CodecWorker,host.CodecWorkerSha256,host.CodecDll,
@@ -181,9 +184,7 @@ internal sealed class Sys4CanonicalBootstrapClient : IDisposable
                 if(i.Opcode==0xb9 && i.ArgumentCount>=1 && i.Argument(0).Type==0 && sound.PrepareMusic(unchecked((int)i.Argument(0).RawValue),0,out var completion))
                 {
                     if(completion==null)throw new InvalidOperationException("TITLE music preparation has no completion owner.");
-                    if(!completion.Wait(60000))throw new TimeoutException("Owned TITLE music preparation deadline.");
-                    completion.GetAwaiter().GetResult();
-                    StartupMusicPrepared++;
+                    titleMusic963.Add(completion); // 963: decoded by its worker beside the session build; joined below, before any music can be used
                 }
         }
         List<int> MusicIds(IReadOnlyDictionary<int,Sys4ResolvedScript> closure)
@@ -196,7 +197,7 @@ internal sealed class Sys4CanonicalBootstrapClient : IDisposable
             return ids;
     }
         prepared = Sys4CanonicalSession.Build(new Sys4CanonicalSession.Seams {
-            QueueAlpha201=host.QueueAlpha201,QueueBlur203=host.QueueBlur203,SharedStartup767=host.SharedStartup767,
+            QueueAlpha201=host.QueueAlpha201,QueueBlur203=host.QueueBlur203,SharedStartup767=host.SharedStartup767,SharedProfile952=host.SharedProfile952,
             Vfs=vfs,System4=Inputs.System4,Settings=settings,DrawMode=Inputs.DrawMode,Op=Inputs.Op,Title=Inputs.Title,
             OpResource=Inputs.OpScriptResource,InitResource=Inputs.InitResource,TitleResource=Inputs.TitleResource,
             RangeHost=host.RangeHost,InitialHostTimeAdvance=host.InitialHostTimeAdvance,
@@ -217,13 +218,21 @@ internal sealed class Sys4CanonicalBootstrapClient : IDisposable
             BattleMoviesStarting=p=>{PrepareBattleMusic();host.BattleMoviesStarting?.Invoke(p);},
             BattleMoviesFinished=host.BattleMoviesFinished
         },new Sys4CanonicalSession.Options {
-            ResetBlocks=true,PrepareStartupImages=true,PrepareStartupFont=true,PrepareDeviceBindings=true,PrepareBackground=true,PrepareScriptSlots=true,UseNativeType3=host.Development?.UseNativeType3==true,PrepareRoomOverview689=host.Development?.PrepareRoomOverview689==true,PrepareAppendix691=host.Development?.PrepareAppendix691==true,PrepareGallery693=host.Development?.PrepareGallery693==true,PrepareReplay696=host.Development?.PrepareReplay696==true,PrepareReplayPlayback698=host.Development?.PrepareReplayPlayback698==true,UserRoomPresentation700=host.Development?.UserRoomPresentation700==true,
+            ResetBlocks=true,PrepareStartupImages=true,PrepareStartupFont=true,PrepareDeviceBindings=true,PrepareBackground=true,PrepareScriptSlots=true,UseNativeType3=host.Development?.UseNativeType3==true,PrepareRoomOverview689=host.Development?.PrepareRoomOverview689==true,PrepareAppendix691=host.Development?.PrepareAppendix691==true,PrepareGallery693=host.Development?.PrepareGallery693==true,PrepareReplay696=host.Development?.PrepareReplay696==true,PrepareReplayPlayback698=host.Development?.PrepareReplayPlayback698==true,DeferImages963=host.Development?.DeferImages963==true,UserRoomPresentation700=host.Development?.UserRoomPresentation700==true,
             PrepareSharedCanvas=true,FollowInit2=true,PrepareCatalog=true,PrepareInitialRootRun=true,PrepareOpening=true,RenderOpening=true,
             ResumeOpening=true,PlayOpening=true,FollowOp=battle,FollowTitle=battle,PrepareTitleImages=battle,PrepareBattle=battle,PrepareInteractiveParty=profile==Profile.FieldDevelopment,DebugFieldScript=host.Development?.DebugFieldScript??0,PrepareTownTransition=host.Development?.PrepareTownTransition==true,PrepareMapTransition=host.Development?.PrepareMapTransition==true,PrepareWorkshopTransition=host.Development?.PrepareWorkshopTransition==true,InitialRootRunValue=host.Development?.EngineResetRestart==true?0:1
         },(name,session)=>{
-            if(name=="map-images"&&loopMusic!=null&&earlyMusic==null)earlyMusic=loopMusic.Start(MusicIds(session.Closure));
+            // 963: with deferred pictures the opening movie helpers start before "map-images" and are joined before "fonts". Music workers started among them
+            // delayed every helper until the last worker had started (0.6 s became 2-9 s), so the music then starts after that join.
+            if(name==(host.Development?.DeferImages963==true?"fonts":"map-images")&&loopMusic!=null&&earlyMusic==null)earlyMusic=loopMusic.Start(MusicIds(session.Closure));
             host.StageReached?.Invoke(name);});host.StageReached?.Invoke("session-built");
         Prepared.AttachMovies();host.StageReached?.Invoke("opening-movies-prepared");
+        foreach(var completion in titleMusic963)
+        {
+            if(!completion.Wait(60000))throw new TimeoutException("Owned TITLE music preparation deadline.");
+            completion.GetAwaiter().GetResult();
+            StartupMusicPrepared++;
+        }
         // Retain authored literal SE resources already in the prepared closure;
         // do not read a Tools route/scenario list or speculate future VM state.
         if(sound != null)

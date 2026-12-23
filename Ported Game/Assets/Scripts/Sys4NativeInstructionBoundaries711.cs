@@ -2,7 +2,6 @@
 using System;
 using System.IO;
 using System.Collections.Generic;
-using System.Security.Cryptography;
 
 namespace Kamidori.Scripting
 {
@@ -17,8 +16,7 @@ internal sealed class Sys4NativeInstructionBoundaries711
     private readonly byte[] sourceHash;
     internal int Count=>starts.Count;
     private Sys4NativeInstructionBoundaries711(HashSet<uint> words,byte[] hash){starts=words;sourceHash=hash;}
-    private static byte[] Hash(ReadOnlySpan<byte> source)
-    {using var sha=SHA256.Create();return sha.ComputeHash(source.ToArray());}
+    private static byte[] Hash(ReadOnlySpan<byte> source)=>Sys4Sha256Bytes961.Hash(source);
     internal void RequireSource(ReadOnlySpan<byte> source)
     {
         if(!Hash(source).AsSpan().SequenceEqual(sourceHash))

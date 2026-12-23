@@ -8,7 +8,8 @@ Plan file (JSON):
 
 Every stage must state `reason` and `reaches`; a stage without them is refused before anything runs. Stages run serially (shared GPU/Unity/audio/movie
 helper), each with its full stdout/stderr kept in <out>/<name>.log. A failing stage does not stop later independent stages unless "stopOnFailure": true.
-One JSON line per stage is appended to Tools/Artifacts/Workflow/test-stages.jsonl (milestone, stage, reason, start, seconds, exit). Writes nothing else.
+One JSON line per stage is appended to Tools/Artifacts/Workflow/test-stages.jsonl (milestone, stage, reason, start, seconds, exit), also when the stage
+times out (exit "timeout") or cannot be started. Writes nothing else.
 
 Usage: python Tools/Automation/Run-TestStages.py <plan.json> <fresh output dir>
 """
@@ -30,7 +31,14 @@ results = []
 for stage in plan['stages']:
     started = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'); t0 = time.monotonic()
     with (out / f"{stage['name']}.log").open('w', encoding='utf-8') as log:
-        code = subprocess.run(stage['command'], cwd=root, stdout=log, stderr=subprocess.STDOUT, timeout=stage.get('timeoutSeconds', 3600)).returncode
+        try:
+            process = subprocess.Popen(stage['command'], cwd=root, stdout=log, stderr=subprocess.STDOUT)
+            try: code = process.wait(timeout=stage.get('timeoutSeconds', 3600))
+            except subprocess.TimeoutExpired:  # end only this owned tree, and still write the ledger row
+                code = 'timeout'
+                subprocess.run(['taskkill', '/PID', str(process.pid), '/T', '/F'], stdout=log, stderr=subprocess.STDOUT, timeout=20)
+                process.wait(timeout=20)
+        except (OSError, subprocess.TimeoutExpired) as error: code = f'{type(error).__name__}: {error}'
     row = {'milestone': plan.get('milestone'), 'stage': stage['name'], 'reason': stage['reason'], 'start': started, 'seconds': round(time.monotonic() - t0, 1), 'exit': code,
            'log': (out / f"{stage['name']}.log").relative_to(root).as_posix()}
     results.append(row)

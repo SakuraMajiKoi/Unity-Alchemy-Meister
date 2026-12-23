@@ -44,13 +44,22 @@ internal sealed class Sys4CanonicalMovieStack : IDisposable
         catch(Exception setup){RetireFailedConstruction(runtime,setup);throw;}
     }
 
+    // 963: the same backend then plays the authored 0x236 movies of ordinary play. No modal (0x20F) attachment.
+    internal ISys4MovieRuntime AttachRestoredPlayback963(Sys4Vm vm,IReadOnlyVfs vfs)
+    {
+        if(!RestoreFrameOnly817||vm==null||vm.MovieRuntime!=null)throw new InvalidOperationException("Restored playback requires the restore movie owner of this VM.");
+        return vm.MovieRuntime=Journal.RecordRestored963(vm,vfs,Runtime);
+    }
+
     internal static Sys4CanonicalMovieStack Create(Sys4CanonicalSessionCore core, Sys4CanonicalDeviceStack device, IReadOnlyVfs vfs, string helperExecutable,
-        IReadOnlyList<Sys4BattleMovieCatalog.Source> openingSources, int preparationDeadlineMilliseconds, bool profileFrameCosts)
+        IReadOnlyList<Sys4BattleMovieCatalog.Source> openingSources, int preparationDeadlineMilliseconds, bool profileFrameCosts, Sys4PreparedBattleMovieRuntime? started963 = null)
     {
         if (core == null) throw new ArgumentNullException(nameof(core));
         if (device == null) throw new ArgumentNullException(nameof(device));
         var vm = core.Vm;
-        var runtime = new Sys4PreparedBattleMovieRuntime(vm, vfs, helperExecutable, true, false) { ProfileNativeFrameCosts = profileFrameCosts };
+        // 963: a runtime whose bridges were started earlier (Start963) holds the same sources; the request below then only joins them.
+        var runtime = started963 ?? new Sys4PreparedBattleMovieRuntime(vm, vfs, helperExecutable, true, false);
+        runtime.ProfileNativeFrameCosts = profileFrameCosts;
         try
         {
             runtime.EnableNativeGraphicsWait(vm.TimerState.ObserveNativeManager);
@@ -64,6 +73,15 @@ internal sealed class Sys4CanonicalMovieStack : IDisposable
             return new Sys4CanonicalMovieStack(runtime, journal);
         }
         catch(Exception setup) { RetireFailedConstruction(runtime,setup);throw; }
+    }
+
+    // 963: starts the helper bridges of the opening sources while the main thread plans pictures. Worker and helper process work only: no movie is
+    // loaded or run, and the VM's movie owners are bound in Create, at the same point as before. The caller retires the runtime when Create is not reached.
+    internal static Sys4PreparedBattleMovieRuntime Start963(Sys4Vm vm, IReadOnlyVfs vfs, string helperExecutable, IReadOnlyList<Sys4BattleMovieCatalog.Source> sources, out System.Threading.Tasks.Task ready)
+    {
+        var runtime = new Sys4PreparedBattleMovieRuntime(vm, vfs, helperExecutable, true, false);
+        ready = runtime.PrepareSourcesAsync(sources);
+        return runtime;
     }
 
     // The injected completion is a focused failure-contract seam; ordinary

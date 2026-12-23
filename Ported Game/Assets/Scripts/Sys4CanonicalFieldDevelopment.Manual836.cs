@@ -17,7 +17,9 @@ internal static partial class Sys4CanonicalFieldDevelopment
     private static int restorePreferenceBefore922,restorePreferenceExpected922;
     private static string restoreStartupSource836="";
     private static bool restoreMap837,restoreField855,restoreWorkshop873,restoreStory888,restoreStory897,userStoryPresentation899,restoreStory911,restoreStory916;
-    private static int RestoreSlot837=>restoreStory916?Sys4CanonicalStoryRequest916.Slot:restoreStory911?Sys4CanonicalStoryRequest911.Slot:restoreStory888||restoreStory897?Sys4CanonicalLoadCaller736.SafeStorySlot888:restoreWorkshop873?Sys4CanonicalLoadCaller736.SafeWorkshopSlot873:restoreField855?Sys4CanonicalLoadCaller736.SafeFieldSlot855:restoreMap837?Sys4CanonicalLoadCaller736.SafeMapSlot837:Sys4CanonicalLoadCaller736.SafeTownSlot;
+    private static int? originalSlot946;
+    private static Sys4CanonicalLoadAdmission946? admission946;
+    private static int RestoreSlot837=>OwnSlots956?ownSlot956:originalSlot946??(restoreStory916?Sys4CanonicalStoryRequest916.Slot:restoreStory911?Sys4CanonicalStoryRequest911.Slot:restoreStory888||restoreStory897?Sys4CanonicalLoadCaller736.SafeStorySlot888:restoreWorkshop873?Sys4CanonicalLoadCaller736.SafeWorkshopSlot873:restoreField855?Sys4CanonicalLoadCaller736.SafeFieldSlot855:restoreMap837?Sys4CanonicalLoadCaller736.SafeMapSlot837:Sys4CanonicalLoadCaller736.SafeTownSlot);
     // Guarded diagnostic counterpart of the manual branch. Before handoff it
     // follows that branch exactly;after visible TITLE it injects snapshots
     // through the same capture/admission path while retaining real window bind.
@@ -72,7 +74,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
         }
         titleLoad734.Observe(t);
         if(!thumbnail735Poll&&t.ActiveScriptName=="SAVE.BIN"&&CanonicalRoutePass570.IsAuthoredShortSleep(t,0xb0c)&&thumbnail735Publication>=0&&
-            prepared.Presenter.Publication.PublishedFrames>thumbnail735Publication&&client.Prepared.Core.Vm.NativeSaveThumbnail735 is {Loads:>0})
+            prepared.Presenter.Publication.PublishedFrames>thumbnail735Publication&&client.Prepared.Core.Vm.NativeSaveThumbnail735 is {Answered956:true})
             thumbnail735Poll=true;
         titleLoad736!.Observe(t,thumbnail735Poll);
         return true;
@@ -88,6 +90,16 @@ internal static partial class Sys4CanonicalFieldDevelopment
         UnityEngine.Debug.Log("CANONICAL_PREFERENCES922_RESTORED expected="+restorePreferenceExpected922+" physical="+master+" queryKnown="+known+" query="+query+" beforeReplacement=True diskWrite=False guarded=True");
         if(master!=restorePreferenceExpected922||!known||query!=restorePreferenceExpected922)
             throw new InvalidOperationException("Restored global master preference differs:expected="+restorePreferenceExpected922+" physical="+master+" query="+query+" beforeReplacement=True");
+    }
+    // The only 946 line that may claim a guard: the story refusal is live on
+    // this exact candidate. It covers story scripts, not SE/music/furniture IDs.
+    private static void RequireStoryRefusal946(Sys4CanonicalRestoreClient832 candidate)
+    {
+        if(!originalSlot946.HasValue&&!OwnSlots956)return;
+        var refusal=candidate.Session.StoryRefusal946;
+        if(admission946==null||!candidate.Preparation834.RefuseStory946||refusal is not {Installed:true}||refusal.Refusals!=0)
+            throw new InvalidOperationException("Slot946 cannot be handed over without its live story refusal.");
+        UnityEngine.Debug.Log("CANONICAL_LOAD946_STORY_REFUSAL slot="+admission946.Slot+" refusedScripts="+refusal.Refused.Count+" scheduledCallRefused=True beforeResolution=True beforeReplacement=True guarded=True shippingLoad=False");
     }
     private static void RequireRestoredMessage930(Sys4CanonicalRestoreClient832 candidate)
     {

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "946",
+  "subsystem": "native-save-load",
+  "changed": [
+    "Slot admission by saved facts and the manual/guarded Title startup option",
+    "Story refusal around the restored VM script resolver",
+    "Append map sheets in the canonical map planner",
+    "Offline 947 save encoder (no runtime caller)"
+  ],
+  "pins": {
+    "sources": [
+      "Ported Game/Assets/Scripts/**/*.cs",
+      "Ported Game/Assets/Editor/*.cs"
+    ],
+    "protected": [
+      "Ported Game/Saves/NativeImport710/InputsA/**/*",
+      "Original Save Games/**/*"
+    ]
+  },
+  "run": "UnityA",
+  "title": "guarded canonical development build",
+  "scope": "946 single guarded canonical development Unity build of the 947-HeadlessA source pins. Guarded agent run only. No native, whole-corpus, physical-input, save-writing, 2 s, 33 ms or C3 acceptance.",
+  "unity": {
+    "name": "CodexLoad946A",
+    "reason": "The 945A player predates the slot admission, story refusal and map sheets, so no existing binary can run or regress them.",
+    "reaches": "Compiles every pinned Unity source into one player."
+  }
+}

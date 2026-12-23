@@ -49,11 +49,44 @@ internal sealed class Sys4CanonicalDeviceStack : IDisposable
         Profile = profile; QueueHost = queueHost; Device = device; Worker = worker; RangeHost = rangeHost; Range = range; Transition = transition;
     }
 
+    // The adapter display query needs a complete throwaway device. Its answer is
+    // kept only while the OS reports exactly the same current display mode, and
+    // Create compares it with the new device's own answer.
+    private static readonly object display953 = new();
+    private static byte[]? displayMode953; private static Sys4NativeWindowSize displaySize953; private static uint displayFormat953;
+    internal static bool DiagnosticOriginal953; internal static int DisplayQueries953 { get; private set; }
+    [System.Runtime.InteropServices.DllImport("user32.dll", EntryPoint = "EnumDisplaySettingsW", ExactSpelling = true)]
+    private static extern int EnumDisplaySettings(IntPtr device, int mode, byte[] result);
+    private static byte[]? CurrentDisplayMode953()
+    { var mode = new byte[220]; mode[68] = 220; return EnumDisplaySettings(IntPtr.Zero, -1, mode) != 0 ? mode : null; }
+    private static Sys4NativeWindowSize AdapterDisplay953(out uint format)
+    {
+        lock (display953)
+        {
+            var mode = DiagnosticOriginal953 ? null : CurrentDisplayMode953();
+            if (mode != null && displayMode953 != null && mode.AsSpan().SequenceEqual(displayMode953)) { format = displayFormat953; return displaySize953; }
+            displayMode953 = null; DisplayQueries953++;
+            using var query = new Sys4PreparedTargetRaster();
+            var adapter = query.CaptureAdapterDisplayForSetup(out format);
+            var after = mode == null ? null : CurrentDisplayMode953(); // a mode change during the query is not kept
+            if (after != null && mode.AsSpan().SequenceEqual(after)) { displayMode953 = after; displaySize953 = adapter; displayFormat953 = format; }
+            return adapter;
+        }
+    }
+    private static bool DisplayUnchanged953(Sys4PreparedTargetRaster raster)
+    {
+        var size = raster.CaptureAdapterDisplayForSetup(out var format);
+        lock (display953)
+        {
+            if (displayMode953 == null || size.Width == displaySize953.Width && size.Height == displaySize953.Height && format == displayFormat953) return true;
+            displayMode953 = null; return false;
+        }
+    }
+
     // Owned virtual-window profile (1024x576, native preference defaults 1,1,1,0,0,0, single precision): display selection is never consulted.
     internal static Sys4NativeDeviceParameters QueryParameters()
     {
-        using var query = new Sys4PreparedTargetRaster();
-        var adapter = query.CaptureAdapterDisplayForSetup(out var adapterFormat);
+        var adapter = AdapterDisplay953(out var adapterFormat);
         var window = Sys4NativeWindowInitialization.Initialize(Width, Height, new Sys4NativeWindowPreferences(1, 1, 1, 0, 0, 0), Sys4NativeWindowPrecision.Single24, () => adapter,
             _ => throw new InvalidOperationException("Owned virtual-window profile bypasses display selection"));
         return new Sys4NativeDeviceParameters(window, adapter, adapterFormat, 0);
@@ -66,6 +99,7 @@ internal sealed class Sys4CanonicalDeviceStack : IDisposable
         var vm = core.Vm; var manager = core.Manager; var registry = core.Registry; var sources = registry.Surfaces; var view = core.View; var queue = core.Queue; var state = core.ViewState;
         var identity = new uint[16]; for (var n = 0; n < 16; n++) identity[n] = n % 5 == 0 ? 0x3f800000u : 0;
         var raster = new Sys4PreparedTargetRaster(parameters, 1, 0);
+        if (!DisplayUnchanged953(raster)) { raster.Dispose(); raster = new Sys4PreparedTargetRaster(QueryParameters(), 1, 0); }
         try
         {
             var projection = (uint[])identity.Clone();

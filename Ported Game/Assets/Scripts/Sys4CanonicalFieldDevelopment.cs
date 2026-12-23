@@ -106,6 +106,8 @@ internal static partial class Sys4CanonicalFieldDevelopment
         restoreStartupTest836=Array.IndexOf(args,"--canonical-title-restore836-startup-test")>=0||Array.IndexOf(args,"--canonical-title-restore836-legacy-repro")>=0;
         restoreStartupLegacy836=Array.IndexOf(args,"--canonical-title-restore836-legacy-repro")>=0;
         restoreManual835=restoreStartupTest836||Array.IndexOf(args,"--canonical-title-restore835-manual")>=0;
+        originalSlot946=Sys4CanonicalLoadAdmission946.ReadRequest(args);
+        ReadSaves956(args);
         restoreMap837=Array.IndexOf(args,"--canonical-original-map837")>=0;
         if(restoreMap837&&!restoreManual835)throw new ArgumentException("Map837 requires the explicit manual startup or guarded counterpart.");
         restoreField855=Array.IndexOf(args,"--canonical-original-field855")>=0;
@@ -338,7 +340,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
             QueueBlur203=File.ReadAllBytes(Path.Combine(root,"../Tools/Artifacts/CombatC3Animated/NativeQueueEffectPayload188Final/rcdata-203-1041.bin")),
             DeviceInput=input,FallbackBgm=new UnusedBgm(),RangeHost=Sys4CanonicalSetupRange.Create,
             SoundWindow=window,MainThreadPrecision=Sys4NativePcmPrecision.Single24,
-            Development=new Sys4CanonicalDevelopmentProfile(0,16,!reference,"Explicit paired constructor input0/pass16; shared reachable development menu preparation; authored route and unrecorded development clock; not native timing acceptance",recordInitializationObservations:false){DebugFieldScript=debugMap is {} v?Sys4CanonicalDebugFieldEntry.Of(v).Script:0,EngineResetRestart=engineResetRestart,PrepareTownTransition=true,PrepareMapTransition=true,PrepareWorkshopTransition=true,UseNativeType3=true,PrepareRoomOverview689=roomDevelopment689,PrepareAppendix691=appendixDevelopment691,PrepareGallery693=galleryDevelopment693,PrepareReplay696=replayDevelopment696,PrepareReplayPlayback698=replayPlayback698,UserRoomPresentation700=userRoomPresentation700},
+            Development=new Sys4CanonicalDevelopmentProfile(0,16,!reference,"Explicit paired constructor input0/pass16; shared reachable development menu preparation; authored route and unrecorded development clock; not native timing acceptance",recordInitializationObservations:false){DebugFieldScript=debugMap is {} v?Sys4CanonicalDebugFieldEntry.Of(v).Script:0,EngineResetRestart=engineResetRestart,DeferImages963=titleDevelopment&&!roomDevelopment689&&!userRoomPresentation700,PrepareTownTransition=true,PrepareMapTransition=true,PrepareWorkshopTransition=true,UseNativeType3=true,PrepareRoomOverview689=roomDevelopment689,PrepareAppendix691=appendixDevelopment691,PrepareGallery693=galleryDevelopment693,PrepareReplay696=replayDevelopment696,PrepareReplayPlayback698=replayPlayback698,UserRoomPresentation700=userRoomPresentation700},
             OriginProvenance="Development paired constructor RNG input0; no transplanted game state",
             // 669L: battle-entry breakdown (BTL entry hook): music preparation runs before Starting; the movie wait follows it.
             BattleMoviesStarting=p=>battleEntryStarted=System.Diagnostics.Stopwatch.GetTimestamp(),
@@ -356,7 +358,8 @@ internal static partial class Sys4CanonicalFieldDevelopment
             :appendsRequested?LegacyGameVfs.WithBuiltInAppends(Path.Combine(root,"Original Game"),Path.Combine(root,"Mods"),Path.Combine(root,"Remaster"),GeneratedLayers())
             :new LegacyGameVfs(Path.Combine(root,"Original Game"),Path.Combine(root,"Mods"),Path.Combine(root,"Remaster"));
         UnityEngine.Debug.Log("CANONICAL_VFS "+vfs.LayerSummary+" mounted="+string.Join(",",vfs.MountedAppendNamespaces));
-        if(sharedStartup767Requested)
+        if(request956!=null)OpenSaves956(root,vfs,host); // The own folder replaces the read-only import.
+        else if(sharedStartup767Requested)
         {
             const int SharedImportBudget767=64*1024*1024; // Host allocation ceiling, not a native constant.
             var sharedRoot767=Path.Combine(root,"Saves","NativeImport710","InputsA","SAVE");
@@ -388,7 +391,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
             ()=>{frameJournal?.Dispose();frameJournal=null;save709?.Dispose();titleLoad736?.Dispose();titleExtra688?.Dispose();mapTour?.Dispose();workshopSkip?.Dispose();workshopCraft?.Dispose();workshopTour?.Dispose();debugInput?.Dispose();controls?.Dispose();saveDiagnostic?.Dispose();config?.Dispose();info?.Dispose();mission?.Dispose();partySmoke?.Dispose();controller?.Dispose();live?.Dispose();Application.targetFrameRate=oldTarget;QualitySettings.vSyncCount=oldVsync;},
             tick=>{
                 if(client.Prepared.Core.Vm.EngineResetRequested&&tick.Trace.StopLabel=="native-engine-reset")
-                {UnityEngine.Debug.Log("CANONICAL_ENGINE_RESET_REQUESTED script="+tick.Trace.ActiveScriptId+" offset="+tick.Trace.StopByteOffset.ToString("X")+" resets="+(engineResets+1)+" elapsedMs="+elapsed.Elapsed.TotalMilliseconds.ToString("F0"));if(objects!=null&&!objectsWritten){if(!objects.Completed)objects.Step(tick.Trace);/* 671K: the fixture judges a pending capture and names the outcome */objects.Events.Add("engine-reset requested script="+tick.Trace.ActiveScriptId);WriteEvents("objects-events.txt",objects.Events);objectsWritten=true;UnityEngine.Debug.Log("OBJECTS671_COMPLETE outcome="+(objects.Completed?objects.Outcome:"withdraw-reset")+" failures="+objects.Failures.Count);}restartPending=true;return;}
+                {UnityEngine.Debug.Log("CANONICAL_ENGINE_RESET_REQUESTED script="+tick.Trace.ActiveScriptId+" offset="+tick.Trace.StopByteOffset.ToString("X")+" resets="+(engineResets+1)+" elapsedMs="+elapsed.Elapsed.TotalMilliseconds.ToString("F0"));if(objects!=null&&!objectsWritten){if(!objects.Completed)objects.Step(tick.Trace);/* 671K: the fixture judges a pending capture and names the outcome */objects.Events.Add("engine-reset requested script="+tick.Trace.ActiveScriptId);WriteEvents("objects-events.txt",objects.Events);objectsWritten=true;UnityEngine.Debug.Log("OBJECTS671_COMPLETE outcome="+(objects.Completed?objects.Outcome:"withdraw-reset")+" failures="+objects.Failures.Count);}Restart956(tick,client.Prepared.Core.Vm,false);restartPending=true;return;}
                 throw new InvalidOperationException("Canonical development session stopped: "+tick.Status+" reason="+tick.Trace.StopReason+" script="+tick.Trace.ActiveScriptId+" opcode="+tick.Trace.StopOpcode.ToString("X")+" offset="+tick.Trace.StopByteOffset.ToString("X")+" label="+tick.Trace.StopLabel+AdvUnprepared()+" directProfile="+client.Prepared.Fonts.Session.HasCurrentTextProfile+" directFailure="+client.Prepared.Fonts.Session.CurrentTextDrawFailure);},
             Observe,()=>{
                 if(handedOff)live!.Sample();
@@ -398,7 +401,8 @@ internal static partial class Sys4CanonicalFieldDevelopment
         client=(Sys4CanonicalBootstrapClient)prepared.Client;
         if(secondLoad932Requested)
             client.Prepared.Core.Vm.AttachExecutionCostProbe902(Sys4VmFrameCostProbe902.CurrentThread());
-        if(sharedStartup767Requested)
+        if(request956!=null)RequireProfile956(host);
+        else if(sharedStartup767Requested)
         {
             if(host.SharedStartup767==null||!client.Prepared.Core.Vm.NativeSharedStartupBound767)
                 throw new InvalidOperationException("Fresh shared startup767 did not bind its canonical owner.");
@@ -457,9 +461,11 @@ internal static partial class Sys4CanonicalFieldDevelopment
         var save=Sys4CanonicalSaveListingGuard.ValidateSource(field,saveEntry);
         // Same workspace save root as TitleAssetResolver.ResolveWorkspaceSaveDirectory (the only writable root; read here only).
         var saveRoot734=Path.Combine(WorkspaceContentRoot.Resolve(Application.dataPath,File.Exists),"Saves");
-        listing734=titleLoad734Requested?new Sys4NativeSaveMetadataListing734(Path.Combine(saveRoot734,"NativeImport710","InputsA","SAVE"),Sys4NativeGameAdmission711.FromIndex(client.Inputs.CopySettings())):null;
+        string listRoot956=OwnSlots956?Saves956.DirectoryPath:Path.Combine(saveRoot734,"NativeImport710","InputsA","SAVE");
+        listing734=titleLoad734Requested?new Sys4NativeSaveMetadataListing734(listRoot956,Sys4NativeGameAdmission711.FromIndex(client.Inputs.CopySettings())):null;
         vm.AttachNativeSaveListing(listing734 is {} metadata734?metadata734:new Sys4NativeSaveListing(saveRoot734));
-        if(titleLoad735Requested)
+        if(titleLoad735Requested&&OwnSlots956)vm.AttachNativeSaveThumbnail735(Sys4CanonicalSaveCaller956.Thumbnails(client.Prepared,Saves956,client.Inputs.DrawMode,false));
+        else if(titleLoad735Requested)
         {
             var session735=client.Prepared;var sources735=session735.Core.Registry.Surfaces;
             var opaque735=new Sys4PreparedCachedImageLoader(sources735,session735.Host);
@@ -476,6 +482,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
                 }
                 opaque735.PrepareQuarantined693(token,header.Width,header.Height,header.Sha256,payload);
             });
+            if(request956!=null)Sys4CanonicalSaveCaller956.ShowPictures959(thumbnails735,session735,opaque735,Sys4DevelopmentSaves956.PictureRule959(request956,_=>null)); // Imported files have no proof.
             vm.AttachNativeSaveThumbnail735(thumbnails735);
             UnityEngine.Debug.Log("CANONICAL_TITLE_LOAD735_PREPARED headers="+thumbnails735.PreparedHeaders+" bytes="+thumbnails735.HeaderBytesRead+" guarded=True");
         }
@@ -486,8 +493,17 @@ internal static partial class Sys4CanonicalFieldDevelopment
             Sys4CanonicalLoadCaller736.Validate(save);
             Sys4CanonicalLoadCaller736.RequireSources(vfs);
             Sys4CanonicalLoadCaller736.ValidateConfirmation(client.Prepared.Closure[17466].Script);
-            Sys4CanonicalLoadCaller736.RequireFixture(Path.Combine(saveRoot734,"NativeImport710","InputsA","SAVE"),RestoreSlot837);
-            if(titleLoad736Requested)input.EnableGuardedLoadSelection736(vm,save,RestoreSlot837);
+            if(OwnSlots956)input.EnableOwnLoads956(vm,save,slot=>Saves956.Admission(slot)!=null); // Inspected when its row is pressed.
+            else if(originalSlot946 is not {} slot946)Sys4CanonicalLoadCaller736.RequireFixture(Path.Combine(saveRoot734,"NativeImport710","InputsA","SAVE"),RestoreSlot837);
+            else
+            {
+                var inputs946=Path.Combine(saveRoot734,"NativeImport710","InputsA");
+                admission946=Sys4CanonicalLoadAdmission946.Inspect(vfs,slot946,File.ReadAllBytes(Path.Combine(inputs946,"SAVE",Sys4NativeSaveListing.SlotFileName(slot946))),
+                    File.ReadAllBytes(Path.Combine(inputs946,"SYS4REG.INI")));
+                UnityEngine.Debug.Log("CANONICAL_LOAD946_INSPECTED slot="+admission946.Slot+" mode="+admission946.Mode+" day="+admission946.Day+
+                    " datSha256="+admission946.DatSha+" iniSha256="+admission946.IniSha+" metadataOnly=True storyRefusal=required shippingLoad=False");
+            }
+            if(titleLoad736Requested&&!OwnSlots956)input.EnableGuardedLoadSelection736(vm,save,RestoreSlot837);
         }
         UnityEngine.Debug.Log("CANONICAL_SETUP_STAGE save-listing elapsedMs="+elapsed.Elapsed.TotalMilliseconds.ToString("F0"));
         // 664 development font selection: CONFIG2 font chooser (SELFONT17647) faces are prepared at selection time (user decision 2026-10-20).
@@ -519,6 +535,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
             if(ReferenceEquals(script,save)&&Sys4CanonicalSaveListingGuard.Forbidden(instruction))
             {
                 if(titleLoad735Requested&&instruction.Opcode==0x1AF&&instruction.ByteOffset==0x6c5c&&vm.NativeSaveThumbnail735!=null)return;
+                SelectOwnSlot956(vm);
                 if(titleLoad736Requested&&Sys4CanonicalLoadCaller736.InternalCallAllowed(vm,instruction,RestoreSlot837))return;
                 if(titleLoad736Requested&&Sys4CanonicalLoadCaller736.ConfirmationCallAllowed(vm,instruction,RestoreSlot837))return;
                 if(titleLoad737Requested&&instruction.Opcode==0x1a1&&instruction.ByteOffset==0x2d28)
@@ -546,11 +563,16 @@ internal static partial class Sys4CanonicalFieldDevelopment
                     }
                     const int PrivateLoadBudget737=64*1024*1024; // Diagnostic allocation ceiling, not a native constant.
                     var fixture737=Path.Combine(saveRoot734,"NativeImport710","InputsA");
-                    Sys4CanonicalLoadCaller736.RequireFixture(Path.Combine(fixture737,"SAVE"),RestoreSlot837);
+                    var inputs956=ReadLoadInputs956(fixture737);
+                    if(!originalSlot946.HasValue&&!OwnSlots956)Sys4CanonicalLoadCaller736.RequireFixture(Path.Combine(fixture737,"SAVE"),RestoreSlot837);
+                    else if(admission946==null)throw new InvalidOperationException("Slot946 reached its load without a setup inspection.");
+                    // Slot946 reads once: Prepare compares these same bytes with the setup inspection.
                     var private737=Sys4NativeLoadBoundary737.Prepare(vm,save,instruction,vfs,
-                        File.ReadAllBytes(Path.Combine(fixture737,"SAVE",Sys4NativeSaveListing.SlotFileName(RestoreSlot837))),
-                        File.ReadAllBytes(Path.Combine(fixture737,"SYS4REG.INI")),PrivateLoadBudget737,PrivateLoadBudget737,
-                        titleRestore790Requested?device:null,titleRestore790Requested?client.Prepared.Core.View:null,RestoreSlot837);
+                        inputs956.Dat,inputs956.Ini,PrivateLoadBudget737,PrivateLoadBudget737,
+                        titleRestore790Requested?device:null,titleRestore790Requested?client.Prepared.Core.View:null,RestoreSlot837,admission946);
+                    if(admission946!=null)
+                        UnityEngine.Debug.Log("CANONICAL_LOAD946_ADMITTED slot="+admission946.Slot+" mode="+admission946.Mode+" day="+admission946.Day+
+                            " datSha256="+admission946.DatSha+" iniSha256="+admission946.IniSha+" sourcesPinned=True beforePrivateDevices=True storyRefusal=required seMusicFurnitureIdsChecked=False shippingLoad=False");
                     if(titleLoad739Requested)
                     {
                         Sys4NativeLoadSoundCoherence739.RequirePrepared740(vm,client.Sound!,private737.Preparation);
@@ -751,7 +773,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
     }
     private static Sys4CanonicalUnityActivation.Prepared PrepareAfterEngineReset()
     {
-        engineResets++;restartPending=false;engineResetRestart=true;
+        engineResets++;restartPending=false;engineResetRestart=true;if(request956!=null)restoreStartupReady836=false;
         // Preserve every measured epoch; the previous journal was closed by
         // old-session retirement and must never be reopened/overwritten.
         if(frameJournalPath.Length!=0)frameJournalPath=Path.Combine(Path.GetDirectoryName(frameJournalPath)!,Path.GetFileNameWithoutExtension(frameJournalPath)+"-reset"+engineResets+".tsv");

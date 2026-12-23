@@ -74,7 +74,11 @@ internal sealed class Sys4CanonicalGameSessionOwner : ICanonicalGameSessionOwner
     }
     private void RequireLive(){if(retired)throw new ObjectDisposedException(nameof(Sys4CanonicalGameSessionOwner));}
     public void ApplyInput(Sys4InputSnapshot input){RequireLive();applyInput(input);}
-    public Sys4VmTrace StepFrame(int instructionBudget){RequireLive();preparationPassPending=false;last=stepFrame824(instructionBudget);preparationPassPending=true;return last;}
+    public Sys4VmTrace StepFrame(int instructionBudget){RequireLive();prepared.SaveOwner956?.BeforePass();preparationPassPending=false;last=stepFrame824(instructionBudget);preparationPassPending=true;
+        prepared.Cold.Images?.Deferred963?.AfterPass(last);
+        // As before 962, an upload error leaves a restored VM faulted, like every other error of its pass.
+        try{prepared.MenuImages957?.AfterPass962(last);}catch{Vm.FaultNativeRestoreConstruction790();throw;}
+        prepared.AfterPass963(last);return last;}
     public Sys4CanonicalFrameHost.GatedResult? PresentFrame()
     {
         RequireLive();if(last==null)throw new InvalidOperationException("A canonical VM pass must precede its frame.");

@@ -8,7 +8,7 @@ namespace Kamidori.Runtime
 // No post19E instruction is admitted and no filesystem owner is attached.
 internal static class Sys4CanonicalSaveCaller945
 {
-    internal static bool Context(Sys4Vm vm)=>vm.TryGetGlobalInteger(0,out int mode)&&mode==Sys4CanonicalRestoreModes837.Workshop871&&
+    internal static bool Context(Sys4Vm vm)=>vm.TryGetGlobalInteger(0,out int mode)&&mode==vm.SaveMenuCaptureMode954&&
         vm.TryGetGlobalInteger(0xFD40F,out int action)&&action==0&&vm.TryGetGlobalInteger(0x4F1,out int page)&&page==0;
     internal static bool EntryAllowed(Sys4Vm vm,int hit)=>Sys4CanonicalDevelopmentInput.SaveEntryAllowed(hit)||hit==0&&Context(vm);
     private static bool Selected(Sys4Vm vm)=>Context(vm)&&vm.TryGetLocalInteger(0x13B,out int slot)&&slot==0&&vm.TryGetLocalInteger(0x272,out int empty)&&empty==1;
@@ -21,7 +21,7 @@ internal static class Sys4CanonicalSaveCaller945
         if(i.Opcode!=3||i.ArgumentCount!=1||i.Argument(0).Type!=0)return false;
         return i.ByteOffset==0x2674&&i.Argument(0).RawValue==17466||i.ByteOffset==0x2DFC&&i.Argument(0).RawValue==17499||i.ByteOffset==0x2E08&&i.Argument(0).RawValue==17467;
     }
-    internal static void Attach(Sys4CanonicalSession session,string emptyRoot)
+    internal static void Attach(Sys4CanonicalSession session,string emptyRoot,int mode=Sys4CanonicalRestoreModes837.Workshop871)
     {
         var vm=session.Core.Vm;var field=session.Closure[Sys4CanonicalSaveListingGuard.Field].Script;
         var source=Sys4CanonicalSaveListingGuard.ValidateSource(field,session.Closure[Sys4CanonicalSaveListingGuard.Save]);
@@ -32,7 +32,7 @@ internal static class Sys4CanonicalSaveCaller945
         vm.AttachNativeSaveListing(new Sys4NativeSaveListing(emptyRoot));
         var bridge=session.RestoreInputBridge834??throw new InvalidOperationException("Save945 requires its normal production input bridge.");
         bridge.EnableFieldGuard(vm,field);bridge.EnableSaveListing(source);bridge.SuppressEnteringConfirm834();
-        vm.ArmNativeWorkshopSaveCapture945(source);bridge.EnableGuardedSaveCapture945(vm,source);
+        vm.ArmNativeWorkshopSaveCapture945(source,mode);bridge.EnableGuardedSaveCapture945(vm,source);
         vm.ManagedInstruction+=(actual,i)=>{
             if(ReferenceEquals(actual,source)&&Sys4CanonicalSaveListingGuard.Forbidden(i)&&!EffectAllowed(vm,actual,i))
                 throw new InvalidOperationException("Save945 effect refused: "+i.Opcode.ToString("X")+"@"+i.ByteOffset.ToString("X"));

@@ -1,6 +1,8 @@
 # Authored Workshop Save capture945
 
-Implementation scope: an opt-in agent diagnostic follows Title → original SAVE32 → Workshop Mode → System → Save → empty slot0 → authored confirmation. It pauses at SAVE17529 opcode19E, byte33F0, before that command's effects. It stages only the current value/frame subset in memory and retires the held session. It never exports a gameplay packet, writes a slot, resumes an incomplete commit or enables shipping saving. Unity verification is pending at this revision; headless evidence is recorded below as it completes.
+Continued by [948/954](CanonicalSavePacket954.md): a complete save image in memory, its reload, and the same route in Town.
+
+Implementation scope: an opt-in agent diagnostic follows Title → original SAVE32 → Workshop Mode → System → Save → empty slot0 → authored confirmation. It pauses at SAVE17529 opcode19E, byte33F0, before that command's effects. It stages only the current value/frame subset in memory and retires the held session. It never exports a gameplay packet, writes a slot, resumes an incomplete commit or enables shipping saving. Actual Unity staging is verified for the scope recorded below.
 
 The pause unwinds the existing VM execution and native integer-pin leases. Staging uses the existing exclusive owner-capture lease; synchronous instruction-observer capture still refuses before writing caller bytes. The same host pass remains paused, including repeated polls, with no new manager/input/audio/clock advancement. The native cutoff selects the suspended Workshop context and its authenticated restored ancestor. The deeper System/SAVE owners are excluded; the value graph is rebound to the cutoff with global/context aliases and knownness retained. The full native packet, fresh candidate reconstruction and gameplay restart remain independent open requirements.
 
@@ -16,8 +18,21 @@ All native evidence uses original image `977923a70f4170a5bb5847cef2a1f05ef1e79b4
 
 ## Verification and retained failures
 
-Save945/HeadlessG currently passes2052 copied-owner alias/knownness checks and16 genuine Workshop Save-input/capture/child-exclusion/refusal/retirement checks. Existing Town944/value-owner/frame/cutoff regressions are running against that same frozen .NET8 build. Actual Unity/player verification remains mandatory and separate.
+Save945/HeadlessG currently passes2052 copied-owner alias/knownness checks and16 genuine Workshop Save-input/capture/child-exclusion/refusal/retirement checks. Town944, value-owner, frame and cutoff regressions pass on that same frozen .NET8 build.
 
-Failures are retained and registered: A used a missing historical814 helper deployment; B's conditional Map automatic-save branch did not reach19E; C exposed the genuine216 negative-index refusal; D's diagnostic incorrectly required the absent overlay record; E dereferenced a cutoff caller's absent callsite although its code field is omitted; F exposed native return-prefix semantics. Source-read/registration errors are also retained. No failed run is treated as successful integration. No native constants or owner values were guessed to clear those failures.
+Unity (runs 2026-11-07, independently reviewed 2026-12-21), all on build CodexLoad945A:
+
+| Player run | Exit | Result |
+|---|---|---|
+| CodexLoad945SaveA | 1 | Listing refused because its save root was missing |
+| CodexLoad945SaveB | 1 | Startup refused because the runner had pre-created the report directory |
+| CodexLoad945SaveC | 1 | Player completed; the verifier expected `CANONICAL_RESTORE834_COMMITTED` |
+| CostsA, MessageA, MapA, FieldA | 0 | Two-load, guarded story66, Map02 and Field01 regressions pass |
+
+`Save945/UnitySaveVerifiedD` re-verified run C offline, without a new player run. The correction is legitimate. Only `Sys4CanonicalRestoreViewDriver834` emits the expected marker, and this route selects `Sys4CanonicalSecondLoad932` instead, which emits `CANONICAL_SECOND932_FIRST_COMMITTED`. In the two-load run the 834 marker appears only after the second replacement, which 945 never performs. Old-owner retirement and first-frame readiness are still checked: `CANONICAL_RESTORE835_WINDOW` is logged by the callback that runs after the old owners are disposed, and `CANONICAL_RESTORE834_VERIFIED` reports the first Unity frame. D also checks marker order, source pins and binary identity. Its five evidence hashes, the 658 source pins and the 31 protected pins still match.
+
+Result C: cutoff 1, input slot 3, two frames, 37,778,791 value bytes. X54 and X55 close for this scope. This is staging at 19E for original Workshop32 only, not a complete packet, writer, reload or process restart. The player logs no separate value for the X54 alias. Slow frames: FB-447 to FB-473.
+
+Headless failures are retained and registered: A used a missing historical814 helper deployment; B's conditional Map automatic-save branch did not reach19E; C exposed the genuine216 negative-index refusal; D's diagnostic incorrectly required the absent overlay record; E dereferenced a cutoff caller's absent callsite although its code field is omitted; F exposed native return-prefix semantics. Source-read/registration errors are also retained. No failed run is treated as successful integration. No native constants or owner values were guessed to clear those failures.
 
 All emitted complete slow-frame samples, including failed attempts, must be ledgered. Loading/startup and normal Title/Save hard-frame failures remain open. The full restoration dependency graph has not been audited; the persistent checklist and six-stage A/B/C matrix retain every existing requirement. New save writing and process-restart gameplay verification remain unverified for every domain. The accepted user935 profile is unchanged.

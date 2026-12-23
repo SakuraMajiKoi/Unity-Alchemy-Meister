@@ -20,6 +20,7 @@ internal sealed partial class Sys4CanonicalSession
         Sys4PreparedNativeFontCatalog.Snapshot794? observed,bool opaqueRestoreStory908=false,Sys4CanonicalLoadCosts934? costs934=null)
     {
         var vm=Core.Vm;var cold=Cold;var admission=preparation.RegisteredAdmission820;
+        using var stamps953=(Vfs as IReadOnlyVfsFileStamps953)?.KeepFileStamps953(); // one metadata read per file for this preparation
         if(cold.Images==null||cold.Loader==null||caller.MessageConfig819==null)
             throw new InvalidOperationException("Restored continuation requires owned image and observed message services.");
         var images=cold.Images;var packedKey=cold.PackedKey;
@@ -34,17 +35,16 @@ internal sealed partial class Sys4CanonicalSession
                 ReadScript820=preparation.PrepareContinuationSource820
             });
         costs934?.Record("script-closure");
+        var plans963=Sys4CanonicalDirectText.PlanAhead963(vm,Closure);
         // Same authored image recipes as the ordinary Workshop/Map route.
         // Preparation allocates private packets only; scripts still own loads.
-        if(preparation.SavedMode834==Kamidori.Runtime.Sys4CanonicalRestoreModes837.Field855)
-        {
-            // Normal canonical Field source-derived map/unit/minimap planner.
-            // It already prepares the literal occurrences;do not duplicate them.
-            MapImages=Sys4CanonicalMapImages.Prepare(Closure,Device!,Raster,Sprite,Creator,cold.Loader,PrepareImage,PrepareKeyedImage,Keys,false);
-            if(!MapImages.MapPrepared)throw new InvalidOperationException("Restored Field requires its canonical map image closure.");
-            RestoreLiteralTargets842=MapImages.TargetCreations;
-        }
-        else RestoreLiteralTargets842=Sys4CanonicalMapImages.PrepareLiteralCreations842(Closure,Device!,Raster,Sprite,Creator,Keys,new SortedSet<(int,int,int,int)>());
+        // Normal canonical Field source-derived map/unit/minimap/battle planner.
+        // It already prepares the literal occurrences;do not duplicate them.
+        bool field963=preparation.SavedMode834==Kamidori.Runtime.Sys4CanonicalRestoreModes837.Field855;
+        // A restored story keeps its own guarded image route: no planned image is admitted there.
+        RestoreLiteralTargets842=!opaqueRestoreStory908?PlanPlayImages963(field963,packedKey)
+            :Sys4CanonicalMapImages.PrepareLiteralCreations842(Closure,Device!,Raster,Sprite,Creator,Keys,new SortedSet<(int,int,int,int)>());
+        vm.ResourceCursorAvailable=CursorAvailable963;
         if(RestoreLiteralTargets842>0)Device!.Targets.SelectCurrent(-1);
         costs934?.Record("literal-targets");
         vm.AttachDevelopmentMapSaveRefusal681(Closure.Values.Single(s=>s.LogicalId=="ALLMAP.BIN").Script);
@@ -58,28 +58,34 @@ internal sealed partial class Sys4CanonicalSession
         costs934?.Record("arena-images");
         Sys4CanonicalWorkshopPreparation674.PrepareImages(Closure,cold.Loader,PrepareImage);
         costs934?.Record("workshop-images");
-        if(preparation.SavedMode834==Sys4CanonicalRestoreModes837.Workshop871)
+        if(preparation.SavedMode834==Sys4CanonicalRestoreModes837.Workshop871||preparation.SavedMode834==Sys4CanonicalRestoreModes837.Town)
         {
             Sys4CanonicalWorkshopSavedImages872.Prepare(vm,Closure,cold.Loader,PrepareImage);
             costs934?.Record("workshop-saved-images");
-            // SALE/ALCHEMY/ENHANCE consume the same item-icon and ordinary
-            // portrait banks as FELLOW. Reuse its existing source-proved plan
-            // before first publication; no active-frame decode or second owner.
-            PartyImages=Sys4CanonicalPartyImages.PrepareInteractive(Closure,Array.Empty<Sys4CanonicalMapImages.Fact>(),cold.Loader,PrepareImage);
-            costs934?.Record("party-images");
+        }
+        // Party, Info, Config and the other menus of every restored mode: only
+        // classified here, prepared by the authored command that loads them at the latest.
+        if(!opaqueRestoreStory908)
+        {
+            MenuImages957=Sys4CanonicalMenuImages957.Attach(vm,Vfs,Closure,(IEnumerable<Sys4CanonicalMapImages.Fact>?)MapImages?.MapFacts??Array.Empty<Sys4CanonicalMapImages.Fact>(),cold.Loader,images,Keys);
+            costs934?.Record("menu-images");
         }
         // The restored graph retains the ordinary SAVE listing UI, including
         // Workshop System -> Load. Reuse its classified setup-only image plan
         // before first publication; commit/preview/writing guards stay intact.
         SaveImages=Sys4CanonicalSaveImages.Prepare(Closure,cold.Loader,PrepareImage);
         costs934?.Record("save-images");
+        if(!opaqueRestoreStory908){DeferPlayImages963(images);costs934?.Record("play-images");}
         RestoreModeImagesPrepared823=true;
+        using var facts953=Sys4GdiFontFacts953.Begin(); // Fonts, direct text and ADV text share one GDI answer scope.
         var fonts=Fonts=Sys4CanonicalFonts.Prepare(vm,Core.Registry.Surfaces,seams.Settings,Closure,true,true,null,
             prepareRestoreClosure789:true,restoreCatalog793:catalog,restoreFaces793:faces,observedCatalog794:observed,prepareRestoreText820:true);
         costs934?.Record("fonts");
+        plans963.Wait();
         var direct=Direct=Sys4CanonicalDirectText.Prepare(vm,Core.Registry.Surfaces,Writer,fonts.Session,fonts.Graph,Closure,DirectGlobals,DirectBanks)
             ??throw new InvalidOperationException("Restored continuation lacks its canonical direct-text closure.");
         costs934?.Record("direct-text");
+        if(!opaqueRestoreStory908){PrepareRestoredText957(direct);costs934?.Record("restored-text");MenuImages957!.FinishReading();costs934?.Record("menu-files");}
         var index=Sys4IndexReader.Read(seams.Settings);
         Sys4Script ReadSupport(string name)
         {
@@ -94,7 +100,7 @@ internal sealed partial class Sys4CanonicalSession
         Adv=Sys4CanonicalAdvText.Prepare(vm,cold.AdvLayouts,Writer,fonts.Session,Core.Registry,seams.Settings,Vfs,gsmes,
             fonts.SizedNodes,Closure,Unparsable,cold.Loader,PrepareImage,DirectGlobals,DirectBanks,
             texts=>direct.PrepareStrings(texts),direct.EllipseProfiles,null,
-            load=>Preload(),partyText:Sys4CanonicalPartyText.Inspect(Closure),
+            load=>Preload(),partyText:Sys4PartyTextPlans953.Inspect(Closure),
             deferRegisteredDependency:id=>!admission.CanPrepareCold(id),messageConfig819:caller.MessageConfig819,readSupport821:ReadSupport,opaqueRestoreStory908:opaqueRestoreStory908);
         costs934?.Record("adv-text");
         if(!caller.MessageConfig819.Matches819(Adv.Text.Config))

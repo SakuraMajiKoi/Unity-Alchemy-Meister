@@ -5,7 +5,7 @@ using Kamidori.Runtime;
 using Kamidori.Vfs;
 internal static class NativeLoadBoundary737Tests
 {
-    private sealed class Halt:Exception{}
+    internal sealed class Halt:Exception{}
     private sealed class InterveningVfs(IReadOnlyVfs inner,Action change):IReadOnlyVfs,IReadOnlyVfsResourceCatalog,IReadOnlyVfsAppendMounts
     {
         internal int Changes;
@@ -18,7 +18,7 @@ internal static class NativeLoadBoundary737Tests
         public bool HasActiveAppendLayers{get{Touch();return ((IReadOnlyVfsResourceCatalog)inner).HasActiveAppendLayers;}}
         public IReadOnlyList<int> MountedAppendNamespaces{get{Touch();return ((IReadOnlyVfsAppendMounts)inner).MountedAppendNamespaces;}}
     }
-    private sealed class Backend:ISys4NativeBgmFadeBackend
+    internal sealed class Backend:ISys4NativeBgmFadeBackend
     {
         internal int Calls;
         public int ReadStoredBaseVolume(){Calls++;return 7100;}
@@ -30,7 +30,7 @@ internal static class NativeLoadBoundary737Tests
         public void Stop(){Calls++;}
     }
     private sealed class Image(int id):Sys4NativeResolvedImage(id){}
-    private sealed class Pcm(Sys4NativeSoundBankProtocol protocol):ISys4NativePcmSound
+    internal sealed class Pcm(Sys4NativeSoundBankProtocol protocol):ISys4NativePcmSound
     {
         public int Query(int c)=>throw new Exception("No caller physical query");
         public int ReadChannelBaseVolume(int c)=>protocol.ReadBaseVolume(c);
@@ -41,7 +41,7 @@ internal static class NativeLoadBoundary737Tests
         public int StartChannel(int c,int mode)=>throw new Exception();
         public int StopChannel(int c)=>throw new Exception();
     }
-    private sealed class Loader(Sys4NativeSurfaceGeometryRegistry sources):ISys4PreparedNativeSurfaceLoader
+    internal sealed class Loader(Sys4NativeSurfaceGeometryRegistry sources):ISys4PreparedNativeSurfaceLoader
     {
         public bool IsOwnedBy(Sys4NativeSurfaceGeometryRegistry r)=>ReferenceEquals(r,sources);
         public Sys4NativeResolvedImage Resolve(int n)=>new Image(n);

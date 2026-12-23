@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "945",
+  "run": "RunnerCheckA",
+  "title": "first real headless build through Run-SaveMilestone",
+  "scope": "945 tooling check: Run-SaveMilestone builds the current working-tree source once, offline-capable and without a package folder, and runs only the synthetic retirement contract. No game route, original save, Unity, writer, native, performance or gameplay acceptance.",
+  "subsystem": "workflow",
+  "changed": [
+    "Tools/Automation/Run-SaveMilestone.py: new plan-driven runner",
+    "Tools/Automation/Run-TestStages.py: process-tree timeout and ledger rows",
+    "headless.packages omitted: CombatBoundaryProbe references no NuGet package"
+  ],
+  "pins": {
+    "sources": [
+      "Ported Game/Assets/Scripts/**/*.cs",
+      "Ported Game/Assets/Editor/*.cs",
+      "Tools/Probes/CombatBoundaryProbe/*.cs",
+      "Tools/Probes/CombatBoundaryProbe/CombatBoundaryProbe.csproj",
+      "Doc/Game Systems/OpcodeInventory.json",
+      "Ported Game/Assets/Plugins/x86_64/sys4_integer_kernel.dll",
+      "Ported Game/Assets/Plugins/x86_64/sys4_target_raster.dll",
+      "Ported Game/Build/KamidoriPort_Data/Managed/I18N.dll",
+      "Ported Game/Build/KamidoriPort_Data/Managed/I18N.CJK.dll",
+      "Ported Game/Assets/Plugins/x86_64/sys4_sprite_math.dll",
+      "Ported Game/Assets/Plugins/x86_64/sys4_rotation_math.dll"
+    ]
+  },
+  "headless": {
+    "dotnet": "C:/Program Files/dotnet/dotnet.exe",
+    "sdkVersion": "8.0.403",
+    "project": "Tools/Probes/CombatBoundaryProbe/CombatBoundaryProbe.csproj",
+    "assembly": "CombatBoundaryProbe.dll",
+    "timeoutSeconds": 300,
+    "reason": "The runner has only been tested with fake builds; earlier artifacts used numbered scripts and a package folder that no longer exists.",
+    "reaches": "Runs the real SDK 8.0.403 build of CombatBoundaryProbe on the current sources through the runner.",
+    "stages": [
+      {
+        "name": "retirement",
+        "mode": "--restore-retirement832",
+        "timeoutSeconds": 60,
+        "reason": "Proves that the runner starts the binary it built, passes root/output/mode correctly and records the real result.",
+        "reaches": "RestoreOwned832Tests.Retirement: ordered composite retirement, failure, reentry and no-retry guards; passed in Baseline20261221."
+      }
+    ]
+  }
+}
