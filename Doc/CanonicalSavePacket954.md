@@ -26,13 +26,17 @@ Results and source pins: `Tools/Artifacts/Save954/HeadlessA/` (`execution.json`,
 
 ## Not proved
 
+State of 954. Update 2026-12-23: file writing, exit, restart and load have since passed in the player with builds 960B and 963B (test raster library, private desktop, not user-accepted; `Tools/Artifacts/Save963Chain/result.md`). Field and Map saving stay open.
+
 - Any Unity run, load time or frame time. The extra Town images cost about 1.3 to 1.8 s on .NET 8 on a busy computer; Unity is not measured.
 - File writing, process exit and restart, the shared `SAVE.DAT` and `RT.DAT`, and the slot picture. The reload test hands the shared values over in memory.
 - A second save in the same session, and continuation after 19E.
 - A nonempty history through this cycle. Opening the Workshop or Town clears the history (opcode 85), so Field or story is needed.
 - Field and Map saving. FIELD@A390 calls SAVE17529 directly; the capture mode check blocks it, and its image and frame coverage is not known.
 
-## Open defect: menus of other restored modes
+## Menus of other restored modes (repaired later)
+
+Update 2026-12-23: 957 prepares these images for all four modes (headless, milestone 960). Party actions also needed the movie runtime that 963 adds. The text below describes 954.
 
 Fix F2 covers Town only. A headless probe read which image sheets a restored session holds before the first input:
 

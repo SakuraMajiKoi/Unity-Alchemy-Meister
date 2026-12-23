@@ -1,6 +1,6 @@
 # Complete numbered save on disk (949, 952, 955)
 
-At the held Save command (`SAVE.BIN`@33F0, opcode 19E) the port can write one new slot together with the shared files: `SAVEnn.DAT`, `SAVEnn.STH`, `SAVE.DAT` and `RT.DAT`. A new process can load the result. Only tests call this so far. No player or menu uses it, and the shipping save stays closed.
+At the held Save command (`SAVE.BIN`@33F0, opcode 19E) the port can write one new slot together with the shared files: `SAVEnn.DAT`, `SAVEnn.STH`, `SAVE.DAT` and `RT.DAT`. A new process can load the result. At 952 only tests called this. Since 958 the development player also calls it from the ordinary Save menu (opt-in); the shipping save stays closed.
 
 ## Parts
 
@@ -38,6 +38,10 @@ Random draws: 0 if the save is refused at the start, 3 once it is accepted, 6 on
 | Order of shared entries from its hash table | Sorted by the same hash | Table size and insertion history are unknown |
 
 If a new shared file is lost after the marker, recovery keeps the slot with the old shared file, as the original does, and reports `SharedNotUpdated`.
+
+## Proved in the player
+
+Update 2026-12-23: builds 960B and 963B save through the ordinary menu, exit, restart and load the slot. 963B compared day, money, item count, stock hash and the gear of one member; other values are not compared. Test raster library, private desktop, not user-accepted. In 963B a save takes 2.0 s from click to controllable. Evidence: `Tools/Artifacts/Save963Chain/result.md`.
 
 ## Proved, headless
 

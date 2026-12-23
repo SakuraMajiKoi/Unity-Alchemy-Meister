@@ -16,7 +16,7 @@ Change input:
 
 - **Tier 1:** reviewed isolated changed contract, owner/state/error/edge-case proof. Any applicable native oracle is still required.
 - **Tier 2:** crossing or downstream ownership: focused checks plus integration checks on both sides. Evidence must identify affected owners, not merely list tests.
-- **Tier 3:** uncertain/unmapped dependency, missing/changed review pins, shared owners, integration milestone, corrected build or final acceptance. Full *applicable* regression remains mandatory; review selected scripts/parameters and add missing actual-player/native/performance/user checks.
+- **Tier 3:** uncertain/unmapped dependency, missing/changed review pins, shared owners, integration milestone, corrected build or final acceptance. These triggers select the tier but no longer start a run: since the user decision of 2026-12-23 a broad run needs the explicit permission of the user, normally for a release candidate (workspace policy, "Contract and verification rules"). Until then run short focused tests and report the rest as unchecked. The full *applicable* regression stays mandatory before final acceptance; review selected scripts/parameters and add missing actual-player/native/performance/user checks.
 
 Optional escalation flags: `crosses_boundary`, `shared_owner_change`, `integration_milestone`, `corrected_build`, `final_acceptance`. Omitted dependency knowledge means uncertain. A session boundary alone does not force broad reruns.
 

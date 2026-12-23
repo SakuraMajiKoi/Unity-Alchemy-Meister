@@ -7993,10 +7993,10 @@
       "scope": "944verified: current originalTown05 values and nativeframeindices captured before/afterday0\u21921;exact944AactualTitle32\u2192Workshop SystemLoad05\u2192Town0\u21921 and guarded Visual Novel Mode66, Map Mode02\u2192Town, Field Mode01minimap/retirement allpass. Nativecapturebefore replacement andafterordinaryUnityinputPASS;no statefile/writer enabled. 5133frame-index+28currentcapture+3511existingvalue-ownerchecks;942storage92+10opaqueprocessreads retained,notgameplaysaving. 187known89scopedDONE98outstanding14blocked5P0;session98+1NEWX53\u22121closedW08=98. Fullgraph completeness notestablished;allA/B/Cnew-save/gameplay-restartstagesunverified. Loading remains tensofseconds andordinaryTitle/Workshop hardframes remainfailed;allslowthroughFB446. WSLunavailable;Windowsnativepipeline/MCPconnection verified.935accepted userprofileunchanged."
     },
     {
-      "path": "Tools/Artifacts/Save963Chain/result.md",
-      "sha256": "00c885883e0748c1bb246b084e7cbae0ed3c033c9a288baf30167f0a61189a88",
+      "path": "Tools/Artifacts/Save963/Player3/execution.json",
+      "sha256": "18825e5064b978b1518eee903af1a072560446fe85ac3a6c7cd88df911fad4b0",
       "category": "Save963 focused chain",
-      "scope": "Build CodexLoad963B, headless and player, test raster library, private desktop: comparison, not acceptance. No broad run."
+      "scope": "Player stages of build CodexLoad963B, test raster library, private desktop: comparison, not acceptance. The headless stages are in Tools/Artifacts/Save963Chain/result.md. No broad run."
     }
   ]
 }
