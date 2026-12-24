@@ -5,7 +5,7 @@ internal static class SoundPreferenceRequest922Tests
     internal static void Run(string output)
     {
         int checks=0;void Check(bool ok,string why){checks++;if(!ok)throw new InvalidDataException("Sound922role: "+why);}
-        string[] allowed={Sys4CanonicalSoundPreferenceRequest922.Flag,"--canonical-field-development","--canonical-title-development","--canonical-title-restore790-test","--canonical-title-restore836-startup-test","--canonical-original-workshop873","--canonical-diagnostic-quiet","--registered-scene-safety","--canonical-field-report","isolated-report-root"};
+        string[] allowed={Sys4CanonicalSoundPreferenceRequest922.Flag,"--canonical-field-development","--canonical-title-development","--canonical-title-restore790-test","--canonical-title-restore836-startup-test","--canonical-original-workshop873","--canonical-diagnostic-quiet","--canonical-field-report","isolated-report-root"};
         Check(Sys4CanonicalSoundPreferenceRequest922.Read(allowed),"exclusive guarded role accepted");
         Check(!Sys4CanonicalSoundPreferenceRequest922.Read(Array.Empty<string>()),"default unchanged");
         foreach(var required in allowed.Skip(1).Where(a=>a.StartsWith("--")))

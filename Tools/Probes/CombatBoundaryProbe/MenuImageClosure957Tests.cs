@@ -28,7 +28,7 @@ internal static class MenuImageClosure957Tests
         {
             var menu=client.Session.MenuImages957??throw new InvalidDataException("menu image owner");var samples=new List<Sys4ImagePreparationCosts938.Sample>();long pixels=0;
             long memory=GC.GetTotalMemory(true);var watch=new System.Diagnostics.Stopwatch();
-            for(int n=0;n<3;n++){watch.Restart();Sys4CanonicalMenuImages957.Plan(client.Session.Closure,Array.Empty<Sys4CanonicalMapImages.Fact>());double plan=watch.Elapsed.TotalMilliseconds;watch.Restart();Sys4CanonicalMenuImages957.ProtectedSources(client.Session.Core.Vm,client.Session.Vfs);Console.WriteLine("PLAN ms="+plan.ToString("F1")+" protected lists ms="+watch.Elapsed.TotalMilliseconds.ToString("F1"));}
+            for(int n=0;n<3;n++){watch.Restart();Sys4CanonicalMenuImages957.Plan(client.Session.Closure,Array.Empty<Sys4CanonicalMapImages.Fact>());double plan=watch.Elapsed.TotalMilliseconds;Console.WriteLine("PLAN ms="+plan.ToString("F1"));}
             foreach(int id in menu.Classified.Resources.Where(menu.Admits)){using var costs=new Sys4ImagePreparationCosts938();menu.Demand(id,0);samples.AddRange(costs.Samples);}
             foreach(var x in samples)pixels+=(long)x.Width*x.Height;
             Console.WriteLine("COST save="+slot+" mode="+mode+" prepared="+samples.Count+" pixels="+pixels+" totalMs="+samples.Sum(x=>x.TotalMilliseconds).ToString("F0")+" managedBytes="+(GC.GetTotalMemory(true)-memory));
@@ -41,19 +41,11 @@ internal static class MenuImageClosure957Tests
     private static void Report(Sys4CanonicalRestoreClient832 client,int slot,int restored,List<string> failures)
     {
         var s=client.Session;var vm=s.Core.Vm;var closure=s.Closure;var globals=vm.CaptureGlobalDataSnapshot().Integers;
-        var refusal=s.StoryRefusal946??throw new InvalidDataException("story refusal owner");
         // Every global table base any prepared script indexes, for table extents.
         var bases=new SortedSet<uint>(closure.Values.SelectMany(x=>x.Script.Instructions).Where(i=>i.Opcode is 0x61 or 0x12C or 0x12F&&i.ArgumentCount>=3&&i.Argument(1).Type==3).Select(i=>i.Argument(1).RawValue));
         bases.Add(GalleryCgCatalog.CategoryTableBase); // the end of the Gallery's resource table, whose own scripts are not prepared here
         bool Available(int id,uint key,bool divided)=>s.Cold.Loader!.HasVariant(id,key,divided)||!divided&&key==0&&s.MenuImages957?.Admits(id)==true;
-        var collection=Sys4CanonicalMenuImages957.ProtectedSources(vm,s.Vfs);
         Console.WriteLine("FIELDSTATE G0="+vm.CaptureGlobalDataSnapshot().Integers.GetValueOrDefault(0u)+" G428C="+globals.GetValueOrDefault(0x428Cu)+" G428D="+globals.GetValueOrDefault(0x428Du));
-        if(s.MenuImages957 is {} menu)
-        {
-            Console.WriteLine("PROTECTED in classified plans (id:list:prepared already): "+string.Join(" ",menu.Classified.Resources.Where(id=>Sys4CanonicalMenuImages957.ProtectedPicture(collection,id)).Select(id=>id+":"+(collection.Full.Contains(id)?"F":"")+(collection.Thumbnails.Contains(id)?"T":"")+(collection.Presentation695.Contains(id)?"P":"")+(collection.Replay696!.Thumbnails.Contains(id)?"r":"")+(collection.Replay696.Presentation.Contains(id)?"p":"")+":"+s.Cold.Loader!.HasVariant(id,0,false))));
-            foreach(var writer in closure.Values.SelectMany(x=>x.Script.Instructions.Where(i=>i.Opcode==0x55&&i.Argument(0).Type==3&&i.Argument(1).Type==0&&Sys4CanonicalMenuImages957.ProtectedPicture(collection,unchecked((int)i.Argument(1).RawValue))&&menu.Classified.Resources.Contains(unchecked((int)i.Argument(1).RawValue))).Select(i=>(x.LogicalId,Cell:i.Argument(0).RawValue,Id:i.Argument(1).RawValue))).GroupBy(x=>x.Id))
-                Console.WriteLine("  "+writer.Key+" written to "+string.Join(" ",writer.Select(x=>x.LogicalId+":"+x.Cell.ToString("X"))));
-        }
         if(restored!=4&&(globals.GetValueOrDefault(0u)==4||new[]{0x428Cu,0x428Du,0x320Au}.Any(cell=>globals.GetValueOrDefault(cell)!=0)))failures.Add("save "+slot+" holds a Field or event picture state outside Field");
         foreach(var (mode,name) in Modes)
         {
@@ -62,7 +54,7 @@ internal static class MenuImageClosure957Tests
             while(queue.Count>0)
             {
                 int id=queue.Dequeue();if(reach.Contains(id)||story.Contains(id)||absent.Contains(id))continue;
-                try{refusal.Demand(id);}catch(Exception){story.Add(id);continue;}
+                if(s.Adv!.IsStory964(id)){story.Add(id);continue;} // the story owner prepares it at its call (user decision 2026-12-24)
                 if(!closure.TryGetValue(id,out var script)){absent.Add(id);continue;}
                 reach.Add(id);
                 foreach(var i in script.Script.Instructions.Where(i=>i.Opcode==3))
@@ -94,7 +86,7 @@ internal static class MenuImageClosure957Tests
             }
             Console.WriteLine("CLOSURE save="+slot+" restored="+restored+" mode="+mode+" scripts="+reach.Count+" story="+story.Count+" absentScripts=["+string.Join(",",absent)+"] computedCalls="+string.Join(",",computedCalls));
             Console.WriteLine("  sites="+sites+" literal="+literalSites+" table="+tableSites+" ids="+ids.Count+" missingIds="+missing.Count+" unknown="+unknown.Count);
-            foreach(var group in missing.GroupBy(x=>string.Join(" ",x.Value)).OrderBy(x=>x.Key))Console.WriteLine("  MISSING "+group.Count()+" (protected "+group.Count(x=>Sys4CanonicalMenuImages957.ProtectedPicture(collection,x.Key))+") at "+group.Key+": "+string.Join(",",group.Take(12).Select(x=>x.Key)));
+            foreach(var group in missing.GroupBy(x=>string.Join(" ",x.Value)).OrderBy(x=>x.Key))Console.WriteLine("  MISSING "+group.Count()+" at "+group.Key+": "+string.Join(",",group.Take(12).Select(x=>x.Key)));
             foreach(string u in unknown)Console.WriteLine("  UNKNOWN "+u);
             failures.AddRange(unknown.Where(u=>u.Contains(":?column")).Select(u=>"save "+slot+" mode "+mode+" unresolved column "+u));
             if(mode!=4)failures.AddRange(missing.SelectMany(m=>m.Value.Where(at=>!OtherState(at)).Select(at=>"save "+slot+" mode "+mode+" not available: "+m.Key+" at "+at)));

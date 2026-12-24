@@ -23,8 +23,8 @@ internal static class Replay696Tests
   Check(vm.TryGetGlobalInteger(ReplaySceneCatalog.CategoryMetadataBase+3,out var after)&&after==0x03001011,"classification leaves canonical metadata unchanged");
   Check(!Sys4CanonicalRoomPreparation689.AllowsCold(17717,false,true),"Replay remains refused by default");
   Check(Sys4CanonicalRoomPreparation689.AllowsCold(17717,false,true,true),"explicit shell flag admits only HMODE");
-  var admission=Sys4CanonicalRegisteredSources.Read(vfs);Check(!admission.CanPrepareCold(0x432E),"first actual registered scene remains cold-refused");
-  bool refused=false;try{admission.DemandNumeric(0x432E);}catch(Sys4CanonicalRegisteredSources.AdmissionFailure){refused=true;}Check(refused,"registered scene source still refused before resolution");
+  var admission=Sys4CanonicalRegisteredSources.Read(vfs);Check(!admission.CanPrepareCold(0x432E),"a registered scene is prepared at its call, not at startup");
+  admission.DemandNumeric(0x432E);Check(admission.IsRegistered(0x432E),"its source is admitted (user decision 2026-12-24)");
   Check(!new RegisteredSceneSafetyPolicy().Enabled,"optional scene safety remains default off");
   var first=CollectionShellPresentationPolicy.EntryLayerBase;for(int id=first;id<first+8;id++)Check(Sys4CanonicalReplay696.MustBlacken(id),"native thumbnail record exclusion");
   Check(Sys4CanonicalReplay696.MustBlacken(2000)&&!Sys4CanonicalReplay696.MustBlacken(first-1)&&!Sys4CanonicalReplay696.MustBlacken(first+8),"presentation and exact eight-record bounds");

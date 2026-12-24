@@ -374,8 +374,9 @@ internal sealed partial class Sys4CanonicalDirectText
     private int PrepareSignaturePackets(Sys4PreparedNativeFontNode f, IEnumerable<uint> characters)
     {
         var raw = f.Layout.CopyRecord(0); var pgm = Enumerable.Range(0, 20).Select(b => f.Layout.ReadByte(336 + b)).ToArray(); var added = 0;
+        Sys4PreparedNativeDirectGlyph? first = null; // 964: one set of inputs per signature, the glyph itself is asked when it is drawn
         foreach (var c in characters)
-        { session.Shared.AddPreparedPacket(Sys4PreparedNativeDirectGlyph.Prepare(raw, f.Size, f.Aspect, f.Weight, f.CatalogIndex, f.CatalogPitch, unchecked((uint)f.Layout.ReadIntReferenceBox()), 0, c, session.Shared.Format, pgm)); added++; }
+        { session.Shared.AddPreparedPacket(first = first?.With964(c) ?? Sys4PreparedNativeDirectGlyph.OnDemand964(raw, f.Size, f.Size, f.Aspect, f.Weight, f.CatalogIndex, f.CatalogPitch, unchecked((uint)f.Layout.ReadIntReferenceBox()), 0, c, session.Shared.Format, pgm)); added++; }
         return added;
     }
 

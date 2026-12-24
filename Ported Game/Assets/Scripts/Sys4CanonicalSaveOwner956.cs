@@ -25,7 +25,7 @@ internal sealed class Sys4CanonicalSaveOwner956
     }
     private const int RetirementWaitMilliseconds=10000; // Host limit for a stuck disk, not a native time.
     private readonly Sys4CanonicalSession session;private readonly Store store;private readonly Func<ushort[]> localTime;
-    private readonly bool userPresentation;private readonly Action<string> log;private readonly Action<int> changed;
+    private readonly Action<string> log;private readonly Action<int> changed;
     private readonly List<Attempt> attempts=new List<Attempt>();private readonly Stopwatch clock=new Stopwatch();
     private Sys4NativeSaveThumbnailCapture955 picture;private Attempt? current;private bool recover,retired;
     // 959: the slot and STH hash of a picture that this owner took from a proved
@@ -38,12 +38,12 @@ internal sealed class Sys4CanonicalSaveOwner956
     internal IReadOnlyList<Attempt> Attempts=>attempts;internal bool Saving=>current!=null;
 
     // changed: called with the slot once its files may differ from before.
-    internal Sys4CanonicalSaveOwner956(Sys4CanonicalSession session,Store store,Func<ushort[]> localTime,bool userPresentation,Action<int> changed,Action<string> log)
+    internal Sys4CanonicalSaveOwner956(Sys4CanonicalSession session,Store store,Func<ushort[]> localTime,Action<int> changed,Action<string> log)
     {
         this.session=session??throw new ArgumentNullException(nameof(session));this.store=store??throw new ArgumentNullException(nameof(store));
         this.localTime=localTime??throw new ArgumentNullException(nameof(localTime));this.changed=changed??throw new ArgumentNullException(nameof(changed));
-        this.log=log??throw new ArgumentNullException(nameof(log));this.userPresentation=userPresentation;
-        picture=Sys4NativeSaveThumbnailCapture955.Attach(session,userPresentation);
+        this.log=log??throw new ArgumentNullException(nameof(log));
+        picture=Sys4NativeSaveThumbnailCapture955.Attach(session);
     }
     internal void BeforePass()
     {
@@ -133,7 +133,7 @@ internal sealed class Sys4CanonicalSaveOwner956
     private void Conclude()
     {
         var a=current!;current=null;session.Core.Vm.CompleteNativeSaveMenu956(a.Result,a.Picture);
-        picture=Sys4NativeSaveThumbnailCapture955.Attach(session,userPresentation);
+        picture=Sys4NativeSaveThumbnailCapture955.Attach(session);
     }
     private void Report(Attempt a)
     {
@@ -155,7 +155,7 @@ internal sealed class Sys4CanonicalSaveOwner956
         changed(a.Slot);Proved(a);Report(a);
     }
     private void Proved(Attempt a)
-    {if(a.Result==0&&a.Picture==0&&!a.Black&&!userPresentation&&a.Outcome is{ThumbnailMissing:false,ThumbnailSha256:{Length:64} sha})PictureProved959?.Invoke(a.Slot,sha);}
+    {if(a.Result==0&&a.Picture==0&&!a.Black&&a.Outcome is{ThumbnailMissing:false,ThumbnailSha256:{Length:64} sha})PictureProved959?.Invoke(a.Slot,sha);}
 }
 }
 

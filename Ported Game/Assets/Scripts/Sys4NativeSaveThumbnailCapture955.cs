@@ -21,34 +21,29 @@ internal sealed class Sys4NativeSaveThumbnailCapture955
     }
     private const int Scene=2,Thumbnail=195;
     private readonly Sys4CanonicalSession session;
-    private readonly bool userPresentation;
     private byte[]? buffer;private bool copied,taken;
     private Presentation shown;
     private Sys4PreparedTargetRaster.SourceToken? thumbnail;private ulong thumbnailVersion;
     internal string? Refusal{get;private set;}
     internal double CopyMilliseconds{get;private set;}
     internal int SceneReads{get;private set;}
-    private Sys4NativeSaveThumbnailCapture955(Sys4CanonicalSession session,bool userPresentation)
-    {this.session=session;this.userPresentation=userPresentation;buffer=new byte[Sys4NativeSaveThumbnail955.SourceBytes];}
-    // userPresentation: only the explicit user launch profile may pass true.
-    internal static Sys4NativeSaveThumbnailCapture955 Attach(Sys4CanonicalSession session,bool userPresentation)
+    private Sys4NativeSaveThumbnailCapture955(Sys4CanonicalSession session)
+    {this.session=session;buffer=new byte[Sys4NativeSaveThumbnail955.SourceBytes];}
+    internal static Sys4NativeSaveThumbnailCapture955 Attach(Sys4CanonicalSession session)
     {
         if(session?.Device==null)throw new InvalidOperationException("Save picture requires a canonical session with its device.");
-        var owner=new Sys4NativeSaveThumbnailCapture955(session,userPresentation);
+        var owner=new Sys4NativeSaveThumbnailCapture955(session);
         session.Core.Vm.AttachNativeSaveThumbnail955(owner);return owner;
     }
-    // Fail closed. Real pixels need the user's own presentation, or a restore
-    // whose live resolver refuses every story and registered scene script. Any
-    // origin that ever had an opaque guard gives black without reading a surface.
-    internal static Presentation Decide(Sys4CanonicalSession session,bool userPresentation)
+    // The shown scene, as native. Black only while the player's optional filter hides
+    // a registered scene, or in the guarded story profile. No filter reads a surface.
+    internal static Presentation Decide(Sys4CanonicalSession session)
     {
         var vm=session.Core.Vm;
         if(vm.NativeRestoreFaulted817)return Presentation.Refused;
-        if(vm.OpaqueNativePresentation698!=null&&vm.OpaqueNativePresentation698()||vm.OpaqueNativeTextReads698!=0||session.RestoreStoryGuard892!=null||
+        if(vm.OpaqueNativePresentation698!=null&&vm.OpaqueNativePresentation698()||session.RestoreStoryGuard892!=null||
             session.Host.SuppressPhysicalRecords691!=null&&session.Host.SuppressPhysicalRecords691())return Presentation.Black;
-        if(userPresentation)return Presentation.Game;
-        if(session.RestoreUserStoryPrepared899||session.ReplayPlayback698!=null||session.Appendix691!=null)return Presentation.Black;
-        return session.StoryRefusal946 is{Installed:true}?Presentation.Game:Presentation.Black;
+        return Presentation.Game;
     }
     // Called by the VM for the authenticated 0x32 at SAVE@2F14. Never throws
     // into the running script: a problem only makes TakeAtSave refuse.
@@ -58,7 +53,7 @@ internal sealed class Sys4NativeSaveThumbnailCapture955
         try
         {
             if(copied||Refusal!=null)throw new InvalidOperationException("one save picture per attached owner");
-            shown=Decide(session,userPresentation);
+            shown=Decide(session);
             if(shown==Presentation.Refused)throw new InvalidOperationException("the session is faulted");
             var target=Require(Thumbnail,Sys4NativeSaveThumbnail955.Width,Sys4NativeSaveThumbnail955.Height,out _);
             thumbnail=target;thumbnailVersion=target.ContentVersion;
@@ -91,10 +86,10 @@ internal sealed class Sys4NativeSaveThumbnailCapture955
         // authored one, drawn on surface 195. Composing that is not implemented.
         if(!ReferenceEquals(Require(Thumbnail,Sys4NativeSaveThumbnail955.Width,Sys4NativeSaveThumbnail955.Height,out _),thumbnail)||thumbnail!.ContentVersion!=thumbnailVersion)
         {
-            if(Decide(session,userPresentation)!=Presentation.Black){Refuse("the script drew its replacement picture, which is not implemented");throw new NotSupportedException(Refusal);}
+            if(Decide(session)!=Presentation.Black){Refuse("the script drew its replacement picture, which is not implemented");throw new NotSupportedException(Refusal);}
             shown=Presentation.Black;
         }
-        var now=Decide(session,userPresentation);
+        var now=Decide(session);
         if(now==Presentation.Refused){Refuse("the session is faulted");throw new InvalidOperationException(Refusal);}
         taken=true;var pixels=buffer;buffer=null;
         return new Snapshot(shown==Presentation.Game&&now==Presentation.Game?pixels:null);

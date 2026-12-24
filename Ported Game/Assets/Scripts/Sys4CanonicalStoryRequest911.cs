@@ -14,7 +14,7 @@ internal static class Sys4CanonicalStoryRequest911
     {
         if(!args.Contains(Flag))return false;
         var required=new[]{"--canonical-field-development","--canonical-title-development","--canonical-title-restore836-startup-test","--canonical-original-story897","--canonical-diagnostic-quiet"};
-        var forbidden=new[]{"--canonical-original-map837","--canonical-original-field855","--canonical-original-workshop873","--canonical-original-story888-construction","--canonical-original-story896-continuation","--canonical-title-restore835-manual","--canonical-title-restore836-legacy-repro","--user-room-presentation700",Sys4UserOriginalStoryPresentation899.Flag,"-batchmode","-nographics"};
+        var forbidden=new[]{"--canonical-original-map837","--canonical-original-field855","--canonical-original-workshop873","--canonical-original-story888-construction","--canonical-original-story896-continuation","--canonical-title-restore835-manual","--canonical-title-restore836-legacy-repro","--user-room-presentation700","--user-original-story-presentation899","-batchmode","-nographics"};
         if(args.Count(x=>x==Flag)!=1||required.Any(x=>!args.Contains(x))||forbidden.Any(args.Contains))
             throw new ArgumentException("Story911requires its exclusive guarded rendered startup diagnostic;no manual-user origin.");
         return true;

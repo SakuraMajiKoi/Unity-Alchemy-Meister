@@ -18,7 +18,7 @@ internal sealed class Sys4CanonicalUnityView : MonoBehaviour
     private Action? sampleHostInput;
     private Action<GameTickResult>? stopped;
     private Action<Sys4CanonicalUnityView>? observed;
-    private bool running;
+    private bool running,stopped964;
     private bool observeCost932;
     private bool retirementStarted,retired;
     private Exception? retirementFailure;
@@ -96,9 +96,11 @@ internal sealed class Sys4CanonicalUnityView : MonoBehaviour
                 if(!session.CanonicalTimedBranchDispatchYield||presenter.Publication.PublishedFrames!=publishedBefore||
                     (System.Diagnostics.Stopwatch.GetTimestamp()-started)*1000.0/System.Diagnostics.Stopwatch.Frequency>=MaximumPassMilliseconds)break;
             }
-            if(tick.Status!=GameTickStatus.Advanced){running=false;stopped!(tick);}
+            // Opcode 001 ends the engine (Doc/TitleOpcodeAudit.md): the window closes, which is no error.
+            if(tick.Trace.StopReason==Sys4VmStopReason.EngineTermination){running=false;Application.Quit();}
+            else if(tick.Status!=GameTickStatus.Advanced){running=false;stopped!(tick);}
         }
-        catch(Exception failure){updateFailure=failure;running=false;LastUpdateFailed=true;throw;}
+        catch(Exception failure){updateFailure=failure;running=false;LastUpdateFailed=true;Stop964(failure);throw;}
         finally
         {
             LastUpdateMilliseconds=(System.Diagnostics.Stopwatch.GetTimestamp()-started)*1000.0/System.Diagnostics.Stopwatch.Frequency;
@@ -109,7 +111,7 @@ internal sealed class Sys4CanonicalUnityView : MonoBehaviour
             try{observe?.Invoke(this);}
             catch(Exception diagnosticFailure)
             {
-                running=false;LastUpdateFailed=true;
+                running=false;LastUpdateFailed=true;Stop964(updateFailure??diagnosticFailure);
                 if(updateFailure!=null)throw new AggregateException("Canonical Update and diagnostic observer both failed.",updateFailure,diagnosticFailure);
                 throw;
             }
@@ -125,6 +127,14 @@ internal sealed class Sys4CanonicalUnityView : MonoBehaviour
                 }
             }
         }
+    }
+    // The session ends here for good and the player is told. The caller rethrows:
+    // Unity logs the whole exception, once. A broken notice must not replace it.
+    private void Stop964(Exception cause)
+    {
+        if(stopped964)return;stopped964=true;
+        try{Sys4SessionStopView964.Show(Sys4SessionStop964.Latch(session?.ActiveVm,cause));}
+        catch(Exception notice){Debug.LogWarning("CANONICAL_STOP964 notice failed: "+notice.GetType().Name);}
     }
     private void OnGUI()
     {

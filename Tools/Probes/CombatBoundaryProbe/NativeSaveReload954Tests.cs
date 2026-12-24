@@ -121,7 +121,7 @@ internal static partial class NativeSaveReload954Tests
             r["playSeconds"]=new[]{Sys4NativeSaveHeader947.FromDocument(original.Container).PlaySeconds,capture1.PlaySeconds!.Value,capture2.PlaySeconds!.Value};
             Check(capture2.PlaySeconds>=capture1.PlaySeconds&&capture2.PlaySeconds-capture1.PlaySeconds<120,"the play time continues from the saved value");
             r["traceA"]=traceA;r["traceB"]=b.Watch.Log;r["initialB"]=b.Watch.Initial;
-            r["stories"]=b.Client.Session.StoryRefusal946?.Refusals;
+            r["stories"]=b.Client.Session.RestoredStory964?.Admitted.Count;
             b.Close();r["secondsAB"]=watch.Elapsed.TotalSeconds;
             return new Result(payload1,payload2,differences.Where(d=>d.Section==Section.Integers).Select(d=>(uint)d.Index).Distinct().Take(200).ToArray(),r);
         }
@@ -160,7 +160,7 @@ internal static partial class NativeSaveReload954Tests
         private readonly string name,empty;
         internal Sys4Vm Vm=>Client.Session.Core.Vm;
         internal int G(uint at)=>Vm.TryGetGlobalInteger(at,out int v)?v:throw new InvalidDataException("Reload954 "+name+": global "+at+" is not known.");
-        internal Session(string root,string output,string name,byte[] file,byte[] ini,byte[] shared,byte[] backup,Dictionary<uint,int>? integers,Dictionary<uint,string>? strings,string trace,bool town,Sys4NativeSharedProfile952? profile=null,Action<Sys4CanonicalSession>? menu956=null)
+        internal Session(string root,string output,string name,byte[] file,byte[] ini,byte[] shared,byte[] backup,Dictionary<uint,int>? integers,Dictionary<uint,string>? strings,string trace,bool town,Sys4NativeSharedProfile952? profile=null,Action<Sys4CanonicalSession>? menu956=null,bool sceneSafety964=false)
         {
             this.name=name;empty=Path.Combine(output,"EmptyListing"+name);Directory.CreateDirectory(empty);
             var vfs=Kamidori.Vfs.LegacyGameVfs.WithBuiltInAppends(Path.Combine(root,"Ported Game/Original Game"),Path.Combine(output,"NoMods"),Path.Combine(output,"NoRemaster"));
@@ -183,14 +183,14 @@ internal static partial class NativeSaveReload954Tests
             var caller=new Sys4NativeRestoreCaller788(c.NativeHostFlagsA5198,c.RandomState,c.TimerState.VirtualTimeMilliseconds,c.InputState.NativeActionCount,c.TextState.NativeField13DC,1,
                 bank.Capture788(Budget),input.Capture788(Budget),Enumerable.Range(0,16).Select(witness.View.MatrixWord).ToArray(),guard,c.NativeHostField635D8,c.NativeHostCallbackQueueCount,c.NativeHostCallbackActive,
                 Sys4NativeMessageConfig.ResolveFirstRun(index).Capture819(),c.InteractiveMessageWaits,c.MessageWindowAlpha,c.NativeField59390,c.TextState.NativeField7207C,c.TextState.NativeField73D14,
-                c.MouseRegionState.CaptureNativeLoadCaller886(),new Sys4NativeRestorePointer886(c.InputState));
+                c.MouseRegionState.CaptureNativeLoadCaller886(),new Sys4NativeRestorePointer886(c.InputState)){Effects964=Blur964Tests.Effects(root)};
             var fade=new Sys4NativeBgmFadeManager(new Sys4NativeBgmFade(new Silent()){DesiredTrack=36,LoopMode=1},new Sys4TransitionState());fade.StartAuthored(4321,99,()=>0xfffffff0);
             string art=Path.Combine(root,"Tools/Artifacts/CombatC3Animated"),worker=Path.Combine(art,"OggCodecWorker489Final/Build/kamidori_ogg_codec_worker489.exe"),codec=Path.Combine(art,"ManagedOgg384Final/x86/ogg_codec_candidate382.dll");
             var files=Sys4CanonicalRuntimeFiles.LoadMovieVideo657(Path.Combine(root,"Tools/Artifacts/Frontend576/CodexLoad944A/Build/KamidoriPort_Data/StreamingAssets",Sys4CanonicalRuntimeFiles.MovieVideo657Directory));
             Watch=new Live.Watch(trace);Watch.AttachCandidate(vm);Loaded=Values(vm);
             Client=Sys4CanonicalRestoreClient832.Prepare(prep,caller,fade.CaptureForCandidate730(),()=>new Sys4CanonicalSoundHost(vfs,index,worker,"e09309c56d34c91c454fae988559ce840792ce21934446e330cf24ae98d74f0b",codec,IntPtr.Zero,true,true,
                     Sys4NativePcmPrecision.Single24,prep.SoundInput,vm.AudioState.NativeSavedSeManager729),files,Sys4CanonicalCatalogInputCapture.Capture(prep.CopyIndex788()).CreateInputs(),
-                beforeFirst834:s=>{if(menu956!=null)menu956(s);else Sys4CanonicalSaveCaller945.Attach(s,empty,town?Sys4CanonicalRestoreModes837.Town:Sys4CanonicalRestoreModes837.Workshop871);Watch.AttachSession(s);},prepareHostInput834:true);
+                beforeFirst834:s=>{if(menu956!=null)menu956(s);else Sys4CanonicalSaveCaller945.Attach(s,empty,town?Sys4CanonicalRestoreModes837.Town:Sys4CanonicalRestoreModes837.Workshop871);Watch.AttachSession(s);},prepareHostInput834:true,sceneSafety964:sceneSafety964);
             Watch.Mark("first complete frame");
         }
         private sealed class Timing:IDisposable

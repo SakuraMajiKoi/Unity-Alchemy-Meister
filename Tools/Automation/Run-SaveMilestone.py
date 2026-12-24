@@ -243,17 +243,20 @@ def check_player(plan, p):
     for a in args:
         need('{run}' not in a or (a.startswith('{run}/') and '..' not in a and '{run}' not in a[1:]), f'{name}: {{run}} may only start an argument')
     pairs = list(zip(args, args[1:]))
-    # Workstation safety and quarantine: game-owned windowed output, registered-scene guard, never a user-only presentation.
+    # Workstation safety: game-owned windowed output, never the user's own save folder options. Scenes run in the ordinary form (user decision
+    # 2026-12-24): no run needs --registered-scene-safety; only a test of the player's optional filter passes it.
     need(args.count('-logFile') == args.count('-screen-fullscreen') == 1, f'{name}: give -logFile and -screen-fullscreen exactly once')
     need(('-logFile', '{run}/Player.log') in pairs and ('-screen-fullscreen', '0') in pairs, f'{name}: needs -logFile {{run}}/Player.log and -screen-fullscreen 0')
-    need('--canonical-diagnostic-quiet' in args and '--registered-scene-safety' in args, f'{name}: quiet diagnostic and registered-scene guard are mandatory')
-    bad = [a for a in args if a in ('-batchmode', '-nographics') or a.startswith(('--user-', '--canonical-user-', '--canonical-original-story'))
+    need('--canonical-diagnostic-quiet' in args, f'{name}: quiet diagnostic is mandatory')
+    bad = [a for a in args if a in ('-batchmode', '-nographics') or a.startswith(('--user-', '--canonical-user-'))
            or a.endswith(('-user', '-user-pictures')) or Path(a).is_absolute()]
-    need(not bad, f'{name}: refused arguments {bad}; story routes need their reviewed script with its black/voice guard')
+    need(not bad, f'{name}: refused arguments {bad}')
     need(p['driver']['flag'] in args, f"{name}: driver flag {p['driver']['flag']} is not in args")
     v = p['verify']
-    fields(v, name + '.verify', ['complete', 'markers', 'order'], ['expectExit', 'exitGraceSeconds', 'checks', 'files', 'images', 'onMarker'])
+    fields(v, name + '.verify', ['complete', 'markers', 'order'], ['expectExit', 'exitGraceSeconds', 'checks', 'files', 'images', 'onMarker', 'expectExceptions'])
     need(isinstance(v.get('images'), list), f'{name}: list every permitted image in verify.images (it may be empty)')
+    for x in v.get('expectExceptions', []):  # only for a test that raises a fault on purpose; every other exception text still fails the run
+        need(isinstance(x, str) and re.search(r'Exception(:? |$)', x) and len(x) >= 40, f'{name}: expectExceptions needs whole log texts, not {x!r}')
     ids = ['complete']
     for m in v['markers']:
         fields(m, name + '.marker', ['id'], ['text', 'pattern', 'example', 'count'])
@@ -739,7 +742,7 @@ def drive(intent, p, command, run, built, result):
                     for m in [m for m in pending if m['text'] in seen]:
                         (run / m['createDirectory']).mkdir(parents=True)
                         pending.remove(m)
-                    if 'Exception:' in seen or 'Exception ' in seen:
+                    if unexpected_exception(seen, v):
                         status = 'FAIL_EXCEPTION'
                         break
                     if v['complete'] in seen:
@@ -789,6 +792,18 @@ def drive(intent, p, command, run, built, result):
     return outcome
 
 
+def unexpected_exception(log, v):
+    """Exception text that the plan does not name. Each planned text covers one line; Unity's own LogException frame is no second exception."""
+    lines = log.splitlines()
+    for x in v.get('expectExceptions', []):
+        hit = next((i for i, line in enumerate(lines) if x in line), None)
+        if hit is not None:
+            del lines[hit]
+    if v.get('expectExceptions'):
+        lines = [line for line in lines if not re.match(r'\s*UnityEngine\.\w+:LogException ?\(', line)]
+    return any('Exception:' in line or 'Exception ' in line for line in lines)
+
+
 def evaluate(log, run, v):
     """Check a completed player's log and files against the plan. Reads only; returns the captured outcome."""
     def check(ok, message):
@@ -806,7 +821,9 @@ def evaluate(log, run, v):
                 values[key] = int(x) if re.fullmatch(r'-?\d+', x) else float(x) if re.fullmatch(r'-?\d+\.\d+', x) else x
         check(count, m.get('text') or m['pattern'])
         check(count == m.get('count', count), f"{m['id']}: seen {count} times, expected {m.get('count')}")
-    check('Exception:' not in log and 'Exception ' not in log, 'exception text in the final log')
+    check(not unexpected_exception(log, v), 'exception text in the final log')
+    for x in v.get('expectExceptions', []):
+        check(log.count(x) == 1, f'planned exception text seen {log.count(x)} times, expected 1: {x}')
     positions = [at[x] for x in v['order']]
     check(positions == sorted(positions), f"marker order {v['order']} seen at {positions}")
     for c in v.get('checks', []):

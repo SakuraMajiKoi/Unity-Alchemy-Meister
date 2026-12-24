@@ -38,6 +38,19 @@ internal static class SaveCosts963Tests
         }
         // Ascending keys: the shape that makes this tree deep.
         var rising=new byte[16*3000];for(int n=0;n<3000;n++)System.Text.Encoding.ASCII.GetBytes((0x3000000+n).ToString("x8")).CopyTo(rising,n*16);Same(rising,"ascending keys");
+        // 964: the choice among equally long matches. Few keys that come back after
+        // they left the ring, so nodes with neighbours on both sides are removed; and
+        // runs around the ring length, broken at every distance from a step of 18.
+        for(int n=0;n<30;n++)
+        {
+            var words=Enumerable.Range(0,3+n).Select(_=>{var x=new byte[random.Next(1,24)];for(int k=0;k<x.Length;k++)x[k]=(byte)random.Next(2+n%5);return x;}).ToArray();
+            var b=new List<byte>();while(b.Count<16000)b.AddRange(words[random.Next(words.Length)]);Same(b.ToArray(),"words "+n);
+        }
+        for(int n=0;n<40;n++)
+        {
+            var b=new List<byte>();foreach(int length in new[]{n,4070+n,random.Next(1,60),4096+18*2+n,random.Next(1,9000)}){b.AddRange(Enumerable.Repeat((byte)random.Next(3),length));b.Add((byte)random.Next(256));}
+            Same(b.ToArray(),"run lengths "+n);b.AddRange(new byte[n]);Same(b.ToArray(),"run at the end "+n);
+        }
         string folder=Path.Combine(root,"Ported Game/Saves/NativeImport710/InputsA/SAVE");
         foreach(string name in new[]{"SAVE05.DAT","SAVE106.DAT","SAVE.DAT"})
         {

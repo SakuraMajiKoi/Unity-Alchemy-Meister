@@ -88,7 +88,7 @@ public static class CanonicalBootstrapPrepare566Probe
             Check(client.LoopMusicPrepared>=3,"shared factory joins authored SC0000looping music before first use");
             Check(client.RegisteredSources!=null&&client.Prepared.Closure.Keys.All(client.RegisteredSources.CanPrepareCold),"known registered sources remain unprepared before font/text preparation");
             Check(!ReferenceEquals(client.Prepared.Vfs,vfs),"same GameSession/native graph adopts source-admission VFS facade");
-            result.registeredSources=client.RegisteredSources.RegisteredCount;result.registeredAliases=client.RegisteredSources.AliasCount;
+            result.registeredSources=client.RegisteredSources.RegisteredCount;
             result.deferredRegisteredSources=client.RegisteredSources.DeferredColdResources.ToArray();
             result.preparedMusic=client.StartupMusicPrepared;result.retainedSe=client.StartupSeRetained;
             result.loopMusicPrepared571=client.LoopMusicPrepared;

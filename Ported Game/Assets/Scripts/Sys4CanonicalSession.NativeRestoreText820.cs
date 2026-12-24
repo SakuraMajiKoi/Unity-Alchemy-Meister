@@ -101,7 +101,7 @@ internal sealed partial class Sys4CanonicalSession
             fonts.SizedNodes,Closure,Unparsable,cold.Loader,PrepareImage,DirectGlobals,DirectBanks,
             texts=>direct.PrepareStrings(texts),direct.EllipseProfiles,null,
             load=>Preload(),partyText:Sys4PartyTextPlans953.Inspect(Closure),
-            deferRegisteredDependency:id=>!admission.CanPrepareCold(id),messageConfig819:caller.MessageConfig819,readSupport821:ReadSupport,opaqueRestoreStory908:opaqueRestoreStory908);
+            messageConfig819:caller.MessageConfig819,readSupport821:ReadSupport,opaqueRestoreStory908:opaqueRestoreStory908);
         costs934?.Record("adv-text");
         if(!caller.MessageConfig819.Matches819(Adv.Text.Config))
             throw new InvalidOperationException("Restored message configuration changed during cold preparation.");

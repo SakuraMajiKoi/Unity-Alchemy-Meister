@@ -189,8 +189,8 @@ internal static class Sys4CanonicalScriptClosure
                         && !seen.Contains(unchecked((int)i.Argument(1).RawValue))) pending.Enqueue(unchecked((int)i.Argument(1).RawValue));
             }
         }
-        // SYSTEM4 0x13E0 call-script global4F6 loads the scheduled scenario synchronously (loader 0040E6B0 parses at call time): a non-registered SCINIT event-table
-        // scenario is prepared at that boundary (scenarioBoundary); anything else stays unprepared and fails closed.
+        // SYSTEM4 0x13E0 call-script global4F6 loads the scheduled scenario synchronously (loader 0040E6B0 parses at call time): a SCINIT event-table
+        // scenario or a registered scene is prepared at that boundary (scenarioBoundary); anything else stays unprepared and fails closed.
         vm.ExternalScriptResolver = id =>
         {
             o.ScriptAdmission?.Invoke(id); // before cached return or scenario load

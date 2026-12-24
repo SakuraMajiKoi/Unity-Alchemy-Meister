@@ -135,7 +135,7 @@ internal sealed class Sys4CanonicalDeviceStack : IDisposable
                 // Development-only identity-pinned user-supplied PE resource payloads; never shipped as source assets.
                 raster.PrepareFade(201,2,alpha201??throw new InvalidOperationException("Native201 payload missing from development host."));
                 raster.PrepareAuxiliary(203,blur203??throw new InvalidOperationException("Native203 payload missing from development host."));
-                effects.Add(201,201);effects.Add(203,203);queue.EnableType3();
+                effects.Add(201,201);effects.Add(203,203);queue.EnableType3(alpha201,blur203);
             }
             var queueHost = new Sys4PreparedType0QueueHost(raster, queue, initialization, matrix, targetMap, effects, -1, plan.ShaderLevelB614, 0, 0, (id, configured) => host.DrawForQueue(id, configured), state, manager, registry, targets);
             var device = new Sys4NativeDeviceSceneState(0, 0, 0);

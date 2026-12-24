@@ -17,8 +17,8 @@ public sealed partial class Sys4Vm
     {
         if(catalog==null)throw new ArgumentNullException(nameof(catalog));
         string name=catalog.GetNumericLogicalId(id);
-        if(string.IsNullOrWhiteSpace(name)||name.EndsWith("SC5300.BIN",StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException("Native load source is unavailable or quarantined.");
+        if(string.IsNullOrWhiteSpace(name))
+            throw new InvalidDataException("Native load source is unavailable.");
         return name;
     }
 

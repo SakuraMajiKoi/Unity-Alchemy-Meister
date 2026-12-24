@@ -47,8 +47,8 @@ public sealed partial class Sys4Vm
         //resolution or override lookup. Full source/catalog admission is still
         //a prerequisite of future session adoption, not established here.
         string logicalId=catalog.GetNumericLogicalId(unchecked((int)activation.Frame.Owner.ScriptId));
-        if(string.IsNullOrWhiteSpace(logicalId)||logicalId.EndsWith("SC5300.BIN",StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException("Native saved source catalogue identity is unavailable or quarantined.");
+        if(string.IsNullOrWhiteSpace(logicalId))
+            throw new InvalidDataException("Native saved source catalogue identity is unavailable.");
         byte[] snapshot=source.ToArray();
         activation.Frame.Boundaries.RequireSource(snapshot);
         var script=Sys4ScriptParser.Parse(snapshot);

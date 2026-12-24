@@ -31,9 +31,8 @@ internal static class Sys4NativeStringUnity759
         {
             string[] args=Environment.GetCommandLineArgs();int at=Array.IndexOf(args,"--native-string759-test");
             if(!Application.isBatchMode||SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null||
-                Array.IndexOf(args,"--registered-scene-safety")<0||at+2>=args.Length||
-                Array.IndexOf(args,"--canonical-field-development")>=0||Array.IndexOf(args,"--user-room-presentation700")>=0)
-                throw new InvalidOperationException("Opaque string fixture requires isolated guarded batch/no-graphics profile.");
+                at+2>=args.Length||Array.IndexOf(args,"--canonical-field-development")>=0)
+                throw new InvalidOperationException("Opaque string fixture requires isolated batch/no-graphics profile.");
             string root=Path.GetFullPath(Directory.GetCurrentDirectory());
             if(!File.Exists(Path.Combine(root,".github/workspace.instructions.md")))throw new InvalidOperationException("Workspace root required.");
             string allowed=Path.GetFullPath(Path.Combine(root,"Tools/Artifacts/Save759"))+Path.DirectorySeparatorChar;
@@ -54,7 +53,7 @@ internal static class Sys4NativeStringUnity759
             var vfs=LegacyGameVfs.WithBuiltInAppends(Path.Combine(root,"Ported Game/Original Game"),Path.Combine(output,"NoMods"),Path.Combine(output,"NoRemaster"));
             byte[] index=vfs.Resolve("SYS4INI.BIN").ReadAllBytes();
             if(Sys4NativeStringLifetime759.Hash(index)!=manifest.sourceIndexSha256)throw new InvalidDataException("String reference source identity changed.");
-            var admission=Sys4NativeGameAdmission711.FromIndex(index);var registered=Sys4CanonicalRegisteredSources.Read(vfs);
+            var admission=Sys4NativeGameAdmission711.FromIndex(index);
             int? Arity(uint opcode)=>Sys4StartupOpcodeCatalog.TryGet(opcode,out var definition)?definition.ArgumentCount:null;
             int count=checked((int)admission.RuntimeBound(2)+1);
             if(count!=manifest.runtimeStringCount||Sys4TextEncoding.ShiftJis.GetType().FullName!="I18N.CJK.CP932")throw new InvalidDataException("Actual Unity codec/bound differs.");
@@ -68,9 +67,8 @@ internal static class Sys4NativeStringUnity759
                     (File.GetAttributes(path)&FileAttributes.ReparsePoint)!=0)throw new InvalidDataException("Unadmitted string fixture path.");
                 byte[] bytes=File.ReadAllBytes(path);if(Sys4NativeStringLifetime759.Hash(bytes)!=row.sha256)throw new InvalidDataException("Immutable string fixture identity changed.");
                 var slot=Sys4NativeSaveSlot710.Read(Sys4NativeSaveContainer710.Read(bytes,Budget));result.slots++;
-                bool blocked=slot.Frames.Any(f=>!registered.CanPrepareCold(unchecked((int)f.ScriptId))||vfs.GetNumericLogicalId(unchecked((int)f.ScriptId)).EndsWith("SC5300.BIN",StringComparison.OrdinalIgnoreCase));
-                if(blocked!=row.refusedProtected)throw new InvalidDataException("Reference quarantine admission differs.");
-                if(blocked){result.protectedRefusals++;continue;}
+                // The pinned reference holds no strings for these rows (it was made before the user decision 2026-12-24).
+                if(row.refusedProtected){result.protectedRefusals++;continue;}
                 if(row.savedStrings!=slot.BankCounts[2])throw new InvalidDataException("Saved string count differs.");
                 string iniPath=Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(path)!)!,"SYS4REG.INI");byte[] ini=File.ReadAllBytes(iniPath);
                 if(Sys4NativeStringLifetime759.Hash(ini)!=row.iniSha256)throw new InvalidDataException("String configuration input identity changed.");

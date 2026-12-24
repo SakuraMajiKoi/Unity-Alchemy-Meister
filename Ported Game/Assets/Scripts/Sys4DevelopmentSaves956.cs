@@ -30,11 +30,10 @@ internal sealed class Sys4DevelopmentSaves956
     internal sealed class Request
     {
         internal readonly string? IsolatedRoot;internal readonly Test Test;internal readonly int Slot; //Slot only with a test.
-        internal readonly bool UserPictures; // 959: the user sees the pictures of the save list. Never with a test or an isolated folder.
-        internal Request(string? root,Test test,int slot,bool userPictures=false)
+        internal readonly bool SceneSafety; // the player's optional filter: the save list shows only pictures proved free of registered scenes
+        internal Request(string? root,Test test,int slot,bool sceneSafety=false)
         {
-            if(userPictures&&(root!=null||test!=Test.None))throw new ArgumentException("Only the user's own folder shows every picture.");
-            IsolatedRoot=root;Test=test;Slot=slot;UserPictures=userPictures;
+            IsolatedRoot=root;Test=test;Slot=slot;SceneSafety=sceneSafety;
         }
     }
     // Null without the flag. Every other combination is explicit or refused.
@@ -46,7 +45,7 @@ internal sealed class Sys4DevelopmentSaves956
         {
             if(!arg.StartsWith(Flag,StringComparison.Ordinal))continue;
             if(arg==Flag&&!user)user=true;
-            else if(arg==PicturesFlag&&!pictures)pictures=true;
+            else if(arg==PicturesFlag&&!pictures)pictures=true; // every run shows the pictures now; older launchers still pass it
             else if(arg.StartsWith(RootFlag,StringComparison.Ordinal)&&arg.Length>RootFlag.Length&&root==null)root=arg.Substring(RootFlag.Length);
             else if(arg.StartsWith(TestFlag,StringComparison.Ordinal)&&test==Test.None)
             {
@@ -55,9 +54,6 @@ internal sealed class Sys4DevelopmentSaves956
             }
             else throw new ArgumentException("Unknown or repeated Save956 option: "+arg);
         }
-        if(pictures&&!user)throw new ArgumentException("The pictures option belongs to the user folder.");
-        // The milestone runner gives every player both of these; so no automated run can show an unproved picture.
-        if(pictures&&(Array.IndexOf(args,"--registered-scene-safety")>=0||Array.IndexOf(args,"--canonical-diagnostic-quiet")>=0))throw new ArgumentException("A guarded or diagnostic player never shows every picture.");
         if(!user&&root==null){if(test!=Test.None)throw new ArgumentException("A Save956 test needs its explicit isolated root.");return null;}
         if(user&&root!=null)throw new ArgumentException("Save956 uses the user folder or one isolated folder, not both.");
         bool Has(string flag)=>Array.IndexOf(args,flag)>=0;
@@ -77,7 +73,7 @@ internal sealed class Sys4DevelopmentSaves956
                 throw new ArgumentException("Save956 cannot share another original-save, repeat or observation profile: "+arg);
         }
         if((test==Test.Save||test==Test.Title)&&!original||test==Test.Load&&original)throw new ArgumentException("The save test starts from --canonical-original-slot; the load test starts from its own slot.");
-        return new Request(root,test,slot,pictures);
+        return new Request(root,test,slot,Sys4CanonicalSceneSafety964.Read(args));
     }
 
     private readonly Store store;private readonly IReadOnlyVfs vfs;private readonly byte[] index,ini;private readonly Sys4NativeCatalogKey952 key;
@@ -87,9 +83,9 @@ internal sealed class Sys4DevelopmentSaves956
     // ordinary scene. Not stored: after a restart the origin of a file is unknown.
     private readonly Dictionary<int,string> pictures959=new Dictionary<int,string>();private readonly Func<int,string?> shown959;
     internal string? ShownPicture959(int slot)=>shown959(slot);
-    // The one rule for every save list: the user's own presentation shows each
-    // picture, every other run only what proved names, by the hash of the file.
-    internal static Func<int,string?> PictureRule959(Request request,Func<int,string?> proved)=>request.UserPictures?_=>Sys4NativeSaveThumbnail735.AnyPicture959:proved;
+    // The one rule for every save list: each picture is shown; with the player's
+    // filter only what proved names, by the hash of the file.
+    internal static Func<int,string?> PictureRule959(Request request,Func<int,string?> proved)=>request.SceneSafety?proved:_=>Sys4NativeSaveThumbnail735.AnyPicture959;
     // 959: shows a notice about a failed save; null in tests, where it is only
     // logged. Returns the question whether the player has answered.
     internal Func<Sys4SaveNotice959,Func<bool>>? ShowNotice959;
@@ -183,10 +179,10 @@ internal sealed class Sys4DevelopmentSaves956
 
     // A restored session gets its own save menu. Every new session replaces the
     // former one; its owner has retired with it.
-    internal void Bind(Sys4CanonicalSession value,bool userPresentation)
+    internal void Bind(Sys4CanonicalSession value)
     {
         if(closed||value==null)throw new InvalidOperationException("The development saves need an open folder and a session.");
-        var owner=new Sys4CanonicalSaveOwner956(value,store,localTime,userPresentation,slot=>{admissions.Remove(slot);pictures959.Remove(slot);},log){PictureProved959=(slot,sha)=>pictures959[slot]=sha,Notify959=Notify959};
+        var owner=new Sys4CanonicalSaveOwner956(value,store,localTime,slot=>{admissions.Remove(slot);pictures959.Remove(slot);},log){PictureProved959=(slot,sha)=>pictures959[slot]=sha,Notify959=Notify959};
         (value.Clock??throw new InvalidOperationException("The development saves need the session clock.")).AllowUnrecordedDataSaves956();value.AttachNativeSaves956(owner);session=value;
     }
     // Between two passes, before the session's owners retire. restart: opcode 009,

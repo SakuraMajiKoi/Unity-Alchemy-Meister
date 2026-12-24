@@ -12,8 +12,8 @@ namespace Kamidori.Scripting
 // C3 gate-3 owner chain, slice 7c (Doc/ProductionActivationInventory.md step 7, ADV text): fresh block ownership -> canonical ADV text owner (0x6E/0x6F/0x7F/0x1B5/0x8B) ->
 // cold glyph packets for every GSMES and SC0000 0x6E literal (and 0x196 ruby bases/readings) at the reached bold size-22 nodes -> CHECKCONFIG edge-radius ellipses for the
 // ADV owner and the effect-3 direct-text profiles -> seal. The scenario-load boundary (SYSTEM4 0x13E0 call-script global4F6) prepares a scheduled SCINIT event-table scenario
-// that is not a registered scene: its literal/call-table closure (parse-only), its text at the reachable font nodes, its drawn string banks, the direct-text strings it
-// assigns and its picture-routine images. Registered scenes are never parsed for text, prepared or shown (protected-content quarantine). Refused text stays fail-closed.
+// or registered scene: its literal/call-table closure (parse-only), its text at the reachable font nodes, its drawn string banks, the direct-text strings it
+// assigns and its picture-routine images. The player's optional scene filter gives registered scenes an opaque preparation. Refused text stays fail-closed.
 internal sealed class Sys4CanonicalAdvText
 {
     internal sealed class BankFact { internal uint Bank, End; internal int Literal, NonLiteral, Refused; internal SortedSet<string> Strings = new(StringComparer.Ordinal); }
@@ -30,7 +30,7 @@ internal sealed class Sys4CanonicalAdvText
         // to later session/bootstrap callbacks. None is an outer VM/frame time.
         internal double AdmissionMilliseconds,ClosureMilliseconds,FontNodeMilliseconds,TextMilliseconds,DirectMilliseconds,ImageMilliseconds,BeforeCallbackMilliseconds,PreloadMilliseconds,MusicMilliseconds;
         internal int CallTableQueries,LiteralWriteScriptsIndexed;internal long LiteralWriteInstructionsIndexed,LiteralWritesIndexed;
-        internal readonly SortedSet<int> DeferredProtectedDependencies=new();
+        internal readonly SortedSet<int> DeferredRegisteredScenes=new();
     }
 
     internal Sys4NativeAdvText Text { get; private set; } = null!;
@@ -47,7 +47,7 @@ internal sealed class Sys4CanonicalAdvText
     private Sys4PreparedCachedImageLoader? loader; private Func<int, bool, Sys4NativeImageRgba>? prepareImage; private SortedSet<uint> directGlobals = null!; private List<uint[]> directBanks = null!;
     private Func<IReadOnlyCollection<string>, int[]>? prepareDirectStrings; private Action? beforeScenarioLoad; private Action<ScenarioLoad>? scenarioLoaded;
     private Sys4CanonicalScriptIdentityCatalog? scriptIdentities;
-    private Func<int,bool>? deferRegisteredDependency;
+    internal Sys4CanonicalSceneSafety964? SceneSafety964; // the player's filter; null: off
     // 664 extension state: the Party text plan and the prepared CHECKCONFIG ellipses, replayed for appended font nodes.
     private Sys4CanonicalPartyText.Plan? partyPlan; private readonly List<Sys4PreparedNativeTextEllipse> ellipses = new();
     internal int ExtensionCount { get; private set; }
@@ -60,12 +60,12 @@ internal sealed class Sys4CanonicalAdvText
     internal static Sys4CanonicalAdvText Prepare(Sys4Vm vm, Sys4NativeAdvLayouts layouts, Sys4PreparedNativeSurfaceWriter writer, Sys4PreparedNativeFontSession session,
         Sys4NativeRecordRegistry registry, byte[] settings, IReadOnlyVfs vfs, Sys4Script gsmes, IReadOnlyList<int> sizedNodes, Dictionary<int, Sys4ResolvedScript> closure, SortedSet<int> unparsable,
         Sys4PreparedCachedImageLoader? loader, Func<int, bool, Sys4NativeImageRgba>? prepareImage, SortedSet<uint> directGlobals, List<uint[]> directBanks,
-        Func<IReadOnlyCollection<string>, int[]>? prepareDirectStrings, IReadOnlyList<Sys4PreparedNativeDirectText> ellipseProfiles, Action? beforeScenarioLoad, Action<ScenarioLoad>? scenarioLoaded,Sys4CanonicalScriptIdentityCatalog? scriptIdentities=null,Sys4CanonicalPartyText.Plan? partyText=null,Func<int,bool>? deferRegisteredDependency=null,Sys4NativeMessageConfig.Snapshot819? messageConfig819=null,Func<string,Sys4Script>? readSupport821=null,bool opaqueRestoreStory908=false)
+        Func<IReadOnlyCollection<string>, int[]>? prepareDirectStrings, IReadOnlyList<Sys4PreparedNativeDirectText> ellipseProfiles, Action? beforeScenarioLoad, Action<ScenarioLoad>? scenarioLoaded,Sys4CanonicalScriptIdentityCatalog? scriptIdentities=null,Sys4CanonicalPartyText.Plan? partyText=null,Sys4NativeMessageConfig.Snapshot819? messageConfig819=null,Func<string,Sys4Script>? readSupport821=null,bool opaqueRestoreStory908=false)
     {
         var r = new Sys4CanonicalAdvText
         {
             vm = vm, vfs = vfs, closure = closure, unparsable = unparsable, session = session, scenarioNodes = sizedNodes.ToArray(), loader = loader, prepareImage = prepareImage,
-            directGlobals = directGlobals, directBanks = directBanks, prepareDirectStrings = prepareDirectStrings, beforeScenarioLoad = beforeScenarioLoad, scenarioLoaded = scenarioLoaded,scriptIdentities=scriptIdentities,deferRegisteredDependency=deferRegisteredDependency
+            directGlobals = directGlobals, directBanks = directBanks, prepareDirectStrings = prepareDirectStrings, beforeScenarioLoad = beforeScenarioLoad, scenarioLoaded = scenarioLoaded,scriptIdentities=scriptIdentities
         };
         var advText = r.Text = new Sys4NativeAdvText(vm, layouts, writer, session, registry, messageConfig819?.Create819()??Sys4NativeMessageConfig.ResolveFirstRun(settings), new Sys4NativeWindowGeometry(1, 0, 0, 0, 1, 1), 1);
         vm.AttachNativeAdvText(advText); // same D3D device word as the transition host
@@ -187,12 +187,14 @@ internal sealed class Sys4CanonicalAdvText
 
     private IEnumerable<int> HistoryReplayNodes()=>partyPlan==null?Array.Empty<int>():PartyNodes.Where(n=>partyPlan.HistoryReplaySizes.Contains(session.Graph.Node(n).Size));
 
-    // SYSTEM4 0x13E0 scenario-load boundary (loader 0040E6B0 parses synchronously at the call). Returns null for anything that is not a non-registered event scenario.
+    // SYSTEM4 0x13E0 scenario-load boundary (loader 0040E6B0 parses synchronously at the call). Returns null for anything that is neither an event scenario nor a registered scene.
     internal Sys4ResolvedScript? PrepareScenario(int id)=>PrepareScenarioCore700(id,null,null);
+    private HashSet<int> RegisteredScenes964()=>ReplaySceneCatalog.Read(vm,_=>true).PopulatedEntries.Select(x=>x.SceneId).ToHashSet();
+    internal bool IsStory964(int id)=>eventScenarios.Contains(id)||RegisteredScenes964().Contains(id);
     internal Sys4ResolvedScript PrepareReplayForUser700(Sys4ResolvedScript source,Sys4CanonicalReplayPlayback698 origin)
     {
         if(!origin.UserPresentation700||!origin.Owns(vm)||source.NumericId!=origin.Policy.SceneId)
-            throw new InvalidOperationException("User Replay preparation requires the exact live user-only source capability");
+            throw new InvalidOperationException("Replay preparation requires its exact live source");
         return PrepareScenarioCore700(source.NumericId,source,origin)!;
     }
     internal Sys4ResolvedScript PrepareReplayGuarded702(Sys4ResolvedScript source,Sys4CanonicalReplayPlayback698 origin)
@@ -205,49 +207,50 @@ internal sealed class Sys4CanonicalAdvText
     {
         origin.DemandPreparation(vm,id);
         return PrepareScenarioCore700(id,null,null,true,origin.PrepareOpaqueImage,origin.VerifyPreparationBytes915)
-            ??throw new InvalidOperationException("Restored story is outside the ordinary unregistered event catalogue.");
+            ??throw new InvalidOperationException("Restored story is outside the event catalogue.");
     }
-    private Sys4ResolvedScript? PrepareScenarioCore700(int id,Sys4ResolvedScript? userSource,Sys4CanonicalReplayPlayback698? userOrigin,bool opaque702=false,Action<int>? guardedImage892=null,Action<int,string,byte[]>? guardedSource915=null)
+    // 964: a story reached after a load. The ordinary boundary; its pictures wait for the command that loads them.
+    internal Sys4ResolvedScript? PrepareRestoredStory964(int id,Sys4CanonicalRestoredStory964 origin,out ScenarioLoad? load)
+    {
+        origin.DemandPreparation(vm,id);lastLoad964=null;
+        var source=PrepareScenarioCore700(id,null,null,picturesOnDemand964:true);load=lastLoad964;lastLoad964=null;return source;
+    }
+    private ScenarioLoad? lastLoad964;
+    private Sys4ResolvedScript? PrepareScenarioCore700(int id,Sys4ResolvedScript? userSource,Sys4CanonicalReplayPlayback698? userOrigin,bool opaque702=false,Action<int>? guardedImage892=null,Action<int,string,byte[]>? guardedSource915=null,bool picturesOnDemand964=false)
     {
         var admissionWatch=System.Diagnostics.Stopwatch.StartNew();
-        if (userSource==null&&!eventScenarios.Contains(id)) return null;
-        if (userSource==null&&ReplaySceneCatalog.Read(vm, _ => true).SelectableEntries.Any(e => e.SceneId == id)) return null; // registered scene: guarded, never prepared
+        if (userSource==null&&!IsStory964(id)) return null;
         beforeScenarioLoad?.Invoke(); // host hook at every prepared load (before preparation)
-        var sourceGuard = new Sys4CanonicalScenarioSourceGuard(vm,vfs);
-        if(userSource==null)sourceGuard.DemandUnregistered(id); // default source admission unchanged
-        else if(userOrigin==null||!userOrigin.Owns(vm)||!(userOrigin.UserPresentation700||opaque702&&userOrigin.GuardedPreparation702&&userOrigin.Quarantine700))throw new InvalidOperationException("Source capability expired during preparation");
+        var registeredScenes = RegisteredScenes964();
+        if(userSource==null&&SceneSafety964!=null&&registeredScenes.Contains(id)){opaque702=true;guardedImage892=img=>SceneSafety964.Picture(img,0,false);}
+        if(userSource!=null&&(userOrigin==null||!userOrigin.Owns(vm)||!(userOrigin.UserPresentation700||opaque702&&userOrigin.GuardedPreparation702&&userOrigin.Quarantine700)))throw new InvalidOperationException("Source capability expired during preparation");
         bool Literal702(Sys4Script owner,uint offset,out string? text)
         {
-            // Refuse original literal lookup before evaluation, like the native
-            // playback guard. Diagnostic preparation sees only the fixed ID.
+            // Only with the player's filter: the fixed ID replaces the original literal.
             if(opaque702){text=Sys4Vm.ReplayOpaqueText698;return true;}
             return owner.TryGetDataString(offset,out text);
         }
         var watch = System.Diagnostics.Stopwatch.StartNew(); var load = new ScenarioLoad { Id = id, AdmissionMilliseconds=admissionWatch.Elapsed.TotalMilliseconds,ReplayOrigin702=userOrigin };
         double stageMark=0;
         double Stage(){var now=watch.Elapsed.TotalMilliseconds;var duration=now-stageMark;stageMark=now;return duration;}
-        bool IsScript(int res) { try { return sourceGuard.ResolveNumeric(res).LogicalId.EndsWith(".BIN", StringComparison.OrdinalIgnoreCase); } catch (Exception e) when (e is IOException or InvalidDataException or KeyNotFoundException or ArgumentException) { return false; } }
+        bool IsScript(int res) { try { return vfs.ResolveNumeric(res).LogicalId.EndsWith(".BIN", StringComparison.OrdinalIgnoreCase); } catch (Exception e) when (e is IOException or InvalidDataException or KeyNotFoundException or ArgumentException) { return false; } }
         var pending = new Queue<int>(); pending.Enqueue(id);Sys4CanonicalLiteralCallWrites? callWrites=null;
         while (pending.Count != 0)
         {
             var res = pending.Dequeue();
-            //Map development only: an unselected optional protected child is
-            //not a prerequisite for the admitted ordinary event. Defer before
-            //VFS/text/image work only when the immutable runtime admission also
-            //blocks it. Root admission and actual execution guards stay intact.
-            if(res!=id&&sourceGuard.IsRegistered(res)&&deferRegisteredDependency?.Invoke(res)==true){load.DeferredProtectedDependencies.Add(res);continue;}
+            // A registered scene that this scenario may call is prepared at its own
+            // call, with its text and pictures, not as a part of this closure.
+            if(res!=id&&registeredScenes.Contains(res)){load.DeferredRegisteredScenes.Add(res);continue;}
             Sys4Script parsed;
             if(res==id&&userSource!=null)
             {
-                // Already exact-hash admitted through698. No new registered
-                // dependency is resolved; ordinary children retain their guard.
+                // Already read through 698.
                 parsed=userSource.Script;closure[res]=userSource;load.Added.Add(res);
             }
             else
             {
-                sourceGuard.DemandUnregistered(res);
                 if (closure.ContainsKey(res) || unparsable.Contains(res) || !IsScript(res)) continue;
-                var entry = sourceGuard.ResolveNumeric(res);byte[] parsedBytes; try { parsedBytes=entry.ReadAllBytes();if(res==id)guardedSource915?.Invoke(res,entry.LogicalId,parsedBytes);parsed = Sys4ScriptParser.Parse(parsedBytes); } catch (Sys4FormatException) { unparsable.Add(res); continue; }
+                var entry = vfs.ResolveNumeric(res);byte[] parsedBytes; try { parsedBytes=entry.ReadAllBytes();if(res==id)guardedSource915?.Invoke(res,entry.LogicalId,parsedBytes);parsed = Sys4ScriptParser.Parse(parsedBytes); } catch (Sys4FormatException) { unparsable.Add(res); continue; }
                 scriptIdentities?.Record(parsed,res,entry,parsedBytes);
                 closure.Add(res, new Sys4ResolvedScript(res, entry.LogicalId, parsed)); load.Added.Add(res);
             }
@@ -290,7 +293,7 @@ internal sealed class Sys4CanonicalAdvText
             }
         }
         //The same admitted scenario strings can later be replayed by HISTORY
-        //at its authored20/22-point nodes. Source/quarantine admission is unchanged.
+        //at its authored20/22-point nodes. Source admission is unchanged.
         textNodes.UnionWith(HistoryReplayNodes());
         load.TextNodes = textNodes.ToArray();
         load.FontNodeMilliseconds=Stage();
@@ -364,12 +367,12 @@ internal sealed class Sys4CanonicalAdvText
             Require(site.Argument(1).Type == 3 && site.Argument(1).RawValue == 0xFD437 && k.Opcode == 0x51 && k.Arguments.Select(a => a.RawValue).SequenceEqual(new uint[] { 0, 0, 1 }), "scenario " + id + " picture routine authors image global FD41B, slot FD437, key local0=-1 @" + site.ByteOffset.ToString("X"));
         }
         load.PictureSites = pictureSites.Select(x => x.ByteOffset).ToArray();
-        var imageIds = pictureSites.Length == 0 ? Array.Empty<int>() : sc.Instructions.Where(i => i.Opcode == 0x55 && i.ArgumentCount == 2 && i.Argument(0).Type == 3 && i.Argument(0).RawValue == 0xFD41B && i.Argument(1).Type == 0).Select(i => unchecked((int)i.Argument(1).RawValue)).Distinct().OrderBy(x => x).ToArray();
+        var imageIds = pictureSites.Length == 0 || picturesOnDemand964 ? Array.Empty<int>() : sc.Instructions.Where(i => i.Opcode == 0x55 && i.ArgumentCount == 2 && i.Argument(0).Type == 3 && i.Argument(0).RawValue == 0xFD41B && i.Argument(1).Type == 0).Select(i => unchecked((int)i.Argument(1).RawValue)).Distinct().OrderBy(x => x).ToArray();
         foreach (var img in imageIds) { if(opaque702){if(userOrigin!=null)userOrigin.PrepareOpaqueImage702(img);else (guardedImage892??throw new InvalidOperationException("Opaque image preparation capability absent."))(img);continue;} if (loader!.HasVariant(img, 0u, false)) { load.Reused++; continue; } var p = prepareImage!(img, false); load.Pixels += (long)p.Width * p.Height; load.Images.Add((img, p)); }
         load.ImageMilliseconds=Stage();
         load.Packets = Text.PreparedPacketCount; load.Milliseconds = watch.Elapsed.TotalMilliseconds;
         load.BeforeCallbackMilliseconds=admissionWatch.Elapsed.TotalMilliseconds;
-        scenarioLoaded?.Invoke(load);
+        lastLoad964=load;scenarioLoaded?.Invoke(load);
         return closure[id];
     }
 }

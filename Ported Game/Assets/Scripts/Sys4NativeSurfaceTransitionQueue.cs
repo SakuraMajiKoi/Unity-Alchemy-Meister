@@ -37,6 +37,9 @@ internal sealed partial class Sys4NativeSurfaceTransitionQueue
     internal int Count=>commands.Count;
     internal bool Type3Enabled {get;private set;}
     internal void EnableType3()=>Type3Enabled=true;
+    // 964: the two effect files of a shader 2 device, for a session that a load builds from this one. Null at a lower level.
+    internal (byte[] Alpha201,byte[] Blur203)? Effects964 {get;private set;}
+    internal void EnableType3(byte[] alpha201,byte[] blur203){Type3Enabled=true;Effects964=(alpha201,blur203);}
     internal IEnumerable<Command> OrderedCommands=>commands.Values;
 
     // 486B90: same signed-key tree as223; prepare target before any command writes.

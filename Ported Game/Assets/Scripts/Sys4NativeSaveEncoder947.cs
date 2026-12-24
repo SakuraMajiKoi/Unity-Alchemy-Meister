@@ -128,118 +128,173 @@ internal static class Sys4NativeSaveEncoder947
     }
 
     // LZSS with a4096-byte ring,18-byte maximum and3-byte minimum match.
-    // ATTRIBUTION: Insert, Remove and the main loop are an adaptation of LZSS.C
-    // by Haruhiko Okumura (1989). The workspace holds no copy of that file or of
-    // its terms; confirming them before redistribution is an open item.
+    // ATTRIBUTION: the main loop is an adaptation of LZSS.C by Haruhiko Okumura
+    // (1989), and the match choice is the one of its binary search trees. The
+    // workspace holds no copy of that file or of its terms; confirming them
+    // before redistribution is an open item.
     // EVIDENCE LIMIT: native compressor42F810 has no admitted listing. That this
     // matcher makes the same choices rests on equal streams for the331 corpus
     // files (191 distinct), the0xD430-byte native object (43065C) and the
     // zero-filled ring of reader42FB13, not on native code.
-    // 963: every node keeps its18 bytes as big-endian words, taken when it is
-    // inserted. They cannot change while it is in the tree: text[tail] is written
-    // only after node tail was removed, and only nodes from tail-17 on, which are
-    // inserted later, cover that byte. One word comparison then gives the same
-    // direction, and the same "longer than the best so far", as byte by byte.
-    // The visited nodes, their order and the chosen match are unchanged.
-    private struct Node963{internal ulong First,Second;internal int Left,Right;internal ushort Last;}
+    // 964: a sorted list instead of the trees, with the same choice. A tree (one
+    // per first byte) is fixed by two things: the order of its18-byte keys and an
+    // age for every node, because no node is ever younger than its parent:
+    // - an inserted node becomes a leaf, so it gets the youngest age;
+    // - a node that replaces an equal key takes its place, so it takes its age;
+    // - a removed node with two children gives its place, so its age, to the
+    //   greatest key of its left subtree, its neighbour in the list. With fewer
+    //   children the subtree moves up and no age changes. It has a left (right)
+    //   child exactly when the neighbour before (after) it is in the same tree
+    //   and younger, because of two neighbours one is above the other.
+    // The search took the first node of its path with the longest common prefix.
+    // The nodes with that prefix are consecutive keys, the path meets the topmost
+    // of them first, and that is the oldest. NativeSavePlainLzss947 keeps the
+    // trees for the tests.
+    private struct Node964
+    {
+        internal int Before,After; //Neighbours in key order; Before is -1 outside the list.
+        internal int Age;          //Smaller is older.
+        internal int Common;       //Equal leading bytes of this key and the key After.
+    }
+    private const int Ring=4096,Longest=18,Shortest=3,End=Ring; //End closes the list on both sides.
     internal static byte[] Compress(byte[] source)
     {
-        const int Ring=4096,Longest=18,Shortest=3,Nil=Ring;
-        var text=new byte[Ring+Longest-1];
-        var tree=new Node963[Ring+257];var parent=new int[Ring+1];
-        for(int n=Ring+1;n<tree.Length;n++)tree[n].Right=Nil;
-        for(int n=0;n<Ring;n++)parent[n]=Nil;
-        int matchAt=0,matchLength=0;
-        void Insert(int node)
-        {
-            ulong first=BinaryPrimitives.ReadUInt64BigEndian(text.AsSpan(node,8)),second=BinaryPrimitives.ReadUInt64BigEndian(text.AsSpan(node+8,8));
-            ushort last=BinaryPrimitives.ReadUInt16BigEndian(text.AsSpan(node+16,2));
-            int at=Ring+1+text[node],best=0,next;
-            tree[node].First=first;tree[node].Second=second;tree[node].Last=last;tree[node].Left=tree[node].Right=Nil;
-            next=tree[at].Right;if(next==Nil){tree[at].Right=node;parent[node]=at;matchLength=0;return;}
-            while(true)
-            {
-                at=next;ref var other=ref tree[at];bool larger;ulong difference=first^other.First;
-                if(difference!=0)
-                {
-                    larger=first>other.First;
-                    if(best<8&&(best==0||difference>>(56-8*best)==0))
-                    {int length=best;while(difference>>(56-8*length)==0)length++;if(length>best){best=length;matchAt=at;}}
-                }
-                else
-                {
-                    int length;difference=second^other.Second;
-                    if(difference!=0){larger=second>other.Second;length=8;while(difference>>(120-8*length)==0)length++;}
-                    else if(last!=other.Last){larger=last>other.Last;length=(last>>8)==(other.Last>>8)?17:16;}
-                    else{matchAt=at;matchLength=Longest;Replace(at,node);return;}
-                    if(length>best){best=length;matchAt=at;}
-                }
-                next=larger?other.Right:other.Left;
-                if(next==Nil){if(larger)other.Right=node;else other.Left=node;parent[node]=at;matchLength=best;return;}
-            }
-        }
-        void Replace(int at,int node)
-        {
-            int up=parent[at],l=tree[at].Left,g=tree[at].Right;
-            parent[node]=up;tree[node].Left=l;tree[node].Right=g;parent[l]=node;parent[g]=node;
-            if(tree[up].Right==at)tree[up].Right=node;else tree[up].Left=node;
-            parent[at]=Nil;
-        }
-        void Remove(int node)
-        {
-            if(parent[node]==Nil)return;
-            int next,l=tree[node].Left,g=tree[node].Right;
-            if(g==Nil)next=l;
-            else if(l==Nil)next=g;
-            else
-            {
-                next=l;
-                if(tree[next].Right!=Nil)
-                {
-                    do next=tree[next].Right;while(tree[next].Right!=Nil);
-                    int inner=tree[next].Left;tree[parent[next]].Right=inner;parent[inner]=parent[next];tree[next].Left=l;parent[l]=next;
-                }
-                tree[next].Right=g;parent[g]=next;
-            }
-            int up=parent[node];parent[next]=up;
-            if(tree[up].Right==node)tree[up].Right=next;else tree[up].Left=next;
-            parent[node]=Nil;
-        }
-        var output=new byte[checked(source.Length+source.Length/8+2)];int written=1,flagAt=0,mask=1,read=0;
+        var text=new byte[Ring+Longest-1];var nodes=new Node964[Ring+1];var recent=new ushort[0x10100];
+        for(int n=0;n<Ring;n++)nodes[n].Before=-1;
+        nodes[End].Before=nodes[End].After=End;
+        var output=new byte[checked(source.Length+source.Length/8+2)];int written=1,flagAt=0,mask=1,read=0,age=0;
         int tail=0,head=Ring-Longest,ahead=Math.Min(Longest,source.Length);
         Array.Copy(source,0,text,head,ahead);read=ahead;
-        int run=ahead>0?1:0;for(int n=1;n<ahead;n++)run=source[n]==source[n-1]?run+1:1; //Equal bytes ending at source[read-1].
-        for(int n=1;n<=Longest;n++)Insert(head-n);
-        Insert(head);
+        for(int n=1;n<=Longest;n++)Insert(nodes,text,recent,head-n,-1,age++);
+        int equal=Insert(nodes,text,recent,head,-1,age++); //The node with the same key that head replaced, or -1.
         while(ahead>0)
         {
             if(mask==0x100){flagAt=written++;mask=1;}
-            if(matchLength>ahead)matchLength=ahead;
-            if(matchLength<Shortest){matchLength=1;output[flagAt]|=(byte)mask;output[written++]=text[head];}
-            else{output[written++]=(byte)matchAt;output[written++]=(byte)((matchAt>>4&0xf0)|(matchLength-Shortest));}
-            mask<<=1;int used=matchLength;
-            for(int n=0;n<used;n++)
+            int length,matchAt=equal;
+            if(equal>=0)length=Longest;
+            else
             {
-                Remove(tail);
+                int before=nodes[nodes[head].Before].Common,after=nodes[head].Common,oldest=int.MaxValue;length=Math.Max(before,after);
+                if(length>=Shortest)
+                {
+                    for(int at=head;before>=length;){at=nodes[at].Before;ref var node=ref nodes[at];if(node.Age<oldest){oldest=node.Age;matchAt=at;}before=nodes[node.Before].Common;}
+                    for(int at=head;after>=length;){at=nodes[at].After;ref var node=ref nodes[at];if(node.Age<oldest){oldest=node.Age;matchAt=at;}after=node.Common;}
+                }
+            }
+            if(length>ahead)length=ahead;
+            if(length<Shortest){length=1;output[flagAt]|=(byte)mask;output[written++]=text[head];}
+            else{output[written++]=(byte)matchAt;output[written++]=(byte)((matchAt>>4&0xf0)|(length-Shortest));}
+            mask<<=1;
+            // Inside a run of one byte every node replaces the one before it. When
+            // the next bytes continue the run, only the last of these moves counts.
+            if(length==Longest&&equal==((head-1)&(Ring-1))&&source.Length-read>=Longest)
+            {
+                byte value=text[head];int same=0;while(same<Longest&&source[read+same]==value)same++;
+                if(same==Longest)
+                {
+                    for(int n=0;n<Longest;n++){Remove(nodes,tail);text[tail]=value;if(tail<Longest-1)text[tail+Ring]=value;tail=(tail+1)&(Ring-1);}
+                    read+=Longest;int last=head;head=(head+Longest)&(Ring-1);Replace(nodes,text,recent,last,head);equal=(head-1)&(Ring-1);continue;
+                }
+            }
+            for(int n=0;n<length;n++)
+            {
+                Remove(nodes,tail);
                 bool more=read<source.Length;
-                if(more)
-                {
-                    byte value=source[read];run=value==source[read-1]?run+1:1;read++;
-                    text[tail]=value;if(tail<Longest-1)text[tail+Ring]=value;
-                }
+                if(more){byte value=source[read++];text[tail]=value;if(tail<Longest-1)text[tail+Ring]=value;}
                 tail=(tail+1)&(Ring-1);head=(head+1)&(Ring-1);
-                // The19 bytes from head-1 on are equal, so the node inserted just
-                // before has the same18-byte key. The tree never holds two equal
-                // keys, so the full search would end there with a longest match.
-                if(more&&run>Longest)
-                {
-                    int before=(head-1)&(Ring-1);tree[head].First=tree[before].First;tree[head].Second=tree[before].Second;tree[head].Last=tree[before].Last;
-                    matchAt=before;matchLength=Longest;Replace(before,head);
-                }
-                else if(more||--ahead>0)Insert(head);
+                if(more||--ahead>0)equal=Insert(nodes,text,recent,head,equal,age++);
             }
         }
         Array.Resize(ref output,written);return output;
+    }
+    private static void Remove(Node964[] nodes,int at)
+    {
+        ref var node=ref nodes[at];int before=node.Before;if(before<0)return;
+        ref var left=ref nodes[before];ref var right=ref nodes[node.After];
+        if(left.Common>0&&node.Common>0&&left.Age>node.Age&&right.Age>node.Age)left.Age=node.Age;
+        left.After=node.After;right.Before=before;if(node.Common<left.Common)left.Common=node.Common;node.Before=-1;
+    }
+    // Puts the key at head into the list. Returns the node with the same key that
+    // it replaced, or -1. equal: what the call for the position before returned.
+    // The place is found from the neighbours of the position before: two keys that
+    // share n bytes are followed by keys that share n-1 and have the same order.
+    private static int Insert(Node964[] nodes,byte[] text,ushort[] recent,int head,int equal,int age)
+    {
+        int at=-1,common=0;bool forward=true; //Key at is before (forward) or after key head and shares common bytes.
+        if(equal>=0&&nodes[equal=(equal+1)&(Ring-1)].Before>=0)
+        {
+            int difference=text[head+Longest-1]-text[equal+Longest-1];
+            if(difference==0){Replace(nodes,text,recent,equal,head);return equal;}
+            at=equal;common=Longest-1;forward=difference>0;
+        }
+        else
+        {
+            ref var last=ref nodes[(head-1)&(Ring-1)];
+            if(last.Before>=0)
+            {
+                int before=nodes[last.Before].Common,after=last.Common;
+                int left=before>1?(last.Before+1)&(Ring-1):End,right=after>1?(last.After+1)&(Ring-1):End;
+                if(left!=End&&nodes[left].Before<0)left=End;
+                if(right!=End&&nodes[right].Before<0)right=End;
+                if(left!=End&&(right==End||before>=after)){at=left;common=before-1;}
+                else if(right!=End){at=right;common=after-1;forward=false;}
+            }
+            if(at<0)
+            {
+                at=Start(nodes,text,recent,head);
+                if(at!=End)
+                {
+                    while(common<Longest&&text[at+common]==text[head+common])common++;
+                    if(common==Longest){Replace(nodes,text,recent,at,head);return at;}
+                    forward=text[at+common]<text[head+common];
+                }
+            }
+        }
+        // Keys that share more with key at than head does are on the same side of head.
+        int lower,upper,lowerCommon,upperCommon;
+        if(forward)while(true)
+        {
+            int shared=nodes[at].Common,next=nodes[at].After;
+            if(shared<common||next==End){lower=at;upper=next;lowerCommon=common;upperCommon=shared;break;}
+            if(shared==common)
+            {
+                while(common<Longest&&text[next+common]==text[head+common])common++;
+                if(common==Longest){Replace(nodes,text,recent,next,head);return next;}
+                if(text[next+common]>text[head+common]){lower=at;upper=next;lowerCommon=shared;upperCommon=common;break;}
+            }
+            at=next;
+        }
+        else while(true)
+        {
+            int next=nodes[at].Before,shared=nodes[next].Common;
+            if(shared<common||next==End){lower=next;upper=at;lowerCommon=shared;upperCommon=common;break;}
+            if(shared==common)
+            {
+                while(common<Longest&&text[next+common]==text[head+common])common++;
+                if(common==Longest){Replace(nodes,text,recent,next,head);return next;}
+                if(text[next+common]<text[head+common]){lower=next;upper=at;lowerCommon=common;upperCommon=shared;break;}
+            }
+            at=next;
+        }
+        ref var node=ref nodes[head];node.Before=lower;node.After=upper;node.Common=upperCommon;node.Age=age;
+        nodes[lower].After=head;nodes[lower].Common=lowerCommon;nodes[upper].Before=head;
+        Remember(text,recent,head);return -1;
+    }
+    private static void Replace(Node964[] nodes,byte[] text,ushort[] recent,int old,int head)
+    {
+        ref var node=ref nodes[old];nodes[node.Before].After=head;nodes[node.After].Before=head;nodes[head]=node;node.Before=-1;
+        Remember(text,recent,head);
+    }
+    // recent: one more than the last position with these two bytes, then with this first byte; 0 for none.
+    private static void Remember(byte[] text,ushort[] recent,int head)
+    {int first=text[head];recent[first<<8|text[head+1]]=recent[0x10000+first]=(ushort)(head+1);}
+    // Any node near the place of a key whose neighbours are not known.
+    private static int Start(Node964[] nodes,byte[] text,ushort[] recent,int head)
+    {
+        int first=text[head],second=text[head+1],at=recent[first<<8|second]-1;
+        if(at>=0&&nodes[at].Before>=0&&text[at]==first&&text[at+1]==second)return at;
+        for(int n=first;n>=0;n--){at=recent[0x10000+n]-1;if(at>=0&&nodes[at].Before>=0&&text[at]==n)return at;}
+        return End;
     }
     internal static void W(Span<byte> bytes,int at,uint value)=>BinaryPrimitives.WriteUInt32LittleEndian(bytes.Slice(at,4),value);
     private static void W(Span<byte> bytes,int at,int value)=>BinaryPrimitives.WriteInt32LittleEndian(bytes.Slice(at,4),value);

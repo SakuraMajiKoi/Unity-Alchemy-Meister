@@ -75,7 +75,7 @@ internal sealed class Sys4CanonicalRestoreClient832 : IDisposable
     // a partial device/stream owner or clock beneath an unretired session.
     internal static Sys4CanonicalRestoreClient832 Prepare(Sys4NativeLoadPreparation733 preparation,Sys4NativeRestoreCaller788 caller,
         Sys4NativeBgmFadeManager.Snapshot730 music,Func<Sys4CanonicalSoundHost> createSound,Sys4CanonicalRuntimeFiles files,
-        Sys4CanonicalFonts.CatalogInputs? catalog,Sys4PreparedNativeFontCatalog.Snapshot794? observedCatalog=null,Action<Sys4CanonicalSession>? beforeFirst834=null,bool prepareHostInput834=false,Action<Sys4CanonicalRestoreProbe828.Result>? observedFirst855=null,bool story897=false,bool userPresentation899=false,Sys4CanonicalLoadCosts934? costs934=null,Action<Sys4Vm>? heldSave945=null)
+        Sys4CanonicalFonts.CatalogInputs? catalog,Sys4PreparedNativeFontCatalog.Snapshot794? observedCatalog=null,Action<Sys4CanonicalSession>? beforeFirst834=null,bool prepareHostInput834=false,Action<Sys4CanonicalRestoreProbe828.Result>? observedFirst855=null,bool story897=false,bool userPresentation899=false,Sys4CanonicalLoadCosts934? costs934=null,Action<Sys4Vm>? heldSave945=null,bool sceneSafety964=false)
     {
         if(preparation==null||caller==null||music==null||createSound==null||files==null)throw new ArgumentNullException();
         var r=new Sys4CanonicalRestoreClient832(preparation,100000);
@@ -98,7 +98,7 @@ internal sealed class Sys4CanonicalRestoreClient832 : IDisposable
             r.sound=createSound()??throw new InvalidOperationException("Private Sound factory returned no owner.");
             costs934?.Record("sound");
             // 963: the callback starts the saved music. Its first buffers are decoded meanwhile; a live start that asks for anything else decodes for itself as before.
-            if(vm.AudioState.NativeSavedMusicTrackKnown724)r.sound.PrepareMusic(vm.AudioState.NativeSavedMusicIdentity785,1);
+            if(vm.AudioState.NativeSavedMusicTrackKnown724)r.sound.Streams.PrepareAhead964(r.sound.Pcm.ResolveForPreparation(vm.AudioState.NativeSavedMusicIdentity785),r.sound.Bank,1);
             r.session=Sys4CanonicalSession.CreateNativeRestore788(preparation,caller,clock.Clock,r.sound,music,()=>r.Game.NativeInputOrdinal,
                 catalog793:catalog,observedCatalog794:observedCatalog,prepareContinuation820:true,prepareHostInput834:prepareHostInput834,
                 guardedStory907:story897&&!userPresentation899,costs934:costs934);
@@ -135,6 +135,7 @@ internal sealed class Sys4CanonicalRestoreClient832 : IDisposable
             costs934?.Record("font-region");
             r.PrepareTransitionAudio851(music963);
             costs934?.Record("transition-audio");
+            if(r.session.RestoreStoryGuard892==null)r.session.AttachRestoredStory964(preparation,sceneSafety964,script=>r.TransitionMusic851!.PrepareScript(script)); // 964: the music owner of this load, as the Title session does at a scenario load
             beforeFirst834?.Invoke(r.session);
             costs934?.Record("load-ui");
             r.First=Sys4CanonicalRestoreProbe828.FirstFrame(r.session,preparation,r.RetireResources,observedFirst855,heldSave945);

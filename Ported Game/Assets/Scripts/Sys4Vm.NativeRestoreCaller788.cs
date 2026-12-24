@@ -20,6 +20,9 @@ internal sealed class Sys4NativeRestoreCaller788
     internal readonly int? Message7207C_884,Message73D14_884;
     internal readonly Sys4MouseRegionState.NativeLoadCaller886? Mouse886;
     internal readonly Sys4NativeRestorePointer886? Pointer886;
+    // 964: the graphics device belongs to the process, not to a save. Native writes the shader level B614 only when the
+    // window starts (484DF0, then 481D70 from 4067D0); the load 40FAA0 calls neither, so the loaded game keeps the level.
+    internal (byte[] Alpha201,byte[] Blur203)? Effects964 {get;set;}
     private readonly uint[]? viewMatrix;
     internal Sys4NativeRestoreCaller788(uint flags,uint random,ulong time,int count,int skip,int? root,
         Sys4NativeInputCallbacks.Snapshot788? callbacks,Sys4NativeDeviceInput.Snapshot788? device,uint[]? matrix,Sys4NativeScriptLoadGuard.Snapshot797? scriptGuard797=null,
@@ -62,7 +65,7 @@ public sealed partial class Sys4Vm
         }
         return new Sys4NativeRestoreCaller788(NativeHostFlagsA5198,RandomState,TimerState.VirtualTimeMilliseconds,
             InputState.NativeActionCount,TextState.NativeField13DC,TryReadNativeInitialRootRun(out int root)?root:null,
-            _nativeInputCallbacks?.Capture788(budget),device?.Capture788(budget),matrix,nativeScriptLoadGuard?.Capture797(),NativeHostField635D8,NativeHostCallbackQueueCount,NativeHostCallbackActive,nativeAdvText?.Config.Capture819(),InteractiveMessageWaits,MessageWindowAlpha,NativeField59390,TextState.NativeField7207C,TextState.NativeField73D14,MouseRegionState.CaptureNativeLoadCaller886(),new Sys4NativeRestorePointer886(InputState));
+            _nativeInputCallbacks?.Capture788(budget),device?.Capture788(budget),matrix,nativeScriptLoadGuard?.Capture797(),NativeHostField635D8,NativeHostCallbackQueueCount,NativeHostCallbackActive,nativeAdvText?.Config.Capture819(),InteractiveMessageWaits,MessageWindowAlpha,NativeField59390,TextState.NativeField7207C,TextState.NativeField73D14,MouseRegionState.CaptureNativeLoadCaller886(),new Sys4NativeRestorePointer886(InputState)){Effects964=_nativeSurfaceTransitionQueue?.Effects964};
     }
     internal void RequireNativeRestoreCallerUnchanged788(Sys4NativeRestoreCaller788 snapshot,Sys4Script source,Sys4Instruction at,
         Sys4NativeDeviceInput? device,Sys4PreparedConfiguredViewHost? view)

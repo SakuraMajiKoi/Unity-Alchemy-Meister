@@ -31,7 +31,7 @@ internal sealed partial class Sys4CanonicalSession : IDisposable
         internal bool PrepareRoomOverview689;
         internal bool PrepareAppendix691;
         internal bool PrepareGallery693;internal bool PrepareReplay696;internal bool PrepareReplayPlayback698;
-        internal bool UserRoomPresentation700;
+        internal bool SceneSafety964; // the player's optional filter; default: ordinary Room, Gallery, Replay, Appendix and registered scenes
         internal bool UseNativeType3;
         internal bool DeferImages963; // see Sys4CanonicalDeferredImages963
     internal bool PrepareWorkshopTransition;
@@ -132,6 +132,7 @@ internal sealed partial class Sys4CanonicalSession : IDisposable
     internal Sys4CanonicalGallery693? Gallery693{get;private set;}
     internal Sys4CanonicalReplay696? Replay696{get;private set;}
     internal Sys4CanonicalReplayPlayback698? ReplayPlayback698{get;private set;}
+    internal Sys4CanonicalStoryPictures964? ScenePictures964{get;private set;}
     internal Sys4CanonicalScriptIdentityCatalog? ScriptIdentities698=>seams.ScriptIdentities;
     internal readonly SortedSet<uint> DirectGlobals = new(); internal readonly List<uint[]> DirectBanks = new();
     internal Sys4CanonicalAdvText? Adv { get; private set; }
@@ -211,12 +212,12 @@ internal sealed partial class Sys4CanonicalSession : IDisposable
         stage?.Invoke("cold-resources", this);
         var cold = Cold = Sys4CanonicalColdResources.Prepare(core, Device, Raster, Sprite, Host, Creator, s.Vfs, s.System4, s.Title, s.Op, s.Settings, s.DrawMode, keys, new Sys4CanonicalColdResources.Options
         {
-            ResetBlocks = o.ResetBlocks, PrepareInitialRootRun = o.PrepareInitialRootRun, PrepareStartupImages = o.PrepareStartupImages, PrepareOpening = o.PrepareOpening, ResumeOpening = o.ResumeOpening,ExcludedPixelSource693=o.UserRoomPresentation700||gallerySources693==null?null:gallerySources693.IsProtected,
+            ResetBlocks = o.ResetBlocks, PrepareInitialRootRun = o.PrepareInitialRootRun, PrepareStartupImages = o.PrepareStartupImages, PrepareOpening = o.PrepareOpening, ResumeOpening = o.ResumeOpening,ExcludedPixelSource693=!o.SceneSafety964||gallerySources693==null?null:gallerySources693.IsProtected,
             FollowOp = o.FollowOp, FollowTitle = o.FollowTitle, BootSoundPresent = s.Sound != null, PrepareTitleImages = o.PrepareTitleImages, PrepareSharedCanvas = o.PrepareSharedCanvas,
             PrepareScriptSlots = o.PrepareScriptSlots, PrepareBackground = o.PrepareBackground, PrepareDeviceBindings = o.PrepareDeviceBindings, FollowConfig = o.FollowConfig, DeferImages963 = o.DeferImages963
         });
         var deferred963 = cold.Images?.Deferred963; Action? finishMenus963 = null;
-        Require(!o.DeferImages963 || !o.PrepareRoomOverview689 && !o.PrepareGallery693 && !o.UserRoomPresentation700, "deferred pictures belong to a Title start without Room owners");
+        Require(!o.DeferImages963 || !o.PrepareRoomOverview689 && !o.PrepareGallery693, "deferred pictures belong to a Title start without Room owners");
         if (cold.Images != null) { var images = cold.Images; var packedKey = cold.PackedKey; PrepareImage = (id, divided) => images.Prepare(id, packedKey, divided, keys.Next()); PrepareKeyedImage = (id, k) => images.Prepare(id, k, false, keys.Next()); }
         if (o.PrepareStartupFont)
         {
@@ -230,12 +231,12 @@ internal sealed partial class Sys4CanonicalSession : IDisposable
             if(o.PrepareGallery693)
             {
                 Require(o.PrepareRoomOverview689&&cold.Images!=null&&cold.Loader!=null,"Gallery requires isolated prepared Room images");
-                if(!o.UserRoomPresentation700){cold.Loader!.RequireNoPreparedProtected693(gallery693!.IsProtected);cold.Images!.ExcludedPixelSource693=gallery693.IsProtected;}
+                if(o.SceneSafety964){cold.Loader!.RequireNoPreparedProtected693(gallery693!.IsProtected);cold.Images!.ExcludedPixelSource693=gallery693.IsProtected;}
                 // Conservative presentation IDs can also occur in the shared
                 // UI candidate lists. Install their black leases before those
                 // lists run, so they reuse known geometry without pixel decode.
-                Gallery693=new Sys4CanonicalGallery693(vm,Closure.Values.Single(s=>s.LogicalId=="ROOM.BIN").Script,gallery693,cold.Images!,cold.Loader!,Raster,Host,keys,s.Vfs,PrepareImage!,!o.UserRoomPresentation700);
-                if(o.PrepareReplay696)Replay696=new Sys4CanonicalReplay696(vm,Closure.Values.Single(s=>s.LogicalId=="ROOM.BIN").Script,Host,Gallery693,!o.UserRoomPresentation700);
+                Gallery693=new Sys4CanonicalGallery693(vm,Closure.Values.Single(s=>s.LogicalId=="ROOM.BIN").Script,gallery693,cold.Images!,cold.Loader!,Raster,Host,keys,s.Vfs,PrepareImage!,o.SceneSafety964);
+                if(o.PrepareReplay696)Replay696=new Sys4CanonicalReplay696(vm,Closure.Values.Single(s=>s.LogicalId=="ROOM.BIN").Script,Host,Gallery693,o.SceneSafety964);
             }
             // 666 0x086: a resource cursor is admitted only when it resolves through the single VFS to a CUR that decodes; decoded cursors are kept for the host presenter.
             vm.ResourceCursorAvailable = CursorAvailable963;
@@ -288,7 +289,7 @@ internal sealed partial class Sys4CanonicalSession : IDisposable
                 foreach(var id in gallery693.CategoryImages(eu))
                 {if(!gallery693.Presentation695.Contains(id)&&!cold.Loader!.HasVariant(id,0,false))PrepareImage!(id,false);}
             }
-            if(o.PrepareAppendix691&&!o.UserRoomPresentation700)
+            if(o.PrepareAppendix691&&o.SceneSafety964)
             {
                 Require(o.PrepareRoomOverview689,"Appendix requires prepared ROOM overview");
                 var bg=cold.Loader!.CopyPreparedImageForSetup(AppendixPresentationPolicy.RoomBackgroundSourceId,0,Raster);
@@ -322,23 +323,28 @@ internal sealed partial class Sys4CanonicalSession : IDisposable
             Adv = Sys4CanonicalAdvText.Prepare(vm, cold.AdvLayouts, Writer, Fonts.Session, core.Registry, s.Settings, s.Vfs, Sys4ScriptParser.Parse(s.Vfs.ReadAllBytes("GSMES.BIN")), Fonts.SizedNodes, Closure, Unparsable,
                 cold.Loader, PrepareImage, DirectGlobals, DirectBanks, direct == null ? null : texts => direct.PrepareStrings(texts), (IReadOnlyList<Sys4PreparedNativeDirectText>?)direct?.EllipseProfiles ?? Array.Empty<Sys4PreparedNativeDirectText>(),
                 s.BeforeScenarioLoad, load => { var before=PreloadMilliseconds;Preload();load.PreloadMilliseconds=PreloadMilliseconds-before;s.ScenarioLoaded?.Invoke(load); },s.ScriptIdentities,
-                partyPlan,
-                o.PrepareTownTransition&&s.ColdScriptAllowed!=null ? id=>!s.ColdScriptAllowed(id) : null);
+                partyPlan);
             if(o.ResumeOpening&&o.RenderOpening)
                 vm.AttachNativeSkipInputPolicy(()=>Adv.Text.Config.CancelMesSkipOnClick,()=>17625,()=>vm.TextState.ReadTextSkipEnabled=false);
         }
         finishMenus963?.Invoke();
         if(o.PrepareReplayPlayback698)
         {
-            Require(o.PrepareReplay696&&Adv!=null&&s.RegisteredAdmission698!=null,"Guarded Replay requires complete canonical owners");
+            Require(o.PrepareReplay696&&Adv!=null&&s.RegisteredAdmission698!=null,"Replay requires complete canonical owners");
             Direct?.PrepareStrings(new[]{Sys4Vm.ReplayOpaqueText698});
-            ReplayPlayback698=new Sys4CanonicalReplayPlayback698(this,s.RegisteredAdmission698!,o.UserRoomPresentation700);
-            if(o.UserRoomPresentation700)
+            ReplayPlayback698=new Sys4CanonicalReplayPlayback698(this,s.RegisteredAdmission698!,!o.SceneSafety964);
+            if(!o.SceneSafety964)
                 vm.ManagedInstruction+=(script,i)=>{
                     if(i.Opcode!=0x1F9)return;
                     var id=vm.ReadReplayOperand698(i.Argument(0));var rawKey=vm.ReadReplayOperand698(i.Argument(2));
                     Sys4NativeImagePreparation701.Ensure(id,rawKey,(source,key)=>cold.Loader!.HasVariant(source,key,false),(source,key)=>PrepareKeyedImage!(source,key));
                 };
+        }
+        // 964: a registered scene is prepared when it is called; what its pictures and targets need beyond that comes with their commands.
+        if(Adv!=null&&s.RegisteredAdmission698 is {} scenes964)
+        {
+            if(o.SceneSafety964)SceneSafety964=new Sys4CanonicalSceneSafety964(this,scenes964);
+            ScenePictures964=new Sys4CanonicalStoryPictures964(this,()=>vm.TryFindActiveScriptId(scenes964.IsRegistered,out _));
         }
     }
 

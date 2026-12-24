@@ -16,7 +16,7 @@ internal sealed partial class Sys4NativeAdvText
         private readonly Dictionary<int,GlyphInputs935> nodes=new();
         private readonly Dictionary<int,GlyphCoverage940> coverage940=new();
         internal readonly Sys4PreparedGlyphBatch935<Sys4PreparedNativeDirectGlyph> Prepared=new(p=>p.CloneCaptured939(),
-            p=>p.Glyph.HasBitmap&&!p.WritesCurrentReference&&p.Calibrated==(p.Character<0x100));
+            p=>!p.KnownWithoutBitmap964&&!p.WritesCurrentReference&&p.Calibrated==(p.Character<0x100));
         private bool disposed;
         private readonly Sys4GdiFontFacts953.Scope facts953=Sys4GdiFontFacts953.Begin();
         private string? lastText953;private Sys4PreparedTextInput940? lastInput953;
@@ -97,13 +97,13 @@ internal sealed partial class Sys4NativeAdvText
     }
     private Sys4PreparedNativeDirectGlyph PrepareGlyph935(byte[] primary,int local,int requested,int aspect,int weight,int index,int pitch,uint box,int flag,uint character,int format,byte[] reference)
     {
-        if(glyphBatch935==null)return Sys4PreparedNativeDirectGlyph.Prepare(primary,local,requested,aspect,weight,index,pitch,box,flag,character,format,reference);
+        if(glyphBatch935==null)return Sys4PreparedNativeDirectGlyph.OnDemand964(primary,local,requested,aspect,weight,index,pitch,box,flag,character,format,reference);
         return PrepareBatchedGlyph935(glyphBatch935.Prepared,primary,local,requested,aspect,weight,index,pitch,box,flag,character,format,reference);
     }
     private static Sys4PreparedNativeDirectGlyph PrepareBatchedGlyph935(Sys4PreparedGlyphBatch935<Sys4PreparedNativeDirectGlyph> batch,byte[] primary,int local,int requested,int aspect,int weight,int index,int pitch,uint box,int flag,uint character,int format,byte[] reference)
     {
         var key=new Sys4GlyphQueryKey935(primary,local,requested,aspect,weight,index,pitch,box,flag,character,format,reference);
-        return batch.Resolve(key,()=>Sys4PreparedNativeDirectGlyph.Prepare(primary,local,requested,aspect,weight,index,pitch,box,flag,character,format,reference));
+        return batch.Resolve(key,()=>Sys4PreparedNativeDirectGlyph.OnDemand964(primary,local,requested,aspect,weight,index,pitch,box,flag,character,format,reference));
     }
 }
 }

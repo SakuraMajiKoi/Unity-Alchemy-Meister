@@ -8,14 +8,14 @@ namespace Kamidori.Runtime
 {
 // Development-only admission of a NON-STORY original save by proved properties
 // instead of a per-file hash. The numbered slot only selects which listing row
-// may be pressed; it never implies a mode, source or day. Registered-scene
-// checks, the story/second-load pins and disabled shipping Save/Load are
-// unchanged. Admission is not callback, frame or gameplay acceptance.
+// may be pressed; it never implies a mode, source or day. The story/second-load
+// pins and disabled shipping Save/Load are unchanged. Admission is not callback,
+// frame or gameplay acceptance.
 // Checked: frame chain, mode/source pair, day, absence of saved image reloads,
 // and exact source bytes. NOT checked: the saved sound-effect, music and
 // furniture resource IDs. They pass to their ordinary owners as saved; no proved
 // list of ordinary sound-effect IDs exists, so none is claimed here.
-// Story scripts reached later are refused by Sys4CanonicalStoryRefusal946.
+// Story scripts reached later run through Sys4CanonicalRestoredStory964.
 internal sealed class Sys4CanonicalLoadAdmission946
 {
     internal const string Flag="--canonical-original-slot";
@@ -66,7 +66,6 @@ internal sealed class Sys4CanonicalLoadAdmission946
     }
 
     // Saved numeric metadata and catalogue names only: no source is resolved.
-    // Callers must already have refused every registered saved frame.
     internal static (int Mode,int Day) CheckFrames(Sys4NativeSaveSlot710 slot,IReadOnlyVfsResourceCatalog catalogue)
     {
         if(slot==null||catalogue==null)throw new ArgumentNullException();
@@ -111,7 +110,7 @@ internal sealed class Sys4CanonicalLoadAdmission946
         return Sys4CanonicalRestoreModes837.RequireSaved(preparation);
     }
 
-    // Setup inspection reads the registry metadata, but no frame script.
+    // Setup inspection reads metadata, but no frame script.
     internal static Sys4CanonicalLoadAdmission946 Inspect(IReadOnlyVfs vfs,int slot,byte[] dat,byte[] ini)
     {
         if(vfs==null||dat==null||ini==null)throw new ArgumentNullException();

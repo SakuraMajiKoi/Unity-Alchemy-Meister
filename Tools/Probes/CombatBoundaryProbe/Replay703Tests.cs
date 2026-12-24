@@ -18,7 +18,7 @@ internal static class Replay703Tests
    Check(!Sys4ReplayAdmission703.MatchesHash(id,new string('0',64)),"changed hash refuses");
    Check(Sys4ReplayAdmission703.MatchesEntry(1,slot,id)==(slot<=3),"exact authored cell");
    Check(!Sys4ReplayAdmission703.MatchesEntry(2,slot,id),"other category refuses");
-   bool refused=false;try{admission.DemandNumeric(id);}catch(Sys4CanonicalRegisteredSources.AdmissionFailure){refused=true;}Check(refused,"general source guard stays closed");
+   admission.DemandNumeric(id);Check(admission.IsRegistered(id),"a registered root is admitted like every script (user decision 2026-12-24)");bool refused;
    if(slot<=3)
    {
     Check(Sys4ReplayAdmission703.SceneFor(slot)==id,"slot resolves audited metadata");policy.Arm(id);Check(policy.Protected&&policy.SceneId==id,"selected root retained");

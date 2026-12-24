@@ -87,7 +87,7 @@ internal static class AppendAutorun668Tests
                 if(!admission.CanPrepareCold(id))registeredAppend.Add(id);
             }
             Check(registeredAppend.Count!=0,"append registry contributes namespaced scene IDs");
-            Check(registeredAppend.All(id=>Refused(()=>guarded.ResolveNumeric(id))&&Refused(()=>guarded.Resolve(appends.GetNumericLogicalId(id)))),"every registered append scene refused by ID and by logical alias");
+            Check(registeredAppend.All(id=>admission.IsRegistered(id)&&guarded.ResolveNumeric(id).LogicalId==guarded.Resolve(appends.GetNumericLogicalId(id)).LogicalId),"every registered append scene is admitted by ID and by name (user decision 2026-12-24)");
             Check(guarded.ResolveNumeric(0x01000234).LogicalId.Equals("$1$STINIT.BIN",StringComparison.OrdinalIgnoreCase),"unregistered append data script admitted");
             facts["registeredAppendScenes"]=registeredAppend.Count;
             var flatAdmission=Sys4CanonicalRegisteredSources.Read(flat);var flatGuard=flatAdmission.Guard(flat);

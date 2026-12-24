@@ -5,7 +5,7 @@ internal static class MessagePreference930Tests
     internal static void Run(string output)
     {
         int checks=0;void Check(bool ok,string why){checks++;if(!ok)throw new InvalidDataException("Message930role: "+why);}
-        string[] allowed={Sys4CanonicalMessagePreference930.Flag,"--canonical-field-development","--canonical-title-development","--canonical-title-restore790-test","--canonical-title-restore836-startup-test","--canonical-original-story897","--canonical-diagnostic-quiet","--registered-scene-safety","--canonical-field-report","isolated-report-root"};
+        string[] allowed={Sys4CanonicalMessagePreference930.Flag,"--canonical-field-development","--canonical-title-development","--canonical-title-restore790-test","--canonical-title-restore836-startup-test","--canonical-original-story897","--canonical-diagnostic-quiet","--canonical-field-report","isolated-report-root"};
         Check(Sys4CanonicalMessagePreference930.Read(allowed),"exclusive guarded role");
         Check(!Sys4CanonicalMessagePreference930.Read(Array.Empty<string>()),"absent flag leaves default unchanged");
         foreach(string required in allowed.Skip(1).Where(a=>a.StartsWith("--")))

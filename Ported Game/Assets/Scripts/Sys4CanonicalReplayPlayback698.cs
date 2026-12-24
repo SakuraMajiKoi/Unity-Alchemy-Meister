@@ -3,7 +3,8 @@ using System;
 using Kamidori.Runtime;
 namespace Kamidori.Scripting
 {
-// Guarded first-entry capability, not general registered-scene admission.
+// Entry state of the Room's Replay. Ordinary presentation is the default; the guarded
+// form belongs to the player's optional filter (user decision 2026-12-24).
 // Pure presentation policy and per-session capability state; no gameplay writes.
 internal sealed class Sys4ReplayPlaybackPolicy698
 {
@@ -52,6 +53,7 @@ internal sealed class Sys4CanonicalReplayPlayback698
    }
    // A protected child can reuse an already prepared ordinary helper, but must
    // never enter normal scenario text/image preparation at this boundary.
+   if(UserPresentation700)return priorResolve(id); // the ordinary boundary: prepared scripts, events and registered scenes
    admission.DemandNumeric(id);
    if(!session.Closure.TryGetValue(id,out var known))throw new NotSupportedException("Guarded Replay child is not prepared: resource="+id);
    return known;

@@ -13,13 +13,13 @@ internal sealed class CanonicalSave956:IDisposable
     private const int PassLimit=20000; // Bound of a broken route, not a native time.
     private readonly Sys4CanonicalSession session;private readonly Sys4Vm vm;private readonly Action<Sys4InputSnapshot> input;private readonly Func<int> publications;
     private readonly RouteTrace trace;private readonly bool town;private RouteTableClick? click;
-    private int slot=-1,passes,mark,before,held;private bool confirm,asked,leaving,titling,rowPressed;private readonly Dictionary<string,int> presses=new();
+    private readonly CanonicalRightClick964 right;private int slot=-1,passes,mark,before;private bool confirm,asked,leaving,titling,rowPressed;private readonly Dictionary<string,int> presses=new();
     internal bool Completed{get;private set;}=true;
     internal bool Asked=>asked; // The script showed its own question.
     internal string Idle{get;private set;}="";
     internal CanonicalSave956(Sys4CanonicalSession session,Action<Sys4InputSnapshot> input,Func<int> publications)
     {
-        this.session=session??throw new ArgumentNullException(nameof(session));vm=session.Core.Vm;this.input=input;this.publications=publications;
+        this.session=session??throw new ArgumentNullException(nameof(session));vm=session.Core.Vm;this.input=input;right=new CanonicalRightClick964(input);this.publications=publications;
         if(session.SaveOwner956==null||!vm.TryGetGlobalInteger(0,out int mode)||!Sys4Vm.SaveMenuMode956(mode))throw new InvalidOperationException("Save956 route needs a restored Town or Workshop with its save owner.");
         town=mode==Sys4CanonicalRestoreModes837.Town;
         if(!town)CanonicalWorkshopSave709.ValidateSources(session.Closure[17736].Script,session.Closure[17576].Script);
@@ -31,12 +31,12 @@ internal sealed class CanonicalSave956:IDisposable
         if(!Completed||(uint)slot>=Sys4NativeSaveStore949.SlotCount)throw new InvalidOperationException("Save956 route is busy or its slot is invalid.");
         this.slot=slot;this.confirm=confirm;Completed=false;asked=rowPressed=leaving=false;passes=0;mark=-1;before=session.SaveOwner956!.Attempts.Count;
     }
-    internal void Leave(){if(!Completed)throw new InvalidOperationException("Save956 route is busy.");leaving=true;Completed=false;passes=held=0;mark=-1;}
+    internal void Leave(){if(!Completed)throw new InvalidOperationException("Save956 route is busy.");leaving=true;Completed=false;passes=0;right.Reset();mark=-1;}
     // Town only: right click, Title tab, Yes if the script asks. 009 ends the session, so this never completes.
     internal void Title()
     {
         if(!Completed||!town)throw new InvalidOperationException("Save956 route is busy or its menu has no Title entry.");
-        titling=true;asked=leaving=Completed=false;passes=held=0;mark=-1;
+        titling=true;asked=leaving=Completed=false;passes=0;right.Reset();mark=-1;
     }
     private int L(uint key)=>vm.TryGetLocalInteger(key,out int n)?n:vm.ReadReplayOperand698(new Sys4Argument(9,key));
     // The menus hit-test only after the pointer moved, and remember their own last
@@ -51,7 +51,6 @@ internal sealed class CanonicalSave956:IDisposable
             if(t.ActiveScriptName==name&&CanonicalRoutePass570.IsAuthoredShortSleep(t,at))return name;
         return "";
     }
-    private void RightClick(){held++;input(new Sys4InputSnapshot(true,false,held%24>=8&&held%24<16,false,4,4));}
     internal void Step(Sys4VmTrace t)
     {
         if(Completed||Sys4CanonicalFrameHost.IsBlockedHostPass(t)||Sys4CanonicalFrameHost.IsInstructionBudgetPass(t)||CanonicalRoutePass570.IsEmptyShortSleepPoll(t))return;
@@ -60,16 +59,16 @@ internal sealed class CanonicalSave956:IDisposable
         string at=IdleMenu(t);
         if(leaving)
         {
-            if(at==(town?"TOWN.BIN":"STUDIO.BIN")&&held%24==0){Finish(at);return;}
-            if(at.Length!=0||held%24!=0)RightClick();
+            if(at==(town?"TOWN.BIN":"STUDIO.BIN")&&!right.Busy){Finish(at);return;}
+            if(at.Length!=0||right.Busy)right.Step();
             return;
         }
-        if(at.Length==0||publications()<=mark){if(town&&held%24!=0)RightClick();return;}
+        if(at.Length==0||publications()<=mark){if(town&&right.Busy)right.Step();return;}
         if(titling)
         {
             if(at=="SBUNKI.BIN"){asked=true;Answer(0);}
-            else if(at=="FELLOW.BIN"){held=0;Press("Title tab",CanonicalWorkshop674.Point(L,5,1,5,0x195,0x1F9,0),5);}
-            else RightClick();
+            else if(at=="FELLOW.BIN"){right.Reset();Press("Title tab",CanonicalWorkshop674.Point(L,5,1,5,0x195,0x1F9,0),5);}
+            else right.Step();
             return;
         }
         var owner=session.SaveOwner956!;
@@ -95,8 +94,8 @@ internal sealed class CanonicalSave956:IDisposable
         }
         else if(at=="STUDIO.BIN")Press("System",CanonicalWorkshop674.Point(L,4,0,0xCC,4,0x68,0x25C),4);
         else if(at=="STUDIO5.BIN")Press("System Save",CanonicalWorkshop674.Point(L,0,1,5,0x195,0x1F9,0),0);
-        else if(at=="FELLOW.BIN"){held=0;Press("Save tab",CanonicalWorkshop674.Point(L,2,1,5,0x195,0x1F9,0),2);}
-        else RightClick(); // Town opens its menu.
+        else if(at=="FELLOW.BIN"){right.Reset();Press("Save tab",CanonicalWorkshop674.Point(L,2,1,5,0x195,0x1F9,0),2);}
+        else right.Step(); // Town opens its menu.
     }
     private void Finish(string at){Idle=at;Completed=true;click=null;input(Sys4InputSnapshot.AvailableIdle);}
     public void Dispose()=>trace.Detach();

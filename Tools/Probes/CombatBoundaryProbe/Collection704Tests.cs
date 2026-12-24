@@ -19,7 +19,7 @@ internal static class Collection704Tests
    Check(!Sys4ReplayAdmission704.MatchesHash(id,new string('0',64)),"changed hash refuses");
    Check(Sys4ReplayAdmission704.MatchesEntry(row.GetProperty("category").GetInt32(),slot,id)==true,"exact authored cell");
    Check(!Sys4ReplayAdmission704.MatchesEntry(row.GetProperty("category").GetInt32()+1,slot,id),"other category refuses");
-   bool refused=false;try{admission.DemandNumeric(id);}catch(Sys4CanonicalRegisteredSources.AdmissionFailure){refused=true;}Check(refused,"general source guard stays closed");
+   admission.DemandNumeric(id);Check(admission.IsRegistered(id),"a registered root is admitted like every script (user decision 2026-12-24)");bool refused;
    if(true)
    {
     Check(Sys4ReplayAdmission704.Entries.Any(e=>e.Id==id&&e.Slot==slot&&e.Category==row.GetProperty("category").GetInt32()),"entry resolves audited metadata");policy.Arm(id);Check(policy.Protected&&policy.SceneId==id,"selected root retained");

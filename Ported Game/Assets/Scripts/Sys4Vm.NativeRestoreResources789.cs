@@ -45,6 +45,9 @@ public sealed partial class Sys4Vm
             if(at.Opcode==0x208&&((uint)values[0]>=Sys4NativeSurfaceGeometryRegistry.SourceCount||
                 !session.Core.Registry.Surfaces.TryReadMetrics(values[0],out _,out _)))
                 return Stop(Sys4NativeInitializationStop718.UnadmittedGraphics,at.Opcode);
+            // The load's own interpreter raises no ManagedInstruction, so it asks for the picture of its command itself.
+            if(at.Opcode is 0x1f9 or 0x249&&(uint)values[1]<Sys4NativeSurfaceGeometryRegistry.SourceCount)
+                session.PreparePictureForCommand964(values[0],Sys4NativeImagePreparation701.PackKey(values[2]),at.Opcode==0x249);
             if(at.Opcode is 0x1f9 or 0x249&&((uint)values[1]>=Sys4NativeSurfaceGeometryRegistry.SourceCount||
                 !session.Cold.Loader.HasVariant(values[0],Sys4NativeImagePreparation701.PackKey(values[2]),at.Opcode==0x249)))
                 return Stop(Sys4NativeInitializationStop718.UnadmittedGraphics,at.Opcode);

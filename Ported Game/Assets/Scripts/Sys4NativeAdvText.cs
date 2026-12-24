@@ -153,7 +153,7 @@ internal sealed partial class Sys4NativeAdvText
                 var current=inputs??=PrepareGlyphInputs935(nodeId,node);
                 var wide=PrepareGlyph935(current.Wide,-node.Layout.Field(2),node.Size,node.Aspect,current.Weight,node.CatalogIndex,node.CatalogPitch,
                     unchecked((uint)node.Layout.ReadIntReferenceBox()),0,code,shared.Format,current.Reference);
-                if(wide.Calibrated||wide.WritesCurrentReference||!wide.Glyph.HasBitmap)throw new NotSupportedException("Native ADV double-byte glyph outside the uncalibrated bitmap domain.");
+                if(wide.Calibrated||wide.WritesCurrentReference||wide.KnownWithoutBitmap964)throw new NotSupportedException("Native ADV double-byte glyph outside the uncalibrated bitmap domain.");
                 packetIds.Add((nodeId,code),shared.AddPreparedPacket(wide));
                 continue;
             }
@@ -162,7 +162,7 @@ internal sealed partial class Sys4NativeAdvText
             var selected=inputs??=PrepareGlyphInputs935(nodeId,node);
             var packet=PrepareGlyph935(selected.Primary,-node.Layout.Field(2),node.Size,node.Aspect,selected.Weight,node.CatalogIndex,node.CatalogPitch,
                 unchecked((uint)node.Layout.ReadIntReferenceBox()),0,ch,shared.Format,selected.Reference);
-            if(!packet.Calibrated||packet.WritesCurrentReference||!packet.Glyph.HasBitmap)
+            if(!packet.Calibrated||packet.WritesCurrentReference||packet.KnownWithoutBitmap964)
                 throw new NotSupportedException("Native ADV glyph outside calibrated aspect1 bitmap domain.");
             packetIds.Add((nodeId,ch),shared.AddPreparedPacket(packet));
         }
@@ -309,6 +309,7 @@ internal sealed partial class Sys4NativeAdvText
         //StringCchPrintfA(owner+8,0x400,57D254,fullText) and logs it via [owner+4]->4766D0 (hook or WriteFile,
         //no dialog), then breaks the unit loop: this and later units are not drawn; the normal tail runs.
         var drawLimit=length;
+        using(var asked=new GlyphAnswers964(this))
         {
             var last=layout.Glyph(layout.GlyphCount-1);var x=last[1];var y=last[2];
             var right=unchecked((int)layout.Word(0x24));var bottom=unchecked((int)layout.Word(0x28));
@@ -329,6 +330,7 @@ internal sealed partial class Sys4NativeAdvText
                 if(ch!=0x20&&!packetIds.ContainsKey((nodeId,ch))){UnpreparedNode=nodeId;UnpreparedUnitBytes=nb;throw new NotSupportedException("Native ADV glyph packet unprepared.");}
                 if(nb==2&&node.CatalogIndex>=0&&(node.CatalogPitch&1)==0&&CentringClass(ch)==1)
                     throw new NotSupportedException("Native ADV opening-bracket 45C560==1 alignment (313D8) remains unrecovered.");
+                if(ch!=0x20)asked.Require(nodeId,ch);
                 x=unchecked(x+unitAdvance);drawn++;
             }
             if(reading!=null)
@@ -399,6 +401,19 @@ internal sealed partial class Sys4NativeAdvText
             Ruby(slot,layout,reading,flags,unchecked(rectRight-startX),n);
         }
         return 1;
+    }
+    // 964: a draw asks for the glyphs it needs and no earlier use asked for, in one facts scope and before it changes anything.
+    private sealed class GlyphAnswers964:IDisposable
+    {
+        private readonly Sys4NativeAdvText owner;private Sys4GdiFontFacts953.Scope scope;private bool opened;
+        internal GlyphAnswers964(Sys4NativeAdvText owner){this.owner=owner;}
+        internal void Require(int node,uint character)
+        {
+            var packet=owner.shared.Packet(owner.packetIds[(node,character)]);
+            if(!packet.Answered964){if(!opened){scope=Sys4GdiFontFacts953.BeginDraw964();opened=true;}packet.Answer964();}
+            if(packet.KnownWithoutBitmap964)throw new NotSupportedException(character<0x100?"Native ADV glyph outside calibrated aspect1 bitmap domain.":"Native ADV double-byte glyph outside the uncalibrated bitmap domain.");
+        }
+        public void Dispose(){if(opened)scope.Dispose();}
     }
     internal int WrapCount {get;private set;}
     //Host diagnostic count of native vertical-overflow breaks (the native engine log write is not reproduced).

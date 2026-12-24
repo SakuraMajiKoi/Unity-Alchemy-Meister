@@ -16,7 +16,6 @@ internal static class CostProfile917Tests
         Refuse(story.Append("--canonical-original-map837").ToArray(),1);
         Refuse(common.Concat(new[]{"--canonical-original-story897"}).ToArray(),1);
         foreach(string required in common.Skip(1)){Refuse(map.Where(x=>x!=required).ToArray(),2);Refuse(story.Where(x=>x!=required).ToArray(),1);}
-        Refuse(story.Append(Sys4UserOriginalStoryPresentation899.Flag).ToArray(),1);
         File.WriteAllText(Path.Combine(output,"cost-profile917.json"),JsonSerializer.Serialize(new{status="PASS_EXCLUSIVE_GUARDED_COST_ROLES",checks,scope="Pure argument/mode/user/default refusal. No runtime/presentation/performance/native acceptance."}));
         Console.WriteLine($"PASS917 guarded diagnostic roles:{checks}checks");
     }

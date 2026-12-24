@@ -117,7 +117,7 @@ internal sealed class Sys4CanonicalMenuImages957
     internal static long DiagnosticAdopted962{get;private set;}internal static long DiagnosticTicks962{get;private set;}
     internal static (long Ticks,int Resource,int Width,int Height) DiagnosticWorst962; // the journal clears it
     internal MenuPlan Classified{get;}
-    internal int AdmittedCount=>admitted.Count;internal int ProtectedExcluded{get;}
+    internal int AdmittedCount=>admitted.Count;
     internal int OnDemand{get;private set;}internal double OnDemandMilliseconds{get;private set;}internal double OnDemandWorstMilliseconds{get;private set;}
     internal int Adopted{get;private set;}internal double AdoptedMilliseconds{get;private set;}internal double AdoptedWorstMilliseconds{get;private set;}
     internal bool AheadEnabled=true;internal bool AheadComplete{get;private set;}
@@ -125,11 +125,6 @@ internal sealed class Sys4CanonicalMenuImages957
     private Sys4CanonicalMenuImages957(Sys4Vm vm,IReadOnlyVfs vfs,Sys4PreparedCachedImageLoader loader,Sys4PreparedNativeImagePreparation images,Sys4HostKeyCursor keys,MenuPlan plan)
     {
         this.loader=loader;this.images=images;this.keys=keys;Classified=plan;admitted=new HashSet<int>(plan.Resources);
-        // Gallery pictures and Gallery/Replay thumbnails are removed by id, before any
-        // resolution or decode. The Gallery's category portraits are the ordinary status
-        // portraits of FELLOW (master column3) and stay available, as in a new game.
-        var collection=ProtectedSources(vm,vfs);
-        ProtectedExcluded=admitted.RemoveWhere(id=>ProtectedPicture(collection,id));
         // 962: read and decoded by a worker of their own while the load goes on; FinishReading adopts them.
         var sheets=plan.Sheets.Distinct().Where(id=>admitted.Contains(id)&&!loader.HasVariant(id,0,false)&&!images.Excluded957(id)).ToArray();
         waiting=new Queue<int>(plan.Order.Where(id=>admitted.Contains(id)&&!sheets.Contains(id)));
@@ -165,13 +160,6 @@ internal sealed class Sys4CanonicalMenuImages957
         while(decoding.Count>0){var batch=decoding.Dequeue();Task.WaitAny(batch);_=batch.Exception;}
         decoded.Clear();waiting.Clear();files.Clear();
     }
-    // The Gallery/Replay owners' own source lists, from script metadata and live tables only.
-    internal static Sys4CanonicalGallerySources693 ProtectedSources(Sys4Vm vm,IReadOnlyVfs vfs)
-    {
-        var sources=new Sys4CanonicalGallerySources693(Sys4ScriptParser.Parse(vfs.ReadAllBytes("CGINIT.BIN")),Sys4ScriptParser.Parse(vfs.ReadAllBytes("CGMODE.BIN"))){Replay696=new Sys4CanonicalReplaySources696(vfs)};
-        sources.IncludePresentationMetadata695(vfs);sources.IncludeLive(vm);return sources;
-    }
-    internal static bool ProtectedPicture(Sys4CanonicalGallerySources693 sources,int id)=>sources.Full.Contains(id)||sources.Thumbnails.Contains(id)||sources.Replay696!.Thumbnails.Contains(id);
     internal static Sys4CanonicalMenuImages957 Attach(Sys4Vm vm,IReadOnlyVfs vfs,IReadOnlyDictionary<int,Sys4ResolvedScript> scripts,IEnumerable<Sys4CanonicalMapImages.Fact> mapFacts,Sys4PreparedCachedImageLoader loader,Sys4PreparedNativeImagePreparation images,Sys4HostKeyCursor keys)
     {
         var owner=new Sys4CanonicalMenuImages957(vm,vfs,loader,images,keys,Plan(scripts,mapFacts));

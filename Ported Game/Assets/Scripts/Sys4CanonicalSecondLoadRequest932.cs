@@ -13,7 +13,7 @@ internal static class Sys4CanonicalSecondLoadRequest932
     {
         if(args==null)throw new ArgumentNullException(nameof(args));
         if(Array.IndexOf(args,Flag)<0)return false;
-        foreach(string required in new[]{"--canonical-field-development","--canonical-title-development","--canonical-title-restore790-test","--canonical-title-restore836-startup-test","--canonical-original-workshop873","--canonical-diagnostic-quiet","--registered-scene-safety","--canonical-field-report"})
+        foreach(string required in new[]{"--canonical-field-development","--canonical-title-development","--canonical-title-restore790-test","--canonical-title-restore836-startup-test","--canonical-original-workshop873","--canonical-diagnostic-quiet","--canonical-field-report"})
             if(Array.IndexOf(args,required)<0)throw new ArgumentException("Second932 requires its guarded original32-to05 observation role.");
         if(Array.Exists(args,a=>a==Sys4CanonicalRepeatedLoadRequest933.Flag||a.StartsWith("--canonical-user-",StringComparison.Ordinal)||a.StartsWith("--user-",StringComparison.Ordinal)||
             a.StartsWith("--canonical-original-story",StringComparison.Ordinal)||a is "--canonical-original-map837" or "--canonical-original-field855" or "--canonical-restore-preferences922" or "--canonical-restore-message-preference930" or "--canonical-workshop919-effects" or "--canonical-shared-title926-test" or "-batchmode" or "-nographics"))

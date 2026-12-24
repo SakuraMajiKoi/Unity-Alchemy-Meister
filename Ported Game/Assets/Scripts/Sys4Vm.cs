@@ -592,7 +592,9 @@ public sealed partial class Sys4Vm
         public bool IsNativeHostCallback {get;}
         public uint SavedNativeHostFlags {get;}
         public bool IsRestoredSource815 {get;}
-        // Native footer code entries identify the reached caller instruction;
+        // Native footer code entries identify the reached caller instruction:
+        // the saved one of a restored caller, or (964) the opcode 3 that pushed
+        // this frame (419F90 writes its word to 58010 at 41A014). Null otherwise.
         // ResumeOffset is the separately decoded managed return continuation.
         public int? NativeCallByte944 {get;}
 
@@ -635,6 +637,7 @@ public sealed partial class Sys4Vm
         internal int SavedCodeWord58010716=-1;
         internal int SavedResumeByte717;
         internal bool NativePreloaded;
+        internal bool LiveCall964; // Loaded by a running opcode 3 of this session, not from the save.
         internal int NativeLoadParent57FEC,NativeRestoreFlag59524,NativeFirstHistory71F30,NativeLastHistory71FD0;
         public Sys4ResolvedScript Resolved { get; }
         public IReadOnlyDictionary<int, Sys4Instruction> Instructions { get; }
@@ -3166,25 +3169,27 @@ public sealed partial class Sys4Vm
         _externalFrames.Push(new Sys4ExternalFrame(_activeScript, _instructionsByOffset, resumeOffset,
             _returnStack, _localIntegers, _localFloats, _localIntegerPointers, _localStrings, _localStringPointers,
             EntryControlState, _activeScriptId, _activeScriptName, _activeNativeContextId, false,
-            InteractiveMessageWaits,_nativeInputSlot));
+            InteractiveMessageWaits,_nativeInputSlot,nativeCallByte944:instruction.ByteOffset));
+        int parentSlot964=_nativeInputSlot;
         if(_nativeInputCallbacks!=null)
         {
             _nativeInputSlot++;
             if(_nativeInputSlot<Sys4NativeInputCallbacks.ContextCount)DisposeNativeContextRecord(_nativeInputSlot);
             else _nativeInputShadowInvalid=true;
         }
+        var record964=RecordLiveCall964(resolved,parentSlot964);
         _activeScript = resolved.Script;
         _instructionsByOffset = IndexInstructions(resolved.Script);
-        _returnStack = new Sys4IntegerReturnStack();
-        _localIntegers = new Sys4IntegerCells();
-        _localFloats = new Dictionary<uint, float>();
-        _localIntegerPointers = new Sys4IntegerPointers();
-        _localStrings = new Dictionary<uint, string>();
-        _localStringPointers = new Dictionary<uint, Sys4StringAddress>();
-        EntryControlState = new Sys4EntryControlState();
+        _returnStack = record964?.ReturnStack ?? new Sys4IntegerReturnStack();
+        _localIntegers = record964?.LocalIntegers ?? new Sys4IntegerCells();
+        _localFloats = record964?.LocalFloats ?? new Dictionary<uint, float>();
+        _localIntegerPointers = record964?.LocalIntegerPointers ?? new Sys4IntegerPointers();
+        _localStrings = record964?.LocalStrings ?? new Dictionary<uint, string>();
+        _localStringPointers = record964?.LocalStringPointers ?? new Dictionary<uint, Sys4StringAddress>();
+        EntryControlState = record964?.EntryControlState ?? new Sys4EntryControlState();
         _activeScriptId = resolved.NumericId;
         _activeScriptName = resolved.LogicalId;
-        _activeNativeContextId = null;
+        _activeNativeContextId = record964 != null ? _nativeInputSlot : null;
         if (InteractiveExternalCallPredicate?.Invoke(resolved.NumericId) == true)
             InteractiveMessageWaits = true;
         UpdateVoicePresentationSuppression();
@@ -3324,7 +3329,8 @@ public sealed partial class Sys4Vm
                 // Same logical source retirement as the restoration-only791
                 // ordinary return. Do not leave a disposed saved child available
                 // for a later opcode8 activation. Host slot37 remains retained.
-                if(caller.IsRestoredSource815)_nativeContexts.Remove(_nativeInputSlot);
+                // 964: the same for a child that a running call loaded.
+                if(caller.IsRestoredSource815||_nativeContexts.TryGetValue(_nativeInputSlot,out var ended)&&ended.LiveCall964)_nativeContexts.Remove(_nativeInputSlot);
             }
             _nativeInputSlot=caller.NativeInputSlot;
         }

@@ -3,7 +3,7 @@
   python -I -S -B -X utf8 Tools/Automation/Launch-DevelopmentSaves959.py --build CodexLoad960A [--original-slot 5] [--check-only]
 
 Own saves: Ported Game/Saves/DevelopmentSlots949/profile-manual956. The original saves are only read, from Ported Game/Saves/NativeImport710.
-Normal presentation (user decision 2026-10-24), so all pictures of the save list are shown. Guarded automation uses Run-SaveMilestone.py instead.
+Normal presentation (user decisions 2026-10-24 and 2026-12-24). Automation uses Run-SaveMilestone.py instead.
 """
 import argparse
 import hashlib
@@ -20,10 +20,10 @@ FRONTEND = ROOT / 'Tools/Artifacts/Frontend576'
 IMPORT = ROOT / 'Ported Game/Saves/NativeImport710/InputsA'
 OWN = ROOT / 'Ported Game/Saves/DevelopmentSlots949/profile-manual956'
 SETTINGS = '80572ef02779de243a612401d857843aabfbe45d4f10687b7d291c409f697f50'  # SYS4REG.INI that every 956 and 958 run used
-PICTURES = '--canonical-native-save956-user-pictures'
+NEWEST = 'CANONICAL_LOAD964_STORY'  # a text that only a build with stories after a load contains
 FIRST_ORIGINAL = 5  # Town; the original save that the Unity runs load first
 FLAGS = ['-screen-fullscreen', '0', '-screen-width', '1024', '-screen-height', '576', '--canonical-field-development', '--canonical-title-development',
-         '--canonical-appends', '--canonical-title-restore835-manual', '--canonical-native-save956', PICTURES]
+         '--canonical-appends', '--canonical-title-restore835-manual', '--canonical-native-save956']
 
 
 class Refused(Exception):
@@ -49,8 +49,8 @@ def check_build(name):
         identity = module.build_identity(name)
     except module.Failure as failure:
         raise Refused(f'The build {name} is out of date or damaged; a new build is needed.\n{chr(10).join(failure.raw.splitlines()[:8])}') from None
-    if PICTURES.encode('utf-16-le') not in (folder / 'Build/KamidoriPort_Data/Managed/Assembly-CSharp.dll').read_bytes():
-        raise Refused(f'The build {name} is older than the save pictures; it does not know {PICTURES}.')
+    if NEWEST.encode('utf-16-le') not in (folder / 'Build/KamidoriPort_Data/Managed/Assembly-CSharp.dll').read_bytes():
+        raise Refused(f'The build {name} is older than the stories after a load; a newer build is needed.')
     return identity
 
 
@@ -92,12 +92,12 @@ def ask():
 
 def instructions(original):
     where = f'page {original // 10 + 1}, row {original % 10 + 1} (original save {original:02d})' if original is not None else 'one of your own saves'
-    return (f'The game opens at the Title. This takes about half a minute, and so does loading.\n'
+    return (f'The game opens at the Title. This takes about ten seconds; loading a save takes a few seconds.\n'
             f'1. Title: Load Data, {where}.\n'
             f'2. Play an ordinary action, then save: in the Workshop System > Save, in Town right click > Save.\n'
             f'3. Return to the Title or close the game and start this file again without an original save: your save is in the list.\n'
             f'Your saves are in {OWN}\n'
-            f'The original saves are only read. Story scenes, and deleting, copying or moving saves, stay closed in this build.')
+            f'The original saves are only read. Stories run after a load. Deleting, copying or moving saves stays closed in this build.')
 
 
 def main(argv):

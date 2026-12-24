@@ -30,7 +30,7 @@ public sealed partial class Sys4Vm
     // For the session that replaces this one after opcode 009. Null: no profile.
     internal Sys4NativeSharedProfile952? CaptureNativeSharedRestart952(int maximumBytes)
     {
-        using var lease=EnterOwnerCapture();if(NativeCatalogUse952==null||NativeSharedOrigin952==null)return null;
+        RequireRunning964();using var lease=EnterOwnerCapture();if(NativeCatalogUse952==null||NativeSharedOrigin952==null)return null;
         return Sys4NativeSharedProfile952.FromRunning(Sys4NativeSharedSnapshot762.Capture(_currentDataIntegers,_currentDataStrings,maximumBytes),
             NativeCatalogUse952.Copy(),NativeReadText764.Capture764(maximumBytes),NativeSharedOrigin952);
     }

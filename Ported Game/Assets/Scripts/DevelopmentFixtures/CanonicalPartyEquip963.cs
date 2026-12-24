@@ -9,8 +9,8 @@ namespace Kamidori.Runtime.Fixtures
 // Test clocks only: when the Title first took input, and when the button last went down.
 internal static class CanonicalInputTimes963
 {
-    internal static long TitleReady{get;private set;}internal static long LastPress{get;private set;}
-    internal static void Title(){if(TitleReady==0)TitleReady=System.Diagnostics.Stopwatch.GetTimestamp();}
+    internal static long TitleReady{get;private set;}internal static long LastTitle{get;private set;}internal static long LastPress{get;private set;}
+    internal static void Title(){LastTitle=System.Diagnostics.Stopwatch.GetTimestamp();if(TitleReady==0)TitleReady=LastTitle;}
     internal static Action<Sys4InputSnapshot> Watch(Action<Sys4InputSnapshot> input)
     {
         bool down=false;
@@ -33,7 +33,7 @@ internal sealed class CanonicalPartyEquip963:IDisposable
         internal Action963(string name,int item,double acceptedMs,double idleMs,int movies){Name=name;Item=item;AcceptedMs=acceptedMs;IdleMs=idleMs;Movies=movies;}
     }
     private readonly Sys4CanonicalSession session;private readonly Sys4Vm vm;private readonly Action<Sys4InputSnapshot> input;private readonly RouteTrace trace;private readonly int ring,weaponOn;
-    private RouteTableClick? click;private string pending="";private int stage,passes,held,mark,item,slot,wanted,stock,assigned,movies,presses;private double accepted;private bool arming;
+    private RouteTableClick? click;private string pending="";private readonly CanonicalRightClick964 right;private int stage,passes,mark,item,slot,wanted,stock,assigned,movies,presses;private double accepted;private bool arming;
     internal bool Completed{get;private set;}internal List<Action963> Actions{get;}=new();internal byte[] Picture{get;private set;}=Array.Empty<byte>();
     internal int TakenOff{get;private set;}
     internal static int Option(string[] args)
@@ -45,7 +45,7 @@ internal sealed class CanonicalPartyEquip963:IDisposable
     // weaponOn 0: equip the ring and take the weapon off. Otherwise the ring must be worn, and this weapon is put on again.
     internal CanonicalPartyEquip963(Sys4CanonicalSession session,Action<Sys4InputSnapshot> input,int ring,int weaponOn=0)
     {
-        this.session=session;vm=session.Core.Vm;this.input=CanonicalInputTimes963.Watch(input);this.ring=ring;this.weaponOn=weaponOn;trace=new RouteTrace(vm);
+        this.session=session;vm=session.Core.Vm;this.input=CanonicalInputTimes963.Watch(input);right=new CanonicalRightClick964(this.input);this.ring=ring;this.weaponOn=weaponOn;trace=new RouteTrace(vm);
         if(G(vm,0)!=Sys4CanonicalRestoreModes837.Town)throw new InvalidOperationException("Equip963 starts in a restored Town.");
         if(G(vm,Type+(uint)ring)!=AccessoryType)throw new InvalidOperationException("Equip963 item is no accessory.");
     }
@@ -62,7 +62,6 @@ internal sealed class CanonicalPartyEquip963:IDisposable
         var point=CanonicalWorkshop674.Point(L,entry,1,5,0x195,0x1F9,0);point=new[]{point[0]+presses++%3,point[1]}; // The page hit-tests only after the pointer moved.
         click=new RouteTableClick("Equip963 "+why,point,entry,1,input);mark=session.RestoreNativePresents827;click.Step(vm,trace,passes,false);
     }
-    private void RightClick(){held++;input(new Sys4InputSnapshot(true,false,held%24>=8&&held%24<16,false,4,4));}
     private int Row(int id){int row=0;while(row<VisibleRows&&G(vm,Rows+(uint)row)!=id)row++;if(row==VisibleRows)throw new InvalidOperationException("Equip963 item "+id+" is not in the list.");return FirstRow+row;}
     private void Act(string name,int id,int target,int after,int entry)
     {pending=name;item=id;slot=target;wanted=after;stock=G(vm,Stock+(uint)id);assigned=G(vm,Assigned+(uint)id);movies=session.Movies!.Runtime.LoadCount;accepted=0;Click(name,entry);}
@@ -75,8 +74,8 @@ internal sealed class CanonicalPartyEquip963:IDisposable
         bool party=t.ActiveScriptName=="FELLOW.BIN"&&CanonicalRoutePass570.IsAuthoredShortSleep(t,0xEC0),town=Sys4CanonicalRestoreModes837.Ready(Sys4CanonicalRestoreModes837.Town,t);
         if(stage==0||stage==5) // Open the page by a right click, or leave it.
         {
-            if(held%24==0&&(stage==0?party:town)){input(Sys4InputSnapshot.AvailableIdle);if(stage==5){Completed=true;return;}stage=1;mark=session.RestoreNativePresents827;held=0;return;}
-            if(held%24!=0||party||town)RightClick();
+            if(!right.Busy&&(stage==0?party:town)){input(Sys4InputSnapshot.AvailableIdle);if(stage==5){Completed=true;return;}stage=1;mark=session.RestoreNativePresents827;return;}
+            if(right.Busy||party||town)right.Step();
             return;
         }
         if(!party||session.RestoreNativePresents827<=mark)return;
@@ -94,14 +93,14 @@ internal sealed class CanonicalPartyEquip963:IDisposable
         {
             if(stage==1){if(Worn(vm,1)!=ring||Worn(vm,0)!=0)throw new InvalidOperationException("Equip963 did not find the saved equipment.");Click("weapon tab",WeaponTab);stage=3;}
             else if(stage==3){stage=4;Act("weapon-on",weaponOn,0,weaponOn,Row(weaponOn));}
-            else{held=0;stage=5;}
+            else{right.Reset();stage=5;}
             return;
         }
         if(stage==1){if(Worn(vm,1)==ring)throw new InvalidOperationException("Equip963 ring is already worn.");Click("accessory tab",AccessoryTab);stage=6;}
         else if(stage==6){stage=2;Act("ring",ring,1,ring,Row(ring));}
         else if(stage==2){Click("weapon tab",WeaponTab);stage=3;}
         else if(stage==3){TakenOff=Worn(vm,0);if(TakenOff<=0)throw new InvalidOperationException("Equip963 member wears no weapon.");stage=4;Act("weapon-off",TakenOff,0,0,WeaponSlot);}
-        else{held=0;stage=5;}
+        else{right.Reset();stage=5;}
     }
     public void Dispose()=>trace.Detach();
 }

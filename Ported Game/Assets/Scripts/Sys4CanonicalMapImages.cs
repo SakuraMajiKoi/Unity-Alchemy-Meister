@@ -36,7 +36,7 @@ internal sealed class Sys4CanonicalMapImages
 
     internal static Sys4CanonicalMapImages Prepare(IReadOnlyDictionary<int, Sys4ResolvedScript> scripts, Sys4CanonicalDeviceStack device, Sys4PreparedTargetRaster raster, Sys4PreparedSpriteRasterHost sprite,
         Sys4PreparedNativeSurfaceCreation creator, Sys4PreparedCachedImageLoader? loader, Func<int, bool, Sys4NativeImageRgba> prepareImage, Func<int, uint, Sys4NativeImageRgba> prepareKeyedImage,
-        Sys4HostKeyCursor keys, bool prepareBattle, Action? battlePart963 = null)
+        Sys4HostKeyCursor keys, bool prepareBattle)
     {
         var r = new Sys4CanonicalMapImages();
         if (!scripts.TryGetValue(SetMapTex, out var setMapTex)) return r;
@@ -183,7 +183,6 @@ internal sealed class Sys4CanonicalMapImages
         if (r.TargetCreations > 0) device.Targets.SelectCurrent(-1);
         r.MapSummaryPixels = r.MapPixels; r.MapMilliseconds = mapWatch.Elapsed.TotalMilliseconds;
         if (!prepareBattle || !scripts.TryGetValue(Btl, out var btl)) return r;
-        battlePart963?.Invoke(); // the map part ends here
         var bi = btl.Script.Instructions; Sys4Instruction B(int o) => bi.Single(i => i.ByteOffset == o);
         // BTL loads four literal images whose key operand is set to -1 by the immediately preceding `sub local,0,1` (0x1F9@0x1354 13360->64, 0x1F9@0x3E0C 13363->43,
         // 0x249@0x67EC 13366->192, 0x249@0x6824 13367->193). Key -1 is the plain (0) variant, 0x249 the divided loader. Only that proven pattern is prepared.

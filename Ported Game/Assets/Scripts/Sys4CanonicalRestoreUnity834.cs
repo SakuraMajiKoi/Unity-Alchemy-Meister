@@ -24,7 +24,7 @@ internal sealed class Sys4CanonicalRestoreUnity834
         Sys4CanonicalRuntimeFiles files,Sys4CanonicalFonts.CatalogInputs catalog,Sys4PreparedNativeFontCatalog.Snapshot794 observedCatalog,
         string saveRoot,Func<Sys4InputSnapshot> capture,Action<GameTickResult> stopped,Action<Sys4CanonicalUnityView> updated,
         Action? afterPreviousRetired=null,Action? sampleInput=null,Action? releaseBorrowed=null,bool story897=false,bool userPresentation899=false,
-        Action<Sys4CanonicalSession,Sys4Script>? guardedLoadUi932=null)
+        Action<Sys4CanonicalSession,Sys4Script>? guardedLoadUi932=null,bool sceneSafety964=false)
     {
         if(boundary==null||createSound==null||files==null||catalog==null||observedCatalog==null||capture==null||stopped==null||updated==null)
             throw new ArgumentNullException();
@@ -61,7 +61,7 @@ internal sealed class Sys4CanonicalRestoreUnity834
                 };
                 }
                 s.BindRestorePresenter834(new Sys4CanonicalDeviceStack.PresentHooks{BeforePresent=presenter.BeforePresent,Presented=presenter.Presented});
-            },prepareHostInput834:true,story897:story897,userPresentation899:userPresentation899,costs934:costs934);
+            },prepareHostInput834:true,story897:story897,userPresentation899:userPresentation899,costs934:costs934,sceneSafety964:sceneSafety964);
             boundary.RequireCallerUnchanged();
             var receipt=new Sys4CanonicalRestoreOutcome834(client);
             if(presenter.CurrentFrame==null||presenter.Publication.PublishedFrames!=client.Session.RestoreNativePresents827)

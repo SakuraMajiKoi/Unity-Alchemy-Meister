@@ -479,7 +479,7 @@ internal sealed class CanonicalFrontend576Probe:MonoBehaviour
             Check(nativeClient.RegisteredSources!=null&&!ReferenceEquals(vfs,nativeClient.Prepared.Vfs),"full-profile guarded VFS retained");
             Check(game.NativeInputOrdinal==0&&game.Prologue==null,"full-profile starts fresh canonical epoch without legacy bootstrap");
             var sound=nativeClient.Sound??throw new InvalidOperationException("Full-profile Sound missing");var readiness=sound.Streams.Readiness();var pool=sound.Workers.Readiness();
-            result.closureScripts=nativeClient.Prepared.Closure.Count;result.registeredIds=nativeClient.RegisteredSources!.RegisteredCount;result.registeredAliases=nativeClient.RegisteredSources.AliasCount;
+            result.closureScripts=nativeClient.Prepared.Closure.Count;result.registeredIds=nativeClient.RegisteredSources!.RegisteredCount;
             result.loopMusicPrepared=nativeClient.LoopMusicPrepared;result.startupMusicPrepared=nativeClient.StartupMusicPrepared;result.startupSeRetained=nativeClient.StartupSeRetained;
             Check(nativeClient.Prepared.Closure.ContainsKey(Sys4CanonicalMapImages.Btl),"full-profile prepared closure contains authored BTL dependency; execution unproved");
             result.streamTasks=readiness.Started;result.streamComplete=readiness.Complete;result.streamFailed=readiness.Failed;result.poolUnclaimed=pool.Unclaimed;result.poolPending=pool.Pending;result.poolFailed=pool.Failed;

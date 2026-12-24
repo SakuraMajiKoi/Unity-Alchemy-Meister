@@ -41,17 +41,8 @@ internal sealed class Sys4NativeLoadPreparation733
     internal Sys4NativeSaveResources764 SavedResources764 {get;}
     internal Sys4NativeHistory950 SavedHistory950 {get;private set;}=null!; //Untrimmed, as saved.
     internal bool PrefixAttempted {get;private set;}
-    // Every property-admitted preparation (946) must install its story refusal
-    // before execution; the hash-pinned profiles never set this.
-    internal bool RefuseStory946{get;}
-    internal Sys4CanonicalStoryRefusal946? StoryRefusal946{get;private set;}
-    internal void BindStoryRefusal946(Sys4CanonicalStoryRefusal946 refusal)
-    {
-        if(!RefuseStory946||StoryRefusal946!=null||PrefixAttempted||!refusal.Installed)throw new InvalidOperationException("Story refusal requires its unused property-admitted preparation.");
-        StoryRefusal946=refusal;
-    }
-    private void DemandStory946(int id)
-    {if(RefuseStory946)(StoryRefusal946??throw new InvalidOperationException("Slot946 source execution lacks its story refusal.")).Demand(id);}
+    // Admitted by its proved properties (946) instead of a file hash.
+    internal bool PropertyAdmitted946{get;}
     internal bool StoredSoundAttempted738 {get;private set;}
     internal Sys4NativeSaveSound738? StoredSound738 {get;private set;}
     private readonly Thread thread=Thread.CurrentThread;
@@ -88,9 +79,9 @@ internal sealed class Sys4NativeLoadPreparation733
     }
     private Sys4NativeLoadPreparation733(Sys4Vm candidate,Sys4NativeSoundInput724 input,
         List<SourceIdentity> identities,Sys4NativeSaveSlot710 slot,Sys4NativeLoadBufferPlan753 buffers,
-        Dictionary<uint,ReadOnlyMemory<byte>> sourceBytes,bool append,IReadOnlyVfs guarded,byte[] index,int remainingSourceBytes,int maximumNativeWords,Sys4CanonicalRegisteredSources admission,bool refuseStory946)
+        Dictionary<uint,ReadOnlyMemory<byte>> sourceBytes,bool append,IReadOnlyVfs guarded,byte[] index,int remainingSourceBytes,int maximumNativeWords,Sys4CanonicalRegisteredSources admission,bool propertyAdmitted946)
     {
-        RefuseStory946=refuseStory946;Candidate=candidate;SoundInput=input;Sources=identities.AsReadOnly();Cutoff=slot.Cutoff;RootScriptId=slot.Frames[0].ScriptId;BufferPlan753=buffers;SavedResources764=slot.Resources764;
+        PropertyAdmitted946=propertyAdmitted946;Candidate=candidate;SoundInput=input;Sources=identities.AsReadOnly();Cutoff=slot.Cutoff;RootScriptId=slot.Frames[0].ScriptId;BufferPlan753=buffers;SavedResources764=slot.Resources764;
         SavedMode834=slot.BankCounts[0]>0?slot.Integer(0):(int?)null;
         SavedDays834=slot.BankCounts[0]>Sys4CanonicalRestoreAction829.ElapsedDays?slot.Integer(Sys4CanonicalRestoreAction829.ElapsedDays):(int?)null;
         pinnedSources787=sourceBytes;pinnedCatalog787=new PinnedCatalog787(identities,append);
@@ -114,16 +105,15 @@ internal sealed class Sys4NativeLoadPreparation733
         var slot=Sys4NativeSaveSlot710.Read(Sys4NativeSaveContainer710.Read(numberedFile,maximumBytes));
         return PrepareSlot(vfs,slot,ini,arity,maximumBytes,maximumSourceBytes,preferences923,frameAdmission946);
     }
-    // A saved registered scene has no reconstructed origin capability yet.
-    // Refuse the whole route before resolving even the callback/script bytes.
+    // Catalogue metadata of every saved frame, before the first source is resolved.
     internal static void DemandSavedFrames(Sys4CanonicalRegisteredSources admission,IReadOnlyVfsResourceCatalog catalogue,Sys4NativeSaveSlot710 slot)
     {
         foreach(var frame in slot.Frames)
         {
             admission.DemandNumeric(unchecked((int)frame.ScriptId));
             string name=catalogue.GetNumericLogicalId(unchecked((int)frame.ScriptId));
-            if(string.IsNullOrWhiteSpace(name)||name.EndsWith("SC5300.BIN",StringComparison.OrdinalIgnoreCase))
-                throw new InvalidDataException("Saved frame source quarantined before VFS resolution.");
+            if(string.IsNullOrWhiteSpace(name))
+                throw new InvalidDataException("Saved frame source has no catalogue name.");
         }
     }
     internal static Sys4NativeLoadPreparation733 PrepareSlot(IReadOnlyVfs vfs,Sys4NativeSaveSlot710 slot,
@@ -142,8 +132,7 @@ internal sealed class Sys4NativeLoadPreparation733
         var guarded=admission.Guard(vfs);
         var catalogue=(IReadOnlyVfsResourceCatalog)guarded;
         DemandSavedFrames(admission,catalogue,slot);
-        // Optional stricter metadata admission: after every registered-scene
-        // check and before the first index/callback/frame source is resolved.
+        // Optional stricter metadata admission, before the first index/callback/frame source is resolved.
         frameAdmission946?.Invoke(slot,catalogue);
         int remaining=maximumSourceBytes;
         byte[] Read(VfsEntry entry)
@@ -165,9 +154,8 @@ internal sealed class Sys4NativeLoadPreparation733
         {
             if(sources.TryGetValue(id,out var cached))return cached;
             string name=catalogue.GetNumericLogicalId(unchecked((int)id));
-            if(string.IsNullOrWhiteSpace(name)||name.EndsWith("SC5300.BIN",StringComparison.OrdinalIgnoreCase))
-                throw new InvalidDataException("Load source quarantined before VFS resolution.");
-            // Registered-scene and alias admission runs before resolution/read.
+            if(string.IsNullOrWhiteSpace(name))
+                throw new InvalidDataException("Load source has no catalogue name.");
             byte[] bytes=Read(guarded.ResolveNumeric(unchecked((int)id)));
             var row=(Source:(ReadOnlyMemory<byte>)bytes,Boundaries:Sys4NativeInstructionBoundaries711.Read(bytes,arity));
             sources.Add(id,row);identities.Add(new SourceIdentity(id,name,bytes));return row;
@@ -183,7 +171,7 @@ internal sealed class Sys4NativeLoadPreparation733
 
     // Cold continuation planning shares the exact admitted packets/cache used by
     // the restore interpreter. Saved sources come from their immutable snapshot;
-    // support sources retain the common budget and pre-VFS quarantine.
+    // support sources retain the common budget.
     internal Sys4ResolvedScript PrepareContinuationSource820(int id)
     {
         if(!ReferenceEquals(thread,Thread.CurrentThread)||PrefixAttempted||Candidate.NativeInitializationInstructions718!=0)
@@ -201,7 +189,6 @@ internal sealed class Sys4NativeLoadPreparation733
     {
         if(!ReferenceEquals(thread,Thread.CurrentThread)||!PrefixAttempted||!Candidate.NativeRestoreCallbackReturned787)
             throw new InvalidOperationException("Auxiliary preparation requires this returned callback and owning thread.");
-        DemandStory946(id);
         Candidate.RunNativeSaveInitialization718(0);
         var result=ReadSupportSource793(id);
         if(!auxiliaryIdentities791.Any(s=>s.Id==unchecked((uint)id)))auxiliaryIdentities791.Add(supportIdentities793[id]);
@@ -225,7 +212,6 @@ internal sealed class Sys4NativeLoadPreparation733
     {
         if(!ReferenceEquals(thread,Thread.CurrentThread)||!PrefixAttempted||!Candidate.NativeRestoreCallbackReturned787)
             throw new InvalidOperationException("Runtime support preparation requires its returned callback and owner.");
-        DemandStory946(id);
         Candidate.RunNativeSaveInitialization718(0);return ReadSupportSource793(id);
     }
     private Sys4NativeAuxiliarySource791 ReadSupportSource793(int id)
@@ -233,9 +219,9 @@ internal sealed class Sys4NativeLoadPreparation733
         if(auxiliary791.TryGetValue(id,out var found))return found;
         var catalog=(IReadOnlyVfsResourceCatalog)guardedVfs788;
         var name=catalog.GetNumericLogicalId(id);
-        if(string.IsNullOrWhiteSpace(name)||name.EndsWith("SC5300.BIN",StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException("Auxiliary source quarantined before resolution.");
-        var entry=guardedVfs788.ResolveNumeric(id); // Registered admission precedes resolution/decode.
+        if(string.IsNullOrWhiteSpace(name))
+            throw new InvalidDataException("Auxiliary source has no catalogue name.");
+        var entry=guardedVfs788.ResolveNumeric(id);
         if(entry.Length<0||entry.Length>remainingSourceBytes791)throw new InvalidDataException("Auxiliary closure exceeds remaining source budget.");
         remainingSourceBytes791-=entry.Length;
         var bytes=entry.ReadAllBytes();

@@ -22,7 +22,7 @@ internal sealed class Sys4CanonicalDevelopmentProfile
     internal bool PrepareGallery693{get;set;}
     internal bool PrepareReplay696{get;set;}
     internal bool PrepareReplayPlayback698{get;set;}
-    internal bool UserRoomPresentation700{get;set;}
+    internal bool SceneSafety964{get;set;} // the player's optional filter; default off
     internal bool DeferImages963{get;set;} // a start that ends at the Title: New Game pictures are prepared when they are needed
     // 667: restart after a native 0x009 engine reset (game over): the session starts with VM+5927C=0, so SYSTEM4 skips LOGO/OP.
     internal bool EngineResetRestart{get;set;}

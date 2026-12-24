@@ -76,10 +76,36 @@ internal sealed class Sys4NativeOggPreparedStreams : IDisposable
         {
             if (disposed) throw new ObjectDisposedException(nameof(Sys4NativeOggPreparedStreams));
             var copy = resource.CopyFresh();
-            var task = Task.Run(() => Record(copy, bank, mode));
+            // 964: a RIFF resource (a replacement from a mod) has its own live decoder that never asks for a codec: nothing to prepare.
+            var task = IsWave964(copy) ? Task.FromResult(new Transcript { Name = copy.LogicalId, Claimed = true }) : Task.Run(() => Record(copy, bank, mode));
             preparing.Add(task); return task;
         }
     }
+
+    // 964: optional work ahead of a live start. If it cannot be prepared (another container such as RIFF, a damaged file), the
+    // live start decides the outcome with its ordinary code; the discarded preparation is logged once and is not a failure of
+    // this owner. Its worker is already discarded then. A worker that could not be discarded stays a failure at retirement.
+    internal void PrepareAhead964(Sys4NativePcmResource? resource, Sys4NativeDirectSoundBank bank, int mode)
+    {
+        if (resource == null) return;
+        if (bank == null) throw new ArgumentNullException(nameof(bank));
+        lock (gate)
+        {
+            if (disposed) throw new ObjectDisposedException(nameof(Sys4NativeOggPreparedStreams));
+            var copy = resource.CopyFresh();
+            preparing.Add(Task.Run(() =>
+            {
+                try { return Record(copy, bank, mode); }
+                catch (Exception setup) when (!(setup is RetainedWorker964))
+                {
+                    Sys4HostNotice964.Write("SOUND964_AHEAD_DISCARDED source=" + copy.LogicalId + " reason=" + setup.GetType().Name + ": " + setup.Message);
+                    return new Transcript { Name = copy.LogicalId, Claimed = true }; // nothing to claim, no worker
+                }
+            }));
+        }
+    }
+    private static bool IsWave964(Sys4NativePcmResource resource) { var b = resource.SharedBytes; return b.Length >= 4 && b[0] == 'R' && b[1] == 'I' && b[2] == 'F' && b[3] == 'F'; }
+    private sealed class RetainedWorker964 : AggregateException { internal RetainedWorker964(string message, params Exception[] failures) : base(message, failures) { } }
 
     // Waits for every started preparation (host setup, before the first frame).
     internal void Complete(int deadlineMilliseconds)
@@ -146,7 +172,7 @@ internal sealed class Sys4NativeOggPreparedStreams : IDisposable
             try{worker.Discard();}
             catch(Exception cleanup)
             {
-                var failure=new AggregateException("Prepared codec work and cleanup both failed; worker retained.",setup,cleanup);
+                var failure=new RetainedWorker964("Prepared codec work and cleanup both failed; worker retained.",setup,cleanup);
                 lock(failedRetirements)failedRetirements.Add((worker,failure));throw failure;
             }
             throw;

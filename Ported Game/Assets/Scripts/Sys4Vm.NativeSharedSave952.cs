@@ -13,7 +13,7 @@ public sealed partial class Sys4Vm
     // known before the random stream moves.
     internal Sys4NativeSharedCapture952 CaptureNativeSharedOwners952()
     {
-        using var lease=EnterOwnerCapture();RequireNativeSaveCaptureHeld945();
+        RequireRunning964();using var lease=EnterOwnerCapture();RequireNativeSaveCaptureHeld945();
         return CollectNativeSharedOwners952();
     }
     private Sys4NativeSharedCapture952 CollectNativeSharedOwners952()
@@ -49,6 +49,7 @@ public sealed partial class Sys4Vm
     internal Sys4NativeSharedFiles952 CompleteNativeSharedSave952(Sys4NativeSharedCapture952 owners,Sys4NativeSaveCapture948 numbered,Func<ushort[]> localTime)
     {
         if(owners==null||numbered==null||localTime==null)throw new ArgumentNullException();
+        RequireRunning964();
         using(var lease=EnterOwnerCapture()){RequireNativeSaveCaptureHeld945();if(!ReferenceEquals(numbered,committedSave954)||committedSaveExecuted954!=_cumulativeExecuted)throw new InvalidOperationException("The shared files need the committed numbered save of this command.");}
         owners.RequireOwners();
         void Require(bool ok,Sys4NativeSharedField952 field,string reason)=>Sys4NativeSharedRefusal952.Require(ok,field,reason);
@@ -67,6 +68,7 @@ public sealed partial class Sys4Vm
     internal Sys4NativeSharedFiles952 CaptureNativeSharedClose956(Sys4NativeGameAdmission711 admission,Sys4NativeEngineIdentity954? engine,Func<ushort[]> localTime)
     {
         if(admission==null||localTime==null)throw new ArgumentNullException();
+        RequireRunning964();
         Sys4NativeSharedCapture952 owners;
         using(var lease=EnterOwnerCapture())
         {

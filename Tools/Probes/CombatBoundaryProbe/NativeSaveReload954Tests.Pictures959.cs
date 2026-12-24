@@ -50,10 +50,10 @@ internal static partial class NativeSaveReload954Tests
         // The same slot with other bytes: the proof belongs to the file, not to the slot number.
         string own=Path.Combine(folder,"SAVE07.STH");var kept=S.Read(own);File.WriteAllBytes(own,Sth959(folder,8));
         Open(9);c.Check(Row(7)==Black959,"a replaced file is black again");play.Leave();File.WriteAllBytes(own,kept);
-        // A picture without the proof of an ordinary scene is written black and never recorded.
-        var resolver=vm.ExternalScriptResolver!;vm.ExternalScriptResolver=id=>resolver(id);
-        try{c.Check(play.Save(6) is{Result:0,Black:true}&&saves.ShownPicture959(6)==null&&saves.ShownPicture959(7)!=null,"a black picture gives no proof");}finally{vm.ExternalScriptResolver=resolver;}
-        // From the command line to the picture, for the lists of the own and of the imported folder. Only the user launcher's line shows slot 8.
+        // A picture that the filter hides is written black and never recorded.
+        var host=live.Host;var records=host.SuppressPhysicalRecords691;host.SuppressPhysicalRecords691=()=>true;
+        try{c.Check(play.Save(6) is{Result:0,Black:true}&&saves.ShownPicture959(6)==null&&saves.ShownPicture959(7)!=null,"a black picture gives no proof");}finally{host.SuppressPhysicalRecords691=records;}
+        // From the command line to the picture, for the lists of the own and of the imported folder. Slot 8 is hidden only by the player's filter (user decision 2026-12-24; before: in every line without the user's pictures option).
         play.Leave();string[] manual={"--canonical-field-development","--canonical-title-development","--canonical-title-restore835-manual",Saves.Flag},guarded={"--canonical-title-development","--canonical-title-restore836-startup-test",Saves.RootFlag+folder,Saves.TestFlag+"load:7"};
         var registry=live.Core.Registry.Surfaces;
         Sys4NativeSaveThumbnail735 List(string[] line,Func<int,string?> proved)
@@ -63,13 +63,14 @@ internal static partial class NativeSaveReload954Tests
             Sys4CanonicalSaveCaller956.ShowPictures959(list,live,loader,Saves.PictureRule959(Saves.ReadRequest(line)!,proved));return list;
         }
         void Shows(Sys4NativeSaveThumbnail735 list,int slot,string expected,string what){using var file=list.Open(slot)!;int result=list.Load(file,Rows959+slot);c.Check(result==0&&Row(slot)==expected,what+" slot "+slot+": "+(Row(slot)==Black959?"black":"picture"));}
-        foreach(var (line,id) in new[]{(guarded,"guarded test"),(manual,"manual without the pictures option"),(manual.Append("--canonical-original-slot=5").ToArray(),"manual with an original slot")})
+        const string filter="--registered-scene-safety";
+        foreach(var (line,id) in new[]{(guarded.Append(filter).ToArray(),"test with the filter"),(manual.Append(filter).ToArray(),"manual with the filter"),(manual.Append(filter).Append("--canonical-original-slot=5").ToArray(),"manual with the filter and an original slot")})
         {
             var own959=List(line,saves.ShownPicture959);Shows(own959,8,Black959,id+", own folder,");Shows(own959,7,second,id+", own folder,");
             var imported=List(line,_=>null);Shows(imported,8,Black959,id+", imported folder,");Shows(imported,7,Black959,id+", imported folder,");
         }
-        Shows(List(manual.Append(Saves.PicturesFlag).Append("--canonical-original-slot=5").ToArray(),_=>null),8,planted,"user launcher, imported folder,");
-        var user=List(manual.Append(Saves.PicturesFlag).ToArray(),saves.ShownPicture959);
+        foreach(var line in new[]{guarded,manual,manual.Append(Saves.PicturesFlag).Append("--canonical-original-slot=5").ToArray()})Shows(List(line,_=>null),8,planted,"without the filter, imported folder,");
+        var user=List(manual,saves.ShownPicture959);
         double worst=0;foreach(int slot in new[]{8,7,8}){using var file=user.Open(slot)!;var clock=Stopwatch.StartNew();int result=user.Load(file,Rows959+slot);worst=Math.Max(worst,clock.Elapsed.TotalMilliseconds);c.Check(result==0&&Row(slot)==(slot==8?planted:second),"the user sees slot "+slot);}
         c.Check(user.PictureSources959==2&&user.Pictures959==3,"a repeated picture is prepared once");Console.WriteLine("959 worst picture load "+worst.ToString("F2",System.Globalization.CultureInfo.InvariantCulture)+" ms");
         string proof=saves.ShownPicture959(7)!;saves.Finish(true);c.Check(saves.ShownPicture959(7)==proof&&proof==S.Sha(Sth959(folder,7)),"the proof outlives 009 inside this process");

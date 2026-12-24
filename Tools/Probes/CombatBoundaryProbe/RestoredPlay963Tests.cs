@@ -25,10 +25,13 @@ internal static class RestoredPlay963Tests
         ThreadPool.GetMaxThreads(out int maxWorkers,out int maxIo);ThreadPool.SetMinThreads(Math.Min(256,maxWorkers),Math.Min(256,maxIo));
         MenuEntries957Tests.Restore(root,Path.Combine(output,"Save"+slot),slot,(client,mode)=>
         {
-            var p=new MenuEntries957Tests.Player(client);var vm=client.Session.Core.Vm;
-            try{result=what switch{"battle"=>Battle(client,p),"stage"=>Stage(client,p,mode),"shop"=>Shop(client,p),"drag"=>Drag(client,p,mode),"move"=>Move(client,p),_=>throw new ArgumentException(what)};}
+            var p=new MenuEntries957Tests.Player(client);var vm=client.Session.Core.Vm;var blur=Blur964Tests.Last=new Blur964Tests.Seen(client.Session);
+            var first=new byte[Sys4CanonicalDeviceStack.Width*Sys4CanonicalDeviceStack.Height*4];client.Session.Raster.Read(Sys4CanonicalDeviceStack.BackbufferKey,first);
+            Console.WriteLine("FIRSTFRAME slot="+slot+" sha256="+Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(first)));
+            try{result=what switch{"battle"=>Battle(client,p),"lost"=>Battle(client,p,true),"stage"=>Stage(client,p,mode),"shop"=>Shop(client,p),"drag"=>Drag(client,p,mode),"move"=>Move(client,p),"pictures"=>Pictures(client,p),_=>throw new ArgumentException(what)};}
             finally
             {
+                Console.WriteLine("BLUR251 "+blur);
                 Console.WriteLine("PLAY at "+p.last+" worst="+p.Worst.ToString("F0")+" faulted="+vm.NativeRestoreFaulted817+" movies="+client.Session.Movies!.Runtime.LoadCount+" waits="+string.Join(" ",client.Session.Movies.Runtime.DevelopmentLoadWaits)+" feedbackReady="+client.Session.FeedbackMoviesReady963+(client.Session.MenuImages957 is {} m?" onDemand="+m.OnDemand+" ms="+m.OnDemandMilliseconds.ToString("F0")+" worst="+m.OnDemandWorstMilliseconds.ToString("F0"):"")+Images(client.Session));
                 foreach(var s in p.Slow.OrderByDescending(x=>double.Parse(x[(x.IndexOf(" ms=")+4)..].Split(' ')[0],System.Globalization.CultureInfo.InvariantCulture)).Take(6))Console.WriteLine("SLOW "+s);
             }
@@ -37,10 +40,39 @@ internal static class RestoredPlay963Tests
         Console.WriteLine("PASS963_RESTORED_PLAY "+selection+" "+result);
     }
     private static string Images(Sys4CanonicalSession s)
-        =>s.Cold.Images!.Deferred963 is {} d?" playImages="+d.OnDemand+"/"+s.PlayImagesPlanned963+" protected="+s.PlayImagesProtected963+" worst="+d.OnDemandWorstMilliseconds.ToString("F1"):"";
+        =>s.Cold.Images!.Deferred963 is {} d?" playImages="+d.OnDemand+"/"+s.PlayImagesPlanned963+" worst="+d.OnDemandWorstMilliseconds.ToString("F1"):"";
+    // 964: the large battle frame sheets are decoded by the worker from the first Field pass on; their commands take the result.
+    // Their pixels, and those of a sample of the other waiting pictures, equal an independent decode of the same file.
+    private static string Pictures(Sys4CanonicalRestoreClient832 client,MenuEntries957Tests.Player p)
+    {
+        const System.Reflection.BindingFlags Any=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public;
+        void Must(bool ok,string what){if(!ok)throw new InvalidDataException(what);}
+        var s=client.Session;var d=s.Cold.Images!.Deferred963!;
+        p.Settle();Must(p.last=="FIELD.BIN","not on the Field: "+p.last);var clock=System.Diagnostics.Stopwatch.StartNew();
+        while(!d.LargeDone964){if(clock.Elapsed.TotalSeconds>30)throw new TimeoutException("large sheets");Thread.Sleep(5);}
+        int ready=d.LargeReady964;Must(ready>0,"no large sheet");
+        var waiting=((System.Collections.IDictionary)d.GetType().GetField("pending",Any)!.GetValue(d)!).Values.Cast<object>().ToArray();int large=0,compared=0;double worst=0,small=0;var bytes=0L;
+        for(int n=0;n<waiting.Length;n++)
+        {
+            object w=waiting[n];object F(string name)=>w.GetType().GetField(name,Any)!.GetValue(w)!;
+            int id=(int)F("Resource");uint key=(uint)F("Key");bool divided=(bool)F("Divided"),kept=(bool)F("Kept964");var lazy=(Lazy<(Sys4NativeImageRgba Image,byte[] Pixels)>)F("Decoded");
+            Must(kept==lazy.IsValueCreated,"decoded without need: "+id);if(!kept&&n%25!=0)continue;
+            var plain=Sys4NativeImageRgba.Decode(s.Vfs.ResolveNumeric(id).ReadAllBytes(),32);var want=key==0?plain.Pixels:plain.WithColorKey(key);
+            var (image,pixels)=lazy.Value;Must(image.Width==plain.Width&&image.Height==plain.Height&&image.SourceSha256==plain.SourceSha256&&pixels.AsSpan(0,want.Length).SequenceEqual(want),"pixels differ: "+id);
+            Must(kept==(divided&&(long)image.Width*image.Height>=Sys4CanonicalDeferredImages963.LargePixels964),"choice: "+id);
+            var one=System.Diagnostics.Stopwatch.StartNew();s.PreparePictureForCommand964(id,key,divided);double ms=one.Elapsed.TotalMilliseconds;if(kept){large++;bytes+=pixels.Length;worst=Math.Max(worst,ms);}else small=Math.Max(small,ms);
+            Must(!d.Has(id,key,divided)&&s.Cold.Loader!.HasVariant(id,key,divided),"not prepared: "+id);compared++;
+        }
+        Must(large==ready,"large "+large+" of "+ready);
+        // A picture without a file stops the command that asks for it, with its number.
+        const int Missing=0x00FFFFF0;d.Plan(Missing,0,false,s.Keys.Next());string? error=null;try{s.PreparePictureForCommand964(Missing,0,false);}catch(Exception e){error=e.GetType().Name+": "+e.Message;}
+        Must(error?.Contains("resource="+Missing+":")==true&&d.Has(Missing,0,false),"missing picture: "+error);
+        return "waiting="+waiting.Length+" compared="+compared+" large="+large+" keptMB="+(bytes>>20)+" largeUploadWorst="+worst.ToString("F1")+" otherUploadWorst="+small.ToString("F1")+" missing=<"+error+">";
+    }
     private static int G(Sys4Vm vm,uint k)=>vm.TryGetGlobalInteger(k,out int n)?n:0;
+    // lost: the party is handed over to the other side, which counts as a lost map in this stage; its scenario 11911 ends in SYSTEM4's 009.
     // FIELD's own AI plays the party (fixture 670); the run ends after the first complete exchange back on the map.
-    private static string Battle(Sys4CanonicalRestoreClient832 client,MenuEntries957Tests.Player p)
+    private static string Battle(Sys4CanonicalRestoreClient832 client,MenuEntries957Tests.Player p,bool lost=false)
     {
         var vm=client.Session.Core.Vm;Sys4Script? live=null;void Find(Sys4Script source,Sys4Instruction i){if(i.ByteOffset==0x5284&&i.Opcode==0xC8)live=source;}
         vm.ManagedInstruction+=Find;p.Settle();vm.ManagedInstruction-=Find;var own=client.Session.Closure[17735];Console.WriteLine("FIELD same object as the prepared one="+ReferenceEquals(live,own.Script));
@@ -53,15 +85,30 @@ internal static class RestoredPlay963Tests
         // The party stays on the player's side: handing it over counts as a lost map in some stages. The opponents come to it.
         var party=units.Where(n=>G(vm,Category+(uint)n)==1).ToArray();void Mine(){foreach(int n in party)if(G(vm,Category+(uint)n)==3)vm.SetGlobalInteger(Category+(uint)n,1);}
         using var auto=new CanonicalDebugAutoPlay670(vm,field,3,3,true,p.Stage,_=>{},_=>{}){Logged=e=>Console.WriteLine("AUTO "+e)};
-        bool begun=false,battle=false;int page=0;var clock=System.Diagnostics.Stopwatch.StartNew();
+        bool begun=false,battle=false;int page=0,ended=0,shown=0,clicked=-1;string was="";var pixels=new byte[Sys4CanonicalDeviceStack.Width*Sys4CanonicalDeviceStack.Height*4];var clock=System.Diagnostics.Stopwatch.StartNew();
         while(true)
         {
-            if(clock.Elapsed.TotalSeconds>75)throw new TimeoutException("battle="+battle+" at "+p.last);
-            var t=p.Step();
-            if(!begun){if(vm.IsExecutingScript(field.Script)&&CanonicalRoutePass570.IsAuthoredShortSleep(t,0x5284)){auto.Begin(t);Mine();begun=true;}continue;}
-            auto.Step(t);Mine();
+            if(clock.Elapsed.TotalSeconds>(lost?150:75))throw new TimeoutException("battle="+battle+" at "+p.last);
+            Sys4VmTrace t;
+            try{t=p.Step();}
+            catch(MenuEntries957Tests.Stopped e)when(lost&&ended>0)
+            {
+                var story=client.Session.RestoredStory964!;Console.WriteLine("END "+e.Message+" admitted="+string.Join(",",story.Admitted)+" texts="+ended+" shown="+shown+" pictures="+story.Pictures);
+                if(!story.Admitted.Contains(11911)||!e.Message.Contains("native-engine-reset")||shown==0)throw;
+                return "lost map: 11911 runs and SYSTEM4 restarts the engine (009)";
+            }
+            if(lost&&client.Session.RestoredStory964!.Running)
+            {
+                if(ended++==0)Console.WriteLine("LOST story="+string.Join(",",client.Session.RestoredStory964.Admitted)+" after "+clock.Elapsed.TotalSeconds.ToString("F1")+" s");
+                if(ended%40==0){client.Session.CaptureNativeRestorePresentation897(pixels);if(pixels.Where((b,k)=>k%4!=3&&b!=0).Any())shown++;}
+                if(t.StopLabel=="native-message-wait-pending"&&vm.NativeMessageWaitCompletions!=clicked){clicked=vm.NativeMessageWaitCompletions;client.Session.RestoreDeviceInput788!.QueueMouseMessage(0,true);client.Session.RestoreDeviceInput788.QueueMouseMessage(0,false);}
+                continue;
+            }
+            if(!begun){if(vm.IsExecutingScript(field.Script)&&CanonicalRoutePass570.IsAuthoredShortSleep(t,0x5284)){auto.Begin(t);if(!lost)Mine();begun=true;}continue;}
+            if(ended==0&&!auto.Completed)auto.Step(t);if(!lost)Mine();
             // The pages of the raised values and of the reward wait for the player's click.
             if(p.last is "SHOWGROW.BIN" or "REWARD.BIN"){if(++page%40==0)p.Press(false);continue;}
+            if(lost){if(vm.NativeRestoreActiveSource857!=was){was=vm.NativeRestoreActiveSource857;Console.WriteLine("NOW "+was);}continue;}
             if(p.last=="BTL.BIN")battle=true;else if(battle&&p.last=="FIELD.BIN")return "battle returns to FIELD";
             if(auto.Completed)throw new InvalidDataException("autoplay ended "+auto.Outcome+" without a battle");
         }

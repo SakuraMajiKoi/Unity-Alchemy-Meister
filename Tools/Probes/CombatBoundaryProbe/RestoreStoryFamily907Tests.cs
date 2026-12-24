@@ -5,6 +5,7 @@ using Kamidori.Scripting;
 
 internal static class RestoreStoryFamily907Tests
 {
+    internal static Action<Sys4CanonicalRestoreClient832>? Use964; // another test takes the loaded story session
     internal static void First(Sys4NativeLoadPreparation733 preparation,Sys4NativeRestoreCaller788 caller,Sys4NativeBgmFadeManager.Snapshot730 music,Func<Sys4CanonicalSoundHost> sound,Sys4CanonicalRuntimeFiles files,Sys4CanonicalFonts.CatalogInputs catalog,string output,bool action910=false,int? afterDay915=null)
     {
         int checks=0;void Check(bool ok,string why){checks++;if(!ok)throw new InvalidDataException("Family907: "+why);}
@@ -13,6 +14,7 @@ internal static class RestoreStoryFamily907Tests
             File.WriteAllText(Path.Combine(output,"first-costs907.json"),JsonSerializer.Serialize(new{r.CompleteFrameCount,r.MaximumFrameMilliseconds,r.Milliseconds,
                 frames=r.CompleteFrames.Select(s=>new{s.Poll,s.Milliseconds,s.Presents,s.AutomaticDraw,source=s.Trace.ActiveScriptName,s.Trace.StopOpcode,s.Trace.StopByteOffset,s.Trace.StopLabel}),scope="First64plusallslow private completepasses,including failure;not normalUnity/native/2s/C3acceptance."}));
         });
+        if(Use964!=null){Use964(client);return;}
         var session=client.Session;var vm=session.Core.Vm;var guard=session.RestoreStoryGuard892;
         Check(guard?.Owns(session)==true&&ReferenceEquals(guard.Profile,profile),"same immutable preparation-bound guarded origin");
         Check(client.Game.HasCanonicalSession&&ReferenceEquals(client.Game.ActiveVm,vm)&&client.Game.NativeInputOrdinal==0,"unused same GameSession epoch");

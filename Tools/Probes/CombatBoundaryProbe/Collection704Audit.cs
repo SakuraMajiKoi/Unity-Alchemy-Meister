@@ -40,18 +40,14 @@ internal static class Collection704Audit
   foreach(var item in entries)
   {
    var id=item.SceneId;
-   // Explicit workspace exclusion before source resolution, never a scene-content heuristic.
-   if(vfs.GetNumericLogicalId(id).Equals("SC5300.BIN",StringComparison.OrdinalIgnoreCase)){rows.Add(new{category=item.Category,slot=item.Slot,id,excluded=true,reason="explicit workspace exclusion before source resolution"});continue;}
-   bool registered=false;try{admission.DemandNumeric(id);}catch(Sys4CanonicalRegisteredSources.AdmissionFailure){registered=true;}
-   if(!registered)throw new Exception("Candidate is not maintained registry metadata");
+   if(!admission.IsRegistered(id))throw new Exception("Candidate is not maintained registry metadata");
    var bytes=vfs.ResolveNumeric(id).ReadAllBytes();var sc=Sys4ScriptParser.Parse(bytes);
    var calls=sc.Instructions.Where(i=>i.Opcode==3).Select(i=>new{offset=i.ByteOffset,type=i.Argument(0).Type,id=unchecked((int)i.Argument(0).RawValue)}).ToArray();
    var dependencies=new List<object>();var blocked=false;
    foreach(var call in calls.Where(x=>x.type==0).DistinctBy(x=>x.id))
    {
     // No protected dependency resolution. Ordinary literal helpers only.
-    if(vfs.GetNumericLogicalId(call.id).Equals("SC5300.BIN",StringComparison.OrdinalIgnoreCase)){blocked=true;dependencies.Add(new{id=call.id,excluded=true});continue;}
-    try{admission.DemandNumeric(call.id);}catch(Sys4CanonicalRegisteredSources.AdmissionFailure){blocked=true;dependencies.Add(new{id=call.id,registeredDependency=true});continue;}
+    if(admission.IsRegistered(call.id)){blocked=true;dependencies.Add(new{id=call.id,registeredDependency=true});continue;}
     var entry=guarded.ResolveNumeric(call.id);
     dependencies.Add(new{id=call.id,isScript=entry.LogicalId.EndsWith(".BIN",StringComparison.OrdinalIgnoreCase),sha256=entry.LogicalId.EndsWith(".BIN",StringComparison.OrdinalIgnoreCase)?Convert.ToHexString(SHA256.HashData(entry.ReadAllBytes())):null});
    }

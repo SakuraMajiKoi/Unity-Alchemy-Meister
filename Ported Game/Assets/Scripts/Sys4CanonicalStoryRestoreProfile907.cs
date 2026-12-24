@@ -62,8 +62,6 @@ internal sealed class Sys4CanonicalStoryRestoreProfile907
             if(last.Id==entry.Id&&last.LogicalId==entry.Name&&last.Sha256==entry.Hash&&
                 Has(entry.Id,entry.Name,entry.Hash)&&p.SavedResources764.SecondaryReloadCount==entry.Secondary)
             {
-                // Existing admission remains authoritative, including protected
-                // scene/SC5300 refusal; this table cannot grant that capability.
                 p.RegisteredAdmission820.DemandNumeric(unchecked((int)entry.Id));
                 return new Sys4CanonicalStoryRestoreProfile907(p,entry);
             }

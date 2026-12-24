@@ -72,7 +72,7 @@ internal sealed class Sys4CanonicalGameSessionOwner : ICanonicalGameSessionOwner
         if(prepared.Frames==null||prepared.Movies==null)throw new InvalidOperationException("Prepared canonical frame/movie owners required.");
         battlePreparation=new BattlePreparationPump(prepared.Movies.ObserveBattleCandidates);
     }
-    private void RequireLive(){if(retired)throw new ObjectDisposedException(nameof(Sys4CanonicalGameSessionOwner));}
+    private void RequireLive(){if(retired)throw new ObjectDisposedException(nameof(Sys4CanonicalGameSessionOwner));Vm.RequireRunning964();}
     public void ApplyInput(Sys4InputSnapshot input){RequireLive();applyInput(input);}
     public Sys4VmTrace StepFrame(int instructionBudget){RequireLive();prepared.SaveOwner956?.BeforePass();preparationPassPending=false;last=stepFrame824(instructionBudget);preparationPassPending=true;
         prepared.Cold.Images?.Deferred963?.AfterPass(last);

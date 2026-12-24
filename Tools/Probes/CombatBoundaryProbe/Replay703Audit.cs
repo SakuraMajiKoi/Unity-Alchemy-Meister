@@ -17,10 +17,7 @@ internal static class Replay703Audit
   foreach(var item in entries)
   {
    var id=item.SceneId;
-   // Explicit workspace exclusion before source resolution, never a scene-content heuristic.
-   if(vfs.GetNumericLogicalId(id).Equals("SC5300.BIN",StringComparison.OrdinalIgnoreCase))throw new Exception("Excluded source; no access performed");
-   bool registered=false;try{admission.DemandNumeric(id);}catch(Sys4CanonicalRegisteredSources.AdmissionFailure){registered=true;}
-   if(!registered)throw new Exception("Candidate is not maintained registry metadata");
+   if(!admission.IsRegistered(id))throw new Exception("Candidate is not maintained registry metadata");
    var bytes=vfs.ResolveNumeric(id).ReadAllBytes();var sc=Sys4ScriptParser.Parse(bytes);
    var calls=sc.Instructions.Where(i=>i.Opcode==3).Select(i=>new{offset=i.ByteOffset,type=i.Argument(0).Type,id=unchecked((int)i.Argument(0).RawValue)}).ToArray();
    var dependencies=new List<object>();

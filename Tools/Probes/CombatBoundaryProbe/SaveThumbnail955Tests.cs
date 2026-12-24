@@ -87,7 +87,7 @@ internal static class SaveThumbnail955Tests
     }
 
     // The authored Workshop save route of genuine SAVE32 up to the held 19E.
-    // kind: game, guarded, guarded-late, unproved, user, overdrawn, cost.
+    // kind: game, guarded, guarded-late, overdrawn, cost.
     internal static void Live(string root,string output,string kind)
     {
         int checks=0;void Check(bool ok,string why){checks++;if(!ok)throw new InvalidDataException("Live955 "+kind+": "+why);}
@@ -98,8 +98,8 @@ internal static class SaveThumbnail955Tests
             string empty=Path.Combine(output,"EmptyListing");Directory.CreateDirectory(empty);Owner? owner=null;Sys4CanonicalSession? attached=null;int? selectedBefore=null;int guardedAt=0;long gpuFrom=0,cpuFrom=0;
             using var client=Sys4CanonicalRestoreClient832.Prepare(prep,packet,music,sound,files,catalog,beforeFirst834:s=>
             {
-                Sys4CanonicalSaveCaller945.Attach(s,empty);attached=s;owner=Owner.Attach(s,kind=="user");
-                Refuse(()=>Owner.Attach(s,false),"second owner");Refuse(()=>owner.TakeAtSave(),"nothing to take before the save");
+                Sys4CanonicalSaveCaller945.Attach(s,empty);attached=s;owner=Owner.Attach(s);
+                Refuse(()=>Owner.Attach(s),"second owner");Refuse(()=>owner.TakeAtSave(),"nothing to take before the save");
                 // The opaque guard also replaces 204 text, whose placeholder glyphs this ordinary
                 // route never prepared: from the start it stops the Workshop redraw (2DFC/2E08)
                 // before any picture. Installed here it is live before the scene is rendered.
@@ -108,14 +108,11 @@ internal static class SaveThumbnail955Tests
                     if(i.Opcode==0x1FA&&i.ByteOffset==0x2F68)selectedBefore=selectedBefore==s.Device!.Targets.SelectedSourceId?selectedBefore:-999;};
             },prepareHostInput834:true);
             var session=client.Session;var vm=session.Core.Vm;var bridge=session.RestoreInputBridge834!;var input=Sys4InputSnapshot.AvailableIdle;
-            Check(ReferenceEquals(session,attached)&&session.StoryRefusal946 is{Installed:true},"property-admitted session with its live story refusal");
-            Check(Owner.Decide(session,false)==Owner.Presentation.Game&&Owner.Decide(session,true)==Owner.Presentation.Game,"ordinary session shows the game");
-            var resolver=vm.ExternalScriptResolver!;
+            Check(ReferenceEquals(session,attached)&&session.RestoredStory964 is{Running:false},"property-admitted session with its story owner"); // user decision 2026-12-24
+            Check(Owner.Decide(session)==Owner.Presentation.Game,"ordinary session shows the game");
             void Opaque(bool on)=>vm.OpaqueNativePresentation698=on?()=>true:null;
-            Opaque(true);Check(Owner.Decide(session,false)==Owner.Presentation.Black&&Owner.Decide(session,true)==Owner.Presentation.Black,"an opaque guard is black for every caller");Opaque(false);
-            var records=session.Host.SuppressPhysicalRecords691;session.Host.SuppressPhysicalRecords691=()=>true;Check(Owner.Decide(session,true)==Owner.Presentation.Black,"suppressed records are black");session.Host.SuppressPhysicalRecords691=records;
-            vm.ExternalScriptResolver=id=>resolver(id);Check(Owner.Decide(session,false)==Owner.Presentation.Black&&Owner.Decide(session,true)==Owner.Presentation.Game,"without its story refusal an agent session is black");
-            if(kind!="unproved"&&kind!="user")vm.ExternalScriptResolver=resolver;
+            Opaque(true);Check(Owner.Decide(session)==Owner.Presentation.Black,"hidden text is black");Opaque(false);
+            var records=session.Host.SuppressPhysicalRecords691;session.Host.SuppressPhysicalRecords691=()=>true;Check(Owner.Decide(session)==Owner.Presentation.Black,"suppressed records are black");session.Host.SuppressPhysicalRecords691=records;
             bool reached=false;var watch=Stopwatch.StartNew();
             using(var route=new CanonicalSaveCapture945(session,s=>input=s,()=>session.RestoreNativePresents827))
                 while(!reached&&watch.Elapsed.TotalSeconds<60)
@@ -129,7 +126,7 @@ internal static class SaveThumbnail955Tests
             Check(reached&&vm.NativeSaveCapturePending945&&vm.QuarantinedSaveCopies945==1,"authored save command held");
             Check(selectedBefore!=null&&selectedBefore!=-999,"the copy leaves the selected render target alone");
             Check(guardedAt==(kind=="guarded"?1:0),"guard installed once, before the scene render");
-            bool reads=kind is"game" or"guarded-late" or"user" or"overdrawn" or"cost";
+            bool reads=kind is"game" or"guarded-late" or"overdrawn" or"cost";
             Check(owner!.Refusal==null&&owner.SceneReads==(reads?1:0),"scene reads "+owner.SceneReads+", refusal "+owner.Refusal);
             if(kind=="overdrawn")
             {
@@ -142,8 +139,8 @@ internal static class SaveThumbnail955Tests
             var snapshot=owner.TakeAtSave();Refuse(()=>owner.TakeAtSave(),"one picture per save");
             int caller=Environment.CurrentManagedThreadId,worker=0;byte[] file=Array.Empty<byte>();var thread=new Thread(()=>{worker=Environment.CurrentManagedThreadId;file=snapshot.EncodeFile();});thread.Start();thread.Join();
             Check(worker!=caller&&file.Length==Sth.FileBytes&&snapshot.EncodeFile().AsSpan().SequenceEqual(file),"encoded on another thread, repeatable");
-            bool black=kind is"guarded" or"guarded-late" or"unproved";
-            Check(snapshot.Black==black&&file.AsSpan().SequenceEqual(Sth.BlackFile())==black,"black exactly for guarded or unproved sessions");
+            bool black=kind is"guarded" or"guarded-late"; // the kinds unproved and user had only the removed proof rule (user decision 2026-12-24)
+            Check(snapshot.Black==black&&file.AsSpan().SequenceEqual(Sth.BlackFile())==black,"black exactly for hidden scenes");
             // The genuine picture of the same save: equality counts only.
             byte[] genuine=Read(Path.Combine(root,Path.ChangeExtension(fixture,"STH")));int same=0,near=0;int left=384,right=-1,top=216,bottom=-1;
             for(int n=54;n<file.Length;n+=3){int d=Math.Max(Math.Abs(file[n]-genuine[n]),Math.Max(Math.Abs(file[n+1]-genuine[n+1]),Math.Abs(file[n+2]-genuine[n+2])));if(d==0)same++;else{int i=(n-54)/3,x=i%384,y=215-i/384;left=Math.Min(left,x);right=Math.Max(right,x);top=Math.Min(top,y);bottom=Math.Max(bottom,y);}if(d<=1)near++;}

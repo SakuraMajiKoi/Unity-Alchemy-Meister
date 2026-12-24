@@ -6,7 +6,7 @@ internal static class SecondLoad932Tests
     internal static void Run(string root,string output)
     {
         int checks=0;void Check(bool ok,string why){checks++;if(!ok)throw new InvalidDataException("Second932: "+why);}
-        string[] allowed={Sys4CanonicalSecondLoadRequest932.Flag,"--canonical-field-development","--canonical-title-development","--canonical-title-restore790-test","--canonical-title-restore836-startup-test","--canonical-original-workshop873","--canonical-diagnostic-quiet","--registered-scene-safety","--canonical-field-report","isolated-report-root"};
+        string[] allowed={Sys4CanonicalSecondLoadRequest932.Flag,"--canonical-field-development","--canonical-title-development","--canonical-title-restore790-test","--canonical-title-restore836-startup-test","--canonical-original-workshop873","--canonical-diagnostic-quiet","--canonical-field-report","isolated-report-root"};
         Check(Sys4CanonicalSecondLoadRequest932.Read(allowed),"strict role accepted");
         Check(!Sys4CanonicalSecondLoadRequest932.Read(Array.Empty<string>()),"default unchanged");
         foreach(string required in allowed.Skip(1).Where(a=>a.StartsWith("--")))

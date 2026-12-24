@@ -27,11 +27,17 @@ internal sealed class Sys4CanonicalDeferredImages963
     {
         internal readonly int Resource;internal readonly uint Key;internal readonly bool Divided;internal readonly ulong Physical;
         internal readonly Lazy<(Sys4NativeImageRgba Image,byte[] Pixels)> Decoded; // one decode, on whichever thread asks first
-        internal readonly int Index;internal bool Adopted;
+        internal readonly int Index;internal bool Adopted;internal volatile bool Kept964;
         internal Planned(Sys4CanonicalDeferredImages963 owner,int index,int resource,uint key,bool divided,ulong physical)
         {
             Index=index;Resource=resource;Key=key;Divided=divided;Physical=physical;
-            Decoded=new Lazy<(Sys4NativeImageRgba,byte[])>(()=>owner.images.Decode963(Resource,Key,owner.buffers),LazyThreadSafetyMode.ExecutionAndPublication);
+            Decoded=new Lazy<(Sys4NativeImageRgba,byte[])>(()=>
+            {
+                var made=owner.images.Decode963(Resource,Key,owner.buffers);if(!Kept964)return made;
+                // It may wait for a long time: an array of its own size, and the shared one goes back.
+                var own=new byte[checked(made.Image.Width*made.Image.Height*4)];Buffer.BlockCopy(made.Pixels,0,own,0,own.Length);owner.buffers.Return(made.Pixels);
+                return (made.Image,own); // of the image, only size and file hash are used below
+            },LazyThreadSafetyMode.ExecutionAndPublication);
         }
     }
     private readonly Sys4PreparedNativeImagePreparation images;private readonly Sys4ImageBuffers963 buffers=new Sys4ImageBuffers963();
@@ -56,7 +62,7 @@ internal sealed class Sys4CanonicalDeferredImages963
         foreach(var p in chosen)Task.Run(()=>{try{_=p.Decoded.Value;}catch(Exception){}}); // Finish reports the same error
         return ()=>{foreach(var p in chosen)if(!p.Adopted)Adopt(p);};
     }
-    // Without a start script nothing is decoded ahead: a restored session prepares each picture at its command only.
+    // Without a start script a restored session prepares each picture at its command only, but for the few large ones below.
     internal void Attach(Sys4Vm vm,Sys4Script? gameStart)
     {
         newGame=gameStart;
@@ -71,7 +77,8 @@ internal sealed class Sys4CanonicalDeferredImages963
     internal void Demand(int id,uint key,bool divided)
     {
         if(!pending.TryGetValue((id,key,divided),out var planned))return;
-        long began=System.Diagnostics.Stopwatch.GetTimestamp();Adopt(planned);
+        long began=System.Diagnostics.Stopwatch.GetTimestamp();
+        try{Adopt(planned);}catch(Exception e)when(e is not OutOfMemoryException){throw new InvalidOperationException("Picture of a script command cannot be prepared: resource="+id+": "+e.Message,e);}
         OnDemand++;OnDemandWorstMilliseconds=Math.Max(OnDemandWorstMilliseconds,Milliseconds(began));
     }
     private static double Milliseconds(long began)=>(System.Diagnostics.Stopwatch.GetTimestamp()-began)*1000.0/System.Diagnostics.Stopwatch.Frequency;
@@ -85,6 +92,7 @@ internal sealed class Sys4CanonicalDeferredImages963
     // After a VM pass that left the script waiting, but not for a movie or an authored animation.
     internal void AfterPass(Sys4VmTrace trace)
     {
+        if(newGame==null&&trace.StopOpcode==0xC8&&trace.ActiveScriptName=="FIELD.BIN")LargeAhead964();
         if(!ahead||stopped||pending.Count==0)return;
         if(trace.StopOpcode==0xC8?trace.FrameExecutedInstructionCount>0:trace.StopReason==Sys4VmStopReason.Waiting&&trace.StopOpcode is not (0 or 0x20F or 0x21C))Idle();
     }
@@ -116,11 +124,32 @@ internal sealed class Sys4CanonicalDeferredImages963
         batches.Enqueue((Task.Run(()=>{foreach(var p in items){if(stopped)return;try{_=p.Decoded.Value;}catch(Exception e)when(e is not OutOfMemoryException){}}}),items.ToArray()));
         return true;
     }
+    // 964: a few battle frame sheets have two to three million pixels; one of them alone needs most of a 33 ms frame at its
+    // command. In a restored session one worker decodes these from the first Field pass on, on no frame's time. Their command
+    // takes the finished pixels and does the upload. If the worker is still at that very picture, the command waits for the
+    // rest of this one decode, never longer than if it had decoded it itself. An unreadable file is reported there too.
+    internal const long LargePixels964=2000000; // host bound, not a native constant
+    private Task? large964;private int largeReady964;internal int LargeReady964=>largeReady964;internal bool LargeDone964=>large964?.IsCompleted==true;
+    internal void LargeAhead964()
+    {
+        if(large964!=null||stopped)return;
+        var sheets=order.Where(p=>p is {Divided:true}).Select(p=>p!).ToArray();
+        large964=Task.Run(()=>
+        {
+            foreach(var p in sheets)
+            {
+                if(stopped)return;
+                if(p.Adopted||p.Decoded.IsValueCreated)continue;
+                try{if(!images.HasPixels964(p.Resource,LargePixels964))continue;p.Kept964=true;_=p.Decoded.Value;Interlocked.Increment(ref largeReady964);}
+                catch(Exception e)when(e is not OutOfMemoryException){}
+            }
+        });
+    }
     // At most the picture in work is finished; then no worker of this session runs any more.
     internal void Stop()
     {
         stopped=true;foreach(var batch in batches){Task.WaitAny(batch.Work);_=batch.Work.Exception;}
-        batches.Clear();front=null;
+        batches.Clear();front=null;if(large964 is {} large){Task.WaitAny(large);_=large.Exception;}
     }
 }
 // 963: arrays that one owner uses again for the next picture instead of leaving them to the collector. Lengths are powers of two.
@@ -139,7 +168,7 @@ internal sealed class Sys4ImageBuffers963
     {
         lock(free)
         {
-            if(held+array.Length>MaximumBytes)return;
+            if((array.Length&(array.Length-1))!=0||held+array.Length>MaximumBytes)return; // Rent gives powers of two only
             if(!free.TryGetValue(array.Length,out var stack))free.Add(array.Length,stack=new Stack<byte[]>());
             stack.Push(array);held+=array.Length;
         }
@@ -156,6 +185,14 @@ internal sealed partial class Sys4PreparedNativeImagePreparation
         var image=Sys4NativeImageRgba.Decode(vfs.ResolveNumeric(sourceId).ReadAllBytes(),nativeDisplayBits,buffers);
         if(packedKey!=0)Sys4NativeImageRgba.ApplyColorKey963(image.Pixels,checked(image.Width*image.Height*4),packedKey); // this array belongs to this variant alone
         return (image,image.Pixels);
+    }
+    // The size in the file's own header; reads its first bytes only.
+    internal bool HasPixels964(int sourceId,long pixels)
+    {
+        var entry=vfs.ResolveNumeric(sourceId);var head=new byte[Math.Min(4096,entry.Length)];int read=0;
+        using(var file=new System.IO.FileStream(entry.SourcePath,System.IO.FileMode.Open,System.IO.FileAccess.Read,System.IO.FileShare.Read))
+        {file.Position=entry.Offset;for(int n;read<head.Length&&(n=file.Read(head,read,head.Length-read))>0;)read+=n;}
+        return Kamidori.Legacy.LegacyImageMetadata.TryRead(new ReadOnlySpan<byte>(head,0,read),out var size)&&(long)size.Width*size.Height>=pixels;
     }
     internal void Adopt963(int sourceId,uint packedKey,bool divided,ulong physicalKey,Sys4NativeImageRgba image,byte[] pixels)
     {

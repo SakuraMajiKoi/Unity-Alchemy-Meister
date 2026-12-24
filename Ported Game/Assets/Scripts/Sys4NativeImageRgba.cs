@@ -28,18 +28,27 @@ internal sealed class Sys4NativeImageRgba
     }
     // 963: every load prepares the same scene images. Decoded pixels are immutable and kept for the process, bounded, under
     // the exact file entry with its length and write time. The caller's admission and exclusion checks come before this.
-    private const long KeptBound963=256L<<20;private static long keptBytes963;
-    private static readonly System.Collections.Concurrent.ConcurrentDictionary<(string,long,int,long,long),Sys4NativeImageRgba> kept963=new();
-    internal static long KeptBytes963=>System.Threading.Interlocked.Read(ref keptBytes963);
+    // 964: at the bound the images unused for the longest time make room. Startup alone fills the bound with pictures that
+    // no load asks for again. The lock covers the bookkeeping only, never a read or a decode.
+    internal const long KeptBound963=256L<<20;private static long keptBytes963;
+    private static readonly System.Collections.Generic.LinkedList<((string,long,int,long,long) Key,Sys4NativeImageRgba Image)> order964=new(); // longest unused first
+    private static readonly System.Collections.Generic.Dictionary<(string,long,int,long,long),System.Collections.Generic.LinkedListNode<((string,long,int,long,long) Key,Sys4NativeImageRgba Image)>> kept963=new();
+    internal static long KeptBytes963{get{lock(kept963)return keptBytes963;}}
+    internal static long KeptHits964,KeptEvicted964; // diagnostics, under the same lock
     internal static bool DiagnosticOriginal963;
-    internal static void ForgetKept963(){kept963.Clear();System.Threading.Interlocked.Exchange(ref keptBytes963,0);}
+    internal static void ForgetKept963(){lock(kept963){kept963.Clear();order964.Clear();keptBytes963=0;}}
     internal static Sys4NativeImageRgba DecodeKept963(VfsEntry entry,int nativeDisplayBits)
     {
         if(nativeDisplayBits!=32||DiagnosticOriginal963||VfsEntry.DiagnosticReadObserver850!=null||entry.Identity963 is not {} key)return Decode(entry.ReadAllBytes(),nativeDisplayBits);
-        if(kept963.TryGetValue(key,out var known))return known;
-        var image=Decode(entry.ReadAllBytes(),nativeDisplayBits);
-        if(System.Threading.Interlocked.Add(ref keptBytes963,image.Pixels.Length)<=KeptBound963&&kept963.TryAdd(key,image))return image;
-        System.Threading.Interlocked.Add(ref keptBytes963,-image.Pixels.Length);return image;
+        lock(kept963)if(kept963.TryGetValue(key,out var known)){order964.Remove(known);order964.AddLast(known);KeptHits964++;return known.Value.Image;}
+        var image=Decode(entry.ReadAllBytes(),nativeDisplayBits);if(image.Pixels.Length>KeptBound963)return image;
+        lock(kept963)
+        {
+            if(kept963.TryGetValue(key,out var other))return other.Value.Image; // decoded twice at the same time
+            for(;keptBytes963+image.Pixels.Length>KeptBound963;KeptEvicted964++)
+            {var oldest=order964.First!;order964.RemoveFirst();kept963.Remove(oldest.Value.Key);keptBytes963-=oldest.Value.Image.Pixels.Length;}
+            kept963.Add(key,order964.AddLast((key,image)));keptBytes963+=image.Pixels.Length;return image;
+        }
     }
     // buffers: optional reuse of the working arrays and of the pixel array, which may then be larger than the image; the caller returns it after its upload.
     internal static Sys4NativeImageRgba Decode(byte[] data,int nativeDisplayBits,Sys4ImageBuffers963? buffers=null)

@@ -98,6 +98,7 @@ internal static class RestoreSession788Tests
                 packet=new Sys4NativeRestoreCaller788(packet.Flags,packet.Random,packet.Time,packet.ActionCount,packet.Skip13DC,packet.InitialRoot,
                     packet.Callbacks,packet.Device,matrix,observed,packet.HostGate802,packet.HostQueue802,packet.HostActive802,packet.MessageConfig819,packet.InteractiveMessageWaits824,packet.MessageWindowAlpha882,packet.Host59390_883,packet.Message7207C_884,packet.Message73D14_884,packet.Mouse886,packet.Pointer886);
             }
+            packet.Effects964=Blur964Tests.Effects(root);
             if(owned832)
             {
                 var ownedFiles=Sys4CanonicalRuntimeFiles.LoadMovieVideo657(Path.Combine(root,"Tools/Artifacts/Frontend576/CodexLoad944A/Build/KamidoriPort_Data/StreamingAssets",Sys4CanonicalRuntimeFiles.MovieVideo657Directory));
@@ -134,8 +135,7 @@ internal static class RestoreSession788Tests
                 {
                 Check(backend.Calls==calls&&inputBefore.Matches788(input)&&bankBefore.Matches788(bank),"owned restore leaves its synthetic caller untouched,including failure");
                 Check(File.ReadAllBytes(path).AsSpan().SequenceEqual(dat)&&File.ReadAllBytes(iniPath).AsSpan().SequenceEqual(ini),"owned immutable fixtures unchanged");
-                if(property946)Check(prep.StoryRefusal946!=null&&(live946!=null||prep.StoryRefusal946.Refusals==0),"property-admitted play installs its story refusal and never meets it");
-                else Check(!prep.RefuseStory946&&prep.StoryRefusal946==null,"pinned profiles carry no 946 story refusal");
+                Check(prep.PropertyAdmitted946==property946,"only a property-admitted restore says so"); // the story refusal is gone (user decision 2026-12-24)
                 Check(packet.MessageWindowAlpha882==callerVm.MessageWindowAlpha&&packet.Host59390_883==callerVm.NativeField59390&&packet.Message7207C_884==callerVm.TextState.NativeField7207C&&packet.Message73D14_884==callerVm.TextState.NativeField73D14&&packet.Mouse886!.Matches(callerVm.MouseRegionState)&&packet.Pointer886!.Value.Matches(callerVm.InputState),"owned observed caller config/mouse/pointer retained");
                 }
                 return;

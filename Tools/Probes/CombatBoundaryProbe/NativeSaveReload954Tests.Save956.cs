@@ -45,9 +45,10 @@ internal static partial class NativeSaveReload954Tests
                 report["process1"]=a with{Failures=Array.Empty<string>()};
             }
         }
-        else if(part is "failures" or "quit" or "restart" or "loadmenu" or "title" or "pictures" or "notice" or "damaged")
+        else if(part.StartsWith("frames964-",StringComparison.Ordinal))Frames964(root,output,part,c,report);
+        else if(part is "failures" or "quit" or "restart" or "loadmenu" or "title" or "pictures" or "notice" or "damaged" or "stop")
         {
-            foreach(string kind in part=="quit"?new[]{"quit-early","quit-committed"}:part=="title"?new[]{"town-title"}:new[]{part})
+            foreach(string kind in part=="quit"?new[]{"quit-early","quit-committed"}:part=="stop"?new[]{"stop-pass","stop-save"}:part=="title"?new[]{"town-title"}:new[]{part})
                 if(Start956(root,output,kind,Path.Combine(output,"Tools","Artifacts",kind),c) is {} x)report[kind]=x with{Failures=Array.Empty<string>()};
         }
         else throw new ArgumentException("Unknown Save956 part.");
@@ -72,23 +73,25 @@ internal static partial class NativeSaveReload954Tests
     // One session of the process: its own menu, one input route, host passes.
     private sealed class Play956:IDisposable
     {
-        internal readonly Session Session;internal readonly CanonicalSave956 Route;private Sys4InputSnapshot input=Sys4InputSnapshot.AvailableIdle;
+        internal readonly Session Session;internal CanonicalSave956 Route;private Sys4InputSnapshot input=Sys4InputSnapshot.AvailableIdle;
         internal readonly List<string> Effects=new();internal int Shown,HeldPasses;internal Sys4VmTrace? Reset; // The pass that ended with 009.
         internal int[] AtSave=Array.Empty<int>(); // Saved integers while the last 19E was held.
         internal Sys4Vm Vm=>Session.Vm;internal Sys4CanonicalSession Live=>Session.Client.Session;internal Sys4CanonicalSaveOwner956 Owner=>Live.SaveOwner956!;
-        internal Play956(string root,string output,string name,byte[] file,Saves saves,byte[] index,bool town,Action<Sys4CanonicalSession>? early=null,Action<Sys4CanonicalSession,Sys4Script>? loadMenu=null)
+        internal Play956(string root,string output,string name,byte[] file,Saves saves,byte[] index,bool town,Action<Sys4CanonicalSession>? early=null,Action<Sys4CanonicalSession,Sys4Script>? loadMenu=null,bool sceneSafety964=false)
         {
             Session=new Session(root,output,name,file,saves.CopyIni(),null!,null!,null,null,"",town,saves.TakeProfile(),s=>
             {
                 early?.Invoke(s);var save=Sys4CanonicalSaveListingGuard.ValidateSource(s.Closure[Sys4CanonicalSaveListingGuard.Field].Script,s.Closure[Sys4CanonicalSaveListingGuard.Save]);
                 var bridge=s.RestoreInputBridge834!;bridge.EnableFieldGuard(s.Core.Vm,s.Closure[Sys4CanonicalSaveListingGuard.Field].Script);bridge.EnableSaveListing(save);bridge.SuppressEnteringConfirm834();
                 if(loadMenu!=null){loadMenu(s,save);return;}
-                Sys4CanonicalSaveCaller956.Attach(s,save,saves,1,index,false);
+                Sys4CanonicalSaveCaller956.Attach(s,save,saves,1,index);
                 s.Core.Vm.ManagedInstruction+=(source,i)=>{if(ReferenceEquals(source,save)&&Sys4CanonicalSaveListingGuard.Forbidden(i)&&i.Opcode!=0x1AF)Effects.Add(i.Opcode.ToString("X")+"@"+i.ByteOffset.ToString("X"));if(ReferenceEquals(source,save)&&i.Opcode==0x1AF)Shown++;};
-            });
+            },sceneSafety964);
             Live.Clock!.StopRecordingForDevelopmentLive();
             Route=loadMenu!=null?null!:new CanonicalSave956(Live,s=>input=s,()=>Live.RestoreNativePresents827);
         }
+        // 964: after the mode changed in play, the route of the current screen.
+        internal void Reroute964(){Route.Dispose();Route=new CanonicalSave956(Live,s=>input=s,()=>Live.RestoreNativePresents827);}
         internal Sys4VmTrace Pass()
         {
             var game=Session.Client.Game;var tick=game.Tick(game.CanonicalWorkPending?default:Live.RestoreInputBridge834!.Observe(input));var t=tick.Trace;
@@ -133,12 +136,13 @@ internal static partial class NativeSaveReload954Tests
 
     private static void Child956(string root,string output,string kind,string folder,string result)
     {
+        if(kind.StartsWith("frames964-",StringComparison.Ordinal)){FramesChild964(root,output,kind,folder,result);return;}
         var watch=Stopwatch.StartNew();var c=new S.Checks();checks.Clear();failures.Clear();var log=new List<string>();
         bool town=kind.StartsWith("town",StringComparison.Ordinal),read=kind.EndsWith("-read",StringComparison.Ordinal);
         var vfs=Vfs952(root,output);byte[] index=vfs.Resolve("SYS4INI.BIN").ReadAllBytes();string inputs=Path.Combine(root,"Ported Game/Saves/NativeImport710/InputsA"),workspace=Path.GetFullPath(Path.Combine(folder,"..","..",".."));
         Action<Store.Step,string>? disturb=null;
         void Log(string line){lock(log)log.Add(line);}
-        var saves=new Saves(new Saves.Request(folder,read?Saves.Test.Load:Saves.Test.Save,7),vfs,index,inputs,workspace,Log,null,(s,p)=>disturb?.Invoke(s,p));
+        var saves=new Saves(new Saves.Request(folder,read?Saves.Test.Load:Saves.Test.Save,7,kind=="pictures"),vfs,index,inputs,workspace,Log,null,(s,p)=>disturb?.Invoke(s,p));
         var store=Live.Get<Store>(saves,"store");Play956? play=null;double closeMs=0;var dat=new Dictionary<int,string>();var labels=new Dictionary<int,int>();
         Seen956 seen=new(Array.Empty<string>(),0,"","","","","",0,0,0,0,0,dat,labels,Array.Empty<double>(),Array.Empty<double>(),Array.Empty<double>(),0,0);
         string Dat(int slot)=>S.Sha(S.Read(Path.Combine(folder,Sys4NativeSaveListing.SlotFileName(slot))));
@@ -159,7 +163,7 @@ internal static partial class NativeSaveReload954Tests
             if(!read)Refused956(c,root,output,folder,vfs,index,inputs,workspace);
             if(kind=="pictures")Plant959(inputs,folder,8);using var locked959=kind=="damaged"?PlantDamaged959(inputs,folder):null;
             play=new Play956(root,output,kind,file,saves,index,town);var vm=play.Vm;
-            c.Check(play.Live.StoryRefusal946 is{Installed:true},"the restored session refuses story scripts");
+            c.Check(play.Live.RestoredStory964 is{Running:false}&&play.Live.SceneSafety964==null,"the restored session has its story owner, no scene filter"); // user decision 2026-12-24
             c.Throws<InvalidOperationException>(()=>saves.TakeProfile(),"one start profile per process");
             int Item()=>int.Parse(File.ReadAllText(Path.Combine(output,"..",kind.Replace("-read","-write"),"item.txt")));
             Seen956 See(int item)=>seen with{Integers=HashOf(play!.AtSave),Strings=Strings956(Live.Get<Dictionary<uint,string>>(vm,"_globalStrings"),play!.Session.SavedStrings),Money=play.Session.G(Money),Day=play.Session.G(Day),Mode=play.Session.G(0),Item=item,Quantity=play.Session.G(Stock+(uint)item)};
@@ -202,6 +206,7 @@ internal static partial class NativeSaveReload954Tests
                 seen=seen with{SharedIntegers=SharedI956(vm),SharedStrings=SharedS956(vm),Marks=Marks956(vm)};foreach(int slot in new[]{7,123})labels[slot]=Labels956(vm,slot);
             }
             else if(kind=="notice")Notice959(c,play,saves,folder,vfs,d=>disturb=d,Saved);
+            else if(kind is "stop-pass" or "stop-save"){StopWords964(c);Stop964(c,play,saves,store,folder,kind,d=>disturb=d,Saved);}
             else if(kind=="damaged")Damaged959(c,play,saves,folder,locked959!,Saved);
             else if(kind=="pictures")Pictures959(c,play,saves,folder,Saved);
             else if(kind=="failures")Failures956(c,play,store,folder,d=>disturb=d,Saved);
@@ -305,13 +310,14 @@ internal static partial class NativeSaveReload954Tests
         int shown=vm.NativeSavePictureResults956;var b=play.Save(31);
         c.Check(b is{Result:0,Picture:2}&&b.Outcome is{State:Store.State.Saved,ThumbnailMissing:true},"picture error: the slot is saved with result 0, picture result 2: "+b?.Result+"/"+b?.Picture+"/"+b?.Outcome?.State);
         c.Check(vm.NativeSavePictureResults956==shown+1&&play.Route.Idle!="SAVE.BIN"&&File.Exists(Path.Combine(folder,"SAVE31.DAT"))&&!File.Exists(Path.Combine(folder,"SAVE31.STH"))&&Labels956(vm,31)==611,"picture error: the script finishes the save: "+play.Route.Idle);
-        // A guard that is installed while the save runs turns the picture black.
-        var owner=play.Live;var resolver=vm.ExternalScriptResolver!;vm.ExternalScriptResolver=id=>resolver(id);
+        // A scene filter that hides the records while the save runs turns the picture black. Without a filter no
+        // session writes a black picture (user decision 2026-12-24; before: a session without its story refusal).
+        var host=play.Live.Host;var records=host.SuppressPhysicalRecords691;host.SuppressPhysicalRecords691=()=>true;
         try
         {
-            var black=play.Save(32);c.Check(black is{Result:0,Black:true}&&S.Read(Path.Combine(folder,"SAVE32.STH")).AsSpan().SequenceEqual(Sys4NativeSaveThumbnail955.BlackFile()),"a session without its story refusal saves a black picture: "+black?.Black);
+            var black=play.Save(32);c.Check(black is{Result:0,Black:true}&&S.Read(Path.Combine(folder,"SAVE32.STH")).AsSpan().SequenceEqual(Sys4NativeSaveThumbnail955.BlackFile()),"a session with hidden records saves a black picture: "+black?.Black);
         }
-        finally{vm.ExternalScriptResolver=resolver;}
+        finally{host.SuppressPhysicalRecords691=records;}
         saved(play.Save(33),33,false);c.Check(!S.Read(Path.Combine(folder,"SAVE33.STH")).AsSpan().SequenceEqual(Sys4NativeSaveThumbnail955.BlackFile()),"an ordinary save has its real picture again");
         // A file that the list did not show is never replaced.
         int before=play.Owner.Attempts.Count;play.Route.Save(44);bool planted=false;
@@ -345,8 +351,10 @@ internal static partial class NativeSaveReload954Tests
         c.Check(Saves.ReadRequest(new[]{T,M,O})==null&&Saves.ReadRequest(Array.Empty<string>())==null,"without the flag nothing is requested");
         c.Check(Saves.ReadRequest(new[]{T,M,U}) is{IsolatedRoot:null,Test:Saves.Test.None}&&Saves.ReadRequest(new[]{T,M,U,O})!=null,"user profile, with and without an original slot");
         c.Check(Saves.ReadRequest(new[]{T,G,R,TS,O}) is{IsolatedRoot:@"D:\x",Test:Saves.Test.Save,Slot:7}&&Saves.ReadRequest(new[]{T,G,R,TL}) is{Test:Saves.Test.Load,Slot:7}&&Saves.ReadRequest(new[]{T,G,R,Saves.TestFlag+"title:7",O}) is{Test:Saves.Test.Title,Slot:7},"agent profiles");
-        c.Check(Saves.ReadRequest(new[]{T,M,U,Saves.PicturesFlag}) is{UserPictures:true,IsolatedRoot:null}&&Saves.ReadRequest(new[]{T,M,U}) is{UserPictures:false},"the pictures of the user folder are a separate option");
-        foreach(var (id,args) in new (string,string[])[]{("pictures without the user folder",new[]{T,M,Saves.PicturesFlag}),("pictures in a test",new[]{T,G,R,TS,O,Saves.PicturesFlag}),("pictures in a guarded player",new[]{T,M,U,Saves.PicturesFlag,"--registered-scene-safety"}),("pictures in a quiet diagnostic",new[]{T,M,U,Saves.PicturesFlag,"--canonical-diagnostic-quiet"}),("pictures twice",new[]{T,M,U,Saves.PicturesFlag,Saves.PicturesFlag}),("no Title",new[]{M,U}),("no startup",new[]{T,U}),("user folder in a guarded test",new[]{T,G,U}),("user folder with a test",new[]{T,M,U,TS,O}),("both folders",new[]{T,M,U,R}),("twice",new[]{T,M,U,U}),
+        // Every run shows the pictures; only the player's own filter narrows the list, and the older launchers' option changes nothing (user decision 2026-12-24).
+        c.Check(Saves.ReadRequest(new[]{T,M,U,Saves.PicturesFlag}) is{SceneSafety:false,IsolatedRoot:null}&&Saves.ReadRequest(new[]{T,M,U}) is{SceneSafety:false}&&Saves.ReadRequest(new[]{T,M,U,Saves.PicturesFlag,"--registered-scene-safety"}) is{SceneSafety:true}&&Saves.ReadRequest(new[]{T,G,R,TS,O,Saves.PicturesFlag}) is{SceneSafety:false},"the pictures need no option; the filter is the player's own");
+        c.Check(Saves.ReadRequest(new[]{T,M,Saves.PicturesFlag})==null,"the old option alone requests nothing");
+        foreach(var (id,args) in new (string,string[])[]{("pictures twice",new[]{T,M,U,Saves.PicturesFlag,Saves.PicturesFlag}),("no Title",new[]{M,U}),("no startup",new[]{T,U}),("user folder in a guarded test",new[]{T,G,U}),("user folder with a test",new[]{T,M,U,TS,O}),("both folders",new[]{T,M,U,R}),("twice",new[]{T,M,U,U}),
             ("test without a folder",new[]{T,G,TS,O}),("title test without original",new[]{T,G,R,Saves.TestFlag+"title:7"}),("guarded without a test",new[]{T,G,R,O}),("test in the manual startup",new[]{T,M,R,TL}),("save test without original",new[]{T,G,R,TS}),("load test with original",new[]{T,G,R,TL,O}),("slot 200",new[]{T,G,R,Saves.TestFlag+"load:200"}),
             ("negative slot",new[]{T,G,R,Saves.TestFlag+"load:-1"}),("unknown option",new[]{T,M,U+"x"}),("pinned profile",new[]{T,M,U,"--canonical-original-workshop873"}),("second load",new[]{T,M,U,"--canonical-restore-second-load932"}),("batch",new[]{T,M,U,"-batchmode"}),("user presentation",new[]{T,M,U,"--user-room"})})
             c.Throws<ArgumentException>(()=>Saves.ReadRequest(args),"flags refused: "+id);

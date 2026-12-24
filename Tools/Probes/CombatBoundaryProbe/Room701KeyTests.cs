@@ -21,6 +21,6 @@ internal static class Room701KeyTests
   Sys4NativeImagePreparation701.Ensure(14216,-1,(_,key)=>wrong.Contains(key),(_,key)=>wrong.Add(key));
   Check(wrong.Contains(0)&&wrong.Contains(0xffffffff),"correction adds required variant without replacing cache");
   File.WriteAllText(Path.Combine(output,"image-key-tests.json"),JsonSerializer.Serialize(new{status="PASS",checks,scope="Native signed key contract with synthetic empty/wrong-key caches, positive RGB alpha packing, repeat reuse. No protected pixel decode or unguarded player; actual user presentation remains manual."},new JsonSerializerOptions{WriteIndented=true}));
-  Room700PolicyTests.Run(root,output);
+  SceneOption964Tests.Run(output);
  }
 }

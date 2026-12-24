@@ -82,6 +82,9 @@ if do=='exception':say('InvalidOperationException: owner missing','  at X.Run ()
 (log.parent/'Reference/safe.png').write_bytes(b'x')
 if do=='capture':(log.parent/'Reference/extra.png').write_bytes(b'x')
 say('CANONICAL_STAGED cutoff=1 slot='+('0' if do=='bad-value' else '3')+' guarded=True','CANONICAL_DONE retired=True guarded=True')
+if do.startswith('planned'):say('InvalidOperationException: planned fault of this test 1.','  at X.Run () [0x0] in <1>:0 ','UnityEngine.Debug:LogException (System.Exception)','CLOSED refusal=InvalidOperationException: closed after the planned fault.')
+if do=='planned-twice':say('InvalidOperationException: planned fault of this test 1.')
+if do=='planned-other':say('NullReferenceException: a real one')
 if do=='late-exception':say('NullReferenceException: after completion')
 sys.exit(7 if do=='exit' else 0)
 """
@@ -149,7 +152,7 @@ def plan():
                       stages=[dict(name='store', mode='--store', timeoutSeconds=30, **why), dict(name='reload', mode='--reload', timeoutSeconds=30, continues='store', **why)]),
         unity=dict(name='Fake999Build', testRaster=dict(identity='Tools/Artifacts-Raster/identity.json', librarySha256=hashlib.sha256(RASTER).hexdigest(), **why), **why),
         players=[dict(name='Fake999Player', timeoutSeconds=30, capturePolicy='safe.png only', **why, driver=dict(flag='--canonical-fake', sources=['Ported Game/Assets/Scripts/Driver.cs']),
-            args=['-screen-fullscreen', '0', '-logFile', '{run}/Player.log', '--canonical-diagnostic-quiet', '--registered-scene-safety', '--canonical-fake'],
+            args=['-screen-fullscreen', '0', '-logFile', '{run}/Player.log', '--canonical-diagnostic-quiet', '--canonical-fake'],
             verify=dict(complete='CANONICAL_DONE retired=True guarded=True', order=['prepared', 'staged', 'complete'], checks=['cutoff < slot', 'slot == cutoff + 2'], images=['Reference/safe.png'],
                 markers=[dict(id='prepared', text='CANONICAL_PREPARED ms=5', count=1), dict(id='staged', pattern=r'CANONICAL_STAGED cutoff=(?P<cutoff>\d+) slot=(?P<slot>\d+) guarded=True', example='CANONICAL_STAGED cutoff=1 slot=2 guarded=True')],
                 files=[dict(path='Reference/Listing', emptyDirectory=True), dict(path='Reference/safe.png', bytes=1)],
@@ -339,6 +342,18 @@ class PlayerRun(Fixture):
                 execution = json.loads((self.root / row['run'] / 'execution.json').read_text())
                 self.assertTrue(execution['ownedProcessRetired'])
                 self.assertEqual(self.out('execution.json')['stages'][-1]['frameCosts']['status'], 'LEDGERED')
+
+    def test_planned_exceptions(self):
+        self.plan['players'][0]['verify']['expectExceptions'] = ['InvalidOperationException: planned fault of this test 1.', 'refusal=InvalidOperationException: closed after the planned fault.']
+        for do, code in {'planned': 0, 'planned-twice': 1, 'planned-other': 1, 'none': 1}.items():
+            with self.subTest(do=do):
+                self.tearDownRun()
+                self.assertEqual(self.run_plan(player=do), code, self.output)
+                if code:
+                    self.assertIn(self.out('execution.json')['stages'][-1]['status'], ('FAIL_EXCEPTION', 'FAIL_VERIFIER'))
+        self.plan['players'][0]['verify']['expectExceptions'] = ['Exception: ']
+        self.tearDownRun()
+        self.assertNotEqual(self.run_plan(player='planned'), 0)
 
     def tearDownRun(self):
         shutil.rmtree(self.root / 'Tools/Artifacts', ignore_errors=True)
@@ -582,7 +597,7 @@ class Refusals(Fixture):
                  "refused arguments ['C:/elsewhere']": lambda p: player(p)['args'].append('C:/elsewhere'), 'exactly once': lambda p: player(p)['args'].extend(['-screen-fullscreen', '1']),
                  "Reference and save files": lambda p: p['pins']['sources'].append('ported game/saves/*'),
                  "checks use values that no pattern captures: ['cutof']": lambda p: player(p)['verify'].update(checks=['cutof < slot']),
-                 'registered-scene guard are mandatory': lambda p: player(p)['args'].remove('--registered-scene-safety'), 'pattern needs an example': lambda p: player(p)['verify']['markers'][1].pop('example'),
+                 'quiet diagnostic is mandatory': lambda p: player(p)['args'].remove('--canonical-diagnostic-quiet'), 'pattern needs an example': lambda p: player(p)['verify']['markers'][1].pop('example'),
                  'why frames are not ledgered': lambda p: player(p).pop('frameCosts'), 'wrong driver selected': lambda p: player(p)['driver'].update(sources=['Ported Game/Assets/Scripts/Other.cs'])}
         for message, change in cases.items():
             with self.subTest(message=message):

@@ -13,20 +13,21 @@ namespace Kamidori.Scripting
 // battle targets, but its pictures go to the deferred source of the New Game
 // route (963): each one is prepared by the authored 0x1F9/0x249 that asks for it.
 // There is no look-ahead here, so a load reads none of them and unused battlers
-// take no memory. Protected collection pictures are never planned.
+// take no memory.
+// 964: a load that ends on the Field does the same with its map part. Native
+// 40FAA0 reloads only the slots that the save flags (877); every other picture
+// is read by the script command that asks for it.
 internal sealed partial class Sys4CanonicalSession
 {
     private readonly List<(int Resource,uint Key,bool Divided)> playPlan963=new();
-    internal int PlayImagesPlanned963{get;private set;}internal int PlayImagesProtected963{get;private set;}
-    // Returns the created targets. Field: the map part is prepared now, as before; the battle part is recorded.
-    // Other modes: both parts are recorded. Their minimap surfaces stay with the ordinary creation at 0x1F8.
+    internal int PlayImagesPlanned963{get;private set;}
+    // Returns the created targets. Outside the Field the minimap surfaces stay with the ordinary creation at 0x1F8.
     private int PlanPlayImages963(bool field,uint packedKey)
     {
-        bool record=!field;var scripts=field?Closure:Closure.Where(p=>p.Key!=Sys4CanonicalMapImages.DrawMiniMap).ToDictionary(p=>p.Key,p=>p.Value);
+        var scripts=field?Closure:Closure.Where(p=>p.Key!=Sys4CanonicalMapImages.DrawMiniMap).ToDictionary(p=>p.Key,p=>p.Value);
         Sys4NativeImageRgba Record(int id,uint key,bool divided){playPlan963.Add((id,key,divided));return Sys4NativeImageRgba.Deferred963;}
         var planned=Sys4CanonicalMapImages.Prepare(scripts,Device!,Raster,Sprite,Creator,Cold.Loader,
-            (id,divided)=>record?Record(id,packedKey,divided):PrepareImage!(id,divided),
-            (id,key)=>record?Record(id,key,false):PrepareKeyedImage!(id,key),Keys,true,()=>record=true);
+            (id,divided)=>Record(id,packedKey,divided),(id,key)=>Record(id,key,false),Keys,true);
         if(!planned.MapPrepared)throw new InvalidOperationException("Restored session requires its canonical map image closure.");
         if(field)MapImages=planned;
         return planned.TargetCreations;
@@ -34,14 +35,20 @@ internal sealed partial class Sys4CanonicalSession
     // After every picture plan of the load: what those prepare, or the menu owner (957) prepares at its command, stays theirs.
     private void DeferPlayImages963(Sys4PreparedNativeImagePreparation images)
     {
-        var collection=Sys4CanonicalMenuImages957.ProtectedSources(Core.Vm,Vfs);var deferred=images.EnableDeferral963();
+        var deferred=images.EnableDeferral963();
         foreach(var (id,key,divided) in playPlan963)
         {
-            if(Sys4CanonicalMenuImages957.ProtectedPicture(collection,id)||images.Excluded957(id)){PlayImagesProtected963++;continue;}
+            if(images.Excluded957(id))continue;
             if(Cold.Loader!.HasVariant(id,key,divided)||key==0&&!divided&&MenuImages957!.Admits(id))continue;
             deferred.Plan(id,key,divided,Keys.Next());PlayImagesPlanned963++;
         }
         playPlan963.Clear();deferred.Attach(Core.Vm,null);
+    }
+    // Prepares a planned picture that is still waiting, immediately before the command or the saved slot that loads it. An unreadable one throws here with its id.
+    internal void PreparePictureForCommand964(int id,uint key,bool divided)
+    {
+        if(!divided)MenuImages957?.Demand(id,key);
+        Cold.Images?.Deferred963?.Demand(id,key,divided);
     }
     // 666 0x086: a resource cursor is admitted only when it resolves through the single VFS to a CUR that decodes; decoded cursors are kept for the host presenter.
     private bool CursorAvailable963(int id)

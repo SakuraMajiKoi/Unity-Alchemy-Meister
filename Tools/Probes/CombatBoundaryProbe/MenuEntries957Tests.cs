@@ -43,7 +43,7 @@ internal static class MenuEntries957Tests
         for(int n=0;n<25;n++){int item=G(0x369B+floor*25+n);if(item==0)continue;int left=4-n%5,top=n/5;if(left<=x&&left+G(0x311818+item)>x&&top<=y&&top+G(0x311FE8+item)>y)return false;}
         return true;
     }).ToList();
-    // Admission without a game: only the classified ordinary variants, never a protected picture, and an unprepared image stays a clear refusal.
+    // Admission without a game: only the classified ordinary variants, and an unprepared image stays a clear refusal.
     internal static void Admission(string root,string output,string slot)
     {
         int checks=0;void Check(bool ok,string why){checks++;if(!ok)throw new InvalidDataException("Menu images 957: "+why);}
@@ -51,13 +51,10 @@ internal static class MenuEntries957Tests
         {
             var s=client.Session;var menu=s.MenuImages957!;var loader=s.Cold.Loader!;menu.AheadEnabled=false;
             string? Refusal(Action a){try{a();return null;}catch(Exception e)when(e is NotSupportedException or InvalidOperationException){return e.Message;}}
-            var sources=Sys4CanonicalMenuImages957.ProtectedSources(s.Core.Vm,s.Vfs);
-            Check(sources.Full.Count>0&&sources.Thumbnails.Count>0&&sources.Replay696!.Thumbnails.Count>0,"protected lists are populated");
-            Check(!sources.Full.Concat(sources.Thumbnails).Concat(sources.Replay696!.Thumbnails).Any(menu.Admits),"no protected picture is admitted");
-            int foreign=Enumerable.Range(1,60000).First(id=>!menu.Admits(id)&&!loader.HasVariant(id,0,false)&&!Sys4CanonicalMenuImages957.ProtectedPicture(sources,id)&&!sources.IsProtected(id));
+            // The lists of excluded collection pictures are gone (user decision 2026-12-24); only the classification decides.
+            int foreign=Enumerable.Range(1,60000).First(id=>!menu.Admits(id)&&!loader.HasVariant(id,0,false));
             int before=menu.OnDemand;menu.Demand(foreign,0);Check(menu.OnDemand==before&&!loader.HasVariant(foreign,0,false),"an unclassified id is not prepared");
             Check(Refusal(()=>loader.Resolve(foreign))=="Reached image source is not prepared: resource="+foreign,"the loader's refusal is unchanged");
-            int picture=sources.Full.First(id=>!loader.HasVariant(id,0,false));menu.Demand(picture,0);Check(menu.OnDemand==before&&Refusal(()=>loader.Resolve(picture))!=null,"a protected picture stays refused");
             var open=menu.Classified.Resources.Where(id=>!loader.HasVariant(id,0,false)).Take(3).ToArray();Check(open.Length==3,"unprepared classified images");
             menu.Demand(open[0],0xFF00FF00u);Check(menu.OnDemand==before,"another colour key is not prepared");
             var images=s.Cold.Images!;var prior=images.ExcludedPixelSource693;images.ExcludedPixelSource693=id=>id==open[0]||prior?.Invoke(id)==true;
@@ -156,7 +153,7 @@ internal static class MenuEntries957Tests
         Console.WriteLine((failures.Count==0?"PASS":"FAIL")+"957_MENU_EQUIVALENCE compared="+compared+" failures="+failures.Count);
         if(failures.Count!=0)throw new InvalidDataException("Menu equivalence 957:\n"+string.Join("\n",failures));
     }
-    internal static void Restore(string root,string output,int slot,Action<Sys4CanonicalRestoreClient832,int> use,Action<Sys4CanonicalSession>? beforeFirst962=null)
+    internal static void Restore(string root,string output,int slot,Action<Sys4CanonicalRestoreClient832,int> use,Action<Sys4CanonicalSession>? beforeFirst962=null,bool sceneSafety964=false)
     {
         Directory.CreateDirectory(output);
         string fixture="Ported Game\\Saves\\NativeImport710\\InputsA\\SAVE\\SAVE"+slot.ToString("00")+".DAT";
@@ -168,9 +165,9 @@ internal static class MenuEntries957Tests
                 var v=s.Core.Vm;var field=s.Closure[Sys4CanonicalSaveListingGuard.Field].Script;var save=Sys4CanonicalSaveListingGuard.ValidateSource(field,s.Closure[Sys4CanonicalSaveListingGuard.Save]);
                 var b=s.RestoreInputBridge834!;b.EnableFieldGuard(v,field);b.EnableSaveListing(save);b.SuppressEnteringConfirm834();v.AttachNativeSaveListing(new Sys4NativeSaveListing(empty));beforeFirst962?.Invoke(s);
                 v.ManagedInstruction+=(source,i)=>{if(ReferenceEquals(source,save)&&Sys4CanonicalSaveListingGuard.Forbidden(i))throw new InvalidOperationException("M957 live listing guard refused "+i.Opcode.ToString("X")+"@"+i.ByteOffset.ToString("X"));};
-            },prepareHostInput834:true,costs934:costs);
+            },prepareHostInput834:true,costs934:costs,sceneSafety964:sceneSafety964);
             Console.WriteLine("LOAD save "+slot+" mode "+prep.SavedMode834+" ms="+watch.ElapsedMilliseconds+" "+string.Join(" ",costs.Stages.Select(c=>c.Name+"="+c.Milliseconds.ToString("F0"))));
-            if(client.Session.MenuImages957 is {} menu)Console.WriteLine("MENUIMAGES admitted="+menu.AdmittedCount+" protectedExcluded="+menu.ProtectedExcluded+" files="+menu.ReadFiles+" fileBytes="+menu.ReadBytes+" fileWaitMs="+menu.ReadWaitMilliseconds.ToString("F1")+" appendUnmounted="+menu.Classified.AppendUnprepared.Count+" beforeInput="+menu.OnDemand+"+"+menu.Adopted+" plans "+string.Join(" ",menu.Classified.PerPlan.Select(x=>x.Key+"="+x.Value)));
+            if(client.Session.MenuImages957 is {} menu)Console.WriteLine("MENUIMAGES admitted="+menu.AdmittedCount+" files="+menu.ReadFiles+" fileBytes="+menu.ReadBytes+" fileWaitMs="+menu.ReadWaitMilliseconds.ToString("F1")+" appendUnmounted="+menu.Classified.AppendUnprepared.Count+" beforeInput="+menu.OnDemand+"+"+menu.Adopted+" plans "+string.Join(" ",menu.Classified.PerPlan.Select(x=>x.Key+"="+x.Value)));
             use(client,prep.SavedMode834??throw new InvalidDataException("saved mode"));
             if(Directory.EnumerateFileSystemEntries(empty).Any())throw new InvalidDataException("A file was written to the listing folder.");
         });

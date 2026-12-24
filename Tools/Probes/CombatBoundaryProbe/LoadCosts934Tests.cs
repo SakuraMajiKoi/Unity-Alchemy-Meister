@@ -15,10 +15,10 @@ internal static class LoadCosts934Tests
         Check(Refused<ArgumentException>(()=>cost.Record(""))&&reads==3&&cost.Stages.Count==2,"invalid label refused before observation");
         at=180;Check(Refused<InvalidOperationException>(()=>cost.Record("backwards"))&&cost.Stages.Count==2,"nonmonotonic observer refused without partial record");
         Check(Refused<ArgumentOutOfRangeException>(()=>new Sys4CanonicalLoadCosts934(()=>0,0)),"invalid frequency refused");
-        string[] allowed={Sys4CanonicalLoadCostRequest934.Flag,Sys4CanonicalSecondLoadRequest932.Flag,"--canonical-field-development","--canonical-title-development","--canonical-title-restore790-test","--canonical-title-restore836-startup-test","--canonical-original-workshop873","--canonical-diagnostic-quiet","--registered-scene-safety","--canonical-field-report","isolated-root"};
+        string[] allowed={Sys4CanonicalLoadCostRequest934.Flag,Sys4CanonicalSecondLoadRequest932.Flag,"--canonical-field-development","--canonical-title-development","--canonical-title-restore790-test","--canonical-title-restore836-startup-test","--canonical-original-workshop873","--canonical-diagnostic-quiet","--canonical-field-report","isolated-root"};
         Check(Sys4CanonicalLoadCostRequest934.Read(allowed),"explicit guarded same-route profiler admitted");
         Check(!Sys4CanonicalLoadCostRequest934.Read(Array.Empty<string>()),"default unchanged");
-        foreach(string missing in new[]{Sys4CanonicalSecondLoadRequest932.Flag,"--canonical-diagnostic-quiet","--registered-scene-safety","--canonical-title-restore836-startup-test"})
+        foreach(string missing in new[]{Sys4CanonicalSecondLoadRequest932.Flag,"--canonical-diagnostic-quiet","--canonical-title-restore836-startup-test"})
             Check(Refused<ArgumentException>(()=>Sys4CanonicalLoadCostRequest934.Read(allowed.Where(a=>a!=missing).ToArray())),"missing role/guard refuses");
         Check(Refused<ArgumentException>(()=>Sys4CanonicalLoadCostRequest934.Read(allowed.Append(Sys4CanonicalRepeatedLoadRequest933.Flag).ToArray())),"manual user role cannot profile");
         Check(Refused<ArgumentNullException>(()=>Sys4CanonicalLoadCostRequest934.Read(null!)),"null arguments refuse");

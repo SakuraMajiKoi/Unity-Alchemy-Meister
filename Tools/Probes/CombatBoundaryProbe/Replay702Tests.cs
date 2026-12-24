@@ -20,12 +20,9 @@ internal static class Replay702Tests
   Check(!Sys4CanonicalReplayPlayback698.AllowsPreparedMusic702(true,true,admitted,sameId),"same ID and script but foreign resolved object refused");
   Check(!Sys4CanonicalReplayPlayback698.AllowsPreparedMusic702(true,true,other,other),"other ID refused even same reference");
   Check(!Sys4CanonicalReplayPlayback698.AllowsPreparedMusic702(true,true,sameId,admitted),"old entry object refused after fresh admission");
-  var admission=Sys4CanonicalRegisteredSources.Read(vfs);bool refused=false;
-  try{admission.DemandNumeric(admitted.NumericId);}catch(Sys4CanonicalRegisteredSources.AdmissionFailure){refused=true;}
-  Check(refused,"global registered root guard remains closed");admission.DemandNumeric(52);Check(true,"ordinary dependency admission unchanged");
-  var args=new[]{"--canonical-field-development","--canonical-title-development","--canonical-room689","--canonical-appendix691","--canonical-gallery693","--canonical-replay696","--canonical-replay-playback698",Sys4UserRoomPresentation700.Flag,"--canonical-replay702-prepare"};
-  refused=false;try{Sys4UserRoomPresentation700.Read(args);}catch(ArgumentException){refused=true;}Check(refused,"guarded preparation cannot be combined with user mode");
+  var admission=Sys4CanonicalRegisteredSources.Read(vfs);admission.DemandNumeric(admitted.NumericId);
+  Check(admission.IsRegistered(admitted.NumericId),"a registered root is admitted like every script (user decision 2026-12-24)");admission.DemandNumeric(52);Check(true,"ordinary dependency admission unchanged");
   File.WriteAllText(Path.Combine(output,"prepared-music-policy.json"),JsonSerializer.Serialize(new{status="PASS",checks,scope="Synthetic source-instance/live-origin/default-off/stale/root-only capability and unchanged real registry numeric refusal; user/diagnostic incompatibility. No protected scene text/media lookup or native promotion."},new JsonSerializerOptions{WriteIndented=true}));
-  Room700PolicyTests.Run(root,output);Replay698Tests.Run(root,output);
+  SceneOption964Tests.Run(output);Replay698Tests.Run(root,output);
  }
 }

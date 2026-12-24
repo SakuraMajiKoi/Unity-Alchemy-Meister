@@ -12,9 +12,9 @@ using Use=Kamidori.Scripting.Sys4NativeCatalogUse952;
 // Independent review: 952 and 955 together, guards of 955, lifetime. Counts, hashes and states only.
 internal static partial class NativeSaveReload954Tests
 {
-    private static Owner Detached955(Sys4CanonicalSession s,bool user)
+    private static Owner Detached955(Sys4CanonicalSession s)
     {
-        var o=(Owner)Activator.CreateInstance(typeof(Owner),BindingFlags.Instance|BindingFlags.NonPublic,null,new object[]{s,user},null)!;
+        var o=(Owner)Activator.CreateInstance(typeof(Owner),BindingFlags.Instance|BindingFlags.NonPublic,null,new object[]{s},null)!;
         var b=Live.Get<byte[]>(o,"buffer");for(int n=0;n<b.Length;n++)b[n]=(n&3) switch{0=>201,1=>7,2=>133,_=>255};return o;
     }
     internal static void Review(string root,string output,int slotNumber)
@@ -26,35 +26,28 @@ internal static partial class NativeSaveReload954Tests
         Action<Store.Step,string>? disturb=null;var store=Store.OpenIsolatedTest(true,folder,(s,p)=>disturb?.Invoke(s,p));Check(store.Recover().Count==0,"genuine shared files need no recovery");
         var profile=Sys4NativeSharedProfile952.Prepare(File952(folder,"SAVE.DAT"),File952(folder,"SAVE.BAK"),File952(folder,"RT.DAT"),Use.FromInstallation(vfs,index,Sys4NativeCatalogKey952.Generate(952)),identity,Budget,Budget,Budget);
         using var session=new Session(root,output,"R",S.Read(Path.Combine(saves,$"SAVE{slotNumber:00}.DAT")),ini,null!,null!,null,null,"",town,profile);var vm=session.Vm;var live=session.Client.Session;
-        bool installed=live.StoryRefusal946 is{Installed:true};Console.WriteLine("NOTE story refusal installed="+installed);
-        var main=Owner.Attach(live,true);var owners=new List<(string Id,Owner Owner,bool Black,Action? BeforeTake,Action? AfterTake)>();int sceneNonZero=0;string direct="";
+        var main=Owner.Attach(live);var owners=new List<(string Id,Owner Owner,bool Black,Action? BeforeTake,Action? AfterTake)>();int sceneNonZero=0;string direct="";
         string Prop(string n)=>"<"+n+">k__BackingField";object Raw(Type t)=>RuntimeHelpers.GetUninitializedObject(t);
         vm.ManagedInstruction+=(_,i)=>
         {
             if(i.Opcode!=0x32||i.ByteOffset!=0x2F14||owners.Count!=0)return;
             live.Device!.Targets.TryReadCurrentPhysicalKey(2,out ulong key);var scene=new byte[Sth.SourceBytes];live.Raster.Read(key,scene);for(int n=0;n<scene.Length;n++)if((n&3)!=3&&scene[n]!=0)sceneNonZero++;direct=S.Sha(Sth.Encode(Sth.Shrink(scene)));
-            void Case(string id,bool user,bool black,Action? on,Action? off,Action? beforeTake=null,Action? afterTake=null)
-            {on?.Invoke();var o=Detached955(live,user);try{o.CopyScene();}finally{off?.Invoke();}owners.Add((id+(user?" (user)":" (agent)"),o,black,beforeTake,afterTake));Check(o.SceneReads==(o.Refusal==null&&Live.Get<Owner.Presentation>(o,"shown")==Owner.Presentation.Game?1:0),"~"+id+" reads the surface only for a game picture");}
+            void Case(string id,bool black,Action? on,Action? off,Action? beforeTake=null,Action? afterTake=null)
+            {on?.Invoke();var o=Detached955(live);try{o.CopyScene();}finally{off?.Invoke();}owners.Add((id,o,black,beforeTake,afterTake));Check(o.SceneReads==(o.Refusal==null&&Live.Get<Owner.Presentation>(o,"shown")==Owner.Presentation.Game?1:0),"~"+id+" reads the surface only for a game picture");}
             void Opaque(bool on)=>vm.OpaqueNativePresentation698=on?()=>true:null;var records=live.Host.SuppressPhysicalRecords691;void Field(object o,string n,object? v)=>Live.Set(o,Prop(n),v);
-            foreach(bool user in new[]{false,true})
-            {
-                Case("no guard",user,!user&&!installed,null,null);
-                Case("opaque guard at the copy, removed later",user,true,()=>Opaque(true),()=>Opaque(false));
-                Case("opaque guard only at the save",user,true,null,null,()=>Opaque(true),()=>Opaque(false));
-                Case("suppressed records at the copy",user,true,()=>live.Host.SuppressPhysicalRecords691=()=>true,()=>live.Host.SuppressPhysicalRecords691=records);
-                Case("suppressed records only at the save",user,true,null,null,()=>live.Host.SuppressPhysicalRecords691=()=>true,()=>live.Host.SuppressPhysicalRecords691=records);
-                Case("guard used earlier, text was read",user,true,()=>Field(vm,"OpaqueNativeTextReads698",1),()=>Field(vm,"OpaqueNativeTextReads698",0));
-                Case("text read under a guard between copy and save",user,true,null,null,()=>Field(vm,"OpaqueNativeTextReads698",1),()=>Field(vm,"OpaqueNativeTextReads698",0));
-                Case("story guard",user,true,()=>Field(live,"RestoreStoryGuard892",Raw(typeof(Sys4CanonicalRestoreStoryGuard892))),()=>Field(live,"RestoreStoryGuard892",null));
-                Case("replay origin without active quarantine",user,!user,()=>Field(live,"ReplayPlayback698",Raw(typeof(Sys4CanonicalReplayPlayback698))),()=>Field(live,"ReplayPlayback698",null));
-                Case("appendix origin",user,!user,()=>Field(live,"Appendix691",Raw(typeof(Sys4CanonicalAppendix691))),()=>Field(live,"Appendix691",null));
-                Case("user story restore",user,!user,()=>Field(live,"RestoreUserStoryPrepared899",true),()=>Field(live,"RestoreUserStoryPrepared899",false));
-                var resolver=vm.ExternalScriptResolver!;Case("story refusal replaced",user,!user,()=>vm.ExternalScriptResolver=id=>resolver(id),()=>vm.ExternalScriptResolver=resolver);
-            }
-            Opaque(true);Opaque(false);Console.WriteLine("NOTE an opaque guard that was on and off again without a text read decides: agent="+Owner.Decide(live,false)+" user="+Owner.Decide(live,true));
+            // Black only while something hides the scene; the origin rules and the agent/user difference are gone (user decision 2026-12-24).
+            Case("no guard",false,null,null);
+            Case("opaque guard at the copy, removed later",true,()=>Opaque(true),()=>Opaque(false));
+            Case("opaque guard only at the save",true,null,null,()=>Opaque(true),()=>Opaque(false));
+            Case("suppressed records at the copy",true,()=>live.Host.SuppressPhysicalRecords691=()=>true,()=>live.Host.SuppressPhysicalRecords691=records);
+            Case("suppressed records only at the save",true,null,null,()=>live.Host.SuppressPhysicalRecords691=()=>true,()=>live.Host.SuppressPhysicalRecords691=records);
+            Case("guard used earlier, text was read",false,()=>Field(vm,"OpaqueNativeTextReads698",1),()=>Field(vm,"OpaqueNativeTextReads698",0));
+            Case("text read under a guard between copy and save",false,null,null,()=>Field(vm,"OpaqueNativeTextReads698",1),()=>Field(vm,"OpaqueNativeTextReads698",0));
+            Case("story guard",true,()=>Field(live,"RestoreStoryGuard892",Raw(typeof(Sys4CanonicalRestoreStoryGuard892))),()=>Field(live,"RestoreStoryGuard892",null));
+            Opaque(true);Opaque(false);Console.WriteLine("NOTE an opaque guard that was on and off again decides: "+Owner.Decide(live));
         };
         Live.ReachSave(session.Client,town);uint random=vm.RandomState;
-        Check(owners.Count==24&&sceneNonZero>100000,"the live scene is not black: "+sceneNonZero+" non-zero channel values; guard cases="+owners.Count);
+        Check(owners.Count==8&&sceneNonZero>100000,"the live scene is not black: "+sceneNonZero+" non-zero channel values; guard cases="+owners.Count);
         var black=Sth.BlackFile();var taken=new List<(string Id,bool Black,Owner.Snapshot Snap,string Sha)>();
         foreach(var x in owners)
         {
@@ -66,7 +59,7 @@ internal static partial class NativeSaveReload954Tests
         Exception? off=null;var other=new Thread(()=>{try{main.TakeAtSave();}catch(Exception e){off=e;}});other.Start();other.Join();Check(off is InvalidOperationException&&main.Refusal==null,"TakeAtSave off the game thread: "+(off?.GetType().Name??"accepted")+" "+off?.Message);
         // Overdrawn surface195 on one detached owner: refused before anything is drawn.
         {
-            var o=Detached955(live,true);Live.Set(o,"copied",true);Live.Set(o,"shown",Owner.Presentation.Game);Live.Set(o,"thumbnail",Live.Get<object>(main,"thumbnail"));Live.Set(o,"thumbnailVersion",Live.Get<ulong>(main,"thumbnailVersion")+1);
+            var o=Detached955(live);Live.Set(o,"copied",true);Live.Set(o,"shown",Owner.Presentation.Game);Live.Set(o,"thumbnail",Live.Get<object>(main,"thumbnail"));Live.Set(o,"thumbnailVersion",Live.Get<ulong>(main,"thumbnailVersion")+1);
             Exception? why=null;try{o.TakeAtSave();}catch(Exception e){why=e;}Check(why is NotSupportedException&&why.Message.Contains("replacement picture")&&Live.Get<object?>(o,"buffer")==null&&vm.RandomState==random,"catalogue picture case: "+why?.GetType().Name+" "+why?.Message);
         }
         var snapshot=main.TakeAtSave();string wanted=S.Sha(snapshot.EncodeFile());Check(vm.RandomState==random&&wanted==direct,"the picture is taken before the save begins and draws nothing");

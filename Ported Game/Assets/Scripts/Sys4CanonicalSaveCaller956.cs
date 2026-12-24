@@ -45,7 +45,7 @@ internal static class Sys4CanonicalSaveCaller956
     }
     // In the restore hook, before the first frame. The menu lists and writes the
     // own folder; Thumbnails decides which pictures may be seen.
-    internal static void Attach(Sys4CanonicalSession session,Sys4Script save,Sys4DevelopmentSaves956 saves,int drawMode,byte[] index,bool userPresentation)
+    internal static void Attach(Sys4CanonicalSession session,Sys4Script save,Sys4DevelopmentSaves956 saves,int drawMode,byte[] index)
     {
         if(session==null||save==null||saves==null)throw new ArgumentNullException();
         var vm=session.Core.Vm;Sys4CanonicalLoadCaller736.Validate(save);Sys4CanonicalLoadCaller736.RequireSources(session.Vfs);
@@ -54,7 +54,7 @@ internal static class Sys4CanonicalSaveCaller956
         vm.AttachNativeSaveThumbnail735(Thumbnails(session,saves,drawMode,true));
         vm.ArmNativeSaveMenu956(save,slot=>slot>=0&&slot<Sys4NativeSaveStore949.SlotCount);
         var bridge=session.RestoreInputBridge834??throw new InvalidOperationException("Save956 requires the restored production input bridge.");
-        bridge.EnableSaveMenu956(vm,save);saves.Bind(session,userPresentation);
+        bridge.EnableSaveMenu956(vm,save);saves.Bind(session);
         vm.ManagedInstruction+=(actual,i)=>{
             if(ReferenceEquals(actual,save)&&Sys4CanonicalSaveListingGuard.Forbidden(i)&&!EffectAllowed(vm,actual,i))
                 throw new InvalidOperationException("Save956 effect refused: "+i.Opcode.ToString("X")+"@"+i.ByteOffset.ToString("X"));

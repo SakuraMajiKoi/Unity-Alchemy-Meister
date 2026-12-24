@@ -37,7 +37,7 @@ internal sealed partial class Sys4CanonicalSession
             CaptureNativeRestorePresentation897,bytes=>restoreFirstFrame828=(byte[])bytes.Clone());
     }
     internal void CaptureNativeRestorePresentation897(byte[] bytes)
-    {if(RestoreStoryGuard892!=null)RestoreStoryGuard892.Capture(bytes);else Raster.Read(Sys4CanonicalDeviceStack.BackbufferKey,bytes);}
+    {if(RestoreStoryGuard892!=null)RestoreStoryGuard892.Capture(bytes);else if(SceneSafety964?.TryCapture(bytes)!=true)Raster.Read(Sys4CanonicalDeviceStack.BackbufferKey,bytes);}
     private void BeforeRestorePresent828()
     {if(restorePublication828 is {PublishedFrames:0})restorePublication828.BeforePresent();restorePresenter834?.BeforePresent?.Invoke();}
     private void AfterRestorePresent828()

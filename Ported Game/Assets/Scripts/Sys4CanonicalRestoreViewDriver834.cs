@@ -50,7 +50,7 @@ internal sealed class Sys4CanonicalRestoreViewDriver834:ISys4CanonicalRestoreDri
         workshopEffects919=Array.IndexOf(args,"--canonical-workshop919-effects")>=0;
         if(workshopEffects919&&(report.Length==0||Array.IndexOf(args,"--canonical-original-workshop873")<0||
             Array.IndexOf(args,"--canonical-title-restore790-test")<0||Array.IndexOf(args,"--canonical-title-restore836-startup-test")<0||
-            Array.IndexOf(args,"--registered-scene-safety")<0||Array.Exists(args,a=>a.StartsWith("--canonical-user-",StringComparison.Ordinal))))
+            Array.Exists(args,a=>a.StartsWith("--canonical-user-",StringComparison.Ordinal))))
             throw new ArgumentException("Workshop919 requires its exclusive guarded original32 Title-load diagnostic.");
         if(report.Length!=0)journal=new Sys4CanonicalFrameJournal(Path.Combine(report,"restore834-frame-journal.tsv"));
     }

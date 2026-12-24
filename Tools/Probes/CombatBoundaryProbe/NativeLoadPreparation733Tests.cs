@@ -26,13 +26,7 @@ internal static class NativeLoadPreparation733Tests
             {
                 byte[] file=File.ReadAllBytes(path);var slot=Sys4NativeSaveSlot710.Read(Sys4NativeSaveContainer710.Read(file,Budget));
                 slots++;frames+=slot.Frames.Length;
-                bool protectedSource=slot.Frames.Any(f=>!registered.CanPrepareCold(unchecked((int)f.ScriptId))||vfs.GetNumericLogicalId(unchecked((int)f.ScriptId)).EndsWith("SC5300.BIN",StringComparison.OrdinalIgnoreCase));
-                if(protectedSource)
-                {
-                    Refuse(()=>Sys4NativeLoadPreparation733.Prepare(vfs,file,ini,Arity,Budget,Budget),"protected saved frame requires reconstructed origin capability");
-                    Check(File.ReadAllBytes(path).AsSpan().SequenceEqual(file),"refused protected slot immutable");
-                    summary.Add(new{fixture=Path.GetRelativePath(root,path),status="REFUSED_PROTECTED_SOURCE_BEFORE_RESOLUTION"});protectedRefusals++;continue;
-                }
+                // Registered scenes and SC5300 prepare like every other saved frame (user decision 2026-12-24).
                 var prepared=Sys4NativeLoadPreparation733.Prepare(vfs,file,ini,Arity,Budget,Budget);
                 preparedSlots++;
                 var vm=prepared.Candidate;seed??=file;seedIni??=ini;first??=prepared;

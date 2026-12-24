@@ -5,7 +5,7 @@ internal static class SharedMenuRequest926Tests
     internal static void Run(string output)
     {
         int checks=0;void Check(bool b,string why){checks++;if(!b)throw new InvalidDataException("Shared926 role: "+why);}
-        var required=new[]{"--canonical-field-development","--canonical-title-development","--canonical-title-restore790-test","--canonical-title-restore836-startup-test","--canonical-shared-startup767-test","--canonical-original-workshop873","--canonical-diagnostic-quiet","--registered-scene-safety","--canonical-field-report"};
+        var required=new[]{"--canonical-field-development","--canonical-title-development","--canonical-title-restore790-test","--canonical-title-restore836-startup-test","--canonical-shared-startup767-test","--canonical-original-workshop873","--canonical-diagnostic-quiet","--canonical-field-report"};
         string[] valid=required.Append(Sys4CanonicalSharedMenuRequest926.Flag).ToArray();
         Check(!Sys4CanonicalSharedMenuRequest926.Read(Array.Empty<string>()),"default inactive");Check(Sys4CanonicalSharedMenuRequest926.Read(valid),"strict guarded role");
         foreach(string missing in required)

@@ -60,8 +60,8 @@ internal static class NativeLoadTransitions717Tests
                 Check(sequence.CurrentPhase==Sys4NativeLoadSequence713.Phase.Callback&&!sequence.IsCurrentActivation(preview),"callback preview is nonmutating");
                 if(vm.NativeSavedCallbackLocals717!.Count(0)>0&&preview.Frame.Owner.LocalIntegerCount>0){vm.SetLocalInteger(0,717);Check(preview.Frame.Owner.LocalIntegers[0]==0,"callback local owner distinct from saved frame");}
                 int calls=0;
-                Refuse(()=>vm.StageNativeSaveCallbackReturn717(new NamedCatalog("SC5300.BIN"),id=>{calls++;return Resolve(id).Source;}),"callback return quarantine before resolution");
-                Check(calls==0&&ReferenceEquals(old,vm.NativeSavedSource716(0)),"quarantine never opens next source or replaces callback");
+                Refuse(()=>vm.StageNativeSaveCallbackReturn717(new NamedCatalog(""),id=>{calls++;return Resolve(id).Source;}),"callback return without a catalogue name before resolution"); // no refusal by script name (user decision 2026-12-24)
+                Check(calls==0&&ReferenceEquals(old,vm.NativeSavedSource716(0)),"the refusal never opens next source or replaces callback");
                 Refuse(()=>vm.StageNativeSaveCallbackReturn717(vfs,id=>{byte[] b=Resolve(id).Source.ToArray();b[0]^=1;return b;}),"bad saved source preserves callback");
                 Check(sequence.CurrentPhase==Sys4NativeLoadSequence713.Phase.Callback&&vm.NativeSavedCallbackStaged717&&ReferenceEquals(old,vm.NativeSavedSource716(0)),"failed callback return leaves phase/source unchanged");
                 Refuse(()=>vm.StepFrame(),"callback staging is not callback execution");
@@ -85,7 +85,7 @@ internal static class NativeLoadTransitions717Tests
                 if(preview.Next.HasValue)
                 {
                     int calls=0;
-                    Refuse(()=>vm.StageNativeSaveMarker717(60,new NamedCatalog("SC5300.BIN"),id=>{calls++;return Resolve(id).Source;}),"next context quarantine before resolution");
+                    Refuse(()=>vm.StageNativeSaveMarker717(60,new NamedCatalog(""),id=>{calls++;return Resolve(id).Source;}),"next context without a catalogue name before resolution");
                     Check(calls==0&&sequence.SelectedSlot==n&&entry.Progress==7,"failed next-source admission is atomic");
                     Refuse(()=>vm.StageNativeSaveMarker717(60,vfs,id=>{byte[] b=Resolve(id).Source.ToArray();b[0]^=1;return b;}),"next context source hash");
                     Check(sequence.SelectedSlot==n&&vm.NativeSavedInstructionByte716==60&&entry.Progress==7&&vm.NativeSavedSource716(n+1)==null,"bad next source leaves canonical context and control unchanged");

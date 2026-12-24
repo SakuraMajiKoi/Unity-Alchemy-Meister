@@ -51,7 +51,7 @@ internal static class CanonicalScenarioStages606Tests
         for(var at=0;at<blob.Length;at+=8){w.Write((byte)255);w.Write(blob,at,Math.Min(8,blob.Length-at));}
         return stream.ToArray();
     }
-    internal static void Run(string output,bool deferMode=false)
+    internal static void Run(string output)
     {
         Directory.CreateDirectory(output);var checks=0;var order=new List<string>();
         void Check(bool ok,string name){checks++;if(!ok)throw new InvalidOperationException("ScenarioStages606: "+name);}
@@ -109,14 +109,14 @@ internal static class CanonicalScenarioStages606Tests
         var scriptIdentities=new Sys4CanonicalScriptIdentityCatalog();
         var adv=Sys4CanonicalAdvText.Prepare(vm,layouts,writer,font,registry,Settings(),vfs,Sys4ScriptParser.Parse(Script(2)),new[]{0},closure,unparsable,
             null,null,new SortedSet<uint>(),new List<uint[]>(),strings=>{order.Add("direct");if(directFailure!=null)throw directFailure;Check(strings.Count==0,"empty scenario requests no direct payload");return Array.Empty<int>();},
-            Array.Empty<Sys4PreparedNativeDirectText>(),()=>{order.Add("before");before?.Invoke();},load=>{order.Add("loaded");callbacks++;observed=load;if(observerFailure!=null)throw observerFailure;},scriptIdentities,deferRegisteredDependency:deferMode?id=>id is 1004 or 1010:null);
+            Array.Empty<Sys4PreparedNativeDirectText>(),()=>{order.Add("before");before?.Invoke();},load=>{order.Add("loaded");callbacks++;observed=load;if(observerFailure!=null)throw observerFailure;},scriptIdentities);
         var registration=checked(ReplaySceneCatalog.TableBase+(uint)(ReplaySceneCatalog.FirstCategory*ReplaySceneCatalog.CategoryStride+ReplaySceneCatalog.FirstSlot));
         vfs.Numeric.Clear();Check(adv.PrepareScenario(9999)==null&&vfs.Numeric.Count==0&&order.Count==0,"non-event has no callbacks or VFS work");
-        vm.SetGlobalInteger(registration,1001);Check(adv.PrepareScenario(1001)==null&&vfs.Numeric.Count==0&&order.Count==0,"registered event returns before hook and VFS");vm.SetGlobalInteger(registration,0);
-        before=()=>vm.SetGlobalInteger(registration,1001);var blocked=false;
-        try{adv.PrepareScenario(1001);}catch(NotSupportedException){blocked=true;}
-        Check(blocked&&vfs.Numeric.Count==0&&callbacks==0&&scriptIdentities.Count==0,"registration changed by before hook rejected before VFS and provenance");
-        vm.SetGlobalInteger(registration,0);before=null;order.Clear();
+        // User decision 2026-12-24: a registered scene is prepared like an event. Before, a registered root returned
+        // null, and a registered child stopped the preparation of its caller.
+        vm.SetGlobalInteger(registration,1002);var scene=adv.PrepareScenario(1002);
+        Check(scene?.NumericId==1002&&closure.Count==1&&observed!.Added.SequenceEqual(new[]{1002})&&callbacks==1,"a registered scene that is no event is prepared at its call");
+        closure.Remove(1002);vm.SetGlobalInteger(registration,0);vfs.Numeric.Clear();order.Clear();callbacks=0;
         var result=adv.PrepareScenario(1001);Check(result?.NumericId==1001&&closure.Count==2&&observed!=null,"root and child closure admitted");
         Check(order.SequenceEqual(new[]{"before","direct","loaded"}),"hook preparation observer order");
         var load=observed!;Check(load.Added.SequenceEqual(new[]{1001,1002})&&load.TextNodes.SequenceEqual(new[]{0}),"numeric closure and valid live node");
@@ -127,23 +127,12 @@ internal static class CanonicalScenarioStages606Tests
         Check(load.MusicMilliseconds==0&&load.PreloadMilliseconds==0,"direct ADV call does not fabricate session/bootstrap timings");
         vfs.Numeric.Clear();order.Clear();adv.PrepareScenario(1001);
         Check(vfs.Numeric.Count==0&&observed!.Added.Count==0&&callbacks==2,"cached root is still a load boundary without duplicate resolution");
-        vm.SetGlobalInteger(registration,1004);vfs.Numeric.Clear();order.Clear();blocked=false;
-        if(deferMode)
-        {
-            var admitted=adv.PrepareScenario(1003);
-            Check(admitted?.NumericId==1003&&observed!.DeferredProtectedDependencies.SetEquals(new[]{1004}),"ordinary root admitted with opaque deferred optional child");
-            Check(!vfs.Numeric.Contains(1004)&&!closure.ContainsKey(1004)&&callbacks==3,"protected child never resolved/read/parsed/prepared; ordinary load callback completes");
-            var guard=new Sys4CanonicalScenarioSourceGuard(vm,vfs);vfs.Numeric.Clear();
-            var callVm=new Sys4Vm();
-            callVm.ExternalScriptResolver=id=>{guard.DemandUnregistered(id);var e=vfs.ResolveNumeric(id);return new Sys4ResolvedScript(id,e.LogicalId,Sys4ScriptParser.Parse(e.ReadAllBytes()));};
-            callVm.StartRootScript(admitted!.Script,"OWNED-1003.BIN");var stopped=callVm.StepFrame(10);
-            Check(stopped.StopReason==Sys4VmStopReason.InvalidOperand&&vfs.Numeric.Count==0,"actual attempted protected call still fails before VFS access");
-            File.WriteAllText(Path.Combine(output,"scenario-deferred683.json"),JsonSerializer.Serialize(new{status="PASS",checks,scope="Owned no-text/no-image scripts: root/before-hook refusal retained, optional child deferred before VFS, actual child execution refused before VFS. Native/Unity/gameplay acceptance separate."}));
-            Console.WriteLine($"PASS {checks} deferred scenario isolation checks");return;
-        }
-        try{adv.PrepareScenario(1003);}catch(NotSupportedException){blocked=true;}
-        Check(blocked&&!vfs.Numeric.Contains(1004)&&callbacks==2,"registered child rejected before its VFS access; no completion callback");
-        Check(closure.ContainsKey(1003)&&!closure.ContainsKey(1004),"partial closure mutation on failure preserved");vm.SetGlobalInteger(registration,0);
+        vm.SetGlobalInteger(registration,1004);vfs.Numeric.Clear();order.Clear();
+        var admitted=adv.PrepareScenario(1003);
+        Check(admitted?.NumericId==1003&&observed!.DeferredRegisteredScenes.SetEquals(new[]{1004})&&callbacks==3,"a registered child waits for its own call");
+        Check(!vfs.Numeric.Contains(1004)&&!closure.ContainsKey(1004),"nothing of the child is read before its call");
+        adv.PrepareScenario(1004);Check(closure.ContainsKey(1004)&&callbacks==4&&observed!.Added.SequenceEqual(new[]{1004}),"the child's own call prepares it");
+        closure.Remove(1004);callbacks=2;vm.SetGlobalInteger(registration,0);
         directFailure=new IOException("Owned direct preparation failure");var retained=false;var reopen=adv.Text.LoadBoundaryReopenCount;
         try{adv.PrepareScenario(1001);}catch(IOException ex){retained=ReferenceEquals(ex,directFailure);}
         Check(retained&&callbacks==2,"direct failure preserves identity and suppresses observer");directFailure=null;
@@ -160,12 +149,11 @@ internal static class CanonicalScenarioStages606Tests
         Check(order.SequenceEqual(new[]{"before","direct","loaded"})&&callbacks==6,"table closure callback ordering unchanged");
         vfs.Numeric.Clear();order.Clear();adv.PrepareScenario(1005);
         Check(vfs.Numeric.Count==0&&observed!.CallTableQueries==0&&observed.LiteralWriteScriptsIndexed==0&&callbacks==7,"repeat cached load creates no persistent literal index or VFS work");
-        vm.SetGlobalInteger(registration,1010);vfs.Numeric.Clear();blocked=false;
-        try{adv.PrepareScenario(1009);}catch(NotSupportedException){blocked=true;}
-        Check(blocked&&vfs.Numeric.SequenceEqual(new[]{1009,1009})&&callbacks==7&&closure.ContainsKey(1009)&&!closure.ContainsKey(1010),"literal-table registered child still refused before VFS and observer, partial mutation retained");
+        vm.SetGlobalInteger(registration,1010);vfs.Numeric.Clear();adv.PrepareScenario(1009);
+        Check(vfs.Numeric.SequenceEqual(new[]{1009,1009})&&callbacks==8&&closure.ContainsKey(1009)&&!closure.ContainsKey(1010)&&observed!.DeferredRegisteredScenes.SetEquals(new[]{1010}),"a registered child from a literal table waits for its call too");
         vm.SetGlobalInteger(registration,0);
         Check(vm.RandomState==rng&&raster.SourcePreparationCount==0&&recorded.Journal.Count==0&&samples==1,"table preparation leaves RNG, source upload and clock journal unchanged");
-        Check(scriptIdentities.Count==8,"provenance covers admitted scripts including retained partial closure, never guarded children or recipe-only parses");
+        Check(scriptIdentities.Count==10,"provenance covers admitted scripts, with the scene 1002 and the child 1004 that this test prepared alone, never waiting children or recipe-only parses: "+scriptIdentities.Count);
         foreach(var pair in closure)
         {
             var sourceIdentity=scriptIdentities.Require(pair.Value.Script);var entry=vfs.Entries[pair.Key];

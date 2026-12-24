@@ -21,8 +21,8 @@ internal sealed class Sys4PreparedNativeDirectTextState
         if(!sources.SourceSetupAllowed||packets==null||(packets.Length==0?emptyFormat is not (1 or 5 or 6):packets[0]==null)||currentReference==null||currentReference.Length!=20)
             throw new ArgumentException("Explicit inactive direct font pool/source/reference owner required.");
         this.vm=vm;this.sources=sources;this.packets=new List<Sys4PreparedNativeDirectGlyph>(packets);reference=(byte[])currentReference.Clone();
-        Format=packets.Length==0?emptyFormat!.Value:packets[0].Glyph.Format;
-        foreach(var packet in packets)if(packet==null||packet.Glyph.Format!=Format)
+        Format=packets.Length==0?emptyFormat!.Value:packets[0].Format964;
+        foreach(var packet in packets)if(packet==null||packet.Format964!=Format)
             throw new NotSupportedException("Native mixed-format cache/reset ownership remains required.");
         Native35598=native35598;Native3147C=native3147C;
     }
@@ -96,7 +96,7 @@ internal sealed class Sys4PreparedNativeDirectTextState
     internal int AddPreparedPacket(Sys4PreparedNativeDirectGlyph packet)
     {
         //Setup-only append; existing IDs and decorated residency are unchanged.
-        if(!sources.SourceSetupAllowed||packet==null||packet.Glyph.Format!=Format)throw new InvalidOperationException("Inactive same-format prepared glyph packet required.");
+        if(!sources.SourceSetupAllowed||packet==null||packet.Format964!=Format)throw new InvalidOperationException("Inactive same-format prepared glyph packet required.");
         packets.Add(packet);return packets.Count;
     }
     internal byte ReferenceByte(int offset)=>reference[offset];
@@ -332,7 +332,7 @@ internal sealed class Sys4PreparedNativeDirectText:ISys4PreparedNativeTextComman
             {
                 if(extentMode==1&&(effect==0||aspect<=1)&&(character<0x20||character==0x7f||!baseFont.HasGlyph953(character,0)))return false;
             }
-            else if(!selectedPackets.TryGetValue(character,out var id)||effect!=0&&!shared.Packet(id).Glyph.HasBitmap)return false;
+            else if(!selectedPackets.TryGetValue(character,out var id)||effect!=0&&shared.Packet(id).KnownWithoutBitmap964)return false;
         }
         return true;
     }
@@ -390,8 +390,27 @@ internal sealed class Sys4PreparedNativeDirectText:ISys4PreparedNativeTextComman
             var character=Character(bytes,length,ref at);
             if(Blank(character)){if(extentMode==1&&(effect==0||aspect<=1))Extent(character);continue;}
             if(!selectedPackets.TryGetValue(character,out var id))throw new NotSupportedException("Native current direct glyph query remains unprepared.");
-            if(effect!=0&&!shared.Packet(id).Glyph.HasBitmap)throw new NotSupportedException("Native zero-bitmap cache allocation policy remains unrecovered.");
+            if(effect!=0&&shared.Packet(id).KnownWithoutBitmap964)throw new NotSupportedException(ZeroBitmap964);
         }
+    }
+    private const string ZeroBitmap964="Native zero-bitmap cache allocation policy remains unrecovered.";
+    // 964: asks Windows for the glyphs this string needs and no earlier use asked for, before the draw changes anything:
+    // direct glyphs of effect0, decorated ones only on a ring miss. One facts scope for the string.
+    private void AnswerGlyphs964(byte[] bytes,int length)
+    {
+        var scope=default(Sys4GdiFontFacts953.Scope);var opened=false;
+        try
+        {
+            for(var at=0;at<length&&bytes[at]!=0;)
+            {
+                var character=Character(bytes,length,ref at);if(Blank(character))continue;
+                var packet=shared.Packet(selectedPackets[character]);
+                if(effect!=0&&!packet.Answered964&&shared.Cache.TryFind(Sys4NativeDecoratedGlyphKey.Create(rawHeight,weight,familyIndex,(ushort)character),out _,out var resident))packet=shared.Packet(resident);
+                if(!packet.Answered964){if(!opened){scope=Sys4GdiFontFacts953.BeginDraw964();opened=true;}packet.Answer964();}
+                if(effect!=0&&packet.KnownWithoutBitmap964)throw new NotSupportedException(ZeroBitmap964);
+            }
+        }
+        finally{if(opened)scope.Dispose();}
     }
     public bool FormatNumeric(int value,int width,uint flags,ref int x,byte[] output,out int length)
     {
@@ -418,6 +437,7 @@ internal sealed class Sys4PreparedNativeDirectText:ISys4PreparedNativeTextComman
     {
         if(drawing||!sources.SourceSetupAllowed||!Current()){LastDrawFailure=drawing?2:!sources.SourceSetupAllowed?3:4;return false;}
         writer.RequireTextBinding(slot,geometry);Preflight(bytes,length);
+        if(geometry.Width!=0&&geometry.Height!=0)AnswerGlyphs964(bytes,length);
         Sys4PreparedNativeTextEllipse? ellipse=null;
         if(effect==3&&!ellipses.TryGetValue(EllipseKey(vm.TextState.LayoutFirst,vm.TextState.LayoutSecond),out ellipse))throw new NotSupportedException("Native direct ellipse remains unprepared.");
         drawing=true;
@@ -447,7 +467,7 @@ internal sealed class Sys4PreparedNativeDirectText:ISys4PreparedNativeTextComman
                     {
                         var key=Sys4NativeDecoratedGlyphKey.Create(rawHeight,weight,familyIndex,(ushort)character);
                         if(!shared.Cache.TryFind(key,out _,out var resident))
-                        {shared.Cache.BeginMiss();packet=shared.Packet(id);shared.ApplyCalibration(packet);shared.Cache.CompleteMiss(key,id);}
+                        {packet=shared.Packet(id);if(!packet.Glyph.HasBitmap)throw new NotSupportedException(ZeroBitmap964);shared.Cache.BeginMiss();shared.ApplyCalibration(packet);shared.Cache.CompleteMiss(key,id);}
                         else packet=shared.Packet(resident);
                     }
                     var glyph=packet.Glyph;

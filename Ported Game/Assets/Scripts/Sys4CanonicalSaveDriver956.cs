@@ -21,6 +21,9 @@ namespace Kamidori.Runtime
 // slot, file hash and a hash of mode, day, money and the 2000 item counts.
 // With --canonical-equip963=<item> the change is the user's party route instead,
 // and the second process finds the equipment again and puts the weapon back on.
+// With --canonical-drive964=workshop the first process then enters the Workshop and
+// saves there; with story it plays the story of the Town's first row and saves
+// behind it. Their second process compares the state and opens the next screen.
 internal sealed class Sys4CanonicalSaveDriver956:ISys4CanonicalRestoreDriver932
 {
     private const uint Money=0x7EA39,Stock=0x7EA4F;private const int Items=2000,DeadlineSeconds=180; // Bound of a broken route.
@@ -29,17 +32,21 @@ internal sealed class Sys4CanonicalSaveDriver956:ISys4CanonicalRestoreDriver932
     private Sys4InputSnapshot input=Sys4InputSnapshot.AvailableIdle;private Sys4CanonicalRestoreUnity834? candidate;private Sys4CanonicalUnityActivation? activation;
     private CanonicalWorkshopCraft676? craft;private RouteTrace? trace;private RouteTableClick? day;private CanonicalSave956? route;
     private readonly int ring963;private readonly bool back963;private CanonicalPartyEquip963? party;private Sys4CanonicalFrameJournal? partyFrames;private int partyWeapon,partyUpdates,above16,atLeast33;private double partyWorst;private long savePress;
+    private readonly Sys4CanonicalDrive964.Route drive964;private readonly bool load,kept963,read964;private CanonicalTravel964? travel;private Sys4CanonicalDriveFrames964? frames964;private CanonicalPress964? press964;private string from964="";
     private string before="",held="";private int stage,updates,mark;private double longestHeld;private int heldUpdates;
     private string Expected=>saves.DirectoryPath+".expected956.txt";
     internal Sys4CanonicalSaveDriver956(Sys4DevelopmentSaves956.Request request,Sys4DevelopmentSaves956 saves,string report,bool load)
     {
         this.request=request;this.saves=saves;this.report=report;if(report.Length==0)throw new ArgumentException("The save test requires its report directory.");
-        ring963=CanonicalPartyEquip963.Option(Environment.GetCommandLineArgs());back963=load&&ring963!=0;
-        if(load&&!back963)action=new Sys4CanonicalRestoreViewDriver834(report);
+        ring963=CanonicalPartyEquip963.Option(Environment.GetCommandLineArgs());drive964=Sys4CanonicalDrive964.Read(Environment.GetCommandLineArgs());
+        this.load=load;kept963=load&&ring963!=0;read964=load&&drive964!=Sys4CanonicalDrive964.Route.None;back963=kept963&&!read964;
+        if(drive964 is not (Sys4CanonicalDrive964.Route.None or Sys4CanonicalDrive964.Route.Workshop or Sys4CanonicalDrive964.Route.Story)||drive964==Sys4CanonicalDrive964.Route.Story&&ring963!=0)throw new ArgumentException("The save test does not know this 964 route.");
+        if(load&&!back963&&!read964)action=new Sys4CanonicalRestoreViewDriver834(report);
         else if(!load&&File.Exists(Expected))throw new IOException("The save test needs a new folder.");
     }
     private Sys4CanonicalSession Session=>candidate!.Outcome.Client.Session;
     private int Mode=>candidate!.Outcome.Client.Preparation834.SavedMode834??-1;
+    private int ModeNow=>drive964==Sys4CanonicalDrive964.Route.None?Mode:G(Session.Core.Vm,0); // These routes change the screen.
     private static int G(Sys4Vm vm,uint key)=>vm.TryGetGlobalInteger(key,out int value)?value:0;
     private static string Hash(byte[] bytes){using var sha=SHA256.Create();return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();}
     private static string State(Sys4Vm vm)=>Hash(Encoding.ASCII.GetBytes(string.Join(",",new[]{G(vm,0),G(vm,Sys4CanonicalRestoreAction829.ElapsedDays),G(vm,Money)}.Concat(Enumerable.Range(0,Items).Select(n=>G(vm,Stock+(uint)n))))));
@@ -49,17 +56,17 @@ internal sealed class Sys4CanonicalSaveDriver956:ISys4CanonicalRestoreDriver932
     public void Bind(Sys4CanonicalRestoreUnity834 value)
     {
         candidate=value;var vm=Session.Core.Vm;before=State(vm);
-        if(action==null&&!back963)
+        if(!load)
         {
             if(Mode!=Sys4CanonicalRestoreModes837.Town&&Mode!=Sys4CanonicalRestoreModes837.Workshop871)throw new InvalidOperationException("The save test starts in Town or Workshop.");
             UnityEngine.Debug.Log("CANONICAL_SAVE956_TEST_START slot="+request.Slot+" mode="+G(vm,0)+" day="+Day(vm)+" money="+G(vm,Money)+" items="+ItemCount(vm)+" stateSha256="+before);return;
         }
         var expected=File.ReadAllLines(Expected);string dat=Hash(saves.ReadSlot(request.Slot)??throw new IOException("The saved slot is missing."));
-        int member963=0;if(back963&&(expected.Length!=7||!int.TryParse(expected[3],NumberStyles.None,CultureInfo.InvariantCulture,out partyWeapon)||!int.TryParse(expected[5],NumberStyles.None,CultureInfo.InvariantCulture,out member963)||expected[6]!=CanonicalPartyEquip963.Saved(vm,member963,ring963,partyWeapon)))throw new InvalidOperationException("The loaded equipment differs from the first process: "+CanonicalPartyEquip963.Saved(vm,member963,ring963,partyWeapon));
-        bool same=(back963||expected.Length==3)&&expected[0]=="slot="+request.Slot&&expected[1]=="dat="+dat&&expected[2]=="state="+before;
+        int member963=0;if(kept963&&(expected.Length!=7||!int.TryParse(expected[3],NumberStyles.None,CultureInfo.InvariantCulture,out partyWeapon)||!int.TryParse(expected[5],NumberStyles.None,CultureInfo.InvariantCulture,out member963)||expected[6]!=CanonicalPartyEquip963.Saved(vm,member963,ring963,partyWeapon)))throw new InvalidOperationException("The loaded equipment differs from the first process: "+CanonicalPartyEquip963.Saved(vm,member963,ring963,partyWeapon));
+        bool same=(kept963||expected.Length==3)&&expected[0]=="slot="+request.Slot&&expected[1]=="dat="+dat&&expected[2]=="state="+before;
         UnityEngine.Debug.Log("CANONICAL_SAVE956_LOADED slot="+request.Slot+" mode="+G(vm,0)+" day="+Day(vm)+" money="+G(vm,Money)+" items="+ItemCount(vm)+" datSha256="+dat+" stateSha256="+before+" sameAsSaved="+same);
         if(!same)throw new InvalidOperationException("The loaded slot differs from the state of the first process.");
-        if(back963)UnityEngine.Debug.Log("CANONICAL_EQUIP963_FOUND "+expected[6]+" sameAsSaved=True");
+        if(kept963)UnityEngine.Debug.Log("CANONICAL_EQUIP963_FOUND "+expected[6]+" sameAsSaved=True");
         action?.Bind(value);
     }
     public void Committed(Sys4CanonicalUnityActivation owner){activation=owner;clock.Restart();action?.Committed(owner);}
@@ -80,26 +87,28 @@ internal sealed class Sys4CanonicalSaveDriver956:ISys4CanonicalRestoreDriver932
         if(clock.Elapsed.TotalSeconds>DeadlineSeconds)throw new TimeoutException("Save956 test deadline at stage "+stage+".");
         var vm=Session.Core.Vm;var t=view.LastTick.Value.Trace;updates++;
         if(t.StopLabel==Sys4Vm.NativeSaveCaptureLabel945){held=State(vm);heldUpdates++;longestHeld=Math.Max(longestHeld,view.LastUpdateMilliseconds);} // One held 19E.
-        if(party!=null&&stage==1)ObserveParty963(view,t);
+        if(stage==1&&travel!=null)frames964!.Observe(view,vm,t);else if(party!=null&&stage==1)ObserveParty963(view,t);
         if(Sys4CanonicalFrameHost.IsBlockedHostPass(t)||Sys4CanonicalFrameHost.IsInstructionBudgetPass(t))return;
-        bool ready=Sys4CanonicalRestoreModes837.Ready(Mode,t);
-        if(stage==0){if(!ready)return;if(ring963!=0)LoadTimes963();Session.Clock!.StopRecordingForDevelopmentLive();Change(vm,t);stage=1;return;} // The clock policy of the manual session.
+        bool ready=Sys4CanonicalRestoreModes837.Ready(ModeNow,t);
+        if(stage==0){if(!ready)return;if(ring963!=0)LoadTimes963();if(drive964!=Sys4CanonicalDrive964.Route.None)Sys4CanonicalDrive964.Times(1);Session.Clock!.StopRecordingForDevelopmentLive();if(read964){press964=new CanonicalPress964(snapshot=>input=snapshot);stage=6;return;}Change(vm,t);stage=1;return;} // The clock policy of the manual session.
         if(stage==1)
         {
-            if(party!=null){party.Step(t);if(!party.Completed||!ready)return;FinishParty963(vm);if(back963)return;}
+            if(travel!=null){travel.Step(t);if(!travel.Completed||!ready)return;FinishTravel964(vm);}
+            else if(party!=null){party.Step(t);if(!party.Completed||!ready)return;FinishParty963(vm);if(back963)return;if(drive964!=Sys4CanonicalDrive964.Route.None){Travel964();return;}}
             else if(craft!=null){if(!craft.Completed)craft.Step(t);if(!craft.Completed||!ready)return;}
             else{day!.Step(vm,trace!,updates);if(!day.Complete||!ready||G(vm,Sys4CanonicalRestoreAction829.ElapsedDays)!=candidate.Outcome.Client.ExpectedDays+1)return;}
-            string changed=State(vm);if(changed==before)throw new InvalidOperationException("The ordinary action changed nothing.");
+            string changed=State(vm);if(changed==before&&drive964!=Sys4CanonicalDrive964.Route.Story)throw new InvalidOperationException("The ordinary action changed nothing.");
             UnityEngine.Debug.Log("CANONICAL_SAVE956_TEST_CHANGED mode="+G(vm,0)+" day="+Day(vm)+" money="+G(vm,Money)+" items="+ItemCount(vm)+" stateSha256="+changed);before=changed;
             craft?.Dispose();trace?.Detach();route=new CanonicalSave956(Session,CanonicalInputTimes963.Watch(snapshot=>input=snapshot),()=>Session.RestoreNativePresents827);route.Save(request.Slot);stage=2;return;
         }
+        if(stage==6){Next964(t);return;}
         if((stage<=3||stage==5)&&!route!.Completed)route.Step(t);
         if(stage==5)return; // 009 ends this session.
         if(stage==2)
         {
             if(savePress==0&&Session.SaveOwner956!.Attempts.Count>0)savePress=CanonicalInputTimes963.LastPress; // The click that the script turned into the save.
             if(!route!.Completed)return;
-            if(ring963!=0)UnityEngine.Debug.Log("CANONICAL_EQUIP963_SAVETIME clickToControllableMs="+Ms(CanonicalInputTimes963.Since(savePress)));
+            if(ring963!=0||drive964!=Sys4CanonicalDrive964.Route.None)UnityEngine.Debug.Log("CANONICAL_EQUIP963_SAVETIME clickToControllableMs="+Ms(CanonicalInputTimes963.Since(savePress)));
             var a=Session.SaveOwner956!.Attempts;string dat=saves.ReadSlot(request.Slot) is {} file?Hash(file):"";
             if(a.Count!=1||a[0].Result!=0||a[0].Picture!=0||a[0].Existed||a[0].Slot!=request.Slot||dat.Length==0||a[0].Outcome?.DataSha256!=dat||held!=before)
                 throw new InvalidOperationException("The save test did not save slot "+request.Slot+": "+(a.Count==0?"no attempt":a[0].Refusal??a[0].Outcome?.Reason.ToString()));
@@ -115,10 +124,26 @@ internal sealed class Sys4CanonicalSaveDriver956:ISys4CanonicalRestoreDriver932
         if(request.Test==Sys4DevelopmentSaves956.Test.Title){route.Title();stage=5;return;}
         stage=9;route.Dispose();End963();Quit();
     }
+    private void Travel964(){frames964=new Sys4CanonicalDriveFrames964(report,"travel");travel=new CanonicalTravel964(Session,snapshot=>input=snapshot,drive964==Sys4CanonicalDrive964.Route.Story);}
+    private void FinishTravel964(Sys4Vm vm)
+    {
+        frames964!.Finish();var story=Session.RestoredStory964!;
+        UnityEngine.Debug.Log("CANONICAL_DRIVE964_TRAVEL mode="+G(vm,0)+" stories="+(story.Admitted.Count==0?"none":string.Join(",",story.Admitted))+" messages="+travel!.Messages+" pictures="+story.Pictures+" pictureWorstMs="+Ms(story.PictureWorstMilliseconds)+" preparationWorstMs="+Ms(story.PreparationWorstMilliseconds));
+        travel.Dispose();
+    }
+    // The second process: one right click from the loaded screen to the next one, Workshop to Town or Town to its menu.
+    private void Next964(Sys4VmTrace t)
+    {
+        if(CanonicalRoutePass570.IsEmptyShortSleepPoll(t)||!press964!.Settled(t))return;string at=t.ActiveScriptName??"";
+        if(from964.Length==0){from964=at;press964.Start(true);return;}
+        if(at=="MES.BIN"){press964.Start(false);return;}
+        if(at!=(drive964==Sys4CanonicalDrive964.Route.Workshop?"TOWN.BIN":"FELLOW.BIN"))throw new InvalidOperationException("The loaded session answered the right click with "+at+".");
+        UnityEngine.Debug.Log("CANONICAL_DRIVE964_NEXT from="+from964+" to="+at+" ordinaryInput=True");stage=9;End963();Quit();
+    }
     private static string Ms(double value)=>value.ToString("F1",CultureInfo.InvariantCulture);
     private void End963()
     {
-        var c=candidate!.Outcome.Client;Sys4CanonicalFieldDevelopment.CloseSaves956();activation!.Dispose();if(ring963==0)return;
+        var c=candidate!.Outcome.Client;Sys4CanonicalFieldDevelopment.CloseSaves956();activation!.Dispose();if(ring963==0&&drive964==Sys4CanonicalDrive964.Route.None)return;
         if(!c.Lifetime.Complete||c.Game.HasCanonicalSession||!c.Sound.Retired729)throw new InvalidOperationException("The equip test session did not retire.");
         UnityEngine.Debug.Log("CANONICAL_EQUIP963_RETIRED session=True sound=True timing=True");
     }
@@ -156,6 +181,7 @@ internal sealed class Sys4CanonicalSaveDriver956:ISys4CanonicalRestoreDriver932
     private void Change(Sys4Vm vm,Sys4VmTrace t)
     {
         var s=Session;
+        if(drive964==Sys4CanonicalDrive964.Route.Story){Travel964();return;}
         if(ring963!=0){party=new CanonicalPartyEquip963(s,snapshot=>input=snapshot,ring963,back963?partyWeapon:0);return;}
         if(Mode==Sys4CanonicalRestoreModes837.Town)
         {
@@ -171,7 +197,7 @@ internal sealed class Sys4CanonicalSaveDriver956:ISys4CanonicalRestoreDriver932
             synthesize:true,requireTutorialConsumption:false);
         craft.Logged=message=>{};craft.Begin(t);
     }
-    public void Dispose(){action?.Dispose();party?.Dispose();partyFrames?.Dispose();craft?.Dispose();trace?.Detach();route?.Dispose();}
+    public void Dispose(){action?.Dispose();travel?.Dispose();frames964?.Dispose();party?.Dispose();partyFrames?.Dispose();craft?.Dispose();trace?.Detach();route?.Dispose();}
 }
 }
 #endif

@@ -53,15 +53,19 @@ internal static partial class Sys4CanonicalFieldDevelopment
     }
     // The restored session: its save menu, and in a test its driver.
     private static Action<Sys4CanonicalSession,Sys4Script>? AttachSaves956()=>request956==null?null:(session,save)=>
-        Sys4CanonicalSaveCaller956.Attach(session,save,Saves956,client.Inputs.DrawMode,client.Inputs.CopySettings(),false);
+        Sys4CanonicalSaveCaller956.Attach(session,save,Saves956,client.Inputs.DrawMode,client.Inputs.CopySettings());
+    private static Sys4CanonicalDrive964.Route Drive964=>Sys4CanonicalDrive964.Read(Environment.GetCommandLineArgs());
     private static ISys4CanonicalRestoreDriver932? Driver956()=>request956==null||request956.Test==Sys4DevelopmentSaves956.Test.None?null:
-        new Sys4CanonicalSaveDriver956(request956,Saves956,reportDirectory,request956.Test==Sys4DevelopmentSaves956.Test.Load||engineResets!=0);
+        Drive964==Sys4CanonicalDrive964.Route.Stop?new Sys4CanonicalDrive964(Drive964,reportDirectory):new Sys4CanonicalSaveDriver956(request956,Saves956,reportDirectory,request956.Test==Sys4DevelopmentSaves956.Test.Load||engineResets!=0);
     // Opcode 009. The shared files are written and the running state is kept for
-    // the next Title, which then lists the own folder.
+    // the next Title, which then lists the own folder. 964: a restored session
+    // without development saves restarts to the same Title that it came from.
     internal static bool Restart956(GameTickResult tick,Sys4Vm vm,bool restored)
     {
-        if(request956==null||!vm.EngineResetRequested||tick.Trace.StopLabel!="native-engine-reset")return false;
-        Saves956.Restart(vm);originalSlot946=null;admission946=null;ownSlot956=request956.Test==Sys4DevelopmentSaves956.Test.Title?request956.Slot:-1;
+        if(request956==null&&!restored||!vm.EngineResetRequested||tick.Trace.StopLabel!="native-engine-reset")return false;
+        if(request956!=null){Saves956.Restart(vm);originalSlot946=null;ownSlot956=request956.Test==Sys4DevelopmentSaves956.Test.Title?request956.Slot:-1;}
+        else restoreStartupReady836=false; // the new Title is waited for again
+        admission946=null;
         if(restored)
         {
             UnityEngine.Debug.Log("CANONICAL_ENGINE_RESET_REQUESTED script="+tick.Trace.ActiveScriptId+" offset="+tick.Trace.StopByteOffset.ToString("X")+" resets="+(engineResets+1)+" restored=True");

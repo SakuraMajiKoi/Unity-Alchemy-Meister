@@ -15,7 +15,7 @@ internal static class Sys4CanonicalRepeatedLoadRequest933
             if(Array.IndexOf(args,required)<0)throw new ArgumentException("Reload933 requires its explicit persistent Workshop user profile.");
         if(Array.Exists(args,a=>a.EndsWith("-test",StringComparison.Ordinal)||a.EndsWith("-repro",StringComparison.Ordinal)||
             a.StartsWith("--canonical-original-story",StringComparison.Ordinal)||a.StartsWith("--user-",StringComparison.Ordinal)||
-            a is "--canonical-original-map837" or "--canonical-original-field855" or "--canonical-diagnostic-quiet" or "--registered-scene-safety" or
+            a is "--canonical-original-map837" or "--canonical-original-field855" or "--canonical-diagnostic-quiet" or
                 "--canonical-restore-second-load932" or "--canonical-restore-preferences922" or "--canonical-restore-message-preference930" or "--canonical-workshop919-effects" or "--canonical-field-report" or "-batchmode" or "-nographics"))
             throw new ArgumentException("Reload933 user input/presentation must stay separate from diagnostic or other mode profiles.");
         return true;

@@ -63,7 +63,7 @@ internal sealed partial class Sys4NativeAdvText
   Sys4PreparedNativeTextEllipse? ellipse=null;
   if(effect==3&&!ellipses.TryGetValue(EllipseKey(vm.TextState.LayoutFirst,vm.TextState.LayoutSecond),out ellipse))throw new NotSupportedException("Native history ellipse unprepared");
   var selected=new List<(Sys4NativeAdvLayouts.TextHistoryRecord Record,byte[] Bytes)>();
-  for(var n=first;n<layouts.TextHistoryCount;n++)
+  using(var asked=new GlyphAnswers964(this))for(var n=first;n<layouts.TextHistoryCount;n++)
   {
    var r=layouts.TextHistoryAt(n);if(n!=first&&(r.Flags&1)!=0)break;
    if((r.Flags&2)!=0)break;
@@ -75,6 +75,7 @@ internal sealed partial class Sys4NativeAdvText
     var ch=HistoryUnit(bytes,end,ref at,out var nb);
     if(ch!=0x20&&!packetIds.ContainsKey((nodeId,ch)))throw new NotSupportedException("Native history glyph packet unprepared node="+nodeId+" unitBytes="+nb+" record="+n+" control="+(ch<0x20)+" preparedAtOtherNode="+packetIds.Keys.Any(k=>k.Item2==ch));
     if(nb==2&&node.CatalogIndex>=0&&(node.CatalogPitch&1)==0&&CentringClass(ch)==1)throw new NotSupportedException("Native history opener alignment313D8 remains unrecovered");
+    if(ch!=0x20)asked.Require(nodeId,ch);
    }
    selected.Add((r,bytes));
   }

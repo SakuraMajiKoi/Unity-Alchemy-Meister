@@ -4,9 +4,11 @@ using Kamidori.Runtime;
 using Kamidori.Runtime.Fixtures;
 using Kamidori.Scripting;
 using Kamidori.Vfs;
-// Story boundary of property-admitted restores. Numeric IDs, catalogue names,
-// opcode counts and counting stubs only: no story string, image or voice is read,
-// and no refused script is ever supplied to a VM.
+// Story boundary of property-admitted restores. User decision 2026-12-24: the
+// 946 refusal of the event stories, of SC5300 and of the registered scenes is
+// withdrawn, so this test now expects every one of them to be admitted and the
+// scheduled call to run. Its former partition of the corpus into refused and
+// ordinary scripts has no object any more. Numeric IDs, names and counts only.
 internal static class StoryRefusal946Tests
 {
     private const uint Mode=0,EventRow=0xFEC10,EventTable=0x1372DD;
@@ -31,46 +33,13 @@ internal static class StoryRefusal946Tests
         var table=scripts.Values.Where(s=>s.LogicalId=="SCINIT.BIN"||s.LogicalId.EndsWith("$SCINIT.BIN",StringComparison.Ordinal)).SelectMany(s=>s.Script.Instructions)
             .Where(i=>i.Opcode==0x55&&i.Argument(0).Type==3&&i.Argument(0).RawValue is >=0x1372DD and <0x3D4180&&i.Argument(1).Type==0).Select(i=>unchecked((int)i.Argument(1).RawValue)).ToHashSet();
 
-        // Counting inner resolver: a refused ID must never reach it.
-        var asked=new List<int>();
-        (Sys4Vm Vm,Sys4CanonicalStoryRefusal946 Refusal) Guarded(IReadOnlyCollection<int> events,Sys4Script? sys=null)
-        {var vm=new Sys4Vm{ExternalScriptResolver=id=>{asked.Add(id);return scripts[17652];}};return(vm,new Sys4CanonicalStoryRefusal946(vm,admission,sys??system4,events,scripts));}
-        var (testVm,refusal)=Guarded(table);
-        Check(refusal.Installed&&refusal.Refusals==0&&asked.Count==0,"construction resolves nothing");
-        foreach(int id in refusal.Refused.OrderBy(i=>i))
-        {
-            Sys4CanonicalStoryRefusal946.StoryScriptRefused? seen=null;try{testVm.ExternalScriptResolver!(id);}catch(Sys4CanonicalStoryRefusal946.StoryScriptRefused e){seen=e;}
-            Check(seen?.Resource==id&&seen.Message.StartsWith("Slot946 refuses story script "+id+":",StringComparison.Ordinal)&&asked.Count==0,"named refusal before the inner resolver: "+id);
-        }
-        Check(refusal.Refusals==refusal.Refused.Count,"every refusal counted");
-        foreach(int id in registered)
-        {bool own=false;try{testVm.ExternalScriptResolver!(id);}catch(Sys4CanonicalRegisteredSources.AdmissionFailure){own=true;}Check(own&&asked.Count==0,"registered scene keeps its own earlier refusal");}
-        // Negative control: the same stub does answer once the ID is ordinary.
-        foreach(int id in new[]{17734,17567,17735,17736,17652}){asked.Clear();testVm.ExternalScriptResolver!(id);Check(asked.SequenceEqual(new[]{id}),"ordinary script passes unchanged "+id);}
-        var guardedResolver=testVm.ExternalScriptResolver;testVm.ExternalScriptResolver=id=>scripts[17652];Check(!refusal.Installed,"replaced resolver is no longer installed");
-        testVm.ExternalScriptResolver=guardedResolver;Check(refusal.Installed,"same resolver is installed");
-        void Unsupported(Func<object> make,string why){bool no=false;try{make();}catch(NotSupportedException){no=true;}Check(no,why);}
-        Unsupported(()=>Guarded(table.Where(i=>i!=109).ToArray()),"table without SYSTEM4's own scenario");
-        Unsupported(()=>Guarded(Array.Empty<int>()),"empty event table");
-        Unsupported(()=>Guarded(table,new Sys4Script(system4.Header,system4.Instructions.Where(i=>i.Opcode!=3||i.Argument(0).Type!=3).ToArray(),system4.InstructionDataEnd)),"SYSTEM4 without its scheduled call");
+        // Every event story, SC5300 and every registered scene passes the source admission, by number.
+        foreach(int id in table.Concat(registered)){admission.DemandNumeric(id);Check(true,"admitted "+id);}
+        Check(table.Contains(11911)&&table.Count>200&&registered.Count>40&&registered.All(admission.IsRegistered),"corpus counts: events="+table.Count+" registered="+registered.Count);
 
-        // Partition of the whole effective unregistered corpus: every script with
-        // message, ruby, voice or picture-routine sites is refused, or is one of
-        // these reviewed ordinary UI/help/battle owners, or cannot be reached.
-        var ordinary=new HashSet<string>{"HISTORY.BIN","CIMES.BIN","DIMES.BIN","FAMES.BIN","ITMES.BIN","SKMES.BIN","VIMES.BIN","SHOWGROW.BIN","BTL.BIN","FIELD.BIN","CONFIG1.BIN","CONFIG2.BIN","CONFIG3.BIN","CONFIG4.BIN","CONFIG5.BIN","GSMES.BIN","CGMODE.BIN","HOSOKU.BIN","EUSHMES.BIN","ROOM.BIN"};
-        var callers=scripts.Values.SelectMany(s=>s.Script.Instructions.Where(i=>i.Opcode==3&&i.ArgumentCount==1&&i.Argument(0).Type==0).Select(i=>(Target:unchecked((int)i.Argument(0).RawValue),Caller:s.NumericId))).ToLookup(p=>p.Target,p=>p.Caller);
-        bool Presents(Sys4Script s)=>s.Instructions.Any(i=>i.Opcode is 0x6e or 0x196 or 0xc4||i.Opcode==0x1f9&&i.Argument(0).Type==3&&i.Argument(0).RawValue==0xFD41B);
-        string Base(string name)=>name.StartsWith('$')?name[(name.LastIndexOf('$')+1)..]:name;
-        int presenting=0,story=0;var unreachable=new List<object>();
-        foreach(var s in scripts.Values.Where(s=>Presents(s.Script)))
-        {
-            presenting++;if(refusal.Refused.Contains(s.NumericId)){story++;continue;}
-            if(ordinary.Contains(Base(s.LogicalId)))continue;
-            Check(callers[s.NumericId].All(refusal.Refused.Contains),"unlisted presenting script has only refused callers: "+s.NumericId);
-            unreachable.Add(new{s.NumericId,s.LogicalId,refusedCallers=callers[s.NumericId].Count()});
-        }
-        Check(story>200&&unreachable.Count==4,"partition counts story="+story+" unreachable="+unreachable.Count);
-        Check(!refusal.Refused.Any(id=>callers[id].Any(c=>!refusal.Refused.Contains(c))),"no ordinary script calls a refused script by literal");
+        // Stories with the unimplemented opcode 0x24F still stop there.
+        var stops=scripts.Where(s=>s.Value.Script.Instructions.Any(i=>i.Opcode==0x24F)).Select(s=>s.Key).OrderBy(id=>id).ToArray();
+        Console.WriteLine("OP24F scripts="+string.Join(",",stops)+" events="+string.Join(",",stops.Where(table.Contains))+" registered="+registered.Count(id=>Sys4ScriptParser.Parse(vfs.ResolveNumeric(id).ReadAllBytes()).Instructions.Any(i=>i.Opcode==0x24F)));
 
         // Real Town and SYSTEM4 scripts, one ordinary destination click. The saves'
         // own choice comes first; then only that event's table cell is changed.
@@ -83,25 +52,32 @@ internal static class StoryRefusal946Tests
         }
         Live(103,null,"the save's own authored event");
         Live(103,870,"story script already in the prepared closure");
-        Live(103,17652,"unlisted ordinary script named by a changed table cell");
-        File.WriteAllText(Path.Combine(output,"story-refusal946.json"),JsonSerializer.Serialize(new{status="PASS_SCOPED",checks,refused=refusal.Refused.Count,eventTable=table.Count,presenting,story,unreachable,registered=registered.Count,live,
-            scope="Script-resolution refusal in genuine restored Town sessions with a synthetic constructor caller. The first attempt changes nothing; the other two change one event-table cell. No story content, Unity, native or gameplay acceptance."},new JsonSerializerOptions{WriteIndented=true}));
-        Console.WriteLine($"PASS story-refusal946: {checks} checks; {refusal.Refused.Count} refused, {story} of {presenting} presenting scripts are story, {live.Count} live attempts exposed nothing.");
+        Live(103,registered.Min(),"registered scene named by a changed table cell");
+        Live(103,-1,"unprepared script that is no story, named by a changed table cell");
+        File.WriteAllText(Path.Combine(output,"story-refusal946.json"),JsonSerializer.Serialize(new{status="PASS_SCOPED",checks,eventTable=table.Count,registered=registered.Count,live,
+            scope="Source admission of the whole event table and registry; four scheduled calls in genuine restored Town sessions with a synthetic constructor caller, up to the first message. The first changes nothing; the others change one event-table cell. No Unity, native or gameplay acceptance."},new JsonSerializerOptions{WriteIndented=true}));
+        Console.WriteLine($"PASS story-refusal946: {checks} checks; {table.Count} events and {registered.Count} registered scenes admitted, {live.Count} live scheduled calls.");
     }
     private static (int Row,object Receipt) Attempt(Sys4NativeLoadPreparation733 prep,Sys4NativeRestoreCaller788 packet,Sys4NativeBgmFadeManager.Snapshot730 music,Func<Sys4CanonicalSoundHost> sound,Sys4CanonicalRuntimeFiles files,
         Sys4CanonicalFonts.CatalogInputs catalog,LoadAdmission946Tests.CountingVfs counting,int slot,int row,int? cell,string why,Action<bool,string> check)
     {
         void Check(bool ok,string what)=>check(ok,"slot"+slot+" "+why+": "+what);
         using var client=Sys4CanonicalRestoreClient832.Prepare(prep,packet,music,sound,files,catalog);
-        var session=client.Session;var vm=session.Core.Vm;var refusal=session.StoryRefusal946!;
-        Check(refusal is {Installed:true,Refusals:0}&&ReferenceEquals(prep.StoryRefusal946,refusal),"installed on the restored session");
+        var session=client.Session;var vm=session.Core.Vm;var story=session.RestoredStory964!;
+        Check(story is {Running:false,Admitted.Count:0}&&prep.PropertyAdmitted946,"story owner of the restored session");
         int G(uint at)=>vm.TryGetGlobalInteger(at,out int v)?v:throw new InvalidDataException("global "+at.ToString("X"));
         int L(uint at)=>vm.TryGetLocalInteger(at,out int v)?v:throw new InvalidDataException("local "+at.ToString("X"));
-        if(cell is int changed){Check(refusal.Refused.Contains(changed)==(changed==870)&&session.Closure.ContainsKey(changed),"case precondition");Check(G(EventTable+(uint)row)!=changed,"the cell really changes");vm.SetGlobalInteger(EventTable+(uint)row,changed);}
+        bool technical=cell==-1;
+        if(technical)
+        {
+            var names=(IReadOnlyVfsResourceCatalog)session.Vfs;
+            cell=Enumerable.Range(1,20000).First(id=>{try{return names.GetNumericLogicalId(id).EndsWith(".BIN",StringComparison.OrdinalIgnoreCase)&&!session.Closure.ContainsKey(id)&&!session.Adv!.IsStory964(id);}catch(FileNotFoundException){return false;}});
+        }
+        if(cell is int changed){Check(session.Closure.ContainsKey(changed)==(changed==870),"case precondition");Check(G(EventTable+(uint)row)!=changed,"the cell really changes");vm.SetGlobalInteger(EventTable+(uint)row,changed);}
         var town=session.Closure.Values.Single(s=>s.LogicalId=="TOWN.BIN").Script;vm.ObserveScriptOnManagedPath(town);
         int presentations=0,storySteps=0,observed=0,closure=session.Closure.Count;
         vm.ManagedInstruction+=(source,i)=>{
-            observed++;if(vm.ReplayActiveScript698 is int active&&refusal.Refused.Contains(active))storySteps++;
+            observed++;if(!story.Running)return;storySteps++;
             if(i.Opcode is 0x6e or 0x196 or 0xc4)presentations++;
         };
         var input=Sys4InputSnapshot.AvailableIdle;var point=CanonicalWorkshop674.Point(L,2,0xB,0xF,0x19F,0x203,0x267); // First destination row; rows0/1 advance days.
@@ -111,9 +87,9 @@ internal static class StoryRefusal946Tests
         try
         {
             counting.Clear();click.Step(vm,trace,0,false);
-            while(label.Length==0)
+            while(label.Length==0&&presentations==0)
             {
-                if(watch.Elapsed.TotalSeconds>20)throw new TimeoutException("Story attempt deadline at "+vm.NativeRestoreActiveSource857+"/"+vm.NativeSavedInstructionByte716.ToString("X"));
+                if(watch.Elapsed.TotalSeconds>40)throw new TimeoutException("Story attempt deadline at "+vm.NativeRestoreActiveSource857+"/"+vm.NativeSavedInstructionByte716.ToString("X"));
                 var tick=client.Game.Tick(client.Game.CanonicalWorkPending?default:input);poll++;
                 if(tick.Trace.StopReason is not (Sys4VmStopReason.Waiting or Sys4VmStopReason.StepLimit)){label=tick.Trace.StopLabel??"";Check(tick.Status==GameTickStatus.Terminal&&label.Length>0,"refusal is terminal, status "+tick.Status);break;}
                 if(!Sys4CanonicalFrameHost.IsInstructionBudgetPass(tick.Trace)&&!Sys4CanonicalFrameHost.IsBlockedHostPass(tick.Trace)&&!(tick.Trace.FrameExecutedInstructionCount==0&&tick.Trace.StopLabel=="native-short-sleep-pending"))
@@ -121,14 +97,20 @@ internal static class StoryRefusal946Tests
             }
         }
         finally{trace.Detach();}
-        int id=G(refusal.ScheduledGlobal);
-        Check(G(Mode)==1&&(cell==null||id==cell&&G(EventRow)==row)&&G(EventTable+(uint)G(EventRow))==id&&vm.NativeRestoreActiveSource857=="SYSTEM4.BIN"&&vm.NativeSavedInstructionByte716==0x13E0,
-            $"ordinary Town choice reached SYSTEM4's scheduled call; mode={G(Mode)} row={G(EventRow)}/{row} scheduled={id} at {vm.NativeRestoreActiveSource857}/{vm.NativeSavedInstructionByte716:X} label={label}");
-        if(cell==null)Check(refusal.Refused.Contains(id)&&!session.Closure.ContainsKey(id),"authored event is an unprepared story script");
-        Check(label.Contains("Slot946 refuses story script "+id+" at the SYSTEM4 scheduled scenario call",StringComparison.Ordinal),"named reason, actual: "+label);
-        Check(refusal.Installed&&refusal.Refusals==1&&vm.ReplayActiveScript698==0&&storySteps==0&&observed>0,"no story instruction executed");
-        Check(presentations==0&&session.Closure.Count==closure,"no message, ruby or voice instruction and no added source");
-        Check(!counting.Numbers.Any(n=>n==id||refusal.Refused.Contains(n)),"no refused resource reached the VFS");
+        int id=G(0x4F6);
+        Check(G(Mode)==1&&(cell==null||id==cell&&G(EventRow)==row)&&G(EventTable+(uint)G(EventRow))==id,$"ordinary Town choice reached SYSTEM4's scheduled call; mode={G(Mode)} row={G(EventRow)}/{row} scheduled={id} at {vm.NativeRestoreActiveSource857}/{vm.NativeSavedInstructionByte716:X} label={label}");
+        if(technical)
+        {
+            Check(label.Contains("unprepared")&&vm.NativeRestoreActiveSource857=="SYSTEM4.BIN"&&vm.NativeSavedInstructionByte716==0x13E0,"technical refusal at the call, actual: "+label);
+            Check(storySteps==0&&observed>0&&session.Closure.Count==closure&&!counting.Numbers.Contains(id),"nothing ran and no source was added or read");
+        }
+        else
+        {
+            // Script 870 stops at opcode 0x24F, which the VM does not implement yet: a technical refusal that stays (user decision 2026-12-24).
+            bool unknown=cell==870&&label=="op_24F"&&vm.NativeRestoreActiveSource857!="SYSTEM4.BIN";
+            Check((label.Length==0&&presentations>0||unknown)&&storySteps>0&&story.Running&&story.Admitted.Contains(id),"the story runs to its first message, actual label: "+label);
+            Check(session.Closure.ContainsKey(id)&&session.Adv!.IsStory964(id)&&vm.OpaqueNativeTextReads698==0,"prepared in the ordinary form");
+        }
         client.Dispose();Check(client.Lifetime.Complete&&client.Sound.Retired729,"owners retired");
         return (G(EventRow),new{slot,id,why,row=G(EventRow),label,polls=poll,resolutionsAfterChoice=counting.Total,seconds=watch.Elapsed.TotalSeconds});
     }
@@ -141,6 +123,6 @@ internal static class StoryRefusal946Tests
         Case("map-town",dir=>RestoreSession788Tests.Run(root,dir,true,true,owned832:true,map837:true,admitted946:true));
         Case("field-minimap",dir=>RestoreSession788Tests.Run(root,dir,true,true,owned832:true,field855:true,admitted946:true));
         Case("workshop-return",dir=>RestoreSession788Tests.Run(root,dir,true,true,owned832:true,workshop871:true,admitted946:true));
-        Console.WriteLine("PASS admitted-play946: Town day, Map to Town, Field minimap and Workshop return with the story refusal live and unmet.");
+        Console.WriteLine("PASS admitted-play946: Town day, Map to Town, Field minimap and Workshop return with the story owner attached.");
     }
 }

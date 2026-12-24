@@ -40,7 +40,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
     private static CanonicalReplay704? replay704;
     private static CanonicalReplay703? replay703;
     private static bool roomLiveClock701,roomClockDetached701,replayPreparation702;private static int roomTransitionSamples701;
-    private static bool userRoomPresentation700;private static bool replayPlayback698;private static CanonicalReplay698? replay698;private static CanonicalReplay699? replay699;
+    private static bool replayPlayback698;private static CanonicalReplay698? replay698;private static CanonicalReplay699? replay699;
     private static CanonicalReplay697? replay697;
     private static bool replayDevelopment696;private static CanonicalReplay696? replay696;
     private static bool galleryDevelopment693;private static CanonicalGallery693? gallery693;
@@ -96,8 +96,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
         if(Sys4NativeStringUnity759.Requested)return;
         var args=Environment.GetCommandLineArgs();
         if(Array.IndexOf(args,"--canonical-field-development")<0)return;
-        userRoomPresentation700=Sys4UserRoomPresentation700.Read(args);
-        userStoryPresentation899=Sys4UserOriginalStoryPresentation899.Read(args);
+        sceneSafety964=Sys4CanonicalSceneSafety964.Read(args); // the player's optional filter, default off
         roomLiveClock701=Array.IndexOf(args,"--canonical-room701-live-clock")>=0;
         replayPreparation702=Array.IndexOf(args,"--canonical-replay702-prepare")>=0;
         Sys4PreparedNativeDirectTextState.DiagnosticVerifyPacketIndex=Array.IndexOf(args,"--canonical-direct-index-verify690")>=0;
@@ -124,12 +123,12 @@ internal static partial class Sys4CanonicalFieldDevelopment
         repeatedLoadUser933=Sys4CanonicalRepeatedLoadRequest933.Read(args);
         Sys4CanonicalLoadCostRequest934.Read(args);
         sharedTitle926Requested=Sys4CanonicalSharedMenuRequest926.Read(args);
-        if(restoreStory897&&(!restoreManual835||!titleDevelopment||restoreMap837||restoreField855||restoreWorkshop873||restoreStory888||userRoomPresentation700||
-            (userStoryPresentation899?restoreStartupTest836:!restoreStartupTest836||Array.IndexOf(args,"--canonical-diagnostic-quiet")<0)))
-            throw new ArgumentException("Story897requires its exclusive guarded diagnostic or fresh explicit manual-user profile.");
+        if(restoreStory897&&(!restoreManual835||!titleDevelopment||restoreMap837||restoreField855||restoreWorkshop873||restoreStory888||
+            sceneSafety964&&(!restoreStartupTest836||Array.IndexOf(args,"--canonical-diagnostic-quiet")<0)))
+            throw new ArgumentException("Story897 requires its exclusive Title restore profile; with the scene filter only as the quiet startup diagnostic.");
         storyContinuation896=Array.IndexOf(args,"--canonical-original-story896-continuation")>=0;
         if(storyContinuation896&&!restoreStory888)throw new ArgumentException("Story896 requires the pinned guarded construction profile.");
-        if(restoreStory888&&(!restoreStartupTest836||!titleDevelopment||restoreMap837||restoreField855||restoreWorkshop873||userRoomPresentation700||Array.IndexOf(args,"--canonical-diagnostic-quiet")<0||Array.IndexOf(args,"-batchmode")>=0||Array.IndexOf(args,"-nographics")>=0||Array.IndexOf(args,"--canonical-title-restore834-test")>=0))
+        if(restoreStory888&&(!restoreStartupTest836||!titleDevelopment||restoreMap837||restoreField855||restoreWorkshop873||Array.IndexOf(args,"--canonical-diagnostic-quiet")<0||Array.IndexOf(args,"-batchmode")>=0||Array.IndexOf(args,"-nographics")>=0||Array.IndexOf(args,"--canonical-title-restore834-test")>=0))
             throw new ArgumentException("Story888 construction requires its exclusive guarded rendered startup diagnostic;no user or adoption profile.");
         restoreInputTest835=restoreStartupTest836||Array.IndexOf(args,"--canonical-title-restore835-input-test")>=0;
         restoreFailure835=Array.IndexOf(args,"--canonical-title-restore835-failure-test")>=0;
@@ -150,7 +149,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
         galleryDevelopment693=Array.IndexOf(args,"--canonical-gallery693")>=0;
         replayDevelopment696=Array.IndexOf(args,"--canonical-replay696")>=0;
         replayPlayback698=Array.IndexOf(args,"--canonical-replay-playback698")>=0;
-        if(replayPlayback698&&!replayDevelopment696)throw new ArgumentException("Guarded playback requires Replay profile");
+        if(replayPlayback698&&!replayDevelopment696)throw new ArgumentException("Replay playback requires Replay profile");
         if(replayDevelopment696&&!galleryDevelopment693)throw new ArgumentException("Replay696 requires explicit Gallery/Room quarantine preparation.");
         if(galleryDevelopment693&&!roomDevelopment689)throw new ArgumentException("Gallery693 requires isolated Room profile.");
         if(appendixDevelopment691&&!roomDevelopment689)throw new ArgumentException("Appendix691 requires isolated Room profile.");
@@ -159,8 +158,8 @@ internal static partial class Sys4CanonicalFieldDevelopment
         if((roomTest689=="gallery"||roomTest689=="galleryviewer"||roomTest689=="gallerynavigation")&&!galleryDevelopment693)throw new ArgumentException("Gallery diagnostic requires its guarded profile.");
         if((roomTest689=="appendix"||roomTest689=="appendixtour")&&!appendixDevelopment691)throw new ArgumentException("Appendix diagnostic requires its guarded profile.");
         if((roomDevelopment689||roomTest689.Length!=0)&&(!titleDevelopment||titleExtra688Requested))throw new ArgumentException("Room689 requires isolated Title development profile");
-        if(roomLiveClock701&&(userRoomPresentation700||roomTest689 is not ("gallerynavigation" or "replayrepeat" or "replaybatch703" or "replaycatalog704")||!replayPlayback698))throw new ArgumentException("Room701 requires guarded input-only collection diagnostic");
-        if(replayPreparation702&&(!roomLiveClock701||roomTest689 is not ("replayrepeat" or "replaybatch703" or "replaycatalog704")||userRoomPresentation700))throw new ArgumentException("Replay702 requires guarded live-clock repeat fixture");
+        if(roomLiveClock701&&(!sceneSafety964||roomTest689 is not ("gallerynavigation" or "replayrepeat" or "replaybatch703" or "replaycatalog704")||!replayPlayback698))throw new ArgumentException("Room701 requires guarded input-only collection diagnostic");
+        if(replayPreparation702&&(!roomLiveClock701||roomTest689 is not ("replayrepeat" or "replaybatch703" or "replaycatalog704")||!sceneSafety964))throw new ArgumentException("Replay702 requires guarded live-clock repeat fixture");
         if((roomTest689 is "replaybatch703" or "replaycatalog704")&&(!roomLiveClock701||!replayPreparation702))throw new ArgumentException("Replay703 requires guarded common preparation and live clock");
         if(roomTest689.Length!=0&&!roomDevelopment689)throw new ArgumentException("Room689 diagnostic requires prepared Room profile");
         if(titleExtra688Requested&&!titleDevelopment)throw new ArgumentException("Extra688 diagnostic requires Title development profile.");
@@ -214,7 +213,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
         enhance706Requested=church707Requested||Array.IndexOf(args,"--canonical-workshop-enhance706-tour")>=0;
         enhance705Requested=enhance706Requested||Array.IndexOf(args,"--canonical-workshop-enhance705-tour")>=0;
         save709Requested=Array.IndexOf(args,"--canonical-workshop-save709-tour")>=0;
-        if(save709Requested&&(enhance705Requested||workshopCraftRequested||!workshopTransition||userRoomPresentation700))throw new ArgumentException("Save709 requires an isolated guarded Workshop route.");
+        if(save709Requested&&(enhance705Requested||workshopCraftRequested||!workshopTransition))throw new ArgumentException("Save709 requires an isolated guarded Workshop route.");
         workshopTourRequested=save709Requested||enhance705Requested||workshopCraftRequested||Array.IndexOf(args,"--canonical-workshop-tour")>=0;
         if(workshopCraftRequested&&!workshopTransition)throw new ArgumentException("Crafting tour requires explicit Workshop preparation.");
         var stateWriteAt=Array.IndexOf(args,"--canonical-workshop-state-write");var stateReadAt=Array.IndexOf(args,"--canonical-workshop-state-read");
@@ -311,7 +310,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
     }
     private static Sys4CanonicalUnityActivation.Prepared Prepare()
     {
-        if(sharedStartup767Requested&&(!titleDevelopment||!titleLoad750Requested||userRoomPresentation700))
+        if(sharedStartup767Requested&&(!titleDevelopment||!titleLoad750Requested))
             throw new InvalidOperationException("Shared startup767 diagnostic requires the guarded Title-load750 development route.");
         var root=WorkspaceContentRoot.Resolve(Application.dataPath,File.Exists);
         if(reportDirectory.Length!=0)
@@ -340,7 +339,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
             QueueBlur203=File.ReadAllBytes(Path.Combine(root,"../Tools/Artifacts/CombatC3Animated/NativeQueueEffectPayload188Final/rcdata-203-1041.bin")),
             DeviceInput=input,FallbackBgm=new UnusedBgm(),RangeHost=Sys4CanonicalSetupRange.Create,
             SoundWindow=window,MainThreadPrecision=Sys4NativePcmPrecision.Single24,
-            Development=new Sys4CanonicalDevelopmentProfile(0,16,!reference,"Explicit paired constructor input0/pass16; shared reachable development menu preparation; authored route and unrecorded development clock; not native timing acceptance",recordInitializationObservations:false){DebugFieldScript=debugMap is {} v?Sys4CanonicalDebugFieldEntry.Of(v).Script:0,EngineResetRestart=engineResetRestart,DeferImages963=titleDevelopment&&!roomDevelopment689&&!userRoomPresentation700,PrepareTownTransition=true,PrepareMapTransition=true,PrepareWorkshopTransition=true,UseNativeType3=true,PrepareRoomOverview689=roomDevelopment689,PrepareAppendix691=appendixDevelopment691,PrepareGallery693=galleryDevelopment693,PrepareReplay696=replayDevelopment696,PrepareReplayPlayback698=replayPlayback698,UserRoomPresentation700=userRoomPresentation700},
+            Development=new Sys4CanonicalDevelopmentProfile(0,16,!reference,"Explicit paired constructor input0/pass16; shared reachable development menu preparation; authored route and unrecorded development clock; not native timing acceptance",recordInitializationObservations:false){DebugFieldScript=debugMap is {} v?Sys4CanonicalDebugFieldEntry.Of(v).Script:0,EngineResetRestart=engineResetRestart,DeferImages963=titleDevelopment&&!roomDevelopment689,PrepareTownTransition=true,PrepareMapTransition=true,PrepareWorkshopTransition=true,UseNativeType3=true,PrepareRoomOverview689=roomDevelopment689,PrepareAppendix691=appendixDevelopment691,PrepareGallery693=galleryDevelopment693,PrepareReplay696=replayDevelopment696,PrepareReplayPlayback698=replayPlayback698,SceneSafety964=sceneSafety964},
             OriginProvenance="Development paired constructor RNG input0; no transplanted game state",
             // 669L: battle-entry breakdown (BTL entry hook): music preparation runs before Starting; the movie wait follows it.
             BattleMoviesStarting=p=>battleEntryStarted=System.Diagnostics.Stopwatch.GetTimestamp(),
@@ -482,7 +481,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
                 }
                 opaque735.PrepareQuarantined693(token,header.Width,header.Height,header.Sha256,payload);
             });
-            if(request956!=null)Sys4CanonicalSaveCaller956.ShowPictures959(thumbnails735,session735,opaque735,Sys4DevelopmentSaves956.PictureRule959(request956,_=>null)); // Imported files have no proof.
+            if(!sceneSafety964)Sys4CanonicalSaveCaller956.ShowPictures959(thumbnails735,session735,opaque735,_=>Sys4NativeSaveThumbnail735.AnyPicture959); // With the filter: imported files have no proof.
             vm.AttachNativeSaveThumbnail735(thumbnails735);
             UnityEngine.Debug.Log("CANONICAL_TITLE_LOAD735_PREPARED headers="+thumbnails735.PreparedHeaders+" bytes="+thumbnails735.HeaderBytesRead+" guarded=True");
         }
@@ -501,7 +500,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
                 admission946=Sys4CanonicalLoadAdmission946.Inspect(vfs,slot946,File.ReadAllBytes(Path.Combine(inputs946,"SAVE",Sys4NativeSaveListing.SlotFileName(slot946))),
                     File.ReadAllBytes(Path.Combine(inputs946,"SYS4REG.INI")));
                 UnityEngine.Debug.Log("CANONICAL_LOAD946_INSPECTED slot="+admission946.Slot+" mode="+admission946.Mode+" day="+admission946.Day+
-                    " datSha256="+admission946.DatSha+" iniSha256="+admission946.IniSha+" metadataOnly=True storyRefusal=required shippingLoad=False");
+                    " datSha256="+admission946.DatSha+" iniSha256="+admission946.IniSha+" metadataOnly=True shippingLoad=False");
             }
             if(titleLoad736Requested&&!OwnSlots956)input.EnableGuardedLoadSelection736(vm,save,RestoreSlot837);
         }
@@ -572,7 +571,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
                         titleRestore790Requested?device:null,titleRestore790Requested?client.Prepared.Core.View:null,RestoreSlot837,admission946);
                     if(admission946!=null)
                         UnityEngine.Debug.Log("CANONICAL_LOAD946_ADMITTED slot="+admission946.Slot+" mode="+admission946.Mode+" day="+admission946.Day+
-                            " datSha256="+admission946.DatSha+" iniSha256="+admission946.IniSha+" sourcesPinned=True beforePrivateDevices=True storyRefusal=required seMusicFurnitureIdsChecked=False shippingLoad=False");
+                            " datSha256="+admission946.DatSha+" iniSha256="+admission946.IniSha+" sourcesPinned=True beforePrivateDevices=True seMusicFurnitureIdsChecked=False shippingLoad=False");
                     if(titleLoad739Requested)
                     {
                         Sys4NativeLoadSoundCoherence739.RequirePrepared740(vm,client.Sound!,private737.Preparation);
@@ -793,7 +792,6 @@ internal static partial class Sys4CanonicalFieldDevelopment
     }
     private static void Capture(string label)
     {
-        if(userRoomPresentation700)throw new InvalidOperationException("User-only presentation cannot export diagnostic frames");
         var frame=prepared.Presenter.CurrentFrame??throw new InvalidOperationException("Menu capture requires complete owned frame.");
         using var file=new FileStream(Path.Combine(reportDirectory,label+".png"),FileMode.CreateNew);var bytes=frame.EncodeToPNG();file.Write(bytes,0,bytes.Length);
         // 669G: native record words at the same point (record ids and their 185 raw words in hex; no pixels or text).

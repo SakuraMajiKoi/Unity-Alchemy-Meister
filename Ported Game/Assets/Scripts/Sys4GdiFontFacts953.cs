@@ -60,7 +60,7 @@ internal sealed class Sys4GdiFontFacts953
         internal byte[] Head=Array.Empty<byte>();
         internal byte[] Sample=Array.Empty<byte>();
         internal readonly Dictionary<long,Outline> Outlines=new Dictionary<long,Outline>();
-        internal long Checked;internal IntPtr Dc,Stock,Handle;internal bool Changed; // its realization changed during a scope
+        internal long Checked,Added964;internal IntPtr Dc,Stock,Handle;internal bool Changed; // its realization changed during a scope
         internal Font(byte[] raw){Raw=raw;}
     }
     // The complete rebuild's handle observations, taken from this process's own
@@ -78,7 +78,7 @@ internal sealed class Sys4GdiFontFacts953
 
     private readonly Dictionary<Record,Font> fonts=new Dictionary<Record,Font>();
     private readonly Queue<Font> open=new Queue<Font>();
-    private long scope;private Answer[]? answers;private Font[]? asked;private Task[]? helpers;private bool finishing;
+    private long scope;private Answer[]? answers;private Font[]? asked;private Task[]? helpers;private bool finishing,dropped964;
     internal RebuildPattern? Rebuild;
     internal long GdiCalls{get;private set;}
     internal long Scopes=>scope;
@@ -98,15 +98,37 @@ internal sealed class Sys4GdiFontFacts953
     {
         private readonly Sys4GdiFontFacts953? owner;
         internal Scope(Sys4GdiFontFacts953? owner){this.owner=owner;}
-        public void Dispose()=>owner?.End();
+        public void Dispose(){if(owner==null)return;if(owner.drawing964)owner.EndDraw964();else owner.End();}
     }
+    // 964: glyphs asked by a draw. The native engine keeps its fonts selected between draws; so does this store of the drawing
+    // thread, for the DrawFonts fonts opened last. A selected font keeps its realization, so its answers need no new check while
+    // it stays open; a font that was closed is forgotten completely. Nothing from here enters the store of the preparations,
+    // and a draw never waits for their helper checks.
+    private const int DrawFonts=64; // host bound, not a native constant
+    [ThreadStatic] private static Sys4GdiFontFacts953? draws964;
+    private bool drawing964;
+    internal static Scope BeginDraw964()
+    {
+        if(current!=null||DiagnosticOriginal953)return default;
+        var facts=draws964??=new Sys4GdiFontFacts953{drawing964=true,scope=1};
+        Interlocked.Increment(ref asking964);current=facts;return new Scope(facts);
+    }
+    private static int asking964; // draws asking right now, on any thread: the late check of a load waits for them, never the reverse
+    private void EndDraw964()
+    {
+        if(!ReferenceEquals(current,this))throw new InvalidOperationException("Font facts scope belongs to its preparation thread.");
+        current=null;Interlocked.Decrement(ref asking964);
+    }
+    // The draw store of this thread, for tests and at the end of its use.
+    internal static Sys4GdiFontFacts953? Draws964=>draws964;
+    internal static void CloseDraws964(){var facts=draws964;if(facts==null)return;if(ReferenceEquals(current,facts))throw new InvalidOperationException("A draw is still asking for glyphs.");draws964=null;facts.Close();}
     // Nested scopes join the outer one. A second thread gets its own fresh facts.
     internal static Scope Begin(bool all=false)
     {
         if(current!=null||DiagnosticOriginal953)return default;
         var facts=Interlocked.Exchange(ref idle,null);
         // The previous scope's sample check. If it could not run, nothing of that store is used again.
-        if(facts!=null)try{facts.Join();}catch(Exception){Interlocked.Increment(ref LateFailures963);facts=null;}
+        if(facts!=null)try{facts.Join();}catch(Exception){facts=null;}
         facts??=new Sys4GdiFontFacts953();
         facts.scope++;facts.allChecked=all;
         if(all&&facts.fonts.Count>0)facts.Start(new List<Font>(facts.fonts.Values),false);
@@ -116,15 +138,18 @@ internal sealed class Sys4GdiFontFacts953
     {
         if(!ReferenceEquals(current,this))throw new InvalidOperationException("Font facts scope belongs to its preparation thread.");
         bool load=allChecked;current=null;allChecked=false;try{Join();}finally{Close();}
+        if(dropped964)return; // 964: a check of this scope failed; its reader was told, and no later scope sees this store
         List<Record>? transient=null;var used=new List<Font>();
         foreach(var f in fonts)
         {
             if(f.Value.Head.Length==0||f.Value.Changed)(transient??=new List<Record>()).Add(f.Key);
-            else if(f.Value.Checked==scope)used.Add(f.Value);
+            else if(f.Value.Added964==scope)used.Add(f.Value); // 964: a font without a new outline has nothing new to check; its metrics and samples were read together
         }
         if(transient!=null)foreach(var key in transient){if(fonts[key].Head.Length!=0)FontsDiscarded++;fonts.Remove(key);Generation++;}
-        // Helper tasks only at the end of a load. Startup prepares music on its own workers at this point; there the owner checks.
-        if(used.Count>0){Start(used,true,!load);if(!load||used.Count<=SmallScope)Join();}
+        // Helper tasks at the end of a load, and (964) one for a small scope: a missing font during play needs up to 16 fonts, whose
+        // check took 3 to 5 ms of its frame. Startup prepares music on its own workers at this point; there the owner checks.
+        bool owner=!load&&used.Count>SmallScope;
+        if(used.Count>0){Start(used,true,owner);if(owner)try{Join();}catch(InvalidOperationException){return;}} // logged and dropped by Join
         if(!DiagnosticScopeOnly953)Interlocked.CompareExchange(ref idle,this,null);
     }
     internal static void Forget()=>Interlocked.Exchange(ref idle,null);
@@ -133,8 +158,9 @@ internal sealed class Sys4GdiFontFacts953
     private void Start(List<Font> which,bool after,bool inline=false)
     {
         var list=asked=which.ToArray();var results=answers=new Answer[list.Length];finishing=after;
-        if(inline||list.Length<=SmallScope){Ask(list,results,0,1,after);helpers=Array.Empty<Task>();return;}
-        int lanes=Math.Max(1,Math.Min(Lanes,Environment.ProcessorCount-1));helpers=new Task[lanes];
+        if(inline||!after&&list.Length<=SmallScope){try{Ask(list,results,0,1,after);helpers=Array.Empty<Task>();}catch(Exception e){helpers=new[]{Task.FromException(e)};}return;} // 964: a failure is reported by Join, as from a helper
+        // 964: one helper after a scope. Nobody waits for it, and four at once slow down a draw that asks for glyphs at the same time.
+        int lanes=after||list.Length<=SmallScope?1:Math.Max(1,Math.Min(Lanes,Environment.ProcessorCount-1));helpers=new Task[lanes];
         for(int n=0;n<lanes;n++){int lane=n;helpers[n]=Task.Run(()=>Ask(list,results,lane,lanes,after));}
     }
     private static void Ask(Font[] list,Answer[] results,int first,int step,bool sampleOnly)
@@ -145,6 +171,7 @@ internal sealed class Sys4GdiFontFacts953
         {
             for(int n=first;n<list.Length;n+=step)
             {
+                if(sampleOnly)while(Volatile.Read(ref asking964)!=0)Thread.Sleep(1);
                 IntPtr dc=IntPtr.Zero,stock=IntPtr.Zero,handle=IntPtr.Zero;long calls=0;
                 try
                 {
@@ -162,7 +189,13 @@ internal sealed class Sys4GdiFontFacts953
     {
         var waiting=helpers;if(waiting==null)return;
         try{Task.WaitAll(waiting);}
-        catch(AggregateException e){helpers=null;asked=null;answers=null;throw new InvalidOperationException("Native font facts check failed.",e.GetBaseException());}
+        catch(AggregateException e)
+        {
+            // 964: whichever check failed, the start check of a load or the sample check after a scope, this store is not used again.
+            helpers=null;asked=null;answers=null;dropped964=true;var why=e.GetBaseException();
+            Sys4HostNotice964.Write("FONT964_CHECK_FAILED failures="+Interlocked.Increment(ref LateFailures963)+" afterScope="+finishing+" fonts="+fonts.Count+" storeDropped=True reason="+why.Message);
+            throw new InvalidOperationException("Native font facts check failed.",why);
+        }
         var list=asked!;var results=answers!;helpers=null;asked=null;answers=null;
         if(finishing)
         {
@@ -211,7 +244,11 @@ internal sealed class Sys4GdiFontFacts953
     private void Select(Font font)
     {
         if(font.Dc!=IntPtr.Zero)return;
-        if(open.Count>=OpenFonts&&!Retire(open.Dequeue()))throw new InvalidOperationException("Native font facts retirement failed.");
+        if(open.Count>=(drawing964?DrawFonts:OpenFonts))
+        {
+            var oldest=open.Dequeue();if(drawing964)fonts.Remove(new Record(oldest.Raw));
+            if(!Retire(oldest))throw new InvalidOperationException("Native font facts retirement failed.");
+        }
         long calls=0;
         try{Open(font.Raw,ref font.Dc,ref font.Stock,ref font.Handle,ref calls);}
         catch{Release(ref font.Dc,font.Stock,ref font.Handle,ref calls);throw;}
@@ -271,7 +308,7 @@ internal sealed class Sys4GdiFontFacts953
             Select(font);OutlineQueries++;long calls=0;var answer=AskOutline(font.Dc,character,format,extent,ref calls);GdiCalls+=calls;return answer;
         });
         if(made==null)return new Outline(Failed,Array.Empty<byte>(),Array.Empty<byte>(),0,0); // not kept
-        font.Outlines.Add(key,made);return made;
+        font.Outlines.Add(key,made);font.Added964=scope;return made;
     }
 
     private static Outline? AskOutline(IntPtr dc,uint character,int format,bool extent,ref long calls)

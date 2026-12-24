@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace Kamidori.Scripting
 {
 // First category slots1..3 from authored SPINIT/HMODE metadata,
-// pinned by Room703/AuditA. Later roots stay refused, including SC5300.
+// pinned by Room703/AuditA.
 internal static class Sys4ReplayAdmission703
 {
  internal const uint CategoryLocal=0x14F,SlotLocal=0x150; // HMODE3AA0 pointer lookup.

@@ -72,8 +72,7 @@ internal static class Audit963Tests
                 void Check(bool ok,string why){if(!ok)throw new InvalidDataException("Audit 963, save "+slot+": "+why);}
                 var gaps=facts.Where(x=>!Ok(x.Image)).ToArray();Check(gaps.Length==0,gaps.Length+" planned images are not available, first "+gaps.FirstOrDefault());
                 Check(new[]{45,46}.All(n=>new[]{1,2}.Any(kind=>s.Creator.HasOccurrenceRecipe(n,1024,576,kind))),"battle targets");
-                var sources=Sys4CanonicalMenuImages957.ProtectedSources(s.Core.Vm,s.Vfs);var guarded=sources.Full.Concat(sources.Thumbnails).Concat(sources.Replay696!.Thumbnails).Distinct().ToArray();
-                Check(guarded.Length>0&&!guarded.Any(id=>new uint[]{0,0xff00ff00}.Any(k=>play.Has(id,k,false)||play.Has(id,k,true))),"no protected picture is admitted");
+                // The check that no collection picture is admitted is gone with the exclusion (user decision 2026-12-24).
                 var one=facts.First(x=>play.Has(x.Image.Id,x.Image.Key,x.Image.Divided)&&!have.Contains(x.Image)).Image;int before=play.OnDemand;
                 play.Demand(one.Id,0xff123456,one.Divided);Check(play.OnDemand==before,"another colour key stays refused");
                 var pictures=s.Cold.Images!;var prior=pictures.ExcludedPixelSource693;pictures.ExcludedPixelSource693=id=>id==one.Id;string refusal="";
@@ -82,7 +81,7 @@ internal static class Audit963Tests
                 one=facts.First(x=>play.Has(x.Image.Id,x.Image.Key,x.Image.Divided)&&x.Image.Id!=one.Id&&!have.Contains(x.Image)).Image;
                 play.Demand(one.Id,one.Key,one.Divided);play.Demand(one.Id,one.Key,one.Divided);Check(play.OnDemand==before+1&&s.Cold.Loader!.HasVariant(one.Id,one.Key,one.Divided),"exactly one preparation");
                 var cursors=s.Closure.Values.SelectMany(x=>x.Script.Instructions).Where(i=>i.Opcode==0x86&&i.Arguments.Any(a=>a.Type==0&&a.RawValue>1000)).Select(i=>unchecked((int)i.Arguments.First(a=>a.Type==0&&a.RawValue>1000).RawValue)).Distinct().ToArray();
-                Check(cursors.Length>0&&cursors.All(id=>s.Core.Vm.ResourceCursorAvailable?.Invoke(id)==true),"authored cursors are available");Console.WriteLine("  CURSORS "+string.Join(",",cursors)+" protected="+guarded.Length+" play="+s.PlayImagesPlanned963);
+                Check(cursors.Length>0&&cursors.All(id=>s.Core.Vm.ResourceCursorAvailable?.Invoke(id)==true),"authored cursors are available");Console.WriteLine("  CURSORS "+string.Join(",",cursors)+" play="+s.PlayImagesPlanned963);
                 var own=Created(s);Console.WriteLine("  CREATED kind1/2 missing="+string.Join(" ",created.Where(x=>x.Item4!=0&&!own.Contains(x)))+" kind0 missing="+created.Count(x=>x.Item4==0&&!own.Contains(x)));
             });
         Console.WriteLine("PASS963_AUDIT_COVERAGE");

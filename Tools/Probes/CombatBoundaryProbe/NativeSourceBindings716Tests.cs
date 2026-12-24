@@ -49,7 +49,6 @@ internal static class NativeSourceBindings716Tests
                 {
                     var foreign=Sys4NativeLoadSequence713.Prepare(slot,admission,Resolve,Budget/4,true).BeginWithoutCallback(-1);
                     Refuse(()=>vm.StageNativeSaveSourceAliases716(foreign,vfs,source.Source.Span),"foreign sequence cannot bind");
-                    Refuse(()=>vm.StageNativeSaveSourceAliases716(activation,new NamedCatalog("SC5300.BIN"),source.Source.Span),"catalogue quarantine before parsing");
                     Refuse(()=>vm.StageNativeSaveSourceAliases716(activation,new NamedCatalog(""),source.Source.Span),"missing catalogue identity");
                 }
                 byte[] admitted=source.Source.ToArray();

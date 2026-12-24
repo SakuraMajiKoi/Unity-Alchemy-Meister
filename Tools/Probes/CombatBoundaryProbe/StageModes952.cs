@@ -33,7 +33,15 @@ internal static class StageModes952
         ["menu962-passes-32"]=new[]{"--menu-image-passes962","32"},["font-graph-keys961"]=new[]{"--font-graph-keys961","32,5,106"},
         ["pairs-eight"]=new[]{"--save-thumbnail955-pairs","1,2,3,11,16,32,63,106"},
         // Open failures of 955: no whole-file match in the group. Kept as they are.
-        ["pairs-open-field"]=new[]{"--save-thumbnail955-pairs","74,145"},["pairs-open-map"]=new[]{"--save-thumbnail955-pairs","200,201"},["load-caches963"]=new[]{"--load-caches963"}
+        ["pairs-open-field"]=new[]{"--save-thumbnail955-pairs","74,145"},["pairs-open-map"]=new[]{"--save-thumbnail955-pairs","200,201"},["load-caches963"]=new[]{"--load-caches963"},
+        // 964: stop notice, story after a load, live glyphs, repairs of the load, the routes of the player tests.
+        ["save956-stop"]=new[]{"--save956:stop"},["blur964-5"]=new[]{"--blur964","5"},["story964-5"]=new[]{"--restored-story964","5:0"},
+        ["story964-admission"]=new[]{"--restored-story964","5:admission"},["save956-frames964-plain"]=new[]{"--save956:frames964-plain"},["save956-frames964-story"]=new[]{"--save956:frames964-story"},
+        ["repairs964-facts"]=new[]{"--load-repairs964","facts"},["repairs964-pictures"]=new[]{"--load-repairs964","pictures"},["repairs964-riff5"]=new[]{"--load-repairs964","riff:5:BGM040.OGG"},
+        ["repairs964-riff32"]=new[]{"--load-repairs964","riff:32:BGM004.OGG"},["repairs964-damaged32"]=new[]{"--load-repairs964","damaged:32:BGM004.OGG"},["play963-pictures1"]=new[]{"--restored-play963","1:pictures"},
+        ["play963-pictures130"]=new[]{"--restored-play963","130:pictures"},["play963-lost24"]=new[]{"--restored-play963","24:lost"},["glyphs964-5"]=new[]{"--glyphs-on-demand964","5:1"},
+        ["glyphs964-story"]=new[]{"--glyphs-on-demand964","story:9"},["glyphs964-1"]=new[]{"--glyphs-on-demand964","1:0"},["drive964-workshop"]=new[]{"--drive-route964","workshop"},
+        ["drive964-story"]=new[]{"--drive-route964","story"},["drive964-lost"]=new[]{"--drive-route964","lost"},["drive964-back"]=new[]{"--drive-route964","back"}
     };
     internal static string[] Expand(string[] args)
     {

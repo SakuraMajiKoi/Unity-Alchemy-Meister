@@ -47,7 +47,7 @@ internal sealed partial class Sys4NativeAdvText
                 {
                     wide=PrepareGlyph935(current.Wide,-node.Layout.Field(2),node.Size,node.Aspect,current.Weight,node.CatalogIndex,node.CatalogPitch,
                         unchecked((uint)node.Layout.ReadIntReferenceBox()),0,code,shared.Format,current.Reference);
-                    if(wide.Calibrated||wide.WritesCurrentReference||!wide.Glyph.HasBitmap)throw new NotSupportedException("Native ADV double-byte glyph outside the uncalibrated bitmap domain.");
+                    if(wide.Calibrated||wide.WritesCurrentReference||wide.KnownWithoutBitmap964)throw new NotSupportedException("Native ADV double-byte glyph outside the uncalibrated bitmap domain.");
                     templates.Add(code,wide);
                 }
                 packetIds.Add((nodeId,code),shared.AddPreparedPacket(wide));
@@ -63,7 +63,7 @@ internal sealed partial class Sys4NativeAdvText
                 {
                     packet=PrepareGlyph935(current.Primary,-node.Layout.Field(2),node.Size,node.Aspect,current.Weight,node.CatalogIndex,node.CatalogPitch,
                         unchecked((uint)node.Layout.ReadIntReferenceBox()),0,code,shared.Format,current.Reference);
-                    if(!packet.Calibrated||packet.WritesCurrentReference||!packet.Glyph.HasBitmap)throw new NotSupportedException("Native ADV glyph outside calibrated aspect1 bitmap domain.");
+                    if(!packet.Calibrated||packet.WritesCurrentReference||packet.KnownWithoutBitmap964)throw new NotSupportedException("Native ADV glyph outside calibrated aspect1 bitmap domain.");
                     templates.Add(code,packet);
                 }
                 packetIds.Add((nodeId,code),shared.AddPreparedPacket(packet));coverage.Prepared.Add((byte)code);

@@ -27,8 +27,8 @@ internal sealed partial class Sys4CanonicalSession
             throw new InvalidOperationException("Continuation preparation requires observed message and font configuration.");
         if(preparation.PrefixAttempted||journal.IsReplay||journal.Time!=caller.Time)
             throw new NotSupportedException("Restore construction requires a fresh live development route.");
-        if(preparation.RefuseStory946&&(guardedStory907||!prepareContinuation820))
-            throw new NotSupportedException("Slot946 restores only an ordinary continuation with its story refusal.");
+        if(preparation.PropertyAdmitted946&&(guardedStory907||!prepareContinuation820))
+            throw new NotSupportedException("Slot946 restores only an ordinary continuation.");
         if(guardedStory907)
         {
             if(!prepareContinuation820)throw new InvalidOperationException("Early guarded story requires its continuation services.");
@@ -59,7 +59,7 @@ internal sealed partial class Sys4CanonicalSession
             core.Registry.Surfaces.InitializeFreshNativeDescriptors();
             var device=r.Device=Sys4CanonicalDeviceStack.Create(core,Sys4CanonicalDeviceStack.QueryParameters(),_=>{},
                 new Sys4CanonicalDeviceStack.PresentHooks{BeforePresent=r.BeforeRestorePresent828,Presented=(before,completed)=>{
-                    r.RestoreNativePresents827++;r.AfterRestorePresent828();r.restorePresenter834?.Presented?.Invoke(before,completed);}});
+                    r.RestoreNativePresents827++;r.AfterRestorePresent828();r.restorePresenter834?.Presented?.Invoke(before,completed);}},nativeType3:caller.Effects964.HasValue,alpha201:caller.Effects964?.Alpha201,blur203:caller.Effects964?.Blur203);
             r.Raster=device.Raster;r.Sprite=device.Sprite;r.Host=device.Host;r.Writer=device.Writer;r.Creator=device.Creator;
             if(guardedStory907)r.Host.SuppressPhysicalRecords691=()=>true;
             r.Frames=new Sys4CanonicalFrameHost(core,device);r.Clock=journal;
@@ -107,12 +107,11 @@ internal sealed partial class Sys4CanonicalSession
             if(prepareContinuation820)r.PrepareNativeRestoreContinuation820(preparation,caller,faces.ToArray(),catalog793,observedCatalog794,opaqueRestoreStory908:guardedStory907,costs934:costs934);
             else r.Fonts=Sys4CanonicalFonts.Prepare(vm,core.Registry.Surfaces,r.seams.Settings,r.Closure,false,false,null,
                 prepareRestoreClosure789:true,restoreCatalog793:catalog793,restoreFaces793:faces.ToArray(),observedCatalog794:observedCatalog794);
-            if(preparation.RefuseStory946)r.InstallStoryRefusal946(preparation); // Before any saved or callback instruction runs.
             r.SavedImageReload877=savedImages877;
             if(guardedStory907)r.InstallNativeRestoreStoryEarly907(preparation);
             savedImages877.Apply(core.Registry.Surfaces,(id,key)=>{
                 if(guardedStory907)r.RestoreStoryGuard892!.PrepareOpaqueImage(id,key);
-                else if(!r.Cold.Loader!.HasVariant(id,key,false))r.Cold.Images!.Prepare(id,key,false,r.Keys.Next());
+                else{r.PreparePictureForCommand964(id,key,false);if(!r.Cold.Loader!.HasVariant(id,key,false))r.Cold.Images!.Prepare(id,key,false,r.Keys.Next());}
             });
             costs934?.Record("saved-resources");
             return r;

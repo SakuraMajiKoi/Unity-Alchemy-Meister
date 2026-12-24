@@ -81,8 +81,8 @@ internal static class LoadAdmission946Tests
         foreach(string missing in new[]{"--canonical-title-development","--canonical-title-restore835-manual"})
             Refuse<ArgumentException>(()=>Sys4CanonicalLoadAdmission946.ReadRequest(manual.Where(a=>a!=missing).Append(F+"=5").ToArray()),"requires the Title manual startup","missing "+missing);
         foreach(string mixed in new[]{"--canonical-original-map837","--canonical-original-field855","--canonical-original-workshop873","--canonical-original-story888-construction","--canonical-original-story896-continuation","--canonical-original-story897",
-            Sys4CanonicalStoryRequest911.Flag,Sys4CanonicalStoryRequest916.Flag,Sys4UserOriginalStoryPresentation899.Flag,Sys4CanonicalSecondLoadRequest932.Flag,Sys4CanonicalRepeatedLoadRequest933.Flag,
-            Sys4CanonicalSoundPreferenceRequest922.Flag,Sys4CanonicalMessagePreference930.Flag,Sys4CanonicalLoadCostRequest934.Flag,Sys4CanonicalSharedMenuRequest926.Flag,Sys4VmFrameCostProbe902.Flag,Sys4UserRoomPresentation700.Flag,
+            Sys4CanonicalStoryRequest911.Flag,Sys4CanonicalStoryRequest916.Flag,"--user-original-story-presentation899",Sys4CanonicalSecondLoadRequest932.Flag,Sys4CanonicalRepeatedLoadRequest933.Flag,
+            Sys4CanonicalSoundPreferenceRequest922.Flag,Sys4CanonicalMessagePreference930.Flag,Sys4CanonicalLoadCostRequest934.Flag,Sys4CanonicalSharedMenuRequest926.Flag,Sys4VmFrameCostProbe902.Flag,"--user-room-presentation700",
             "--canonical-title-restore836-legacy-repro","--canonical-workshop919-effects","--canonical-workshop-save-capture945"})
             foreach(var profile in new[]{manual,startup})
                 Refuse<ArgumentException>(()=>Sys4CanonicalLoadAdmission946.ReadRequest(profile.Append(F+"=106").Append(mixed).ToArray()),"cannot share","mixed "+mixed);
@@ -157,12 +157,11 @@ internal static class LoadAdmission946Tests
             Refuse<T>(()=>Sys4NativeLoadPreparation733.Prepare(vfs,dat,ini,Arity,Budget,Budget,null,(s,c)=>{callbackCalls++;Sys4CanonicalLoadAdmission946.CheckFrames(s,c);}),message,why+" preparation");
             Check(vfs.RegistryOnly&&vfs.Total>0,why+" preparation resolved no index/callback/frame source");
         }
-        RefuseEarly<Sys4CanonicalRegisteredSources.AdmissionFailure>(39,"Registered scene","registered slot39");
-        Check(callbackCalls==0,"registered-scene refusal precedes the frame admission callback");
+        RefuseEarly<NotSupportedException>(39,"requires the two-frame SYSTEM4 save layout","registered slot39"); // no scene refusal any more; its saved layout has no proved restore (user decision 2026-12-24)
         RefuseEarly<NotSupportedException>(66,"refuses story saves","story slot66");
         RefuseEarly<NotSupportedException>(0,"refuses story saves","story slot00");
         RefuseEarly<NotSupportedException>(60,"saved images unproved","saved-image slot60");
-        Check(callbackCalls==3,"unregistered refusals come from the frame admission callback");
+        Check(callbackCalls==4,"the refusals come from the frame admission callback");
 
         // In-memory variants of one parsed Town save. CheckFrames receives the
         // same numeric structure as the real load; the DAT is never rewritten.

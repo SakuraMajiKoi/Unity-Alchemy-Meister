@@ -17,7 +17,7 @@ internal static class RestoreModes946Tests
         var vm=client.Session.Core.Vm;
         Check(client.Game.HasCanonicalSession&&ReferenceEquals(client.Game.ActiveVm,vm)&&client.Game.NativeInputOrdinal==0,"unused same GameSession epoch");
         Check(vm.TryGetGlobalInteger(0,out int mode)&&mode==savedMode&&vm.TryGetGlobalInteger(Sys4CanonicalRestoreAction829.ElapsedDays,out int day)&&day==preparation.SavedDays834,"saved mode/day preserved");
-        Check(client.Session.StoryRefusal946 is {Installed:true,Refusals:0},"live story refusal, unmet by this first outcome");
+        Check(client.Session.RestoredStory964 is {Running:false,Admitted.Count:0},"story owner attached, no story in this first outcome"); // user decision 2026-12-24
         var receipt=new Sys4CanonicalRestoreOutcome834(client);long frame=vm.FrameCount;uint rng=vm.RandomState;ulong time=client.Session.Clock!.Time;
         receipt.RequireReady();receipt.RequireReady();Check(vm.FrameCount==frame&&vm.RandomState==rng&&client.Session.Clock.Time==time,"ready receipt is nonmutating");
         string hash=LoadAdmission946Tests.Hash(client.Session.RestoreFirstFrame828.ToArray());

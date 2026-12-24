@@ -17,8 +17,7 @@ internal static class StorySuccessor915Tests
         var p=Profile("SAVE00.DAT");
         Check(p.RequiredSuccessor915==Sys4CanonicalStoryRestoreProfile907.SuccessorId915&&p.IsPreparationSource915(unchecked((int)p.Source.Id)),"only evidenced initial/successor preparation identities");
         p.Preparation.RegisteredAdmission820.DemandNumeric(Sys4CanonicalStoryRestoreProfile907.SuccessorId915);checks++;
-        var sourceGuard=new Sys4CanonicalScenarioSourceGuard(p.Preparation.Candidate,vfs);
-        byte[] bytes=sourceGuard.ResolveNumeric(Sys4CanonicalStoryRestoreProfile907.SuccessorId915).ReadAllBytes();
+        byte[] bytes=vfs.ResolveNumeric(Sys4CanonicalStoryRestoreProfile907.SuccessorId915).ReadAllBytes();
         Check(bytes.AsSpan().SequenceEqual(File.ReadAllBytes(Path.Combine(root,"Doc/Readable_BIN_Files/ENG_Patched/patch/SC2000.bin"))),"effective source equals pinned Readable bytes;no string output");
         p.VerifyPreparationBytes915(Sys4CanonicalStoryRestoreProfile907.SuccessorId915,Sys4CanonicalStoryRestoreProfile907.SuccessorName915,bytes);checks++;
         Refuse(()=>p.VerifyPreparationBytes915(0,"SYSTEM4.BIN",bytes));

@@ -35,17 +35,13 @@ Historical details and superseded claims remain in [the archived instructions](.
 - Preserve the dirty tree and concurrent work. No reset, checkout, unrelated overwrite or destructive command without explicit authorization.
 - Document and test every intentional divergence behind an explicit compatibility/profile setting.
 
-### Protected-content quarantine
+### Scene content (protection disabled, user decision 2026-12-24)
 
-- Agents must not capture, screenshot, decode for viewing, open, inspect, OCR, summarize or quote protected Room/Gallery/Replay scene text/CGs, or audition their voices. Do not use protected assets as visual goldens or conversation artifacts.
-- User tests use normal presentation with the guard removed (user decision 2026-10-24); agents, including subagents, must always retain the proven guard. Keep the explicit user-only launcher separate from guarded automation. Agents may validate that launcher's command with `--check-only`, but must never start its unguarded player or inspect its protected output/logs. Use a fresh user cache, never toggle an active guarded session. This user presentation choice does not widen registered source admission or enable shipping saves.
-- Safe overview/menu and authored cancel may be exercised. Shell-only Gallery/Replay tests must not select entries; opaque entry/navigation tests require the proven guards below, never real-content exposure. IDs, control flow, flags, offsets, hashes, dimensions, audio IDs and unlock mutations are opaque metadata only.
-- Gallery/Replay shell/full-display composition requires `CollectionShellPresentationPolicy`: exclude protected exclusive sources **before VFS resolution/decode**, blacken protected destinations, compose only in memory, never save/view the result, extract text or synchronize audio.
-- Protected registered-scene playback tests require the established black/voice-suppressed/ID-only guard, no real-scene capture and unchanged script state/progression. Preserve origin guards across child returns.
-- The optional scene safety filter remains **default off**; identify scenes only through the maintained opaque registry, never content/filename heuristics. When enabled, blacken every scene CG, mute voice and replace messages/nameplates with opaque IDs without changing choices, flags, unlocks or saves.
-- Appendix uses its proven background-only guard, suppressing protected layers/text/voice; missing background provenance yields black. Do not deepen protected playback without the applicable isolation proof.
-- Exact predicates, layer exclusions, guarded entry/navigation and user confirmations are in [EushullyRoomCollection](../Doc/EushullyRoomCollection.md). Closed safe-shell checks do not authorize real-content exposure.
-
+- The former protected-content quarantine is withdrawn, for users and agents. Room, Gallery, Replay, Appendix and registered scenes run like every other script, in sessions from the Title and in loaded ones: no scene refusal, no refusal by script name (including SC5300), no blackened pictures, no suppressed voice or text, no opaque-ID substitution, no exclusion before the VFS or a cache. This supersedes every quarantine, protected-content and guarded-playback rule elsewhere in this file, `CLAUDE.md`, agent definitions, briefs and documents.
+- Technical refusals stay: a missing owner, unproved state, unknown opcode or missing resource still fails closed. A scene guard is removed only together with the owner that the scene needs.
+- The optional scene safety filter remains a player setting, **default off**, and works as documented when a player enables it. Automated runs no longer pass `--registered-scene-safety`.
+- Agents verify explicit scenes by script id, control flow, state, sizes, timing, hashes and pixel comparison results. Opening, describing or quoting explicit pictures, text or voices is not needed for this and is not done; an accidental glimpse is no incident and needs no stop or report.
+- Unchanged: original files stay immutable, and original or decoded assets are never committed, published or shared. Earlier evidence made under a guard keeps its recorded scope. Former predicates: [EushullyRoomCollection](../Doc/EushullyRoomCollection.md).
 ### Workstation-safe automation
 
 - Never take focus, raise/topmost windows, cover the user's editor, move the physical pointer or synthesize global input. Forbidden examples: `SetForegroundWindow`, `SetWindowPos(HWND_TOPMOST)`, `SetCursorPos`, `mouse_event`, `keybd_event`, `SendKeys`, `WScript.Shell.AppActivate` and equivalents.
