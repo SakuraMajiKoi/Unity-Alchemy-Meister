@@ -125,7 +125,7 @@ internal sealed class Sys4CanonicalRestoreStoryGuard892
 internal sealed partial class Sys4CanonicalSession
 {
     internal Sys4CanonicalRestoreStoryGuard892? RestoreStoryGuard892{get;private set;}
-    internal string? RestoreStorySource907=>RestoreStoryGuard892?.Profile.Source.Name??(RestoreUserStoryPrepared899?Sys4CanonicalStoryRestoreProfile891.SourceName:null);
+    internal string? RestoreStorySource907=>RestoreStoryGuard892?.Profile.Source.Name??RestoreUserStorySource965;
     internal void InstallNativeRestoreStoryEarly907(Sys4NativeLoadPreparation733 preparation)
     {
         if(RestoreStoryGuard892!=null||RestoreUserStoryPrepared899)throw new InvalidOperationException("Story protection cannot replace an existing origin.");

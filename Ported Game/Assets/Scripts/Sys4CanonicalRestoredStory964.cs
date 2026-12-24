@@ -30,16 +30,27 @@ internal sealed class Sys4CanonicalRestoredStory964
             throw new InvalidOperationException("Story presentation requires a fresh restored session.");
         var inner=vm.ExternalScriptResolver??throw new InvalidOperationException("Story presentation requires the prepared script resolver.");
         vm.ExternalScriptResolver=id=>{registered.DemandNumeric(id);return session.Adv.EventScenarios946.Contains(id)||registered.IsRegistered(id)?Admit(id):inner(id);};
-        pictures=new Sys4CanonicalStoryPictures964(session,()=>Running);
+        pictures=new Sys4CanonicalStoryPictures964(session,()=>Running);session.Adv.IndexScriptsAhead964();
+        // Like the original, the glyphs of a line are asked for when the line is shown, not for the whole story at its call.
+        vm.ManagedInstruction+=(script,i)=>{if(i.Opcode is 0x6E or 0x196&&Running)session.Adv!.PrepareShown964(script,i);};
     }
-    private Sys4ResolvedScript Admit(int id)
+    // 965: the save was made inside this story. It is already loaded and continues at its saved
+    // place, so its next music is the one behind that place.
+    internal void AdmitSaved965(int id,int place)
+    {
+        if(vm.FrameCount!=0||admitted.Count!=0||vm.NativeSavedSource716(1) is not {} saved||saved.NumericId!=id)
+            throw new InvalidOperationException("The saved story belongs to the first frame of its own load.");
+        Admit(id,false);session.RestoredMusic964!.PrepareSavedStory965(saved.Script,place);
+        if(!Running)throw new InvalidOperationException("The saved story is not the active source of its load.");
+    }
+    private Sys4ResolvedScript Admit(int id,bool music=true)
     {
         if(admitted.TryGetValue(id,out var known))return known;
         long began=System.Diagnostics.Stopwatch.GetTimestamp();Sys4ResolvedScript? source;Sys4CanonicalAdvText.ScenarioLoad? load;
         preparing=id;try{source=session.Adv!.PrepareRestoredStory964(id,this,out load);}finally{preparing=-1;}
         if(source==null||load==null)throw new NotSupportedException("Story script "+id+" could not be prepared.");
         admitted.Add(id,source);
-        foreach(int part in load.Added.Append(id).Distinct())prepareMusic(session.Closure[part].Script);
+        if(music)foreach(int part in load.Added.Append(id).Distinct())prepareMusic(session.Closure[part].Script);
         PreparationWorstMilliseconds=Math.Max(PreparationWorstMilliseconds,(System.Diagnostics.Stopwatch.GetTimestamp()-began)*1000.0/System.Diagnostics.Stopwatch.Frequency);
         return source;
     }

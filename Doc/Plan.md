@@ -1,23 +1,26 @@
 # Kamidori Unity Port Plan
 
-Current route to functional saving (2026-12-23, sessions 946 to 963). Stage: L5 passes in the player with the test raster library, not accepted; L6 is open. Checklist 190: 204 known, 91 scoped DONE, 113 outstanding, 14 blocked, 8 P0; 102 at start + 11 new (X57 to X65, G16, one audio row) - 0 closed = 113.
+Current route to functional saving (2026-12-24, sessions 946 to 964). Stage: L5 passes in the player with the test raster library, not accepted; L6 is open. Checklist 191: 208 known, 91 scoped DONE, 117 outstanding, 14 blocked, 8 P0; 113 at start + 4 new (W14, X68, L09, X69) - 0 closed = 117.
 
 1. Typed packet model and encoder: done headless; all 331 original payloads encode again byte for byte (947).
 2. Live owners to packet: done headless for Workshop 32 and Town 5 (948, 950, 951, 954). Map and Field are open (W13).
 3. Comparison of a re-save with its original: done headless for Workshop 32 only, with differences recorded by section (Tools/Artifacts/Save948/live948.json). For Town 5 only the first and second save image were compared (954).
 4. In-memory reload with a verified outcome: done headless (954).
 5. Opt-in writer behind the closed default: done headless (949, 952, 955, 956). Shipping saves stay closed.
-6. One build that saves, exits, restarts and loads (L5): passes in CodexLoad960B and CodexLoad963B, test raster library, private desktop. Not all saved values are compared. Not user-accepted.
-7. Save UI and user acceptance (L6): open. The user test of 960B failed at step 3; 963B is offered, no answer yet.
+6. One build that saves, exits, restarts and loads (L5): passes in CodexLoad960B, 963B and 964F, test raster library, private desktop. Not all saved values are compared. Not user-accepted.
+7. Save UI and user acceptance (L6): open. The user test of 960B failed at step 3; 964F is offered, no answer yet.
 
-Next actionable step: take the answer of the user on 963B; a reported fault has priority. Then, in this order:
-1. Freezes that a player can still meet after a load: story scripts, including 11911 after a lost map (G15, G16), and a visible notice instead of a silent stop; blur effect 0x251 (X62).
-2. Loading and saving time: glyph outlines of the first load (slices in the Load menu or a disk cache, open user decision), the Field load of 7.8 s (cause not examined), an LZSS index over the first 3 bytes with identical output, fonts and ADV text at startup.
-3. Findings of the 963 load review (Tools/Artifacts/Save963LoadReview/review.md).
-4. Updates of 33 ms or more in the frame ledger, entries "Milestone 963".
-5. Saves from Map and Field (W13); a round trip that compares all saved values.
+Next actionable step: take the answer of the user on 964F; a reported fault has priority. Then, in this order:
+1. Open checks of save964-load-3.patch, including the later failure of a damaged start track.
+2. Story opcodes 0xFA, 0x1D5 and 0x250 (X68).
+3. Saves made inside a story, 27 of the user's 28 (L09).
+4. Build 965: base version 7 + hitch + load-3 + op24f + the patches that are ready.
+5. Start and load time against Doc/LoadingTimeTargets.md: Title 5.0 s, load and save 1.98 s. The measurement does not recommend a disk cache (at most about 0.2 s); the user decides.
+6. Room, Gallery, Replay and Appendix from a normal Title start (X69); saves from Map and Field (W13); findings of the 963 load review; updates of 33 ms or more, ledger entries "Milestone 964".
 
 Test rule (user decision 2026-12-23): a broad run needs the explicit permission of the user for that run, with a justification. Otherwise use short focused tests and report the unchecked part.
+
+Claude964 milestone (2026-12-24): build CodexLoad964F, base version 7 (268 files). Seven focused players pass on a private desktop with the test raster library: save 5 with changed gear, saved in the Workshop, restart, load, back to the Town; story 10175 with 22 messages, save after it, restart, load; one stop notice; a lost map through script 11911 back to the Title; Field save 01. New in 964: stories after a load, saving after a return to SYSTEM4, the stop notice, blur after a load (headless only), Field pictures on demand, faster loads, scene guards removed. Times, 963B to 964F: first load 4.4-4.7 to 3.65-4.22 s, save 2.0 to 1.59-1.64 s; 964F only: Title 9.1-10.6 s, second load 2.96 s. Against the new targets only saving is met. Delivered, NOT integrated, headless only: hitch, load-3, op24f. Unchecked: shipped raster library, visible window, physical input, sound by ear, the notice in a visible window, picture parity of the blur, stories from Workshop, Map or Field, other registered scenes, New Game saving (refused), a load from the System menu in the player. No broad run. The user has not tested 964F. Evidence: Tools/Artifacts/Status964/milestone964.json, Tools/Artifacts/Save964/PlayerI/execution.json.
 
 Claude963 milestone (2026-12-23): build CodexLoad963B, base version 6 (187 files). Proved headless: party actions, map drag, stage entry and first battle after a load. Proved in the player on a private desktop with the test raster library: load original save 5, equip ring 1853, weapon off, save, exit, restart, load with equal day, money, item count, stock hash and gear, weapon on. Times there, 960B to 963B: Title 32.1 to 8.1 s; load update of save 5 13.6 to 3.2 s, second load 12.5 to 1.6 s, Field 20.8 to 7.8 s. From click to controllable, 963B only: first load 4.4 to 4.7 s, save 2.0 s. The 2 s limit is met only by the load update of a second load. Unchecked: shipped raster library, visible window, physical input, sound by ear, picture parity, New Game with pictures on demand, stage entry, battle and drag in the player, memory, longer play. No broad run. Evidence: Tools/Artifacts/Status963/milestone960-963.json, Tools/Artifacts/Save963Chain/result.md.
 

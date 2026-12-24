@@ -66,12 +66,43 @@ internal sealed class Sys4CanonicalDeviceStack : IDisposable
             var mode = DiagnosticOriginal953 ? null : CurrentDisplayMode953();
             if (mode != null && displayMode953 != null && mode.AsSpan().SequenceEqual(displayMode953)) { format = displayFormat953; return displaySize953; }
             displayMode953 = null; DisplayQueries953++;
-            using var query = new Sys4PreparedTargetRaster();
-            var adapter = query.CaptureAdapterDisplayForSetup(out format);
-            var after = mode == null ? null : CurrentDisplayMode953(); // a mode change during the query is not kept
+            // 964: a query begun for another mode, or one that failed, does not answer this call.
+            if (query964 != null && (mode == null || !query964.BeganIn(mode))) ReleaseQuery964();
+            query964 ??= new Query964(); Sys4NativeWindowSize adapter; byte[]? after;
+            try { adapter = query964.Answer(out format, out after); } catch { ReleaseQuery964(); throw; }
+            if (mode == null) after = null; // a mode change during the query is not kept
             if (after != null && mode.AsSpan().SequenceEqual(after)) { displayMode953 = after; displaySize953 = adapter; displayFormat953 = format; }
             return adapter;
         }
+    }
+    // 964: the throwaway device lives on its own short thread until the real one exists. With no device left Windows unloads the graphics
+    // driver and the real device loads it again (about 0.3 s); the engine keeps one device and one Direct3D object. A start may begin the
+    // query early, beside its other setup. Same query, same answer, same comparison with the real device.
+    private static Query964? query964;
+    internal static void QueryAhead964() { lock (display953) if (!DiagnosticOriginal953 && displayMode953 == null) query964 ??= new Query964(); }
+    private static void ReleaseQuery964() { lock (display953) { query964?.Release(); query964 = null; } }
+    private sealed class Query964
+    {
+        private readonly System.Threading.ManualResetEventSlim release = new();
+        private readonly System.Threading.Tasks.TaskCompletionSource<(Sys4NativeWindowSize, byte[]?, uint)> answer = new();
+        private readonly byte[]? before = CurrentDisplayMode953();
+        [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern int PeekMessageW(byte[] message, IntPtr window, uint first, uint last, uint remove);
+        internal bool BeganIn(byte[] mode) => before != null && mode.AsSpan().SequenceEqual(before);
+        internal Query964() => new System.Threading.Thread(Run) { IsBackground = true, Name = "display query 964" }.Start();
+        private void Run()
+        {
+            try
+            {
+                using var query = new Sys4PreparedTargetRaster();
+                var adapter = query.CaptureAdapterDisplayForSetup(out var format);
+                answer.SetResult((adapter, CurrentDisplayMode953(), format));
+                // The device's hidden window belongs to this thread: messages sent to it are answered while it waits (30 s at most).
+                var message = new byte[64]; for (var n = 0; n < 1500 && !release.Wait(20); n++) PeekMessageW(message, IntPtr.Zero, 0, 0, 0);
+            }
+            catch (Exception failure) { answer.TrySetException(failure); }
+        }
+        internal Sys4NativeWindowSize Answer(out uint format, out byte[]? after) { Sys4NativeWindowSize size; (size, after, format) = answer.Task.GetAwaiter().GetResult(); return size; }
+        internal void Release() => release.Set();
     }
     private static bool DisplayUnchanged953(Sys4PreparedTargetRaster raster)
     {
@@ -100,6 +131,7 @@ internal sealed class Sys4CanonicalDeviceStack : IDisposable
         var identity = new uint[16]; for (var n = 0; n < 16; n++) identity[n] = n % 5 == 0 ? 0x3f800000u : 0;
         var raster = new Sys4PreparedTargetRaster(parameters, 1, 0);
         if (!DisplayUnchanged953(raster)) { raster.Dispose(); raster = new Sys4PreparedTargetRaster(QueryParameters(), 1, 0); }
+        ReleaseQuery964();
         try
         {
             var projection = (uint[])identity.Clone();

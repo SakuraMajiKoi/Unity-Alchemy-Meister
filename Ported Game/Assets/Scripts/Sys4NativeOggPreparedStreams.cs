@@ -78,9 +78,27 @@ internal sealed class Sys4NativeOggPreparedStreams : IDisposable
             var copy = resource.CopyFresh();
             // 964: a RIFF resource (a replacement from a mod) has its own live decoder that never asks for a codec: nothing to prepare.
             var task = IsWave964(copy) ? Task.FromResult(new Transcript { Name = copy.LogicalId, Claimed = true }) : Task.Run(() => Record(copy, bank, mode));
-            preparing.Add(task); return task;
+            preparing.Add(task); sources964[task] = (resource.SourceId, resource.LogicalId, mode); return task;
         }
     }
+
+    // 965: tracks that the start prepares without waiting for them. Nobody may ever play one of them, so a track that cannot be
+    // prepared is logged once and does not fail the retirement (load, Title, exit). The task itself keeps its failure: each use
+    // of it still fails. A worker that could not be discarded stays a failure at retirement.
+    internal void AllowUnusedFailure965(IEnumerable<Task> started)
+    {
+        lock (gate) foreach (var task in started.OfType<Task<Transcript>>()) if (sources964.TryGetValue(task, out var source) && !unused965.ContainsKey(task)) unused965[task] = Settle965(task, source.Name);
+    }
+    private static async Task<Transcript> Settle965(Task<Transcript> task, string name)
+    {
+        try { return await task.ConfigureAwait(false); }
+        catch (Exception setup) when (!(setup is RetainedWorker964))
+        {
+            Sys4HostNotice964.Write("SOUND965_START_DISCARDED source=" + name + " reason=" + setup.GetType().Name + ": " + setup.Message);
+            return new Transcript { Name = name, Claimed = true }; // nothing to claim, no worker
+        }
+    }
+    private readonly Dictionary<Task<Transcript>, Task<Transcript>> unused965 = new Dictionary<Task<Transcript>, Task<Transcript>>();
 
     // 964: optional work ahead of a live start. If it cannot be prepared (another container such as RIFF, a damaged file), the
     // live start decides the outcome with its ordinary code; the discarded preparation is logged once and is not a failure of
@@ -92,16 +110,54 @@ internal sealed class Sys4NativeOggPreparedStreams : IDisposable
         lock (gate)
         {
             if (disposed) throw new ObjectDisposedException(nameof(Sys4NativeOggPreparedStreams));
+            // Used copies of a long session are forgotten here; their streams belong to the live decoders.
+            foreach (var used in preparing.Where(t => t.Status == TaskStatus.RanToCompletion && t.Result.Claimed).ToArray()) { preparing.Remove(used); sources964.Remove(used); unused965.Remove(used); }
             var copy = resource.CopyFresh();
-            preparing.Add(Task.Run(() =>
+            var ahead = Task.Run(() =>
             {
                 try { return Record(copy, bank, mode); }
                 catch (Exception setup) when (!(setup is RetainedWorker964))
                 {
                     Sys4HostNotice964.Write("SOUND964_AHEAD_DISCARDED source=" + copy.LogicalId + " reason=" + setup.GetType().Name + ": " + setup.Message);
+                    lock (gate) refused964.Add((resource.SourceId, resource.LogicalId, mode));
                     return new Transcript { Name = copy.LogicalId, Claimed = true }; // nothing to claim, no worker
                 }
-            }));
+            });
+            preparing.Add(ahead); sources964[ahead] = (resource.SourceId, resource.LogicalId, mode);
+            // Every waiting copy owns a codec process. The oldest one beyond the bound ends on a worker; its task stays owned until then.
+            var waiting = ahead964.Where(t => t.Status == TaskStatus.RanToCompletion && !t.Result.Claimed).ToArray();
+            ahead964.RemoveAll(t => !preparing.Contains(t)); ahead964.Add(ahead);
+            if (waiting.Length >= WaitingCopies964)
+            {
+                var old = waiting[0]; var transcript = old.Result; transcript.Claimed = true;
+                ahead964.Remove(old); preparing.Remove(old); sources964.Remove(old); unused965.Remove(old); Released964++;
+                preparing.Add(Task.Run(() => { transcript.Worker.Discard(); return new Transcript { Name = transcript.Name, Claimed = true }; }));
+            }
+        }
+    }
+    internal const int WaitingCopies964 = 6; // host bound: three for a place, the next ones of a story, one more choice
+    private readonly List<Task<Transcript>> ahead964 = new List<Task<Transcript>>(); // in the order of their start
+    internal int Released964 { get; private set; }
+    private readonly Dictionary<Task<Transcript>, (int Id, string Name, int Mode)> sources964 = new Dictionary<Task<Transcript>, (int, string, int)>();
+    private readonly HashSet<(int Id, string Name, int Mode)> refused964 = new HashSet<(int, string, int)>();
+    // A copy of this resource that is in work or not taken yet. refused: an earlier one could not be prepared.
+    internal bool HasSpare964(Sys4NativePcmResource resource, int mode, out bool refused)
+    {
+        var key = (resource.SourceId, resource.LogicalId, mode);
+        lock (gate)
+        {
+            refused = refused964.Contains(key) || IsWave964(resource);
+            return sources964.Any(p => p.Value == key && (p.Key.Status == TaskStatus.RanToCompletion ? !p.Key.Result.Claimed : !p.Key.IsCompleted));
+        }
+    }
+    // The copy still in work for a resource of which no finished one waits; null otherwise.
+    internal Task? Pending964(Sys4NativePcmResource resource, int mode)
+    {
+        var key = (resource.SourceId, resource.LogicalId, mode);
+        lock (gate)
+        {
+            var own = sources964.Where(p => p.Value == key).Select(p => p.Key).ToArray();
+            return own.Any(t => t.Status == TaskStatus.RanToCompletion && !t.Result.Claimed) ? null : own.FirstOrDefault(t => !t.IsCompleted);
         }
     }
     private static bool IsWave964(Sys4NativePcmResource resource) { var b = resource.SharedBytes; return b.Length >= 4 && b[0] == 'R' && b[1] == 'I' && b[2] == 'F' && b[3] == 'F'; }
@@ -213,7 +269,7 @@ internal sealed class Sys4NativeOggPreparedStreams : IDisposable
                 if(!retired)throw new InvalidOperationException("Prepared stream retirement is still in progress.");
                 return;
             }
-            disposed = true; all = preparing.ToArray();
+            disposed = true; all = preparing.Select(t => unused965.TryGetValue(t, out var settled) ? settled : t).ToArray();
         }
         try
         {

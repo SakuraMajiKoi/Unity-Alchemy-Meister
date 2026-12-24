@@ -37,10 +37,11 @@ internal sealed class Sys4CanonicalRestoreOutcome834
             vm.RenderState.AtomicUpdateDepth!=0||vm.NativeHostField635D8!=0)
             throw new InvalidOperationException("Selected restored mode outcome is not ready for verified handover.");
         if(mode==Sys4CanonicalStoryRestoreProfile891.Mode&&
-            (!s.RestoreStoryPrepared899||s.SavedImageReload877 is not {Completed:true}||s.SavedImageReload877.AppliedCount!=Sys4CanonicalStoryRestoreProfile907.Demand(p).Source.Secondary||
+            (!s.RestoreStoryPrepared899||s.SavedImageReload877 is not {Completed:true}||s.SavedImageReload877.AppliedCount!=p.SavedResources764.SecondaryReloadCount||
+             s.RestoreStoryGuard892==null&&s.RestoredStory964 is not {Running:true}||
              !vm.NativeRestoreMessageAlphaKnown882||!vm.NativeRestoreHost59390Known883||!vm.NativeRestoreMessageCloseKnown884||
              !vm.NativeRestoreMouseResetKnown886||!vm.NativeRestorePointerKnown886))
-            throw new InvalidOperationException("Selected story outcome lacks its guarded source/resource/observed caller owners.");
+            throw new InvalidOperationException("The saved story lacks its source, picture or observed caller owners.");
         if(mode==Sys4CanonicalRestoreModes837.Field855)
         {
             // Selected Field01's saved background must survive fresh ADV

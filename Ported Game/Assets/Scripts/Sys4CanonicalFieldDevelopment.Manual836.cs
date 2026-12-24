@@ -95,9 +95,12 @@ internal static partial class Sys4CanonicalFieldDevelopment
     private static void RequireStory964(Sys4CanonicalRestoreClient832 candidate)
     {
         var s=candidate.Session;if(s.RestoreStoryGuard892!=null)return;
-        if(s.RestoredStory964 is not {Admitted:{Count:0}}||(s.SceneSafety964!=null)!=sceneSafety964)
+        // 965: only a save made inside a story continues one; its source is the save's.
+        int saved=candidate.Preparation834.SavedMode834==Sys4CanonicalStoryRestoreProfile891.Mode?1:0;
+        if(s.RestoredStory964 is not {} stories||stories.Admitted.Count!=saved||saved!=0&&!stories.Running||(s.SceneSafety964!=null)!=sceneSafety964)
             throw new InvalidOperationException("A restored session cannot be handed over without its story owner.");
         UnityEngine.Debug.Log("CANONICAL_LOAD964_STORY events="+s.Adv!.EventScenarios946.Count+" registeredScenes=ordinary sceneSafety="+sceneSafety964+" beforeReplacement=True shippingLoad=False");
+        if(s.RestoreUserStorySource965!=null)UnityEngine.Debug.Log("CANONICAL_LOAD965_SAVED_STORY source="+s.RestoreUserStorySource965+" pictures="+candidate.Preparation834.SavedResources764.SecondaryReloadCount+" running=True beforeReplacement=True shippingLoad=False");
     }
     private static void RequireRestoredMessage930(Sys4CanonicalRestoreClient832 candidate)
     {

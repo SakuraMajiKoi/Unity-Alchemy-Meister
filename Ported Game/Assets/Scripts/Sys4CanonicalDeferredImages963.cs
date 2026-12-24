@@ -129,27 +129,56 @@ internal sealed class Sys4CanonicalDeferredImages963
     // takes the finished pixels and does the upload. If the worker is still at that very picture, the command waits for the
     // rest of this one decode, never longer than if it had decoded it itself. An unreadable file is reported there too.
     internal const long LargePixels964=2000000; // host bound, not a native constant
+    private static readonly int[] None964=Array.Empty<int>();
     private Task? large964;private int largeReady964;internal int LargeReady964=>largeReady964;internal bool LargeDone964=>large964?.IsCompleted==true;
+    // Ordinary pictures that the same battle script names as literals; set by the owner before the first Field pass.
+    internal IReadOnlyCollection<int> BattleLiterals964{get;set;}=None964;
     internal void LargeAhead964()
     {
         if(large964!=null||stopped)return;
-        var sheets=order.Where(p=>p is {Divided:true}).Select(p=>p!).ToArray();
+        var literals=new HashSet<int>(BattleLiterals964);
+        var sheets=order.Where(p=>p!=null&&(p.Divided||literals.Contains(p.Resource))).Select(p=>p!).ToArray();
         large964=Task.Run(()=>
         {
             foreach(var p in sheets)
             {
                 if(stopped)return;
                 if(p.Adopted||p.Decoded.IsValueCreated)continue;
-                try{if(!images.HasPixels964(p.Resource,LargePixels964))continue;p.Kept964=true;_=p.Decoded.Value;Interlocked.Increment(ref largeReady964);}
+                try{if(!literals.Contains(p.Resource)&&!images.HasPixels964(p.Resource,LargePixels964))continue;p.Kept964=true;_=p.Decoded.Value;Interlocked.Increment(ref largeReady964);}
                 catch(Exception e)when(e is not OutOfMemoryException){}
             }
         });
+    }
+    // 964: the pictures of a place that the scripts have just chosen, on one worker. Their commands take the finished pixels as
+    // above. A new choice forgets what the former one left unused; that is then decoded at its command as before.
+    private Task? place964;private int placeNumber964;private Planned[] placed964=Array.Empty<Planned>();
+    internal int PlaceAhead964(IReadOnlyCollection<int> ids)
+    {
+        if(stopped)return 0;
+        int number=Interlocked.Increment(ref placeNumber964);
+        foreach(var p in placed964)
+            if(!p.Adopted&&p.Decoded.IsValueCreated&&!ids.Contains(p.Resource))
+                pending[(p.Resource,p.Key,p.Divided)]=order[p.Index]=new Planned(this,p.Index,p.Resource,p.Key,p.Divided,p.Physical);
+        var chosen=placed964=order.Where(p=>p!=null&&ids.Contains(p.Resource)).Select(p=>p!).ToArray();
+        if(chosen.Length==0)return 0;
+        var before=place964;
+        place964=Task.Run(()=>
+        {
+            if(before!=null)Task.WaitAny(before); // one worker; it stops after the picture in work
+            foreach(var p in chosen)
+            {
+                if(stopped||Volatile.Read(ref placeNumber964)!=number)return;
+                if(p.Adopted||p.Decoded.IsValueCreated)continue;
+                try{p.Kept964=true;_=p.Decoded.Value;}catch(Exception e)when(e is not OutOfMemoryException){}
+            }
+        });
+        return chosen.Length;
     }
     // At most the picture in work is finished; then no worker of this session runs any more.
     internal void Stop()
     {
         stopped=true;foreach(var batch in batches){Task.WaitAny(batch.Work);_=batch.Work.Exception;}
-        batches.Clear();front=null;if(large964 is {} large){Task.WaitAny(large);_=large.Exception;}
+        batches.Clear();front=null;if(large964 is {} large){Task.WaitAny(large);_=large.Exception;}if(place964 is {} place){Task.WaitAny(place);_=place.Exception;}
     }
 }
 // 963: arrays that one owner uses again for the next picture instead of leaving them to the collector. Lengths are powers of two.

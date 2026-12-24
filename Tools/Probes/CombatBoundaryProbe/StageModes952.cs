@@ -43,8 +43,18 @@ internal static class StageModes952
         ["glyphs964-story"]=new[]{"--glyphs-on-demand964","story:9"},["glyphs964-1"]=new[]{"--glyphs-on-demand964","1:0"},["drive964-workshop"]=new[]{"--drive-route964","workshop"},
         ["drive964-story"]=new[]{"--drive-route964","story"},["drive964-lost"]=new[]{"--drive-route964","lost"},["drive964-back"]=new[]{"--drive-route964","back"}
     };
+    // 965: any mode with its arguments as one plain option, written by chain965.py from the readable line in lanes.json:
+    // __ next argument, _is_ equal sign, _dot_ point, _ colon. FLAGS964=... becomes the environment variable of that name.
+    private const string Any965="--stage965-",Flags965="FLAGS964=";
+    private static string[] Expand965(string[] args)
+    {
+        var all=args[2][Any965.Length..].Split("__").Select(x=>x.Replace("_is_","=").Replace("_dot_",".").Replace("_",":")).ToArray();
+        foreach(var f in all.Where(x=>x.StartsWith(Flags965,StringComparison.Ordinal)))Environment.SetEnvironmentVariable("FLAGS964",f[Flags965.Length..]);
+        return new[]{args[0],args[1],"--"+all[0]}.Concat(all.Skip(1).Where(x=>!x.StartsWith(Flags965,StringComparison.Ordinal))).ToArray();
+    }
     internal static string[] Expand(string[] args)
     {
+        if(args.Length==3&&args[2].StartsWith(Any965,StringComparison.Ordinal))return Expand965(args);
         if(args.Length!=3||!args[2].StartsWith(Prefix,StringComparison.Ordinal))return args;
         if(!Modes.TryGetValue(args[2][Prefix.Length..],out var mode))throw new ArgumentException("Unknown 952 stage.");
         return new[]{args[0],args[1]}.Concat(mode).ToArray();

@@ -1291,8 +1291,9 @@ public sealed partial class Sys4Vm
                 return Trace(_activeScript,frameExecuted,Sys4VmStopReason.Waiting,instruction.Opcode,
                     instruction.ByteOffset,"native-timed-text-requested");
             // 0041C780 sets bit0x80000000 (routing mask0xB0800021);00411390 services it next pass.
-            if(nativeAdvText!=null&&instruction.Opcode==0x72&&(NativeHostFlagsA5198&0x80000000u)!=0)
-                return Trace(_activeScript,frameExecuted,Sys4VmStopReason.Waiting,0x72,
+            // 00417560 (0xFA) sets the same bit.
+            if(nativeAdvText!=null&&instruction.Opcode is 0x72 or 0xfa&&(NativeHostFlagsA5198&0x80000000u)!=0)
+                return Trace(_activeScript,frameExecuted,Sys4VmStopReason.Waiting,instruction.Opcode,
                     instruction.ByteOffset,"native-message-wait-requested");
             if (instruction.Opcode == 0x72 && InteractiveMessageWaits &&
                 TextState.MessageAcknowledgementPending)
@@ -1631,7 +1632,7 @@ public sealed partial class Sys4Vm
             if(instruction.Opcode==0x2bc)return TryNativeAdvWaitIndicator(instruction,out error);
             if(instruction.Opcode==0x1b1)return TryNativeAdvIndicatorAnchor(instruction,out error);
             if(instruction.Opcode is 0x212 or 0x213)return TryNativeAdvRecordRange(instruction,out error);
-            if(nativeAdvText!=null&&instruction.Opcode is 0x6e or 0x6f or 0x72 or 0x7f or 0x1b5 or 0x8b or 0x196)return TryNativeAdvTextInstruction(script,instruction,out error);
+            if(nativeAdvText!=null&&instruction.Opcode is 0x6e or 0x6f or 0x72 or 0xfa or 0x7f or 0x1b5 or 0x8b or 0x196)return TryNativeAdvTextInstruction(script,instruction,out error);
             // Do not cross into legacy ADV rendering/history after native layout
             // activation. Without the canonical text owner fail closed.
             if(instruction.Opcode is 0x6e or 0x6f or 0x72 or 0x196)return false;
@@ -1734,7 +1735,7 @@ public sealed partial class Sys4Vm
             return TryAudioInstruction(instruction, out error);
         if (instruction.Opcode == 0xC4)
             return TryVoicePlaybackInstruction(instruction, out error);
-        if (instruction.Opcode is 0x1BC or 0x1BF or 0x1CF)
+        if (instruction.Opcode is 0x1BC or 0x1BF or 0x1CF or 0x1D5)
             return TryVoiceTextPlaybackInstruction(instruction, out error);
         if (instruction.Opcode == 0x1BE)
             return TrySoundChannelPlayingInstruction(instruction, out error);
@@ -1790,6 +1791,8 @@ public sealed partial class Sys4Vm
             return TryCombatMediaInstruction(instruction, out error);
         if (instruction.Opcode == 0x223)
             return TryEntityComposition223Instruction(instruction, out error);
+        if (instruction.Opcode == 0x24F && _nativeSurfaceTransitionQueue != null)
+            return TryStripWipe24FInstruction(instruction, out error);
         if (instruction.Opcode == 0x71)
             return TryBeginTextBlock(instruction, out error);
         if (instruction.Opcode == 0x72)
@@ -2713,6 +2716,29 @@ public sealed partial class Sys4Vm
         SceneEntityState.ApplyPresentation1FE(entityId,
             new Sys4RawVector3(Raw((float)x), Raw((float)y), Raw((float)z)),
             Raw(degrees), Raw(radians));
+        return true;
+    }
+
+    // 00422ED0: marker 21, integer operands 10 to 1, then the producer 00486800.
+    private bool TryStripWipe24FInstruction(Sys4Instruction instruction, out string? error)
+    {
+        error = null;
+        if (instruction.ArgumentCount != Sys4NativeQueueType2.Operands)
+        {
+            error = $"strip wipe opcode 0x24F expects 10 arguments, got {instruction.ArgumentCount}";
+            return false;
+        }
+        EntryControlState.SetProgress(21);
+        var values = new int[Sys4NativeQueueType2.Operands];
+        for (var index = values.Length - 1; index >= 0; index--)
+        {
+            values[index] = Read(instruction.Argument(index), out error);
+            if (error != null)
+                return false;
+        }
+        try{_nativeSurfaceTransitionQueue!.Enqueue24F(values,_nativePrepareTransitionTarget!);}
+        catch(NotSupportedException e){error=e.Message;return false;}
+        _nativeSurfaceTransitionQueue.PrepareKeyTraversal();
         return true;
     }
 
@@ -4167,6 +4193,8 @@ public sealed partial class Sys4Vm
         EntryControlState.SetProgress(1);
         if (instruction.Opcode == 0x1BC)
             VoiceTextPlaybackState.Reset(AudioState);
+        else if (instruction.Opcode == 0x1D5)
+            VoiceTextPlaybackState.MuteNextVoice1D5();
         else
             VoiceTextPlaybackState.ApplyActivityGate();
         return true;

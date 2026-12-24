@@ -14,14 +14,15 @@ internal sealed partial class Sys4NativeSurfaceTransitionQueue
         internal readonly int Key, Start4, Delay8, DurationC, Surface10;
         internal readonly int FirstA14, FirstB18, CountA1C, CountB20;
         internal readonly Sys4NativeQueueType3.Command? Type3;
+        internal readonly Sys4NativeQueueType2.Payload? Type2;
         internal Command(int key,int start,int delay,int duration,int surface,
-            int firstA,int countA,int firstB,int countB,Sys4NativeQueueType3.Command? type3=null)
+            int firstA,int countA,int firstB,int countB,Sys4NativeQueueType3.Command? type3=null,Sys4NativeQueueType2.Payload? type2=null)
         {Key=key;Start4=start;Delay8=delay;DurationC=duration;Surface10=surface;
-            FirstA14=firstA;CountA1C=countA;FirstB18=firstB;CountB20=countB;Type3=type3;}
+            FirstA14=firstA;CountA1C=countA;FirstB18=firstB;CountB20=countB;Type3=type3;Type2=type2;}
         internal Command WithStart(int start)=>new Command(Key,start,Delay8,DurationC,Surface10,
-            FirstA14,CountA1C,FirstB18,CountB20,Type3);
+            FirstA14,CountA1C,FirstB18,CountB20,Type3,Type2);
         internal Command Completed()=>new Command(Key,Start4,Delay8,0,Surface10,
-            FirstA14,CountA1C,FirstB18,CountB20);
+            FirstA14,CountA1C,FirstB18,CountB20,null,Type2);
     }
 
     private readonly SortedDictionary<int,Command> commands=new SortedDictionary<int,Command>();
@@ -41,6 +42,23 @@ internal sealed partial class Sys4NativeSurfaceTransitionQueue
     internal (byte[] Alpha201,byte[] Blur203)? Effects964 {get;private set;}
     internal void EnableType3(byte[] alpha201,byte[] blur203){Type3Enabled=true;Effects964=(alpha201,blur203);}
     internal IEnumerable<Command> OrderedCommands=>commands.Values;
+
+    // 486800 (0x24F): the same tree and target step; the operand checks come before both.
+    internal void Enqueue24F(int[] n,Action<int> prepareTarget)
+    {
+        Sys4NativeQueueType2.Validate(n);
+        enqueueDepth++;
+        try
+        {
+            prepareTarget(n[1]);
+            if(!commands.ContainsKey(n[0]))preparedKeys=null;
+            commands[n[0]]=new Command(n[0],0,n[8],n[9],n[1],n[2],n[3],n[4],n[5],null,new Sys4NativeQueueType2.Payload(n[6],n[7],n[0]));
+            manager?.MarkCommandCreated();
+        }
+        finally{enqueueDepth--;}
+    }
+    // 489BB8: a type2 command whose record is missing ends with duration 0.
+    internal void Abandon24F(int key)=>commands[key]=commands[key].Completed();
 
     // 486B90: same signed-key tree as223; prepare target before any command writes.
     internal void Enqueue251(int[] n,Action<int> prepareTarget)

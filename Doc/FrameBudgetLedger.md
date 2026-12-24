@@ -559,6 +559,68 @@ Target 16.67 ms; hard gate below 33.0 ms.
 | FB-548 | open | Milestone 963 startup: TITLE.BIN at 0x26D0 | 23.55 | 4 |
 | FB-549 | open | Milestone 963 loading: private construction of the loaded session (SAVE.BIN at 0x2D28) | 7825.99 | 5 |
 | FB-550 | open | Milestone 963 loading: private construction of the loaded session (SETTOOLLIST.BIN at 0xB78) | 18.92 | 1 |
+| FB-551 | open | Milestone 964 restored session: SC5300.BIN at 0x6B68 | 369.53 | 8 |
+| FB-552 | open | Milestone 964 restored session: SC1100.BIN at 0x1B2D8 | 349.28 | 10 |
+| FB-553 | open | Milestone 964 Title/Save menu: SAVE.BIN at 0xB0C | 234.83 | 12 |
+| FB-554 | open | Milestone 964 restored session: DRAWMAP.BIN at 0x2B4 | 215.80 | 1 |
+| FB-555 | open | Milestone 964 restored session: DRAWMINIMAP.BIN at 0x650 | 204.14 | 1 |
+| FB-556 | open | Milestone 964 restored session: DRAWMINIMAP.BIN at 0x18B0 | 198.84 | 1 |
+| FB-557 | open | Milestone 964 restored session: ENTERMAP.BIN at 0x6E0 | 120.42 | 3 |
+| FB-558 | open | Milestone 964 restored session: DRAWMINIMAP.BIN at 0x2620 | 115.92 | 1 |
+| FB-559 | open | Milestone 964 restored session: DRAWMINIMAP.BIN at 0xD00 | 106.15 | 1 |
+| FB-560 | open | Milestone 964 restored session: DRAWMAP.BIN at 0x1334 | 104.74 | 1 |
+| FB-561 | open | Milestone 964 restored session: DRAWMINIMAP.BIN at 0x26AC | 93.89 | 1 |
+| FB-562 | open | Milestone 964 restored session: DRAWMINIMAP.BIN at 0x13BC | 93.77 | 1 |
+| FB-563 | open | Milestone 964 restored session: CALCOCC.BIN at 0x114C | 92.53 | 1 |
+| FB-564 | open | Milestone 964 restored session: MVSEEK.BIN at 0xC34 | 89.87 | 1 |
+| FB-565 | open | Milestone 964 restored session: FIELD.BIN at 0x29EA4 | 89.80 | 1 |
+| FB-566 | open | Milestone 964 restored session: CALCOCC.BIN at 0xFC4 | 86.55 | 1 |
+| FB-567 | open | Milestone 964 restored session: DRAWMAP.BIN at 0x33D0 | 85.58 | 1 |
+| FB-568 | open | Milestone 964 restored session: SETOBJ.BIN at 0x21C | 81.25 | 1 |
+| FB-569 | open | Milestone 964 restored session: DRAWMINIMAP.BIN at 0x2F68 | 80.54 | 1 |
+| FB-570 | open | Milestone 964 restored session: DRAWMINIMAP.BIN at 0x2070 | 74.03 | 1 |
+| FB-571 | open | Milestone 964 restored session: DRAWMINIMAP.BIN at 0x568 | 69.40 | 1 |
+| FB-572 | open | Milestone 964 restored session: DRAWMINIMAP.BIN at 0x2FEC | 65.22 | 1 |
+| FB-573 | open | Milestone 964 restored session: DRAWMAP.BIN at 0xC14 | 64.82 | 1 |
+| FB-574 | open | Milestone 964 Title/Save menu: TITLE.BIN at 0x41C | 64.80 | 8 |
+| FB-575 | open | Milestone 964 restored session: DRAWMINIMAP.BIN at 0x2194 | 62.88 | 1 |
+| FB-576 | open | Milestone 964 restored session: DRAWMINIMAP.BIN at 0xF30 | 62.47 | 2 |
+| FB-577 | open | Milestone 964 restored session: FIELD.BIN at 0x5284 | 55.17 | 36 |
+| FB-578 | open | Milestone 964 restored session: FIELD.BIN at 0x1E154 | 51.25 | 16 |
+| FB-579 | open | Milestone 964 restored session: DRAWMAP.BIN at 0x308 | 50.88 | 1 |
+| FB-580 | open | Milestone 964 restored session: DRAWOBJ.BIN at 0xE0 | 47.78 | 1 |
+| FB-581 | open | Milestone 964 restored session: DRAWMINIMAP.BIN at 0x1358 | 46.04 | 1 |
+| FB-582 | open | Milestone 964 restored session: DRAWMINIMAP.BIN at 0x309C | 45.84 | 1 |
+| FB-583 | open | Milestone 964 restored session: DRAWMINIMAP.BIN at 0x3048 | 44.81 | 1 |
+| FB-584 | open | Milestone 964 Title/Save menu: SAVE.BIN at 0x8138 | 42.01 | 77 |
+| FB-585 | open | Milestone 964 restored session: FELLOW.BIN at 0xEC0 | 39.97 | 27 |
+| FB-586 | open | Milestone 964 restored session: SETARMSTATE.BIN at 0x33C | 39.65 | 2 |
+| FB-587 | open | Milestone 964 restored session: TOWN.BIN at 0xBAC | 35.07 | 1 |
+| FB-588 | open | Milestone 964 restored session: MES.BIN at 0x13F0 | 33.34 | 1 |
+| FB-589 | open | Milestone 964 restored session: DRAWMINIMAP.BIN at 0x27C | 33.26 | 1 |
+| FB-590 | open | Milestone 964 Title/Save menu: SBUNKIMOVE.BIN at 0x678 | 31.29 | 8 |
+| FB-591 | open | Milestone 964 restored session: SC1100.BIN at 0x160E4 | 28.64 | 2 |
+| FB-592 | open | Milestone 964 restored session: STUDIO.BIN at 0x10C0 | 26.32 | 1 |
+| FB-593 | open | Milestone 964 restored session: SC1100.BIN at 0x15770 | 25.46 | 1 |
+| FB-594 | open | Milestone 964 Title/Save menu: SBUNKIMOVE.BIN at 0x5E0 | 24.05 | 8 |
+| FB-595 | open | Milestone 964 restored session: SC1100.BIN at 0x15A44 | 21.42 | 1 |
+| FB-596 | open | Milestone 964 restored session: SC1100.BIN at 0x15790 | 21.05 | 1 |
+| FB-597 | open | Milestone 964 restored session: SC1100.BIN at 0x1629C | 20.54 | 3 |
+| FB-598 | open | Milestone 964 Title/Save menu: SBUNKIMOVE.BIN at 0x900 | 19.82 | 8 |
+| FB-599 | open | Milestone 964 restored session: SC1100.BIN at 0x162BC | 19.74 | 1 |
+| FB-600 | open | Milestone 964 restored session: SC1100.BIN at 0x1729C | 19.52 | 1 |
+| FB-601 | open | Milestone 964 restored session: SC1100.BIN at 0x16EC4 | 19.33 | 1 |
+| FB-602 | open | Milestone 964 restored session: SETTOOLLIST.BIN at 0x900 | 18.96 | 1 |
+| FB-603 | open | Milestone 964 restored session: SC1100.BIN at 0x18AA0 | 18.51 | 1 |
+| FB-604 | open | Milestone 964 restored session: SC1100.BIN at 0x184A8 | 18.40 | 1 |
+| FB-605 | open | Milestone 964 restored session: MES.BIN at 0x1548 | 17.89 | 1 |
+| FB-606 | open | Milestone 964 restored session: SC1100.BIN at 0x16434 | 17.82 | 1 |
+| FB-607 | open | Milestone 964 restored session: SC1100.BIN at 0x1778C | 17.55 | 1 |
+| FB-608 | open | Milestone 964 restored session: SC1100.BIN at 0x1707C | 16.89 | 1 |
+| FB-609 | open | Milestone 964 startup: LOGO.BIN at 0x28C | 144.18 | 35 |
+| FB-610 | open | Milestone 964 startup: TITLE.BIN at 0x26D0 | 62.21 | 11 |
+| FB-611 | open | Milestone 964 startup: LOGO.BIN at 0x318 | 16.77 | 1 |
+| FB-612 | open | Milestone 964 loading: private construction of the loaded session (SAVE.BIN at 0x2D28) | 3044.64 | 8 |
 
 ## FB-001: TITLE entry pass: first SE and BGM loads (open)
 
@@ -10167,3 +10229,1012 @@ Registered failures: `6877103fdeff03c9ea86d420`
 | Run | ms | Note |
 |---|---|---|
 | Tools/Artifacts/Frontend576/CodexLoad963EquipSaveC/Reference/equip963-frame-journal.tsv | 18.920 | journal row 268, update 18.741 ms, vm 18.737 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-551: Milestone 964 restored session: SC5300.BIN at 0x6B68 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: SC5300.BIN at 0x6B68. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 1 of 8 frames contain a garbage collection (its share of the time is not measured); in 6 of 8 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 369.527 | journal row 112, update 369.072 ms, vm 363.68 ms, present 5.385 ms, instructions 9440, gc 1/1/1 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 19.772 | journal row 51615, update 8.812 ms, vm 0.027 ms, present 8.78 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 17.076 | journal row 51633, update 8.891 ms, vm 0.027 ms, present 8.859 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 31.859 | journal row 51706, update 6.665 ms, vm 0.031 ms, present 6.629 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 23.983 | journal row 51745, update 6.213 ms, vm 0.028 ms, present 6.181 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 19.465 | journal row 51771, update 6.046 ms, vm 0.053 ms, present 5.987 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 32.842 | journal row 51823, update 5.606 ms, vm 0.062 ms, present 5.539 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 18.897 | journal row 51834, update 6.0 ms, vm 0.03 ms, present 5.965 ms, instructions 0, gc 0/0/0 |
+
+## FB-552: Milestone 964 restored session: SC1100.BIN at 0x1B2D8 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: SC1100.BIN at 0x1B2D8. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 1 of 10 frames contain a garbage collection (its share of the time is not measured); in 6 of 10 more than half of the time is outside Update. Suspected from the headless measurement: the story is read, indexed and its music decoded at its start; the player log gives 322 ms of preparation inside the 349 ms update (Tools/Artifacts/Save964Hitch/ledger-rows.md).
+
+**Likely solution:** Tools/Artifacts/Save964Hitch/save964-hitch.patch is delivered, NOT integrated and not measured in a player; it needs load-3.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/Reference/drive964-travel.tsv | 349.284 | journal row 69, update 349.175 ms, vm 344.092 ms, present 5.08 ms, instructions 364, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/Reference/drive964-travel.tsv | 20.530 | journal row 165, update 5.68 ms, vm 0.032 ms, present 5.644 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/Reference/drive964-travel.tsv | 17.141 | journal row 195, update 5.439 ms, vm 0.027 ms, present 5.408 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/Reference/drive964-travel.tsv | 21.881 | journal row 223, update 5.59 ms, vm 0.027 ms, present 5.558 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/Reference/drive964-travel.tsv | 30.445 | journal row 225, update 30.327 ms, vm 25.057 ms, present 5.266 ms, instructions 412, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/Reference/drive964-travel.tsv | 24.632 | journal row 250, update 5.496 ms, vm 0.032 ms, present 5.459 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/Reference/drive964-travel.tsv | 26.568 | journal row 2148, update 26.39 ms, vm 14.114 ms, present 12.274 ms, instructions 72, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/Reference/drive964-travel.tsv | 16.705 | journal row 2151, update 11.168 ms, vm 6.176 ms, present 4.987 ms, instructions 0, gc 1/1/1 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/Reference/drive964-travel.tsv | 22.098 | journal row 4195, update 5.24 ms, vm 0.031 ms, present 5.204 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/Reference/drive964-travel.tsv | 19.416 | journal row 4730, update 4.492 ms, vm 0.029 ms, present 4.459 ms, instructions 0, gc 0/0/0 |
+
+## FB-553: Milestone 964 Title/Save menu: SAVE.BIN at 0xB0C (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, Title/Save menu: SAVE.BIN at 0xB0C. Same place as FB-534 (963: 6 values, longest 156.5 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 2 of 12 frames contain a garbage collection (its share of the time is not measured); in 0 of 12 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/frame-journal.tsv | 226.213 | journal row 3051, update 226.162 ms, vm 226.151 ms, present 0.01 ms, instructions 8174, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownLoadF/frame-journal.tsv | 81.103 | journal row 3031, update 80.681 ms, vm 80.669 ms, present 0.01 ms, instructions 7391, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownLoadF/frame-journal.tsv | 59.287 | journal row 3220, update 57.072 ms, vm 57.055 ms, present 0.013 ms, instructions 151, gc 1/1/1 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/frame-journal.tsv | 213.113 | journal row 3349, update 213.068 ms, vm 213.058 ms, present 0.009 ms, instructions 8174, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryLoadF/frame-journal.tsv | 77.112 | journal row 2786, update 77.002 ms, vm 76.985 ms, present 0.015 ms, instructions 7391, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryLoadF/frame-journal.tsv | 62.238 | journal row 2872, update 60.919 ms, vm 60.904 ms, present 0.013 ms, instructions 151, gc 1/1/1 |
+| Tools/Artifacts/Frontend576/CodexLoad964StopF/frame-journal.tsv | 234.828 | journal row 3271, update 234.319 ms, vm 234.308 ms, present 0.009 ms, instructions 8174, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal-reset1.tsv | 130.244 | journal row 1992, update 130.19 ms, vm 130.179 ms, present 0.009 ms, instructions 8174, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal-reset1.tsv | 120.393 | journal row 2622, update 120.284 ms, vm 120.271 ms, present 0.011 ms, instructions 5918, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal.tsv | 227.371 | journal row 3091, update 226.833 ms, vm 226.821 ms, present 0.009 ms, instructions 8174, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal.tsv | 185.188 | journal row 3571, update 184.749 ms, vm 184.735 ms, present 0.012 ms, instructions 5918, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/frame-journal.tsv | 173.247 | journal row 3204, update 173.191 ms, vm 173.18 ms, present 0.01 ms, instructions 8174, gc 0/0/0 |
+
+## FB-554: Milestone 964 restored session: DRAWMAP.BIN at 0x2B4 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: DRAWMAP.BIN at 0x2B4. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update. Seen while the test ends the turns of a lost map after a load (LostF).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 215.800 | journal row 38, update 214.625 ms, vm 214.619 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-555: Milestone 964 restored session: DRAWMINIMAP.BIN at 0x650 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: DRAWMINIMAP.BIN at 0x650. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update. Seen while the test ends the turns of a lost map after a load (LostF).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 204.138 | journal row 39, update 203.045 ms, vm 203.039 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-556: Milestone 964 restored session: DRAWMINIMAP.BIN at 0x18B0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: DRAWMINIMAP.BIN at 0x18B0. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 1 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update. Seen while the test ends the turns of a lost map after a load (LostF).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 198.839 | journal row 37, update 198.49 ms, vm 198.485 ms, present 0.0 ms, instructions 100000, gc 1/1/1 |
+
+## FB-557: Milestone 964 restored session: ENTERMAP.BIN at 0x6E0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: ENTERMAP.BIN at 0x6E0. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 3 frames contain a garbage collection (its share of the time is not measured); in 2 of 3 more than half of the time is outside Update. Suspected from the headless measurement: music and stage pictures decoded inside the update (Tools/Artifacts/Save964Hitch/ledger-rows.md).
+
+**Likely solution:** Tools/Artifacts/Save964Hitch/save964-hitch.patch is delivered, NOT integrated and not measured in a player; it needs load-3.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/Reference/drive964-travel.tsv | 120.423 | journal row 29, update 120.098 ms, vm 113.615 ms, present 6.477 ms, instructions 34961, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/Reference/drive964-travel.tsv | 19.595 | journal row 65, update 5.422 ms, vm 0.034 ms, present 5.384 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/Reference/drive964-travel.tsv | 20.815 | journal row 94, update 5.046 ms, vm 0.037 ms, present 5.004 ms, instructions 0, gc 0/0/0 |
+
+## FB-558: Milestone 964 restored session: DRAWMINIMAP.BIN at 0x2620 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: DRAWMINIMAP.BIN at 0x2620. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update. Seen while the test ends the turns of a lost map after a load (LostF).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 115.920 | journal row 42, update 115.187 ms, vm 115.183 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-559: Milestone 964 restored session: DRAWMINIMAP.BIN at 0xD00 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: DRAWMINIMAP.BIN at 0xD00. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update. Seen while the test ends the turns of a lost map after a load (LostF).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 106.147 | journal row 45, update 105.593 ms, vm 105.59 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-560: Milestone 964 restored session: DRAWMAP.BIN at 0x1334 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: DRAWMAP.BIN at 0x1334. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update. Seen while the test ends the turns of a lost map after a load (LostF).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 104.736 | journal row 41, update 103.384 ms, vm 103.38 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-561: Milestone 964 restored session: DRAWMINIMAP.BIN at 0x26AC (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: DRAWMINIMAP.BIN at 0x26AC. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update. Seen while the test ends the turns of a lost map after a load (LostF).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 93.889 | journal row 46, update 93.538 ms, vm 93.534 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-562: Milestone 964 restored session: DRAWMINIMAP.BIN at 0x13BC (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: DRAWMINIMAP.BIN at 0x13BC. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update. Seen while the test ends the turns of a lost map after a load (LostF).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 93.773 | journal row 48, update 92.834 ms, vm 92.829 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-563: Milestone 964 restored session: CALCOCC.BIN at 0x114C (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: CALCOCC.BIN at 0x114C. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update. Seen while the test ends the turns of a lost map after a load (LostF).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 92.528 | journal row 54, update 91.986 ms, vm 91.981 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-564: Milestone 964 restored session: MVSEEK.BIN at 0xC34 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: MVSEEK.BIN at 0xC34. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update. Seen while the test ends the turns of a lost map after a load (LostF).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 89.870 | journal row 60, update 89.405 ms, vm 89.399 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-565: Milestone 964 restored session: FIELD.BIN at 0x29EA4 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: FIELD.BIN at 0x29EA4. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 89.803 | journal row 51, update 89.171 ms, vm 89.167 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-566: Milestone 964 restored session: CALCOCC.BIN at 0xFC4 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: CALCOCC.BIN at 0xFC4. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update. Seen while the test ends the turns of a lost map after a load (LostF).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 86.551 | journal row 64, update 86.012 ms, vm 86.009 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-567: Milestone 964 restored session: DRAWMAP.BIN at 0x33D0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: DRAWMAP.BIN at 0x33D0. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update. Seen while the test ends the turns of a lost map after a load (LostF).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 85.581 | journal row 44, update 84.595 ms, vm 84.591 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-568: Milestone 964 restored session: SETOBJ.BIN at 0x21C (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: SETOBJ.BIN at 0x21C. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update. Seen while the test ends the turns of a lost map after a load (LostF).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 81.253 | journal row 57, update 80.117 ms, vm 80.111 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-569: Milestone 964 restored session: DRAWMINIMAP.BIN at 0x2F68 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: DRAWMINIMAP.BIN at 0x2F68. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update. Seen while the test ends the turns of a lost map after a load (LostF).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 80.539 | journal row 62, update 79.637 ms, vm 79.634 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-570: Milestone 964 restored session: DRAWMINIMAP.BIN at 0x2070 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: DRAWMINIMAP.BIN at 0x2070. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update. Seen while the test ends the turns of a lost map after a load (LostF).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 74.033 | journal row 55, update 72.526 ms, vm 72.522 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-571: Milestone 964 restored session: DRAWMINIMAP.BIN at 0x568 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: DRAWMINIMAP.BIN at 0x568. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update. Seen while the test ends the turns of a lost map after a load (LostF).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 69.404 | journal row 49, update 68.479 ms, vm 68.475 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-572: Milestone 964 restored session: DRAWMINIMAP.BIN at 0x2FEC (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: DRAWMINIMAP.BIN at 0x2FEC. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update. Seen while the test ends the turns of a lost map after a load (LostF).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 65.224 | journal row 40, update 64.887 ms, vm 64.884 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-573: Milestone 964 restored session: DRAWMAP.BIN at 0xC14 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: DRAWMAP.BIN at 0xC14. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update. Seen while the test ends the turns of a lost map after a load (LostF).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 64.822 | journal row 58, update 63.839 ms, vm 63.833 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-574: Milestone 964 Title/Save menu: TITLE.BIN at 0x41C (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, Title/Save menu: TITLE.BIN at 0x41C. Same place as FB-536 (963: 4 values, longest 71.0 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 8 frames contain a garbage collection (its share of the time is not measured); in 8 of 8 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/frame-journal.tsv | 56.484 | journal row 1286, update 1.302 ms, vm 0.315 ms, present 0.009 ms, instructions 14, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownLoadF/frame-journal.tsv | 56.683 | journal row 1360, update 1.414 ms, vm 0.352 ms, present 0.011 ms, instructions 14, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/frame-journal.tsv | 55.151 | journal row 1489, update 1.468 ms, vm 0.328 ms, present 0.012 ms, instructions 14, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryLoadF/frame-journal.tsv | 57.681 | journal row 1420, update 1.504 ms, vm 0.361 ms, present 0.012 ms, instructions 14, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StopF/frame-journal.tsv | 57.256 | journal row 1516, update 1.494 ms, vm 0.367 ms, present 0.011 ms, instructions 14, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal-reset1.tsv | 64.803 | journal row 54, update 0.067 ms, vm 0.053 ms, present 0.011 ms, instructions 14, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal.tsv | 56.743 | journal row 1339, update 1.364 ms, vm 0.325 ms, present 0.011 ms, instructions 14, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/frame-journal.tsv | 58.275 | journal row 1533, update 1.363 ms, vm 0.361 ms, present 0.011 ms, instructions 14, gc 0/0/0 |
+
+## FB-575: Milestone 964 restored session: DRAWMINIMAP.BIN at 0x2194 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: DRAWMINIMAP.BIN at 0x2194. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update. Seen while the test ends the turns of a lost map after a load (LostF).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 62.877 | journal row 59, update 62.264 ms, vm 62.26 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-576: Milestone 964 restored session: DRAWMINIMAP.BIN at 0xF30 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: DRAWMINIMAP.BIN at 0xF30. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 2 frames contain a garbage collection (its share of the time is not measured); in 0 of 2 more than half of the time is outside Update. Seen while the test ends the turns of a lost map after a load (LostF).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 62.473 | journal row 52, update 61.255 ms, vm 61.252 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 38.225 | journal row 53, update 37.886 ms, vm 37.882 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-577: Milestone 964 restored session: FIELD.BIN at 0x5284 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: FIELD.BIN at 0x5284. Same place as FB-535 (963: 10 values, longest 73.9 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 7 of 36 frames contain a garbage collection (its share of the time is not measured); in 0 of 36 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-after-load.tsv | 18.038 | journal row 1, update 18.038 ms, vm 13.106 ms, present 4.828 ms, instructions 58, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-after-load.tsv | 18.653 | journal row 10, update 18.356 ms, vm 18.276 ms, present 0.075 ms, instructions 52, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-after-load.tsv | 36.617 | journal row 22, update 36.324 ms, vm 36.259 ms, present 0.06 ms, instructions 51, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-after-load.tsv | 17.991 | journal row 27, update 17.714 ms, vm 17.636 ms, present 0.074 ms, instructions 45, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-after-load.tsv | 18.015 | journal row 37, update 17.668 ms, vm 17.594 ms, present 0.069 ms, instructions 51, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-after-load.tsv | 31.814 | journal row 44, update 31.514 ms, vm 31.426 ms, present 0.082 ms, instructions 45, gc 1/1/1 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-after-load.tsv | 36.080 | journal row 60, update 20.543 ms, vm 20.338 ms, present 0.199 ms, instructions 45, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 23.061 | journal row 1, update 23.061 ms, vm 22.953 ms, present 0.088 ms, instructions 45, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 27.765 | journal row 16, update 27.259 ms, vm 27.165 ms, present 0.089 ms, instructions 95, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 17.973 | journal row 25, update 17.697 ms, vm 17.625 ms, present 0.067 ms, instructions 56, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-menu-text.tsv | 20.998 | journal row 7, update 20.696 ms, vm 20.611 ms, present 0.08 ms, instructions 98, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-menu-text.tsv | 23.977 | journal row 17, update 23.602 ms, vm 23.504 ms, present 0.093 ms, instructions 56, gc 1/1/1 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-menu-text.tsv | 36.059 | journal row 151, update 35.766 ms, vm 35.69 ms, present 0.071 ms, instructions 33735, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-menu-text.tsv | 18.137 | journal row 163, update 17.885 ms, vm 17.803 ms, present 0.077 ms, instructions 45, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-menu-text.tsv | 16.939 | journal row 188, update 16.674 ms, vm 16.583 ms, present 0.087 ms, instructions 45, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-menu-text.tsv | 17.121 | journal row 201, update 16.63 ms, vm 16.552 ms, present 0.073 ms, instructions 51, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-menu-text.tsv | 18.753 | journal row 213, update 18.482 ms, vm 18.329 ms, present 0.148 ms, instructions 45, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-menu-text.tsv | 19.215 | journal row 225, update 18.925 ms, vm 18.757 ms, present 0.162 ms, instructions 51, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference-reset1/drive964-after-load.tsv | 44.399 | journal row 11, update 32.996 ms, vm 32.91 ms, present 0.081 ms, instructions 52, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference-reset1/drive964-after-load.tsv | 22.338 | journal row 16, update 22.075 ms, vm 21.982 ms, present 0.088 ms, instructions 51, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference-reset1/drive964-after-load.tsv | 18.340 | journal row 24, update 17.98 ms, vm 17.853 ms, present 0.123 ms, instructions 5, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference-reset1/drive964-after-load.tsv | 46.544 | journal row 25, update 46.207 ms, vm 46.125 ms, present 0.078 ms, instructions 51, gc 1/1/1 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference-reset1/drive964-after-load.tsv | 20.285 | journal row 60, update 20.011 ms, vm 19.938 ms, present 0.068 ms, instructions 51, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference-reset1/drive964-menu-text.tsv | 17.977 | journal row 11, update 17.697 ms, vm 17.619 ms, present 0.073 ms, instructions 58, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference-reset1/drive964-menu-text.tsv | 36.541 | journal row 230, update 36.261 ms, vm 35.985 ms, present 0.271 ms, instructions 33735, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference-reset1/drive964-menu-text.tsv | 18.222 | journal row 253, update 17.947 ms, vm 16.982 ms, present 0.959 ms, instructions 5, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference-reset1/drive964-menu-text.tsv | 34.307 | journal row 254, update 33.863 ms, vm 33.681 ms, present 0.176 ms, instructions 78, gc 1/1/1 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference-reset1/drive964-menu-text.tsv | 17.661 | journal row 281, update 17.388 ms, vm 17.301 ms, present 0.083 ms, instructions 45, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference-reset1/drive964-menu-text.tsv | 17.171 | journal row 294, update 16.884 ms, vm 16.726 ms, present 0.152 ms, instructions 51, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference-reset1/drive964-menu-text.tsv | 19.309 | journal row 307, update 18.975 ms, vm 18.896 ms, present 0.075 ms, instructions 45, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/Reference/restore834-frame-journal.tsv | 18.131 | journal row 1, update 18.131 ms, vm 12.762 ms, present 5.199 ms, instructions 58, gc 17/17/17 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/Reference/restore834-frame-journal.tsv | 20.865 | journal row 17, update 19.972 ms, vm 19.845 ms, present 0.122 ms, instructions 58, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/Reference/restore834-frame-journal.tsv | 24.848 | journal row 20, update 24.467 ms, vm 14.621 ms, present 9.84 ms, instructions 5, gc 1/1/1 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/Reference/restore834-frame-journal.tsv | 34.879 | journal row 21, update 34.547 ms, vm 34.492 ms, present 0.051 ms, instructions 170, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/Reference/restore834-frame-journal.tsv | 55.171 | journal row 51, update 54.891 ms, vm 54.62 ms, present 0.266 ms, instructions 5553, gc 1/1/1 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/Reference/restore834-frame-journal.tsv | 23.985 | journal row 60, update 23.667 ms, vm 23.609 ms, present 0.054 ms, instructions 84, gc 0/0/0 |
+
+## FB-578: Milestone 964 restored session: FIELD.BIN at 0x1E154 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: FIELD.BIN at 0x1E154. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 16 frames contain a garbage collection (its share of the time is not measured); in 0 of 16 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 51.252 | journal row 65, update 50.596 ms, vm 42.358 ms, present 8.234 ms, instructions 73864, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 20.208 | journal row 69, update 18.572 ms, vm 0.043 ms, present 18.503 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 18.447 | journal row 70, update 16.891 ms, vm 0.034 ms, present 16.851 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 20.468 | journal row 71, update 18.944 ms, vm 0.034 ms, present 18.904 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 17.733 | journal row 72, update 16.273 ms, vm 0.036 ms, present 16.231 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 18.671 | journal row 73, update 17.212 ms, vm 0.033 ms, present 17.173 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 18.117 | journal row 74, update 16.38 ms, vm 0.03 ms, present 16.344 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 18.048 | journal row 75, update 16.496 ms, vm 0.033 ms, present 16.458 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 17.857 | journal row 76, update 16.143 ms, vm 0.114 ms, present 16.022 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 18.228 | journal row 77, update 16.725 ms, vm 0.037 ms, present 16.682 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 20.378 | journal row 78, update 18.802 ms, vm 0.034 ms, present 18.763 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 16.845 | journal row 79, update 15.341 ms, vm 0.036 ms, present 15.299 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 22.778 | journal row 80, update 21.003 ms, vm 0.035 ms, present 20.963 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 18.341 | journal row 81, update 16.857 ms, vm 0.036 ms, present 16.815 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 23.090 | journal row 82, update 21.638 ms, vm 0.034 ms, present 21.598 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 19.254 | journal row 83, update 17.379 ms, vm 0.043 ms, present 17.329 ms, instructions 0, gc 0/0/0 |
+
+## FB-579: Milestone 964 restored session: DRAWMAP.BIN at 0x308 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: DRAWMAP.BIN at 0x308. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update. Seen while the test ends the turns of a lost map after a load (LostF).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 50.878 | journal row 61, update 48.952 ms, vm 48.948 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-580: Milestone 964 restored session: DRAWOBJ.BIN at 0xE0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: DRAWOBJ.BIN at 0xE0. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update. Seen while the test ends the turns of a lost map after a load (LostF).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 47.782 | journal row 47, update 46.704 ms, vm 46.7 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-581: Milestone 964 restored session: DRAWMINIMAP.BIN at 0x1358 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: DRAWMINIMAP.BIN at 0x1358. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update. Seen while the test ends the turns of a lost map after a load (LostF).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 46.044 | journal row 56, update 45.573 ms, vm 45.568 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-582: Milestone 964 restored session: DRAWMINIMAP.BIN at 0x309C (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: DRAWMINIMAP.BIN at 0x309C. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update. Seen while the test ends the turns of a lost map after a load (LostF).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 45.839 | journal row 43, update 45.368 ms, vm 45.365 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-583: Milestone 964 restored session: DRAWMINIMAP.BIN at 0x3048 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: DRAWMINIMAP.BIN at 0x3048. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update. Seen while the test ends the turns of a lost map after a load (LostF).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 44.815 | journal row 63, update 44.491 ms, vm 44.487 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-584: Milestone 964 Title/Save menu: SAVE.BIN at 0x8138 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, Title/Save menu: SAVE.BIN at 0x8138. Same place as FB-538 (963: 37 values, longest 34.9 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 77 frames contain a garbage collection (its share of the time is not measured); in 1 of 77 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/frame-journal.tsv | 29.365 | journal row 3936, update 27.977 ms, vm 27.96 ms, present 0.014 ms, instructions 53, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/frame-journal.tsv | 16.775 | journal row 3937, update 16.033 ms, vm 16.015 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/frame-journal.tsv | 16.741 | journal row 3938, update 16.446 ms, vm 16.422 ms, present 0.02 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/frame-journal.tsv | 17.242 | journal row 3944, update 16.24 ms, vm 16.224 ms, present 0.013 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/frame-journal.tsv | 17.365 | journal row 3946, update 16.728 ms, vm 16.711 ms, present 0.013 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/frame-journal.tsv | 16.706 | journal row 3948, update 15.976 ms, vm 15.957 ms, present 0.016 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/frame-journal.tsv | 17.214 | journal row 3953, update 16.487 ms, vm 16.471 ms, present 0.013 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/frame-journal.tsv | 17.395 | journal row 3957, update 16.89 ms, vm 16.873 ms, present 0.013 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/frame-journal.tsv | 16.727 | journal row 3958, update 16.101 ms, vm 16.085 ms, present 0.013 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/frame-journal.tsv | 17.011 | journal row 3961, update 15.831 ms, vm 15.814 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/frame-journal.tsv | 16.827 | journal row 3963, update 15.945 ms, vm 15.929 ms, present 0.013 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/frame-journal.tsv | 18.397 | journal row 3966, update 17.447 ms, vm 17.426 ms, present 0.018 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/frame-journal.tsv | 16.955 | journal row 3972, update 15.989 ms, vm 15.972 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/frame-journal.tsv | 16.801 | journal row 3974, update 15.845 ms, vm 15.83 ms, present 0.012 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownLoadF/frame-journal.tsv | 30.992 | journal row 3785, update 29.631 ms, vm 29.615 ms, present 0.013 ms, instructions 53, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownLoadF/frame-journal.tsv | 17.859 | journal row 3795, update 17.279 ms, vm 17.256 ms, present 0.018 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownLoadF/frame-journal.tsv | 16.906 | journal row 3799, update 15.858 ms, vm 15.843 ms, present 0.013 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownLoadF/frame-journal.tsv | 17.991 | journal row 3804, update 17.377 ms, vm 17.36 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownLoadF/frame-journal.tsv | 16.891 | journal row 3809, update 16.056 ms, vm 16.04 ms, present 0.013 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownLoadF/frame-journal.tsv | 17.978 | journal row 3816, update 17.185 ms, vm 17.165 ms, present 0.017 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownLoadF/frame-journal.tsv | 17.100 | journal row 3819, update 16.337 ms, vm 16.313 ms, present 0.02 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/frame-journal.tsv | 42.009 | journal row 4277, update 27.841 ms, vm 27.823 ms, present 0.014 ms, instructions 53, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/frame-journal.tsv | 16.717 | journal row 4282, update 15.753 ms, vm 15.732 ms, present 0.016 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/frame-journal.tsv | 17.096 | journal row 4285, update 16.412 ms, vm 16.393 ms, present 0.015 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/frame-journal.tsv | 17.294 | journal row 4288, update 16.597 ms, vm 16.579 ms, present 0.015 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/frame-journal.tsv | 17.176 | journal row 4302, update 16.46 ms, vm 16.441 ms, present 0.016 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/frame-journal.tsv | 17.567 | journal row 4305, update 17.005 ms, vm 16.988 ms, present 0.013 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/frame-journal.tsv | 17.375 | journal row 4307, update 16.588 ms, vm 16.57 ms, present 0.015 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/frame-journal.tsv | 17.220 | journal row 4314, update 16.044 ms, vm 16.022 ms, present 0.019 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryLoadF/frame-journal.tsv | 29.356 | journal row 3380, update 28.192 ms, vm 28.175 ms, present 0.014 ms, instructions 53, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryLoadF/frame-journal.tsv | 17.839 | journal row 3384, update 16.75 ms, vm 16.732 ms, present 0.015 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryLoadF/frame-journal.tsv | 16.704 | journal row 3386, update 15.926 ms, vm 15.908 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryLoadF/frame-journal.tsv | 17.642 | journal row 3389, update 16.747 ms, vm 16.73 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryLoadF/frame-journal.tsv | 17.427 | journal row 3393, update 16.675 ms, vm 16.651 ms, present 0.02 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryLoadF/frame-journal.tsv | 16.756 | journal row 3397, update 15.746 ms, vm 15.719 ms, present 0.021 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryLoadF/frame-journal.tsv | 16.827 | journal row 3401, update 16.032 ms, vm 16.014 ms, present 0.015 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryLoadF/frame-journal.tsv | 16.965 | journal row 3405, update 16.31 ms, vm 16.267 ms, present 0.04 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryLoadF/frame-journal.tsv | 16.892 | journal row 3409, update 15.92 ms, vm 15.894 ms, present 0.023 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryLoadF/frame-journal.tsv | 16.851 | journal row 3411, update 10.638 ms, vm 10.621 ms, present 0.013 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StopF/frame-journal.tsv | 31.188 | journal row 4055, update 29.744 ms, vm 29.725 ms, present 0.016 ms, instructions 53, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StopF/frame-journal.tsv | 17.584 | journal row 4063, update 16.871 ms, vm 16.854 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StopF/frame-journal.tsv | 16.704 | journal row 4067, update 15.683 ms, vm 15.664 ms, present 0.015 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StopF/frame-journal.tsv | 18.102 | journal row 4069, update 17.4 ms, vm 17.383 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StopF/frame-journal.tsv | 17.397 | journal row 4071, update 16.501 ms, vm 16.482 ms, present 0.015 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StopF/frame-journal.tsv | 17.751 | journal row 4075, update 17.12 ms, vm 17.102 ms, present 0.015 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StopF/frame-journal.tsv | 16.777 | journal row 4078, update 15.706 ms, vm 15.687 ms, present 0.016 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StopF/frame-journal.tsv | 16.832 | journal row 4080, update 16.117 ms, vm 16.1 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StopF/frame-journal.tsv | 16.776 | journal row 4086, update 15.887 ms, vm 15.87 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StopF/frame-journal.tsv | 16.717 | journal row 4089, update 15.971 ms, vm 15.954 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StopF/frame-journal.tsv | 16.786 | journal row 4093, update 15.81 ms, vm 15.791 ms, present 0.015 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StopF/frame-journal.tsv | 16.982 | journal row 4094, update 16.013 ms, vm 15.995 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal-reset1.tsv | 30.112 | journal row 3526, update 28.779 ms, vm 28.762 ms, present 0.013 ms, instructions 53, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal-reset1.tsv | 17.732 | journal row 3530, update 17.107 ms, vm 17.087 ms, present 0.017 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal-reset1.tsv | 16.689 | journal row 3534, update 16.144 ms, vm 16.127 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal-reset1.tsv | 16.747 | journal row 3536, update 16.058 ms, vm 16.036 ms, present 0.016 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal-reset1.tsv | 17.337 | journal row 3540, update 16.673 ms, vm 16.656 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal-reset1.tsv | 17.068 | journal row 3542, update 16.347 ms, vm 16.32 ms, present 0.023 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal-reset1.tsv | 17.014 | journal row 3548, update 15.977 ms, vm 15.96 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal-reset1.tsv | 17.512 | journal row 3549, update 16.883 ms, vm 16.863 ms, present 0.016 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal-reset1.tsv | 17.080 | journal row 3552, update 16.347 ms, vm 16.325 ms, present 0.018 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal.tsv | 30.317 | journal row 4220, update 28.974 ms, vm 28.951 ms, present 0.019 ms, instructions 53, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal.tsv | 17.098 | journal row 4222, update 16.821 ms, vm 16.804 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal.tsv | 16.975 | journal row 4224, update 16.077 ms, vm 16.058 ms, present 0.016 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal.tsv | 16.748 | journal row 4228, update 16.17 ms, vm 16.154 ms, present 0.013 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal.tsv | 16.675 | journal row 4231, update 15.239 ms, vm 15.221 ms, present 0.015 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal.tsv | 18.181 | journal row 4239, update 17.318 ms, vm 17.299 ms, present 0.015 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal.tsv | 16.819 | journal row 4240, update 16.027 ms, vm 16.009 ms, present 0.015 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal.tsv | 17.152 | journal row 4244, update 16.378 ms, vm 16.36 ms, present 0.015 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal.tsv | 17.000 | journal row 4255, update 16.279 ms, vm 16.262 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/frame-journal.tsv | 29.989 | journal row 4101, update 28.451 ms, vm 28.436 ms, present 0.012 ms, instructions 53, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/frame-journal.tsv | 18.350 | journal row 4103, update 17.326 ms, vm 17.308 ms, present 0.015 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/frame-journal.tsv | 16.747 | journal row 4109, update 16.024 ms, vm 16.007 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/frame-journal.tsv | 16.753 | journal row 4111, update 15.706 ms, vm 15.687 ms, present 0.016 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/frame-journal.tsv | 17.738 | journal row 4116, update 17.102 ms, vm 17.088 ms, present 0.012 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/frame-journal.tsv | 17.405 | journal row 4126, update 16.778 ms, vm 16.761 ms, present 0.014 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/frame-journal.tsv | 19.138 | journal row 4133, update 8.57 ms, vm 8.555 ms, present 0.011 ms, instructions 119, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/frame-journal.tsv | 16.963 | journal row 4135, update 15.598 ms, vm 15.582 ms, present 0.013 ms, instructions 119, gc 0/0/0 |
+
+## FB-585: Milestone 964 restored session: FELLOW.BIN at 0xEC0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: FELLOW.BIN at 0xEC0. Same place as FB-537 (963: 10 values, longest 48.1 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 1 of 27 frames contain a garbage collection (its share of the time is not measured); in 1 of 27 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/Reference/equip963-frame-journal.tsv | 26.635 | journal row 115, update 26.426 ms, vm 26.412 ms, present 0.011 ms, instructions 57478, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/Reference/equip963-frame-journal.tsv | 39.971 | journal row 202, update 39.662 ms, vm 39.643 ms, present 0.014 ms, instructions 5670, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/Reference/equip963-frame-journal.tsv | 26.844 | journal row 227, update 26.67 ms, vm 26.651 ms, present 0.015 ms, instructions 32127, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/Reference/equip963-frame-journal.tsv | 24.919 | journal row 462, update 24.731 ms, vm 24.713 ms, present 0.015 ms, instructions 5186, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/Reference/equip963-frame-journal.tsv | 24.563 | journal row 488, update 24.379 ms, vm 24.362 ms, present 0.014 ms, instructions 32684, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-menu-text.tsv | 34.586 | journal row 27, update 33.675 ms, vm 33.597 ms, present 0.073 ms, instructions 62196, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-menu-text.tsv | 20.320 | journal row 42, update 20.035 ms, vm 19.905 ms, present 0.125 ms, instructions 31, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-menu-text.tsv | 17.400 | journal row 53, update 17.115 ms, vm 17.037 ms, present 0.074 ms, instructions 37, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-menu-text.tsv | 24.302 | journal row 59, update 23.502 ms, vm 2.754 ms, present 20.741 ms, instructions 4, gc 1/1/1 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-menu-text.tsv | 19.399 | journal row 60, update 18.934 ms, vm 18.682 ms, present 0.246 ms, instructions 31, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-menu-text.tsv | 17.605 | journal row 71, update 17.302 ms, vm 17.19 ms, present 0.107 ms, instructions 37, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-menu-text.tsv | 21.294 | journal row 84, update 21.02 ms, vm 20.939 ms, present 0.077 ms, instructions 31, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-menu-text.tsv | 16.909 | journal row 95, update 16.592 ms, vm 16.514 ms, present 0.073 ms, instructions 42, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-menu-text.tsv | 17.533 | journal row 108, update 17.253 ms, vm 17.173 ms, present 0.075 ms, instructions 31, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-menu-text.tsv | 18.947 | journal row 120, update 18.684 ms, vm 18.605 ms, present 0.074 ms, instructions 37, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-menu-text.tsv | 19.469 | journal row 132, update 19.12 ms, vm 19.051 ms, present 0.064 ms, instructions 31, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-menu-text.tsv | 23.495 | journal row 149, update 2.551 ms, vm 2.383 ms, present 0.163 ms, instructions 4, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference-reset1/drive964-menu-text.tsv | 25.453 | journal row 32, update 24.5 ms, vm 24.423 ms, present 0.072 ms, instructions 62196, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference-reset1/drive964-menu-text.tsv | 19.583 | journal row 110, update 19.31 ms, vm 19.16 ms, present 0.146 ms, instructions 31, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference-reset1/drive964-menu-text.tsv | 16.911 | journal row 125, update 16.796 ms, vm 16.718 ms, present 0.076 ms, instructions 37, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference-reset1/drive964-menu-text.tsv | 17.903 | journal row 135, update 17.649 ms, vm 17.571 ms, present 0.073 ms, instructions 31, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference-reset1/drive964-menu-text.tsv | 16.887 | journal row 142, update 16.617 ms, vm 16.544 ms, present 0.068 ms, instructions 37, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference-reset1/drive964-menu-text.tsv | 17.354 | journal row 155, update 17.065 ms, vm 16.996 ms, present 0.064 ms, instructions 31, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference-reset1/drive964-menu-text.tsv | 17.619 | journal row 179, update 17.342 ms, vm 17.27 ms, present 0.068 ms, instructions 31, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference-reset1/drive964-menu-text.tsv | 18.306 | journal row 193, update 18.033 ms, vm 17.961 ms, present 0.067 ms, instructions 37, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference-reset1/drive964-menu-text.tsv | 19.461 | journal row 206, update 19.189 ms, vm 19.118 ms, present 0.066 ms, instructions 31, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference-reset1/drive964-menu-text.tsv | 17.908 | journal row 218, update 17.642 ms, vm 17.561 ms, present 0.077 ms, instructions 33, gc 0/0/0 |
+
+## FB-586: Milestone 964 restored session: SETARMSTATE.BIN at 0x33C (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: SETARMSTATE.BIN at 0x33C. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 1 of 2 frames contain a garbage collection (its share of the time is not measured); in 0 of 2 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-menu-text.tsv | 28.837 | journal row 26, update 28.542 ms, vm 28.537 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference-reset1/drive964-menu-text.tsv | 39.645 | journal row 31, update 39.529 ms, vm 39.526 ms, present 0.0 ms, instructions 100000, gc 1/1/1 |
+
+## FB-587: Milestone 964 restored session: TOWN.BIN at 0xBAC (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: TOWN.BIN at 0xBAC. Same place as FB-539 (963: 2 values, longest 34.5 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 1 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/Reference/equip963-frame-journal.tsv | 35.071 | journal row 1019, update 34.894 ms, vm 34.879 ms, present 0.012 ms, instructions 291, gc 1/1/1 |
+
+## FB-588: Milestone 964 restored session: MES.BIN at 0x13F0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: MES.BIN at 0x13F0. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 33.337 | journal row 85, update 33.055 ms, vm 21.202 ms, present 11.848 ms, instructions 166, gc 0/0/0 |
+
+## FB-589: Milestone 964 restored session: DRAWMINIMAP.BIN at 0x27C (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: DRAWMINIMAP.BIN at 0x27C. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update. Seen while the test ends the turns of a lost map after a load (LostF).
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 33.264 | journal row 50, update 32.493 ms, vm 32.489 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-590: Milestone 964 Title/Save menu: SBUNKIMOVE.BIN at 0x678 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, Title/Save menu: SBUNKIMOVE.BIN at 0x678. Same place as FB-544 (963: 4 values, longest 20.6 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 8 frames contain a garbage collection (its share of the time is not measured); in 1 of 8 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/frame-journal.tsv | 21.599 | journal row 3399, update 21.537 ms, vm 21.508 ms, present 0.015 ms, instructions 352, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/frame-journal.tsv | 18.912 | journal row 3406, update 5.582 ms, vm 5.569 ms, present 0.01 ms, instructions 7, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownLoadF/frame-journal.tsv | 22.438 | journal row 3293, update 22.381 ms, vm 22.353 ms, present 0.014 ms, instructions 352, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/frame-journal.tsv | 22.707 | journal row 3736, update 22.669 ms, vm 22.649 ms, present 0.01 ms, instructions 352, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryLoadF/frame-journal.tsv | 22.927 | journal row 2930, update 22.856 ms, vm 22.827 ms, present 0.014 ms, instructions 352, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StopF/frame-journal.tsv | 31.294 | journal row 3583, update 30.907 ms, vm 30.878 ms, present 0.013 ms, instructions 352, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal.tsv | 22.015 | journal row 3841, update 20.957 ms, vm 20.93 ms, present 0.014 ms, instructions 352, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/frame-journal.tsv | 22.274 | journal row 3640, update 22.21 ms, vm 22.179 ms, present 0.014 ms, instructions 352, gc 0/0/0 |
+
+## FB-591: Milestone 964 restored session: SC1100.BIN at 0x160E4 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: SC1100.BIN at 0x160E4. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 2 frames contain a garbage collection (its share of the time is not measured); in 1 of 2 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/Reference/drive964-travel.tsv | 28.639 | journal row 667, update 28.577 ms, vm 24.1 ms, present 4.474 ms, instructions 101, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/Reference/drive964-travel.tsv | 19.910 | journal row 701, update 4.954 ms, vm 0.053 ms, present 4.896 ms, instructions 0, gc 0/0/0 |
+
+## FB-592: Milestone 964 restored session: STUDIO.BIN at 0x10C0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: STUDIO.BIN at 0x10C0. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/Reference/drive964-travel.tsv | 26.324 | journal row 148, update 26.166 ms, vm 26.146 ms, present 0.017 ms, instructions 914, gc 0/0/0 |
+
+## FB-593: Milestone 964 restored session: SC1100.BIN at 0x15770 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: SC1100.BIN at 0x15770. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/Reference/drive964-travel.tsv | 25.465 | journal row 268, update 25.353 ms, vm 20.759 ms, present 4.591 ms, instructions 245, gc 0/0/0 |
+
+## FB-594: Milestone 964 Title/Save menu: SBUNKIMOVE.BIN at 0x5E0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, Title/Save menu: SBUNKIMOVE.BIN at 0x5E0. Same place as FB-541 (963: 5 values, longest 22.2 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 8 frames contain a garbage collection (its share of the time is not measured); in 0 of 8 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/frame-journal.tsv | 22.283 | journal row 3916, update 20.492 ms, vm 20.449 ms, present 0.04 ms, instructions 7, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownLoadF/frame-journal.tsv | 24.053 | journal row 3765, update 22.535 ms, vm 22.504 ms, present 0.028 ms, instructions 7, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/frame-journal.tsv | 22.249 | journal row 4257, update 21.08 ms, vm 21.015 ms, present 0.06 ms, instructions 7, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryLoadF/frame-journal.tsv | 22.280 | journal row 3360, update 21.0 ms, vm 20.958 ms, present 0.038 ms, instructions 7, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StopF/frame-journal.tsv | 23.682 | journal row 4035, update 22.355 ms, vm 22.314 ms, present 0.037 ms, instructions 7, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal-reset1.tsv | 21.150 | journal row 3506, update 19.795 ms, vm 19.747 ms, present 0.042 ms, instructions 7, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal.tsv | 22.604 | journal row 4200, update 20.54 ms, vm 20.495 ms, present 0.04 ms, instructions 7, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/frame-journal.tsv | 20.826 | journal row 4081, update 19.297 ms, vm 19.243 ms, present 0.05 ms, instructions 7, gc 0/0/0 |
+
+## FB-595: Milestone 964 restored session: SC1100.BIN at 0x15A44 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: SC1100.BIN at 0x15A44. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 1 of 1 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/Reference/drive964-travel.tsv | 21.421 | journal row 509, update 5.356 ms, vm 0.027 ms, present 5.324 ms, instructions 0, gc 0/0/0 |
+
+## FB-596: Milestone 964 restored session: SC1100.BIN at 0x15790 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: SC1100.BIN at 0x15790. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 1 of 1 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/Reference/drive964-travel.tsv | 21.046 | journal row 416, update 5.708 ms, vm 0.045 ms, present 5.658 ms, instructions 0, gc 0/0/0 |
+
+## FB-597: Milestone 964 restored session: SC1100.BIN at 0x1629C (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: SC1100.BIN at 0x1629C. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 3 frames contain a garbage collection (its share of the time is not measured); in 2 of 3 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/Reference/drive964-travel.tsv | 18.635 | journal row 893, update 18.585 ms, vm 14.383 ms, present 4.2 ms, instructions 101, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/Reference/drive964-travel.tsv | 20.540 | journal row 919, update 5.07 ms, vm 0.051 ms, present 5.014 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/Reference/drive964-travel.tsv | 19.523 | journal row 951, update 5.137 ms, vm 0.046 ms, present 5.088 ms, instructions 0, gc 0/0/0 |
+
+## FB-598: Milestone 964 Title/Save menu: SBUNKIMOVE.BIN at 0x900 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, Title/Save menu: SBUNKIMOVE.BIN at 0x900. Same place as FB-546 (963: 2 values, longest 17.5 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 8 frames contain a garbage collection (its share of the time is not measured); in 0 of 8 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964TownLoadF/frame-journal.tsv | 17.760 | journal row 3751, update 17.353 ms, vm 17.341 ms, present 0.01 ms, instructions 128, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/frame-journal.tsv | 17.078 | journal row 3757, update 15.155 ms, vm 15.123 ms, present 0.028 ms, instructions 24, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/frame-journal.tsv | 17.280 | journal row 4242, update 17.229 ms, vm 17.218 ms, present 0.01 ms, instructions 128, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryLoadF/frame-journal.tsv | 17.679 | journal row 3346, update 17.594 ms, vm 17.576 ms, present 0.016 ms, instructions 128, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StopF/frame-journal.tsv | 18.220 | journal row 4021, update 17.806 ms, vm 17.787 ms, present 0.017 ms, instructions 128, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal-reset1.tsv | 18.514 | journal row 2981, update 9.387 ms, vm 9.359 ms, present 0.024 ms, instructions 24, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal.tsv | 19.817 | journal row 4187, update 19.743 ms, vm 19.728 ms, present 0.013 ms, instructions 128, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/frame-journal.tsv | 17.955 | journal row 4067, update 17.895 ms, vm 17.882 ms, present 0.012 ms, instructions 128, gc 0/0/0 |
+
+## FB-599: Milestone 964 restored session: SC1100.BIN at 0x162BC (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: SC1100.BIN at 0x162BC. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 1 of 1 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/Reference/drive964-travel.tsv | 19.739 | journal row 1047, update 5.124 ms, vm 0.05 ms, present 5.07 ms, instructions 0, gc 0/0/0 |
+
+## FB-600: Milestone 964 restored session: SC1100.BIN at 0x1729C (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: SC1100.BIN at 0x1729C. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/Reference/drive964-travel.tsv | 19.518 | journal row 2542, update 19.411 ms, vm 15.124 ms, present 4.284 ms, instructions 315, gc 0/0/0 |
+
+## FB-601: Milestone 964 restored session: SC1100.BIN at 0x16EC4 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: SC1100.BIN at 0x16EC4. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/Reference/drive964-travel.tsv | 19.328 | journal row 2171, update 19.229 ms, vm 14.961 ms, present 4.266 ms, instructions 315, gc 0/0/0 |
+
+## FB-602: Milestone 964 restored session: SETTOOLLIST.BIN at 0x900 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: SETTOOLLIST.BIN at 0x900. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/Reference/equip963-frame-journal.tsv | 18.960 | journal row 114, update 18.751 ms, vm 18.748 ms, present 0.0 ms, instructions 100000, gc 0/0/0 |
+
+## FB-603: Milestone 964 restored session: SC1100.BIN at 0x18AA0 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: SC1100.BIN at 0x18AA0. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/Reference/drive964-travel.tsv | 18.509 | journal row 4436, update 18.414 ms, vm 14.104 ms, present 4.308 ms, instructions 315, gc 0/0/0 |
+
+## FB-604: Milestone 964 restored session: SC1100.BIN at 0x184A8 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: SC1100.BIN at 0x184A8. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/Reference/drive964-travel.tsv | 18.398 | journal row 3876, update 18.289 ms, vm 14.065 ms, present 4.222 ms, instructions 315, gc 0/0/0 |
+
+## FB-605: Milestone 964 restored session: MES.BIN at 0x1548 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: MES.BIN at 0x1548. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/Reference/drive964-lost-map.tsv | 17.889 | journal row 107, update 17.478 ms, vm 17.402 ms, present 0.071 ms, instructions 26, gc 0/0/0 |
+
+## FB-606: Milestone 964 restored session: SC1100.BIN at 0x16434 (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: SC1100.BIN at 0x16434. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/Reference/drive964-travel.tsv | 17.823 | journal row 1331, update 17.773 ms, vm 13.573 ms, present 4.197 ms, instructions 51, gc 0/0/0 |
+
+## FB-607: Milestone 964 restored session: SC1100.BIN at 0x1778C (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: SC1100.BIN at 0x1778C. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/Reference/drive964-travel.tsv | 17.546 | journal row 2821, update 17.495 ms, vm 13.234 ms, present 4.26 ms, instructions 101, gc 0/0/0 |
+
+## FB-608: Milestone 964 restored session: SC1100.BIN at 0x1707C (open)
+
+**Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: SC1100.BIN at 0x1707C. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 0 of 1 frames contain a garbage collection (its share of the time is not measured); in 1 of 1 more than half of the time is outside Update.
+
+**Likely solution:** Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/Reference/drive964-travel.tsv | 16.887 | journal row 2427, update 4.998 ms, vm 0.047 ms, present 4.947 ms, instructions 0, gc 0/0/0 |
+
+## FB-609: Milestone 964 startup: LOGO.BIN at 0x28C (open)
+
+**Where:** Startup presentation, not active gameplay, of the player runs on build CodexLoad964F, startup: LOGO.BIN at 0x28C. Same place as FB-547 (963: 14 values, longest 129.9 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 7 of 35 frames contain a garbage collection (its share of the time is not measured); in 21 of 35 more than half of the time is outside Update.
+
+**Likely solution:** Start time: save964-load-3.patch is delivered, NOT integrated. Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/frame-journal.tsv | 122.550 | journal row 1, update 122.55 ms, vm 97.653 ms, present 24.689 ms, instructions 103561, gc 110/110/110 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/frame-journal.tsv | 21.415 | journal row 2, update 14.783 ms, vm 0.82 ms, present 13.959 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownLoadF/frame-journal.tsv | 128.015 | journal row 1, update 128.015 ms, vm 93.944 ms, present 33.831 ms, instructions 103561, gc 111/111/111 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownLoadF/frame-journal.tsv | 21.315 | journal row 2, update 14.624 ms, vm 0.876 ms, present 13.743 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownLoadF/frame-journal.tsv | 16.793 | journal row 47, update 6.353 ms, vm 0.021 ms, present 6.327 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownLoadF/frame-journal.tsv | 22.477 | journal row 73, update 7.949 ms, vm 0.021 ms, present 7.923 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownLoadF/frame-journal.tsv | 23.438 | journal row 99, update 6.169 ms, vm 0.019 ms, present 6.145 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownLoadF/frame-journal.tsv | 20.249 | journal row 126, update 5.935 ms, vm 0.041 ms, present 5.865 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownLoadF/frame-journal.tsv | 22.950 | journal row 168, update 5.812 ms, vm 0.019 ms, present 5.788 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/frame-journal.tsv | 122.076 | journal row 1, update 122.076 ms, vm 99.482 ms, present 22.428 ms, instructions 103561, gc 111/111/111 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/frame-journal.tsv | 22.313 | journal row 2, update 15.29 ms, vm 0.762 ms, present 14.524 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryLoadF/frame-journal.tsv | 144.176 | journal row 1, update 144.176 ms, vm 117.769 ms, present 26.196 ms, instructions 103561, gc 114/114/114 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryLoadF/frame-journal.tsv | 21.556 | journal row 2, update 14.236 ms, vm 0.832 ms, present 13.398 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryLoadF/frame-journal.tsv | 20.471 | journal row 99, update 5.934 ms, vm 0.024 ms, present 5.903 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryLoadF/frame-journal.tsv | 24.139 | journal row 210, update 5.496 ms, vm 0.019 ms, present 5.472 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryLoadF/frame-journal.tsv | 22.590 | journal row 237, update 5.611 ms, vm 0.018 ms, present 5.588 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryLoadF/frame-journal.tsv | 20.396 | journal row 262, update 5.344 ms, vm 0.019 ms, present 5.32 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryLoadF/frame-journal.tsv | 22.947 | journal row 287, update 4.988 ms, vm 0.019 ms, present 4.964 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StopF/frame-journal.tsv | 129.010 | journal row 1, update 129.01 ms, vm 102.947 ms, present 25.892 ms, instructions 103561, gc 114/114/114 |
+| Tools/Artifacts/Frontend576/CodexLoad964StopF/frame-journal.tsv | 21.079 | journal row 2, update 14.534 ms, vm 0.726 ms, present 13.803 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StopF/frame-journal.tsv | 26.277 | journal row 36, update 7.968 ms, vm 0.022 ms, present 7.942 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StopF/frame-journal.tsv | 16.818 | journal row 64, update 5.797 ms, vm 0.023 ms, present 5.769 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StopF/frame-journal.tsv | 19.844 | journal row 92, update 5.701 ms, vm 0.021 ms, present 5.675 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StopF/frame-journal.tsv | 22.670 | journal row 120, update 5.524 ms, vm 0.026 ms, present 5.494 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StopF/frame-journal.tsv | 17.087 | journal row 176, update 5.433 ms, vm 0.019 ms, present 5.409 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal.tsv | 119.090 | journal row 1, update 119.09 ms, vm 93.286 ms, present 25.63 ms, instructions 103561, gc 86/86/86 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal.tsv | 22.660 | journal row 2, update 14.882 ms, vm 0.704 ms, present 14.172 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal.tsv | 29.747 | journal row 15, update 11.62 ms, vm 0.024 ms, present 11.591 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal.tsv | 26.708 | journal row 169, update 7.021 ms, vm 0.025 ms, present 6.991 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal.tsv | 17.467 | journal row 292, update 8.541 ms, vm 0.03 ms, present 8.505 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/frame-journal.tsv | 131.736 | journal row 1, update 131.736 ms, vm 104.876 ms, present 26.648 ms, instructions 103561, gc 88/88/88 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/frame-journal.tsv | 21.150 | journal row 2, update 13.471 ms, vm 0.744 ms, present 12.722 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/frame-journal.tsv | 19.294 | journal row 124, update 5.372 ms, vm 0.021 ms, present 5.346 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/frame-journal.tsv | 19.886 | journal row 180, update 5.628 ms, vm 0.023 ms, present 5.599 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/frame-journal.tsv | 19.477 | journal row 224, update 5.827 ms, vm 0.022 ms, present 5.8 ms, instructions 0, gc 0/0/0 |
+
+## FB-610: Milestone 964 startup: TITLE.BIN at 0x26D0 (open)
+
+**Where:** Startup presentation, not active gameplay, of the player runs on build CodexLoad964F, startup: TITLE.BIN at 0x26D0. Same place as FB-548 (963: 4 values, longest 23.6 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 1 of 11 frames contain a garbage collection (its share of the time is not measured); in 3 of 11 more than half of the time is outside Update.
+
+**Likely solution:** Start time: save964-load-3.patch is delivered, NOT integrated. Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/frame-journal.tsv | 23.028 | journal row 1233, update 22.826 ms, vm 15.294 ms, present 7.527 ms, instructions 63, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownLoadF/frame-journal.tsv | 21.958 | journal row 1307, update 21.764 ms, vm 14.689 ms, present 7.07 ms, instructions 63, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownLoadF/frame-journal.tsv | 17.811 | journal row 1308, update 5.257 ms, vm 0.027 ms, present 5.224 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/frame-journal.tsv | 20.921 | journal row 1436, update 20.72 ms, vm 14.168 ms, present 6.55 ms, instructions 63, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryLoadF/frame-journal.tsv | 62.211 | journal row 1367, update 61.846 ms, vm 18.673 ms, present 43.167 ms, instructions 63, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryLoadF/frame-journal.tsv | 17.537 | journal row 1403, update 5.576 ms, vm 0.025 ms, present 5.545 ms, instructions 0, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964StopF/frame-journal.tsv | 22.251 | journal row 1463, update 22.03 ms, vm 14.648 ms, present 7.378 ms, instructions 63, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal-reset1.tsv | 33.865 | journal row 1, update 33.865 ms, vm 25.82 ms, present 8.04 ms, instructions 103602, gc 8/8/8 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal.tsv | 23.358 | journal row 1286, update 23.158 ms, vm 15.207 ms, present 7.948 ms, instructions 63, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/frame-journal.tsv | 22.638 | journal row 1480, update 22.414 ms, vm 14.863 ms, present 7.547 ms, instructions 63, gc 0/0/0 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/frame-journal.tsv | 20.498 | journal row 1481, update 5.161 ms, vm 0.022 ms, present 5.134 ms, instructions 0, gc 0/0/0 |
+
+## FB-611: Milestone 964 startup: LOGO.BIN at 0x318 (open)
+
+**Where:** Startup presentation, not active gameplay, of the player runs on build CodexLoad964F, startup: LOGO.BIN at 0x318. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Unknown. The journal shows: 1 of 1 frames contain a garbage collection (its share of the time is not measured); in 0 of 1 more than half of the time is outside Update.
+
+**Likely solution:** Start time: save964-load-3.patch is delivered, NOT integrated. Measure with the shipped library on a normal desktop and a quiet machine, then attribute before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/frame-journal.tsv | 16.772 | journal row 819, update 16.68 ms, vm 11.368 ms, present 5.311 ms, instructions 0, gc 1/1/1 |
+
+## FB-612: Milestone 964 loading: private construction of the loaded session (SAVE.BIN at 0x2D28) (open)
+
+**Where:** Loading, not an active gameplay frame (target: Doc/LoadingTimeTargets.md), of the player runs on build CodexLoad964F, loading: private construction of the loaded session (SAVE.BIN at 0x2D28). Same place as FB-549 (963: 5 values, longest 7826.0 ms; other routes, so counts are not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
+
+**Likely cause:** Partly known, headless on Mono: Tools/Artifacts/Save964Load/first-load.md.
+
+**Likely solution:** Tools/Artifacts/Save964Load/save964-load-3.patch is delivered, NOT integrated and not measured in a player.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad964TownSaveF/frame-journal.tsv | 2522.626 | journal row 3977, update 2521.376 ms, vm 2521.372 ms, present 0.001 ms, instructions 5, gc 14/14/14 |
+| Tools/Artifacts/Frontend576/CodexLoad964TownLoadF/frame-journal.tsv | 2602.114 | journal row 3826, update 2600.787 ms, vm 2600.783 ms, present 0.001 ms, instructions 5, gc 16/16/16 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryF/frame-journal.tsv | 2504.721 | journal row 4318, update 2503.395 ms, vm 2503.391 ms, present 0.001 ms, instructions 5, gc 16/16/16 |
+| Tools/Artifacts/Frontend576/CodexLoad964StoryLoadF/frame-journal.tsv | 3044.644 | journal row 3421, update 3043.383 ms, vm 3043.379 ms, present 0.001 ms, instructions 5, gc 18/18/18 |
+| Tools/Artifacts/Frontend576/CodexLoad964StopF/frame-journal.tsv | 2600.408 | journal row 4096, update 2599.074 ms, vm 2599.07 ms, present 0.001 ms, instructions 5, gc 17/17/17 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal-reset1.tsv | 1835.855 | journal row 3567, update 1834.474 ms, vm 1834.47 ms, present 0.001 ms, instructions 5, gc 5/5/5 |
+| Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal.tsv | 2974.720 | journal row 4261, update 2972.809 ms, vm 2972.805 ms, present 0.001 ms, instructions 5, gc 18/18/18 |
+| Tools/Artifacts/Frontend576/CodexLoad964FieldF/frame-journal.tsv | 2683.948 | journal row 4142, update 2682.623 ms, vm 2682.619 ms, present 0.001 ms, instructions 5, gc 18/18/18 |

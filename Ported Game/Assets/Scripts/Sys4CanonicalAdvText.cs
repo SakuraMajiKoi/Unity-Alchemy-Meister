@@ -114,8 +114,7 @@ internal sealed class Sys4CanonicalAdvText
         var scinits = new List<Sys4Script> { ReadSupport("SCINIT.BIN") };
         foreach (var ns in (vfs as IReadOnlyVfsAppendMounts)?.MountedAppendNamespaces ?? Array.Empty<int>())
             if (vfs.TryResolve("$" + ns + "$SCINIT.BIN", out var appendScinit)) scinits.Add(readSupport821!=null?readSupport821(appendScinit.LogicalId):Sys4ScriptParser.Parse(appendScinit.ReadAllBytes()));
-        r.eventScenarios = scinits.SelectMany(x => x.Instructions).Where(i => i.Opcode == 0x55 && i.ArgumentCount == 2 && i.Argument(0).Type == 3 && i.Argument(0).RawValue >= 0x1372DD && i.Argument(0).RawValue < 0x3D4180 && i.Argument(1).Type == 0)
-            .Select(i => unchecked((int)i.Argument(1).RawValue)).ToHashSet();
+        r.eventScenarios = Sys4CanonicalStoryRestoreProfile907.Events(scinits);
         // GAMESTART 0x1A4(global FD49A,FD49A)@0x7A94 reads the edge radius authored by CHECKCONFIG mov FD49A literals (1 with colour545454/effect3, or 0); unwritten globals read 0.
         var checkConfig = ReadSupport("CHECKCONFIG.BIN");
         var edges = r.EdgeRadii = checkConfig.Instructions.Where(i => i.Opcode == 0x55 && i.ArgumentCount == 2 && i.Argument(0).Type == 3 && i.Argument(0).RawValue == 0xFD49A && i.Argument(1).Type == 0)
@@ -215,6 +214,26 @@ internal sealed class Sys4CanonicalAdvText
         origin.DemandPreparation(vm,id);lastLoad964=null;
         var source=PrepareScenarioCore700(id,null,null,picturesOnDemand964:true);load=lastLoad964;lastLoad964=null;return source;
     }
+    // 964: immediately before a 0x6E/0x196 of a running story: its line at the live font node. HISTORY prepares its own lines (965).
+    // What the glyph owner cannot prepare stays with the command, which stops there as before.
+    internal void PrepareShown964(Sys4Script script,Sys4Instruction i)
+    {
+        if(i.ArgumentCount<2)return;var lines=new List<string>();
+        foreach(int at in i.Opcode==0x196&&i.ArgumentCount==3?new[]{1,2}:new[]{1})
+        {string? text=SceneSafety964?.Active==true?Sys4Vm.ReplayOpaqueText698:vm.PeekText964(script,i.Argument(at));if(text==null)return;lines.Add(text);}
+        void Prepare(Action one){try{one();}catch(NotSupportedException){}}
+        Text.ReopenAtLoadBoundary();
+        try
+        {
+            Prepare(()=>Text.PrepareText(session.CurrentNode,lines[0]));
+            if(lines.Count==2)Prepare(()=>Text.PrepareRuby(lines[1]));
+        }
+        finally{Text.Seal();}
+    }
+    private System.Threading.Tasks.Task<Sys4CanonicalLiteralCallWrites>? callWrites964;
+    // 964: once, after a load: the literal writes of all scripts that the session already has, for the call tables of its stories.
+    internal void IndexScriptsAhead964()
+    {var known=closure.Values.ToArray();callWrites964??=System.Threading.Tasks.Task.Run(()=>Sys4CanonicalLiteralCallWrites.Of(known));}
     private ScenarioLoad? lastLoad964;
     private Sys4ResolvedScript? PrepareScenarioCore700(int id,Sys4ResolvedScript? userSource,Sys4CanonicalReplayPlayback698? userOrigin,bool opaque702=false,Action<int>? guardedImage892=null,Action<int,string,byte[]>? guardedSource915=null,bool picturesOnDemand964=false)
     {
@@ -234,7 +253,7 @@ internal sealed class Sys4CanonicalAdvText
         double stageMark=0;
         double Stage(){var now=watch.Elapsed.TotalMilliseconds;var duration=now-stageMark;stageMark=now;return duration;}
         bool IsScript(int res) { try { return vfs.ResolveNumeric(res).LogicalId.EndsWith(".BIN", StringComparison.OrdinalIgnoreCase); } catch (Exception e) when (e is IOException or InvalidDataException or KeyNotFoundException or ArgumentException) { return false; } }
-        var pending = new Queue<int>(); pending.Enqueue(id);Sys4CanonicalLiteralCallWrites? callWrites=null;
+        var pending = new Queue<int>(); pending.Enqueue(id);Sys4CanonicalLiteralCallWrites? callWrites=picturesOnDemand964?callWrites964?.GetAwaiter().GetResult():null;
         while (pending.Count != 0)
         {
             var res = pending.Dequeue();
@@ -295,10 +314,11 @@ internal sealed class Sys4CanonicalAdvText
         //The same admitted scenario strings can later be replayed by HISTORY
         //at its authored20/22-point nodes. Source admission is unchanged.
         textNodes.UnionWith(HistoryReplayNodes());
+        if(picturesOnDemand964)textNodes.Clear(); // 964: PrepareShown964 prepares each line at its command, for the font node it is drawn with
         load.TextNodes = textNodes.ToArray();
         load.FontNodeMilliseconds=Stage();
-        Text.ReopenAtLoadBoundary();
-        try
+        if(!picturesOnDemand964)Text.ReopenAtLoadBoundary();
+        if(!picturesOnDemand964)try
         {
             foreach (var show in sc.Instructions.Where(i => i.Opcode == 0x6e && i.ArgumentCount == 2 && i.Argument(1).Type == 2))
             {
@@ -372,7 +392,7 @@ internal sealed class Sys4CanonicalAdvText
         load.ImageMilliseconds=Stage();
         load.Packets = Text.PreparedPacketCount; load.Milliseconds = watch.Elapsed.TotalMilliseconds;
         load.BeforeCallbackMilliseconds=admissionWatch.Elapsed.TotalMilliseconds;
-        lastLoad964=load;scenarioLoaded?.Invoke(load);
+        lastLoad964=load;if(!picturesOnDemand964)scenarioLoaded?.Invoke(load); // 964: nothing was prepared here that would need its upload
         return closure[id];
     }
 }

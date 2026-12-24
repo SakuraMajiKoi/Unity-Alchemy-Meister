@@ -114,6 +114,7 @@ if(args.Length==3&&args[2]=="--audit963-ahead"){Audit963Tests.Ahead(args[0]);ret
 if(args.Length==4&&args[2]=="--audit963-fields"){Audit963Tests.Run(args[0],args[1],args[3]);return;}
 if(args.Length==4&&args[2]=="--restored-play963"){RestoredPlay963Tests.Run(args[0],args[1],args[3]);return;}
 if(args.Length==4&&args[2]=="--blur964"){Blur964Tests.Run(args[0],args[1],args[3]);return;}
+if(args.Length==4&&args[2]=="--saved-story965"){SavedStory965Tests.Run(args[0],args[1],args[3]);return;}
 if(args.Length==4&&args[2]=="--restored-story964"){RestoredStory964Tests.Run(args[0],args[1],args[3]);return;}
 if(args.Length==3&&args[2]=="--equip-route963"){RestoredMovies963Tests.Route(args[0],args[1]);return;}
 if(args.Length==4&&args[2]=="--drive-route964"){DriveRoutes964Tests.Run(args[0],args[1],args[3]);return;}
@@ -126,6 +127,8 @@ if(args.Length==4&&args[2]=="--load-cost953"){LoadCost953Tests.Run(args[0],args[
 if(args.Length==4&&args[2]=="--glyphs-on-demand964"){GlyphsOnDemand964Tests.Run(args[0],args[1],args[3]);return;}
 if(args.Length==4&&args[2]=="--load-repairs964"){LoadRepairs964Tests.Run(args[0],args[1],args[3]);return;}
 if(args.Length==3&&args[2]=="--load-caches963"){LoadCaches963Tests.Run(args[0],args[1]);return;}
+if(args.Length==4&&args[2]=="--story-text965"){StoryText965Tests.Run(args[0],args[1],args[3]);return;}
+if(args.Length==4&&args[2]=="--damaged-start965"){DamagedStart965Tests.Run(args[0],args[1],args[3]);return;}
 if(args.Length==3&&args[2]=="--save-costs963"){SaveCosts963Tests.Run(args[0]);return;}
 if(args.Length==3&&args[2]=="--sha256-bytes961"){Sha256Bytes961Tests.Run();return;}
 if(args.Length==4&&args[2]=="--font-graph-keys961"){int bad961=0;foreach(int slot in args[3].Split(',').Select(int.Parse))LoadCost953Tests.Load(args[0],Path.Combine(args[1],"g"+slot),slot,0,null,s=>bad961+=FontGraphKeys961Tests.Check(s.Fonts!.Session.Graph));if(bad961!=0)throw new InvalidDataException("Graph961 failures: "+bad961);return;}
@@ -262,6 +265,11 @@ if(args.Length==3&&args[2]=="--room689-music-prefix-native"){Room689MusicPrefix.
 if(args.Length==3&&args[2]=="--room689-music-prefix-missing"){Room689MusicPrefix.Run(args[0],args[1],true,true);return;}
 if(args.Length==3&&args[2]=="--room689-availability"){Room689AvailabilityTests.Run(args[0],args[1]);return;}
 if(args.Length==3&&args[2]=="--arena686-queue"){NativeQueueType3Tests.Run(args[0],args[1]);NativeSurfaceTransitionQueueTests.Run(args[1]);NativeType0QueueWorkerTests.Run(args[1]);Arena686QueueTests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--opcode-reach964"){OpcodeReach964Tests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--plain-wait965"){WaitVoice965Tests.Wait(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--voice965"){WaitVoice965Tests.Voice(args[0],false);return;}
+if(args.Length==3&&args[2]=="--strip-wipe24f"){StripWipe24FTests.Run(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--strip-wipe24f-title"){StripWipe24FTests.Title(args[0]);return;}
 if(args.Length==3&&args[2]=="--arena684-audit"){Arena684Audit.Run(args[0],args[1]);return;}
 if(args.Length==3&&args[2]=="--vn679-audit"){VisualNovel679Audit.Run(args[0],args[1]);return;}
 if(args.Length==3&&args[2]=="--vn679-image-table"){VisualNovel679Audit.ImageTable(args[0],args[1]);return;}

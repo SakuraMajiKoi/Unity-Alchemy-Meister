@@ -1,6 +1,10 @@
 # Eushully room collection gate
 
-## Quarantine
+## Status 2026-12-24: guards withdrawn
+
+The user withdrew the scene protection on 2026-12-24 (workspace policy, section "Scene content"). Build 964 removes the guards (`Tools/Artifacts/Save964Story/save964-unguard.patch`, `unguard-summary.md`). The optional safety filter stays a player setting, default off. The guard passages below, including "Quarantine", are history and record the former predicates; they bind no new work. Room, Gallery, Replay and Appendix still do not run from a normal Title start, because their owners are missing (checklist row X69).
+
+## Quarantine (former, withdrawn)
 
 This investigation is structural only. Do not render, capture, OCR, quote, or classify Gallery/Replay content, and do not audition its voices. `Original Save Games/神採りアルケミーマイスター/` is immutable evidence. Its fixture set is known by the user to contain configuration and collection progress, but the native file-to-role/layout mapping remains evidence-gated.
 

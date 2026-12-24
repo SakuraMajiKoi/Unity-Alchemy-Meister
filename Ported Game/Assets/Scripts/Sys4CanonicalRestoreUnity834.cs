@@ -61,7 +61,7 @@ internal sealed class Sys4CanonicalRestoreUnity834
                 };
                 }
                 s.BindRestorePresenter834(new Sys4CanonicalDeviceStack.PresentHooks{BeforePresent=presenter.BeforePresent,Presented=presenter.Presented});
-            },prepareHostInput834:true,story897:story897,userPresentation899:userPresentation899,costs934:costs934,sceneSafety964:sceneSafety964);
+            },prepareHostInput834:true,story897:story897&&!userPresentation899,costs934:costs934,sceneSafety964:sceneSafety964);
             boundary.RequireCallerUnchanged();
             var receipt=new Sys4CanonicalRestoreOutcome834(client);
             if(presenter.CurrentFrame==null||presenter.Publication.PublishedFrames!=client.Session.RestoreNativePresents827)

@@ -242,6 +242,12 @@ internal sealed partial class Sys4CanonicalSession : IDisposable
             vm.ResourceCursorAvailable = CursorAvailable963;
             if (o.DeferImages963 && o.PlayOpening && o.ResumeOpening && s.Vfs is IReadOnlyVfsConcurrentReads953 { ConcurrentReads953: true })
                 startedMovies963 = Sys4CanonicalMovieStack.Start963(vm, s.Vfs, s.MovieHelper, OpeningMovieSources(), out openingMovies963);
+            // 964: the text planner reads only the finished closure, so a helper plans while the pictures are prepared, as in a load (963).
+            var plans964 = o.FollowInit2 ? Sys4CanonicalDirectText.PlanAhead963(vm, Closure) : null;
+            // 964: the fonts read only the settings, the finished closure and Windows, and no picture preparation reads them; so another helper prepares
+            // them meanwhile. The first read of either is after the join at "fonts", which also reports a failure as before.
+            Sys4CanonicalFonts PrepareFonts964() => Sys4CanonicalFonts.Prepare(vm, sources, s.Settings, Closure, o.FollowInit2, o.PrepareCatalog, o.PrepareCatalog ? s.CatalogInputs : null);
+            var fonts964 = o.FollowInit2 && s.Vfs is IReadOnlyVfsConcurrentReads953 { ConcurrentReads953: true } ? System.Threading.Tasks.Task.Run(PrepareFonts964) : null;
             if (o.FollowInit2 && o.PrepareTitleImages && PrepareImage != null && Closure.ContainsKey(Sys4CanonicalMapImages.SetMapTex))
             {
                 stage?.Invoke("map-images", this);
@@ -306,7 +312,8 @@ internal sealed partial class Sys4CanonicalSession : IDisposable
             // A failure or a missed deadline is reported by AttachMovies, as without the early start.
             if(openingMovies963!=null)System.Threading.Tasks.Task.WaitAny(new[]{openingMovies963},s.OpeningMovieDeadlineMilliseconds);
             stage?.Invoke("fonts", this);
-            var fonts = Fonts = Sys4CanonicalFonts.Prepare(vm, sources, s.Settings, Closure, o.FollowInit2, o.PrepareCatalog, o.PrepareCatalog ? s.CatalogInputs : null);
+            var fonts = Fonts = fonts964 == null ? PrepareFonts964() : fonts964.GetAwaiter().GetResult();
+            plans964?.Wait();
             if (fonts.SizedNodes.Count > 0) Direct = Sys4CanonicalDirectText.Prepare(vm, sources, Writer, fonts.Session, fonts.Graph, Closure, DirectGlobals, DirectBanks);
         }
         if (o.ResetBlocks) Sys4CanonicalAdvText.ResetBlocks(vm, cold.AdvLayouts, core.Registry);
@@ -341,10 +348,11 @@ internal sealed partial class Sys4CanonicalSession : IDisposable
                 };
         }
         // 964: a registered scene is prepared when it is called; what its pictures and targets need beyond that comes with their commands.
+        // The same for the targets of every other story: a wipe (0x24F) creates one in the size of its picture.
         if(Adv!=null&&s.RegisteredAdmission698 is {} scenes964)
         {
             if(o.SceneSafety964)SceneSafety964=new Sys4CanonicalSceneSafety964(this,scenes964);
-            ScenePictures964=new Sys4CanonicalStoryPictures964(this,()=>vm.TryFindActiveScriptId(scenes964.IsRegistered,out _));
+            ScenePictures964=new Sys4CanonicalStoryPictures964(this,()=>vm.TryFindActiveScriptId(Adv.IsStory964,out _));
         }
     }
 

@@ -1,8 +1,15 @@
 #nullable enable
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using Kamidori.Scripting;
+using Kamidori.Vfs;
 namespace Kamidori.Runtime
 {
-// Conservative development identities from904/905/906 immutable source facts.
+// The saved story of a two-frame save (SYSTEM4 and one scenario). Its identity and
+// its saved pictures come from the save; the event table (SCINIT) proves that the
+// source is a scenario that SYSTEM4 calls. 965: before, ten sources with fixed
+// hashes and picture counts (904/905/906).
 // This is metadata eligibility, not permission to skip initialization/readiness.
 // Actual return PCs are resolved by806/815; pre-initialization PCs are not saves.
 internal sealed class Sys4CanonicalStoryRestoreProfile907
@@ -12,17 +19,19 @@ internal sealed class Sys4CanonicalStoryRestoreProfile907
         internal readonly uint Id;internal readonly string Name,Hash;internal readonly int Secondary;
         internal Identity(uint id,string name,string hash,int secondary){Id=id;Name=name;Hash=hash;Secondary=secondary;}
     }
-    private static readonly Identity[] identities={
-        new(109,"SC0000.BIN","54d6bc4d8cf85e32903808979d16ff851f10e62f06dcb8ab87bc8076a31c1e30",1),
-        new(7644,"SC0560.BIN","69e8e1008191e29a3c75aec914447194a516630e6257f62e968e4bc86ec242e2",1),
-        new(9776,"SC1010.BIN","709838aa9f4f171c0b12de86d01eb40fa17cb65881770e80e6f1df6c869eeaf3",2),
-        new(10225,"SC1150.BIN","d96440f43dde560f6942faa54f6262c93e6562a4417799179757b8aeae5d3130",1),
-        new(10241,"SC1160.BIN","d193b0b3574d2f80aac8876c4c16b6eb49ca628bb63d87198975effcd095272e",1),
-        new(10306,"SC1170.BIN","84da5776dd2c2e2519673fd09b253ada5a7637c29495746bdf440facdf86d34f",1),
-        new(10377,"SC1190.BIN","34dc97698277cbb1c1ca3b7d88a65a181d7981772becc5b1dc254cb27654acd7",2),
-        new(50331650,"$3$SC2810.BIN","ec3853e24b75dd25876dac87aa97d7345f223966ac659b88b1a55fbc33d7af48",2),
-        new(50331926,"$3$SC2840.BIN","8f6e49a265ee5b7d54503e71a38061252cbc54f875ee49ada42fad8f33397e9c",1),
-        new(50331947,"$3$SC2850.BIN","830ec970604c84d9e96b5676daf3584ee9a40a43bdff0074072ecf5edec70c4e",1)};
+    // The scenarios that SYSTEM4 0x13E0 may call: the literal writes into the event table by
+    // SCINIT and by the SCINIT of every mounted append (668).
+    private const uint EventTable=0x1372DD,EventTableEnd=0x3D4180;
+    internal static HashSet<int> Events(IEnumerable<Sys4Script> initializers)=>initializers.SelectMany(x=>x.Instructions).Where(i=>i.Opcode==0x55&&i.ArgumentCount==2&&i.Argument(0).Type==3&&
+        i.Argument(0).RawValue>=EventTable&&i.Argument(0).RawValue<EventTableEnd&&i.Argument(1).Type==0).Select(i=>unchecked((int)i.Argument(1).RawValue)).ToHashSet();
+    internal static bool IsEvent965(IReadOnlyVfs vfs,int id)
+    {
+        Sys4Script Read(VfsEntry entry)=>Sys4ScriptSources953.Parse(0,entry.LogicalId,entry.ReadAllBytes());
+        var scripts=new List<Sys4Script>{Read(vfs.Resolve("SCINIT.BIN"))};
+        foreach(int ns in (vfs as IReadOnlyVfsAppendMounts)?.MountedAppendNamespaces??Array.Empty<int>())
+            if(vfs.TryResolve("$"+ns+"$SCINIT.BIN",out var append))scripts.Add(Read(append));
+        return Events(scripts).Contains(id);
+    }
     internal readonly Sys4NativeLoadPreparation733 Preparation;
     internal readonly Identity Source;
     internal readonly int SavedDays;
@@ -58,14 +67,10 @@ internal sealed class Sys4CanonicalStoryRestoreProfile907
             !Has(0,"SYSTEM4.BIN","5849e286afea8defe5a8d7612330277433b4636b14f888290e437bde638ba7bf"))
             throw new NotSupportedException("Story callback/root identity is outside the pinned native load route.");
         var last=p.Sources[p.Sources.Count-1];
-        foreach(var entry in identities)
-            if(last.Id==entry.Id&&last.LogicalId==entry.Name&&last.Sha256==entry.Hash&&
-                Has(entry.Id,entry.Name,entry.Hash)&&p.SavedResources764.SecondaryReloadCount==entry.Secondary)
-            {
-                p.RegisteredAdmission820.DemandNumeric(unchecked((int)entry.Id));
-                return new Sys4CanonicalStoryRestoreProfile907(p,entry);
-            }
-        throw new NotSupportedException("Story source/hash/resource shape has not been admitted.");
+        p.RegisteredAdmission820.DemandNumeric(unchecked((int)last.Id));
+        if(last.Id is 0 or 17624||!IsEvent965(p.GuardedVfs788,unchecked((int)last.Id)))
+            throw new NotSupportedException("Saved story source is not a scenario of the event table.");
+        return new Sys4CanonicalStoryRestoreProfile907(p,new Identity(last.Id,last.LogicalId,last.Sha256,p.SavedResources764.SecondaryReloadCount));
     }
 }
 }

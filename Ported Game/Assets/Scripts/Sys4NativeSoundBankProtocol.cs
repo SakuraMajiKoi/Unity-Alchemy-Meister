@@ -62,6 +62,7 @@ internal sealed class Sys4NativeSoundBankProtocol : ISys4NativeSoundPlayingQuery
     }
     private readonly int[] gainBypass53C = new int[ChannelCount];
     internal int ReadGainBypass(int channel) { RequireCaptured(channel); return gainBypass53C[channel]; }
+    internal void SetGainBypass(int channel, int value) { RequireCaptured(channel); gainBypass53C[channel] = value; }
     internal bool Control408Present { get; set; }
     internal int PrimaryFormatSet414 { get; private set; } //0048A620: zero.
 

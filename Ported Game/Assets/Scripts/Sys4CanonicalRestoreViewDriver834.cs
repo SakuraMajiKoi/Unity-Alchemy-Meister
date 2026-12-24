@@ -71,15 +71,17 @@ internal sealed class Sys4CanonicalRestoreViewDriver834:ISys4CanonicalRestoreDri
         if(next.Outcome.Client.Preparation834.SavedMode834==Sys4CanonicalStoryRestoreProfile891.Mode)
         {
             var s=next.Outcome.Client.Session;var vm=s.Core.Vm;
-            if(minimapPixels863||s.RestoreStoryGuard892?.Owns(s)!=true)throw new InvalidOperationException("Story897requires its exclusive guarded presentation/input profile.");
+            // 965: the ordinary form of a save made inside a story, or the diagnostic form with its guard.
+            var guard=s.RestoreStoryGuard892;
+            if(minimapPixels863||(guard==null?!s.RestoreUserStoryPrepared899:!guard.Owns(s)))throw new InvalidOperationException("The story test requires its restored story.");
             storyExpectedAfterDay916=before;
             if(Sys4CanonicalStoryRequest916.Read(Environment.GetCommandLineArgs()))
             {
-                if(before!=0||s.RestoreStoryGuard892.Profile.RequiredSuccessor915!=Sys4CanonicalStoryRestoreProfile907.SuccessorId915)
+                if(before!=0||guard?.Profile.RequiredSuccessor915!=Sys4CanonicalStoryRestoreProfile907.SuccessorId915)
                     throw new InvalidOperationException("Story916bound a different original fixture/day.");
                 storyExpectedAfterDay916=Sys4CanonicalStoryRequest916.ExpectedAfterDay;
             }
-            storyBefore897=vm.NativeMessageWaitCompletions;storyTextBefore897=vm.OpaqueNativeTextReads698;storyCaptureMark897=s.RestoreStoryGuard892.Captures;
+            storyBefore897=vm.NativeMessageWaitCompletions;storyTextBefore897=StoryTexts965(s);storyCaptureMark897=StoryCaptures965(s);
             var point=Sys4CanonicalRestoreStoryAction896.FindDialoguePoint897(vm);input=new Sys4InputSnapshot(true,false,false,false,point[0],point[1]);
             var choice=s.Closure.Values.Single(source=>source.LogicalId=="BUNKI.BIN").Script;
             if(!choice.TryGetInstruction(0xCC8,out var wait)||wait.Opcode!=0xC8)throw new InvalidOperationException("Story897choice source differs from the authored canonical wait.");
@@ -278,25 +280,29 @@ internal sealed class Sys4CanonicalRestoreViewDriver834:ISys4CanonicalRestoreDri
             " moneyBefore="+workshopMoney919+" moneyAfter="+G(0x7EA39)+" all2000Accounted=True daysUnchanged=True ordinaryInput=True guarded=True shippingLoad=False");
         Finish837(t,before);
     }
+    // Shown lines and published pictures of the story: with the guard its own counters.
+    private static int StoryTexts965(Sys4CanonicalSession s)=>s.RestoreStoryGuard892!=null?s.Core.Vm.OpaqueNativeTextReads698:((Sys4NativeAdvText)s.Core.Vm.NativeAdvText!).TimedShowCount;
+    private static int StoryCaptures965(Sys4CanonicalSession s)=>s.RestoreStoryGuard892?.Captures??s.RestoreNativePresents827;
     private void UpdateStory897(Sys4VmTrace t)
     {
-        var c=candidate!.Outcome.Client;var s=c.Session;var vm=s.Core.Vm;var guard=s.RestoreStoryGuard892!;
-        if(!guard.Owns(s)||vm.OpaqueNativePresentation698?.Invoke()!=true)throw new InvalidOperationException("Adopted story presentation guard changed.");
+        var c=candidate!.Outcome.Client;var s=c.Session;var vm=s.Core.Vm;var guard=s.RestoreStoryGuard892;
+        if(guard!=null&&(!guard.Owns(s)||vm.OpaqueNativePresentation698?.Invoke()!=true))throw new InvalidOperationException("Adopted story presentation guard changed.");
         if(!storyQueued897&&t.StopLabel=="native-message-wait-pending")
         {
             if(vm.NativeMessageWaitCompletions!=storyBefore897||vm.MouseRegionState.ActiveRegionIndex!=-1)
                 throw new InvalidOperationException("Adopted story dialogue/input boundary changed.");
+            if(guard==null)Sys4CanonicalDrive964.Times(1); // 965: the loaded line is shown and waits for its click.
             s.RestoreDeviceInput788!.QueueMouseMessage(0,true);s.RestoreDeviceInput788.QueueMouseMessage(0,false);storyQueued897=true;
             s.BeginNextNativeRestoreWitness829();mark=s.RestoreNativePresents827;return;
         }
         if(vm.NativeMessageWaitCompletions>storyBefore897+1)throw new InvalidOperationException("One adopted story click acknowledged multiple messages.");
         bool choice=t.ActiveScriptName=="BUNKI.BIN"&&CanonicalRoutePass570.IsAuthoredShortSleep(t,0xCC8);
-        bool dialogue=vm.OpaqueNativeTextReads698>storyTextBefore897&&t.StopLabel=="native-message-wait-pending";
+        bool dialogue=StoryTexts965(s)>storyTextBefore897&&t.StopLabel=="native-message-wait-pending";
         if(!storyQueued897||vm.NativeMessageWaitCompletions!=storyBefore897+1||!(choice||dialogue)||s.RestoreNativePresents827<=mark||s.RestoreFirstFrame828.Length==0)return;
-        if(!vm.TryGetGlobalInteger(0,out int mode)||mode!=Sys4CanonicalStoryRestoreProfile891.Mode||!vm.TryGetGlobalInteger(Sys4CanonicalRestoreAction829.ElapsedDays,out int days)||days!=storyExpectedAfterDay916||guard.Captures<=storyCaptureMark897)
+        if(!vm.TryGetGlobalInteger(0,out int mode)||mode!=Sys4CanonicalStoryRestoreProfile891.Mode||!vm.TryGetGlobalInteger(Sys4CanonicalRestoreAction829.ElapsedDays,out int days)||days!=storyExpectedAfterDay916||StoryCaptures965(s)<=storyCaptureMark897)
             throw new InvalidOperationException("Adopted story saved mode/day/live capture owner changed.");
         UnityEngine.Debug.Log("CANONICAL_RESTORE897_STORY_ACTION savedMode=1 before="+storyBefore897+" after="+vm.NativeMessageWaitCompletions+
-            " outcome="+(choice?"authored-choice-wait":"next-dialogue-wait")+" captures="+guard.Captures+" ordinaryInput=True livePublisherGuarded=True sceneReadback=False guarded=True shippingLoad=False");
+            " outcome="+(choice?"authored-choice-wait":"next-dialogue-wait")+" captures="+StoryCaptures965(s)+" ordinaryInput=True livePublisherGuarded="+(guard!=null)+" sceneReadback=False guarded=True shippingLoad=False");
         Finish837(t,days);
     }
     private void Finish837(Sys4VmTrace t,int days)

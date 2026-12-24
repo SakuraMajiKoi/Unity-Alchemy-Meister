@@ -67,8 +67,8 @@ internal sealed class Sys4CanonicalInfoImages
         {
             // Destination-first writers: mov, arithmetic/logic 0x50..0x5F, bit-set/reset.
             if(!(i.Opcode is (>=0x50 and <=0x5F) or 0x135 or 0x136)||i.ArgumentCount<2||i.Argument(0).Type!=3)continue;
-            var cell=i.Argument(0).RawValue;var table=Tables.FirstOrDefault(t=>t.Contains(cell));
-            if(table.Name==null)continue;
+            var cell=i.Argument(0).RawValue;int row=0;while(row<Tables.Length&&!Tables[row].Contains(cell))row++; // 964: a plain loop; the enumerator cost 0.13 s of every start
+            if(row==Tables.Length)continue;var table=Tables[row];
             // Only literal moves may author image ids; any other writer leaves the source unbounded.
             Require(i.Opcode==0x55&&i.ArgumentCount==2&&i.Argument(1).Type==0,"nonliteral writer into "+table.Name+" at "+source.NumericId+"@"+i.ByteOffset.ToString("X"));
             var id=unchecked((int)i.Argument(1).RawValue);if(id<=0)continue;

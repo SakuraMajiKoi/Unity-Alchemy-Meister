@@ -19,7 +19,7 @@ internal static class SetupCosts941Tests
         public void Start(int id,int loop)=>throw new InvalidOperationException("Unexpected fallback BGM");
         public void Stop()=>throw new InvalidOperationException("Unexpected fallback BGM");
     }
-    internal static Sys4CanonicalBootstrapClient Fresh963(string root,bool defer=false,Action<Sys4CanonicalDevelopmentProfile>? room964=null)
+    internal static Sys4CanonicalBootstrapClient Fresh963(string root,bool defer=false,Action<Sys4CanonicalDevelopmentProfile>? room964=null,string? mods=null)
     {
         var host=new Sys4CanonicalBootstrapClient.Host {
             DeviceInput=new Sys4NativeDeviceInput(false,false),FallbackBgm=new Bgm(),RangeHost=Sys4CanonicalSetupRange.Create,
@@ -35,7 +35,7 @@ internal static class SetupCosts941Tests
         };
         room964?.Invoke(host.Development!);
         Sys4CanonicalRuntimeFiles.LoadMovieVideo657(Path.Combine(root,"Ported Game/Assets/StreamingAssets/CanonicalRuntime/Win32Movie657")).Configure(host);
-        var vfs=new LegacyGameVfs(Path.Combine(root,"Ported Game/Original Game"),Path.Combine(root,"Ported Game/Mods"),Path.Combine(root,"Ported Game/Remaster"));
+        var vfs=new LegacyGameVfs(Path.Combine(root,"Ported Game/Original Game"),mods??Path.Combine(root,"Ported Game/Mods"),Path.Combine(root,"Ported Game/Remaster"));
         return Sys4CanonicalBootstrapClient.Prepare(vfs,host,Sys4CanonicalBootstrapClient.Profile.FieldDevelopment,250000,10);
     }
     internal static void Run(string root,string output)

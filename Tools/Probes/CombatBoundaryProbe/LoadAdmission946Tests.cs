@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 using Kamidori.Runtime;
 using Kamidori.Scripting;
 using Kamidori.Vfs;
-// Non-story original-slot admission by proved properties. IDs, modes, days,
+// Original-slot admission by proved properties; since 965 also for saves made inside a story. IDs, modes, days,
 // counts and hashes only; no saved text, thumbnail or scene content is read.
 internal static class LoadAdmission946Tests
 {
@@ -21,6 +21,8 @@ internal static class LoadAdmission946Tests
         internal Func<int,VfsEntry?>? Replace;
         internal int Total=>Names.Count+Numbers.Count;
         internal bool RegistryOnly=>Numbers.Count==0&&Names.All(n=>n.EndsWith("SPINIT.BIN",StringComparison.Ordinal));
+        // 965: the source of a story save is looked up in the event table as well.
+        internal bool TablesOnly965=>Numbers.Count==0&&Names.All(n=>n.EndsWith("SPINIT.BIN",StringComparison.Ordinal)||n.EndsWith("SCINIT.BIN",StringComparison.Ordinal));
         // Menu images 957 are read by a worker while the session is prepared.
         private readonly object gate=new();private void Name(string id){lock(gate)Names.Add(id);}
         internal void Clear(){lock(gate){Names.Clear();Numbers.Clear();}}
@@ -92,18 +94,21 @@ internal static class LoadAdmission946Tests
         using var retained=JsonDocument.Parse(File.ReadAllBytes(Path.Combine(root,"Tools/Artifacts/Save907/VerifiedA/corpus/profile-cases904.json")));
         JsonElement Retained(int slot)=>retained.RootElement.EnumerateArray().Single(r=>r.GetProperty("Fixture").GetString()==Path.Combine(Inputs.Replace('/','\\'),"SAVE",Sys4NativeSaveListing.SlotFileName(slot)));
         var admitted=new Dictionary<int,Sys4CanonicalLoadAdmission946>();
-        foreach(var (slot,mode) in new[]{(101,2),(103,3),(133,4),(32,6),(106,3)})
+        foreach(var (slot,mode) in new[]{(101,2),(103,3),(133,4),(32,6),(106,3),(66,1),(0,1),(61,1)})
         {
             byte[] dat=Read(slot);vfs.Clear();
             var a=Sys4CanonicalLoadAdmission946.Inspect(vfs,slot,dat,ini);admitted[slot]=a;
             var row=Retained(slot);
-            Check(vfs.RegistryOnly&&vfs.Total>0,"inspection resolves registry metadata only for "+slot);
+            Check((mode==1?vfs.TablesOnly965&&!vfs.RegistryOnly:vfs.RegistryOnly)&&vfs.Total>0,"inspection resolves registry metadata only for "+slot);
             Check(a.Slot==slot&&a.Mode==mode&&a.Mode==row.GetProperty("SavedMode").GetInt32()&&a.Day==row.GetProperty("SavedDays").GetInt32()&&a.DatSha==row.GetProperty("DatSha256").GetString()&&a.IniSha==iniSha,"admission facts match the independent retained corpus row "+slot);
             AtLoad(baseVfs,output,slot,(vm,script,at)=>{
                 vfs.Clear();
                 var boundary=Sys4NativeLoadBoundary737.Prepare(vm,script,at,vfs,dat,ini,Budget,Budget,admittedSlot837:slot,admission946:a);
                 Check(boundary.Preparation.SavedMode834==mode&&boundary.Preparation.SavedDays834==a.Day&&boundary.Preparation.Sources.Count==3,"boundary prepares admitted slot "+slot);
-                Check(vfs.Names.FindIndex(n=>n=="SYS4INI.BIN")>vfs.Names.FindLastIndex(n=>n.EndsWith("SPINIT.BIN",StringComparison.Ordinal))&&vfs.Numbers.SequenceEqual(new[]{17624,0,pins.Single(p=>p.Name==Sys4CanonicalRestoreModes837.Source855(mode)).Id}),"registry, index, then only the pinned closure for "+slot);
+                int third=mode==1?unchecked((int)boundary.Preparation.StoryProfile907.Source.Id):pins.Single(p=>p.Name==Sys4CanonicalRestoreModes837.Source855(mode)).Id;
+                Check(vfs.Names.FindIndex(n=>n=="SYS4INI.BIN")>vfs.Names.FindLastIndex(n=>n.EndsWith("SPINIT.BIN",StringComparison.Ordinal))&&vfs.Numbers.SequenceEqual(new[]{17624,0,third}),"registry, index, then only the saved closure for "+slot);
+                if(mode==1)Check(boundary.Preparation.StoryProfile907.Source.Name==row.GetProperty("Source").GetString()&&boundary.Preparation.StoryProfile907.Source.Hash==row.GetProperty("SourceSha256").GetString()&&
+                    boundary.Preparation.StoryProfile907.Source.Secondary==row.GetProperty("SecondaryReloads").GetInt32(),"story source and picture count come from save "+slot);
                 Check(boundary.Preparation.Candidate.NativeInitializationInstructions718==0&&!boundary.Preparation.PrefixAttempted,"admission executes no saved instruction");
                 if(!Sys4CanonicalLoadCaller736.PinnedSlot(slot))
                 {
@@ -146,7 +151,7 @@ internal static class LoadAdmission946Tests
             finally{File.Delete(scratch);}
         });
 
-        // Registered and story saves: refused before index or any frame script.
+        // Three frames or saved pictures of a Field: refused before index or any frame script.
         int callbackCalls=0;
         void RefuseEarly<T>(int slot,string message,string why)where T:Exception
         {
@@ -158,10 +163,8 @@ internal static class LoadAdmission946Tests
             Check(vfs.RegistryOnly&&vfs.Total>0,why+" preparation resolved no index/callback/frame source");
         }
         RefuseEarly<NotSupportedException>(39,"requires the two-frame SYSTEM4 save layout","registered slot39"); // no scene refusal any more; its saved layout has no proved restore (user decision 2026-12-24)
-        RefuseEarly<NotSupportedException>(66,"refuses story saves","story slot66");
-        RefuseEarly<NotSupportedException>(0,"refuses story saves","story slot00");
         RefuseEarly<NotSupportedException>(60,"saved images unproved","saved-image slot60");
-        Check(callbackCalls==4,"the refusals come from the frame admission callback");
+        Check(callbackCalls==2,"the refusals come from the frame admission callback");
 
         // In-memory variants of one parsed Town save. CheckFrames receives the
         // same numeric structure as the real load; the DAT is never rewritten.
@@ -177,15 +180,16 @@ internal static class LoadAdmission946Tests
         {var f=s.Frames[frame];s.Frames[frame]=new Sys4NativeSaveSlot710.Frame(f.Parent,id,f.ReturnIndices,f.BlockIndex,f.CodeIndex);}
         const int Day=0x3697;const uint UnregisteredStory=10241; // Pinned story907 identity; ID only.
         Check(Sys4CanonicalLoadAdmission946.CheckFrames(Parse(),catalogue)==(townAdmission.Mode,townAdmission.Day),"unchanged parsed save admitted");
-        void Variant(Action<Sys4NativeSaveSlot710> change,string message,string why)
+        void Variant(Action<Sys4NativeSaveSlot710> change,string message,string why,bool story=false)
         {
             var s=Parse();change(s);Refuse<NotSupportedException>(()=>Sys4CanonicalLoadAdmission946.CheckFrames(s,catalogue),message,why);
             vfs.Clear();Refuse<NotSupportedException>(()=>Sys4NativeLoadPreparation733.PrepareSlot(vfs,s,ini,Arity,Budget,Budget,null,(slot,names)=>Sys4CanonicalLoadAdmission946.CheckFrames(slot,names)),message,why+" preparation");
-            Check(vfs.RegistryOnly,why+" resolves no index/callback/frame source");
+            Check(story?vfs.TablesOnly965:vfs.RegistryOnly,why+" resolves no index/callback/frame source");
         }
-        Variant(s=>{Script(s,1,UnregisteredStory);Integer(s,0,1);},"refuses story saves","unregistered story form with story mode");
+        {var s=Parse();Script(s,1,UnregisteredStory);Integer(s,0,1);Check(Sys4CanonicalLoadAdmission946.CheckFrames(s,catalogue)==(1,townAdmission.Day),"a scenario of the event table under story mode");}
         Variant(s=>Script(s,1,UnregisteredStory),"does not match its mode","unregistered story source under Town mode");
-        Variant(s=>Integer(s,0,1),"refuses story saves","Town source under story mode");
+        Variant(s=>Integer(s,0,1),"does not match its mode","Town source under story mode",true);
+        Variant(s=>{Script(s,1,17624);Integer(s,0,1);},"does not match its mode","load callback under story mode",true);
         foreach(int mode in new[]{2,4,6})Variant(s=>Integer(s,0,mode),"does not match its mode","Town source under mode "+mode);
         foreach(int mode in new[]{0,5,7,-1,int.MinValue})Variant(s=>Integer(s,0,mode),"mode is not admitted","unknown mode "+mode);
         foreach(int day in new[]{31,-1,int.MaxValue})Variant(s=>Integer(s,Day,day),"outside 0..30","day "+day);
@@ -203,6 +207,10 @@ internal static class LoadAdmission946Tests
             var reload=Sys4NativeSaveSlot710.Read(s.Container);
             Check(reload.Resources764.PrimaryReloadCount+reload.Resources764.SecondaryReloadCount==1,"one "+kind+" reload in the variant");
             Refuse<NotSupportedException>(()=>Sys4CanonicalLoadAdmission946.CheckFrames(reload,catalogue),"saved images unproved","one "+kind+" image reload");
+            // 965: a story restores its secondary pictures; a primary reload has no owner in any mode.
+            Script(reload,1,UnregisteredStory);Integer(reload,0,1);
+            if(kind=="secondary")Check(Sys4CanonicalLoadAdmission946.CheckFrames(reload,catalogue)==(1,townAdmission.Day),"one secondary image reload in a story");
+            else Refuse<NotSupportedException>(()=>Sys4CanonicalLoadAdmission946.CheckFrames(reload,catalogue),"saved images unproved","one primary image reload in a story");
         }
 
         // Damaged or foreign files.

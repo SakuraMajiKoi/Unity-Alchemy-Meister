@@ -16,6 +16,12 @@ internal interface ISys4NativePcmSound : ISys4NativeSoundPlayingQuery
     int StopChannel(int channel);
 }
 
+// The Sound owner's gain bypass words +53C (00490023/00490040 write the one of channel 12).
+internal interface ISys4NativeChannelGainBypass965
+{
+    void SetGainBypass(int channel, int value);
+}
+
 internal interface ISys4NativePcmMusicTables
 {
     uint FlatCount { get; }
@@ -69,6 +75,16 @@ internal sealed class Sys4NativePcmBgmBackend : ISys4NativeBgmFadeBackend
         if (resource != null && catalog is Sys4NativeVfsPcmCatalog vfsCatalog) vfsCatalog.Retain(word, resource); // 539: the later in-frame resolve reuses these bytes
         return resource;
     }
+
+    // 964: the same in two halves. This one reads the table; the returned read runs on any thread; Retain964 is for the owning thread again.
+    internal Func<Sys4NativePcmResource>? ReadForPreparation964(int soundId)
+    {
+        if (sound == null || !(catalog is Sys4NativeVfsPcmCatalog vfsCatalog)) return null;
+        var selection = unchecked((uint)soundId);
+        if ((selection & 0xff000000u) != 0 || selection < 2 || tables.FlatCount <= selection - 2) return null;
+        return tables.ReadFlatWord(selection - 2) is uint word && (word & 0xff000000u) == 0 ? () => vfsCatalog.Read964(word) : null;
+    }
+    internal void Retain964(Sys4NativePcmResource resource) => (catalog as Sys4NativeVfsPcmCatalog)?.Retain(unchecked((uint)resource.SourceId), resource);
 
     internal int StartOwned(int soundId, int mode)
     {

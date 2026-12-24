@@ -38,6 +38,7 @@ internal sealed partial class Sys4NativeRecordRegistry
     {records.Add(id,record);var at=orderedIds.BinarySearch(id);orderedIds.Insert(~at,id);StructuralRevision=unchecked(StructuralRevision+1);}
     internal Sys4NativeRecordMatrices RequireExisting(int id)
     {RequireUsable();if(!records.TryGetValue(id,out var record))throw new InvalidOperationException("Native direct record lookup requires proved existing slot.");return record;}
+    internal bool TryGetExisting(int id,out Sys4NativeRecordMatrices record){RequireUsable();return records.TryGetValue(id,out record!);}
     internal Sys4NativeRecordMatrices EnsureForCommand(int id)
     {
         RequireUsable();if(drawing)throw new InvalidOperationException("Native record mutation during copied draw requires separate recovery.");

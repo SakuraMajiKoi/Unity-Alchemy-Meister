@@ -11,9 +11,10 @@ internal static class Sys4CanonicalRestoreModes837
     internal const int Map=2,Town=3,Field855=4; // SYSTEM4 eqG0,4@1BD0 ->FIELD@1C08;854raw42case audit.
     internal const int Workshop871=6; // SYSTEM4@1C58/STUDIO17736;870authenticated original32raw audit.
     internal static bool Supported(int mode)=>mode==Sys4CanonicalStoryRestoreProfile891.Mode||mode==Map||mode==Town||mode==Field855||mode==Workshop871;
-    internal static string Source855(int mode)=>mode switch{Sys4CanonicalStoryRestoreProfile891.Mode=>Sys4CanonicalStoryRestoreProfile891.SourceName,Map=>"ALLMAP.BIN",Town=>"TOWN.BIN",Field855=>"FIELD.BIN",Workshop871=>"STUDIO.BIN",_=>throw new NotSupportedException("Restored source mode is not admitted.")};
+    // A story (mode 1) has the source of its save (Sys4CanonicalStoryRestoreProfile907).
+    internal static string Source855(int mode)=>mode switch{Map=>"ALLMAP.BIN",Town=>"TOWN.BIN",Field855=>"FIELD.BIN",Workshop871=>"STUDIO.BIN",_=>throw new NotSupportedException("Restored source mode is not admitted.")};
     internal static bool Ready(int mode,Sys4VmTrace trace,string? storySource907=null)=>mode==Sys4CanonicalStoryRestoreProfile891.Mode
-        ?trace.ActiveScriptName==(storySource907??Sys4CanonicalStoryRestoreProfile891.SourceName)&&
+        ?storySource907!=null&&trace.ActiveScriptName==storySource907&&
             (trace.StopOpcode==0x6E&&trace.StopLabel is "native-timed-text-requested" or "native-timed-text-pending"||
              trace.StopOpcode==0x72&&trace.StopLabel is "native-message-wait-requested" or "native-message-wait-pending")
         :mode==Map

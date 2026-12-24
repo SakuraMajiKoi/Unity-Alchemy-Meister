@@ -70,19 +70,29 @@ public sealed class Sys4VoiceTextPlaybackState
             NativeField14934 = 0; // 00490100 clears whole field, not just matching bits.
     }
 
+    // 0x1D5, 00417430: the next 0xC4 voice is a silent one. The whole word is written; 0xC4 turns 1 into 0x10001 and that into 0.
+    internal void MuteNextVoice1D5()=>NativeField14934=1;
+    // Sound+56C is the gain bypass word (+53C+4*channel) of channel 12: a silent voice keeps gain 0 against later volume changes.
+    internal int NativeSoundField56C965 {get;private set;}
+    // 00490003..00490070, after the load and before the start: a set low bit of 14934 plays the voice with gain 0.
+    private bool ApplyVoiceGain965(int resourceId,int loopMode)
+    {
+        NativeField14930=resourceId;NativeField14918=loopMode;
+        bool silent=(NativeField14934&1)!=0;var receiver=canonicalSoundReceiver786;var bypass=receiver as ISys4NativeChannelGainBypass965;
+        NativeSoundField56C965=0;bypass?.SetGainBypass(12,0);
+        if(bypass!=null)receiver!.ApplyChannelVolume(12,silent?0:receiver.ReadChannelBaseVolume(12));
+        if(silent){NativeSoundField56C965=1;bypass?.SetGainBypass(12,1);}
+        return silent;
+    }
     // 0048FF60 opens the voice resource only with voice enabled (+414).
     internal System.Action<int>? Opened952;
     internal bool DispatchIndexedVoice(int resourceId, int loopMode, bool suppressPresentation, Sys4AudioState audio)
     {
         // 0048FF60 returns 1 without state writes if either manager pointer is null.
         if (!audio.VoiceBackendAvailable || !audio.VoiceIndexAvailable) return true;
-        NativeField14930 = resourceId;
-        NativeField14918 = loopMode;
-        if (NativeField14914 != 0)
-        {
-            Opened952?.Invoke(resourceId);
-            audio.PlayVoice(resourceId, loopMode, suppressPresentation);
-        }
+        if (NativeField14914 != 0) Opened952?.Invoke(resourceId);
+        var silent = ApplyVoiceGain965(resourceId, loopMode);
+        if (NativeField14914 != 0) audio.PlayVoice(resourceId, loopMode, suppressPresentation || silent);
         return true;
     }
 
@@ -181,8 +191,9 @@ public sealed class Sys4VoiceTextPlaybackState
         else
         {
             NativeField7209C = 0;
-            if (NativeField14914 != 0 && audioState.VoiceBackendAvailable) Opened952?.Invoke(voiceId);
-            audioState.PlayVoice(voiceId, 0);
+            if (NativeField14914 != 0 && audioState.VoiceBackendAvailable && audioState.VoiceIndexAvailable) Opened952?.Invoke(voiceId);
+            var silent = audioState.VoiceBackendAvailable && audioState.VoiceIndexAvailable && ApplyVoiceGain965(voiceId, 0); // 0041E727: 0048FF60.
+            audioState.PlayVoice(voiceId, 0, silent);
             VoiceDirectPlayCount++;
         }
 

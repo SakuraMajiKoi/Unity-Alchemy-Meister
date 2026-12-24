@@ -28,7 +28,7 @@ internal static class RestoredPlay963Tests
             var p=new MenuEntries957Tests.Player(client);var vm=client.Session.Core.Vm;var blur=Blur964Tests.Last=new Blur964Tests.Seen(client.Session);
             var first=new byte[Sys4CanonicalDeviceStack.Width*Sys4CanonicalDeviceStack.Height*4];client.Session.Raster.Read(Sys4CanonicalDeviceStack.BackbufferKey,first);
             Console.WriteLine("FIRSTFRAME slot="+slot+" sha256="+Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(first)));
-            try{result=what switch{"battle"=>Battle(client,p),"lost"=>Battle(client,p,true),"stage"=>Stage(client,p,mode),"shop"=>Shop(client,p),"drag"=>Drag(client,p,mode),"move"=>Move(client,p),"pictures"=>Pictures(client,p),_=>throw new ArgumentException(what)};}
+            try{result=what switch{"battle"=>Battle(client,p),"lost"=>Battle(client,p,true),"stage"=>Stage(client,p,mode),"shop"=>Shop(client,p),"drag"=>Drag(client,p,mode),"move"=>Move(client,p),"pictures"=>Pictures(client,p),"place"=>Place(client,p),"copies"=>Copies(client,p),_=>throw new ArgumentException(what)};}
             finally
             {
                 Console.WriteLine("BLUR251 "+blur);
@@ -59,7 +59,7 @@ internal static class RestoredPlay963Tests
             Must(kept==lazy.IsValueCreated,"decoded without need: "+id);if(!kept&&n%25!=0)continue;
             var plain=Sys4NativeImageRgba.Decode(s.Vfs.ResolveNumeric(id).ReadAllBytes(),32);var want=key==0?plain.Pixels:plain.WithColorKey(key);
             var (image,pixels)=lazy.Value;Must(image.Width==plain.Width&&image.Height==plain.Height&&image.SourceSha256==plain.SourceSha256&&pixels.AsSpan(0,want.Length).SequenceEqual(want),"pixels differ: "+id);
-            Must(kept==(divided&&(long)image.Width*image.Height>=Sys4CanonicalDeferredImages963.LargePixels964),"choice: "+id);
+            Must(kept==(divided&&(long)image.Width*image.Height>=Sys4CanonicalDeferredImages963.LargePixels964||d.BattleLiterals964.Contains(id)),"choice: "+id); // the battle's own literals too
             var one=System.Diagnostics.Stopwatch.StartNew();s.PreparePictureForCommand964(id,key,divided);double ms=one.Elapsed.TotalMilliseconds;if(kept){large++;bytes+=pixels.Length;worst=Math.Max(worst,ms);}else small=Math.Max(small,ms);
             Must(!d.Has(id,key,divided)&&s.Cold.Loader!.HasVariant(id,key,divided),"not prepared: "+id);compared++;
         }
@@ -68,6 +68,52 @@ internal static class RestoredPlay963Tests
         const int Missing=0x00FFFFF0;d.Plan(Missing,0,false,s.Keys.Next());string? error=null;try{s.PreparePictureForCommand964(Missing,0,false);}catch(Exception e){error=e.GetType().Name+": "+e.Message;}
         Must(error?.Contains("resource="+Missing+":")==true&&d.Has(Missing,0,false),"missing picture: "+error);
         return "waiting="+waiting.Length+" compared="+compared+" large="+large+" keptMB="+(bytes>>20)+" largeUploadWorst="+worst.ToString("F1")+" otherUploadWorst="+small.ToString("F1")+" missing=<"+error+">";
+    }
+    // 964: the pictures of a chosen place are decoded by the worker; a new choice forgets the unused ones; a picture without a
+    // file stays silent there and stops its command with its number; every command gets the same pixels as without the worker.
+    private static string Place(Sys4CanonicalRestoreClient832 client,MenuEntries957Tests.Player p)
+    {
+        const System.Reflection.BindingFlags Any=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public;
+        void Must(bool ok,string what){if(!ok)throw new InvalidDataException(what);}
+        var s=client.Session;var d=s.Cold.Images!.Deferred963!;p.Settle();
+        object F(object w,string name)=>w.GetType().GetField(name,Any)!.GetValue(w)!;
+        var pending=(System.Collections.IDictionary)d.GetType().GetField("pending",Any)!.GetValue(d)!;object W((int,uint,bool) key)=>pending[key]!;
+        bool Made((int,uint,bool) key)=>((Lazy<(Sys4NativeImageRgba Image,byte[] Pixels)>)F(W(key),"Decoded")).IsValueCreated;
+        void Wait(){if(d.GetType().GetField("place964",Any)!.GetValue(d) is Task t&&!t.Wait(30000))throw new TimeoutException("place");}
+        const int Missing=0x00FFFFF1;d.Plan(Missing,0,false,s.Keys.Next());
+        var some=pending.Keys.Cast<(int Id,uint Key,bool Divided)>().Where(k=>k.Id!=Missing&&!d.BattleLiterals964.Contains(k.Id)&&!Made(k)).GroupBy(k=>k.Id).Where(g=>g.Count()==1).Select(g=>g.Single()).Take(6).ToArray();Must(some.Length==6,"too few waiting pictures");
+        int first=d.PlaceAhead964(some.Take(4).Select(k=>k.Id).Append(Missing).ToArray());Wait();
+        Must(first==5&&some.Take(4).All(Made)&&!some.Skip(4).Any(Made),"first choice: "+first);
+        int second=d.PlaceAhead964(some.Skip(2).Select(k=>k.Id).ToArray());Wait();
+        Must(second==4&&some.Skip(2).All(Made)&&!some.Take(2).Any(Made),"second choice: "+second);
+        foreach(var k in some)
+        {
+            bool made=Made(k);var plain=Sys4NativeImageRgba.Decode(s.Vfs.ResolveNumeric(k.Id).ReadAllBytes(),32);var want=k.Key==0?plain.Pixels:plain.WithColorKey(k.Key);
+            var (image,pixels)=((Lazy<(Sys4NativeImageRgba Image,byte[] Pixels)>)F(W(k),"Decoded")).Value;
+            Must(image.SourceSha256==plain.SourceSha256&&pixels.AsSpan(0,want.Length).SequenceEqual(want),"pixels differ: "+k.Id);if(made)Must(pixels.Length==want.Length,"length kept: "+k.Id);
+            s.PreparePictureForCommand964(k.Id,k.Key,k.Divided);Must(!d.Has(k.Id,k.Key,k.Divided)&&s.Cold.Loader!.HasVariant(k.Id,k.Key,k.Divided),"not prepared: "+k.Id);
+        }
+        string? error=null;try{s.PreparePictureForCommand964(Missing,0,false);}catch(Exception e){error=e.Message;}
+        Must(error?.Contains("resource="+Missing+":")==true&&d.Has(Missing,0,false),"missing picture: "+error);
+        Must(d.PlaceAhead964(Array.Empty<int>())==0,"empty choice");
+        return "chosen="+first+","+second+" missing=<"+error+">";
+    }
+    // 964: at most six decoded beginnings of music wait; the oldest one gives way, and the session still ends without a late error.
+    private static string Copies(Sys4CanonicalRestoreClient832 client,MenuEntries957Tests.Player p)
+    {
+        void Must(bool ok,string what){if(!ok)throw new InvalidDataException(what);}
+        p.Settle();var sound=client.Sound!;int before=sound.Streams.Released964,most=0;var made=new List<Sys4NativePcmResource>();
+        for(int id=2;made.Count<9&&id<40;id++)
+        {
+            if(sound.Pcm.ReadForPreparation964(id) is not {} read)continue;
+            var resource=read();if(sound.Streams.HasSpare964(resource,1,out bool refused)||refused)continue;
+            sound.Streams.PrepareAhead964(resource,sound.Bank,1);made.Add(resource);var clock=System.Diagnostics.Stopwatch.StartNew();
+            while(sound.Streams.Pending964(resource,1)!=null){if(clock.Elapsed.TotalSeconds>30)throw new TimeoutException("copy "+id);Thread.Sleep(5);}
+            Must(sound.Streams.HasSpare964(resource,1,out _),"copy waits: "+id);most=Math.Max(most,made.Count(r=>sound.Streams.HasSpare964(r,1,out _)));
+        }
+        int released=sound.Streams.Released964-before;Must(made.Count==9&&released>=3&&most<=Sys4NativeOggPreparedStreams.WaitingCopies964,"bound: made="+made.Count+" released="+released+" most="+most);
+        Must(!sound.Streams.HasSpare964(made[0],1,out _)&&sound.Streams.HasSpare964(made[8],1,out _),"the oldest gave way");
+        return "made="+made.Count+" released="+released+" most="+most;
     }
     private static int G(Sys4Vm vm,uint k)=>vm.TryGetGlobalInteger(k,out int n)?n:0;
     // lost: the party is handed over to the other side, which counts as a lost map in this stage; its scenario 11911 ends in SYSTEM4's 009.

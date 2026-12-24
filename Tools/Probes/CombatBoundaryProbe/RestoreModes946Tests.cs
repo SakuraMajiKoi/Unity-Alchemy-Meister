@@ -1,7 +1,7 @@
 using System.Text.Json;
 using Kamidori.Runtime;
 using Kamidori.Scripting;
-// Bounded private first outcomes of non-story saves admitted by properties.
+// Bounded private first outcomes of saves admitted by properties (965: also of those made inside a story).
 // One failing case never hides or stops the remaining safely retired cases.
 internal static class RestoreModes946Tests
 {
@@ -17,7 +17,8 @@ internal static class RestoreModes946Tests
         var vm=client.Session.Core.Vm;
         Check(client.Game.HasCanonicalSession&&ReferenceEquals(client.Game.ActiveVm,vm)&&client.Game.NativeInputOrdinal==0,"unused same GameSession epoch");
         Check(vm.TryGetGlobalInteger(0,out int mode)&&mode==savedMode&&vm.TryGetGlobalInteger(Sys4CanonicalRestoreAction829.ElapsedDays,out int day)&&day==preparation.SavedDays834,"saved mode/day preserved");
-        Check(client.Session.RestoredStory964 is {Running:false,Admitted.Count:0},"story owner attached, no story in this first outcome"); // user decision 2026-12-24
+        bool story=savedMode==Sys4CanonicalStoryRestoreProfile891.Mode; // 965: only a save made inside a story continues one
+        Check(client.Session.RestoredStory964 is {} stories&&stories.Running==story&&stories.Admitted.Count==(story?1:0),"story owner attached, and only the saved story in this first outcome");
         var receipt=new Sys4CanonicalRestoreOutcome834(client);long frame=vm.FrameCount;uint rng=vm.RandomState;ulong time=client.Session.Clock!.Time;
         receipt.RequireReady();receipt.RequireReady();Check(vm.FrameCount==frame&&vm.RandomState==rng&&client.Session.Clock.Time==time,"ready receipt is nonmutating");
         string hash=LoadAdmission946Tests.Hash(client.Session.RestoreFirstFrame828.ToArray());
@@ -62,7 +63,7 @@ internal static class RestoreModes946Tests
         if(request==null)Select(admitted.Single(c=>c.Decision.Slot==106),"requested slot106");
         var results=new List<object>();int passed=0;
         void Write(string status)=>File.WriteAllText(Path.Combine(output,"modes946.json"),JsonSerializer.Serialize(new{status,admitted=admitted.Count,selected=selected.Count,passed,results,
-            scope="Private first outcomes of selected genuine non-story saves. No Unity, Title adoption, input, native, 2s or gameplay acceptance; unselected saves are not covered."},new JsonSerializerOptions{WriteIndented=true}));
+            scope="Private first outcomes of selected genuine saves. No Unity, Title adoption, input, native, 2s or gameplay acceptance; unselected saves are not covered."},new JsonSerializerOptions{WriteIndented=true}));
         foreach(var (slot,c) in selected)
         {
             string dir=Path.Combine(output,"slot"+slot.ToString("000"));Directory.CreateDirectory(dir);

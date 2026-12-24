@@ -44,6 +44,22 @@ internal sealed partial class Sys4NativeAdvText
   }
   RedrawCount680++;
  }
+ //965: the engine asks for a glyph when the page draws it, at the font of that moment. A line shown before another
+ //font was chosen has no packet there yet. What cannot be prepared stays with the check below, which refuses as before.
+ private void PrepareHistory965(int nodeId,int first)
+ {
+  if(!sources.SourceSetupAllowed)return;
+  ReopenAtLoadBoundary();
+  try
+  {
+   for(var n=first;n<layouts.TextHistoryCount;n++)
+   {
+    var r=layouts.TextHistoryAt(n);if(n!=first&&(r.Flags&1)!=0||(r.Flags&2)!=0)break;
+    if((r.Flags&0x60000004u)==0)try{PrepareText(nodeId,r.Text);}catch(NotSupportedException){}
+   }
+  }
+  finally{Seal();}
+ }
  //456490 ordinary D3D/current prepared aspect1 font, flags0. Unlike45B710,
  //history rendering neither appends history nor builds the per-glyph pen vector.
  internal void RenderHistory(int slot,int first,uint flags)
@@ -63,6 +79,7 @@ internal sealed partial class Sys4NativeAdvText
   Sys4PreparedNativeTextEllipse? ellipse=null;
   if(effect==3&&!ellipses.TryGetValue(EllipseKey(vm.TextState.LayoutFirst,vm.TextState.LayoutSecond),out ellipse))throw new NotSupportedException("Native history ellipse unprepared");
   var selected=new List<(Sys4NativeAdvLayouts.TextHistoryRecord Record,byte[] Bytes)>();
+  PrepareHistory965(nodeId,first);
   using(var asked=new GlyphAnswers964(this))for(var n=first;n<layouts.TextHistoryCount;n++)
   {
    var r=layouts.TextHistoryAt(n);if(n!=first&&(r.Flags&1)!=0)break;

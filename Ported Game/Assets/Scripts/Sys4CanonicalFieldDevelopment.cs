@@ -331,6 +331,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
         // fail once the diagnostic has hidden it.
         bool StillOwned(IntPtr w){using var self=Process.GetCurrentProcess();return w!=IntPtr.Zero&&GetWindowThreadProcessId(w,out var owner)!=0&&owner==(uint)self.Id;}
         var window=ownedWindow=engineResetRestart&&StillOwned(ownedWindow)?ownedWindow:OwnedWindow();device=new Sys4NativeDeviceInput(false,false);input=new Sys4CanonicalDevelopmentInput(device);
+        Sys4CanonicalDeviceStack.QueryAhead964(); // the display answer is ready when the device is built
         var host=new Sys4CanonicalBootstrapClient.Host {
             // All explicit development entry recipes share the reachable menu
             // owners and recovered first-run device profile (Arena686 proof).

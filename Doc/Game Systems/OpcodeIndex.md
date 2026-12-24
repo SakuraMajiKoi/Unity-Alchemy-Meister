@@ -2,6 +2,8 @@
 
 Scoped development overlay735: [1AF header-only opaque thumbnail resource loading](../NativeSaveThumbnail735.md) now executes the actual SAVE6C5Csite in the guarded Title diagnostic, including source replacement/lifetime and descriptor preservation. This is a DrawMode1/BMP24 development subset; legacy modes, other formats, real pixels and native error/device closure remain open. It does not promote the historical full-contract inventory row or its verified/production counts.
 
+Delivered patch, NOT integrated (2026-12-24): `0x24F` (handler `0x422ED0`, twelve modes) in `Tools/Artifacts/Save964Op24F/save964-op24f.patch`. Focused tests and stories 812 and 911 pass headless; no Unity run; modes 4 to 11 have no authored call. The inventory status and all counts stay unchanged.
+
 The [ADV layout operand review](../Sys4ScriptFormat.md#adv-text-layout-slots-0x06e-0x06f-0x071-0x072) identifies the slot operand for `0x06E`, `0x06F`, `0x071`, and `0x072`. It documents the text clear in reset handler `0x071` and the input wait in `0x072`. These findings supplement the review statuses in the inventory below.
 
 **437/437 found** — final for registrations in the pinned native constructor; runtime mutation/feature closure remains open.

@@ -81,7 +81,7 @@ internal static class RestoreCorpus904Tests
             var row=rows.SingleOrDefault(x=>x.Fixture==fixture);
             if(decision.Result=="admitted"&&(row==null||row.Sources946!=null||row.SavedMode!=decision.Mode||row.SavedDays!=decision.Day))
                 decision=decision with{Result="source-refused",Refusal=row?.Sources946??"prepared mode/day differs"};
-            Check(decision.RegistryOnly,"946 decision resolved only registry metadata: "+fixture);
+            Check(decision.Mode==1?counting.TablesOnly965:decision.RegistryOnly,"946 decision resolved only registry metadata: "+fixture);
             decisions.Add(decision);
             Check(LoadAdmission946Tests.Hash(File.ReadAllBytes(path))==entry.GetProperty("DatSha256").GetString(),"946 input DAT unchanged");
         }

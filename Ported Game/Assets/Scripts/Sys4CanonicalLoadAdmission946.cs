@@ -6,13 +6,15 @@ using Kamidori.Scripting;
 using Kamidori.Vfs;
 namespace Kamidori.Runtime
 {
-// Development-only admission of a NON-STORY original save by proved properties
-// instead of a per-file hash. The numbered slot only selects which listing row
-// may be pressed; it never implies a mode, source or day. The story/second-load
-// pins and disabled shipping Save/Load are unchanged. Admission is not callback,
-// frame or gameplay acceptance.
+// Development-only admission of an original save by proved properties instead of
+// a per-file hash. The numbered slot only selects which listing row may be
+// pressed; it never implies a mode, source or day. The second-load pins and
+// disabled shipping Save/Load are unchanged. Admission is not callback, frame or
+// gameplay acceptance.
 // Checked: frame chain, mode/source pair, day, absence of saved image reloads,
-// and exact source bytes. NOT checked: the saved sound-effect, music and
+// and exact source bytes. 965: a save made inside a story (mode 1) names its
+// scenario itself; the event table proves it, and its saved pictures are restored
+// by their owner (877), as many as the save has. Primary reloads have no owner. NOT checked: the saved sound-effect, music and
 // furniture resource IDs. They pass to their ordinary owners as saved; no proved
 // list of ordinary sound-effect IDs exists, so none is claimed here.
 // Story scripts reached later run through Sys4CanonicalRestoredStory964.
@@ -74,14 +76,15 @@ internal sealed class Sys4CanonicalLoadAdmission946
         if((uint)slot.BankCounts[0]<=Sys4CanonicalRestoreAction829.ElapsedDays)
             throw new NotSupportedException("Slot946 saved mode/day words are missing.");
         int mode=slot.Integer(0),day=slot.Integer(Sys4CanonicalRestoreAction829.ElapsedDays);
-        if(mode==Sys4CanonicalStoryRestoreProfile891.Mode)
-            throw new NotSupportedException("Slot946 refuses story saves; they keep their pinned profiles.");
-        if(mode is not (Sys4CanonicalRestoreModes837.Map or Sys4CanonicalRestoreModes837.Town or Sys4CanonicalRestoreModes837.Field855 or Sys4CanonicalRestoreModes837.Workshop871))
+        bool story=mode==Sys4CanonicalStoryRestoreProfile891.Mode;
+        if(!story&&mode is not (Sys4CanonicalRestoreModes837.Map or Sys4CanonicalRestoreModes837.Town or Sys4CanonicalRestoreModes837.Field855 or Sys4CanonicalRestoreModes837.Workshop871))
             throw new NotSupportedException("Slot946 saved mode is not admitted.");
-        if(catalogue.GetNumericLogicalId(unchecked((int)slot.Frames[1].ScriptId))!=Sys4CanonicalRestoreModes837.Source855(mode))
+        int source=unchecked((int)slot.Frames[1].ScriptId);
+        if(story?!Sys4CanonicalStoryRestoreProfile907.IsEvent965(catalogue as IReadOnlyVfs??throw new NotSupportedException("Slot946 requires the installed event table."),source)
+            :catalogue.GetNumericLogicalId(source)!=Sys4CanonicalRestoreModes837.Source855(mode))
             throw new NotSupportedException("Slot946 saved source does not match its mode.");
         if(day<0||day>MaximumDay)throw new NotSupportedException("Slot946 saved day is outside 0..30.");
-        if(slot.Resources764.PrimaryReloadCount!=0||slot.Resources764.SecondaryReloadCount!=0)
+        if(slot.Resources764.PrimaryReloadCount!=0||!story&&slot.Resources764.SecondaryReloadCount!=0)
             throw new NotSupportedException("Slot946 refuses saved image reloads: saved images unproved.");
         return (mode,day);
     }
@@ -90,6 +93,8 @@ internal sealed class Sys4CanonicalLoadAdmission946
     internal static int CheckSources(Sys4NativeLoadPreparation733 preparation)
     {
         if(preparation==null)throw new ArgumentNullException(nameof(preparation));
+        // The profile checks the callback, SYSTEM4 and the event table; saved positions are checked against the source bytes (711).
+        if(preparation.SavedMode834==Sys4CanonicalStoryRestoreProfile891.Mode)return Sys4CanonicalRestoreModes837.RequireSaved(preparation);
         var expected=preparation.SavedMode834 switch
         {
             Sys4CanonicalRestoreModes837.Map=>(Id:17567u,Sha:"9d37fa9d901faf528e26d23af640e0db64b2cb334625e5accefc40682f76a636"),
@@ -110,7 +115,7 @@ internal sealed class Sys4CanonicalLoadAdmission946
         return Sys4CanonicalRestoreModes837.RequireSaved(preparation);
     }
 
-    // Setup inspection reads metadata, but no frame script.
+    // Setup inspection reads metadata (for a story also the event table), but no frame script.
     internal static Sys4CanonicalLoadAdmission946 Inspect(IReadOnlyVfs vfs,int slot,byte[] dat,byte[] ini)
     {
         if(vfs==null||dat==null||ini==null)throw new ArgumentNullException();

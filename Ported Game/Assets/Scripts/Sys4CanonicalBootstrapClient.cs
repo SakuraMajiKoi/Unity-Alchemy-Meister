@@ -126,6 +126,8 @@ internal sealed class Sys4CanonicalBootstrapClient : IDisposable
         if(vfs == null) throw new ArgumentNullException(nameof(vfs));
         if(instructionBudget <= 0 || frameLimit <= 0) throw new ArgumentOutOfRangeException(nameof(instructionBudget));
         ValidateHost(host,profile); // no VFS reads, native allocation or worker before preflight
+        if(profile!=Profile.Logo)Sys4CanonicalDeviceStack.QueryAhead964();
+        using var stamps964=(vfs as IReadOnlyVfsFileStamps953)?.KeepFileStamps953(); // one metadata read per file for the whole start, as in a load
         var resourceAvailability=new Sys4CanonicalResourceAvailability689(vfs);
         var registered=profile!=Profile.Logo?Sys4CanonicalRegisteredSources.Read(vfs):null;
         if(registered!=null)vfs=registered.Guard(vfs);
@@ -194,7 +196,7 @@ internal sealed class Sys4CanonicalBootstrapClient : IDisposable
             ids.AddRange(Sys4CanonicalLoopMusicPreparation.Collect(Sys4ScriptParser.Parse(vfs.ResolveNumeric(Sys4CanonicalColdResources.Sc0000Resource).ReadAllBytes())));
             foreach(var resolved in closure.Values)ids.AddRange(Sys4CanonicalLoopMusicPreparation.Collect(resolved.Script));
             if(host.Development?.PrepareRoomOverview689==true)ids.AddRange(Sys4CanonicalRoomPreparation689.MusicIds(closure));
-            return ids;
+            return ids.Distinct().ToList(); // 965: a track that failed already must not refuse the start at its next mention
     }
         prepared = Sys4CanonicalSession.Build(new Sys4CanonicalSession.Seams {
             QueueAlpha201=host.QueueAlpha201,QueueBlur203=host.QueueBlur203,SharedStartup767=host.SharedStartup767,SharedProfile952=host.SharedProfile952,
@@ -253,11 +255,15 @@ internal sealed class Sys4CanonicalBootstrapClient : IDisposable
             if(!Prepared.Closure.TryGetValue(Sys4CanonicalMapImages.Field,out var field))throw new InvalidOperationException("Admitted FIELD required for battle music alternatives.");
             // 667: one request in the same order (FIELD battle candidates, SC0000, closure scripts), started as soon as the closure exists (stage
             // map-images) so the worker decodes overlap the main-thread text preparation; joined here, where it used to run.
-            loopMusic!.JoinAll(earlyMusic??loopMusic.Start(MusicIds(Prepared.Closure)));
+            // 964: no longer joined here. As in the engine, the start does not wait for music that nobody plays yet: every authored use
+            // (scenario, selected battle music) still joins its own track, and a track that is not ready is decoded by its live start.
+            startMusic964=earlyMusic??loopMusic!.Start(MusicIds(Prepared.Closure));sound!.Streams.AllowUnusedFailure965(startMusic964);
             host.StageReached?.Invoke("music-prepared");
         }
     }
-    private List<System.Threading.Tasks.Task>? earlyMusic;
+    private List<System.Threading.Tasks.Task>? earlyMusic,startMusic964;
+    // 964: for checks that need every prepared track (the start itself does not wait).
+    internal void JoinStartMusic964(){if(startMusic964!=null)loopMusic!.JoinAll(startMusic964);}
     private void PrepareScenarioMusic(Sys4CanonicalAdvText.ScenarioLoad load)
     {
         if(loopMusic==null)throw new InvalidOperationException("Scenario preparation requires the shared Sound owner.");

@@ -37,7 +37,7 @@ internal static class StoryRefusal946Tests
         foreach(int id in table.Concat(registered)){admission.DemandNumeric(id);Check(true,"admitted "+id);}
         Check(table.Contains(11911)&&table.Count>200&&registered.Count>40&&registered.All(admission.IsRegistered),"corpus counts: events="+table.Count+" registered="+registered.Count);
 
-        // Stories with the unimplemented opcode 0x24F still stop there.
+        // The stories with opcode 0x24F. They stopped there until the opcode was implemented (Save964Op24F).
         var stops=scripts.Where(s=>s.Value.Script.Instructions.Any(i=>i.Opcode==0x24F)).Select(s=>s.Key).OrderBy(id=>id).ToArray();
         Console.WriteLine("OP24F scripts="+string.Join(",",stops)+" events="+string.Join(",",stops.Where(table.Contains))+" registered="+registered.Count(id=>Sys4ScriptParser.Parse(vfs.ResolveNumeric(id).ReadAllBytes()).Instructions.Any(i=>i.Opcode==0x24F)));
 
@@ -106,9 +106,8 @@ internal static class StoryRefusal946Tests
         }
         else
         {
-            // Script 870 stops at opcode 0x24F, which the VM does not implement yet: a technical refusal that stays (user decision 2026-12-24).
-            bool unknown=cell==870&&label=="op_24F"&&vm.NativeRestoreActiveSource857!="SYSTEM4.BIN";
-            Check((label.Length==0&&presentations>0||unknown)&&storySteps>0&&story.Running&&story.Admitted.Contains(id),"the story runs to its first message, actual label: "+label);
+            // Script 870 uses opcode 0x24F before its first message. It stopped there until the opcode was implemented; now it must arrive like the others.
+            Check(label.Length==0&&presentations>0&&storySteps>0&&story.Running&&story.Admitted.Contains(id),"the story runs to its first message, actual label: "+label);
             Check(session.Closure.ContainsKey(id)&&session.Adv!.IsStory964(id)&&vm.OpaqueNativeTextReads698==0,"prepared in the ordinary form");
         }
         client.Dispose();Check(client.Lifetime.Complete&&client.Sound.Retired729,"owners retired");

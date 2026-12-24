@@ -672,6 +672,7 @@ public sealed partial class Sys4Vm
         {return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,_nativeTimedTextOpcode,_nativeTimedTextByteOffset,e.Message);}
     }
     private int _nativeMessageWaitByteOffset=-1;
+    private uint _nativeMessageWaitOpcode965=0x72; //0x72 or 0xFA: which instruction armed the wait. Both are served by 00411390.
     internal int NativeMessageWaitCompletions {get;private set;}
     internal int NativeMessageWaitSkips {get;private set;}
     internal int NativeMessageRegionCallbacks {get;private set;}
@@ -765,20 +766,20 @@ public sealed partial class Sys4Vm
     }
     // 00411A40: @00412230 a due 44C950 on 63928 draws 452730(71F2C,63A00,0) and advances 63A00 mod63A04
     // (falls through);bit0x80000000 (after the 0x08/0x10/0x80/0x100/0x400/0x40/0x08000000/0x20000000 branches)
-    // runs 00411390 then Sleep(2). Only the native 0x72 arming is serviced; other concurrent bits fail closed.
+    // runs 00411390 then Sleep(2). Only the native 0x72 and 0xFA armings are serviced; other concurrent bits fail closed.
     private Sys4VmTrace? PollNativeMessageWait()
     {
         if(nativeAdvText==null||(NativeHostFlagsA5198&0xC0000000u)==0)return null;
-        var owner=nativeAdvText;var at=_nativeMessageWaitByteOffset;
+        var owner=nativeAdvText;var at=_nativeMessageWaitByteOffset;var op=_nativeMessageWaitOpcode965;
         if(at<0)
             return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,0x72,_instructionPointer,
-                "Native A5198 0x40000000/0x80000000 without native 0x72 arming is not modelled.");
+                "Native A5198 0x40000000/0x80000000 without native 0x72 or 0xFA arming is not modelled.");
         //00412048 (0x4000 voice restoration) and 004120B1 (0x200 BGM fade) fall through to 004127D1 in the same pass;
         //both are serviced by the pass-prologue PollNativeBgm (Reviewer507-Tail-00412320-b). Every other bit is exclusive.
         if((NativeHostFlagsA5198&0x3FFFBDFFu)!=0||NativeHostField635D8==0&&(NativeHostFlagsA5198&0x2000)!=0)
-            return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,0x72,at,"Native message wait with a concurrent 00411A40 manager branch is not modelled.");
+            return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,op,at,"Native message wait with a concurrent 00411A40 manager branch is not modelled.");
         if(_nativeInputHost is not ISys4NativeFlaggedInputHost input||_nativeInputCallbacks==null)
-            return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,0x72,at,"Native message wait requires the native input host.");
+            return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,op,at,"Native message wait requires the native input host.");
         var bank=_nativeInputCallbacks;
         try
         {
@@ -801,7 +802,7 @@ public sealed partial class Sys4Vm
             {
                 DispatchNativeMessageRegion(key,at,true,false);
                 TimerState.SleepNativeHostShort(2);NativeHostShortSleeps++;_nativeSleepByteOffset=at;
-                return Trace(_activeScript!,0,Sys4VmStopReason.StepLimit,0x72,at,"native-message-region-key");
+                return Trace(_activeScript!,0,Sys4VmStopReason.StepLimit,op,at,"native-message-region-key");
             }
             if((mask&0x50)!=0)
             {
@@ -827,10 +828,10 @@ public sealed partial class Sys4Vm
             }
             var auto=PollNativeAutoMessage();if(auto!=null)label=auto;
             TimerState.SleepNativeHostShort(2);NativeHostShortSleeps++;_nativeSleepByteOffset=at;
-            return Trace(_activeScript!,0,label=="native-message-wait-pending"?Sys4VmStopReason.Waiting:Sys4VmStopReason.StepLimit,0x72,at,label);
+            return Trace(_activeScript!,0,label=="native-message-wait-pending"?Sys4VmStopReason.Waiting:Sys4VmStopReason.StepLimit,op,at,label);
         }
         catch(NotSupportedException e)
-        {return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,0x72,at,e.Message);}
+        {return Trace(_activeScript!,0,Sys4VmStopReason.InvalidOperand,op,at,e.Message);}
     }
     private bool TryNativeMessageWait(Sys4Script script,Sys4Instruction instruction,out string? error)
     {
@@ -870,7 +871,7 @@ public sealed partial class Sys4Vm
                     NativeHostFlagsA5198|=0x40000000u;TextState.NativeField63A00=0;
                     nativeAdvLayouts!.WaitIndicatorTimer.Restart(TimerState.ObserveNativeDeadlineOrigin()); //0044C8F0.
                 }
-                _nativeMessageWaitByteOffset=instruction.ByteOffset;
+                _nativeMessageWaitByteOffset=instruction.ByteOffset;_nativeMessageWaitOpcode965=0x72;
             }
             owner.SetNative59394(0);
             if(NativeField59390!=0&&VoiceTextPlaybackState.NativeField7208C==0)
@@ -880,9 +881,37 @@ public sealed partial class Sys4Vm
         catch(NotSupportedException e){error=e.Message;return false;}
         return true;
     }
+    internal int NativePlainWaits965 {get;private set;}
+    internal int NativePlainWaitSkips965 {get;private set;}
+    // 0xFA, 00417560: a click wait without a wait indicator. Against 0x72 it has no 7207C/13DC test, no indicator, no
+    // read mark when skipped, no auto timer start and no write of 59394. It clears 59398; the port has no reader of it.
+    private bool TryNativePlainWait965(Sys4Instruction instruction,out string? error)
+    {
+        error=null;var owner=nativeAdvText!;
+        if(instruction.ArgumentCount!=0){error="Native plain wait operand count differs";return false;}
+        if(_nativeInputHost is not ISys4NativeFlaggedInputHost input||_nativeInputCallbacks==null){error="Native plain wait requires the native input host";return false;}
+        if(owner.Config.AdvanceMesOnWheel!=0){error="Native AdvanceMesOnWheel 00411390 completion is not modelled";return false;}
+        EntryControlState.SetProgress(1);
+        var held=input.ReadHeldActionMask(); //00417596: 00466200 into a local.
+        if((held&0x40)==0)
+        {
+            NativeHostFlagsA5198&=~0x08000000u;
+            if(VoiceTextPlaybackState.NativeField7209C!=0) //004175B1..004175C8.
+            {
+                VoiceTextPlaybackState.DispatchIndexedVoice(VoiceTextPlaybackState.NativeField7209C,VoiceTextPlaybackState.NativeField720A0,false,AudioState);
+                VoiceTextPlaybackState.CompletePendingPlayback();
+            }
+        }
+        if((NativeHostFlagsA5198&0x08000000u)!=0){NativePlainWaitSkips965++;return true;} //004175D8.
+        //004661C0 drains the edges into A519C, which is then cleared: a click made before the wait does not end it.
+        var bank=_nativeInputCallbacks;bank.AccumulatePendingMask(input.ReadConsumingActionMask());bank.ClearPendingMask();
+        NativeHostFlagsA5198|=0x80000000u;_nativeMessageWaitByteOffset=instruction.ByteOffset;_nativeMessageWaitOpcode965=0xFA;NativePlainWaits965++;
+        return true;
+    }
     private bool TryNativeAdvTextInstruction(Sys4Script script,Sys4Instruction instruction,out string? error)
     {
         if(instruction.Opcode==0x72)return TryNativeMessageWait(script,instruction,out error);
+        if(instruction.Opcode==0xfa)return TryNativePlainWait965(instruction,out error);
         //Unrecovered draw domains (checked by the 45B710 preflight before any record mutation) stop as InvalidOperand.
         try{return TryNativeAdvTextBody(script,instruction,out error);}
         catch(NotSupportedException e){error=e.Message;return false;}

@@ -16,6 +16,9 @@ internal static class Sys4CanonicalAuthoredMovies963
 {
     internal const int Arrange=17577,AddExp=13376,ShowGrow=17464,Enhance=17580,Fellow=17527;
     private static void Require(bool ok,string why){if(!ok)throw new InvalidOperationException("Authored feedback movie: "+why);}
+    // The two that follow a battle: experience and grown values.
+    internal static IReadOnlyList<int> AfterBattle(IReadOnlyDictionary<int,Sys4ResolvedScript> scripts)
+        =>new[]{AddExp,ShowGrow}.Where(scripts.ContainsKey).Select(id=>unchecked((int)scripts[id].Script.Instructions.Single(i=>i.Opcode==0x236).Argument(0).RawValue)).ToArray();
     internal static IReadOnlyList<Sys4BattleMovieCatalog.Source> Inspect(IReadOnlyDictionary<int,Sys4ResolvedScript> scripts)
     {
         var sources=new List<Sys4BattleMovieCatalog.Source>();

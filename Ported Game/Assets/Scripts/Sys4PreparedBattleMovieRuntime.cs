@@ -116,6 +116,10 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
     internal int DevelopmentLoadWaitMilliseconds{get;set;}
     internal Func<int,int,int,bool>? DevelopmentWaitAllowed{get;set;}
     internal readonly List<string> DevelopmentLoadWaits=new();
+    // 964: a movie that plays once for every grown value, 330 ms apart (SHOWGROW D4@5E0: ten steps of 33 ms), and keeps every lease
+    // until the last one ended. A start of its helper takes 150 to 500 ms, so two unused leases stay in preparation. Host bounds.
+    internal int RepeatedResource964{get;set;}
+    private const int RepeatedAhead964=2,RepeatedLeases964=16;
     private int legacyRunCount,nativeRunCount;
     public int RunCount => legacyRunCount+Volatile.Read(ref nativeRunCount);
     public int EofCount {get;private set;}
@@ -312,6 +316,9 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
         if(pool==null)
             throw new InvalidOperationException($"Authored movie source not ready: resource={resourceId}, surface={surfaceId}, dimensions={width}x{height}, loads={LoadCount}, eof={EofCount}, leases={leases?.Count??0}.");
         var prepared=pool.Ready.GetAwaiter().GetResult();pool.Leased=true;
+        if(resourceId==RepeatedResource964&&resourceId>0)
+            for(int free=leases!.Count(p=>!p.Leased);free<RepeatedAhead964&&leases!.Count<RepeatedLeases964;free++)
+                leases.Add(new Pool{Ready=Prepare(new Sys4BattleMovieCatalog.Source(resourceId,width,height),checked(++generation))});
         if(nativeWaitPass!=null&&!prepared.Bridge.SupportsNativeSegmentControls)
         {pool.Leased=false;throw new NotSupportedException("Native movie wait/effect mode requires prepared KMB4 controls.");}
         Sys4MovieRecord owner;

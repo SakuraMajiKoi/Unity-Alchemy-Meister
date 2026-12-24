@@ -19,8 +19,8 @@ internal sealed partial class Sys4NativeSurfaceTransitionQueue
         if(manager==null||!ReferenceEquals(manager,expectedManager)||manager.ManagerPassActive||enqueueDepth!=0)
             throw new InvalidOperationException("Queue capture requires its same inactive manager and completed target preparation.");
         if(commands.Count>maximumCommands)throw new InvalidOperationException("Queue capture exceeds selected command budget.");
-        foreach(var c in commands.Values)if(c.Type3!=null)
-            throw new NotSupportedException("Workspace queue version1 cannot capture native type3 state.");
+        foreach(var c in commands.Values)if(c.Type3!=null||c.Type2!=null)
+            throw new NotSupportedException("Workspace queue version1 cannot capture native type2 or type3 state.");
         writer.Write(WorkspaceQueueMagic);writer.Write(WorkspaceQueueVersion);writer.Write(preparedKeys!=null);writer.Write(commands.Count);
         foreach(var c in commands.Values)
         {

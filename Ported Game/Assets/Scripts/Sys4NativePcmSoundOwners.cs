@@ -56,6 +56,8 @@ internal sealed class Sys4NativeVfsPcmCatalog : ISys4NativePcmCatalog
         VfsEntry entry;try { entry = vfs.ResolveNumeric(id); } catch (System.IO.FileNotFoundException) { return false; }
         retained[unchecked((uint)id)] = (entry.LogicalId, entry.ReadAllBytes()); return true;
     }
+    internal Sys4NativePcmResource Read964(uint word)
+    { var entry = vfs.ResolveNumeric(unchecked((int)word)); return new Sys4NativePcmResource(unchecked((int)word), entry.LogicalId, entry.ReadAllBytes()); }
     public object Resolve(object? musicControl, object? tableWord, ref int temporaryMode)
     {
         if (!(tableWord is uint word)) throw new NotSupportedException("PCM table word provenance is not a raw native word.");
@@ -72,7 +74,7 @@ internal sealed class Sys4NativeVfsPcmCatalog : ISys4NativePcmCatalog
 
 // ISys4NativePcmSound over the shared physical Sound: 0048B2F0/0048ACD0 gain,
 // 0048AF80 load, 0048AAE0/AB80 start/stop and 0048ABF0 query.
-internal sealed class Sys4NativeDirectSoundPcmSound : ISys4NativePcmSound, ISys4NativeSoundUnload
+internal sealed class Sys4NativeDirectSoundPcmSound : ISys4NativePcmSound, ISys4NativeSoundUnload, ISys4NativeChannelGainBypass965
 {
     private readonly Sys4NativeSoundBankProtocol protocol;
     private readonly Sys4NativeDirectSoundBank bank;
@@ -107,5 +109,6 @@ internal sealed class Sys4NativeDirectSoundPcmSound : ISys4NativePcmSound, ISys4
     public int StartChannel(int channel, int mode) => protocol.Start(channel, mode);
     public int StopChannel(int channel) => protocol.Stop(channel);
     public int UnloadChannel(int channel) => protocol.Unload(channel); //0048ADA0.
+    public void SetGainBypass(int channel, int value) => protocol.SetGainBypass(channel, value);
 }
 }

@@ -1,0 +1,103 @@
+# Loading time targets
+
+User decision, 24 December 2026: "The specific load and start to title time targets can now be reconsidered and should be: Measure the disclaimer time (until it disappears) and the jingle that is sounded when loading and saving a game (for: all plus fade animation). Performance need not to be faster than them, it just must not be slower than them." This replaces the fixed maximum of 2 seconds. The frame rules (33 ms and 16.67 ms) are unchanged.
+
+## Targets and state of build CodexLoad964F
+
+Times are from the seven focused players of 24 December 2026 (test raster library, private desktop).
+
+| Path | Target | Measured, 964F | Result |
+|---|---|---|---|
+| Start, process start to first disclaimer picture | **no later than the original: 0.67-0.82 s warm, 1.21 s in its slowest run** | 6.2 s (`Save966Start/design.md`, section 4) | missed by about 5 s |
+| Start, after the disclaimer has disappeared | **nothing waited for** | not measured separately; process start to Title ready 9.1-10.6 s | open |
+| Load from the Title, first load after a start | **1.98 s** from the confirming click | 3.65-4.22 s | missed by 1.67-2.24 s |
+| Load from the Title, second load in one process (Field save 24) | **1.98 s** | 2.96 s | missed by 0.98 s |
+| Load from the System menu | **1.98 s** | not measured in a player | unknown |
+| Save, click to controllable | **1.98 s** | 1.59-1.64 s | met, 0.34-0.39 s to spare |
+
+- **Start.** The disclaimer is visible for 5000 ms: fade in 500, hold 4000, fade out 500. See "Original start, measured" for the target. The measured 9.1-10.6 s of the port end the opening early, so they are almost all our own loading, not authored waiting.
+- **Load and save.** The same sound plays for both and lasts 1980.5 ms. The authored animation (642 ms) runs at the same time, not after it, and no authored fade follows a load of the checked save. So the sum "sound plus fade" is the length of the sound.
+- **Room for our own work in a load:** the script waits 642 ms before the load command, so about 1.34 s remain. A save waits the 642 ms after writing, with the same room.
+- The port measures from the button press; the test driver holds the button for 120 ms. If the dialog acts on the release, the comparable load time is up to 0.12 s shorter. No result changes.
+
+Not in a player yet: patch load-3. On the Mono host it gives 2.16-2.42 s for the Title start, 2.23-2.48 s for a first load and 1.10-1.28 s for later loads. These exclude engine start, texture upload and the first visible frames. A first load is therefore still over the 1.34 s that remain after the animation.
+
+## Evidence
+
+Strength: **proved** = read from the effective file, or from recovered native code already in `Doc/`; **recorded** = stated in an earlier project document.
+
+| Value | Strength | Source |
+|---|---|---|
+| Fade in 0-500 ms, fade out 4500-5000 ms | proved | `LOGO.BIN`: opcode 0x202 (layer, delay, duration, alpha, colour) at 0x66 `(90001, 0, 500, 0, 0)` and at 0x88 `(90002, 4500, 500, 255, 0)`, then the wait 0x21C at 0x94 |
+| Unit is milliseconds | proved | the canonical run finished this wait after about 5040 ms (`CanonicalGameSessionHost.md`, line 90) |
+| No authored wait before the disclaimer | proved | `SYSTEM4.BIN` before its call of LOGO at 0x27A, with LOADCONFIG, INITCONFIG, CHECKCONFIG, INIT2 and the scripts that INIT2 calls directly: no wait, fade or movie opcode |
+| After the disclaimer: `LOGO.MPG` 8.68 s, `OP.MPG` 127.53 s, then INIT and TITLE | proved | video time stamps, 29.97 frames per second |
+| Title: background 0-500 ms, menu 500-800 ms | proved | `TITLE.BIN` 0x86F-0x8C7 |
+| A click ends the disclaimer and goes to the opening; a click ends the opening | recorded | `PreTitleParity.md` |
+| Sound of load and save: resource 0x44F0 = `SE015.WAV`, channel 1 | proved | `SAVE.BIN`: load branch 0xB2D, save branch 0xB41, each followed by 0xB5 (start). Name: `TitleScreen.md` |
+| Length 1980.5 ms: 87,338 samples at 44,100 per second, stereo, 16 bit | proved | decoded from the effective file, SHA-256 daf507bf... |
+| Audible end 1963 ms (60 dB below the peak); 1840 ms at 40 dB | proved | same; trailing silence is only about 17 ms, so the full length is used |
+| Animation 642 ms: 40 steps of 16 ms, 2 of 1 ms | proved | `SAVE.BIN` 0x202C: opcodes 0xD3, 0xD4 `(16, 40)`, 0xD4 `(1, 2)`, 0xD5; rows add up (`NativeTimedInput744.md`: 42 rows) |
+| Load order: sound, animation, load command 0x1A1 | proved | `SAVE.BIN` 0xB2D-0xB3B; the only 0x1A1 in all scripts, so the Title and the System menu share it |
+| Save order: sound, small picture, write 0x19E, redraw, animation | proved | `SAVE.BIN` 0xB41-0xDF2 |
+| No script waits for the end of the sound | proved | `SAVE.BIN` has only the timed wait above |
+| No fade in the load callback | proved | `CALLBACK_LOAD.BIN` has no 0x202, 0x21C, 0x22, 0x24 or 0x25 |
+| No entry fade after a load | proved for save 5 only | Town, Workshop and Field call `ENTERMAP.BIN` (600 ms) only when global 0x4290 is 0; the restored save 5 reached its input loop in 121 ms (`CanonicalRestoreFirstFrame828.md`) |
+
+The load callback releases channel 1 (0xB6 at 0x82). The original therefore cuts the rest of the sound when its load finishes earlier. The target stays the full length, as the user defined it.
+
+`SAVE.BIN` is the patched file 95c355ac...; the other listings match the effective files too (`Tools/Artifacts/Timing965/sources.txt`).
+
+## Start target: user decision of 24 December 2026
+
+The user confirmed this reading: nothing more is waited for once the disclaimer has disappeared, and the port's first picture comes no later than the original's. This replaces the earlier strict value of 5.0 s from the process start. Second decision of the same day: Unity's own start time, about 1.7 s before the port's code runs, is accepted as unavoidable and is not counted as a miss of this target.
+
+## Original start, measured on 24 December 2026
+
+Milliseconds after process creation, no click. The game was started four times on the visible desktop with the user's permission.
+
+| Run | Main window | First non-black picture | Full brightness | Fade out begins | Disclaimer gone | Film player created | First non-black film picture |
+|---|---|---|---|---|---|---|---|
+| 1, slowest | 205 | 1208 | 1709 | 5707 | 6208 | 6224 | 7124 |
+| 2 | 204 | 816 | 1316 | 5316 | 5816 | 5838 | 6731 |
+| 3 | 205 | 674 | 1145 | 5162 | 5656 | 5705 | 6555 |
+| 4 | 157 | 675 | 1138 | 5162 | 5640 | 5656 | 6556 |
+
+- **Accuracy:** one picture about every 17 ms, so picture times are good to about 20 ms; windows were checked about every 50 ms. An own Direct3D 9 window that changed at known times was recorded within that limit.
+- **Conditions:** game window 1024x576, 60 Hz, low integrity rights, files already in the file cache. A start after a reboot is not measured and may be slower.
+- **Run 1 is uncertain at the start:** the first recording call waited 968 ms for the busy game and may have delayed it. Runs 2-4 recorded only from 600 ms on.
+- **Opening film:** the player is created 16-49 ms after the disclaimer has gone. The first visible film picture follows 0.85-0.9 s later; whether the film itself begins black was not checked.
+- **Nothing changed:** the 1167 files of the save folder (SHA-256) and the game folder (name, size, time) were identical before and after each run, the display mode too. No user input occurred during the runs.
+
+**Comparison with the port** (`Tools/Artifacts/Save966Start/design.md`, section 4):
+
+| | Original | Port 964F, measured | Port with the planned cut, estimate |
+|---|---|---|---|
+| First disclaimer picture | 0.67-1.21 s | 6.2 s | 2.4-2.7 s |
+| Disclaimer gone | 5.64-6.21 s | 11.2 s (estimate) | 7.4-7.7 s |
+
+**The planned cut alone does not meet the target:** it would still be about 1.2-2.0 s late. The port's own code starts only at 1.7 s, later than the original's first picture in every run.
+
+An earlier start on an invisible desktop failed, because Direct3D 9 gives no device there. Tool, logs and inventories: `Tools/Artifacts/Timing965/original/`.
+
+## Unknown
+
+- **Original: start with a cold file cache**, for example after a reboot.
+- **Original: how long its load takes after the animation, and whether the engine itself fades.** No recording. Smallest recording, with sound: the Title, load one save, wait until the game reacts, then save once from the System menu.
+- Whether global 0x4290 is 1 in every save. If it is 0, 600 ms are added to that load.
+- Shipped raster library, visible window and real mouse: not measured.
+
+## Reproduction
+
+In Git Bash from the workspace root; `S` is any folder outside the workspace (never commit extracted files):
+
+```bash
+P=Tools/Probes/VfsEntryProbe/bin/Release/net8.0/VfsEntryProbe.exe
+"$P" "Ported Game/Original Game" 0x44F0 "$S/se44F0.bin"
+"$P" "Ported Game/Original Game" 0x4432 "$S/LOGOMPG.bin"
+"$P" "Ported Game/Original Game" 0x4533 "$S/OPMPG.bin"
+python -I -B Tools/Artifacts/Timing965/wave965.py "$S/se44F0.bin"
+python -I -B Tools/Artifacts/Timing965/mpeg965.py "$S/LOGOMPG.bin" "$S/OPMPG.bin"
+```
+
+Script listings: `Doc/Readable_BIN_Files/`. Measured times: `Tools/Artifacts/Save964Chain/logs/times.txt`; Mono host: `Tools/Artifacts/Save964Load/first-load.md`.

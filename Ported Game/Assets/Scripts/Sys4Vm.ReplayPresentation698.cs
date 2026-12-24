@@ -24,6 +24,8 @@ public sealed partial class Sys4Vm
   var raw=Sys4TextEncoding.ShiftJis.GetBytes(text);var cut=Array.IndexOf(raw,(byte)0);if(cut<0)cut=raw.Length;if(cut>1023)cut=1023;
   var reading=new byte[cut];Array.Copy(raw,reading,cut);return reading;
  }
+ // 964: the text a command is about to read; null when it cannot be read (the command reports that).
+ internal string? PeekText964(Sys4Script script,Sys4Argument argument){var text=ReadString(script,argument,out var error);return error==null?text:null;}
  internal int ReadReplayOperand698(Sys4Argument argument)
  {
   var value=Read(argument,out var error);if(error!=null)throw new InvalidOperationException("Replay numeric operand unavailable");return value;

@@ -28,6 +28,11 @@ internal interface ISys4NativeType3QueueHost
     void CompositeType3(Sys4NativeQueueType3.Command command,Sys4NativeQueueType3.Sample sample);
 }
 
+internal interface ISys4NativeType2QueueHost
+{
+    void CompositeType2(Sys4NativeSurfaceTransitionQueue.Command command,Sys4NativeQueueType2.Place place,uint clock);
+}
+
 internal sealed class Sys4NativeType0QueueWorker
 {
     private readonly Sys4RenderState records;
@@ -94,16 +99,25 @@ internal sealed class Sys4NativeType0QueueWorker
         }
     }
 
-    // One type0 command only. Caller retains signed queue traversal and restores
-    // the queue-entry selected target once, after all commands have executed.
-    internal void ExecuteCommand(int key,uint capturedClock)
+    // One command. Caller retains signed queue traversal and restores the
+    // queue-entry selected target once, after all commands have executed.
+    // False: the native routine returned at once (489BB8), without that restore.
+    internal bool ExecuteCommand(int key,uint capturedClock)
     {
         if(!manager.ManagerPassActive||manager.ClockB56C!=capturedClock)
             throw new InvalidOperationException("Queued worker requires active manager and captured clock.");
         if(preparedRecords!=null&&preparedRegistryRevision!=records.NativeRegistryRevision)
             throw new InvalidOperationException("Prepared record registry changed before queue visit.");
         var command=queue.Visit(key,capturedClock);
-        if(command.Type3!=null){ExecuteType3(command.Type3,capturedClock);return;}
+        if(command.Type3!=null){ExecuteType3(command.Type3,capturedClock);return true;}
+        Sys4NativeQueueType2.Place place=default;
+        if(command.Type2!=null)
+        {
+            // 4872F4: the record is looked up and copied before any target is selected.
+            if(rawRecords==null||!(host is ISys4NativeType2QueueHost))throw new NotSupportedException("Native type2 wipe requires the canonical record registry and its prepared host.");
+            if(!rawRecords.TryGetExisting(command.Type2.Record3C,out var record)){queue.Abandon24F(key);return false;}
+            place=Sys4NativeQueueType2.ReadPlace(record.Word);
+        }
         var view=host.ViewFirst428<=command.FirstA14&&command.FirstA14<unchecked(host.ViewFirst428+host.ViewCount42C);
         for(var side=0;side<2;side++)
         {
@@ -133,17 +147,23 @@ internal sealed class Sys4NativeType0QueueWorker
             device.End(physicalEnd);
         }
         host.SelectTarget(command.Surface10);host.ClearSelectedTarget();
-        if(!device.Begin(physicalBegin))return;
+        if(!device.Begin(physicalBegin))return true;
         var pending=queue.SamplePendingAfterTargetBegin(key,capturedClock,manager.ForceB578);
         manager.ReportQueuedPending(pending);
-        if(!host.HasAlphaShaderB55C||host.ShaderLevelB614<1)
+        if(command.Type2!=null)
+        {
+            host.SaveAndResetOuterMatrix();
+            ((ISys4NativeType2QueueHost)host).CompositeType2(command,place,capturedClock);
+            host.RestoreOuterMatrix();
+        }
+        else if(!host.HasAlphaShaderB55C||host.ShaderLevelB614<1)
         {
             host.SaveAndResetOuterMatrix();
             host.CompositeFallback(command,capturedClock,pending);
             host.RestoreOuterMatrix();
         }
         else host.CompositeShader(command,capturedClock,pending);
-        device.End(physicalEnd);
+        device.End(physicalEnd);return true;
     }
     private void ExecuteType3(Sys4NativeQueueType3.Command command,uint clock)
     {
@@ -182,7 +202,7 @@ internal sealed class Sys4NativeType0QueueWorker
         foreach(var key in keys)
         {
             if(keys!=queue.PreparedKeys)throw new InvalidOperationException("Prepared queue tree changed during traversal.");
-            ExecuteCommand(key,capturedClock);
+            if(!ExecuteCommand(key,capturedClock))return true;
         }
         if(keys!=queue.PreparedKeys)throw new InvalidOperationException("Prepared queue tree changed during traversal.");
         FinishQueue(selected);

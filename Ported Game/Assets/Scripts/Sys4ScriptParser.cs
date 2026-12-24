@@ -1,6 +1,5 @@
 #nullable enable
 using System;
-using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -94,7 +93,7 @@ public sealed class Sys4Header
     {
         if (offset < 0 || offset + 4 > data.Length)
             throw new Sys4FormatException($"Unexpected end of SYS4 data at 0x{offset:X}.");
-        return BinaryPrimitives.ReadUInt32LittleEndian(data.AsSpan(offset, 4));
+        return (uint)(data[offset] | data[offset + 1] << 8 | data[offset + 2] << 16 | data[offset + 3] << 24); // 964: no span; a start reads 2.5 million of these
     }
 }
 
@@ -117,7 +116,8 @@ public sealed class Sys4Instruction
     public uint WordOffset => (uint)((ByteOffset - Sys4Header.Size) / 4);
     public uint Opcode { get; }
     public string Label { get; }
-    public IReadOnlyList<Sys4Argument> Arguments { get; }
+    public IReadOnlyList<Sys4Argument> Arguments => _view ??= Array.AsReadOnly(_arguments); // 964: made when asked; most instructions are never asked
+    private IReadOnlyList<Sys4Argument>? _view;
     internal int ArgumentCount => _arguments.Length;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -130,7 +130,14 @@ public sealed class Sys4Instruction
         Label = label;
         _arguments=new Sys4Argument[arguments.Count];
         for(var index=0;index<_arguments.Length;index++)_arguments[index]=arguments[index];
-        Arguments = Array.AsReadOnly(_arguments);
+    }
+    // 964: for the parser, which hands over its own new array.
+    internal Sys4Instruction(int byteOffset, in Sys4OpcodeDefinition definition, Sys4Argument[] owned)
+    {
+        ByteOffset = byteOffset;
+        Opcode = definition.Opcode;
+        Label = definition.Label;
+        _arguments = owned;
     }
 }
 
@@ -255,7 +262,7 @@ public static class Sys4ScriptParser
             if (!Sys4StartupOpcodeCatalog.TryGet(opcode, out var definition))
                 throw new Sys4FormatException($"Unknown startup opcode 0x{opcode:X} at 0x{instructionOffset:X}.");
 
-            var arguments = new Sys4Argument[definition.ArgumentCount];
+            var arguments = definition.ArgumentCount == 0 ? Array.Empty<Sys4Argument>() : new Sys4Argument[definition.ArgumentCount];
             for (var index = 0; index < arguments.Length; index++)
             {
                 var type = Sys4Header.ReadU32(data, position);
@@ -297,7 +304,7 @@ public static class Sys4ScriptParser
 
             if (position > instructionEnd)
                 throw new Sys4FormatException($"Instruction at 0x{instructionOffset:X} overlaps data footer.");
-            instructions.Add(new Sys4Instruction(instructionOffset, opcode, definition.Label, arguments));
+            instructions.Add(new Sys4Instruction(instructionOffset, definition, arguments));
         }
 
         if (position != instructionEnd)
@@ -349,7 +356,20 @@ public readonly struct Sys4OpcodeDefinition
 // Labels remain numeric unless behavior is independently understood.
 internal static class Sys4StartupOpcodeCatalog
 {
+    // 964: the table below, looked up once per opcode.
+    private static readonly Sys4OpcodeDefinition[] known964 = Known964();
+    private static Sys4OpcodeDefinition[] Known964()
+    {
+        var all = new Sys4OpcodeDefinition[0x400];
+        for (uint opcode = 0; opcode < all.Length; opcode++) if (Find(opcode, out var one)) all[opcode] = one;
+        return all;
+    }
     public static bool TryGet(uint opcode, out Sys4OpcodeDefinition definition)
+    {
+        if (opcode >= (uint)known964.Length) return Find(opcode, out definition);
+        definition = known964[opcode]; return definition.Label != null;
+    }
+    private static bool Find(uint opcode, out Sys4OpcodeDefinition definition)
     {
         var argumentCount = opcode switch
         {

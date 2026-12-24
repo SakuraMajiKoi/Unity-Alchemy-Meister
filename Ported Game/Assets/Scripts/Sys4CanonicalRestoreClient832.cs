@@ -75,7 +75,7 @@ internal sealed class Sys4CanonicalRestoreClient832 : IDisposable
     // a partial device/stream owner or clock beneath an unretired session.
     internal static Sys4CanonicalRestoreClient832 Prepare(Sys4NativeLoadPreparation733 preparation,Sys4NativeRestoreCaller788 caller,
         Sys4NativeBgmFadeManager.Snapshot730 music,Func<Sys4CanonicalSoundHost> createSound,Sys4CanonicalRuntimeFiles files,
-        Sys4CanonicalFonts.CatalogInputs? catalog,Sys4PreparedNativeFontCatalog.Snapshot794? observedCatalog=null,Action<Sys4CanonicalSession>? beforeFirst834=null,bool prepareHostInput834=false,Action<Sys4CanonicalRestoreProbe828.Result>? observedFirst855=null,bool story897=false,bool userPresentation899=false,Sys4CanonicalLoadCosts934? costs934=null,Action<Sys4Vm>? heldSave945=null,bool sceneSafety964=false)
+        Sys4CanonicalFonts.CatalogInputs? catalog,Sys4PreparedNativeFontCatalog.Snapshot794? observedCatalog=null,Action<Sys4CanonicalSession>? beforeFirst834=null,bool prepareHostInput834=false,Action<Sys4CanonicalRestoreProbe828.Result>? observedFirst855=null,bool story897=false,Sys4CanonicalLoadCosts934? costs934=null,Action<Sys4Vm>? heldSave945=null,bool sceneSafety964=false)
     {
         if(preparation==null||caller==null||music==null||createSound==null||files==null)throw new ArgumentNullException();
         var r=new Sys4CanonicalRestoreClient832(preparation,100000);
@@ -84,8 +84,9 @@ internal sealed class Sys4CanonicalRestoreClient832 : IDisposable
         try
         {
             var vm=preparation.Candidate;
-            if((preparation.SavedMode834==Sys4CanonicalStoryRestoreProfile891.Mode)!=story897||userPresentation899&&!story897)
-                throw new NotSupportedException("Story restoration requires its explicit pinned guarded profile.");
+            // 965: the save says whether it was made inside a story. story897 only selects the diagnostic form with a black picture.
+            bool story=preparation.SavedMode834==Sys4CanonicalStoryRestoreProfile891.Mode;
+            if(story897&&!story)throw new NotSupportedException("The guarded story diagnostic requires a save made inside a story.");
             if(!preparation.SavedMode834.HasValue||!preparation.SavedDays834.HasValue||
                 !vm.TryGetGlobalInteger(0,out int mode)||mode!=Sys4CanonicalRestoreModes837.RequireSaved(preparation)||
                 !vm.TryGetGlobalInteger(Sys4CanonicalRestoreAction829.ElapsedDays,out int days)||days!=preparation.SavedDays834.Value||days<0||days>30)
@@ -101,13 +102,13 @@ internal sealed class Sys4CanonicalRestoreClient832 : IDisposable
             if(vm.AudioState.NativeSavedMusicTrackKnown724)r.sound.Streams.PrepareAhead964(r.sound.Pcm.ResolveForPreparation(vm.AudioState.NativeSavedMusicIdentity785),r.sound.Bank,1);
             r.session=Sys4CanonicalSession.CreateNativeRestore788(preparation,caller,clock.Clock,r.sound,music,()=>r.Game.NativeInputOrdinal,
                 catalog793:catalog,observedCatalog794:observedCatalog,prepareContinuation820:true,prepareHostInput834:prepareHostInput834,
-                guardedStory907:story897&&!userPresentation899,costs934:costs934);
+                guardedStory907:story897,costs934:costs934);
             costs934?.Record("session-ready");
             var prefix=preparation.RunAdmittedPrefix(r.sound,r.session.RestoreGraphics788!,64,4096);
             costs934?.Record("prefix");
             if(prefix.Stop!=Sys4NativeInitializationStop718.UnadmittedAudio||prefix.Opcode!=0xb7)
                 throw new InvalidOperationException("Owned restoration lost its default B7 prefix guard.");
-            var callback=story897?vm.RunNativeRestoreCalls791(r.session,preparation,1024,4096):vm.RunNativeRestoreShared790(r.session,1024,4096);
+            var callback=story?vm.RunNativeRestoreCalls791(r.session,preparation,1024,4096):vm.RunNativeRestoreShared790(r.session,1024,4096);
             if(callback.Stop!=Sys4NativeInitializationStop718.ReturnBoundary||callback.Opcode!=2)
                 throw new InvalidOperationException("Owned restoration callback did not return: source="+vm.NativeRestoreActiveSource857+
                     " stop="+callback.Stop+" opcode="+callback.Opcode.ToString("X")+" byte="+callback.ByteOffset+" executed="+callback.Executed);
@@ -122,11 +123,8 @@ internal sealed class Sys4CanonicalRestoreClient832 : IDisposable
             costs934?.Record("source-init");
             vm.StageNativeRestoreCallers815(r.session);
             costs934?.Record("saved-callers");
-            if(story897)
-            {
-                if(userPresentation899)r.session.PrepareNativeRestoreUserStory899(preparation,true);
-                else r.session.PrepareNativeRestoreStory892(preparation);
-            }
+            if(story897)r.session.PrepareNativeRestoreStory892(preparation);
+            else if(story)r.session.PrepareNativeRestoreUserStory899(preparation);
             r.session.AttachNativeRestoreMovieFrame817(preparation,files);
             costs934?.Record("movies");
             // 963: the codec workers decode the first music buffers while the fonts are prepared; no VM step lies between.
@@ -135,7 +133,14 @@ internal sealed class Sys4CanonicalRestoreClient832 : IDisposable
             costs934?.Record("font-region");
             r.PrepareTransitionAudio851(music963);
             costs934?.Record("transition-audio");
-            if(r.session.RestoreStoryGuard892==null)r.session.AttachRestoredStory964(preparation,sceneSafety964,script=>r.TransitionMusic851!.PrepareScript(script)); // 964: the music owner of this load, as the Title session does at a scenario load
+            r.session.RestoredMusic964=new Sys4CanonicalRestoredMusic964(r.session,r.sound,r.TransitionMusicIds851);
+            r.session.RestoredPictures964=Sys4CanonicalRestoredPictures964.Create(r.session);
+            if(r.session.RestoreStoryGuard892==null)r.session.AttachRestoredStory964(preparation,sceneSafety964,r.session.RestoredMusic964.PrepareStory);
+            if(story&&!story897)
+            {
+                r.session.RestoredStory964!.AdmitSaved965(unchecked((int)preparation.StoryProfile907.Source.Id),vm.NativeSavedInstructionByte716);
+                costs934?.Record("saved-story");
+            }
             beforeFirst834?.Invoke(r.session);
             costs934?.Record("load-ui");
             r.First=Sys4CanonicalRestoreProbe828.FirstFrame(r.session,preparation,r.RetireResources,observedFirst855,heldSave945);

@@ -6,7 +6,7 @@ namespace Kamidori.Scripting
 {
 // Prepared type0-only physical host. No backbuffer/window/reset or live VM
 // activation. Caller supplies recovered record update/draw and captured view.
-internal sealed class Sys4PreparedType0QueueHost : ISys4NativeType0QueueHost,ISys4NativeConfiguredViewOwner,ISys4NativeRawRecordOwner,ISys4NativeType3QueueHost
+internal sealed class Sys4PreparedType0QueueHost : ISys4NativeType0QueueHost,ISys4NativeConfiguredViewOwner,ISys4NativeRawRecordOwner,ISys4NativeType3QueueHost,ISys4NativeType2QueueHost,Sys4NativeQueueType2.IStrips
 {
     private readonly Sys4PreparedTargetRaster raster;
     private readonly Sys4NativeQueueInitialization initialization;
@@ -38,6 +38,30 @@ internal sealed class Sys4PreparedType0QueueHost : ISys4NativeType0QueueHost,ISy
         raster.RequireTarget(targets[36],targetTokens[36]);raster.RequireEffect(resources[203],resourceTokens[203]);
         raster.ZoomBlur(destination,targets[36],resources[203],(float)((double)sample.CenterX/token.Width),(float)((double)sample.CenterY/token.Height),(float)sample.Length);
         DiagnosticType3?.Invoke(command,sample);
+    }
+    // Type2 (0x24F): 47DAC0 draws each part with blend 2 and the center at the record position, so a part lands
+    // at its own place minus that position, unscaled. The scratch bounds clip it first.
+    private readonly Sys4PreparedTargetRaster.Draw[] strip=new Sys4PreparedTargetRaster.Draw[1];
+    private ulong stripTarget;private int stripLeft,stripTop,stripBlend;
+    internal Action<int,int,int,int,int>? DiagnosticType2; // source, left, top, right, bottom after the clip
+    internal Action<Sys4NativeSurfaceTransitionQueue.Command,Sys4NativeQueueType2.Place,ulong>? DiagnosticType2Done;internal ulong ScratchKey24F(int slot)=>targets[slot];
+    public void CompositeType2(Sys4NativeSurfaceTransitionQueue.Command command,Sys4NativeQueueType2.Place place,uint clock)
+    {
+        if(nativeTargets==null||!nativeTargets.TryReadCurrentPhysicalKey(command.Surface10,out stripTarget)||!NativeRecordRegistry!.Surfaces.TryReadTextSource(command.Surface10,out var destination)||destination==null)
+            throw new InvalidOperationException("Type2 destination lost its canonical physical epoch.");
+        raster.RequireOuterScene();raster.RequireTarget(targets[36],targetTokens[36]);raster.RequireTarget(targets[37],targetTokens[37]);
+        stripLeft=place.Left;stripTop=place.Top;stripBlend=destination.NativeKind418==1?2:0; // 47DE90: ONE/ZERO only for a selected kind1 target
+        Sys4NativeQueueType2.Draw(command.Type2!.Mode34,command.Type2.Thickness38,command.Start4,command.Delay8,command.DurationC,clock,place,this);
+        DiagnosticType2Done?.Invoke(command,place,stripTarget);
+    }
+    void Sys4NativeQueueType2.IStrips.Draw(int source,int left,int top,int right,int bottom)
+    {
+        var token=targetTokens[source];
+        var part=Sys4NativeSpriteClip.Clip(new Sys4NativeSourceRectangle(left,top,right,bottom),new Sys4NativeSourceRectangle(0,0,token.Width,token.Height),left,top,0,false,0,0);
+        if(!part.Drawable)return;
+        left=part.Rectangle.Left;top=part.Rectangle.Top;right=part.Rectangle.Right;bottom=part.Rectangle.Bottom;
+        strip[0]=new Sys4PreparedTargetRaster.Draw{Source=targets[source],X=left,Y=top,Width=right-left,Height=bottom-top,Left=part.X-stripLeft,Top=part.Y-stripTop,M11=1,M22=1,Argb=uint.MaxValue,Blend=stripBlend};
+        raster.RenderTarget(stripTarget,targets[source],strip);DiagnosticType2?.Invoke(source,left,top,right,bottom);
     }
     private readonly int fixedViewFirst,fixedViewCount;
     public Sys4NativeConfiguredViewState? ConfiguredViewState {get;}

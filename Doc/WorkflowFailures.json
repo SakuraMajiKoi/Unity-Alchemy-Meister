@@ -6554,7 +6554,7 @@
     "17031b9e515041b60b4cabc9": {
       "build": "0e535d811528544c9c3f0e387960e131cfcd3614e2e95116542baff7f086c5cf+d0813347eddec7328cc5d2a63f62332339b02fe0f80f0fb874e2e609de09b403",
       "candidate_family": "fd669f7bab6afcb83e257089",
-      "cause": null,
+      "cause": "Fault of the test. A hidden player window draws no frame, so OnGUI never repaints: the notice picture stayed empty and its button was not pressed. Session stop, one exception and no shared file were right. Proof: Tools/Artifacts/Save964Chain/state.txt. The test now draws the notice into its own texture (save964-stop-fix.patch). This leaves the notice in a visible window unchecked.",
       "classification": "Retained milestone runner failure",
       "normalized_signature": "FAIL_EXIT: player exited with code 3 before its completion marker",
       "occurrences": {
@@ -6569,7 +6569,7 @@
           "supporting_manifests": []
         }
       },
-      "resolution": "unresolved",
+      "resolution": "resolved",
       "subsystem": "native-save-load",
       "test": "964 964 focused player check; test raster library, private desktop; build CodexLoad964B, second run with the corrected test driver: player-CodexLoad964StopB"
     },
@@ -11994,7 +11994,7 @@
     "37ea5f27b997f7547630e9a3": {
       "build": "24209ead4c1fb9f8d9d4ad6edec761f8496e1e4f4747e30a9d746bba8d69f68d+d0813347eddec7328cc5d2a63f62332339b02fe0f80f0fb874e2e609de09b403",
       "candidate_family": "4f95e84839459287f88432fb",
-      "cause": null,
+      "cause": "Fault of the test. The test set the mouse position before Unity opened the clip, so its press missed the button; notice picture and the single exception were right. Proof: Tools/Artifacts/Save964Chain/state.txt. Corrected by save964-stop-fix3.patch; StopE and StopF passed.",
       "classification": "Retained milestone runner failure",
       "normalized_signature": "FAIL_EXIT: player exited with code 3 before its completion marker",
       "occurrences": {
@@ -12009,7 +12009,7 @@
           "supporting_manifests": []
         }
       },
-      "resolution": "unresolved",
+      "resolution": "resolved",
       "subsystem": "native-save-load",
       "test": "964 964 focused player check; test raster library, private desktop; build CodexLoad964D, the build and the stop notice: player-CodexLoad964StopD"
     },
@@ -19114,7 +19114,7 @@
     "64680814d3546ceded7c299c": {
       "build": "6f983ce324ba98279cd3e10a02799c3a0981c13a064a1c33521a15fb5b0d4e64",
       "candidate_family": "754f67e6938512a1ed7d746e",
-      "cause": null,
+      "cause": "Fault of the test. The test started its child program without the dll path under dotnet, so the child never ran. The full message is in Tools/Artifacts/Save964/HeadFrames/results. Corrected by Tools/Artifacts/Save964Chain/save964-frames-child.patch (test only); HeadFramesB passed on the same runtime source.",
       "classification": "Retained milestone runner failure",
       "normalized_signature": "FAIL_EXIT: frames-plain exited with code 1: FAIL: System.IO.InvalidDataException: Shared952 save956-frames964-plain:",
       "occurrences": {
@@ -19129,7 +19129,7 @@
           "supporting_manifests": []
         }
       },
-      "resolution": "unresolved",
+      "resolution": "resolved",
       "subsystem": "native-save-load",
       "test": "964 964 focused headless check, lane Frames: headless-frames-plain"
     },
@@ -31372,7 +31372,7 @@
     "a8ba75ea56930c1ac07b77bd": {
       "build": "329fbf1d3f55d3c89ded8f327d379368cad56ccacdc799e57a2f1349f97f5ff1+d0813347eddec7328cc5d2a63f62332339b02fe0f80f0fb874e2e609de09b403",
       "candidate_family": "fd6605837cc39ae508813e9c",
-      "cause": null,
+      "cause": "Fault of the test. The test set Event.current to null, which Unity refuses. Proof: Tools/Artifacts/Save964Chain/state.txt. One test line corrected (save964-stop-fix2.patch).",
       "classification": "Retained milestone runner failure",
       "normalized_signature": "FAIL_EXCEPTION: NullReferenceException: Object reference not set to an instance of an object",
       "occurrences": {
@@ -31387,7 +31387,7 @@
           "supporting_manifests": []
         }
       },
-      "resolution": "unresolved",
+      "resolution": "resolved",
       "subsystem": "native-save-load",
       "test": "964 964 focused player check; test raster library, private desktop; build CodexLoad964C, all players again after the stop test was corrected: player-CodexLoad964StopC"
     },
@@ -50838,7 +50838,7 @@
     "ff61899217143eb00c0e9137": {
       "build": "9ee70c75a5b6dd49ea49848b81915f1e61f119988f696e28f61a8b4ed6ca1bd1+d0813347eddec7328cc5d2a63f62332339b02fe0f80f0fb874e2e609de09b403",
       "candidate_family": "4e62c0b46093c257769d3d9b",
-      "cause": null,
+      "cause": "Fault of the test driver. STUDIO.BIN reads the buttons only in its 50 ms callback; the injected press lasted six passes, about 17 ms, and fell between two callbacks. Proof: Tools/Artifacts/Save964Chain/state.txt, logs/dry/k3-back32.txt and k3-back5.txt (Town exactly when a callback fell into the press; all 16 presses of 60 ms or more worked). Presses now last 120 ms (save964-drive-fix.patch); TownLoadB and TownLoadF passed.",
       "classification": "Retained milestone runner failure",
       "normalized_signature": "FAIL_EXCEPTION: InvalidOperationException: The loaded session answered the right click with STUDIO.BIN.",
       "occurrences": {
@@ -50853,7 +50853,7 @@
           "supporting_manifests": []
         }
       },
-      "resolution": "unresolved",
+      "resolution": "resolved",
       "subsystem": "native-save-load",
       "test": "964 964 focused player check; test raster library, private desktop; build CodexLoad964A: player-CodexLoad964TownLoadA"
     },
