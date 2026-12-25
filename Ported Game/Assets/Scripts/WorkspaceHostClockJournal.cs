@@ -99,7 +99,7 @@ internal sealed class WorkspaceHostClockJournal
             if(inputIndex==null||!IsReplay&&live==null)throw new ArgumentNullException();
             return new BoundSoundPlaying(this,inputIndex,live);
         }
-        private sealed class BoundSoundPlaying : ISys4RecordedNativeSoundPlayingQuery
+        private sealed class BoundSoundPlaying : ISys4RecordedNativeSoundPlayingQuery, ISys4NativeSoundLoopQuery968
         {
             private readonly Clock clock;private readonly Func<int> input;
             private readonly ISys4NativeSoundPlayingQuery? live;
@@ -111,6 +111,16 @@ internal sealed class WorkspaceHostClockJournal
                 clock.Next(index,Purpose.SoundQueryChannel,unchecked((uint)channel));
                 return unchecked((int)clock.Next(index,Purpose.SoundQueryResult,
                     clock.IsReplay?null:unchecked((uint)live!.Query(channel))).Value);
+            }
+            // The refill worker changes this count, so it is recorded like the playing word. The mark in the channel word keeps both questions apart.
+            private const uint LoopMark=0x24700000;
+            public int QueryLoops968(int channel)
+            {
+                var count=clock.IsReplay?null:live as ISys4NativeSoundLoopQuery968??throw new NotSupportedException("The Sound owner has no loop count.");
+                var index=input();clock.PrepareAudio(index,2);
+                clock.Next(index,Purpose.SoundQueryChannel,LoopMark|unchecked((uint)channel));
+                return unchecked((int)clock.Next(index,Purpose.SoundQueryResult,
+                    count==null?null:unchecked((uint)count.QueryLoops968(channel))).Value);
             }
         }
         internal bool VoiceEnded(int input,Func<bool>? live=null)

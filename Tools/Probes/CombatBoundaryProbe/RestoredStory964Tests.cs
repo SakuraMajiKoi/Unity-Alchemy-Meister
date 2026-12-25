@@ -16,8 +16,8 @@ internal static class RestoredStory964Tests
         ThreadPool.GetMaxThreads(out int maxWorkers,out int maxIo);ThreadPool.SetMinThreads(Math.Min(256,maxWorkers),Math.Min(256,maxIo));
         MenuEntries957Tests.Restore(root,Path.Combine(output,"Save"+slot),slot,(client,mode)=>
         {
-            var p=new MenuEntries957Tests.Player(client);try{result=part.Contains("admission")?Admission(client):Play(client,p,row,scene,filter,part.Contains("mutevoice"),part.Contains("noslide"));}
-            finally{var s=client.Session.RestoredStory964;Console.WriteLine("AT "+client.Session.Core.Vm.NativeRestoreActiveSource857+" faulted="+client.Session.Core.Vm.NativeRestoreFaulted817+(s==null?"":" admitted="+string.Join(",",s.Admitted)+" pictures="+s.Pictures+" pictureWorst="+s.PictureWorstMilliseconds.ToString("F1")+" preparationWorst="+s.PreparationWorstMilliseconds.ToString("F0")));
+            var p=new MenuEntries957Tests.Player(client);var voices968=new VoiceSession968Tests.Watch(client);try{result=part.Contains("admission")?Admission(client):Play(client,p,row,scene,filter,part.Contains("mutevoice"),part.Contains("noslide"));}
+            finally{Console.WriteLine(voices968.Report());voices968.Detach();var s=client.Session.RestoredStory964;Console.WriteLine("AT "+client.Session.Core.Vm.NativeRestoreActiveSource857+" faulted="+client.Session.Core.Vm.NativeRestoreFaulted817+(s==null?"":" admitted="+string.Join(",",s.Admitted)+" pictures="+s.Pictures+" pictureWorst="+s.PictureWorstMilliseconds.ToString("F1")+" preparationWorst="+s.PreparationWorstMilliseconds.ToString("F0")));
                 foreach(var x in p.Slow.OrderByDescending(x=>double.Parse(x[(x.IndexOf(" ms=")+4)..].Split(' ')[0],System.Globalization.CultureInfo.InvariantCulture)).Take(8))Console.WriteLine("SLOW "+x);}
             p.Detach();
         },sceneSafety964:filter);

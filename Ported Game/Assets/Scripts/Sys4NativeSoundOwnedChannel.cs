@@ -24,7 +24,7 @@ internal interface ISys4NativeSoundChannelDevice : ISys4NativeSoundBufferPlaybac
 // Fresh-channel healthy path of0048B400/48BB00,48BAB0/48BFC0.
 // The bank supplies the same gate to load/start/refill/destruction. Physical
 // setup, error outputs, transport and producer persistence remain explicit.
-internal sealed class Sys4NativeSoundOwnedChannel : ISys4NativeSoundLoadChannel
+internal sealed class Sys4NativeSoundOwnedChannel : ISys4NativeSoundLoadChannel, ISys4NativeSoundLoopCount968
 {
     private readonly ISys4NativeSoundChannelDevice device;
     private readonly Sys4NativeSoundBankGate gate;
@@ -42,6 +42,7 @@ internal sealed class Sys4NativeSoundOwnedChannel : ISys4NativeSoundLoadChannel
     internal Sys4NativeSoundBufferPlayback Playback => playback ?? throw new NotSupportedException("Sound buffer format is not prepared.");
     internal Sys4NativeSoundStreamRefill Stream => stream ?? throw new NotSupportedException("Sound stream is not prepared.");
     public int Playing2460 => playback?.Playing2460 ?? 0; //0048B400 explicitly writes zero.
+    public int Loops2470 => playback?.Loops2470 ?? 0; //0048B4B0 writes zero.
 
     private void RequireLive()
     {

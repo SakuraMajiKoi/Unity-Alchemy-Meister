@@ -19,17 +19,16 @@ public sealed partial class Sys4Vm
     //admitted; this is a closed single-key reconstruction slice.
     private void ApplyNativeReadTextSkipValue720(int value)=>TextState.Configuration720.SetReadTextSkip(value);
 
-    internal Sys4NativeInitializationResult718 RunNativeSaveInitialization720(int instructionLimit)
+    internal Sys4NativeInitializationResult718 RunNativeSaveInitialization720(int instructionLimit,bool admitted=false)
     {
-        var validation=RunNativeSaveInitialization718(instructionLimit<0?instructionLimit:0);
-        if(instructionLimit==0)return validation;
+        if(!admitted){var validation=RunNativeSaveInitialization718(instructionLimit<0?instructionLimit:0);if(instructionLimit==0)return validation;}
         using var execution=EnterIntegerCaptureExecution();
         int executed=0;
         Sys4NativeInitializationResult718 Stop(Sys4NativeInitializationStop718 reason,uint opcode)=>
             new(reason,executed,_instructionPointer,opcode);
         while(executed<instructionLimit)
         {
-            var previous=RunNativeSaveInitialization719(instructionLimit-executed);executed+=previous.Executed;
+            var previous=RunNativeSaveInitialization719(instructionLimit-executed,true);executed+=previous.Executed;
             if(previous.Stop!=Sys4NativeInitializationStop718.UnadmittedOpcode||previous.Opcode!=0x1ca)
                 return Stop(previous.Stop,previous.Opcode);
             var instruction=_instructionsByOffset![_instructionPointer];

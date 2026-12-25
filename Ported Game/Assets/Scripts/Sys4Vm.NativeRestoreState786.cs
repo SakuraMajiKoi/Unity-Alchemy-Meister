@@ -5,16 +5,16 @@ namespace Kamidori.Scripting
 public sealed partial class Sys4Vm
 {
     private bool nativeRestoreStateFaulted786;
-    internal Sys4NativeInitializationResult718 RunNativeRestoreState786(int instructionLimit,int maximumEraseSpan)
+    internal Sys4NativeInitializationResult718 RunNativeRestoreState786(int instructionLimit,int maximumEraseSpan,bool admitted=false)
     {
-        RunNativeSaveInitialization718(instructionLimit<0?instructionLimit:0);
+        if(!admitted||maximumEraseSpan<0||nativeRestoreStateFaulted786)RunNativeSaveInitialization718(instructionLimit<0?instructionLimit:0);
         if(maximumEraseSpan<0)throw new ArgumentOutOfRangeException(nameof(maximumEraseSpan));
         if(nativeRestoreStateFaulted786)throw new InvalidOperationException("Faulted restore state cannot retry.");
         using var execution=EnterIntegerCaptureExecution();int executed=0;
         Sys4NativeInitializationResult718 Stop(Sys4NativeInitializationStop718 reason,uint op)=>new(reason,executed,_instructionPointer,op);
         while(executed<instructionLimit)
         {
-            var prior=RunNativeRestoreControl785(instructionLimit-executed,maximumEraseSpan);executed+=prior.Executed;
+            var prior=RunNativeRestoreControl785(instructionLimit-executed,maximumEraseSpan,true);executed+=prior.Executed;
             if(prior.Stop!=Sys4NativeInitializationStop718.UnadmittedOpcode||prior.Opcode is not (0x1bb or 0x80 or 0x1ad or 0x137 or 0x131 or 0x1b6 or 0x19a or 0x1cb or 0x243 or 0x101 or 0x19c or 0x258 or 0x259 or 0x7b or 0x90 or 0x97 or 0x93 or 0x94))return Stop(prior.Stop,prior.Opcode);
             var at=_instructionsByOffset![_instructionPointer];
             int count=at.Opcode is 0x1ad or 0x243 or 0x101 or 0x19c or 0x259 or 0x93 or 0x94?0:at.Opcode==0x90?7:at.Opcode==0x97?5:at.Opcode is 0x258 or 0x7b?2:1;

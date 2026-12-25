@@ -13,7 +13,7 @@ namespace Kamidori.Runtime
 {
 // The guarded two-process test in a player. Input only, through the same input
 // guards as a user. save: one visible change (Workshop synthesis or one Town
-// day), the authored save menu, back to the main menu, quit. load: compares the
+// day; 968: none in Map and Field), the authored save menu, back to the main menu, quit. load: compares the
 // loaded state with the first process, then the ordinary action of 834, quit.
 // title: both in one process. After the save it presses the Title entry of the
 // Town menu; 009 opens a new Title and a second driver loads the slot there.
@@ -58,7 +58,7 @@ internal sealed class Sys4CanonicalSaveDriver956:ISys4CanonicalRestoreDriver932
         candidate=value;var vm=Session.Core.Vm;before=State(vm);
         if(!load)
         {
-            if(Mode!=Sys4CanonicalRestoreModes837.Town&&Mode!=Sys4CanonicalRestoreModes837.Workshop871)throw new InvalidOperationException("The save test starts in Town or Workshop.");
+            if(!Sys4Vm.SaveMenuMode956(Mode))throw new InvalidOperationException("The save test starts in Town, Workshop, Map or Field.");
             UnityEngine.Debug.Log("CANONICAL_SAVE956_TEST_START slot="+request.Slot+" mode="+G(vm,0)+" day="+Day(vm)+" money="+G(vm,Money)+" items="+ItemCount(vm)+" stateSha256="+before);return;
         }
         var expected=File.ReadAllLines(Expected);string dat=Hash(saves.ReadSlot(request.Slot)??throw new IOException("The saved slot is missing."));
@@ -90,7 +90,7 @@ internal sealed class Sys4CanonicalSaveDriver956:ISys4CanonicalRestoreDriver932
         if(stage==1&&travel!=null)frames964!.Observe(view,vm,t);else if(party!=null&&stage==1)ObserveParty963(view,t);
         if(Sys4CanonicalFrameHost.IsBlockedHostPass(t)||Sys4CanonicalFrameHost.IsInstructionBudgetPass(t))return;
         bool ready=Sys4CanonicalRestoreModes837.Ready(ModeNow,t);
-        if(stage==0){if(!ready)return;if(ring963!=0)LoadTimes963();if(drive964!=Sys4CanonicalDrive964.Route.None)Sys4CanonicalDrive964.Times(1);Session.Clock!.StopRecordingForDevelopmentLive();if(read964){press964=new CanonicalPress964(snapshot=>input=snapshot);stage=6;return;}Change(vm,t);stage=1;return;} // The clock policy of the manual session.
+        if(stage==0){if(!ready)return;if(ring963!=0)LoadTimes963();if(drive964!=Sys4CanonicalDrive964.Route.None)Sys4CanonicalDrive964.Times(1);Session.Clock!.StopRecordingForDevelopmentLive();if(read964){press964=new CanonicalPress964(snapshot=>input=snapshot);stage=6;return;}if(Direct968){BeginSave968();return;}Change(vm,t);stage=1;return;} // The clock policy of the manual session.
         if(stage==1)
         {
             if(travel!=null){travel.Step(t);if(!travel.Completed||!ready)return;FinishTravel964(vm);}
@@ -99,7 +99,7 @@ internal sealed class Sys4CanonicalSaveDriver956:ISys4CanonicalRestoreDriver932
             else{day!.Step(vm,trace!,updates);if(!day.Complete||!ready||G(vm,Sys4CanonicalRestoreAction829.ElapsedDays)!=candidate.Outcome.Client.ExpectedDays+1)return;}
             string changed=State(vm);if(changed==before&&drive964!=Sys4CanonicalDrive964.Route.Story)throw new InvalidOperationException("The ordinary action changed nothing.");
             UnityEngine.Debug.Log("CANONICAL_SAVE956_TEST_CHANGED mode="+G(vm,0)+" day="+Day(vm)+" money="+G(vm,Money)+" items="+ItemCount(vm)+" stateSha256="+changed);before=changed;
-            craft?.Dispose();trace?.Detach();route=new CanonicalSave956(Session,CanonicalInputTimes963.Watch(snapshot=>input=snapshot),()=>Session.RestoreNativePresents827);route.Save(request.Slot);stage=2;return;
+            BeginSave968();return;
         }
         if(stage==6){Next964(t);return;}
         if((stage<=3||stage==5)&&!route!.Completed)route.Step(t);
@@ -123,6 +123,12 @@ internal sealed class Sys4CanonicalSaveDriver956:ISys4CanonicalRestoreDriver932
         UnityEngine.Debug.Log("CANONICAL_SAVE956_TEST_CONTINUED menu="+route!.Idle+" updates="+updates+" sha256="+Hash(raw)+" sameState=True ordinaryInput=True");
         if(request.Test==Sys4DevelopmentSaves956.Test.Title){route.Title();stage=5;return;}
         stage=9;route.Dispose();End963();Quit();
+    }
+    // Map and Field are saved as they were loaded; the second process then acts in them (834).
+    private bool Direct968=>ring963==0&&drive964==Sys4CanonicalDrive964.Route.None&&Mode is Sys4CanonicalRestoreModes837.Map or Sys4CanonicalRestoreModes837.Field855;
+    private void BeginSave968()
+    {
+        craft?.Dispose();trace?.Detach();route=new CanonicalSave956(Session,CanonicalInputTimes963.Watch(snapshot=>input=snapshot),()=>Session.RestoreNativePresents827);route.Save(request.Slot);stage=2;
     }
     private void Travel964(){frames964=new Sys4CanonicalDriveFrames964(report,"travel");travel=new CanonicalTravel964(Session,snapshot=>input=snapshot,drive964==Sys4CanonicalDrive964.Route.Story);}
     private void FinishTravel964(Sys4Vm vm)

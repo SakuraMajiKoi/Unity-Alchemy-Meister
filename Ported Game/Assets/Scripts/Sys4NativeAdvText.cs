@@ -714,15 +714,20 @@ public sealed partial class Sys4Vm
     {
         if(NativeField59390==0)return null;
         var voice=VoiceTextPlaybackState;
-        if(voice.NativeField7208C!=0&&voice.NativeField14918!=0)
-            throw new NotSupportedException("Native loop-voice Auto completion manager5D4/2470 remains unrecovered");
         //44CA20 disables;44CA30 restarts only a previously disabled timer.
         if(nativeHistoryNavigation72078!=0)NativeAutoTimer63784.Disabled=true;
         else if(NativeAutoTimer63784.Disabled)
         {NativeAutoTimer63784.Disabled=false;NativeAutoTimer63784.Start(TimerState.ObserveNativeDeadlineOrigin(),NativeAutoDuration(false));}
         if(voice.NativeField7208C!=0)
         {
-            if(voice.HasSoundReceiver786)
+            if(voice.NativeField14918!=0)
+            {
+                //004118CA..004118E4: a looped voice counts as heard once its decoder went back to the start; without a player it waits.
+                if(!voice.HasCanonicalSoundReceiver786||!AudioState.NativeSoundPlayingRecorded)
+                    throw new NotSupportedException("Native Auto wait of a looped voice requires the recorded channel12 owner");
+                if(AudioState.QueryChannelLoops968(12)<=0)return null;
+            }
+            else if(voice.HasSoundReceiver786)
             {
                 if(!AudioState.NativeSoundPlayingRecorded)throw new NotSupportedException("Native Auto voice wait requires recorded channel12 owner");
                 if(AudioState.QueryChannelPlaying(12))return null;

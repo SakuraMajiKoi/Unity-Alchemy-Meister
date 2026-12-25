@@ -15,7 +15,7 @@ namespace Kamidori.Scripting
 // only if it matches that transcript's next entry exactly (operation, argument, input bytes; CommitInput carries the resource bytes, so content is verified too). When a
 // transcript is exhausted the codec adopts the prepared worker, which executed exactly those calls. On any mismatch a fresh worker re-executes the calls matched so far and
 // the live call proceeds on it. Results are therefore identical to an unprepared load by construction; only where the decode cost is paid moves.
-internal sealed class Sys4NativeOggPreparedStreams : IDisposable
+internal sealed partial class Sys4NativeOggPreparedStreams : IDisposable
 {
     private enum Op { Sync, Reserve, Commit, PageOut, PageSerial, InitStream, InitInfo, InitComments, PageIn, PacketOut, HeaderIn, Channels, Rate, InfoDiag, InitSynthesis, InitBlock,
         ClearStream, ClearBlock, ClearSynthesis, ClearComments, ClearInfo, CleanupDiag, ResetSync, ClearSyncStorage, HeaderFailure, Consume, PcmOut, Synthesis, BlockIn, PageEof,
@@ -35,6 +35,15 @@ internal sealed class Sys4NativeOggPreparedStreams : IDisposable
         internal Sys4NativePcmPrecision InitialPrecision;
         internal string Name = "";
         internal bool Claimed;
+        // 968: a voice, read while its rest is still recorded. It keeps no worker and is never used up.
+        internal bool Kept; private bool complete; internal long Bytes968;
+        internal void Add(Entry e) { lock (Entries) { Entries.Add(e); Bytes968 += 64 + (e.Input?.Length ?? 0) + (e.Pcm == null || e.Pcm.Length == 0 ? 0 : e.Pcm.Length * e.Pcm[0].Length * 4L); if (Kept) System.Threading.Monitor.PulseAll(Entries); } }
+        internal void Complete968() { lock (Entries) { complete = true; System.Threading.Monitor.PulseAll(Entries); } }
+        internal Entry? At(int index)
+        {
+            if (!Kept) return index < Entries.Count ? Entries[index] : null;
+            lock (Entries) { while (index >= Entries.Count && !complete) System.Threading.Monitor.Wait(Entries); return index < Entries.Count ? Entries[index] : null; }
+        }
     }
 
     private readonly Func<Sys4NativeOggCodecWorker> fresh;
@@ -255,7 +264,7 @@ internal sealed class Sys4NativeOggPreparedStreams : IDisposable
         lock (gate) { if (adopted) Adopted++; if (rebuilt) Rebuilt++; ReplayedCalls += replayed; Outcomes.Add(t.Name + ":" + outcome); }
     }
 
-    private bool TryClaim(Transcript t) { lock (gate) { if (t.Claimed || disposed) return false; t.Claimed = true; return true; } }
+    private bool TryClaim(Transcript t) { lock (gate) { if (t.Claimed || disposed) return false; if (t.Kept) return true; t.Claimed = true; return true; } }
 
     // Unclaimed prepared workers are retired with their transcripts.
     public void Dispose()
@@ -273,6 +282,7 @@ internal sealed class Sys4NativeOggPreparedStreams : IDisposable
         }
         try
         {
+        RetireKept968();
         // Include faulted/canceled tasks, not only still-running work. A timeout
         // cannot authorize disposal of the downstream bank/pool/window.
         Sys4OwnedTaskRetirement.JoinAndRetire(all,retirementDeadlineMilliseconds,
@@ -310,7 +320,7 @@ internal sealed class Sys4NativeOggPreparedStreams : IDisposable
     {
         private readonly Transcript t; private readonly Sys4NativeOggCodecWorker w; private byte[]? reserved;
         internal RecordingCodec(Transcript transcript) { t = transcript; w = transcript.Worker; }
-        private int Add(Op op, int argument, int result, byte[]? input = null, float[][]? pcm = null) { t.Entries.Add(new Entry { Op = op, Argument = argument, Input = input, Result = result, Pcm = pcm }); return result; }
+        private int Add(Op op, int argument, int result, byte[]? input = null, float[][]? pcm = null) { t.Add(new Entry { Op = op, Argument = argument, Input = input, Result = result, Pcm = pcm }); return result; }
         public void InitializeSync() { w.InitializeSync(); Add(Op.Sync, 0, 0); }
         public byte[] ReserveInput4096() { reserved = w.ReserveInput4096(); Add(Op.Reserve, 0, 0); return reserved; }
         public void CommitInput(uint bytes) { var input = reserved!.AsSpan(0, checked((int)bytes)).ToArray(); w.CommitInput(bytes); Add(Op.Commit, unchecked((int)bytes), 0, input); }
@@ -366,15 +376,19 @@ internal sealed class Sys4NativeOggPreparedStreams : IDisposable
             precision = candidates[0].InitialPrecision; // every prepared worker is started by the same fresh-worker owner, before its recording
         }
 
+        private static readonly Entry Cleared968 = new Entry();
         // One call: replayed while it matches a transcript, live on the current worker otherwise. Returns the recorded entry when replayed.
         private Entry? Step(Op op, int argument, byte[]? input)
         {
             if (target != null) return null;
             var index = matched.Count;
-            var still = candidates.Where(t => !(t.Claimed && !ReferenceEquals(t, claimed)) && index < t.Entries.Count && t.Entries[index].Matches(op, argument, input)).ToList();
+            var still = candidates.Where(t => !(t.Claimed && !ReferenceEquals(t, claimed)) && t.At(index)?.Matches(op, argument, input) == true).ToList();
             if (still.Count == 0)
             {
                 if (dry) throw new InvalidOperationException("Prepared stream dry replay diverged from its recording at call " + index + ".");
+                // 968: the end of a recorded voice clears codec state that only the recording had; no worker is needed for that.
+                if (claimed != null && claimed.Kept && op is Op.ClearStream or Op.ClearBlock or Op.ClearSynthesis or Op.ClearComments or Op.ClearInfo or Op.ClearSyncStorage or Op.CleanupDiag or Op.ResetSync)
+                { matched.Add((op, argument, input)); return Cleared968; }
                 Rebuild(); return null;
             }
             candidates = still;
@@ -385,9 +399,9 @@ internal sealed class Sys4NativeOggPreparedStreams : IDisposable
                 if (claimed == null) { Rebuild(); return null; }
                 candidates = new List<Transcript> { claimed };
             }
-            var entry = candidates[0].Entries[index];
+            var entry = candidates[0].At(index)!;
             matched.Add((op, argument, input));
-            if (!dry && claimed != null && matched.Count == claimed.Entries.Count) { target = claimed.Worker; owner.Claimed(claimed, "adopted", true, false, matched.Count); }
+            if (!dry && claimed != null && !claimed.Kept && matched.Count == claimed.Entries.Count) { target = claimed.Worker; owner.Claimed(claimed, "adopted", true, false, matched.Count); }
             return entry;
         }
 
@@ -432,7 +446,8 @@ internal sealed class Sys4NativeOggPreparedStreams : IDisposable
                 }
             }
             target = worker;
-            if (claimed != null) { owner.Claimed(claimed, "rebuilt-after-" + matched.Count, false, true, matched.Count); claimed.Worker.Discard(); }
+            if (claimed != null && claimed.Kept) owner.Claimed(claimed, "voice-rebuilt-after-" + matched.Count, false, true, matched.Count);
+            else if (claimed != null) { owner.Claimed(claimed, "rebuilt-after-" + matched.Count, false, true, matched.Count); claimed.Worker.Discard(); }
             else owner.Claimed(new Transcript { Name = "(no transcript)" }, "rebuilt-after-" + matched.Count, false, true, matched.Count);
         }
         private bool reservedFromScratch; // the caller's current input reservation is the replay scratch, not the live worker's
@@ -505,6 +520,7 @@ internal sealed class Sys4NativeOggPreparedStreams : IDisposable
         {
             if (dry) return; // the dry decoder is dropped, never destroyed; the transcript's worker stays with the transcript
             if (target != null) { target.Dispose(); return; }
+            if (claimed != null && claimed.Kept) return;
             // Retired before any mismatch or adoption: the claimed worker's state is ahead of this decoder's and is abandoned.
             if (claimed != null) { owner.Claimed(claimed, "retired-unadopted", false, false, matched.Count); claimed.Worker.Discard(); }
         }

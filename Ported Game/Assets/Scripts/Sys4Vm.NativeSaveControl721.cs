@@ -13,15 +13,14 @@ public sealed partial class Sys4Vm
         TransitionState.ClearNativeControlFlag(0x08000000u);
         TextState.NativeField13DC=0;TextState.NativeField5938C=0;TextState.NativeField71F28=0;
     }
-    internal Sys4NativeInitializationResult718 RunNativeSaveInitialization721(int instructionLimit)
+    internal Sys4NativeInitializationResult718 RunNativeSaveInitialization721(int instructionLimit,bool admitted=false)
     {
-        var validation=RunNativeSaveInitialization718(instructionLimit<0?instructionLimit:0);
-        if(instructionLimit==0)return validation;
+        if(!admitted){var validation=RunNativeSaveInitialization718(instructionLimit<0?instructionLimit:0);if(instructionLimit==0)return validation;}
         using var execution=EnterIntegerCaptureExecution();int executed=0;
         Sys4NativeInitializationResult718 Stop(Sys4NativeInitializationStop718 reason,uint opcode)=>new(reason,executed,_instructionPointer,opcode);
         while(executed<instructionLimit)
         {
-            var previous=RunNativeSaveInitialization720(instructionLimit-executed);executed+=previous.Executed;
+            var previous=RunNativeSaveInitialization720(instructionLimit-executed,true);executed+=previous.Executed;
             if(previous.Stop!=Sys4NativeInitializationStop718.UnadmittedOpcode||previous.Opcode is not (0x19b or 0x1a7 or 0x1a8))return Stop(previous.Stop,previous.Opcode);
             var instruction=_instructionsByOffset![_instructionPointer];int count=instruction.Opcode==0x1a7?1:0;
             if(instruction.ArgumentCount!=count)return Stop(Sys4NativeInitializationStop718.UnadmittedOperand,instruction.Opcode);

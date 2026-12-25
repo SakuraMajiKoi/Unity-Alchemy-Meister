@@ -1041,16 +1041,16 @@ public sealed partial class Sys4Vm
         if(!_nativeInstructionBudgetContinuation)
         {
         if(nativeTimingEnabled&&BeginRecordedTimingPass() is {} pendingShort)return pendingShort;
-        if(_nativeVoiceEnded!=null)
-            AudioState.PollNativeBgm(_nativeVoiceEnded,VoiceTextPlaybackState.NativeField72094,
-                VoiceTextPlaybackState.NativeField72098);
         if (NativeHostField635D8 == 0 || (NativeHostFlagsA5198 & 0x400u) != 0)
         {
             UpdateVoicePresentationSuppression();
             AudioState.DelayedChannels.Advance(unchecked((uint)TimerState.VirtualTimeMilliseconds), AudioState);
             if (DelayedVoiceState.Advance(unchecked((uint)TimerState.VirtualTimeMilliseconds),
                 VoiceTextPlaybackState, AudioState))
+            {
+                VoiceTextPlaybackState.LowerMusic968(AudioState, TransitionState); // 00411C8C
                 VoiceTextPlaybackState.ApplyDelayedPlaybackActivity();
+            }
         }
         var presentationClock = unchecked((uint)TimerState.VirtualTimeMilliseconds);
         if(!_movieInstructionContinuation || MovieRuntime is not ISys4AuthoredMoviePass authoredMovies ||
@@ -1068,6 +1068,11 @@ public sealed partial class Sys4Vm
             SceneEntityState.UpdateAnimations(presentationClock);
         }
         if(_nativeConfiguredViewState==null)FieldRenderState.UpdateAnimations(presentationClock);
+        // 00411A40: delayed effects, delayed voice (00411C81), movies and drawing come first,
+        // then the music return and fade (00412048..EC), then the waits.
+        if(_nativeVoiceEnded!=null)
+            AudioState.PollNativeBgm(_nativeVoiceEnded,VoiceTextPlaybackState.NativeField72094,
+                VoiceTextPlaybackState.NativeField72098);
         if(nativeTimingEnabled&&PollRecordedTimingWait() is {} pendingWait)return pendingWait;
         if(_nativeGraphicsWaitHost!=null&&PollNativeGraphicsWait() is {} graphicsWait)return graphicsWait;
         if(_nativeTargetTransition!=null&&PollNativeTargetTransition() is {} transitionWait)return transitionWait;
@@ -1733,11 +1738,11 @@ public sealed partial class Sys4Vm
         if (instruction.Opcode is 0xB4 or 0xB5 or 0xB6 or 0xB7 or 0xB8 or 0xB9 or 0xBA or 0xBF or
             0xC0 or 0xC2 or 0xC5 or 0xC6 or 0xC7)
             return TryAudioInstruction(instruction, out error);
-        if (instruction.Opcode == 0xC4)
+        if (instruction.Opcode is 0xC4 or 0x1BD)
             return TryVoicePlaybackInstruction(instruction, out error);
         if (instruction.Opcode is 0x1BC or 0x1BF or 0x1CF or 0x1D5)
             return TryVoiceTextPlaybackInstruction(instruction, out error);
-        if (instruction.Opcode == 0x1BE)
+        if (instruction.Opcode is 0x1BE or 0x1C4)
             return TrySoundChannelPlayingInstruction(instruction, out error);
         if (instruction.Opcode == 0x1D2)
             return TryDisplaySlotInstruction(instruction, out error);
@@ -4235,6 +4240,16 @@ public sealed partial class Sys4Vm
     private bool TrySoundChannelPlayingInstruction(Sys4Instruction instruction, out string? error)
     {
         error = null;
+        if (instruction.Opcode == 0x1C4)
+        {
+            // 00429530: 1 while the voice channel plays, 0 otherwise or without Sound; silent and looped voices count.
+            if (instruction.ArgumentCount != 1) { error = $"query-voice-playing expects 1 argument, got {instruction.ArgumentCount}"; return false; }
+            EntryControlState.SetProgress(3);
+            if (!VoiceTextPlaybackState.HasSoundReceiver786) return TryWrite(instruction.Argument(0), 0, ref error);
+            if (TimerState.NativeClockEnabled && !AudioState.NativeSoundPlayingRecorded)
+            { error = "Native sound query requires the shared recorded Sound channel owner."; return false; }
+            return TryWrite(instruction.Argument(0), AudioState.QueryChannelPlaying(12) ? 1 : 0, ref error);
+        }
         if (instruction.ArgumentCount != 2)
         {
             error = $"query-sound-channel-playing expects 2 arguments, got {instruction.ArgumentCount}";
@@ -4290,15 +4305,16 @@ public sealed partial class Sys4Vm
         if (error != null)
             return false;
         var textSkipActive = (TransitionState.NativeControlFlags & 0x08000000) != 0;
-        VoiceTextPlaybackState.BeginVoice(voiceId, textSkipActive, AudioState, TransitionState);
+        int loopMode = instruction.Opcode == 0x1BD ? 1 : 0;
+        VoiceTextPlaybackState.BeginVoice(voiceId, textSkipActive, AudioState, TransitionState, loopMode);
         if (TbState == 0)
         {
             if(nativeAdvLayouts!=null)
             {
                 var recordedVoice=Read(instruction.Argument(0),out error);if(error!=null)return false;
-                nativeAdvLayouts.AddHistoryMetadata(0,0x40000000u,recordedVoice,0);
+                nativeAdvLayouts.AddHistoryMetadata(0,0x40000000u,recordedVoice,loopMode);
             }
-            else DisplaySlotState.EnqueueVoice(0, voiceId);
+            else DisplaySlotState.EnqueueVoice(0, voiceId, loopMode);
         }
         return true;
     }

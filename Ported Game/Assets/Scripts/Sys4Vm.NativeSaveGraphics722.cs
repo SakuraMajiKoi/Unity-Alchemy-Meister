@@ -24,15 +24,14 @@ public sealed partial class Sys4Vm
         var prepared=Sys4NativeSaveGraphics722.CreateDevelopmentModeZero(this,parameters,explicitMode48C);
         nativeSaveGraphics722=prepared;return prepared;
     }
-    internal Sys4NativeInitializationResult718 RunNativeSaveInitialization722(int instructionLimit)
+    internal Sys4NativeInitializationResult718 RunNativeSaveInitialization722(int instructionLimit,bool admitted=false)
     {
-        var validation=RunNativeSaveInitialization718(instructionLimit<0?instructionLimit:0);
-        if(instructionLimit==0)return validation;
+        if(!admitted){var validation=RunNativeSaveInitialization718(instructionLimit<0?instructionLimit:0);if(instructionLimit==0)return validation;}
         using var execution=EnterIntegerCaptureExecution();int executed=0;
         Sys4NativeInitializationResult718 Stop(Sys4NativeInitializationStop718 reason,uint opcode)=>new(reason,executed,_instructionPointer,opcode);
         while(executed<instructionLimit)
         {
-            var previous=RunNativeSaveInitialization721(instructionLimit-executed);executed+=previous.Executed;
+            var previous=RunNativeSaveInitialization721(instructionLimit-executed,true);executed+=previous.Executed;
             if(previous.Stop!=Sys4NativeInitializationStop718.UnadmittedOpcode||previous.Opcode is not (0x20d or 0x20e))return Stop(previous.Stop,previous.Opcode);
             var instruction=_instructionsByOffset![_instructionPointer];int count=instruction.Opcode==0x20d?1:0;
             if(instruction.ArgumentCount!=count)return Stop(Sys4NativeInitializationStop718.UnadmittedOperand,instruction.Opcode);

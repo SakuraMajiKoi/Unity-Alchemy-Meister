@@ -34,7 +34,7 @@ internal sealed class Sys4CanonicalFonts
     {
         foreach(uint key in new uint[]{0x279,0x27a})
             if(vm.TryGetGlobalString(key,out var value))commands793.PrepareQuery(value);
-        foreach(var at in source.Instructions.Where(i=>i.Opcode==0x192&&i.ArgumentCount==2&&i.Argument(0).Type==5&&i.Argument(0).RawValue is 0x279 or 0x27a&&i.Argument(1).Type==2))
+        foreach(var at in Sys4ScriptSources953.Plan968(source).FontQueries)
             if(source.TryGetDataString(at.Argument(1).RawValue,out var value))commands793.PrepareQuery(value);
     }
     internal readonly List<int> SizedNodes = new();       // reached bold size-22 nodes (GAMESTART hover / SYSTEM4 ADV loop)

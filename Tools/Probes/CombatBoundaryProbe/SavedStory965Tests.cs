@@ -16,10 +16,11 @@ internal static class SavedStory965Tests
         MenuEntries957Tests.Restore(root,Path.Combine(output,"Save"+slot),slot,(client,mode)=>
         {
             if(mode!=1)throw new InvalidDataException("Save "+slot+" is no story save.");
-            var p=new MenuEntries957Tests.Player(client);
+            var p=new MenuEntries957Tests.Player(client);var voices=new VoiceSession968Tests.Watch(client);
             try{result=Play(client,p,end);}
             finally
             {
+                Console.WriteLine(voices.Report());voices.Detach();
                 var s=client.Session;var story=s.RestoredStory964;
                 Console.WriteLine("AT "+s.Core.Vm.NativeRestoreActiveSource857+" faulted="+s.Core.Vm.NativeRestoreFaulted817+(story==null?"":" admitted="+string.Join(",",story.Admitted)+" pictures="+story.Pictures+" pictureWorst="+story.PictureWorstMilliseconds.ToString("F1")+" preparationWorst="+story.PreparationWorstMilliseconds.ToString("F0")));
                 Console.WriteLine("SLOWCOUNT "+p.Slow.Count+" goal="+MenuEntries957Tests.Player.Goal+" worst="+p.Worst.ToString("F1"));

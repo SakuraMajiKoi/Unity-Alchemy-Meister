@@ -40,7 +40,7 @@ internal sealed class Sys4CanonicalRestoredStory964
     {
         if(vm.FrameCount!=0||admitted.Count!=0||vm.NativeSavedSource716(1) is not {} saved||saved.NumericId!=id)
             throw new InvalidOperationException("The saved story belongs to the first frame of its own load.");
-        Admit(id,false);session.RestoredMusic964!.PrepareSavedStory965(saved.Script,place);
+        Admit(id,false);session.RestoredMusic964!.PrepareSavedStory965(saved.Script,place);session.VoiceAhead968?.PrepareStory(saved.Script,place);
         if(!Running)throw new InvalidOperationException("The saved story is not the active source of its load.");
     }
     private Sys4ResolvedScript Admit(int id,bool music=true)

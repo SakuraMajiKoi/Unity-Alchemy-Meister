@@ -22,7 +22,7 @@ internal sealed class Sys4CanonicalLoadAdmission946
     internal const string Flag="--canonical-original-slot";
     internal const int MaximumSlot=(Sys4CanonicalDevelopmentInput.SaveLastPage-Sys4CanonicalDevelopmentInput.SaveFirstPage+1)*Sys4CanonicalDevelopmentInput.SaveRows-1; // 21 authored tabs x 10 rows: 0..209.
     private const int MaximumBytes=64*1024*1024; // Host allocation ceiling of the existing private load, not a native constant.
-    private const int MaximumDay=30; // Same bound as Sys4CanonicalRestoreClient832 and the story profile.
+    internal const int MaximumDay=30; // Same bound as Sys4CanonicalRestoreClient832 and the story profile.
     internal int Slot{get;}
     internal string DatSha{get;}
     internal string IniSha{get;}

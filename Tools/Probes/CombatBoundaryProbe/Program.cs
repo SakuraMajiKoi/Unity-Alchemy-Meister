@@ -275,7 +275,10 @@ if(args.Length==3&&args[2]=="--opcode-reach964"){OpcodeReach964Tests.Run(args[0]
 if(args.Length==3&&args[2]=="--plain-wait965"){WaitVoice965Tests.Wait(args[0],args[1]);return;}
 if(args.Length==3&&args[2]=="--number1c8"){Number1C8Tests.Run();return;}
 if(args.Length==3&&args[2]=="--slide-blur250"){SlideBlur250Tests.Run(args[0]);return;}
-if(args.Length==3&&args[2]=="--voice965"){WaitVoice965Tests.Voice(args[0],false);return;}
+if(args.Length==3&&args[2]=="--voice965"){WaitVoice965Tests.Voice(args[0],false);WaitVoice965Tests.Voice(args[0],true);return;}
+if(args.Length==3&&args[2]=="--voice968"){Voice968Tests.Rules();return;}
+if(args.Length==4&&args[2]=="--voice-session968"){VoiceSession968Tests.Run(args[0],args[1],args[3]);return;}
+if(args.Length==4&&args[2]=="--voice-live968"){VoiceLive968Tests.Run(args[0],args[1],args[3]);return;}
 if(args.Length==3&&args[2]=="--strip-wipe24f"){StripWipe24FTests.Run(args[0],args[1]);return;}
 if(args.Length==3&&args[2]=="--strip-wipe24f-title"){StripWipe24FTests.Title(args[0]);return;}
 if(args.Length==3&&args[2]=="--arena684-audit"){Arena684Audit.Run(args[0],args[1]);return;}

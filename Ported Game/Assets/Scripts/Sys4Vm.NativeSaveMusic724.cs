@@ -51,9 +51,9 @@ public sealed partial class Sys4Vm
         AttachNativeSoundOpens952(sound.Se,sound.Music);
         sound.Se.RestoreSavedIdentities728(nativeSavedSeIdentities729);
     }
-    internal Sys4NativeInitializationResult718 RunNativeSaveInitialization724(int instructionLimit,int maximumEraseSpan)
+    internal Sys4NativeInitializationResult718 RunNativeSaveInitialization724(int instructionLimit,int maximumEraseSpan,bool admitted=false)
     {
-        var previous=RunNativeSaveInitialization723(instructionLimit,maximumEraseSpan);
+        var previous=RunNativeSaveInitialization723(instructionLimit,maximumEraseSpan,admitted);
         //A known saved40C/input projection is insufficient to dispatch native
         //B7: backend/settings/host200/fade/clock reconstruction is still open.
         //Never silently substitute a default, null backend or generic mirror.

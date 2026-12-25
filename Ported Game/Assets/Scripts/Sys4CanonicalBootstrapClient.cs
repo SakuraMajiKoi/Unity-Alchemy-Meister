@@ -293,7 +293,7 @@ internal sealed class Sys4CanonicalBootstrapClient : IDisposable
             Clock=vm=>{var recorded=DevelopmentTiming!=null?DevelopmentTiming.Record(Game.NativeInputOrdinal,vm.TimerState.VirtualTimeMilliseconds):timing.Record(Game.NativeInputOrdinal,vm.TimerState.VirtualTimeMilliseconds);Journal=recorded.Journal;return recorded.Clock;},
             ConstructorRandom=Sys4NativeConstructorRandom.Prepare(ConstructorMilliseconds),
             CatalogInputs=()=>{Catalog=Sys4CanonicalCatalogInputCapture.Capture(settings);return Catalog.CreateInputs();},
-            Sound=sound==null?null:new Sys4CanonicalSession.SoundSeam { Music=sound.Music,Se=sound.Se,Protocol=sound.Protocol,Pcm=sound.PcmSound,MusicSelector=sound.Config.Music,VoiceEnabled414=sound.Config.VoiceEnabled414,StoredInput739=host.StoredSoundInput739 },
+            Sound=sound==null?null:new Sys4CanonicalSession.SoundSeam { Music=sound.Music,Se=sound.Se,Voice968=sound.Voice968,Protocol=sound.Protocol,Pcm=sound.PcmSound,MusicSelector=sound.Config.Music,VoiceEnabled414=sound.Config.VoiceEnabled414,StoredInput739=host.StoredSoundInput739 },
             PresentHooks=host.PresentHooks,TransitionReports=host.TransitionReports,MovieHelper=host.MovieHelper,
             ScriptParsed=host.ScriptParsed,ScriptIdentities=Inputs.Scripts,ScenarioLoaded=load=>{
                 // Already source-admitted parse-only closure, before returning
@@ -353,6 +353,7 @@ internal sealed class Sys4CanonicalBootstrapClient : IDisposable
             // map-images) so the worker decodes overlap the main-thread text preparation; joined here, where it used to run.
             // 964: no longer joined here. As in the engine, the start does not wait for music that nobody plays yet: every authored use
             // (scenario, selected battle music) still joins its own track, and a track that is not ready is decoded by its live start.
+            Prepared.VoiceAhead968=new Sys4CanonicalVoiceAhead968(Prepared,sound!);
             startMusic964=earlyMusic??loopMusic!.Start(MusicIds(Prepared.Closure));sound!.Streams.AllowUnusedFailure965(startMusic964);
             host.StageReached?.Invoke("music-prepared");
         }
@@ -374,7 +375,7 @@ internal sealed class Sys4CanonicalBootstrapClient : IDisposable
             var admitted=Prepared.Closure.TryGetValue(id,out var supplied)&&load.ReplayOrigin702?.OwnsPreparedMusic702(Prepared.Core.Vm,supplied)==true;
             if(!admitted)RegisteredSources?.DemandNumeric(id);
             if(!Prepared.Closure.TryGetValue(id,out var resolved))throw new InvalidOperationException("Admitted scenario script is unavailable for literal music preparation.");
-            loopMusic.PrepareScript(resolved.Script);
+            loopMusic.PrepareScript(resolved.Script);Prepared.VoiceAhead968?.PrepareStory(resolved.Script,-1);
         }
     }
     // 671D (FB-037): FIELD 0x8D5E..0x8DE6 selects battle music as 32 + max(|G2B66AC[definition]|) of both battlers (4 -> 8; 0 -> literal 32/31).

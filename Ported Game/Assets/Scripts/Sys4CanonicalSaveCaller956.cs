@@ -7,8 +7,8 @@ using Kamidori.Scripting;
 namespace Kamidori.Runtime
 {
 // Which rows and commands of the authored SAVE menu are open to the development
-// saves of 956. Saving: any of the 200 numbered rows, from a restored Town or
-// Workshop. Loading: an own slot, from the Title only. Everything else that can
+// saves of 956. Saving: any of the 200 numbered rows, from the Town, Workshop,
+// Map or Field (968) of a restored session. Loading: an own slot, from the Title only. Everything else that can
 // change a slot (clear, copy, move, the automatic-save page) stays refused.
 internal static class Sys4CanonicalSaveCaller956
 {

@@ -48,7 +48,7 @@ internal sealed class Sys4NativeSaveSound738
     private Sys4NativeSaveSound738(Sys4Vm vm,Sys4CanonicalSoundHost sound,Sys4NativeSoundInput724 input,ISys4RecordedNativeSoundPlayingQuery? recorded788)
     {
         owner817=vm;Sound=sound;Input=Sys4NativeStartupSoundConfig.FromCompleteStoredInput725(input);
-        vm.VoiceTextPlaybackState.AttachCanonicalSoundReceiver786(sound.PcmSound);
+        vm.VoiceTextPlaybackState.AttachCanonicalSoundReceiver786(sound.PcmSound);vm.VoiceTextPlaybackState.AttachNativeVoice968(sound.Voice968);
         Settings=new Sys4NativeSoundSettings(sound.Protocol,sound.PcmSound,sound.Se,vm.VoiceTextPlaybackState,
             BootMovieCount,BootFlags,Input.Music,sound.Music as Sys4NativeMusicBackends,()=>vm.AudioState.NativeBgm);
         try

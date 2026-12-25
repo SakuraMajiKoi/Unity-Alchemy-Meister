@@ -18,7 +18,7 @@ internal static class NativeCallerSound739Tests
             int Read(string k)=>input.TryRead(k,out int value)?value:throw new InvalidDataException("Missing original input");
             using var sound=new Sys4CanonicalSoundHost(vfs,authored,worker,"e09309c56d34c91c454fae988559ce840792ce21934446e330cf24ae98d74f0b",codec,IntPtr.Zero,true,true,Sys4NativePcmPrecision.Single24,input);
             var vm=new Sys4Vm();var clock=WorkspaceHostClockJournal.Record(0,0,()=>17u,_=>{}).Clock; // Synthetic clock, never native epoch evidence.
-            var seam=new Sys4CanonicalSession.SoundSeam{Music=sound.Music,Se=sound.Se,Protocol=sound.Protocol,Pcm=sound.PcmSound,MusicSelector=sound.Config.Music,VoiceEnabled414=sound.Config.VoiceEnabled414,StoredInput739=input};
+            var seam=new Sys4CanonicalSession.SoundSeam{Music=sound.Music,Se=sound.Se,Voice968=sound.Voice968,Protocol=sound.Protocol,Pcm=sound.PcmSound,MusicSelector=sound.Config.Music,VoiceEnabled414=sound.Config.VoiceEnabled414,StoredInput739=input};
             seam.Attach(vm,clock,()=>0,()=>0);
             Sys4NativeLoadSoundCoherence739.Require(vm,sound,input);checks++;
             Check(vm.AudioState.NativeBgm==null&&vm.AudioState.NativeSoundSettingsAttached738&&vm.AudioState.NativeSoundPlayingAttached,"stored setup before facade on same live canonical AudioState");
@@ -38,6 +38,11 @@ internal static class NativeCallerSound739Tests
             music.Selector408=-1;Refuse(()=>Sys4NativeLoadSoundCoherence739.Require(vm,sound,input),"changed music selector");music.Selector408=Read("Music");
             Sys4NativeLoadSoundCoherence739.Require(vm,sound,input);checks++;
             Check(sound.Protocol.Master530==Read("Volume0")&&sound.Protocol.ReadBaseVolume(11)==Read("Volume1")&&paired==Read("Volume1"),"original gains preserved after negative admissions");
+            // A session started from the Title binds the same voice manager: 0xC4 plays channel 12, 0x1BC stops it.
+            Check(vm.VoiceTextPlaybackState.HasNativeVoice968&&!vm.AudioState.QueryChannelPlaying(12)&&sound.Protocol.ReadKnownChannel(12)==null,"voice manager bound, no voice started");
+            WaitVoice965Tests.Run(vm,0xC4,0x3A);bool on=vm.VoiceTextPlaybackState.NativeField14914!=0;
+            Check(vm.AudioState.QueryChannelPlaying(12)==on&&vm.VoiceTextPlaybackState.NativeField14930==0x3A,"0xC4 plays the voice");
+            WaitVoice965Tests.Run(vm,0x1BC);Check(!vm.AudioState.QueryChannelPlaying(12)&&(sound.Protocol.ReadKnownChannel(12)!=null)==on,"0x1BC stops the voice and keeps the player");
             Check(File.ReadAllBytes(Path.Combine(root,corpus,"SYS4REG.INI")).AsSpan().SequenceEqual(ini),"original input immutable");
         }
         string source=File.ReadAllText(Path.Combine(root,"Ported Game/Assets/Scripts/Sys4CanonicalSession.cs"));

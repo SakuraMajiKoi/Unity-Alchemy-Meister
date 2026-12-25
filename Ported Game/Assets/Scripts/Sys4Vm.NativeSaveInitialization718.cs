@@ -25,12 +25,17 @@ public sealed partial class Sys4Vm
     //Only effect-free direct scalar reads and known existing destinations are
     //admitted. No source lookup, event, host/manager/input/audio/clock pass,
     //pointer/vector/conversion operation, control transfer or adoption runs.
+    // 968: the layers above (719-723, 784-790) descend through one another for every run of plain integer instructions and each asked
+    // this same admission again on unchanged state. A layer called from another layer's loop is `admitted`: the caller holds the lease, and
+    // the innermost call below still makes the whole admission before the first instruction. A layer that is about to refuse for its own
+    // reason asks first, so the refusal that is reported stays the same one.
     internal Sys4NativeInitializationResult718 RunNativeSaveInitialization718(int instructionLimit)
     {
         if(nativeRestoreSourceFaulted787)throw new InvalidOperationException("Faulted restored source owner cannot execute.");
+        bool auxiliary=false; // without an external frame it is never active
         if(!nativeSaveCandidateIncomplete712||PendingNativeLoad713==null||
             !ReferenceEquals(System.Threading.Thread.CurrentThread,integerCaptureThread)||
-            _activeScript==null||_instructionsByOffset==null||_externalFrames.Count!=0&&!NativeRestoreAuxiliaryActive791()||
+            _activeScript==null||_instructionsByOffset==null||_externalFrames.Count!=0&&!(auxiliary=NativeRestoreAuxiliaryActive791())||
             !_activeNativeContextId.HasValue||_activeNativeContextId.Value!=_nativeInputSlot||
             !_nativeContexts.TryGetValue(_nativeInputSlot,out var context)||
             !ReferenceEquals(_activeScript,context.Resolved.Script)||
@@ -44,7 +49,7 @@ public sealed partial class Sys4Vm
                 _nativeInputSlot!=0||context.NativeLoadParent57FEC!=-11||NativeSavedCallbackLocals717==null)
                 throw new InvalidOperationException("Restoration callback initialization phase differs.");
         }
-        else if(!NativeRestoreAuxiliaryActive791()&&(!nativeSavedActivation717.HasValue||!PendingNativeLoad713.IsCurrentActivation(nativeSavedActivation717.Value)||
+        else if(!auxiliary&&(!nativeSavedActivation717.HasValue||!PendingNativeLoad713.IsCurrentActivation(nativeSavedActivation717.Value)||
             !ReferenceEquals(_localIntegers,nativeSavedActivation717.Value.Frame.Owner.LocalIntegers)||
             !ReferenceEquals(_returnStack,nativeSavedActivation717.Value.Frame.Owner.Returns)||
             !ReferenceEquals(EntryControlState,nativeSavedActivation717.Value.Frame.LocalBanks714!.Entry)))

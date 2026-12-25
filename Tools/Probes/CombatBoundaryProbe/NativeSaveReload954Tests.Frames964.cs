@@ -40,7 +40,7 @@ internal static partial class NativeSaveReload954Tests
     private static int[] Values964(Func<uint,int> g)=>new[]{g(0),g(Day),g(Money)}.Concat(Enumerable.Range(0,Items).Select(n=>g(Stock+(uint)n))).ToArray();
     private static void FramesChild964(string root,string output,string kind,string folder,string result)
     {
-        var c=new S.Checks();checks.Clear();failures.Clear();var log=new List<string>();bool again=kind.EndsWith("-again",StringComparison.Ordinal),story=kind.Contains("-story");
+        var c=new S.Checks();checks.Clear();failures.Clear();var log=new List<string>();bool again=kind.EndsWith("-again",StringComparison.Ordinal),story=kind.Contains("-story");string to=kind.Contains("-map")?"ALLMAP.BIN":kind.Contains("-field")?"FIELD.BIN":""; // 968: into Map or Field in play.
         var vfs=Vfs952(root,output);byte[] index=vfs.Resolve("SYS4INI.BIN").ReadAllBytes();string inputs=Path.Combine(root,"Ported Game/Saves/NativeImport710/InputsA");
         var saves=new Saves(new Saves.Request(folder,again?Saves.Test.Load:Saves.Test.Save,7),vfs,index,inputs,Path.GetFullPath(Path.Combine(folder,"..","..","..")),line=>{lock(log)log.Add(line);});
         byte[] file=again?saves.ReadSlot(7)??throw new InvalidDataException("Frames964: process 1 wrote no slot 7."):S.Read(Path.Combine(inputs,"SAVE","SAVE05.DAT"));
@@ -62,19 +62,21 @@ internal static partial class NativeSaveReload954Tests
         {string now=vm.NativeRestoreActiveSource857;if(now==prior)return;prior=now;if(now=="SYSTEM4.BIN")visits++;if(way.Length<900&&!now.StartsWith("$"))way+=(way==""?"":">")+now;}
         hands.Settle();vm.ManagedInstruction+=Watch;
         if(story)note=RestoredStory964Tests.Play(play.Session.Client,hands,0);
+        else if(to.Length!=0)note=Travel968(hands,play,to);
         else Plain964(hands,play);
-        for(int n=0;n<5&&hands.last!="TOWN.BIN"&&hands.last!="STUDIO.BIN";n++){hands.Press(true);position=hands.Settle();}
+        for(int n=0;to.Length==0&&n<5&&hands.last!="TOWN.BIN"&&hands.last!="STUDIO.BIN";n++){hands.Press(true);position=hands.Settle();}
         vm.ManagedInstruction-=Watch;Console.WriteLine("WAY visits="+visits+" "+way);
-        c.Check(hands.last==(story?"TOWN.BIN":"STUDIO.BIN"),"in the main menu: "+position);c.Check(visits>0,"the session was in SYSTEM4: "+visits);
+        c.Check(hands.last==(to.Length!=0?to:story?"TOWN.BIN":"STUDIO.BIN"),"in the main menu: "+position);c.Check(visits>0,"the session was in SYSTEM4: "+visits);
         position=hands.Settle();hands.Detach();
         // The save route reads the current screen; the caller of the restore was a Town.
         play.Reroute964();Unproved964(c,play,vm,Save,folder);
         var made=Save(7);Console.WriteLine("SAVE "+Say(made));
         if(made.Outcome?.State!=Store.State.Saved)throw new InvalidDataException("Frames964 save: "+Say(made));
+        if(to=="ALLMAP.BIN")c.Check(vm.DevelopmentMapSaveRefusals681>0&&Directory.GetFiles(folder,"SAVE*.DAT").Select(Path.GetFileName).OrderBy(n=>n,StringComparer.Ordinal).SequenceEqual(new[]{"SAVE.DAT","SAVE07.DAT"}),"the automatic save at the way to the Map stays refused, no file: "+vm.DevelopmentMapSaveRefusals681);
         file=saves.ReadSlot(7)!;c.Check(!made.Black,"the picture is the game's, also after a story"); // user decision 2026-12-24
         var slot7=Read(file);
         // The oracle: the original engine's own save of the same screen.
-        string genuine=Shape964(Read(S.Read(Path.Combine(inputs,"SAVE",story?"SAVE05.DAT":"SAVE32.DAT"))));c.Check(Shape964(slot7)==genuine,"frames "+Shape964(slot7)+", original save "+genuine);
+        string genuine=Shape964(Read(S.Read(Path.Combine(inputs,"SAVE",to=="ALLMAP.BIN"?"SAVE02.DAT":to=="FIELD.BIN"?"SAVE01.DAT":story?"SAVE05.DAT":"SAVE32.DAT"))));c.Check(Shape964(slot7)==genuine,"frames "+Shape964(slot7)+", original save "+genuine);
         Finish(new Kept964(Array.Empty<string>(),0,position,Shape964(slot7),Values964(k=>play.AtSave[k]),HashOf(play.AtSave),S.Sha(file),note));
         void Finish(Kept964 kept)
         {

@@ -16,7 +16,7 @@ using Store=Kamidori.Runtime.Sys4NativeSaveStore949;
 internal static partial class NativeSaveReload954Tests
 {
     private const string Mode956="--save956";
-    private sealed record Seen956(string[] Failures,int Checks,string Integers,string Strings,string SharedIntegers,string SharedStrings,string Marks,int Money,int Day,int Mode,int Item,int Quantity,Dictionary<int,string> Dat,Dictionary<int,int> Labels,double[] BeginMs,double[] PollMs,double[] TotalMs,double CloseMs,double Seconds);
+    private sealed record Seen956(string[] Failures,int Checks,string Integers,string Strings,string SharedIntegers,string SharedStrings,string Marks,int Money,int Day,int Mode,int Item,int Quantity,Dictionary<int,string> Dat,Dictionary<int,int> Labels,double[] BeginMs,double[] PollMs,double[] TotalMs,double CloseMs,double Seconds,string Place=""); // Place: 968, position and units of Map and Field.
 
     internal static void Run956(string[] args)
     {
@@ -26,9 +26,10 @@ internal static partial class NativeSaveReload954Tests
         string inputs=Path.Combine(root,"Ported Game/Saves/NativeImport710/InputsA");var fixtures=Directory.GetFiles(inputs,"*",SearchOption.AllDirectories).OrderBy(p=>p,StringComparer.Ordinal).ToArray();
         string Stamp()=>HashOf(fixtures.Select(p=>p+":"+new FileInfo(p).Length+":"+File.GetLastWriteTimeUtc(p).Ticks));string before=Stamp();
         if(part=="contracts")Contracts956(root,output,c,report);
-        else if(part is "workshop" or "town")
+        else if(part is "stage-map" or "stage-field"){if(Start956(root,output,part,Path.Combine(output,"Tools","Artifacts",part),c) is {} staged)report["stage"]=staged with{Failures=Array.Empty<string>()};}
+        else if(part is "workshop" or "town" or "map" or "field")
         {
-            bool town=part=="town";string folder=Path.Combine(output,"Tools","Artifacts",part);
+            bool town=part=="town";string folder=Path.Combine(output,"Tools","Artifacts",part);if(town)Modes968(c);
             var a=Start956(root,output,part+"-write",folder,c);if(a!=null)
             {
                 var files=Directory.GetFiles(folder).Select(p=>Path.GetFileName(p)!).OrderBy(n=>n,StringComparer.Ordinal).ToArray();report["files"]=files;
@@ -37,6 +38,7 @@ internal static partial class NativeSaveReload954Tests
                 {
                     c.Check(b.Integers==a.Integers&&b.Strings==a.Strings,"every saved integer and string returns after the restart");
                     c.Check(b.Money==a.Money&&b.Day==a.Day&&b.Mode==a.Mode&&b.Quantity==a.Quantity&&b.Item==a.Item,"money, day, mode and stock return: "+string.Join("/",b.Money,b.Day,b.Mode,b.Quantity)+" expected "+string.Join("/",a.Money,a.Day,a.Mode,a.Quantity));
+                    c.Check(b.Place==a.Place&&(part is "map" or "field")==(a.Place.Length!=0),"position and units return: "+b.Place+" expected "+a.Place);
                     c.Check(b.SharedIntegers==a.SharedIntegers&&b.SharedStrings==a.SharedStrings&&b.Marks==a.Marks,"the shared maps and read marks return, with the slot labels");
                     c.Check(b.Labels.OrderBy(p=>p.Key).SequenceEqual(a.Labels.OrderBy(p=>p.Key)),"the slot labels return: "+string.Join(",",b.Labels));
                     c.Check(b.Dat.OrderBy(p=>p.Key).SequenceEqual(a.Dat.OrderBy(p=>p.Key)),"the slot files are the ones that process 1 wrote");
@@ -74,12 +76,13 @@ internal static partial class NativeSaveReload954Tests
     private sealed class Play956:IDisposable
     {
         internal readonly Session Session;internal CanonicalSave956 Route;private Sys4InputSnapshot input=Sys4InputSnapshot.AvailableIdle;
-        internal readonly List<string> Effects=new();internal int Shown,HeldPasses;internal Sys4VmTrace? Reset; // The pass that ended with 009.
+        internal string Folder968="";internal readonly List<string> Effects=new();internal int Shown,HeldPasses;internal Sys4VmTrace? Reset; // The pass that ended with 009.
         internal int[] AtSave=Array.Empty<int>(); // Saved integers while the last 19E was held.
+        internal Held968? Held; // 968: shared words, names and random states of the last held 19E.
         internal Sys4Vm Vm=>Session.Vm;internal Sys4CanonicalSession Live=>Session.Client.Session;internal Sys4CanonicalSaveOwner956 Owner=>Live.SaveOwner956!;
         internal Play956(string root,string output,string name,byte[] file,Saves saves,byte[] index,bool town,Action<Sys4CanonicalSession>? early=null,Action<Sys4CanonicalSession,Sys4Script>? loadMenu=null,bool sceneSafety964=false)
         {
-            Session=new Session(root,output,name,file,saves.CopyIni(),null!,null!,null,null,"",town,saves.TakeProfile(),s=>
+            Folder968=saves.DirectoryPath;Session=new Session(root,output,name,file,saves.CopyIni(),null!,null!,null,null,"",town,saves.TakeProfile(),s=>
             {
                 early?.Invoke(s);var save=Sys4CanonicalSaveListingGuard.ValidateSource(s.Closure[Sys4CanonicalSaveListingGuard.Field].Script,s.Closure[Sys4CanonicalSaveListingGuard.Save]);
                 var bridge=s.RestoreInputBridge834!;bridge.EnableFieldGuard(s.Core.Vm,s.Closure[Sys4CanonicalSaveListingGuard.Field].Script);bridge.EnableSaveListing(save);bridge.SuppressEnteringConfirm834();
@@ -97,7 +100,7 @@ internal static partial class NativeSaveReload954Tests
             var game=Session.Client.Game;var tick=game.Tick(game.CanonicalWorkPending?default:Live.RestoreInputBridge834!.Observe(input));var t=tick.Trace;
             if(Vm.EngineResetRequested&&t.StopLabel=="native-engine-reset"){Reset=t;return t;}
             if(tick.Status!=GameTickStatus.Advanced)throw new InvalidOperationException("Save956 stopped: "+t.ActiveScriptName+"/"+t.StopByteOffset.ToString("X")+"/"+t.StopLabel);
-            if(t.StopLabel==Sys4Vm.NativeSaveCaptureLabel945){HeldPasses++;AtSave=Live956(this);}
+            if(t.StopLabel==Sys4Vm.NativeSaveCaptureLabel945){HeldPasses++;AtSave=Live956(this);Held968.Observe(this);}
             if(!game.CanonicalWorkPending)game.PresentCanonicalFrame();
             if(t.FrameExecutedInstructionCount==0||Sys4CanonicalFrameHost.IsBlockedHostPass(t))Thread.Sleep(1);
             return t;
@@ -136,9 +139,10 @@ internal static partial class NativeSaveReload954Tests
 
     private static void Child956(string root,string output,string kind,string folder,string result)
     {
+        if(kind.StartsWith("stage-",StringComparison.Ordinal)){StageChild968(root,output,kind,folder,result);return;}
         if(kind.StartsWith("frames964-",StringComparison.Ordinal)){FramesChild964(root,output,kind,folder,result);return;}
         var watch=Stopwatch.StartNew();var c=new S.Checks();checks.Clear();failures.Clear();var log=new List<string>();
-        bool town=kind.StartsWith("town",StringComparison.Ordinal),read=kind.EndsWith("-read",StringComparison.Ordinal);
+        int start=Mode968(kind);bool here=start is Sys4CanonicalRestoreModes837.Map or Sys4CanonicalRestoreModes837.Field855,town=here||start==Sys4CanonicalRestoreModes837.Town,read=kind.EndsWith("-read",StringComparison.Ordinal);
         var vfs=Vfs952(root,output);byte[] index=vfs.Resolve("SYS4INI.BIN").ReadAllBytes();string inputs=Path.Combine(root,"Ported Game/Saves/NativeImport710/InputsA"),workspace=Path.GetFullPath(Path.Combine(folder,"..","..",".."));
         Action<Store.Step,string>? disturb=null;
         void Log(string line){lock(log)log.Add(line);}
@@ -156,17 +160,17 @@ internal static partial class NativeSaveReload954Tests
                 var listing=new Sys4NativeSaveMetadataListing734(folder,Sys4NativeGameAdmission711.FromIndex(index));
                 c.Check(Enumerable.Range(0,210).Where(n=>listing.ReadSlotStatus(n)!=1).SequenceEqual(new[]{7,123}),"exactly the two saved slots are listed");
                 var row=listing.ReadSlotMetadata(7);c.Check(row.Status==0&&row.Field(0)==DateTime.Now.Year,"the list shows the local time of the save");
-                var admission=saves.Admission(7);c.Check(admission!=null&&admission.DatSha==Dat(7)&&admission.IniSha==saves.IniSha256&&admission.Mode==(town?Sys4CanonicalRestoreModes837.Town:Sys4CanonicalRestoreModes837.Workshop871),"the slot is admitted from its own bytes: "+admission?.Mode+"/"+admission?.Day);
+                var admission=saves.Admission(7);c.Check(admission!=null&&admission.DatSha==Dat(7)&&admission.IniSha==saves.IniSha256&&admission.Mode==start,"the slot is admitted from its own bytes: "+admission?.Mode+"/"+admission?.Day);
                 c.Check(ReferenceEquals(saves.Admission(7),admission)&&saves.Admission(8)==null&&saves.Admission(200)==null,"one inspection per slot; missing and reserved slots are refused");
             }
-            byte[] file=read?saves.ReadSlot(7)!:S.Read(Path.Combine(inputs,"SAVE",town?"SAVE05.DAT":"SAVE32.DAT"));
+            byte[] file=read?saves.ReadSlot(7)!:S.Read(Path.Combine(inputs,"SAVE",start switch{Sys4CanonicalRestoreModes837.Map=>"SAVE02.DAT",Sys4CanonicalRestoreModes837.Field855=>"SAVE01.DAT",Sys4CanonicalRestoreModes837.Town=>"SAVE05.DAT",_=>"SAVE32.DAT"}));
             if(!read)Refused956(c,root,output,folder,vfs,index,inputs,workspace);
             if(kind=="pictures")Plant959(inputs,folder,8);using var locked959=kind=="damaged"?PlantDamaged959(inputs,folder):null;
             play=new Play956(root,output,kind,file,saves,index,town);var vm=play.Vm;
             c.Check(play.Live.RestoredStory964 is{Running:false}&&play.Live.SceneSafety964==null,"the restored session has its story owner, no scene filter"); // user decision 2026-12-24
             c.Throws<InvalidOperationException>(()=>saves.TakeProfile(),"one start profile per process");
             int Item()=>int.Parse(File.ReadAllText(Path.Combine(output,"..",kind.Replace("-read","-write"),"item.txt")));
-            Seen956 See(int item)=>seen with{Integers=HashOf(play!.AtSave),Strings=Strings956(Live.Get<Dictionary<uint,string>>(vm,"_globalStrings"),play!.Session.SavedStrings),Money=play.Session.G(Money),Day=play.Session.G(Day),Mode=play.Session.G(0),Item=item,Quantity=play.Session.G(Stock+(uint)item)};
+            Seen956 See(int item)=>seen with{Integers=HashOf(play!.AtSave),Strings=Strings956(Live.Get<Dictionary<uint,string>>(vm,"_globalStrings"),play!.Session.SavedStrings),Money=play.Session.G(Money),Day=play.Session.G(Day),Mode=play.Session.G(0),Item=item,Quantity=play.Session.G(Stock+(uint)item),Place=here?Place968(start,n=>play!.AtSave[n]):""};
             void Saved(Sys4CanonicalSaveOwner956.Attempt? a,int slot,bool existed)
             {
                 c.Check(a is{Result:0,Picture:0,Black:false}&&a.Slot==slot&&a.Existed==existed&&a.Outcome!.State==Store.State.Saved,"slot "+slot+" saved, replaced="+existed+": "+a?.Outcome?.State+"/"+a?.Outcome?.Reason+" "+a?.Refusal+" "+a?.Outcome?.Error);
@@ -179,27 +183,28 @@ internal static partial class NativeSaveReload954Tests
                 var held=File.ReadAllLines(Path.Combine(output,"..",kind.Replace("-read","-write"),"integers.txt")).Select(int.Parse).ToArray();var differ=Enumerable.Range(0,held.Length).Where(n=>held[n]!=loaded.Integers[n]).ToArray();
                 c.Check(held.Length==play.Session.SavedIntegers&&differ.Length==0,"all "+held.Length+" saved integers equal the held state; different: "+differ.Length+" "+string.Join(" ",differ.Take(24).Select(n=>n.ToString("X")+":"+held[n]+">"+loaded.Integers[n])));
                 seen=seen with{Integers=HashOf(loaded.Integers.Take((int)play.Session.SavedIntegers)),Strings=Strings956(loaded.Strings,play.Session.SavedStrings),Money=loaded.Integers[Money],Day=loaded.Integers[Day],Mode=loaded.Integers[0],Item=item,Quantity=loaded.Integers[Stock+(uint)item],
-                    SharedIntegers=SharedI956(vm),SharedStrings=SharedS956(vm),Marks=Marks956(vm)};
+                    SharedIntegers=SharedI956(vm),SharedStrings=SharedS956(vm),Marks=Marks956(vm),Place=here?Place968(start,n=>loaded.Integers[n]):""};
                 foreach(int slot in new[]{7,123}){labels[slot]=Labels956(vm,slot);dat[slot]=Dat(slot);}
                 // SAVE compares G[5+slot] with G[3D401F] before it loads a slot.
                 c.Check(vm.TryReadNativeSharedInteger762(5+7,out int blocked)&&vm.TryGetGlobalInteger(0x3D401F,out int own)&&blocked<=own,"the script's own load check passes for slot 7");
+                if(here){Loaded968(c,play,start,file);Act968(c,play,start,"after the load");}
                 if(!town)play.Session.Synthesize();
-                Saved(play.Save(7),7,true);dat.Clear();foreach(var p in seen.Dat)dat[p.Key]=p.Value; // An ordinary action and one more save in the new process.
+                Saved(play.Save(7),7,true);if(here)Again968(c,play,start,file,saves.ReadSlot(7)!);if(kind=="field-read"){play.Leave();Act968(c,play,start,"at the end",true);}dat.Clear();foreach(var p in seen.Dat)dat[p.Key]=p.Value; // An ordinary action and one more save in the new process.
                 seen=seen with{Dat=new(){[7]=saves.Admission(7)==null?"":File.ReadAllText(Path.Combine(output,"..",kind.Replace("-read","-write"),"dat7.txt")),[123]=Dat(123)}};
                 c.Check(Dat(7)!=S.Sha(file),"the second process replaced slot 7");
             }
-            else if(kind is "workshop-write" or "town-write")
+            else if(kind is "workshop-write" or "town-write" or "map-write" or "field-write")
             {
                 int item=0;if(!town)(item,_)=play.Session.Synthesize();File.WriteAllText(Path.Combine(output,"item.txt"),item.ToString());
                 c.Check(play.Save(7,false)==null&&(!play.Route.Asked||play.Route.Idle=="SAVE.BIN"),"No at the authored question saves nothing: asked="+play.Route.Asked);
                 c.Check(!File.Exists(Path.Combine(folder,"SAVE07.DAT")),"still no slot file");
                 Saved(play.Save(7),7,false);c.Check(play.HeldPasses>0&&vm.NativeSaveCompletions956==1&&vm.NativeSavePictureResults956==1,"one held command, one result, one picture result");
-                string first=Dat(7);
+                string first=Dat(7);if(here)Original968(c,play,output,file,saves.ReadSlot(7)!);
                 Saved(play.Save(123),123,false);
-                play.Leave();if(!town)play.Session.Synthesize();
+                play.Leave();if(here){Act968(c,play,start,"before the last save");Unloadable968(c,play,start,folder);}if(!town)play.Session.Synthesize();
                 Saved(play.Save(7),7,true);c.Check(Dat(7)!=first,"the overwritten slot has new content");
-                c.Check(play.Effects.Count(e=>e=="19E@33F0")==3&&play.Effects.Count(e=>e=="1AE@34C0")==3&&play.Effects.Count(e=>e=="3@36CC")==3,"three complete authored saves: "+string.Join(" ",play.Effects.GroupBy(e=>e).Select(g=>g.Key+"x"+g.Count())));
-                play.Leave();c.Check(play.Route.Idle==(town?"TOWN.BIN":"STUDIO.BIN"),"back in the main menu: "+play.Route.Idle);
+                int refused968=play.Owner.Attempts.Count(a=>a.Result==4);c.Check(play.Effects.Count(e=>e=="19E@33F0")==3+refused968&&play.Effects.Count(e=>e=="1AE@34C0")==3&&play.Effects.Count(e=>e=="3@36CC")==3,"three complete authored saves: "+string.Join(" ",play.Effects.GroupBy(e=>e).Select(g=>g.Key+"x"+g.Count())));
+                play.Leave();c.Check(play.Route.Idle==Sys4CanonicalRestoreModes837.Source855(start),"back in the main menu: "+play.Route.Idle);
                 // What slot 7 holds is the state at its save; nothing changed since.
                 seen=See(item);File.WriteAllText(Path.Combine(output,"dat7.txt"),Dat(7));File.WriteAllLines(Path.Combine(output,"integers.txt"),play.AtSave.Select(n=>n.ToString()));
                 Close();var closing=saves.LastClosing;c.Check(closing is{State:Store.State.Saved}&&closing.SharedSha256==S.Sha(S.Read(Path.Combine(folder,"SAVE.DAT"))),"quitting writes the shared files once more: "+closing?.State+"/"+closing?.Reason+" "+closing?.Error);

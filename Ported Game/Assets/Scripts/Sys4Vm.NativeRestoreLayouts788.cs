@@ -5,16 +5,16 @@ namespace Kamidori.Scripting
 public sealed partial class Sys4Vm
 {
     private bool nativeRestoreLayoutsFaulted788;
-    internal Sys4NativeInitializationResult718 RunNativeRestoreLayouts788(int instructionLimit,int maximumEraseSpan)
+    internal Sys4NativeInitializationResult718 RunNativeRestoreLayouts788(int instructionLimit,int maximumEraseSpan,bool admitted=false)
     {
-        RunNativeSaveInitialization718(instructionLimit<0?instructionLimit:0);
+        if(!admitted||maximumEraseSpan<0||nativeRestoreLayoutsFaulted788)RunNativeSaveInitialization718(instructionLimit<0?instructionLimit:0);
         if(maximumEraseSpan<0)throw new ArgumentOutOfRangeException(nameof(maximumEraseSpan));
         if(nativeRestoreLayoutsFaulted788)throw new InvalidOperationException("Faulted restored layout cannot retry.");
         using var execution=EnterIntegerCaptureExecution();int executed=0;
         Sys4NativeInitializationResult718 Stop(Sys4NativeInitializationStop718 reason,uint op)=>new(reason,executed,_instructionPointer,op);
         while(executed<instructionLimit)
         {
-            var prior=RunNativeRestoreState786(instructionLimit-executed,maximumEraseSpan);executed+=prior.Executed;
+            var prior=RunNativeRestoreState786(instructionLimit-executed,maximumEraseSpan,true);executed+=prior.Executed;
             if(prior.Stop!=Sys4NativeInitializationStop718.UnadmittedOpcode||prior.Opcode is not (0x21b or 0x70 or 0x71 or 0x85))return Stop(prior.Stop,prior.Opcode);
             var at=_instructionsByOffset![_instructionPointer];int count=at.Opcode==0x70?5:at.Opcode==0x85?0:1;
             if(at.ArgumentCount!=count)return Stop(Sys4NativeInitializationStop718.UnadmittedOperand,at.Opcode);

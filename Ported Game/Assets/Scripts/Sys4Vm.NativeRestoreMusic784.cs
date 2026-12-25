@@ -29,16 +29,16 @@ public sealed partial class Sys4Vm
             throw new InvalidOperationException("Restore B7 observed caller packet differs from bound private owners.");
         nativeRestoreSound784=sound;
     }
-    internal Sys4NativeInitializationResult718 RunNativeRestoreMusic784(int instructionLimit,int maximumEraseSpan)
+    internal Sys4NativeInitializationResult718 RunNativeRestoreMusic784(int instructionLimit,int maximumEraseSpan,bool admitted=false)
     {
-        RunNativeSaveInitialization718(instructionLimit<0?instructionLimit:0);
+        if(!admitted||maximumEraseSpan<0||nativeRestoreMusicFaulted784)RunNativeSaveInitialization718(instructionLimit<0?instructionLimit:0);
         if(maximumEraseSpan<0)throw new ArgumentOutOfRangeException(nameof(maximumEraseSpan));
         if(nativeRestoreMusicFaulted784)throw new InvalidOperationException("Faulted restore music cannot retry.");
         using var execution=EnterIntegerCaptureExecution();int executed=0;
         Sys4NativeInitializationResult718 Stop(Sys4NativeInitializationStop718 reason,uint op)=>new(reason,executed,_instructionPointer,op);
         while(executed<instructionLimit)
         {
-            var prior=RunNativeSaveInitialization724(instructionLimit-executed,maximumEraseSpan);executed+=prior.Executed;
+            var prior=RunNativeSaveInitialization724(instructionLimit-executed,maximumEraseSpan,true);executed+=prior.Executed;
             if(!(prior.Stop==Sys4NativeInitializationStop718.UnadmittedAudio&&prior.Opcode==0xb7)&&
                 !(prior.Stop==Sys4NativeInitializationStop718.UnadmittedOpcode&&prior.Opcode==0xbf))return Stop(prior.Stop,prior.Opcode);
             var sound=nativeRestoreSound784;

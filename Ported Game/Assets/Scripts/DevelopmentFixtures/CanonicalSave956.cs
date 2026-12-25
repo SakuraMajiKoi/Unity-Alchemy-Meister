@@ -5,14 +5,16 @@ using Kamidori.Scripting;
 namespace Kamidori.Runtime.Fixtures
 {
 // Input only. One numbered save through the authored menus of a restored
-// Workshop (System, Save) or Town (right click, Save tab): page tab, row, the
+// Workshop (System, Save), Town or Map (right click, Save tab) or Field (its
+// Save button): page tab, row, the
 // authored question if the script asks it, then the next idle menu. It can start
 // from any of these menus, so it can be repeated; Leave returns to the main one.
 internal sealed class CanonicalSave956:IDisposable
 {
     private const int PassLimit=20000; // Bound of a broken route, not a native time.
     private readonly Sys4CanonicalSession session;private readonly Sys4Vm vm;private readonly Action<Sys4InputSnapshot> input;private readonly Func<int> publications;
-    private readonly RouteTrace trace;private readonly bool town;private RouteTableClick? click;
+    private readonly RouteTrace trace;private readonly int mode;private readonly bool tabs; // tabs: the right-click menu of Town and Map.
+    private RouteTableClick? click;
     private readonly CanonicalRightClick964 right;private int slot=-1,passes,mark,before;private bool confirm,asked,leaving,titling,rowPressed;private readonly Dictionary<string,int> presses=new();
     internal bool Completed{get;private set;}=true;
     internal bool Asked=>asked; // The script showed its own question.
@@ -20,9 +22,9 @@ internal sealed class CanonicalSave956:IDisposable
     internal CanonicalSave956(Sys4CanonicalSession session,Action<Sys4InputSnapshot> input,Func<int> publications)
     {
         this.session=session??throw new ArgumentNullException(nameof(session));vm=session.Core.Vm;this.input=input;right=new CanonicalRightClick964(input);this.publications=publications;
-        if(session.SaveOwner956==null||!vm.TryGetGlobalInteger(0,out int mode)||!Sys4Vm.SaveMenuMode956(mode))throw new InvalidOperationException("Save956 route needs a restored Town or Workshop with its save owner.");
-        town=mode==Sys4CanonicalRestoreModes837.Town;
-        if(!town)CanonicalWorkshopSave709.ValidateSources(session.Closure[17736].Script,session.Closure[17576].Script);
+        if(session.SaveOwner956==null||!vm.TryGetGlobalInteger(0,out int mode)||!Sys4Vm.SaveMenuMode956(mode))throw new InvalidOperationException("Save956 route needs a restored main screen with its save owner.");
+        this.mode=mode;tabs=mode is Sys4CanonicalRestoreModes837.Town or Sys4CanonicalRestoreModes837.Map;
+        if(mode==Sys4CanonicalRestoreModes837.Workshop871)CanonicalWorkshopSave709.ValidateSources(session.Closure[17736].Script,session.Closure[17576].Script);
         trace=new RouteTrace(vm);
     }
     // confirm false: answer the authored question with No.
@@ -35,7 +37,7 @@ internal sealed class CanonicalSave956:IDisposable
     // Town only: right click, Title tab, Yes if the script asks. 009 ends the session, so this never completes.
     internal void Title()
     {
-        if(!Completed||!town)throw new InvalidOperationException("Save956 route is busy or its menu has no Title entry.");
+        if(!Completed||!tabs)throw new InvalidOperationException("Save956 route is busy or its menu has no Title entry.");
         titling=true;asked=leaving=Completed=false;passes=0;right.Reset();mark=-1;
     }
     private int L(uint key)=>vm.TryGetLocalInteger(key,out int n)?n:vm.ReadReplayOperand698(new Sys4Argument(9,key));
@@ -47,7 +49,7 @@ internal sealed class CanonicalSave956:IDisposable
     private int[] SavePoint(int entry)=>CanonicalWorkshop674.Point(L,entry,7,0x6F,0x0B,0x3D,0x137);
     private string IdleMenu(Sys4VmTrace t)
     {
-        foreach(var (name,at) in new[]{("STUDIO.BIN",0x10C0),("STUDIO5.BIN",0x1C8),("TOWN.BIN",0xBAC),("FELLOW.BIN",0xEC0),("SAVE.BIN",0xB0C),("SBUNKI.BIN",0xCA8)})
+        foreach(var (name,at) in new[]{("STUDIO.BIN",0x10C0),("STUDIO5.BIN",0x1C8),("TOWN.BIN",0xBAC),("ALLMAP.BIN",0x1CB0),("FIELD.BIN",0x5284),("FELLOW.BIN",0xEC0),("SAVE.BIN",0xB0C),("SBUNKI.BIN",0xCA8)})
             if(t.ActiveScriptName==name&&CanonicalRoutePass570.IsAuthoredShortSleep(t,at))return name;
         return "";
     }
@@ -59,11 +61,11 @@ internal sealed class CanonicalSave956:IDisposable
         string at=IdleMenu(t);
         if(leaving)
         {
-            if(at==(town?"TOWN.BIN":"STUDIO.BIN")&&!right.Busy){Finish(at);return;}
+            if(at==Sys4CanonicalRestoreModes837.Source855(mode)&&!right.Busy){Finish(at);return;}
             if(at.Length!=0||right.Busy)right.Step();
             return;
         }
-        if(at.Length==0||publications()<=mark){if(town&&right.Busy)right.Step();return;}
+        if(at.Length==0||publications()<=mark){if(tabs&&right.Busy)right.Step();return;}
         if(titling)
         {
             if(at=="SBUNKI.BIN"){asked=true;Answer(0);}
@@ -95,7 +97,8 @@ internal sealed class CanonicalSave956:IDisposable
         else if(at=="STUDIO.BIN")Press("System",CanonicalWorkshop674.Point(L,4,0,0xCC,4,0x68,0x25C),4);
         else if(at=="STUDIO5.BIN")Press("System Save",CanonicalWorkshop674.Point(L,0,1,5,0x195,0x1F9,0),0);
         else if(at=="FELLOW.BIN"){right.Reset();Press("Save tab",CanonicalWorkshop674.Point(L,2,1,5,0x195,0x1F9,0),2);}
-        else right.Step(); // Town opens its menu.
+        else if(at=="FIELD.BIN")Press("Field Save",CanonicalPartyEntry623.ReadFieldPoint(vm,13),13);
+        else right.Step(); // Town and Map open their menu.
     }
     private void Finish(string at){Idle=at;Completed=true;click=null;input(Sys4InputSnapshot.AvailableIdle);}
     public void Dispose()=>trace.Detach();

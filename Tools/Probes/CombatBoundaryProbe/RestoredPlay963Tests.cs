@@ -159,7 +159,7 @@ internal static class RestoredPlay963Tests
             if(auto.Completed)throw new InvalidDataException("autoplay ended "+auto.Outcome+" without a battle");
         }
     }
-    private static string Stage(Sys4CanonicalRestoreClient832 client,MenuEntries957Tests.Player p,int mode)
+    internal static string Stage(Sys4CanonicalRestoreClient832 client,MenuEntries957Tests.Player p,int mode)
     {
         var vm=client.Session.Core.Vm;string at=p.Settle();Console.WriteLine("START "+at);
         if(mode==6){p.Press(true);at=p.Settle();Console.WriteLine("LEAVE "+at);}
@@ -192,7 +192,7 @@ internal static class RestoredPlay963Tests
         throw new InvalidDataException("no stage entered; at "+at);
     }
     // Select a unit of the player's side with the left button, then a listed free cell.
-    private static string Move(Sys4CanonicalRestoreClient832 client,MenuEntries957Tests.Player p)
+    internal static string Move(Sys4CanonicalRestoreClient832 client,MenuEntries957Tests.Player p)
     {
         var vm=client.Session.Core.Vm;const uint Active=0x53C16,Category=0x60CAE,Column=0x60CE0,Row=0x60D12;p.Settle();
         var units=Enumerable.Range(1,9).Where(n=>(G(vm,Active+(uint)n)&1)!=0&&G(vm,Category+(uint)n)==1).ToArray();
@@ -218,7 +218,7 @@ internal static class RestoredPlay963Tests
         throw new InvalidDataException("no unit moved");
     }
     // The Field map and the world map follow the pointer while the left button is held.
-    private static string Drag(Sys4CanonicalRestoreClient832 client,MenuEntries957Tests.Player p,int mode)
+    internal static string Drag(Sys4CanonicalRestoreClient832 client,MenuEntries957Tests.Player p,int mode)
     {
         var vm=client.Session.Core.Vm;string at=p.Settle();var seen=new List<string>();
         void Cursor(Sys4Script source,Sys4Instruction i){if(i.Opcode is 0x86 or 0x87)seen.Add(vm.NativeRestoreActiveSource857+"@"+i.ByteOffset.ToString("X")+":"+i.Opcode.ToString("X"));}

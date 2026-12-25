@@ -5,17 +5,20 @@ namespace Kamidori.Scripting
 public sealed partial class Sys4Vm
 {
     private bool nativeRestoreResourcesFaulted789;
-    internal Sys4NativeInitializationResult718 RunNativeRestoreResources789(Sys4CanonicalSession session,int instructionLimit,int maximumEraseSpan)
+    internal Sys4NativeInitializationResult718 RunNativeRestoreResources789(Sys4CanonicalSession session,int instructionLimit,int maximumEraseSpan,bool admitted=false)
     {
-        RunNativeSaveInitialization718(instructionLimit<0?instructionLimit:0);
+        if(!admitted)RunNativeSaveInitialization718(instructionLimit<0?instructionLimit:0);
         if(session==null||!ReferenceEquals(session.Core.Vm,this)||session.Device==null||session.Cold.Loader==null||
             !ReferenceEquals(session.Core.Registry,nativeSavedRecordGraph723?.Registry)||nativeRestoreResourcesFaulted789)
+        {
+            if(admitted)RunNativeSaveInitialization718(0);
             throw new InvalidOperationException("Restored resources require their exact live private canonical session.");
+        }
         using var execution=EnterIntegerCaptureExecution();int executed=0;
         Sys4NativeInitializationResult718 Stop(Sys4NativeInitializationStop718 reason,uint op)=>new(reason,executed,_instructionPointer,op);
         while(executed<instructionLimit)
         {
-            var prior=RunNativeRestoreLayouts788(instructionLimit-executed,maximumEraseSpan);executed+=prior.Executed;
+            var prior=RunNativeRestoreLayouts788(instructionLimit-executed,maximumEraseSpan,true);executed+=prior.Executed;
             if(prior.Stop!=Sys4NativeInitializationStop718.UnadmittedOpcode)return Stop(prior.Stop,prior.Opcode);
             var at=_instructionsByOffset![_instructionPointer];
             int count=at.Opcode switch{0x1f4 or 0x1f5=>0,0x1fb=>8,0x203 or 0x231 or 0x217=>4,0x1f9 or 0x249 or 0x208=>3,0x1f8=>4,0x20b=>7,0x2bc=>11,0x1b1 or 0x75 or 0x76 or 0x77 or 0x78 or 0x2db or 0x2bd or 0x197 or 0x8b or 0xfe or 0x25a or 0x248 or 0x230=>1,

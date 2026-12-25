@@ -32188,6 +32188,33 @@
       "subsystem": "unclassified",
       "test": "repeat-0.stderr.log"
     },
+    "ae189141a6977aec625f2a78": {
+      "build": null,
+      "candidate_family": "4cd25209f44afef14882d4ab",
+      "cause": null,
+      "classification": "observed-failure",
+      "normalized_signature": "Restore movie frame retirement failed before device release: Native bridge preparation timed out",
+      "occurrences": {
+        "ceecc9398746324ba3403fba": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save968MapField/logs/frames-map-1.txt",
+            "sha256": "72f78ddab67d92477f388d298e619ccc608f8d673e93043ce23560b3cea9f96c"
+          },
+          "measurements": {
+            "context": "after the save; frames-map-2 passed on the same source",
+            "stage": "frames964-map"
+          },
+          "raw_signature": "FAIL: Kamidori.Scripting.Sys4CanonicalMovieStack+ConstructionCleanupFailure: Movie construction and retirement both failed. (Restore movie frame retirement failed before device release.) (One or more errors occurred. (Movie preparation failed before joined retirement. (Native bridge preparation timed out.) (Native bridge preparation timed out.)))",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save968Status/milestone968A.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "movie bridge retirement at closing",
+      "test": "Save968MapField headless --save956"
+    },
     "aeb5cd4e87a121d376626f8b": {
       "build": "Save869",
       "candidate_family": "4c12e15e62424e9cbba64ebc",
@@ -43704,6 +43731,33 @@
       "subsystem": "logo-modal-frame-budget",
       "test": "CombatBoundaryProbe --native-startup-title364 single dev run (LOGO modal movie frame budget)"
     },
+    "d5caa81d48fa7355e13b51c5": {
+      "build": null,
+      "candidate_family": "4cd25209f44afef14882d4ab",
+      "cause": null,
+      "classification": "observed-failure",
+      "normalized_signature": "Restore movie frame retirement failed before device release: Native bridge preparation timed out",
+      "occurrences": {
+        "79b52963d8ed5cf0d3bc3d30": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save968MapField/logs/stage-field-1.txt",
+            "sha256": "da4f1659fa8ab04caf2814be125ca9528b09edbba79683beab08f83f1ba9f68a"
+          },
+          "measurements": {
+            "context": "two runs in parallel on a busy machine; stage-field-2 alone passed on the same source",
+            "stage": "stage-field"
+          },
+          "raw_signature": "stage-field: stage-field: Kamidori.Scripting.Sys4CanonicalMovieStack+ConstructionCleanupFailure: Movie construction and retirement both failed. (Restore movie frame retirement failed before device release.) (One or more errors occurred. (Movie preparation failed before joined retirement. (Native bridge preparation timed out.) (Native bridge preparation timed out.) (Native bridge preparation timed out.) (Native bridge preparation timed out.) (Native bridge preparation timed out.)))",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save968Status/milestone968A.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "movie bridge retirement at closing",
+      "test": "Save968MapField headless --save956"
+    },
     "d5fe7296db22cb2174388f26": {
       "build": "CodexVisualNovel679G",
       "candidate_family": "f74066514b09e91b8de87636",
@@ -51865,6 +51919,7 @@
     "78ae4d63b485ef8bf5b0b37a": "pinned",
     "78c2948b8a046dcd86cfc5a0": "pinned",
     "78ee7a0723e003396188b8c6": "pinned",
+    "79b52963d8ed5cf0d3bc3d30": "pinned",
     "79da39f39405486a9b6a832e": "pinned",
     "79e7798a1033de37d86c18a5": "pinned",
     "7a11ff29bdfac44f092b7c2b": "pinned",
@@ -52463,6 +52518,7 @@
     "ce6391f4eb19a8f5308738cb": "pinned",
     "cea2157de7e04574dc22025f": "pinned",
     "ceb9e5baacff2f7d5b607691": "pinned",
+    "ceecc9398746324ba3403fba": "pinned",
     "cf2eab37e7c111a304a586d3": "pinned",
     "cf6648ae7955f6215446011c": "pinned",
     "cf795414d7aead0951a67567": "pinned",
@@ -53716,6 +53772,7 @@
     "78ae4d63b485ef8bf5b0b37a": "e8a997f3ce7bd1fc710aa175",
     "78c2948b8a046dcd86cfc5a0": "4109106d1caf9341b54cc90f",
     "78ee7a0723e003396188b8c6": "e83f8f586e01e11a56ae5c0d",
+    "79b52963d8ed5cf0d3bc3d30": "d5caa81d48fa7355e13b51c5",
     "79da39f39405486a9b6a832e": "c4a8f32fae0e1a3986a3e644",
     "79e7798a1033de37d86c18a5": "a11e9e414cd218e5bad8480a",
     "7a11ff29bdfac44f092b7c2b": "bf2d4f4646158c007237c1cd",
@@ -54337,6 +54394,7 @@
     "ce6391f4eb19a8f5308738cb": "757907cf022adcfe7bd4ffd7",
     "cea2157de7e04574dc22025f": "b8c348b605ee73ec99295008",
     "ceb9e5baacff2f7d5b607691": "127c737f591bba82df56d62a",
+    "ceecc9398746324ba3403fba": "ae189141a6977aec625f2a78",
     "cf2eab37e7c111a304a586d3": "d634af3960a9ff11735ad269",
     "cf6648ae7955f6215446011c": "34347a059f34dcb402e6b23e",
     "cf795414d7aead0951a67567": "bd1eb87fd0b4c2a6638c9d43",

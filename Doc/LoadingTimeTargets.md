@@ -17,7 +17,7 @@ Three focused players, test raster library, private desktop, one run each. Sourc
 
 ## State of build CodexLoad967A, 25 December 2026
 
-Two focused player routes, test raster library, private desktop; this is comparison evidence, not user acceptance or a new L5 restart pass. Complete markers: `Tools/Artifacts/Save967Chain/logs/times.txt` (SHA-256 `f885c718eda219df61c0a3db7f1ae8ab8cef427dcd23e67e276737d0b43c615d`). The real-time Title path is TownA, which uses `--canonical-start966-real-time`; SavedStoryA does not use that flag and is not the measured user startup route. `CANONICAL_TEST966_TITLE` is the actual start-to-Title marker; `heldMs` is a separate wait after Title.
+Two focused player routes, test raster library, private desktop; this is comparison evidence, not user acceptance or a new L5 restart pass. Complete markers: `Tools/Artifacts/Save967Chain/logs/times.txt` (SHA-256 `f885c718eda219df61c0a82f7e1ae8ab8cef427dcd23e67e276737d0b43c615d`). The real-time Title path is TownA, which uses `--canonical-start966-real-time`; SavedStoryA does not use that flag and is not the measured user startup route. `CANONICAL_TEST966_TITLE` is the actual start-to-Title marker; `heldMs` is a separate wait after Title.
 
 | Path | Target | 967A measured | Scope |
 |---|---|---|---|
@@ -30,6 +30,27 @@ Two focused player routes, test raster library, private desktop; this is compari
 | SavedStoryA slot 66 load, click to controllable | 1.98 s | 3.0286 s | Miss; message-log open 38.3 ms |
 
 No 967A measurement changes the 965A user acceptance scope or closes startup/load targets. 966A and 967A remain NOT TRIED by the user.
+
+## State of build CodexLoad968A, 25 December 2026
+
+Eight focused player runs, one run per route, test raster library, private desktop: comparison evidence, not user acceptance. The user has not tried 968A. Source: `Tools/Artifacts/Save968Chain/logs/times-143136.txt` (SHA-256 `9ddf76604e470ea8cad92094164f26a3e055e2fb17b6d7abdaf84809424d4752`). Only TownA shows the disclaimer in real time (`--canonical-start966-real-time`); the other start times belong to automated starts.
+
+| Path | Target | 968A | 967A | Result |
+|---|---|---|---|---|
+| First disclaimer picture, after engine start | Original 0.67-0.82 s warm, 1.21 s slowest, from process start; Unity's own start (about 1.7 s) not counted | 1.34-1.51 s in eight runs | 1.26, 1.85 s | missed; about 0.5-0.8 s over the warm original |
+| TownA start to Title, real time | no fixed value | 7.2 s from engine start, 9.0 s from process start | 7.6, 9.5 s | - |
+| SavedStoryA start to Title, automated | - | 6.9 s engine, 8.6 s process | 6.0, 7.5 s | later than 967A; cause not examined |
+| TownA first load, click to controllable | 1.98 s | 2.4565 s | 2.8518 s | missed by 0.48 s |
+| TownA second load, same process | 1.98 s | 2.3460 s | 2.7911 s | missed by 0.37 s |
+| SavedStoryA, save 66 inside a story | 1.98 s | 3.0201 s | 3.0286 s | missed by 1.04 s |
+| VoiceA, save 61 inside a story | 1.98 s | 3.1436 s | not run | missed by 1.16 s; slowest load of this build |
+| StoryA, first load of save 5 | 1.98 s | 2.5421 s | not run | missed by 0.56 s |
+| Load of a Map or Field save made by the port | 1.98 s | about 2.2-2.6 s, ESTIMATE from the frame journals; no click time was measured | not possible | not proved, probably missed |
+| TownA save, click to controllable | 1.98 s | 1.5732 s | 1.5574 s | met |
+| StoryA save | 1.98 s | 1.5533 s | not run | met |
+| Message log, wheel to open | - | 36.4 ms | 38.3 ms | longest update 32.3 ms |
+
+The load is one long update (SAVE.BIN@2D28, 1.14 to 1.61 s); see `Doc/FrameBudgetLedger.md`, FB-615. No load meets the target and no target is closed.
 
 ## Targets and state of build CodexLoad964F
 

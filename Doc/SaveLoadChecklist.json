@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "document_version": 193,
-  "session": "20261225-967",
+  "document_version": 194,
+  "session": "20261225-968",
   "baseline": "Verified components through724; requirements recovered from709-724 and native-timing policy. Initial inventory is not a claim of graph completeness.",
   "graph_completeness": "not established",
   "counting": "Count stable requirement rows, not tests or weighted effort. Outstanding=all rows exceptdone, includingnew/blocked. Initial imported historical requirements are baseline, not discoveries this session. New child requirements retain parent IDs; never remove/merge existing rows.",
@@ -3331,9 +3331,9 @@
       "requirement": "Bind native source-reader completion bookkeeping and fresh clock observation in saved-source entry:reader410to40C,then timeGetTime-derived seconds408;preserve canonical owner,recording/persistence/order and knownness without borrowing BGM or timed-manager state.",
       "target_level": "integration",
       "stages": {
-        "implementation": "773implementsnullable408/40C/410bookkeepingintheexistingcanonicalVMalongsidecurrentDatamaps;allnumberedcandidateconstructorsstageheader118into410only. Explicitinit/completion/save-numerichelpersusetheexistingrecordedrawTimerowner,exactclockidentity/storeorder/terminalfault/ownerlease. Supersedes749unknownproducer/consumerlistwith765nativeproof. Nativeconstructor/versionwordlifecycleandactual40F0C0sourceentryactivationremainunwired.;778canonicalDatahelpersuseadditivetransactioncapability;sameownedhostleasecoversnativeprestores/sample/journal/clock/VM/Dataorfaultpublication. Oldrawonlycapabilityrefused;defaultactivationandjournalbytesunchanged. Notwiredtosourceentry/privatecandidate/persistence/adoption.",
-        "component": "3arithmetic/provenanceproperties across8589936quotientbucketendpoints establish fulluintquantization;not liveclock/nativeepoch/ownersemantics or full x86proof;765A/B8exports2298instructions/40safetychecks/8ownedprocessesretired;fullacceptedentry/interioradmission,reused102instructionpatchsource;240patch/128error-logsyntheticchecks. Global5C7BC0reporterpointerfrombase4034C0exposesNEW R14;constructors/vtabletargets/uploadcallinventory pinned,notcompleteeffects/nativeAPI/clock/runtimeclosure.;765completed23exports3470instructions/100safetychecks/all20ownedprocessesretired;1938syntheticchecks(240patch/128log/756constructors/814Dataclock). Dataheader118->410/commit40C/fresh408/writerDWORDelapsed,resetpreservesmaps;graphicsprocessglobalcounters/depth/partialchildren/error/virtualfrontiers retained. No canonicalclock/journal/lifecycle/nativeOS/GPU/fullcallback/AE/adoption acceptance.;766eightData/map/surfacehelpers693instructions/20safetychecks/all4ownedprocessesretired. Mapconstructor/destructor/doublevector/allocatoreffects narrowed;existing413B80/40AEB0exportsreused. NEW R15rawnativeDWORDclockprovider/journal:normalizedObserveanddevelopmentrebasedstampcannotstandinforDatafloor(rawtick/1000). No canonicalclock/lifecycle/runtime/adoptionclosure.;766completed19nativeexports1036instructions/80safetychecks/all16ownedprocessesretired;276scopedchecks(74frozen764actualmanagedclock/12cases,202numericreporterchain/18cases). Fiveretainedfixture/inventoryharnessfailurescorrectedwithoutnative/runtimeexpectationweakening.20oldernumericwindowtargetsreusedwithbounds;no fullfunctionpromotion. NEW R16dynamicd3d9DebugSetMutecallback/module/configuration/retirement/isolation. No newruntime/Unity/frame/gameplay/adoptionproof.;770freshfrozenB1396checks(426rawclock+970affectedjournal/audio/development/manager/wait/callback/sleep/guard). Opt-inrawpolicy2/provenancelabels/threeDataoperations/sameclockvirtualtime/rawDWORD/wrap/serialization/replay/refusal;actualownedWinMMhost/journalroundtripandretirement. DefaultRecord/Samplebyte-identical/policy1byteoracleandresumeverified. Aprimaryretirementreviewgapretained/freshBraw-onlyguards. Not Dataowner/privatecandidate/nativeepochresume/fullpersistence/Unity/gameplayclosure.;772fourfixedexports63instructions/20safetychecks/all4ownedprocessesretired,collectionnotsemanticclosure.773freshB1968checks:572Dataowner54cases+1396affectedrawclock/audio/timing/journal/guard. Native765producer/consumer reused;canonicalVMnullablefields/header118staging/exactclockreference/storeorder/fault/thread/reentry/replay/refusal. A545checksretained,primaryexact-clockbindinggapcorrectedB. No nativeconstructor/sourceentry/privateclock/fullpersistence/Unity/gameplay/adoption/writer/performanceacceptance.;775freshB2021checks(53hostlease+1968affected),actualownedhostgate/workercontrolledquery-retirementoverlap/anchor/query/journal/Clock.Time/NativeSamplepublication/reentry/wrongthread/failure/postretirerefusal. Afixturecaughtwrongexceptionclass;retained,correctedB/runtimeunchanged. OuterTimerState/Datafieldpublicationstillafterlease;notfullVMtransaction/privatecandidate/sourceentry/persistence/adoption/Unity/gameplayclosure.;776boundedDatawriteradmissionaudit:canonicalowner/rawclockwithoutintegratedpresentationrefusedbeforeWorkspaceSaveServicepayload;policy1runtimehasnorawcapability. PartialownergraphdiagnosticpacketsnotfullVMwriters. No currentlyauthorizedsilent-droppathfound;fullData/clockpersistenceandfutureadmissionremainunfinished.;778:canonical Data pre-stores/sample/journal/Clock.Time/NativeSample/TimerState/Data success or sticky fault now publish inside775ownedhostretirementlease. Fresh frozenB2057checks,including36new/11cases,572Data,53lifetimeand1396affected. Replaywronginput/purposepreflight,ownerswap,query/publicationfailure,reentry,retired/oldcapabilityrefusalverified.131known40scopedDONE91outstanding15blocked;91start+0new-0closed=91. Componentonly;explicitinternaloptin,singleownerprotocol/notgeneralthreadsafeclockorhostauthentication. GenericRecordRaw770canomitlease/labelsarenotprovenanceauthentication;ownedNativeTimingHostfactorysuppliesit. Nativeconstructor/source-entry/privatecandidateclock/fullproducerpersistence/rawresume/B7/fullcallback/AE/outcome/adoption/writes/Unity/resumedgameplay/2s/33msgatesremainopen. No requirementclosedbycomponentpass;graph18nativeinventoryunchanged67jobs302listings60roots454entries239pinned2365edges788frontiers/notcomplete. AtestmissingRuntimenamespacefailedbuildretained,freshBfixesonlytestimport;runtimeA/Bidentical. No newUnity/frame;guarded768A/user709Cretained. GoalACTIVE.",
-        "integration": "Partial constructor header-to-canonical-candidate410 join in source/component fixtures only;native40F0C0completionandprivateclockinstallation/replay/fullsnapshot persistence/nativecallerpreservationnotintegrated. No B7/AE/adoption permit.",
+        "implementation": "773implementsnullable408/40C/410bookkeepingintheexistingcanonicalVMalongsidecurrentDatamaps;allnumberedcandidateconstructorsstageheader118into410only. Explicitinit/completion/save-numerichelpersusetheexistingrecordedrawTimerowner,exactclockidentity/storeorder/terminalfault/ownerlease. Supersedes749unknownproducer/consumerlistwith765nativeproof. Nativeconstructor/versionwordlifecycleandactual40F0C0sourceentryactivationremainunwired.;778canonicalDatahelpersuseadditivetransactioncapability;sameownedhostleasecoversnativeprestores/sample/journal/clock/VM/Dataorfaultpublication. Oldrawonlycapabilityrefused;defaultactivationandjournalbytesunchanged. Notwiredtosourceentry/privatecandidate/persistence/adoption. 968 correction (source reading): the source entry is wired since 787. ExecuteNativeCallbackReturn787 and the marker step 806 of the live load preparation call CompleteNativeDataClock773 after 40F0C0; the older \"remain unwired\" above is outdated for this point. The native constructor and version word lifecycle stay open.",
+        "component": "3arithmetic/provenanceproperties across8589936quotientbucketendpoints establish fulluintquantization;not liveclock/nativeepoch/ownersemantics or full x86proof;765A/B8exports2298instructions/40safetychecks/8ownedprocessesretired;fullacceptedentry/interioradmission,reused102instructionpatchsource;240patch/128error-logsyntheticchecks. Global5C7BC0reporterpointerfrombase4034C0exposesNEW R14;constructors/vtabletargets/uploadcallinventory pinned,notcompleteeffects/nativeAPI/clock/runtimeclosure.;765completed23exports3470instructions/100safetychecks/all20ownedprocessesretired;1938syntheticchecks(240patch/128log/756constructors/814Dataclock). Dataheader118->410/commit40C/fresh408/writerDWORDelapsed,resetpreservesmaps;graphicsprocessglobalcounters/depth/partialchildren/error/virtualfrontiers retained. No canonicalclock/journal/lifecycle/nativeOS/GPU/fullcallback/AE/adoption acceptance.;766eightData/map/surfacehelpers693instructions/20safetychecks/all4ownedprocessesretired. Mapconstructor/destructor/doublevector/allocatoreffects narrowed;existing413B80/40AEB0exportsreused. NEW R15rawnativeDWORDclockprovider/journal:normalizedObserveanddevelopmentrebasedstampcannotstandinforDatafloor(rawtick/1000). No canonicalclock/lifecycle/runtime/adoptionclosure.;766completed19nativeexports1036instructions/80safetychecks/all16ownedprocessesretired;276scopedchecks(74frozen764actualmanagedclock/12cases,202numericreporterchain/18cases). Fiveretainedfixture/inventoryharnessfailurescorrectedwithoutnative/runtimeexpectationweakening.20oldernumericwindowtargetsreusedwithbounds;no fullfunctionpromotion. NEW R16dynamicd3d9DebugSetMutecallback/module/configuration/retirement/isolation. No newruntime/Unity/frame/gameplay/adoptionproof.;770freshfrozenB1396checks(426rawclock+970affectedjournal/audio/development/manager/wait/callback/sleep/guard). Opt-inrawpolicy2/provenancelabels/threeDataoperations/sameclockvirtualtime/rawDWORD/wrap/serialization/replay/refusal;actualownedWinMMhost/journalroundtripandretirement. DefaultRecord/Samplebyte-identical/policy1byteoracleandresumeverified. Aprimaryretirementreviewgapretained/freshBraw-onlyguards. Not Dataowner/privatecandidate/nativeepochresume/fullpersistence/Unity/gameplayclosure.;772fourfixedexports63instructions/20safetychecks/all4ownedprocessesretired,collectionnotsemanticclosure.773freshB1968checks:572Dataowner54cases+1396affectedrawclock/audio/timing/journal/guard. Native765producer/consumer reused;canonicalVMnullablefields/header118staging/exactclockreference/storeorder/fault/thread/reentry/replay/refusal. A545checksretained,primaryexact-clockbindinggapcorrectedB. No nativeconstructor/sourceentry/privateclock/fullpersistence/Unity/gameplay/adoption/writer/performanceacceptance.;775freshB2021checks(53hostlease+1968affected),actualownedhostgate/workercontrolledquery-retirementoverlap/anchor/query/journal/Clock.Time/NativeSamplepublication/reentry/wrongthread/failure/postretirerefusal. Afixturecaughtwrongexceptionclass;retained,correctedB/runtimeunchanged. OuterTimerState/Datafieldpublicationstillafterlease;notfullVMtransaction/privatecandidate/sourceentry/persistence/adoption/Unity/gameplayclosure.;776boundedDatawriteradmissionaudit:canonicalowner/rawclockwithoutintegratedpresentationrefusedbeforeWorkspaceSaveServicepayload;policy1runtimehasnorawcapability. PartialownergraphdiagnosticpacketsnotfullVMwriters. No currentlyauthorizedsilent-droppathfound;fullData/clockpersistenceandfutureadmissionremainunfinished.;778:canonical Data pre-stores/sample/journal/Clock.Time/NativeSample/TimerState/Data success or sticky fault now publish inside775ownedhostretirementlease. Fresh frozenB2057checks,including36new/11cases,572Data,53lifetimeand1396affected. Replaywronginput/purposepreflight,ownerswap,query/publicationfailure,reentry,retired/oldcapabilityrefusalverified.131known40scopedDONE91outstanding15blocked;91start+0new-0closed=91. Componentonly;explicitinternaloptin,singleownerprotocol/notgeneralthreadsafeclockorhostauthentication. GenericRecordRaw770canomitlease/labelsarenotprovenanceauthentication;ownedNativeTimingHostfactorysuppliesit. Nativeconstructor/source-entry/privatecandidateclock/fullproducerpersistence/rawresume/B7/fullcallback/AE/outcome/adoption/writes/Unity/resumedgameplay/2s/33msgatesremainopen. No requirementclosedbycomponentpass;graph18nativeinventoryunchanged67jobs302listings60roots454entries239pinned2365edges788frontiers/notcomplete. AtestmissingRuntimenamespacefailedbuildretained,freshBfixesonlytestimport;runtimeA/Bidentical. No newUnity/frame;guarded768A/user709Cretained. GoalACTIVE. 968: --restore-source787 passes on the integrated source; the Map and Field save tests check headless that the play time continues in the second process.",
+        "integration": "Partial constructor header-to-canonical-candidate410 join in source/component fixtures only;native40F0C0completionandprivateclockinstallation/replay/fullsnapshot persistence/nativecallerpreservationnotintegrated. No B7/AE/adoption permit. 968 correction: a numbered save proves its play seconds from this clock or is refused (NativeSavePacket948); the Map and Field saves of 968A pass with it. Not verified: replay, full snapshot persistence, the native caller, and the play time in a player.",
         "gameplay": "not accepted"
       },
       "evidence": [
@@ -3344,7 +3344,9 @@
         "Doc/NativeDataOwner773.md",
         "Doc/NativeRawClockLifetime775.md",
         "Doc/NativeAudioOwners776.md",
-        "Doc/NativeDataPublication778.md"
+        "Doc/NativeDataPublication778.md",
+        "Tools/Artifacts/Save968Chain/logs/lane-src6-restore-source787.txt",
+        "Tools/Artifacts/Save968MapField/evidence/stage-map-1.json"
       ],
       "introduced_session": "20261026-749",
       "revealed_by": [
@@ -5847,16 +5849,22 @@
       "target_level": "integration",
       "requirement": "Save from Map, Field and sessions that did not start from a restored Town or Workshop, including the direct call FIELD@A390, with the same complete boundary as W03, and load the result.",
       "stages": {
-        "implementation": "Not started. The mode check refuses other modes.",
-        "component": "--save-capture945 (Field, slot 2) fails, cause unknown (1f5d28789756552b65049fb6).",
-        "integration": "Not verified.;960-963 (2026-12-23): unchanged: saving from Map and Field is not started.;964 (2026-12-24): unchanged: saving from Map and Field is not started. Saving after a return to SYSTEM4 is W14.",
-        "gameplay": "Not accepted."
+        "implementation": "Not started. The mode check refuses other modes. 968 (2026-12-25), part 1: a session restored from a save writes a numbered save from the Save screen of ALLMAP (Map) and of FIELD@A390 (Field). Still refused with a notice, before any file: after an event in a stage (the last save point is gone), a script other than the main screen of the mode, a day outside 0 to 30, and pictures that must be loaded again. Still refused as before: stories, New Game sessions, the automatic save of ALLMAP (W11).",
+        "component": "--save-capture945 (Field, slot 2) fails, cause unknown (1f5d28789756552b65049fb6). 968: the staged command proves all 20 packet fields in Map (slot 02) and Field (slot 01); --save956:map 84 checks and --save956:field 85 checks pass (two processes each); Town and Workshop still pass. The older failure 1f5d2878 used slot 02, which is a Map save, not a Field save; its cause is not examined here.",
+        "integration": "Not verified.;960-963 (2026-12-23): unchanged: saving from Map and Field is not started.;964 (2026-12-24): unchanged: saving from Map and Field is not started. Saving after a return to SYSTEM4 is W14. 968: build CodexLoad968A, MapSaveA then MapLoadA and FieldSaveA then FieldLoadA pass, each pair in two processes, one run, slot 7, same state as saved. Scope: Map day 0, Field day 1, test raster library, private desktop, injected input. Not verified: other maps, stages and days, overwriting such a save, the original game reading the file, the list picture by eye, stories, New Game.",
+        "gameplay": "Not accepted. 968A was not tried by the user."
       },
       "evidence": [
         "Tools/Artifacts/Status961/packet947-954.json",
         "Tools/Artifacts/Status961/restart956-958.json",
         "Doc/CanonicalSavePacket954.md",
-        "Tools/Artifacts/Status964/milestone964.json"
+        "Tools/Artifacts/Status964/milestone964.json",
+        "Tools/Artifacts/Save968Chain/state.txt",
+        "Tools/Artifacts/Save968MapField/refusal-list.md",
+        "Tools/Artifacts/Save968/MapSaveA/execution.json",
+        "Tools/Artifacts/Save968/MapLoadA/execution.json",
+        "Tools/Artifacts/Save968/FieldSaveA/execution.json",
+        "Tools/Artifacts/Save968/FieldLoadA/execution.json"
       ],
       "introduced_session": "20261223-961",
       "revealed_by": [
@@ -5865,7 +5873,7 @@
       ],
       "blocking_dependencies": [],
       "selected_route_priority": "P2",
-      "priority_scope": "956 saves only from a restored Workshop or Town. Later coverage, not a blocker of the first round trip."
+      "priority_scope": "956 saves only from a restored Workshop or Town. Later coverage, not a blocker of the first round trip. 968: Map and Field are done in the scope named in the stages; the row stays open for the rest."
     },
     {
       "id": "G15",
@@ -6204,14 +6212,18 @@
       "target_level": "gameplay",
       "requirement": "Every story reached after a load finds its opcodes: 0x24F, 0xFA, 0x1D5 and 0x250 are missing in 964F.",
       "stages": {
-        "implementation": "0x24F is delivered, not integrated (save964-op24f.patch). 0xFA, 0x1D5 and 0x250 are not started.",
-        "component": "0x24F: wipe, queue and refusal tests and stories 812 and 911 pass headless; modes 4 to 11 have no authored call and are not run in play.",
-        "integration": "Not verified. In 964F ten stories stop at 0x24F, 22 stories contain 0xFA, 9 contain 0x250, 304 scripts contain 0x1D5.",
+        "implementation": "Integrated: 0x24F, 0xFA and 0x1D5 (965A), 0x250 and 0x1C8 (966A), 0x1BD (968A). Still missing: 0x27, 0x227 and 0x22E (contracts proved, no code) and the CONFIG opcodes 0x82 and 0x83 (0x82 only partly recovered). Former text (964): 0x24F delivered, the others not started.",
+        "component": "Headless: 0xFA, 0x1D5 and 0x24F in story 870; 0x250 in story 1914; 0x1C8 in story 11853; 0x24F also in stories 812 and 911. Modes 4 to 11 of 0x24F have no authored call and are not run in play.",
+        "integration": "The builds 965A to 968A hold these opcodes; the run records read name no player route that reaches 0x24F, 0xFA, 0x250 or 0x1C8. SC0600, SC1050, SC2060 and SC6400 can still stop at the three missing story opcodes, and CONFIG inside a story at 0x83.",
         "gameplay": "Not accepted."
       },
       "evidence": [
         "Tools/Artifacts/Save964Op24F/save964-op24f.patch",
-        "Tools/Artifacts/Status964/milestone964.json"
+        "Tools/Artifacts/Status964/milestone964.json",
+        "Tools/Artifacts/Save965Ops/state.txt",
+        "Tools/Artifacts/Save966/HeadOps/execution.json",
+        "Tools/Artifacts/Save968Opcodes/contracts.md",
+        "Tools/Artifacts/Save968Chain/state.txt"
       ],
       "introduced_session": "20261224-964",
       "revealed_by": [
@@ -6229,14 +6241,18 @@
       "target_level": "gameplay",
       "requirement": "A save made inside a story loads by its own saved mode and continues (27 of the 28 such saves of the user; slot 39 has a third frame and stays refused).",
       "stages": {
-        "implementation": "Not started; plan in story-saves.md. Such saves are refused.",
-        "component": "Investigation only. Earlier profiles restored ten stories in tests, selected by the command line.",
-        "integration": "Not verified for the property-based admission.",
-        "gameplay": "Not accepted."
+        "implementation": "Integrated since 965A: admission by the saved properties (Sys4CanonicalLoadAdmission946), not by a slot list. 27 of the 28 saves are admitted; slot 39 (third frame) stays refused. Former text (964): not started, such saves were refused.",
+        "component": "All 27 admitted saves loaded headless to the next line or choice: four in the first pass and the remaining 23 in the approved run of 2026-12-24 (23 passed). Earlier profiles restored ten stories in tests, selected by the command line.",
+        "integration": "Player, test raster library and private desktop: slot 66 in 965A, 967A and 968A, slot 61 with its voices in 968A. Not verified: the other 25 in a player, and the end of each story.",
+        "gameplay": "Not accepted. The user has not tested a story save."
       },
       "evidence": [
         "Tools/Artifacts/Save964Op24F/story-saves.md",
-        "Tools/Artifacts/Status964/milestone964.json"
+        "Tools/Artifacts/Status964/milestone964.json",
+        "Tools/Artifacts/Save965Story/state.txt",
+        "Tools/Artifacts/Save965Story/corpus23/result.md",
+        "Tools/Artifacts/Save968/SavedStoryA/execution.json",
+        "Tools/Artifacts/Save968/VoiceA/execution.json"
       ],
       "introduced_session": "20261224-964",
       "revealed_by": [
@@ -6245,7 +6261,7 @@
       ],
       "blocking_dependencies": [],
       "selected_route_priority": "P1",
-      "priority_scope": "Needs 0xFA (X68) first: 20 of the 27 can reach it; whether after the saved point is not checked."
+      "priority_scope": "Needs 0xFA (X68) first: 20 of the 27 can reach it; whether after the saved point is not checked. 965: 0xFA is integrated; that condition is met."
     },
     {
       "id": "X69",
@@ -6272,10 +6288,10 @@
       "priority_scope": "User work order 2026-10-23; not needed for an ordinary load."
     }
   ],
-  "session_status": "Status-only session 967, 2026-12-25: reviewed scoped 965A/966A/967A evidence and recorded the bounded 965A user result; 966A and 967A were NOT TRIED by the user. 967A v10 has two focused player routes, a single-slot-5 menu cache test and six headless stages passing on private desktop/test raster; no new requirement or row closure, restart/L5 proof, shipped-raster result or broad acceptance inferred. 208 known, 91 scoped DONE, 117 outstanding, 14 blocked, 8 P0; 117 at start + 0 new - 0 closed = 117.",
+  "session_status": "Session 968, 2026-12-25: build CodexLoad968A (version 11). W13 part 1: saving from Map and Field of a session restored from a save, headless and in one player pair each, two processes, test raster/private desktop. Outdated texts of L09, X68 and R08 corrected against source and recorded runs. No new requirement and no row closure. 968A was NOT TRIED by the user; no 966A or 967A user result. No L6, C3, performance, shipped-raster or native acceptance. 208 known, 91 scoped DONE, 117 outstanding, 14 blocked, 8 P0; 117 at start + 0 new - 0 closed = 117.",
   "critical_path": {
     "directive": "Doc/SaveLoadCriticalPathDirective20261028.md",
-    "selected_route": "Functional saving to L5 and L6. Step 6 (save, exit, restart, load in one build) passes in the player with 960B, 963B and 964F, test raster library. Step 7 (Save UI and user acceptance) is open: 960B failed the user test, 964F waits for the user. P0 rows are unchanged.",
+    "selected_route": "Functional saving to L5 and L6. Step 6 (save, exit, restart, load in one build) passes in the player with 960B, 963B and 964F, test raster library. Step 7 (Save UI and user acceptance) is open: 960B failed the user test, 964F waits for the user. P0 rows are unchanged. Session 968: saves from Map and Field load again in a second process (test raster library, private desktop); 965A has a bounded user pass, 966A to 968A have no user result.",
     "milestones": {
       "L1": "Selected Town05/Map02/Field01/Workshop32 and guarded VisualNovel66 canonical firstframe/sameownedGameSession/Sound/Timing verified. Actual899Title rawmode1/day0/firstframe/source/resource/input/movie/guard/caller binding verified before replacement;otherprofiles/nativeknownness unknown.",
       "L2": "Town05day0to1,Map02toTown/day0,Field01minimap hide/restore/day1,Workshop32furnituretoTown/day0 physical entries confirmed on earlier875. Same899binary functional regressions pass. VisualNovel66 actual guardedTitle/receipt/outcome-before-replacement/normalUnity native dialogue acknowledgement0to1/choice/allownerretirement verified;normaluser physicalentry not yet offered,899Map hardbudget fails. No fullnative/allcorpus/normalstory acceptance.;901new separate originalVisualNovel66normaluser launcher passesactualCMDcheck-only;required physicalentry pending. This doesnot adopt899Map or close its hardbudget failure.;902userconfirmed901originalVisualNovel66normalstoryappearance and advancementtochoice. Allfive selected physicalmodeentry gates are now confirmed;fullnative/corpus/gameplayacceptance not inferred.",

@@ -8,6 +8,8 @@ internal interface ISys4NativeSoundPlayingQuery
     int Query(int channel);
 }
 internal interface ISys4RecordedNativeSoundPlayingQuery : ISys4NativeSoundPlayingQuery { }
+// Player+2470 of a channel: how often the decoder went back to its start (0048B90A). 0 without a player.
+internal interface ISys4NativeSoundLoopQuery968 { int QueryLoops968(int channel); }
 
 //0048ABF0 reads Sound+538, then the 13-entry +5A4 bank and backend+2460.
 //0046DE00 routes the wrapped PCM BGM query through this same owner, slot11.

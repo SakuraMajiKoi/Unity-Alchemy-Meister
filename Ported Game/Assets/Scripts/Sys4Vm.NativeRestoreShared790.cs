@@ -4,14 +4,14 @@ namespace Kamidori.Scripting
 {
 public sealed partial class Sys4Vm
 {
-    internal Sys4NativeInitializationResult718 RunNativeRestoreShared790(Sys4CanonicalSession session,int instructionLimit,int maximumEraseSpan)
+    internal Sys4NativeInitializationResult718 RunNativeRestoreShared790(Sys4CanonicalSession session,int instructionLimit,int maximumEraseSpan,bool admitted=false)
     {
-        RunNativeSaveInitialization718(instructionLimit<0?instructionLimit:0);
+        if(!admitted)RunNativeSaveInitialization718(instructionLimit<0?instructionLimit:0);
         using var execution=EnterIntegerCaptureExecution();int executed=0;
         Sys4NativeInitializationResult718 Stop(Sys4NativeInitializationStop718 reason,uint op)=>new(reason,executed,_instructionPointer,op);
         while(executed<instructionLimit)
         {
-            var prior=RunNativeRestoreResources789(session,instructionLimit-executed,maximumEraseSpan);executed+=prior.Executed;
+            var prior=RunNativeRestoreResources789(session,instructionLimit-executed,maximumEraseSpan,true);executed+=prior.Executed;
             if(prior.Stop!=Sys4NativeInitializationStop718.UnadmittedOpcode||prior.Opcode is not (0x1a2 or 0x1a3 or 0x1a9 or 0x1aa))return Stop(prior.Stop,prior.Opcode);
             var at=_instructionsByOffset![_instructionPointer];
             if(!NativeSavedSharedBound762)return Stop(Sys4NativeInitializationStop718.UnadmittedConfiguration,at.Opcode);

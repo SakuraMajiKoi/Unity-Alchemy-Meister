@@ -68,6 +68,9 @@ internal class Sys4CanonicalSoundHost : IDisposable
     internal readonly List<double> WorkerStartMs=new List<double>();
     internal Sys4NativeOggWorkerPool Workers {get;}
     internal Sys4NativeOggPreparedStreams Streams {get;}
+    // Voices prepared ahead have their own owner, apart from the music.
+    internal Sys4NativeOggPreparedStreams VoiceStreams968 {get;}
+    private readonly HashSet<IDisposable> voiceCodecs968=new HashSet<IDisposable>();
     internal int InteropStubs {get;}
     // Starts preparing the first-buffer decode of a flat music ID resolved exactly as the PCM backend's start resolves it; false when it resolves to no plain resource.
     internal bool PrepareMusic(int soundId,int loopMode)=>PrepareMusic(soundId,loopMode,out _);
@@ -148,6 +151,7 @@ internal class Sys4CanonicalSoundHost : IDisposable
     internal Sys4NativeVfsPcmCatalog Catalog {get;}
     internal ISys4NativeBgmFadeBackend Music {get;}
     internal Sys4NativeSeManager Se {get;}
+    internal Sys4NativeVoiceManager Voice968 {get;}=new Sys4NativeVoiceManager();
     internal int BootResult {get;}
     internal Sys4NativeSoundPreferences BootPreferences726 {get;}
     internal bool StoredBootInput726 {get;}
@@ -194,14 +198,19 @@ internal class Sys4CanonicalSoundHost : IDisposable
         Workers=new Sys4NativeOggWorkerPool(()=>Sys4NativeOggCodecWorker.Start(worker,workerSha,codecDll,24,CodecDiagnostics.Add));
         // 535: prepared streams (verified transcript replay of an eligible first-buffer decode); without a prepared transcript a decoder gets a pool worker directly.
         Streams=new Sys4NativeOggPreparedStreams(Workers.Take,CodecDiagnostics.Add);
-        var factory=new Sys4NativeOggSoundFactory(bank,()=>{var at=System.Diagnostics.Stopwatch.GetTimestamp();var started=Streams.CreateCodec();
+        VoiceStreams968=new Sys4NativeOggPreparedStreams(Workers.Take,CodecDiagnostics.Add);VoiceStreams968.AttachVoices968(id=>catalog.Read964(unchecked((uint)id)),bank);
+        var factory=new Sys4NativeOggSoundFactory(bank,()=>{var at=System.Diagnostics.Stopwatch.GetTimestamp();var started=Voice968.Loading is int voice?VoiceStreams968.CreateVoice968(voice):Streams.CreateCodec();
+            if(Voice968.Loading!=null&&started is IDisposable owned)voiceCodecs968.Add(owned);
             WorkerStartMs.Add((System.Diagnostics.Stopwatch.GetTimestamp()-at)*1000.0/System.Diagnostics.Stopwatch.Frequency);return started;},Diagnostics.Add);
+        factory.RetireCodec=codec=>{if(voiceCodecs968.Remove(codec))VoiceStreams968.Retire968(codec);else codec.Dispose();};
         pcmSound=new Sys4NativeDirectSoundPcmSound(Protocol,bank,factory,Diagnostics.Add);
-        // 00415A20 order: 00469DB0 selector, 0046DE80 PCM bind, 0048A0B0 SE bind and +414.
+        // 00415A20 order: 00469DB0 selector, 0046DE80 PCM bind, 0048A0B0 SE bind and +414, then the voice bind (00415D93). The voice
+        // switch +414 is stored where the session is attached.
         Pcm=new Sys4NativePcmBgmBackend(new Sys4NativePcmInitialMusicTables(Sys4IndexReader.ReadNativeMusic(settings).PcmBackendWords)){MusicControl408=catalog.ResourceManager};
         Music=Config.SelectMusicBackend(Pcm);
         Pcm.Bind(pcmSound,catalog);
-        Se=seOwner729??new Sys4NativeSeManager();Se.Bind(new object(),pcmSound,catalog);Se.Enabled414=Config.SeEnabled414;
+        Se=seOwner729??new Sys4NativeSeManager();var context410=new object();Se.Bind(context410,pcmSound,catalog);Se.Enabled414=Config.SeEnabled414;
+        Voice968.Bind(context410,pcmSound,catalog);
         if(Config.AppliesMasterVolume)throw new NotSupportedException("Stored master volume reapply is not modelled.");
         }
         catch(Exception setup)
@@ -221,7 +230,8 @@ internal class Sys4CanonicalSoundHost : IDisposable
             if(Bank!=null)for(var c=0;c<13;c++)if(Protocol.ReadKnownChannel(c)!=null)Protocol.Unload(c);
             // Preparation decoders still consult the bank's thread/precision
             // owner. Join/discard them before retiring that dependency.
-            Streams?.Dispose();Bank?.Dispose();Workers?.Dispose();
+            try{VoiceStreams968?.Dispose();}finally{Streams?.Dispose();}
+            Bank?.Dispose();Workers?.Dispose();
             if(ownsWindow&&!DestroyWindow(window))throw new InvalidOperationException("Owned Sound fixture window retirement failed.");
         }
         catch(Exception e){retirementFailure=e;failedRetirements.Add(this);throw;}

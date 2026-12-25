@@ -61,10 +61,11 @@ internal sealed class Sys4NativeVfsPcmCatalog : ISys4NativePcmCatalog
     public object Resolve(object? musicControl, object? tableWord, ref int temporaryMode)
     {
         if (!(tableWord is uint word)) throw new NotSupportedException("PCM table word provenance is not a raw native word.");
-        if ((word & 0xff000000u) != 0) throw new NotSupportedException("Namespaced native resource resolution is not recovered.");
+        // 0044EAB0: a nonzero high byte selects the mounted append archive ([+3028+4*n], absent: throws) and 00401410 reads entry
+        // id&FFFFFF of its table (-1: throws). ResolveNumeric does exactly that; the append stories name their voices this way.
         VfsEntry entry;
         try { entry = vfs.ResolveNumeric(unchecked((int)word)); }
-        catch (System.IO.FileNotFoundException e) { throw new NotSupportedException("Native resource resolver throws for this plain ID.", e); }
+        catch (System.IO.FileNotFoundException e) { throw new NotSupportedException("Native resource resolver throws for ID " + word.ToString("X8") + ".", e); }
         var began = System.Diagnostics.Stopwatch.GetTimestamp(); byte[] bytes;
         if (retained.TryGetValue(word, out var kept) && kept.LogicalId == entry.LogicalId) { bytes = kept.Bytes; RetainedHits++; } else bytes = entry.ReadAllBytes();
         System.Threading.Interlocked.Add(ref ResolveTicks, System.Diagnostics.Stopwatch.GetTimestamp() - began); // diagnostic accounting (535)

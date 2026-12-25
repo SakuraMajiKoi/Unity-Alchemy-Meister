@@ -15,16 +15,16 @@ public sealed partial class Sys4Vm
             throw new InvalidOperationException("Restore voice reset requires its unused observed absent-receiver branch.");
         using var execution=EnterIntegerCaptureExecution();nativeRestoreVoiceResetBound785=true;
     }
-    internal Sys4NativeInitializationResult718 RunNativeRestoreControl785(int instructionLimit,int maximumEraseSpan)
+    internal Sys4NativeInitializationResult718 RunNativeRestoreControl785(int instructionLimit,int maximumEraseSpan,bool admitted=false)
     {
-        RunNativeSaveInitialization718(instructionLimit<0?instructionLimit:0);
+        if(!admitted||maximumEraseSpan<0||nativeRestoreControlFaulted785)RunNativeSaveInitialization718(instructionLimit<0?instructionLimit:0);
         if(maximumEraseSpan<0)throw new ArgumentOutOfRangeException(nameof(maximumEraseSpan));
         if(nativeRestoreControlFaulted785)throw new InvalidOperationException("Faulted restore control cannot retry.");
         using var execution=EnterIntegerCaptureExecution();int executed=0;
         Sys4NativeInitializationResult718 Stop(Sys4NativeInitializationStop718 reason,uint op)=>new(reason,executed,_instructionPointer,op);
         while(executed<instructionLimit)
         {
-            var prior=RunNativeRestoreMusic784(instructionLimit-executed,maximumEraseSpan);executed+=prior.Executed;
+            var prior=RunNativeRestoreMusic784(instructionLimit-executed,maximumEraseSpan,true);executed+=prior.Executed;
             if(prior.Stop!=Sys4NativeInitializationStop718.UnadmittedOpcode)return Stop(prior.Stop,prior.Opcode);
             var at=_instructionsByOffset![_instructionPointer];int? branch=null;
             int next=checked(at.ByteOffset+4+at.ArgumentCount*8);

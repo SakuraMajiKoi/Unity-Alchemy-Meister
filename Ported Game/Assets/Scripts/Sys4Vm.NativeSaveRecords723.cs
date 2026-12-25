@@ -16,16 +16,19 @@ public sealed partial class Sys4Vm
         var records=Sys4NativeSavedRecords723.Prepare(slot,maximumSavedPresentationBytes);
         return CreateNativeSaveCandidate714Core723(slot,admission,maximumIntegerCells,maximumOtherCells,maximumStringBytes,maximumLocalNativeWords,resolve,records);
     }
-    internal Sys4NativeInitializationResult718 RunNativeSaveInitialization723(int instructionLimit,int maximumEraseSpan)
+    internal Sys4NativeInitializationResult718 RunNativeSaveInitialization723(int instructionLimit,int maximumEraseSpan,bool admitted=false)
     {
-        var validation=RunNativeSaveInitialization718(instructionLimit<0?instructionLimit:0);
-        if(maximumEraseSpan<0)throw new ArgumentOutOfRangeException(nameof(maximumEraseSpan));
-        if(instructionLimit==0)return validation;
+        if(!admitted||maximumEraseSpan<0)
+        {
+            var validation=RunNativeSaveInitialization718(instructionLimit<0?instructionLimit:0);
+            if(maximumEraseSpan<0)throw new ArgumentOutOfRangeException(nameof(maximumEraseSpan));
+            if(instructionLimit==0)return validation;
+        }
         using var execution=EnterIntegerCaptureExecution();int executed=0;
         Sys4NativeInitializationResult718 Stop(Sys4NativeInitializationStop718 reason,uint opcode)=>new(reason,executed,_instructionPointer,opcode);
         while(executed<instructionLimit)
         {
-            var previous=RunNativeSaveInitialization722(instructionLimit-executed);executed+=previous.Executed;
+            var previous=RunNativeSaveInitialization722(instructionLimit-executed,true);executed+=previous.Executed;
             if(previous.Stop!=Sys4NativeInitializationStop718.UnadmittedOpcode||previous.Opcode!=0x1f7)return Stop(previous.Stop,previous.Opcode);
             var instruction=_instructionsByOffset![_instructionPointer];
             //4202A0 reads count2 before first1. Only effect-free known direct

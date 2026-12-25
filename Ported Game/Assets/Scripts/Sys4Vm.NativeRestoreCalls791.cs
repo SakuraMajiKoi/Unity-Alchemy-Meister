@@ -49,7 +49,7 @@ public sealed partial class Sys4Vm
         Sys4NativeInitializationResult718 Stop(Sys4NativeInitializationStop718 reason,uint op)=>new(reason,executed,_instructionPointer,op);
         while(executed<instructionLimit)
         {
-            var prior=RunNativeRestoreShared790(session,instructionLimit-executed,maximumEraseSpan);executed+=prior.Executed;
+            var prior=RunNativeRestoreShared790(session,instructionLimit-executed,maximumEraseSpan,true);executed+=prior.Executed;
             if(prior.Stop==Sys4NativeInitializationStop718.UnadmittedOpcode&&prior.Opcode==0x143)
             {
                 var append=RunNativeRestoreAppend802(preparation,instructionLimit-executed);executed+=append.Executed;

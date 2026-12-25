@@ -622,6 +622,34 @@ Target 16.67 ms; hard gate below 33.0 ms.
 | FB-611 | open | Milestone 964 startup: LOGO.BIN at 0x318 | 16.77 | 1 |
 | FB-612 | open | Milestone 964 loading: private construction of the loaded session (SAVE.BIN at 0x2D28) | 3044.64 | 8 |
 | FB-613 | open | Save 967A focused player routes: complete update-journal spikes | 1637.57 | 6 |
+| FB-614 | open | Milestone 968 start, before the Title: LOGO.BIN at 0x28C | 1702.82 | 179 |
+| FB-615 | open | Milestone 968 Save/Load menu: SAVE.BIN at 0x2D28 | 1608.55 | 9 |
+| FB-616 | open | Milestone 968 Save/Load menu: SAVE.BIN at 0xB0C | 350.35 | 16 |
+| FB-617 | open | Milestone 968 Title/Save menu: SBUNKIMOVE.BIN at 0x678 | 74.28 | 11 |
+| FB-618 | open | Milestone 968 restored session, story 10175: SC1100.BIN at 0x160E4 | 65.39 | 1 |
+| FB-619 | open | Milestone 968 start or Title: TITLE.BIN at 0x26D0 | 55.70 | 9 |
+| FB-620 | open | Milestone 968 restored session, story 10175: SC1100.BIN at 0x1B2D8 | 52.62 | 5 |
+| FB-621 | open | Milestone 968 restored session, party page: FELLOW.BIN at 0xEC0 | 45.83 | 7 |
+| FB-622 | open | Milestone 968 Save/Load menu: SAVE.BIN at 0x8138 | 35.34 | 30 |
+| FB-623 | open | Milestone 968 restored session, Field: FIELD.BIN at 0x5284 | 35.31 | 4 |
+| FB-624 | open | Milestone 968 restored session, message log: HISTORY.BIN at 0x564 | 32.34 | 1 |
+| FB-625 | open | Milestone 968 restored session, story of save 61: $3$SC2810.BIN at 0x28758 | 28.98 | 1 |
+| FB-626 | open | Milestone 968 restored session, story 10175: SC1100.BIN at 0x180B0 | 28.83 | 1 |
+| FB-627 | open | Milestone 968 restored session, story 10175: SC1100.BIN at 0x1729C | 27.91 | 1 |
+| FB-628 | open | Milestone 968 restored session, story of save 61: $3$SC2810.BIN at 0x1DC3C | 25.85 | 1 |
+| FB-629 | open | Milestone 968 restored session, story 10175: SC1100.BIN at 0x18AA0 | 24.94 | 1 |
+| FB-630 | open | Milestone 968 Title/Save menu: SBUNKIMOVE.BIN at 0x900 | 24.65 | 6 |
+| FB-631 | open | Milestone 968 restored session, story 10175: SC1100.BIN at 0x16EC4 | 21.65 | 1 |
+| FB-632 | open | Milestone 968 start or Title: TITLE.BIN at 0x41C | 21.46 | 4 |
+| FB-633 | open | Milestone 968 restored session, story 10175: SC1100.BIN at 0x18268 | 21.16 | 1 |
+| FB-634 | open | Milestone 968 Title/Save menu: SBUNKIMOVE.BIN at 0x5E0 | 20.94 | 9 |
+| FB-635 | open | Milestone 968 restored session, story 10175: SC1100.BIN at 0x15770 | 20.71 | 1 |
+| FB-636 | open | Milestone 968 start, before the Title: LOGO.BIN at 0x318 | 20.46 | 9 |
+| FB-637 | open | Milestone 968 Title/Save menu: SBUNKI.BIN at 0xCA8 | 19.01 | 1 |
+| FB-638 | open | Milestone 968 restored session, story 10175: SC1100.BIN at 0x16434 | 18.31 | 1 |
+| FB-639 | open | Milestone 968 restored session, story of save 66: SC1150.BIN at 0x14B5C | 17.57 | 1 |
+| FB-640 | open | Milestone 968 restored session, Town: TOWN.BIN at 0xBAC | 16.78 | 1 |
+| FB-641 | open | Milestone 968 headless: start of a voice that was not decoded ahead | 120.00 | 2 |
 
 ## FB-001: TITLE entry pass: first SE and BGM loads (open)
 
@@ -11256,3 +11284,625 @@ Registered failures: `6877103fdeff03c9ea86d420`
 | Tools/Artifacts/Save967Chain/logs/slow-frames-20261225T111315Z.tsv | 35.285 | SavedStoryA Reference/restore834-frame-journal; 1,301 updates, 2 >16.67 ms, 1 >=33 ms, HISTORY.BIN@564. |
 | Tools/Artifacts/Save967Chain/logs/slow-frames-20261225T111315Z.tsv | 30.339 | TownA Reference-reset1/equip963-frame-journal; 1,149 updates, 3 >16.67 ms, none >=33 ms. |
 | Tools/Artifacts/Save967Chain/logs/slow-frames-20261225T111315Z.tsv | 26.917 | TownA Reference/equip963-frame-journal; 1,599 updates, 7 >16.67 ms, none >=33 ms. |
+
+## FB-614: Milestone 968 start, before the Title: LOGO.BIN at 0x28C (open)
+
+**Where:** 179 updates above 16.67 ms, 81 at or above 33 ms, longest 1702.816 ms (VoiceA, frame-journal.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label native-graphics-wait-pending. Same place as FB-528, FB-547, FB-609 (other routes, counts not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** Start work done on purpose behind the still disclaimer picture; its steps are listed in CANONICAL_START966 (map pictures up to 124 ms per pass). The single longest update of a run (133 to 1703 ms) is not attributed.
+
+**Likely solution:** Not active play. Attribute the longest update; check that no picture change of the disclaimer falls into it.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 1702.816 | t 4889.247 ms, vm 0.02 ms, present 1702.793 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 1400.168 | t 4353.885 ms, vm 0.016 ms, present 1400.148 ms, lock_source -, ogg 6, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 1080.017 | t 4089.935 ms, vm 0.016 ms, present 1079.997 ms, lock_source -, ogg 8, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 1078.680 | t 4052.445 ms, vm 0.015 ms, present 1078.661 ms, lock_source -, ogg 8, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 1063.389 | t 4014.901 ms, vm 0.02 ms, present 1063.365 ms, lock_source -, ogg 6, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 1062.184 | t 4077.264 ms, vm 0.016 ms, present 1062.164 ms, lock_source -, ogg 8, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 147.868 | t 1424.381 ms, vm 116.944 ms, present 30.693 ms, lock_source 10.984, ogg 1, vfsKB 248718 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 147.732 | t 1266.874 ms, vm 116.926 ms, present 30.432 ms, lock_source 9.762, ogg 1, vfsKB 248718 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 139.622 | t 1367.458 ms, vm 117.665 ms, present 21.695 ms, lock_source 12.478, ogg 1, vfsKB 248718 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 133.396 | t 1429.753 ms, vm 100.738 ms, present 32.414 ms, lock_source 9.578, ogg 1, vfsKB 248718 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 132.017 | t 1963.917 ms, vm 0.026 ms, present 131.988 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 131.709 | t 3949.823 ms, vm 0.016 ms, present 131.688 ms, lock_source -, ogg 0, vfsKB 51 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 130.492 | t 2449.69 ms, vm 0.022 ms, present 130.466 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 129.297 | t 1349.051 ms, vm 98.624 ms, present 30.438 ms, lock_source 8.605, ogg 1, vfsKB 248718 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 129.015 | t 1387.74 ms, vm 99.585 ms, present 29.21 ms, lock_source 11.545, ogg 1, vfsKB 248718 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 128.803 | t 2047.713 ms, vm 0.027 ms, present 128.773 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 128.029 | t 1413.518 ms, vm 97.859 ms, present 29.84 ms, lock_source 8.013, ogg 1, vfsKB 248718 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 126.381 | t 1436.435 ms, vm 97.285 ms, present 28.862 ms, lock_source 8.482, ogg 1, vfsKB 248718 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 126.300 | t 2066.322 ms, vm 0.028 ms, present 126.266 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 122.843 | t 1989.779 ms, vm 0.033 ms, present 122.806 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 122.517 | t 2095.218 ms, vm 0.024 ms, present 122.488 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 117.884 | t 4499.523 ms, vm 0.016 ms, present 117.865 ms, lock_source -, ogg 0, vfsKB 51 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 115.757 | t 2087.15 ms, vm 0.022 ms, present 115.73 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 112.686 | t 4805.165 ms, vm 0.021 ms, present 112.66 ms, lock_source -, ogg 0, vfsKB 146 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 110.336 | t 1939.181 ms, vm 0.015 ms, present 110.318 ms, lock_source -, ogg 0, vfsKB 630 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 110.313 | t 4572.395 ms, vm 0.017 ms, present 110.292 ms, lock_source -, ogg 0, vfsKB 51 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 108.262 | t 3170.729 ms, vm 0.019 ms, present 108.239 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 107.199 | t 1815.891 ms, vm 0.017 ms, present 107.178 ms, lock_source -, ogg 0, vfsKB 630 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 105.518 | t 3476.39 ms, vm 0.016 ms, present 105.499 ms, lock_source -, ogg 0, vfsKB 51 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 105.459 | t 2071.935 ms, vm 0.028 ms, present 105.427 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 105.374 | t 5223.737 ms, vm 0.018 ms, present 105.353 ms, lock_source -, ogg 0, vfsKB 146 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 104.539 | t 1970.684 ms, vm 0.017 ms, present 104.518 ms, lock_source -, ogg 0, vfsKB 630 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 100.033 | t 2318.327 ms, vm 0.025 ms, present 100.004 ms, lock_source -, ogg 0, vfsKB 630 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 99.891 | t 2427.111 ms, vm 0.019 ms, present 99.869 ms, lock_source -, ogg 9, vfsKB 56642 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 99.628 | t 1866.051 ms, vm 0.017 ms, present 99.607 ms, lock_source -, ogg 0, vfsKB 630 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 96.862 | t 1918.111 ms, vm 0.014 ms, present 96.843 ms, lock_source -, ogg 0, vfsKB 630 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 93.413 | t 1955.189 ms, vm 0.015 ms, present 93.395 ms, lock_source -, ogg 0, vfsKB 630 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 92.498 | t 1949.809 ms, vm 0.018 ms, present 92.477 ms, lock_source -, ogg 0, vfsKB 630 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 91.861 | t 2324.197 ms, vm 0.02 ms, present 91.837 ms, lock_source -, ogg 6, vfsKB 56642 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 88.434 | t 4458.985 ms, vm 0.024 ms, present 88.406 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 88.142 | t 2844.903 ms, vm 0.026 ms, present 88.111 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 87.712 | t 3366.889 ms, vm 0.02 ms, present 87.688 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 87.671 | t 4119.191 ms, vm 0.017 ms, present 87.65 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 84.465 | t 2400.009 ms, vm 0.017 ms, present 84.445 ms, lock_source -, ogg 5, vfsKB 56642 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 82.542 | t 2764.626 ms, vm 0.016 ms, present 82.523 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 82.341 | t 2797.78 ms, vm 0.018 ms, present 82.32 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 82.250 | t 3004.312 ms, vm 0.021 ms, present 82.224 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 82.191 | t 2802.164 ms, vm 0.021 ms, present 82.165 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 81.605 | t 2413.308 ms, vm 0.017 ms, present 81.585 ms, lock_source -, ogg 5, vfsKB 56642 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 78.727 | t 2737.032 ms, vm 0.022 ms, present 78.7 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 76.427 | t 4146.217 ms, vm 0.018 ms, present 76.406 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 76.308 | t 2798.413 ms, vm 0.019 ms, present 76.286 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 75.506 | t 4182.244 ms, vm 0.032 ms, present 75.47 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 72.561 | t 4167.388 ms, vm 0.021 ms, present 72.536 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 70.758 | t 2404.154 ms, vm 0.018 ms, present 70.736 ms, lock_source -, ogg 5, vfsKB 56642 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 68.919 | t 2768.481 ms, vm 0.242 ms, present 68.574 ms, lock_source -, ogg 10, vfsKB 56642 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 64.528 | t 2301.763 ms, vm 0.017 ms, present 64.506 ms, lock_source -, ogg 6, vfsKB 56642 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 60.594 | t 2342.482 ms, vm 0.016 ms, present 60.575 ms, lock_source -, ogg 5, vfsKB 56642 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 54.728 | t 4431.846 ms, vm 0.018 ms, present 54.707 ms, lock_source -, ogg 0, vfsKB 49 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 49.594 | t 2133.801 ms, vm 0.02 ms, present 49.571 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 47.636 | t 2136.637 ms, vm 0.028 ms, present 47.603 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 46.228 | t 2604.92 ms, vm 0.019 ms, present 46.207 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 45.996 | t 3599.626 ms, vm 0.021 ms, present 45.971 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 45.051 | t 4389.281 ms, vm 0.017 ms, present 45.029 ms, lock_source -, ogg 0, vfsKB 49 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 44.923 | t 2184.773 ms, vm 0.017 ms, present 44.902 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 44.799 | t 2161.825 ms, vm 0.026 ms, present 44.764 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 44.637 | t 2220.58 ms, vm 0.021 ms, present 44.613 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 43.970 | t 2240.768 ms, vm 0.017 ms, present 43.95 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 43.076 | t 2512.871 ms, vm 0.021 ms, present 43.052 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 42.570 | t 2149.737 ms, vm 0.08 ms, present 42.484 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 42.171 | t 2229.847 ms, vm 0.016 ms, present 42.152 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 40.570 | t 2045.946 ms, vm 0.02 ms, present 40.546 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 39.379 | t 2127.87 ms, vm 0.018 ms, present 39.357 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 39.289 | t 2034.528 ms, vm 0.019 ms, present 39.267 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 38.866 | t 2167.775 ms, vm 0.022 ms, present 38.84 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 38.227 | t 2139.562 ms, vm 0.026 ms, present 38.197 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 38.163 | t 2268.729 ms, vm 0.02 ms, present 38.138 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 37.186 | t 4528.653 ms, vm 0.02 ms, present 37.162 ms, lock_source -, ogg 0, vfsKB 630 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 36.744 | t 4174.263 ms, vm 0.02 ms, present 36.72 ms, lock_source -, ogg 0, vfsKB 630 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 35.906 | t 2267.145 ms, vm 0.02 ms, present 35.883 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 34.225 | t 4233.04 ms, vm 0.023 ms, present 34.197 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 30.084 | t 2101.914 ms, vm 0.017 ms, present 30.065 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 29.748 | t 2215.286 ms, vm 0.019 ms, present 29.726 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 29.744 | t 2230.484 ms, vm 0.022 ms, present 29.718 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 28.881 | t 4262.927 ms, vm 0.022 ms, present 28.854 ms, lock_source -, ogg 0, vfsKB 630 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 28.723 | t 2658.849 ms, vm 0.017 ms, present 28.702 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 27.815 | t 3493.897 ms, vm 0.02 ms, present 27.791 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 27.789 | t 2857.656 ms, vm 0.021 ms, present 27.764 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 27.737 | t 3124.86 ms, vm 0.018 ms, present 27.715 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 27.560 | t 2248.979 ms, vm 0.021 ms, present 27.536 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 27.523 | t 4317.619 ms, vm 0.017 ms, present 27.501 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 27.305 | t 2882.233 ms, vm 0.018 ms, present 27.284 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 26.802 | t 2924.832 ms, vm 0.024 ms, present 26.775 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 26.642 | t 2910.077 ms, vm 0.018 ms, present 26.621 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 26.463 | t 4344.99 ms, vm 0.019 ms, present 26.44 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 26.283 | t 2903.3 ms, vm 0.016 ms, present 26.264 ms, lock_source -, ogg 1, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 26.267 | t 4305.642 ms, vm 0.014 ms, present 26.249 ms, lock_source -, ogg 0, vfsKB 95 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 25.880 | t 2231.669 ms, vm 0.024 ms, present 25.85 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 25.877 | t 5075.49 ms, vm 0.02 ms, present 25.851 ms, lock_source -, ogg 0, vfsKB 95 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 25.680 | t 3005.63 ms, vm 0.016 ms, present 25.66 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 25.529 | t 2083.545 ms, vm 0.019 ms, present 25.505 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 25.192 | t 5101.448 ms, vm 0.023 ms, present 25.166 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 25.140 | t 3277.91 ms, vm 0.017 ms, present 25.12 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 25.133 | t 2175.256 ms, vm 0.019 ms, present 25.11 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 25.117 | t 2755.888 ms, vm 0.017 ms, present 25.096 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 24.897 | t 4364.777 ms, vm 0.017 ms, present 24.876 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 24.660 | t 2912.935 ms, vm 0.017 ms, present 24.64 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 24.637 | t 2828.627 ms, vm 0.019 ms, present 24.613 ms, lock_source -, ogg 0, vfsKB 636 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 24.576 | t 2159.408 ms, vm 0.023 ms, present 24.549 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 24.501 | t 4654.734 ms, vm 0.022 ms, present 24.474 ms, lock_source -, ogg 0, vfsKB 95 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 24.283 | t 2240.367 ms, vm 0.014 ms, present 24.266 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 24.195 | t 3061.704 ms, vm 0.025 ms, present 24.167 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 24.058 | t 2194.978 ms, vm 0.016 ms, present 24.039 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 23.910 | t 3800.361 ms, vm 0.02 ms, present 23.886 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 23.885 | t 2719.182 ms, vm 0.018 ms, present 23.864 ms, lock_source -, ogg 1, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 23.808 | t 2897.376 ms, vm 0.017 ms, present 23.787 ms, lock_source -, ogg 0, vfsKB 630 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 23.743 | t 3391.366 ms, vm 0.018 ms, present 23.721 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 23.687 | t 2629.449 ms, vm 0.021 ms, present 23.663 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 23.289 | t 2681.34 ms, vm 0.016 ms, present 23.27 ms, lock_source -, ogg 1, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 23.251 | t 2191.778 ms, vm 0.019 ms, present 23.228 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 23.248 | t 4419.902 ms, vm 0.017 ms, present 23.228 ms, lock_source -, ogg 0, vfsKB 95 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 23.099 | t 2721.433 ms, vm 0.017 ms, present 23.079 ms, lock_source -, ogg 1, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 23.019 | t 2657.526 ms, vm 0.02 ms, present 22.995 ms, lock_source -, ogg 1, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 22.866 | t 2071.18 ms, vm 0.019 ms, present 22.845 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 22.821 | t 2264.302 ms, vm 0.022 ms, present 22.795 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 22.705 | t 4944.404 ms, vm 0.024 ms, present 22.678 ms, lock_source -, ogg 0, vfsKB 630 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 22.667 | t 2287.105 ms, vm 0.017 ms, present 22.647 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 22.627 | t 2292.033 ms, vm 0.02 ms, present 22.603 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 22.596 | t 2887.664 ms, vm 0.018 ms, present 22.575 ms, lock_source -, ogg 0, vfsKB 636 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 22.301 | t 2698.703 ms, vm 0.191 ms, present 22.101 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 22.009 | t 2057.091 ms, vm 0.019 ms, present 21.987 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 21.791 | t 2714.806 ms, vm 0.02 ms, present 21.767 ms, lock_source -, ogg 1, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 21.727 | t 2289.628 ms, vm 0.021 ms, present 21.702 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 21.637 | t 2950.651 ms, vm 0.02 ms, present 21.614 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 21.576 | t 4442.035 ms, vm 0.016 ms, present 21.557 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 21.432 | t 2332.797 ms, vm 0.105 ms, present 21.324 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 21.406 | t 3661.558 ms, vm 0.021 ms, present 21.382 ms, lock_source -, ogg 0, vfsKB 630 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 20.990 | t 2326.392 ms, vm 0.021 ms, present 20.966 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 20.704 | t 4676.21 ms, vm 0.021 ms, present 20.679 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 20.695 | t 4326.945 ms, vm 0.018 ms, present 20.673 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 20.567 | t 2217.344 ms, vm 0.017 ms, present 20.545 ms, lock_source -, ogg 0, vfsKB 168 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 20.467 | t 2170.849 ms, vm 0.024 ms, present 20.44 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 20.359 | t 2122.813 ms, vm 0.016 ms, present 20.34 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 20.102 | t 4180.598 ms, vm 0.016 ms, present 20.082 ms, lock_source -, ogg 0, vfsKB 630 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 19.961 | t 2757.733 ms, vm 0.018 ms, present 19.939 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 19.940 | t 2882.794 ms, vm 0.016 ms, present 19.92 ms, lock_source -, ogg 0, vfsKB 636 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 19.935 | t 2545.514 ms, vm 0.018 ms, present 19.913 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 19.796 | t 2281.198 ms, vm 0.018 ms, present 19.774 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 19.195 | t 4339.147 ms, vm 0.019 ms, present 19.173 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 19.072 | t 2864.635 ms, vm 0.042 ms, present 19.027 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 19.040 | t 3636.86 ms, vm 0.024 ms, present 19.011 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 19.020 | t 3775.777 ms, vm 0.018 ms, present 18.998 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 18.923 | t 2451.518 ms, vm 0.276 ms, present 18.642 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 18.869 | t 4317.031 ms, vm 0.021 ms, present 18.843 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 18.866 | t 2973.166 ms, vm 0.016 ms, present 18.848 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 18.846 | t 4314.196 ms, vm 0.017 ms, present 18.825 ms, lock_source -, ogg 0, vfsKB 95 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 18.791 | t 2217.58 ms, vm 0.033 ms, present 18.754 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 18.591 | t 2952.865 ms, vm 0.02 ms, present 18.568 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 18.483 | t 2468.973 ms, vm 0.018 ms, present 18.461 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 18.452 | t 3355.345 ms, vm 0.016 ms, present 18.433 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 18.418 | t 2236.615 ms, vm 0.014 ms, present 18.399 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 18.098 | t 4461.302 ms, vm 0.019 ms, present 18.075 ms, lock_source -, ogg 0, vfsKB 9445 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 18.092 | t 3009.238 ms, vm 0.017 ms, present 18.072 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 18.030 | t 2085.101 ms, vm 0.022 ms, present 18.005 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 17.614 | t 2310.616 ms, vm 0.018 ms, present 17.592 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 17.594 | t 2075.957 ms, vm 0.034 ms, present 17.554 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 17.572 | t 4200.706 ms, vm 0.018 ms, present 17.55 ms, lock_source -, ogg 0, vfsKB 630 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 17.489 | t 2196.078 ms, vm 0.035 ms, present 17.451 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 17.366 | t 2820.146 ms, vm 0.021 ms, present 17.341 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 17.251 | t 2300.942 ms, vm 0.02 ms, present 17.227 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 17.124 | t 2113.192 ms, vm 0.067 ms, present 17.054 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 17.019 | t 3511.661 ms, vm 0.017 ms, present 16.998 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 16.872 | t 2916.131 ms, vm 0.019 ms, present 16.848 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 16.870 | t 3336.401 ms, vm 0.016 ms, present 16.85 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 16.798 | t 4476.863 ms, vm 0.02 ms, present 16.772 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 16.732 | t 3617.036 ms, vm 0.017 ms, present 16.711 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 16.700 | t 2815.146 ms, vm 0.016 ms, present 16.682 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 16.691 | t 2421.743 ms, vm 0.028 ms, present 16.659 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 16.688 | t 2260.791 ms, vm 0.052 ms, present 16.589 ms, lock_source -, ogg 0, vfsKB 0 |
+
+## FB-615: Milestone 968 Save/Load menu: SAVE.BIN at 0x2D28 (open)
+
+**Where:** 9 updates above 16.67 ms, 9 at or above 33 ms, longest 1608.545 ms (FieldLoadA, frame-journal.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label verified-native-load-handoff834. Same place as FB-503, FB-530, FB-549, FB-612 (other routes, counts not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** Loading: private construction of the loaded session. Patches 968-1 and 968-3 removed repeated source checks and script facts; the Mono host still shows source initialisation, font regions, literal targets, preload, graphics core and script closure as parts (estimates).
+
+**Likely solution:** Continue from Tools/Artifacts/Save968Stalls/state.txt (font regions, preload, graphics core, script closure). Target 1.98 s click to controllable: Doc/LoadingTimeTargets.md.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 1608.545 | t 14799.664 ms, vm 1608.541 ms, present 0.001 ms, lock_source 14.192, ogg 5, vfsKB 87544 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 1453.559 | t 14777.935 ms, vm 1453.555 ms, present 0.001 ms, lock_source 12.914, ogg 4, vfsKB 87358 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 1392.811 | t 15586.012 ms, vm 1392.806 ms, present 0.001 ms, lock_source 14.182, ogg 5, vfsKB 25478 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 1378.367 | t 15274.972 ms, vm 1378.363 ms, present 0.001 ms, lock_source 15.769, ogg 4, vfsKB 24053 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 1357.203 | t 8112.374 ms, vm 1357.179 ms, present 0.001 ms, lock_source 10.311, ogg 3, vfsKB 20966 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 1268.012 | t 15349.55 ms, vm 1268.008 ms, present 0.001 ms, lock_source 6.407, ogg 3, vfsKB 20966 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 1249.089 | t 14224.888 ms, vm 1249.085 ms, present 0.001 ms, lock_source 13.411, ogg 3, vfsKB 20903 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 1202.196 | t 14485.828 ms, vm 1202.192 ms, present 0.001 ms, lock_source 6.86, ogg 3, vfsKB 19677 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal-reset1.tsv | 1138.744 | t 9688.146 ms, vm 1138.732 ms, present 0.001 ms, lock_source 8.316, ogg 3, vfsKB 18247 |
+
+## FB-616: Milestone 968 Save/Load menu: SAVE.BIN at 0xB0C (open)
+
+**Where:** 16 updates above 16.67 ms, 14 at or above 33 ms, longest 350.345 ms (SavedStoryA, frame-journal.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label native-short-sleep-pending. Same place as FB-475, FB-482, FB-484, FB-506, FB-507, FB-533, FB-534, FB-553 (other routes, counts not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** Mostly the texture locks of the TEST raster library, not of the shipped one (proved in Tools/Artifacts/Save968Stalls/state.txt): each row text locks its source texture; the shipped library needs 0.0004 ms per lock, the test library 0.26 to 1.7 ms. On the long first page of five players lock_source is 179 to 253 of 265 to 350 ms; the remaining 85 to 100 ms are NOT explained (unlock cost of the same library is a candidate). Pictures are not the cause (0.7 to 4 ms each).
+
+**Likely solution:** No picture patch. Measure the shipped library in a visible window (the private desktop cannot run it), then attribute what remains.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 350.345 | t 12248.347 ms, vm 350.334 ms, present 0.009 ms, lock_source 252.991, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 333.405 | t 12641.159 ms, vm 333.394 ms, present 0.009 ms, lock_source 241.522, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 294.938 | t 11857.286 ms, vm 294.927 ms, present 0.01 ms, lock_source 196.882, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 284.971 | t 12599.922 ms, vm 284.959 ms, present 0.01 ms, lock_source 184.873, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 264.625 | t 11887.844 ms, vm 264.613 ms, present 0.009 ms, lock_source 179.228, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 101.963 | t 12414.118 ms, vm 101.949 ms, present 0.012 ms, lock_source 59.383, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 89.777 | t 12753.324 ms, vm 89.762 ms, present 0.014 ms, lock_source 57.552, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 88.862 | t 11448.127 ms, vm 88.851 ms, present 0.009 ms, lock_source 45.796, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 87.026 | t 11595.855 ms, vm 87.015 ms, present 0.009 ms, lock_source 46.526, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 86.290 | t 5284.586 ms, vm 86.28 ms, present 0.009 ms, lock_source 32.991, ogg 0, vfsKB 3016 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 75.696 | t 11742.567 ms, vm 75.679 ms, present 0.012 ms, lock_source -, ogg 0, vfsKB 2 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 66.878 | t 11571.929 ms, vm 66.86 ms, present 0.013 ms, lock_source -, ogg 0, vfsKB 2 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal-reset1.tsv | 59.131 | t 7058.115 ms, vm 59.122 ms, present 0.008 ms, lock_source 36.571, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal-reset1.tsv | 39.415 | t 7147.847 ms, vm 39.401 ms, present 0.011 ms, lock_source -, ogg 0, vfsKB 2 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 21.355 | t 11502.599 ms, vm 21.342 ms, present 0.012 ms, lock_source 12.746, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 18.644 | t 11646.841 ms, vm 18.63 ms, present 0.012 ms, lock_source 9.45, ogg 0, vfsKB 0 |
+
+## FB-617: Milestone 968 Title/Save menu: SBUNKIMOVE.BIN at 0x678 (open)
+
+**Where:** 11 updates above 16.67 ms, 6 at or above 33 ms, longest 74.283 ms (FieldLoadA, frame-journal.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label native-short-sleep-completed. Same place as FB-476, FB-488, FB-517, FB-544, FB-590 (other routes, counts not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** Unknown. Six of eleven updates are over 33 ms, longest 74.3 ms.
+
+**Likely solution:** Attribute the longest update from its journal row first; then measure with the shipped library in a visible window before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 74.283 | t 11819.485 ms, vm 74.256 ms, present 0.015 ms, lock_source 3.719, ogg 0, vfsKB 369 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 68.117 | t 12554.572 ms, vm 68.089 ms, present 0.015 ms, lock_source 1.519, ogg 0, vfsKB 464 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 45.400 | t 12849.014 ms, vm 45.381 ms, present 0.012 ms, lock_source 1.125, ogg 0, vfsKB 2 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 45.090 | t 12750.665 ms, vm 45.069 ms, present 0.012 ms, lock_source 0.685, ogg 0, vfsKB 2 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 38.482 | t 5389.031 ms, vm 38.318 ms, present 0.14 ms, lock_source 1.093, ogg 0, vfsKB 127 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal-reset1.tsv | 34.310 | t 7190.469 ms, vm 34.293 ms, present 0.014 ms, lock_source 3.078, ogg 0, vfsKB 369 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 31.530 | t 11985.237 ms, vm 31.508 ms, present 0.012 ms, lock_source 0.762, ogg 0, vfsKB 2 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 31.007 | t 11612.279 ms, vm 30.976 ms, present 0.015 ms, lock_source 3.965, ogg 0, vfsKB 369 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 24.635 | t 11947.249 ms, vm 24.604 ms, present 0.016 ms, lock_source 0.618, ogg 0, vfsKB 369 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 20.954 | t 11654.393 ms, vm 20.929 ms, present 0.021 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 17.592 | t 11985.619 ms, vm 17.565 ms, present 0.024 ms, lock_source -, ogg 0, vfsKB 36 |
+
+## FB-618: Milestone 968 restored session, story 10175: SC1100.BIN at 0x160E4 (open)
+
+**Where:** 1 updates above 16.67 ms, 1 at or above 33 ms, longest 65.394 ms (StoryA, Reference/drive964-travel.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label native-timed-text-requested. Same place as FB-591 (other routes, counts not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** INFERENCE, not proved: the first voice of the story, which was not decoded ahead. This is the update of the first lowered music and it opened two Ogg streams (journal ogg=2); a voice not foreseen costs 54 to 120 ms headless (FB-641). Longest here on earlier builds: 28.6 ms (964F, FB-591) and 14.9 ms (966A). Breaks the 33 ms gate. OPEN.
+
+**Likely solution:** Prepare the first voice at a script entry before its command: start at Sys4CanonicalVoiceAhead968.cs and Tools/Artifacts/Save968Voice/state.txt; then repeat player StoryA.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/Reference/drive964-travel.tsv | 65.394 | t 3222.23 ms, vm 61.792 ms, present 3.599 ms, lock_source 5.512, ogg 2, vfsKB 35 |
+
+## FB-619: Milestone 968 start or Title: TITLE.BIN at 0x26D0 (open)
+
+**Where:** 9 updates above 16.67 ms, 1 at or above 33 ms, longest 55.698 ms (TownA, frame-journal-reset1.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label native-graphics-wait-requested. Same place as FB-493, FB-524, FB-529, FB-548, FB-610 (other routes, counts not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** Unknown. The longest update (55.7 ms) is the Title after a return in the same process, with 48.7 ms VM and 10.8 ms texture locks of the test library.
+
+**Likely solution:** Attribute the longest update from its journal row first; then measure with the shipped library in a visible window before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal-reset1.tsv | 55.698 | t 1537.81 ms, vm 48.736 ms, present 6.957 ms, lock_source 10.843, ogg 41, vfsKB 891066 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 31.498 | t 6692.069 ms, vm 24.293 ms, present 7.201 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 31.131 | t 5974.271 ms, vm 23.267 ms, present 7.859 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 28.812 | t 6707.536 ms, vm 21.758 ms, present 7.049 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 24.188 | t 5881.918 ms, vm 16.589 ms, present 7.594 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 24.152 | t 5789.913 ms, vm 17.864 ms, present 6.284 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 22.891 | t 4702.627 ms, vm 18.682 ms, present 4.206 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 22.857 | t 6310.224 ms, vm 15.663 ms, present 7.191 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 22.252 | t 5982.684 ms, vm 15.898 ms, present 6.351 ms, lock_source -, ogg 0, vfsKB 0 |
+
+## FB-620: Milestone 968 restored session, story 10175: SC1100.BIN at 0x1B2D8 (open)
+
+**Where:** 5 updates above 16.67 ms, 1 at or above 33 ms, longest 52.617 ms (StoryA, Reference/drive964-travel.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label native-graphics-wait-requested. Same place as FB-552 (other routes, counts not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** Unknown. The longest update (52.6 ms, over the 33 ms gate) read 5501 KB and opened two Ogg streams, so pictures or sound read on demand are likely; not proved.
+
+**Likely solution:** Name the files read in this update, then prepare them ahead.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/Reference/drive964-travel.tsv | 52.617 | t 300.098 ms, vm 47.148 ms, present 5.465 ms, lock_source -, ogg 2, vfsKB 5501 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/Reference/drive964-travel.tsv | 32.351 | t 1448.981 ms, vm 27.036 ms, present 5.312 ms, lock_source -, ogg 0, vfsKB 867 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/Reference/drive964-travel.tsv | 24.134 | t 10455.742 ms, vm 19.697 ms, present 4.434 ms, lock_source -, ogg 0, vfsKB 605 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/Reference/drive964-travel.tsv | 23.176 | t 7139.216 ms, vm 11.629 ms, present 11.544 ms, lock_source -, ogg 0, vfsKB 380 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/Reference/drive964-travel.tsv | 18.005 | t 2605.032 ms, vm 12.245 ms, present 5.757 ms, lock_source -, ogg 0, vfsKB 380 |
+
+## FB-621: Milestone 968 restored session, party page: FELLOW.BIN at 0xEC0 (open)
+
+**Where:** 7 updates above 16.67 ms, 1 at or above 33 ms, longest 45.831 ms (TownA, Reference/equip963-frame-journal.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label native-short-sleep-pending. Same place as FB-537, FB-585 (other routes, counts not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** Unknown. The longest update (45.8 ms, over the 33 ms gate) spends 45.8 ms in the VM, 7.2 ms of it in texture locks; no file read, no voice or music stream.
+
+**Likely solution:** Attribute the longest update from its journal row first; then measure with the shipped library in a visible window before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/Reference/equip963-frame-journal.tsv | 45.831 | t 664.134 ms, vm 45.808 ms, present 0.02 ms, lock_source 7.2, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/Reference/equip963-frame-journal.tsv | 19.526 | t 746.382 ms, vm 19.507 ms, present 0.016 ms, lock_source 4.437, ogg 0, vfsKB 10 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/Reference-reset1/equip963-frame-journal.tsv | 19.448 | t 271.156 ms, vm 19.427 ms, present 0.017 ms, lock_source 2.601, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/Reference/equip963-frame-journal.tsv | 19.402 | t 1233.923 ms, vm 19.38 ms, present 0.019 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/Reference/equip963-frame-journal.tsv | 19.081 | t 1103.462 ms, vm 19.059 ms, present 0.019 ms, lock_source 6.647, ogg 0, vfsKB 10 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/Reference/equip963-frame-journal.tsv | 18.603 | t 318.778 ms, vm 18.587 ms, present 0.011 ms, lock_source 3.909, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/Reference-reset1/equip963-frame-journal.tsv | 18.442 | t 597.583 ms, vm 18.422 ms, present 0.015 ms, lock_source 6.094, ogg 0, vfsKB 0 |
+
+## FB-622: Milestone 968 Save/Load menu: SAVE.BIN at 0x8138 (open)
+
+**Where:** 30 updates above 16.67 ms, 1 at or above 33 ms, longest 35.336 ms (StoryA, frame-journal.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label native-short-sleep-completed. Same place as FB-480, FB-485, FB-487, FB-510, FB-513, FB-538, FB-540, FB-584 (other routes, counts not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** Unknown. One of thirty updates is over 33 ms (35.3 ms, StoryA).
+
+**Likely solution:** Attribute the longest update from its journal row first; then measure with the shipped library in a visible window before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 35.336 | t 6122.646 ms, vm 35.315 ms, present 0.018 ms, lock_source -, ogg 0, vfsKB 235 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 32.869 | t 12556.717 ms, vm 32.851 ms, present 0.015 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 30.015 | t 12342.386 ms, vm 29.998 ms, present 0.014 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal-reset1.tsv | 28.853 | t 7919.158 ms, vm 28.835 ms, present 0.014 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 28.496 | t 12691.958 ms, vm 28.477 ms, present 0.015 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 28.180 | t 13562.398 ms, vm 28.155 ms, present 0.021 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 27.258 | t 13266.481 ms, vm 27.241 ms, present 0.014 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 26.816 | t 12651.264 ms, vm 26.798 ms, present 0.015 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 25.724 | t 13451.241 ms, vm 25.706 ms, present 0.013 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 22.163 | t 6322.644 ms, vm 22.137 ms, present 0.022 ms, lock_source -, ogg 0, vfsKB 7081 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 21.916 | t 6193.115 ms, vm 21.892 ms, present 0.019 ms, lock_source -, ogg 0, vfsKB 132 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 18.611 | t 13748.853 ms, vm 18.591 ms, present 0.016 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 17.642 | t 13277.176 ms, vm 17.625 ms, present 0.014 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 17.425 | t 6284.392 ms, vm 17.407 ms, present 0.012 ms, lock_source -, ogg 0, vfsKB 407 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 17.349 | t 13491.736 ms, vm 17.331 ms, present 0.014 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 17.273 | t 12781.416 ms, vm 17.255 ms, present 0.014 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 17.199 | t 6428.304 ms, vm 17.176 ms, present 0.02 ms, lock_source -, ogg 0, vfsKB 16531 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 17.185 | t 13013.402 ms, vm 17.169 ms, present 0.013 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal-reset1.tsv | 17.184 | t 8286.391 ms, vm 17.159 ms, present 0.019 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 17.130 | t 6715.382 ms, vm 17.112 ms, present 0.014 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal-reset1.tsv | 17.126 | t 8254.387 ms, vm 17.104 ms, present 0.016 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 17.090 | t 13677.082 ms, vm 17.071 ms, present 0.015 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal-reset1.tsv | 17.007 | t 8349.305 ms, vm 16.993 ms, present 0.011 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 16.948 | t 13804.553 ms, vm 16.93 ms, present 0.013 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 16.938 | t 12822.38 ms, vm 16.922 ms, present 0.013 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 16.932 | t 12637.18 ms, vm 16.914 ms, present 0.015 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 16.928 | t 12757.082 ms, vm 16.9 ms, present 0.024 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 16.849 | t 6234.654 ms, vm 16.831 ms, present 0.013 ms, lock_source -, ogg 0, vfsKB 378 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 16.806 | t 13675.387 ms, vm 16.787 ms, present 0.015 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 16.695 | t 13786.779 ms, vm 16.678 ms, present 0.014 ms, lock_source -, ogg 0, vfsKB 0 |
+
+## FB-623: Milestone 968 restored session, Field: FIELD.BIN at 0x5284 (open)
+
+**Where:** 4 updates above 16.67 ms, 1 at or above 33 ms, longest 35.311 ms (FieldLoadA, Reference/restore834-frame-journal.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label native-short-sleep-pending. Same place as FB-486, FB-509, FB-535, FB-577 (other routes, counts not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** Unknown. First updates after a Field load. The 35.3 ms update (over the 33 ms gate) is VM time; one of the four is presentation (24.5 ms).
+
+**Likely solution:** Attribute the longest update from its journal row first; then measure with the shipped library in a visible window before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/Reference/restore834-frame-journal.tsv | 35.311 | t 1932.775 ms, vm 35.201 ms, present 0.105 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/Reference/restore834-frame-journal.tsv | 26.844 | t 2142.183 ms, vm 26.448 ms, present 0.39 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/Reference/restore834-frame-journal.tsv | 25.771 | t 2091.179 ms, vm 25.709 ms, present 0.055 ms, lock_source 1.543, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/Reference/restore834-frame-journal.tsv | 25.706 | t 2064.755 ms, vm 1.25 ms, present 24.45 ms, lock_source -, ogg 0, vfsKB 52 |
+
+## FB-624: Milestone 968 restored session, message log: HISTORY.BIN at 0x564 (open)
+
+**Where:** 1 updates above 16.67 ms, 0 at or above 33 ms, longest 32.340 ms (SavedStoryA, Reference/restore834-frame-journal.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label native-short-sleep-pending. No earlier entry has this place in its title. Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** Opening the message log. The read and decode of the log background SO003.AGF was the proved largest part in 967A (35.3 ms) and is done ahead since 968-2; this update reads 44 KB instead of 3303 KB. The remaining 32.3 ms are not attributed except 7.1 ms texture locks of the test library.
+
+**Likely solution:** Attribute the rest; it stays only 0.7 ms below the hard gate.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/Reference/restore834-frame-journal.tsv | 32.340 | t 1933.614 ms, vm 32.322 ms, present 0.017 ms, lock_source 7.063, ogg 0, vfsKB 44 |
+
+## FB-625: Milestone 968 restored session, story of save 61: $3$SC2810.BIN at 0x28758 (open)
+
+**Where:** 1 updates above 16.67 ms, 0 at or above 33 ms, longest 28.975 ms (VoiceA, Reference/restore834-frame-journal.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label native-graphics-wait-requested. No earlier entry has this place in its title. Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** Unknown. Longest update: VM 22.614 ms, presentation 6.359 ms, texture locks none noted, Ogg streams 0, files 0 KB.
+
+**Likely solution:** Attribute the longest update from its journal row first; then measure with the shipped library in a visible window before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/Reference/restore834-frame-journal.tsv | 28.975 | t 2377.451 ms, vm 22.614 ms, present 6.359 ms, lock_source -, ogg 0, vfsKB 0 |
+
+## FB-626: Milestone 968 restored session, story 10175: SC1100.BIN at 0x180B0 (open)
+
+**Where:** 1 updates above 16.67 ms, 0 at or above 33 ms, longest 28.826 ms (StoryA, Reference/drive964-travel.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label native-timed-text-requested. No earlier entry has this place in its title. Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** Unknown. Longest update: VM 22.192 ms, presentation 6.629 ms, texture locks 15.356 ms, Ogg streams 1, files 80 KB.
+
+**Likely solution:** Attribute the longest update from its journal row first; then measure with the shipped library in a visible window before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/Reference/drive964-travel.tsv | 28.826 | t 10807.101 ms, vm 22.192 ms, present 6.629 ms, lock_source 15.356, ogg 1, vfsKB 80 |
+
+## FB-627: Milestone 968 restored session, story 10175: SC1100.BIN at 0x1729C (open)
+
+**Where:** 1 updates above 16.67 ms, 0 at or above 33 ms, longest 27.913 ms (StoryA, Reference/drive964-travel.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label native-timed-text-requested. Same place as FB-600 (other routes, counts not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** Unknown. Longest update: VM 22.966 ms, presentation 4.943 ms, texture locks 17.318 ms, Ogg streams 1, files 69 KB.
+
+**Likely solution:** Attribute the longest update from its journal row first; then measure with the shipped library in a visible window before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/Reference/drive964-travel.tsv | 27.913 | t 8494.374 ms, vm 22.966 ms, present 4.943 ms, lock_source 17.318, ogg 1, vfsKB 69 |
+
+## FB-628: Milestone 968 restored session, story of save 61: $3$SC2810.BIN at 0x1DC3C (open)
+
+**Where:** 1 updates above 16.67 ms, 0 at or above 33 ms, longest 25.850 ms (VoiceA, Reference/restore834-frame-journal.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label native-timed-text-requested. No earlier entry has this place in its title. Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** Unknown. Longest update: VM 21.25 ms, presentation 4.597 ms, texture locks 7.246 ms, Ogg streams 1, files 121 KB.
+
+**Likely solution:** Attribute the longest update from its journal row first; then measure with the shipped library in a visible window before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/Reference/restore834-frame-journal.tsv | 25.850 | t 2702.932 ms, vm 21.25 ms, present 4.597 ms, lock_source 7.246, ogg 1, vfsKB 121 |
+
+## FB-629: Milestone 968 restored session, story 10175: SC1100.BIN at 0x18AA0 (open)
+
+**Where:** 1 updates above 16.67 ms, 0 at or above 33 ms, longest 24.942 ms (StoryA, Reference/drive964-travel.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label native-timed-text-requested. Same place as FB-603 (other routes, counts not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** Unknown. Longest update: VM 20.141 ms, presentation 4.798 ms, texture locks 15.86 ms, Ogg streams 0, files 68 KB.
+
+**Likely solution:** Attribute the longest update from its journal row first; then measure with the shipped library in a visible window before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/Reference/drive964-travel.tsv | 24.942 | t 14487.604 ms, vm 20.141 ms, present 4.798 ms, lock_source 15.86, ogg 0, vfsKB 68 |
+
+## FB-630: Milestone 968 Title/Save menu: SBUNKIMOVE.BIN at 0x900 (open)
+
+**Where:** 6 updates above 16.67 ms, 0 at or above 33 ms, longest 24.647 ms (MapLoadA, frame-journal.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label native-short-sleep-completed. Same place as FB-478, FB-492, FB-495, FB-521, FB-526, FB-545, FB-546, FB-598 (other routes, counts not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** Unknown. Longest update: VM 24.635 ms, presentation 0.01 ms, texture locks none noted, Ogg streams 0, files 0 KB.
+
+**Likely solution:** Attribute the longest update from its journal row first; then measure with the shipped library in a visible window before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 24.647 | t 12005.829 ms, vm 24.635 ms, present 0.01 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal-reset1.tsv | 21.379 | t 7584.691 ms, vm 21.367 ms, present 0.01 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 19.007 | t 5664.135 ms, vm 18.963 ms, present 0.037 ms, lock_source -, ogg 0, vfsKB 5760 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 18.936 | t 12216.749 ms, vm 18.923 ms, present 0.012 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 17.724 | t 5775.184 ms, vm 17.705 ms, present 0.017 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 17.605 | t 12930.997 ms, vm 17.589 ms, present 0.013 ms, lock_source -, ogg 0, vfsKB 0 |
+
+## FB-631: Milestone 968 restored session, story 10175: SC1100.BIN at 0x16EC4 (open)
+
+**Where:** 1 updates above 16.67 ms, 0 at or above 33 ms, longest 21.652 ms (StoryA, Reference/drive964-travel.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label native-timed-text-requested. Same place as FB-601 (other routes, counts not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** Unknown. Longest update: VM 17.105 ms, presentation 4.544 ms, texture locks 12.485 ms, Ogg streams 0, files 3 KB.
+
+**Likely solution:** Attribute the longest update from its journal row first; then measure with the shipped library in a visible window before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/Reference/drive964-travel.tsv | 21.652 | t 7306.841 ms, vm 17.105 ms, present 4.544 ms, lock_source 12.485, ogg 0, vfsKB 3 |
+
+## FB-632: Milestone 968 start or Title: TITLE.BIN at 0x41C (open)
+
+**Where:** 4 updates above 16.67 ms, 0 at or above 33 ms, longest 21.461 ms (MapLoadA, frame-journal.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label native-short-sleep-pending. Same place as FB-474, FB-483, FB-508, FB-536, FB-574 (other routes, counts not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** Unknown. Longest update: VM 21.443 ms, presentation 0.016 ms, texture locks none noted, Ogg streams 0, files 6210 KB.
+
+**Likely solution:** Attribute the longest update from its journal row first; then measure with the shipped library in a visible window before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 21.461 | t 8383.893 ms, vm 21.443 ms, present 0.016 ms, lock_source -, ogg 0, vfsKB 6210 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 20.387 | t 9060.241 ms, vm 20.367 ms, present 0.018 ms, lock_source -, ogg 0, vfsKB 4530 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 20.136 | t 8421.742 ms, vm 20.122 ms, present 0.013 ms, lock_source -, ogg 0, vfsKB 9663 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 19.149 | t 9901.364 ms, vm 19.128 ms, present 0.018 ms, lock_source -, ogg 0, vfsKB 12509 |
+
+## FB-633: Milestone 968 restored session, story 10175: SC1100.BIN at 0x18268 (open)
+
+**Where:** 1 updates above 16.67 ms, 0 at or above 33 ms, longest 21.156 ms (StoryA, Reference/drive964-travel.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label native-timed-text-requested. No earlier entry has this place in its title. Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** Unknown. Longest update: VM 16.037 ms, presentation 5.116 ms, texture locks 12.095 ms, Ogg streams 1, files 72 KB.
+
+**Likely solution:** Attribute the longest update from its journal row first; then measure with the shipped library in a visible window before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/Reference/drive964-travel.tsv | 21.156 | t 11512.646 ms, vm 16.037 ms, present 5.116 ms, lock_source 12.095, ogg 1, vfsKB 72 |
+
+## FB-634: Milestone 968 Title/Save menu: SBUNKIMOVE.BIN at 0x5E0 (open)
+
+**Where:** 9 updates above 16.67 ms, 0 at or above 33 ms, longest 20.940 ms (FieldSaveA, frame-journal.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label native-short-sleep-completed. Same place as FB-479, FB-490, FB-494, FB-514, FB-520, FB-541, FB-543, FB-594 (other routes, counts not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** Unknown. Longest update: VM 20.904 ms, presentation 0.032 ms, texture locks none noted, Ogg streams 0, files 0 KB.
+
+**Likely solution:** Attribute the longest update from its journal row first; then measure with the shipped library in a visible window before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 20.940 | t 12477.925 ms, vm 20.904 ms, present 0.032 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 20.817 | t 12124.761 ms, vm 20.783 ms, present 0.03 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 20.638 | t 13240.018 ms, vm 20.59 ms, present 0.043 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 20.513 | t 12335.404 ms, vm 20.482 ms, present 0.027 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 20.487 | t 13347.277 ms, vm 20.441 ms, present 0.041 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 20.105 | t 13053.304 ms, vm 20.052 ms, present 0.048 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 19.537 | t 5898.756 ms, vm 19.469 ms, present 0.061 ms, lock_source -, ogg 0, vfsKB 214 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal-reset1.tsv | 19.265 | t 7701.798 ms, vm 19.236 ms, present 0.025 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 19.262 | t 12438.984 ms, vm 19.232 ms, present 0.026 ms, lock_source -, ogg 0, vfsKB 0 |
+
+## FB-635: Milestone 968 restored session, story 10175: SC1100.BIN at 0x15770 (open)
+
+**Where:** 1 updates above 16.67 ms, 0 at or above 33 ms, longest 20.713 ms (StoryA, Reference/drive964-travel.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label native-timed-text-requested. Same place as FB-593 (other routes, counts not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** Unknown. Longest update: VM 16.63 ms, presentation 4.08 ms, texture locks 8.142 ms, Ogg streams 0, files 0 KB.
+
+**Likely solution:** Attribute the longest update from its journal row first; then measure with the shipped library in a visible window before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/Reference/drive964-travel.tsv | 20.713 | t 1773.963 ms, vm 16.63 ms, present 4.08 ms, lock_source 8.142, ogg 0, vfsKB 0 |
+
+## FB-636: Milestone 968 start, before the Title: LOGO.BIN at 0x318 (open)
+
+**Where:** 9 updates above 16.67 ms, 0 at or above 33 ms, longest 20.458 ms (FieldSaveA, frame-journal.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label native-modal-Run-submitted. Same place as FB-611 (other routes, counts not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** Unknown. Longest update: VM 20.454 ms, presentation 0.002 ms, texture locks none noted, Ogg streams 0, files 0 KB.
+
+**Likely solution:** Attribute the longest update from its journal row first; then measure with the shipped library in a visible window before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968FieldSaveA/frame-journal.tsv | 20.458 | t 5770.784 ms, vm 20.454 ms, present 0.002 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 19.239 | t 6174.327 ms, vm 13.291 ms, present 5.945 ms, lock_source 2.436, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/frame-journal.tsv | 19.059 | t 4530.54 ms, vm 19.055 ms, present 0.001 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/frame-journal.tsv | 18.774 | t 6101.564 ms, vm 18.771 ms, present 0.001 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapLoadA/frame-journal.tsv | 18.582 | t 5604.2 ms, vm 18.579 ms, present 0.001 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 18.305 | t 5702.566 ms, vm 18.303 ms, present 0.001 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968MapSaveA/frame-journal.tsv | 18.241 | t 5802.216 ms, vm 18.238 ms, present 0.001 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968VoiceA/frame-journal.tsv | 18.073 | t 6471.759 ms, vm 18.07 ms, present 0.001 ms, lock_source -, ogg 0, vfsKB 0 |
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/frame-journal.tsv | 18.032 | t 6471.774 ms, vm 18.028 ms, present 0.001 ms, lock_source -, ogg 0, vfsKB 0 |
+
+## FB-637: Milestone 968 Title/Save menu: SBUNKI.BIN at 0xCA8 (open)
+
+**Where:** 1 updates above 16.67 ms, 0 at or above 33 ms, longest 19.011 ms (FieldLoadA, frame-journal.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label native-short-sleep-pending. Same place as FB-477, FB-491, FB-496, FB-523, FB-527 (other routes, counts not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** Unknown. Longest update: VM 18.992 ms, presentation 0.016 ms, texture locks none noted, Ogg streams 0, files 0 KB.
+
+**Likely solution:** Attribute the longest update from its journal row first; then measure with the shipped library in a visible window before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968FieldLoadA/frame-journal.tsv | 19.011 | t 12147.288 ms, vm 18.992 ms, present 0.016 ms, lock_source -, ogg 0, vfsKB 0 |
+
+## FB-638: Milestone 968 restored session, story 10175: SC1100.BIN at 0x16434 (open)
+
+**Where:** 1 updates above 16.67 ms, 0 at or above 33 ms, longest 18.313 ms (StoryA, Reference/drive964-travel.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label native-timed-text-requested. Same place as FB-606 (other routes, counts not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** Unknown. Longest update: VM 13.695 ms, presentation 4.616 ms, texture locks 11.46 ms, Ogg streams 0, files 0 KB.
+
+**Likely solution:** Attribute the longest update from its journal row first; then measure with the shipped library in a visible window before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968StoryA/Reference/drive964-travel.tsv | 18.313 | t 4763.646 ms, vm 13.695 ms, present 4.616 ms, lock_source 11.46, ogg 0, vfsKB 0 |
+
+## FB-639: Milestone 968 restored session, story of save 66: SC1150.BIN at 0x14B5C (open)
+
+**Where:** 1 updates above 16.67 ms, 0 at or above 33 ms, longest 17.572 ms (SavedStoryA, Reference/restore834-frame-journal.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label native-message-wait-requested. No earlier entry has this place in its title. Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** Unknown. Longest update: VM 10.516 ms, presentation 7.05 ms, texture locks 0.028 ms, Ogg streams 2, files 69 KB.
+
+**Likely solution:** Attribute the longest update from its journal row first; then measure with the shipped library in a visible window before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968SavedStoryA/Reference/restore834-frame-journal.tsv | 17.572 | t 2459.367 ms, vm 10.516 ms, present 7.05 ms, lock_source 0.028, ogg 2, vfsKB 69 |
+
+## FB-640: Milestone 968 restored session, Town: TOWN.BIN at 0xBAC (open)
+
+**Where:** 1 updates above 16.67 ms, 0 at or above 33 ms, longest 16.777 ms (TownA, Reference/equip963-frame-journal.tsv), in the eight player runs of build CodexLoad968A, one run each; stop label native-short-sleep-pending. Same place as FB-498, FB-518, FB-539, FB-587 (other routes, counts not comparable). Scope: private desktop, test raster library (not the shipped one), hidden window; diagnostic values, never a pass of the 33 ms gate. Evidence: Tools/Artifacts/Save968Chain/logs/slow-frames-143136.tsv (SHA-256 58fe605ee4c2ef9e32a1061506b2f94f0cc67e672c871429ae33611ff4bbc815).
+
+**Likely cause:** Unknown. Longest update: VM 16.76 ms, presentation 0.015 ms, texture locks 0.109 ms, Ogg streams 0, files 128 KB.
+
+**Likely solution:** Attribute the longest update from its journal row first; then measure with the shipped library in a visible window before optimizing.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad968TownA/Reference/equip963-frame-journal.tsv | 16.777 | t 1404.884 ms, vm 16.76 ms, present 0.015 ms, lock_source 0.109, ogg 0, vfsKB 128 |
+
+## FB-641: Milestone 968 headless: start of a voice that was not decoded ahead (open)
+
+**Where:** Headless cost test of the voice patch, 40 voices each: not foreseen, median 82.2, p90 95.8, longest 100.1 ms, 39 of 40 at or above 33 ms; an earlier pass 90 median, 120 longest. Prepared ahead: median 1.6, longest 16.8 ms. No player frame. Affected in play: replay of a voice from HISTORY, ROOM, the first voices of a battle, and probably the first voice at a script entry. Nobody has heard a voice yet.
+
+**Likely cause:** The whole voice is read and decoded by its command when Sys4CanonicalVoiceAhead968 did not foresee it.
+
+**Likely solution:** Foresee these voices, or start them from a first decoded part. Start: Tools/Artifacts/Save968Voice/state.txt, Sys4CanonicalVoiceAhead968.cs.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save968Voice/logs/f-b2-cost.log | 100.100 | longest of 40, not foreseen; median 82.2, 39 at or above 33 ms |
+| Tools/Artifacts/Save968Voice/state.txt | 120.000 | longest of an earlier pass, median 90 (rounded) |

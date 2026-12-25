@@ -56,6 +56,7 @@ public sealed partial class Sys4Vm
                 secondary[n]=new Sys4NativeSaveResources764.Secondary(unchecked((int)id),parameter,unchecked((int)flag),word3,word4);
             }
             var frames=CollectNativeSaveFrames948(Unproved);
+            RefuseUnloadableSave968(frames,primary,secondary,Unproved);
 
             //Bank lengths are S4IC header+F0. Every saved cell must be known.
             var integers=ReadOnlySpan<int>.Empty;int integerCount=checked((int)admission.SavedLength(0));

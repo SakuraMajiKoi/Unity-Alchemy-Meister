@@ -324,6 +324,9 @@ public sealed class Sys4AudioState
     public bool TryGetChannel(int channelId, out Sys4AudioChannel channel) =>
         _channels.TryGetValue(channelId, out channel!);
 
+    internal int QueryChannelLoops968(int channelId)=>(nativeSoundPlaying as ISys4NativeSoundLoopQuery968??
+        throw new System.NotSupportedException("The loop count of a voice requires the recorded Sound channel owner.")).QueryLoops968(channelId);
+
     public bool QueryChannelPlaying(int channelId)
     {
         ChannelPlayingQueryCount++;

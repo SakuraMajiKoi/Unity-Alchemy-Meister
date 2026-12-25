@@ -62,7 +62,7 @@ internal sealed class Sys4CanonicalMapImages
             "SETMAPTEX authors map 0x140414/5->62/63, literals 13360/17566, layer loop 1..19 over 0x140432 (alternate 0x2A3629) into 82+i, 0x249 object textures from 0x2A363E[0x1404AA[k]], append literals 0x0300047C/0x0300047D->282/283 only when 0x321E&0x20");
         // Table extents end at the next authored indexed base (0x2A363E, 0x2A36A2 per the effective 0x61 base inventory).
         bool In(uint g, uint lo, uint count) => g >= lo && g < lo + count;
-        var writes = scripts.Values.ToArray().SelectMany(s => s.Script.Instructions.Where(i => i.Opcode == 0x55 && i.ArgumentCount == 2 && i.Argument(0).Type == 3 && i.Argument(1).Type == 0).Select(i => (s.Script, i))).ToArray();
+        var writes = scripts.Values.ToArray().SelectMany(s => Sys4ScriptSources953.Plan968(s.Script).LiteralWrites.Select(i => (s.Script, i))).ToArray();
         IEnumerable<int> MasterColumn(Func<uint, bool> column) => writes.Where(w => w.i.Argument(0).RawValue is var g && (g >= 0x2B10BC && g < 0x2B570C && column((g - 0x2B10BC) % 17) || g >= 0x2D3018 && g < 0x2DB4E8 && column((g - 0x2D3018) % 17)))
             .Select(w => unchecked((int)w.i.Argument(1).RawValue)).Where(v => v > 0);
         var plain = writes.Where(w => In(w.i.Argument(0).RawValue, 0x140414, 2) || In(w.i.Argument(0).RawValue, 0x140433, 19) || In(w.i.Argument(0).RawValue, 0x2A3629, 0x2A363E - 0x2A3629)).Select(w => unchecked((int)w.i.Argument(1).RawValue)).Where(v => v > 0).Concat(new[] { 13360, 17566, unchecked((int)AppendMapSheet282), unchecked((int)AppendMapSheet283) });
@@ -73,7 +73,7 @@ internal sealed class Sys4CanonicalMapImages
             var ri = readIcon.Script.Instructions;
             Require(ri.Count == 15 && ri.Single(i => i.ByteOffset == 0x1B0) is var rl && rl.Opcode == 0x1f9 && rl.Argument(1).Type == 3 && rl.Argument(1).RawValue == 0xFD437
                 && ri.Count(i => i.Opcode == 0x12c && i.Argument(4).Type == 3 && i.Argument(4).RawValue == 0xFD42D && i.Argument(3).RawValue == 17 && (i.Argument(1).RawValue == 0x2D3018 || i.Argument(1).RawValue == 0x2B10BC)) == 3
-                && scripts.Values.SelectMany(s => s.Script.Instructions.Select((x, k) => (s, x, k))).Where(t => t.x.Opcode == 3 && t.x.ArgumentCount == 1 && t.x.Argument(0).Type == 0 && t.x.Argument(0).RawValue == ReadIcon)
+                && scripts.Values.Where(s => Array.IndexOf(Sys4ScriptSources953.Calls(s.Script).LiteralCalls, ReadIcon) >= 0).SelectMany(s => s.Script.Instructions.Select((x, k) => (s, x, k))).Where(t => t.x.Opcode == 3 && t.x.ArgumentCount == 1 && t.x.Argument(0).Type == 0 && t.x.Argument(0).RawValue == ReadIcon)
                     .All(t => t.s.Script.Instructions.Take(t.k).Last(i => i.Opcode == 0x55 && i.Argument(0).Type == 3 && i.Argument(0).RawValue == 0xFD42D).Argument(1) is var col && col.Type == 0 && col.RawValue == 6),
                 "READICON loads column FD42D of 0x2D3018/0x2B10BC into slot FD437; every prepared caller authors FD42D=6");
             plain = plain.Concat(MasterColumn(c => c == 6));
@@ -287,7 +287,7 @@ internal sealed class Sys4CanonicalMapImages
     {
         int targets=0;
         foreach (var s in scripts.Values.ToArray())
-            foreach (var c in s.Script.Instructions.Where(i => i.Opcode == 0x1f8 && i.ArgumentCount == 4 && i.Arguments.All(x => x.Type == 0) && i.Argument(3).RawValue <= 2))
+            foreach (var c in Sys4ScriptSources953.Plan968(s.Script).LiteralCreations)
             {
                 var rc = (unchecked((int)c.Argument(0).RawValue), unchecked((int)c.Argument(1).RawValue), unchecked((int)c.Argument(2).RawValue), unchecked((int)c.Argument(3).RawValue));
                 if (rc.Item1 < 0 || rc.Item1 >= 1000 || rc.Item2 <= 0 || rc.Item3 <= 0 || creator.HasOccurrenceRecipe(rc.Item1, rc.Item2, rc.Item3, rc.Item4) || !recipes.Add(rc)) continue;

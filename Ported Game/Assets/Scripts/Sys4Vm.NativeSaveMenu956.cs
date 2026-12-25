@@ -18,7 +18,28 @@ public sealed partial class Sys4Vm
     // SAVE writes the slot labels only after a successful 19E; until then the
     // effects behind SAVE@34C0 are refused.
     internal bool SavedSlot956(int slot)=>savedSlot956>=0&&savedSlot956==slot;
-    internal static bool SaveMenuMode956(int mode)=>mode is Sys4CanonicalRestoreModes837.Town or Sys4CanonicalRestoreModes837.Workshop871;
+    // 968: the four main screens. ALLMAP calls SAVE through its right-click menu,
+    // FIELD@A390 directly. A story (mode 1) stays refused.
+    internal static bool SaveMenuMode956(int mode)=>LoadableSaveMode968(mode)||mode is Sys4CanonicalRestoreModes837.Town or Sys4CanonicalRestoreModes837.Workshop871;
+    private static bool LoadableSaveMode968(int mode)=>mode is Sys4CanonicalRestoreModes837.Map or Sys4CanonicalRestoreModes837.Field855;
+    // 968: a Map or Field save that the load admission (946) would refuse is
+    // refused here, before any draw or file, and the player is told. The packet
+    // itself would be complete; the port cannot continue from it yet.
+    // The two scripts by their ids in the native frames of original saves.
+    private const int MapScript968=17567,FieldScript968=17735;
+    private void RefuseUnloadableSave968(Sys4NativeSavePacket947.Frame[] frames,Sys4NativeSaveResources764.Primary[] primary,Sys4NativeSaveResources764.Secondary[] secondary,Action<Sys4NativeSaveField948,string> unproved)
+    {
+        if(saveMenuSlots956==null||!TryGetGlobalInteger(0,out int mode)||!LoadableSaveMode968(mode))return;
+        if(saveCaptureCutoff945!=1)unproved(Sys4NativeSaveField948.Frames,"the last save point of this screen is gone after an event; loading such a save is not supported yet");
+        // The saved screen itself, not only the mode cell: a story that runs on Map or Field stays refused.
+        else if(frames.Length!=0&&(frames.Length!=2||frames[1].ScriptId!=(mode==Sys4CanonicalRestoreModes837.Map?MapScript968:FieldScript968)))
+            unproved(Sys4NativeSaveField948.Frames,"the running script is not the main screen of this mode");
+        if(!TryGetGlobalInteger(Sys4CanonicalRestoreAction829.ElapsedDays,out int day)||day<0||day>Sys4CanonicalLoadAdmission946.MaximumDay)
+            unproved(Sys4NativeSaveField948.Integers,"loading a save from day "+day+" is not supported yet");
+        int first=Array.FindIndex(primary,r=>r.Reload),second=Array.FindIndex(secondary,r=>r.Reload);
+        if(first>=0)unproved(Sys4NativeSaveField948.PrimaryRows,"picture row "+first+" must be loaded again; loading such a save is not supported yet");
+        if(second>=0)unproved(Sys4NativeSaveField948.SecondaryRows,"picture row "+second+" must be loaded again; loading such a save is not supported yet");
+    }
 
     internal void ArmNativeSaveMenu956(Sys4Script source,Func<int,bool> admitsSlot)
     {

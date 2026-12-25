@@ -72,7 +72,7 @@ public sealed class Sys4DisplaySlotState
         ChannelFieldWriteCount++;
     }
 
-    internal void EnqueueVoice(int channel, int voiceId)
+    internal void EnqueueVoice(int channel, int voiceId, int loopMode = 0)
     {
         var resolvedChannel = channel == 0 ? CurrentChannel : channel;
         var eventCode = 0x40000000u;
@@ -82,7 +82,7 @@ public sealed class Sys4DisplaySlotState
             _pendingByChannel[resolvedChannel] = false;
             PendingClearCount++;
         }
-        _voiceEvents.Add(new Sys4VoicePlaybackEvent(resolvedChannel, eventCode, voiceId));
+        _voiceEvents.Add(new Sys4VoicePlaybackEvent(resolvedChannel, eventCode, voiceId, loopMode));
         VoiceEventRequestCount++;
     }
 }
@@ -92,9 +92,11 @@ public sealed class Sys4VoicePlaybackEvent
     public int Channel { get; }
     public uint EventCode { get; }
     public int VoiceId { get; }
+    public int LoopMode { get; }
 
-    internal Sys4VoicePlaybackEvent(int channel, uint eventCode, int voiceId)
+    internal Sys4VoicePlaybackEvent(int channel, uint eventCode, int voiceId, int loopMode)
     {
+        LoopMode = loopMode;
         Channel = channel;
         EventCode = eventCode;
         VoiceId = voiceId;

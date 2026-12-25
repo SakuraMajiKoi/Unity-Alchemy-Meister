@@ -134,8 +134,9 @@ internal sealed class Sys4CanonicalRestoreClient832 : IDisposable
             r.PrepareTransitionAudio851(music963);
             costs934?.Record("transition-audio");
             r.session.RestoredMusic964=new Sys4CanonicalRestoredMusic964(r.session,r.sound,r.TransitionMusicIds851);
+            r.session.VoiceAhead968=new Sys4CanonicalVoiceAhead968(r.session,r.sound);
             r.session.RestoredPictures964=Sys4CanonicalRestoredPictures964.Create(r.session);
-            if(r.session.RestoreStoryGuard892==null)r.session.AttachRestoredStory964(preparation,sceneSafety964,r.session.RestoredMusic964.PrepareStory);
+            if(r.session.RestoreStoryGuard892==null)r.session.AttachRestoredStory964(preparation,sceneSafety964,story965=>{r.session.RestoredMusic964!.PrepareStory(story965);r.session.VoiceAhead968!.PrepareStory(story965,-1);});
             if(story&&!story897)
             {
                 r.session.RestoredStory964!.AdmitSaved965(unchecked((int)preparation.StoryProfile907.Source.Id),vm.NativeSavedInstructionByte716);

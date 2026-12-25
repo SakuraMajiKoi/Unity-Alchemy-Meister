@@ -29,12 +29,11 @@ public sealed partial class Sys4Vm
         else TransitionState.ClearNativeControlFlag(0x08000000u);
     }
 
-    internal Sys4NativeInitializationResult718 RunNativeSaveInitialization719(int instructionLimit)
+    internal Sys4NativeInitializationResult718 RunNativeSaveInitialization719(int instructionLimit,bool admitted=false)
     {
         //Reuse the718 ownership/thread/phase/budget admission before acquiring
         //the outer capture lease. Nested scalar leases never run host events.
-        var validation=RunNativeSaveInitialization718(instructionLimit<0?instructionLimit:0);
-        if(instructionLimit==0)return validation;
+        if(!admitted){var validation=RunNativeSaveInitialization718(instructionLimit<0?instructionLimit:0);if(instructionLimit==0)return validation;}
         using var execution=EnterIntegerCaptureExecution();
         int executed=0;
         Sys4NativeInitializationResult718 Stop(Sys4NativeInitializationStop718 reason,uint opcode)=>

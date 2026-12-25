@@ -60,12 +60,18 @@ internal sealed partial class Sys4CanonicalSession : IDisposable
     internal sealed class SoundSeam
     {
         internal ISys4NativeBgmFadeBackend Music = null!; internal Sys4NativeSeManager Se = null!; internal Sys4NativeSoundBankProtocol Protocol = null!;
+        internal Sys4NativeVoiceManager? Voice968; // the sound host's manager; without it (probes) no voice is loaded or started
         // 662: shared Sound PCM owner and stored sound:Music selector for the native 0xC6/0x1BA setting dispatch.
         internal ISys4NativePcmSound? Pcm; internal int MusicSelector; internal int? VoiceEnabled414;
         internal Sys4NativeSoundInput724? StoredInput739;
         internal void Attach(Sys4Vm vm,WorkspaceHostClockJournal.Clock journal,Func<int> inputOrdinal,Func<int> currentMovies)
         {
             vm.AudioState.AttachNativeSe(Se);vm.AttachNativeSoundOpens952(Se,Music);
+            if(Voice968!=null)
+            {
+                vm.VoiceTextPlaybackState.AttachCanonicalSoundReceiver786(Pcm??throw new InvalidOperationException("The voice manager requires the session's Sound."));
+                vm.VoiceTextPlaybackState.AttachNativeVoice968(Voice968);
+            }
             // 00415A20 stores the normalized sound:Voice into voice owner +414 (engine +14914), as it does SE +414.
             if(VoiceEnabled414 is int voice)vm.VoiceTextPlaybackState.NativeField14914=voice;
             if(Pcm!=null)
@@ -246,7 +252,7 @@ internal sealed partial class Sys4CanonicalSession : IDisposable
             Wait = new Sys4PreparedGraphicsWaitHost(vm, core.Manager, Device!.Range, () => 0);
             // Stored startup must precede facade attachment; default ordering remains unchanged.
             if(s.Sound?.StoredInput739!=null)s.Sound.Attach(vm,journal,s.InputOrdinal,()=>Movies?.Runtime.CurrentPlaybackCount??0);
-            vm.AttachRecordedNativePresentation(journal.Bind(s.InputOrdinal), s.BindInput(journal,requireDevice:true), journal.BindBgm(s.InputOrdinal, s.Sound?.Music ?? s.FallbackBgm), () => true, Wait, core.Queue,
+            vm.AttachRecordedNativePresentation(journal.Bind(s.InputOrdinal), s.BindInput(journal,requireDevice:true), journal.BindBgm(s.InputOrdinal, s.Sound?.Music ?? s.FallbackBgm), () => !vm.AudioState.QueryChannelPlaying(12), Wait, core.Queue, // 00404C80
                 surface => Sys4NativeQueueTargetPreparation.Prepare(sources, surface), Device.Range);
             vm.AttachNativeTargetTransition(Device.Transition);
             if(s.Sound?.StoredInput739==null)s.Sound?.Attach(vm,journal,s.InputOrdinal,()=>Movies?.Runtime.CurrentPlaybackCount??0);

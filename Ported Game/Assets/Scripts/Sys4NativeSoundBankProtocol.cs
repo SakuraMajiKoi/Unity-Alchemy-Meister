@@ -12,6 +12,7 @@ internal interface ISys4NativeSoundBankChannel
     void SeekTime(int milliseconds);
     int Refill(int notification);
 }
+internal interface ISys4NativeSoundLoopCount968 { int Loops2470 { get; } }
 internal interface ISys4NativeSoundOwnedBankChannel : ISys4NativeSoundBankChannel
 {
     void Destroy();
@@ -39,7 +40,7 @@ internal interface ISys4NativeSoundLoadFactory
 // real resource allocation, decoding, gain, device bootstrap and persistence.
 // The caller owns native thread affinity; wrappers do not add locks absent
 // from0048AAE0/AB80/AC50/ABF0. Worker callbacks own each reentrant gate.
-internal sealed class Sys4NativeSoundBankProtocol : ISys4NativeSoundPlayingQuery
+internal sealed class Sys4NativeSoundBankProtocol : ISys4NativeSoundPlayingQuery, ISys4NativeSoundLoopQuery968
 {
     internal const int ChannelCount = 13;
     private readonly ISys4NativeSoundBankChannel?[] channels = new ISys4NativeSoundBankChannel?[ChannelCount];
@@ -251,6 +252,12 @@ internal sealed class Sys4NativeSoundBankProtocol : ISys4NativeSoundPlayingQuery
         applyVolume(channel, baseVolumes[channel]);
         Part(5, volumeAt);
         return 1;
+    }
+    // 004118CA..004118DE read the player directly: neither +538 nor the device is asked.
+    public int QueryLoops968(int channel)
+    {
+        RequireCaptured(channel); var owner = channels[channel];
+        return owner == null ? 0 : (owner as ISys4NativeSoundLoopCount968 ?? throw new NotSupportedException("Sound channel owner has no loop count.")).Loops2470;
     }
     public int Query(int channel)
     {

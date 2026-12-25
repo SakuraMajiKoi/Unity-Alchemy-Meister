@@ -101,6 +101,33 @@ internal static class Sys4ScriptSources953
         }
     }
     private static readonly ConditionalWeakTable<Sys4Script,CallFacts> facts=new();
-    internal static CallFacts Calls(Sys4Script script)=>facts.GetValue(script,s=>new CallFacts(s));
+    internal static CallFacts Calls(Sys4Script script)=>facts.GetValue(script,s=>{Plan968(s);return new CallFacts(s);}); // the title-time helper asks here for every script
+
+    // 968: instructions of one script that every load selects again from the same immutable script, each list in instruction order.
+    // Only the selection by opcode and literal operands is kept; what a caller asks of the running session it still asks every time.
+    internal sealed class PlanFacts968
+    {
+        internal readonly Sys4Instruction[] LiteralWrites;    // 0x55 global <- literal
+        internal readonly Sys4Instruction[] LiteralCreations; // 0x1F8 with four literal operands and kind 0..2
+        internal readonly Sys4Instruction[] FontQueries;      // 0x192 of a configured face name (0x279, 0x27A) and a data string
+        internal PlanFacts968(Sys4Script script)
+        {
+            var writes=new List<Sys4Instruction>();var creations=new List<Sys4Instruction>();var fonts=new List<Sys4Instruction>();
+            var ins=script.Instructions;int count=ins.Count;
+            for(var k=0;k<count;k++)
+            {
+                var i=ins[k];
+                switch(i.Opcode)
+                {
+                    case 0x55:if(i.ArgumentCount==2&&i.Argument(0).Type==3&&i.Argument(1).Type==0)writes.Add(i);break;
+                    case 0x192:if(i.ArgumentCount==2&&i.Argument(0).Type==5&&i.Argument(0).RawValue is 0x279 or 0x27a&&i.Argument(1).Type==2)fonts.Add(i);break;
+                    case 0x1f8:if(i.ArgumentCount==4&&i.Argument(0).Type==0&&i.Argument(1).Type==0&&i.Argument(2).Type==0&&i.Argument(3).Type==0&&i.Argument(3).RawValue<=2)creations.Add(i);break;
+                }
+            }
+            LiteralWrites=writes.ToArray();LiteralCreations=creations.ToArray();FontQueries=fonts.ToArray();
+        }
+    }
+    private static readonly ConditionalWeakTable<Sys4Script,PlanFacts968> planFacts968=new();
+    internal static PlanFacts968 Plan968(Sys4Script script)=>planFacts968.GetValue(script,s=>new PlanFacts968(s));
 }
 }
