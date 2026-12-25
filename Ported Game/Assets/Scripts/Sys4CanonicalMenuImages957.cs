@@ -31,8 +31,73 @@ internal sealed class Sys4CanonicalMenuImages957
         internal readonly SortedSet<int> AppendUnprepared=new();
         internal readonly SortedDictionary<string,int> PerPlan=new();
     }
+    // 967: cache only the immutable classification result. A single entry bounds
+    // retained closure identities while reusing the exact closure matcher.
+    private sealed class PlanMemory957
+    {
+        private readonly int[] resources,order,sheets,appendUnprepared;
+        private readonly KeyValuePair<string,int>[] perPlan;
+        internal PlanMemory957(MenuPlan plan)
+        {
+            resources=plan.Resources.ToArray();order=plan.Order.ToArray();sheets=(int[])plan.Sheets.Clone();
+            appendUnprepared=plan.AppendUnprepared.ToArray();perPlan=plan.PerPlan.ToArray();
+        }
+        internal MenuPlan Create()
+        {
+            var plan=new MenuPlan();foreach(var id in resources)plan.Resources.Add(id);
+            plan.Order.AddRange(order);plan.Sheets=(int[])sheets.Clone();
+            foreach(var id in appendUnprepared)plan.AppendUnprepared.Add(id);
+            foreach(var item in perPlan)plan.PerPlan.Add(item.Key,item.Value);
+            return plan;
+        }
+    }
+    private sealed class PlanCacheEntry957
+    {
+        private readonly (int Key,int Id,string Name,WeakReference<Sys4Script> Script)[] closure;
+        private readonly (Sys4CanonicalMapImages.FactKind Kind,int Site,int Resource,bool Divided,uint Key)[] facts;private readonly PlanMemory957 plan;
+        internal PlanCacheEntry957(IReadOnlyDictionary<int,Sys4ResolvedScript> scripts,(Sys4CanonicalMapImages.FactKind Kind,int Site,int Resource,bool Divided,uint Key)[] inputs,MenuPlan value)
+        {
+            closure=scripts.Select(p=>(p.Key,p.Value.NumericId,p.Value.LogicalId,new WeakReference<Sys4Script>(p.Value.Script))).ToArray();
+            facts=((Sys4CanonicalMapImages.FactKind Kind,int Site,int Resource,bool Divided,uint Key)[])inputs.Clone();plan=new PlanMemory957(value);
+        }
+        internal bool Matches(IReadOnlyDictionary<int,Sys4ResolvedScript> scripts,(Sys4CanonicalMapImages.FactKind Kind,int Site,int Resource,bool Divided,uint Key)[] inputs)
+        {
+            if(!facts.AsSpan().SequenceEqual(inputs)||scripts.Count!=closure.Length)return false;
+            int n=0;foreach(var p in scripts)
+            {
+                var known=closure[n++];
+                if(known.Key!=p.Key||known.Id!=p.Value.NumericId||!string.Equals(known.Name,p.Value.LogicalId,StringComparison.Ordinal)||
+                    !known.Script.TryGetTarget(out var original)||!ReferenceEquals(original,p.Value.Script))return false;
+            }
+            return true;
+        }
+        internal MenuPlan Create()=>plan.Create();
+    }
+    private static readonly object PlanCacheGate957=new();private static PlanCacheEntry957? planCache957;
+    private static long planCacheHits957,planCacheMisses957;
+    internal static long PlanCacheHits957{get{lock(PlanCacheGate957)return planCacheHits957;}}
+    internal static long PlanCacheMisses957{get{lock(PlanCacheGate957)return planCacheMisses957;}}
     private static void Require(bool ok,string why){if(!ok)throw new InvalidOperationException("Canonical menu images: "+why);}
     internal static MenuPlan Plan(IReadOnlyDictionary<int,Sys4ResolvedScript> scripts,IEnumerable<Sys4CanonicalMapImages.Fact> mapFacts)
+    {
+        if(scripts.Count>4096||mapFacts is not (Sys4CanonicalMapImages.Fact[] or List<Sys4CanonicalMapImages.Fact>))
+            return PlanUncached957(scripts,mapFacts); // keep arbitrary/lazy input enumeration exactly on the original path
+        var facts=mapFacts is Sys4CanonicalMapImages.Fact[] array?(Sys4CanonicalMapImages.Fact[])array.Clone():((List<Sys4CanonicalMapImages.Fact>)mapFacts).ToArray();
+        if(facts.Length>4096)return PlanUncached957(scripts,facts);
+        var input=FactKey957(facts);
+        lock(PlanCacheGate957)
+        {
+            if(planCache957!=null&&planCache957.Matches(scripts,input)){planCacheHits957++;return planCache957.Create();}
+            planCacheMisses957++;
+        }
+        var made=PlanUncached957(scripts,facts);
+        if(made.Order.Count<=16384&&made.AppendUnprepared.Count<=8192)
+            lock(PlanCacheGate957)planCache957=new PlanCacheEntry957(scripts,input,made);
+        return made;
+    }
+    private static (Sys4CanonicalMapImages.FactKind Kind,int Site,int Resource,bool Divided,uint Key)[] FactKey957(IEnumerable<Sys4CanonicalMapImages.Fact> facts)
+        =>facts.Select(f=>(f.Kind,f.Site,f.Resource,f.Divided,f.Key)).ToArray();
+    internal static MenuPlan PlanUncached957(IReadOnlyDictionary<int,Sys4ResolvedScript> scripts,IEnumerable<Sys4CanonicalMapImages.Fact> mapFacts)
     {
         var plan=new MenuPlan();
         void Add(string name,IEnumerable<int> ids){int before=plan.Resources.Count;foreach(int id in ids)if(plan.Resources.Add(id))plan.Order.Add(id);plan.PerPlan[name]=plan.Resources.Count-before;}

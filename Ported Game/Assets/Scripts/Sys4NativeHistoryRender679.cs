@@ -80,29 +80,28 @@ internal sealed partial class Sys4NativeAdvText
  internal int HistoryReadings966 {get;private set;}
  //004568E4..00456FDD, D3D, 548 nonzero, B61C zero (RubyPreflight). width: advance sum of the last text record (EBP-4D0);
  //x,y: the pen behind that text, which the reading does not move. Differs from the live 4590D0 in three places: the source
- //row is rounded, the record is as wide as half of 355D8 for a single byte, and it is written at once.
+ //row is rounded, the record is as wide as 355D8 for a double byte and half of it for a single byte (00456C2A), and it is written at once.
  private void DrawReading966(int slot,Sys4NativeAdvLayouts.Layout layout,byte[] reading,uint flags,int width,int x,int y,ref int recordId,ref int count)
  {
-  var height50C=vm.TextState.SecondaryFontHeight;var length=reading.Length;var shift=vm.TextState.LayoutSecond;var raised=Native355E8==0&&EffectiveEffect==3;
-  var mapped=new byte[length];for(var at=0;at<length;at++)mapped[at]=RubySingle(reading[at]);
+  var height50C=vm.TextState.SecondaryFontHeight;var units=RubyUnits(reading,out var mapped);var length=mapped.Length;var shift=vm.TextState.LayoutSecond;var raised=Native355E8==0&&EffectiveEffect==3;
   var bc=unchecked(width-(length==1?rubyExtents[mapped[0]].Cx:rubyStrings[RubyKey(mapped,length)].Cx));var b0=0;
   if(bc<1){b0=-(bc/2);bc=0;}else bc=unchecked((int)((uint)bc/(uint)((length+3)>>1)));
   var penX=unchecked(bc-width-b0+x);var penY=unchecked(height50C+y);
-  foreach(var ch in mapped)
+  foreach(var ch in units)
   {
    var extent=rubyExtents[ch];var right=unchecked(penX+extent.Cx);var bottom=unchecked(penY+extent.Cy);
    var gx=Ftol((double)(font.Graph.ScaleX*(float)penX)+0.5);var gy=Ftol((double)(font.Graph.ScaleY*(float)penY)+0.5);
-   var gRight=unchecked(gx+Ftol((double)(font.Graph.ScaleX*(float)(vm.TextState.SecondaryFontSize/2))+0.5));
+   var gRight=unchecked(gx+Ftol((double)(font.Graph.ScaleX*(float)(vm.TextState.SecondaryFontSize/(ch<0x100?2:1)))+0.5));
    var gBottom=unchecked(gy+Ftol((double)(font.Graph.ScaleY*(float)extent.Cy)+0.5));
    if(raised){gy=unchecked(gy-shift);gBottom=unchecked(gBottom-shift);} //00456C7B
-   if(ch==0x20)RubyBlank(unchecked(slot+20));else RubyGlyphAt(unchecked(slot+20),gx,gy,rubyGlyphs[ch]);
+   if(RubyIsBlank(ch))RubyBlank(unchecked(slot+20));else RubyGlyphAt(unchecked(slot+20),gx,gy,rubyGlyphs[ch]);
    var fx=(float)unchecked((int)layout.Word(0xc)+penX);var fy=(float)unchecked((int)layout.Word(0x10)+penY);
    if(Native355E8==0){gy=unchecked(gy+1);gBottom=unchecked(gBottom+1);} //00456D2A
    if(raised){gy=unchecked(gy-shift);gBottom=unchecked(gBottom-shift);fy=(float)(fy-(double)shift/font.Graph.ScaleY);}
    records.EnsureForCommand(recordId++).SetDraw(slot+20,gx,gy,gRight,gBottom,fx,fy,0f);
    count++; //00456E6C: units; the reveal count 84 stays as it is.
-   layout.AddRetained(flags,penX,penY,right,bottom,unchecked(-height50C),0,Sys4TextEncoding.ShiftJis.GetString(new[]{ch}),vm.TextState.PrimaryColorBgr,unchecked((uint)Native558),vm.TextState.SecondaryColorBgr,"",font.Native355DC,0,0);
-   layout.Set(0x88,count);penX=unchecked(right+bc/2);
+   layout.AddRetained(flags,penX,penY,right,bottom,unchecked(-height50C),0,Sys4TextEncoding.ShiftJis.GetString(RubyBytes(ch)),vm.TextState.PrimaryColorBgr,unchecked((uint)Native558),vm.TextState.SecondaryColorBgr,"",font.Native355DC,0,0);
+   layout.Set(0x88,count);penX=unchecked(right+RubyStep(ch,bc));
   }
   HistoryReadings966++;
  }

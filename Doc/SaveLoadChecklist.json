@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "document_version": 191,
-  "session": "20261224-964",
+  "document_version": 193,
+  "session": "20261225-967",
   "baseline": "Verified components through724; requirements recovered from709-724 and native-timing policy. Initial inventory is not a claim of graph completeness.",
   "graph_completeness": "not established",
   "counting": "Count stable requirement rows, not tests or weighted effort. Outstanding=all rows exceptdone, includingnew/blocked. Initial imported historical requirements are baseline, not discoveries this session. New child requirements retain parent IDs; never remove/merge existing rows.",
@@ -6272,7 +6272,7 @@
       "priority_scope": "User work order 2026-10-23; not needed for an ordinary load."
     }
   ],
-  "session_status": "session 964, published 2026-12-24. Build 964F: seven focused players pass on a private desktop with the test raster library; no broad run. Stories after a load, saving after a change of place, the lost map and the stop notice work there. Title 9.1 to 10.6 s (target 5.0), first load 3.65 to 4.22 s and second load 2.96 s (target 1.98), save 1.59 to 1.64 s (target 1.98, met). Patches hitch, load-3 and op24f are delivered, not integrated. No user acceptance; L6 is open. 4 new rows, no row closed; full graph completeness not established",
+  "session_status": "Status-only session 967, 2026-12-25: reviewed scoped 965A/966A/967A evidence and recorded the bounded 965A user result; 966A and 967A were NOT TRIED by the user. 967A v10 has two focused player routes, a single-slot-5 menu cache test and six headless stages passing on private desktop/test raster; no new requirement or row closure, restart/L5 proof, shipped-raster result or broad acceptance inferred. 208 known, 91 scoped DONE, 117 outstanding, 14 blocked, 8 P0; 117 at start + 0 new - 0 closed = 117.",
   "critical_path": {
     "directive": "Doc/SaveLoadCriticalPathDirective20261028.md",
     "selected_route": "Functional saving to L5 and L6. Step 6 (save, exit, restart, load in one build) passes in the player with 960B, 963B and 964F, test raster library. Step 7 (Save UI and user acceptance) is open: 960B failed the user test, 964F waits for the user. P0 rows are unchanged.",

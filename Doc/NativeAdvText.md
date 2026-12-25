@@ -392,6 +392,28 @@ The union over-approximates. Unresolved sources stay recorded and fail closed at
 - FIELD presentation is not compared to native, and there is no GameSession/Unity production integration.
 - First battle not reached.
 
+## Save 967A candidate addendum: empty and double-byte ruby edge cases
+
+Candidate only; no workspace application, Unity build, player, original-game run, new native collection, or acceptance. The patch is `Tools/Artifacts/Save967Lines/lines-1.patch` (SHA-256 `076bd2ce483f61b6b60590854eaca635d51deace889a40295f83b680f5395015`) against base version 9 (`Save966Chain/composed-base.json`, SHA-256 `07c42826a34acd3b03bdb25901bfb34bd5df6b5d7dc5e27a55051fd41f237cc3`).
+
+The recorded candidate repairs are:
+
+| Effective location | Former refusal | Candidate behavior evidenced |
+|---|---|---|
+| `SC0150@A764` | double-byte reading | Retains the double-byte reading through ruby measurement and log record generation. The staged log picture matches its message picture with 0 differing pixels. |
+| `SC0500@2E868` | empty reading | Treats an empty reading like no reading, including picture, pen records, history count and retained count. |
+| `SP0704@52E0` | empty reading on a line that wraps in save 66's box | Applies the same empty-reading equivalence through the wrapped path. The relevant staged draw checks cover wrapping; the script's own box was not verified. |
+
+The author’s recorded `log-ruby966 draw:66` result is 30 cases over 20 authentic lines, with zero message refusals (three before the patch). It checks empty-reading equivalence with and without wrap, log record widths against the existing listing, and three staged log/message pixel comparisons including `SC0150@A764`. `log-ruby966 play:0:1` is also recorded as PASS. The separate `Save967Review/run-967A` candidate run reports six headless stages PASS; its `play61` and `text5` diagnostics are documented in the frame ledger as isolated intervals, not player frames. See `Tools/Artifacts/Save967Lines/state.txt`, `Tools/Artifacts/Save967Review/review.md`, and `Tools/Artifacts/Save967Status/run-967A-headless-evidence.json`.
+
+The native basis here is only the existing export notes referenced in `Save967Lines/state.txt`: `NativeRuby507Draw` `004590D0`; `NativeRuby507Funcs` `0045B710` and `0045E4E0`; and the existing `00456490` attempt. No additional native investigation was performed. Still refused: nonempty ruby on a wrapped line and a truncated double-byte reading. The three scripts in their own boxes, scene-specific wrapping, Unity/player presentation, original-game comparison and user acceptance remain unverified.
+
+## Save 967A integration — SC0150, SC0500, SP0704
+
+The reviewed `lines-1.patch` is integrated in v10. Focused 967A player routes PASS on the private desktop/test raster, with SavedStoryA reaching the slot-66 message log through wheel input; this does not verify each script's own box, scene-specific wrapping, native parity, shipped raster, or user acceptance. Six selected headless stages also pass. Evidence and limits: `Tools/Artifacts/Save967Lines/state.txt`, `Tools/Artifacts/Save967Review/review.md`, `Tools/Artifacts/Save967/Player/execution.json`, and `Tools/Artifacts/Save967Status/run-967A-headless-evidence.json`.
+
+The patch behavior remains limited to the cases recorded below: `SC0150@A764` retains the double-byte reading through ruby measurement/log record generation; `SC0500@2E868` treats empty reading like no reading; `SP0704@52E0` carries that empty-reading equivalence through its wrapped path. The earlier 30-case / 20-line authored log checks and three staged pixel comparisons remain the specific evidence. Still unverified/refused: nonempty ruby on wrapped lines, truncated DBCS readings, these scripts' own boxes, player pixel parity, native comparison, and broader acceptance. No native research was added.
+
 ## Progress658 (Claude): current window, window origin and vertical overflow
 
 Static evidence only (read-only capstone disassembly of `age.exe` SHA-256 `977923a7…`, no execution): `Tools/Artifacts/CombatC3Animated/ClaudeAdvOverflow658Static/` (`disasm*.txt`, script `disasm_report.py`). Dispatch table base VM `+0x9F700` (registration at 004149E4; cross-checked `0x8B`→41D390 at slot `+0x9F92C`).

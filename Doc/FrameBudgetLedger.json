@@ -25854,5 +25854,23 @@
         }
       ]
     }
+    ,{
+      "id": "FB-613",
+      "title": "Save 967A focused player routes: complete update-journal spikes",
+      "status": "open",
+      "match": { "driver": "Save 967A focused player routes" },
+      "where": "Two scoped player routes on build CodexLoad967A, Unity 6000.5.8f1, private desktop/test raster. Six update journals (reset journals included): 146,810 updates (96,882 TownA; 49,928 SavedStoryA); 90 >16.67 ms and 34 >=33 ms. Complete 90-row inventory and source/offset details: Tools/Artifacts/Save967Chain/logs/slow-frames-20261225T111315Z.tsv (SHA-256 c9ca36774d7ee546eee78b17de0872a55bb97a710fa86db93e33e56d40a15b50). Loading stalls are not active gameplay acceptance.",
+      "likelyCause": "Largest samples coincide with SAVE.BIN load work; exact causal share is not established by timing alone. HISTORY.BIN@564 reached 35.285 ms in SavedStoryA.",
+      "likelySolution": "Keep the load and HISTORY costs open. Profile the exact handoff before proposing changes; do not infer a frame-budget pass from private desktop/test raster evidence.",
+      "failureIds": [],
+      "observations": [
+        { "run": "Tools/Artifacts/Save967Chain/logs/slow-frames-20261225T111315Z.tsv", "ms": 1637.565, "note": "TownA frame-journal, SAVE.BIN@2D28; 48,542 updates, 36 >16.67 ms, 14 >=33 ms." },
+        { "run": "Tools/Artifacts/Save967Chain/logs/slow-frames-20261225T111315Z.tsv", "ms": 1562.308, "note": "TownA frame-journal-reset1, SAVE.BIN@2D28; 45,592 updates, 10 >16.67 ms, 4 >=33 ms." },
+        { "run": "Tools/Artifacts/Save967Chain/logs/slow-frames-20261225T111315Z.tsv", "ms": 1452.358, "note": "SavedStoryA frame-journal, SAVE.BIN@2D28; 48,627 updates, 32 >16.67 ms, 15 >=33 ms." },
+        { "run": "Tools/Artifacts/Save967Chain/logs/slow-frames-20261225T111315Z.tsv", "ms": 35.285, "note": "SavedStoryA Reference/restore834-frame-journal; 1,301 updates, 2 >16.67 ms, 1 >=33 ms, HISTORY.BIN@564." },
+        { "run": "Tools/Artifacts/Save967Chain/logs/slow-frames-20261225T111315Z.tsv", "ms": 30.339, "note": "TownA Reference-reset1/equip963-frame-journal; 1,149 updates, 3 >16.67 ms, none >=33 ms." },
+        { "run": "Tools/Artifacts/Save967Chain/logs/slow-frames-20261225T111315Z.tsv", "ms": 26.917, "note": "TownA Reference/equip963-frame-journal; 1,599 updates, 7 >16.67 ms, none >=33 ms." }
+      ]
+    }
   ]
 }

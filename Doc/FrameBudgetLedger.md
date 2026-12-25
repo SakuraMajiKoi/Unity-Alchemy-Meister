@@ -621,6 +621,7 @@ Target 16.67 ms; hard gate below 33.0 ms.
 | FB-610 | open | Milestone 964 startup: TITLE.BIN at 0x26D0 | 62.21 | 11 |
 | FB-611 | open | Milestone 964 startup: LOGO.BIN at 0x318 | 16.77 | 1 |
 | FB-612 | open | Milestone 964 loading: private construction of the loaded session (SAVE.BIN at 0x2D28) | 3044.64 | 8 |
+| FB-613 | open | Save 967A focused player routes: complete update-journal spikes | 1637.57 | 6 |
 
 ## FB-001: TITLE entry pass: first SE and BGM loads (open)
 
@@ -11239,28 +11240,19 @@ Registered failures: `6877103fdeff03c9ea86d420`
 | Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal.tsv | 2974.720 | journal row 4261, update 2972.809 ms, vm 2972.805 ms, present 0.001 ms, instructions 5, gc 18/18/18 |
 | Tools/Artifacts/Frontend576/CodexLoad964FieldF/frame-journal.tsv | 2683.948 | journal row 4142, update 2682.623 ms, vm 2682.619 ms, present 0.001 ms, instructions 5, gc 18/18/18 |
 
-## Build CodexLoad966A, 25 December 2026
+## FB-613: Save 967A focused player routes: complete update-journal spikes (open)
 
-Source: `Tools/Artifacts/Save966Chain/logs/slow-frames.tsv` (all 137 rows above 16.67 ms, with player, journal, time and stop). Players TownA, StoryA, SavedStoryA; test raster library, private desktop. ms = longest update.
+**Where:** Two scoped player routes on build CodexLoad967A, Unity 6000.5.8f1, private desktop/test raster. Six update journals (reset journals included): 146,810 updates (96,882 TownA; 49,928 SavedStoryA); 90 >16.67 ms and 34 >=33 ms. Complete 90-row inventory and source/offset details: Tools/Artifacts/Save967Chain/logs/slow-frames-20261225T111315Z.tsv (SHA-256 c9ca36774d7ee546eee78b17de0872a55bb97a710fa86db93e33e56d40a15b50). Loading stalls are not active gameplay acceptance.
 
-| Script position | Frames | of them at least 33 ms | Longest ms | Players | Likely cause | Likely solution |
-|---|---|---|---|---|---|---|
-| SAVE.BIN@2D28 | 4 | 4 | 1662.9 | SavedStoryA, StoryA, TownA | Load command: session is built in one update | Share finished immutable results between loads (Review966/warm/reuse.md) |
-| SAVE.BIN@B0C | 7 | 6 | 345.8 | SavedStoryA, StoryA, TownA | After the choice of a slot. Already in 965A (148-225 ms), longer now. Suspected: opening of the chosen file plus competition with the trial preparation of warm.patch; not proved | Instrument one load; move the part off the main thread |
-| LOGO.BIN@28C | 67 | 22 | 193.4 | SavedStoryA, StoryA, TownA | Behind the standing disclaimer: steps of the start (start-1 to start-4) | Accepted by design: the picture stands still. Smaller steps where divisible (map images 185 ms, direct text) |
-| TITLE.BIN@26D0 | 4 | 2 | 48.1 | SavedStoryA, StoryA, TownA | First Title picture | Prepare its texture earlier |
-| SBUNKIMOVE.BIN@678 | 5 | 3 | 48.1 | SavedStoryA, StoryA, TownA | Not examined | Open |
-| SC1100.BIN@1B2D8 | 5 | 1 | 39.3 | StoryA | Not examined | Open |
-| SAVE.BIN@8138 | 16 | 1 | 35.0 | SavedStoryA, StoryA, TownA | Not examined | Open |
-| HISTORY.BIN@564 | 1 | 0 | 30.0 | SavedStoryA | Not examined | Open |
-| FELLOW.BIN@EC0 | 10 | 0 | 25.0 | TownA | Not examined | Open |
-| SC1100.BIN@1729C | 1 | 0 | 25.0 | StoryA | Not examined | Open |
-| SBUNKIMOVE.BIN@5E0 | 4 | 0 | 22.0 | SavedStoryA, StoryA, TownA | Not examined | Open |
-| SC1100.BIN@16AEC | 1 | 0 | 21.9 | StoryA | Not examined | Open |
-| TOWN.BIN@BAC | 2 | 0 | 21.4 | TownA | Not examined | Open |
-| SBUNKIMOVE.BIN@900 | 5 | 0 | 21.4 | SavedStoryA, StoryA, TownA | Not examined | Open |
-| TITLE.BIN@41C | 1 | 0 | 20.7 | SavedStoryA | Not examined | Open |
-| SBUNKI.BIN@CA8 | 1 | 0 | 18.9 | StoryA | Not examined | Open |
-| SC1100.BIN@18CE0 | 1 | 0 | 18.6 | StoryA | Not examined | Open |
-| LOGO.BIN@318 | 1 | 0 | 18.5 | StoryA | Not examined | Open |
-| SC1100.BIN@15770 | 1 | 0 | 17.5 | StoryA | Not examined | Open |
+**Likely cause:** Largest samples coincide with SAVE.BIN load work; exact causal share is not established by timing alone. HISTORY.BIN@564 reached 35.285 ms in SavedStoryA.
+
+**Likely solution:** Keep the load and HISTORY costs open. Profile the exact handoff before proposing changes; do not infer a frame-budget pass from private desktop/test raster evidence.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save967Chain/logs/slow-frames-20261225T111315Z.tsv | 1637.565 | TownA frame-journal, SAVE.BIN@2D28; 48,542 updates, 36 >16.67 ms, 14 >=33 ms. |
+| Tools/Artifacts/Save967Chain/logs/slow-frames-20261225T111315Z.tsv | 1562.308 | TownA frame-journal-reset1, SAVE.BIN@2D28; 45,592 updates, 10 >16.67 ms, 4 >=33 ms. |
+| Tools/Artifacts/Save967Chain/logs/slow-frames-20261225T111315Z.tsv | 1452.358 | SavedStoryA frame-journal, SAVE.BIN@2D28; 48,627 updates, 32 >16.67 ms, 15 >=33 ms. |
+| Tools/Artifacts/Save967Chain/logs/slow-frames-20261225T111315Z.tsv | 35.285 | SavedStoryA Reference/restore834-frame-journal; 1,301 updates, 2 >16.67 ms, 1 >=33 ms, HISTORY.BIN@564. |
+| Tools/Artifacts/Save967Chain/logs/slow-frames-20261225T111315Z.tsv | 30.339 | TownA Reference-reset1/equip963-frame-journal; 1,149 updates, 3 >16.67 ms, none >=33 ms. |
+| Tools/Artifacts/Save967Chain/logs/slow-frames-20261225T111315Z.tsv | 26.917 | TownA Reference/equip963-frame-journal; 1,599 updates, 7 >16.67 ms, none >=33 ms. |

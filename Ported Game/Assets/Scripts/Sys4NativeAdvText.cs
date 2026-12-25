@@ -93,15 +93,16 @@ internal sealed partial class Sys4NativeAdvText
     internal int SameNodeRebuilds {get;private set;}
     internal int PreparedPacketCount=>packetIds.Count;
     //4590D0 inputs prepared cold: GetTextExtentPoint32A on font448 (secondary LOGFONT50C) per single-byte reading character.
-    private readonly Dictionary<byte,(int Cx,int Cy)> rubyExtents=new Dictionary<byte,(int,int)>();
+    private readonly Dictionary<ushort,(int Cx,int Cy)> rubyExtents=new Dictionary<ushort,(int,int)>();
     private byte[]? rubyFont448;
     // 662: whole-reading 448 extents (key: reading bytes as Latin-1), font355C8 record, its nonblank GGO glyphs and tmAscent.
     private readonly Dictionary<string,(int Cx,int Cy)> rubyStrings=new Dictionary<string,(int,int)>();
     private byte[]? rubyFont355C8;private int rubyAscent355C8;
-    private readonly Dictionary<byte,Sys4PreparedNativeFont.Glyph> rubyGlyphs=new Dictionary<byte,Sys4PreparedNativeFont.Glyph>();
+    private readonly Dictionary<ushort,Sys4PreparedNativeFont.Glyph> rubyGlyphs=new Dictionary<ushort,Sys4PreparedNativeFont.Glyph>();
     private static string RubyKey(byte[] reading,int length){var c=new char[length];for(var at=0;at<length;at++)c[at]=(char)reading[at];return new string(c);}
     internal int PreparedRubyExtents=>rubyExtents.Count;
     internal int RubyCalls {get;private set;}
+    internal int EmptyReadings966 {get;private set;}
     internal int RubyGlyphs {get;private set;}
     internal int RubyBlankLocks {get;private set;}
     internal int LastRubyB0 {get;private set;}
@@ -183,33 +184,46 @@ internal sealed partial class Sys4NativeAdvText
         var record=font.RequireSecondaryFont448();
         if(rubyFont448!=null&&!rubyFont448.AsSpan().SequenceEqual(record))throw new NotSupportedException("Native ruby font448 changed during preparation.");
         var bytes=Sys4TextEncoding.ShiftJis.GetBytes(reading);var wanted=new List<uint>();
-        foreach(var raw in bytes)
-        {
-            if(raw==0)break;
-            if(Lead(raw))throw new NotSupportedException("Native ruby double-byte reading remains unrecovered.");
-            var ch=RubySingle(raw);if(!rubyExtents.ContainsKey(ch)&&!wanted.Contains(ch))wanted.Add(ch);
-        }
+        var units=RubyUnits(bytes,out var mapped);
+        foreach(var ch in units)if(!rubyExtents.ContainsKey(ch)&&!wanted.Contains(ch))wanted.Add(ch);
         rubyFont448=record;
         if(wanted.Count!=0)
         {
             var prepared=Sys4PreparedNativeFont.Prepare(record,wanted.ToArray(),new[]{0});
-            foreach(var ch in wanted){var e=prepared.GetGlyph(ch,0).TextExtent;rubyExtents.Add((byte)ch,(e.Width,e.Height));}
+            foreach(var ch in wanted){var e=prepared.GetGlyph(ch,0).TextExtent;rubyExtents.Add((ushort)ch,(e.Width,e.Height));}
         }
         //662: 4590D0 cx = GetTextExtentPoint32A(whole reading) on font448; each nonblank character draws through
         //45EB30->45E4E0 (D3D) as a plain GGO glyph on font355C8 (31478=1 skips 51B70 and centring).
-        var length=RubyLength(bytes);if(length==0)return;
-        var mapped=new byte[length];for(var at=0;at<length;at++)mapped[at]=RubySingle(bytes[at]);
+        var length=mapped.Length;if(length==0)return;
         if(length>1){var key=RubyKey(mapped,length);if(!rubyStrings.ContainsKey(key))rubyStrings.Add(key,Sys4PreparedNativeFont.MeasureAnsi(record,mapped));}
-        var nonblank=mapped.Where(c=>c!=0x20).Distinct().Where(c=>!rubyGlyphs.ContainsKey(c)).Select(c=>(uint)c).ToArray();
+        var nonblank=units.Where(c=>!RubyIsBlank(c)).Distinct().Where(c=>!rubyGlyphs.ContainsKey(c)).Select(c=>(uint)c).ToArray();
         if(nonblank.Length==0)return;
         var record355C8=font.RubyFont355C8Record();
         if(rubyFont355C8!=null&&!rubyFont355C8.AsSpan().SequenceEqual(record355C8))throw new NotSupportedException("Native ruby font355C8 changed during preparation.");
         var glyphs=Sys4PreparedNativeFont.Prepare(record355C8,nonblank,new[]{shared.Format});
-        foreach(var c in nonblank)rubyGlyphs.Add((byte)c,glyphs.GetGlyph(c,shared.Format));
+        foreach(var c in nonblank)rubyGlyphs.Add((ushort)c,glyphs.GetGlyph(c,shared.Format));
         rubyFont355C8=record355C8;rubyAscent355C8=glyphs.Ascent;
     }
     //4590D0 single-byte class: printable20..7E and A0..DF keep the byte;other non-lead bytes draw as20.
     private static byte RubySingle(byte b)=>b>=0x20&&b<0x7f||b>=0xa0&&b<=0xdf?b:(byte)0x20;
+    //004592C0..0045935B, the same at 00456AA4..00456B31: a lead byte pairs with the next byte as lead<<8|trail. mapped: the bytes measured as a whole.
+    private static ushort[] RubyUnits(byte[] reading,out byte[] mapped)
+    {
+        var end=Array.IndexOf(reading,(byte)0);if(end<0)end=reading.Length;
+        mapped=new byte[end];var units=new List<ushort>(end);
+        for(var at=0;at<end;at++)
+        {
+            if(!Lead(reading[at])){units.Add(mapped[at]=RubySingle(reading[at]));continue;}
+            if(at+1>=end)throw new NotSupportedException("Native ruby truncated double-byte reading has no defined end.");
+            mapped[at]=reading[at];mapped[at+1]=reading[at+1];units.Add((ushort)(reading[at]<<8|reading[at+1]));at++;
+        }
+        return units.ToArray();
+    }
+    private static byte[] RubyBytes(ushort unit)=>unit<0x100?new[]{(byte)unit}:new[]{(byte)(unit>>8),(byte)unit};
+    //45E4E0 @0045E5F7 and @0045E75E: 20 and 8140 draw nothing.
+    private static bool RubyIsBlank(ushort unit)=>unit is 0x20 or 0x8140;
+    //00459563..00459582, the same at 00456F5F..00456F81: half of the spread after a single byte, all of it after a double byte.
+    private static int RubyStep(ushort unit,int bc)=>unit<0x100?bc/2:bc;
     internal void Seal()
     {
         if(glyphBatch935!=null)throw new InvalidOperationException("ADV glyph batch must finish before sealing.");
@@ -343,7 +357,7 @@ internal sealed partial class Sys4NativeAdvText
             }
             if(reading!=null)
             {
-                if(wraps!=0)throw new NotSupportedException("Native ADV wrapped ruby split (45BB53 proportional reading at 4590D0) remains unrecovered.");
+                if(wraps!=0&&RubyLength(reading)!=0)throw new NotSupportedException("Native ADV wrapped ruby split (45BB53 proportional reading at 4590D0) remains unrecovered.");
                 RubyPreflight(reading);
             }
         }
@@ -366,6 +380,8 @@ internal sealed partial class Sys4NativeAdvText
                     if(unchecked((int)flags)>=0)
                         layouts.AddTextHistory(slot,flags,startX,startY,wrapRight,wrapBottom,size,text55C,vm.TextState.PrimaryColorBgr,vm.TextState.SecondaryColorBgr,unchecked((uint)Native558),lineText);
                     layout.AddRetained(flags,startX,startY,wrapRight,wrapBottom,size,text55C,lineText,vm.TextState.PrimaryColorBgr,unchecked((uint)Native558),vm.TextState.SecondaryColorBgr,vm.TextState.FontFace,vm.TextState.FontWeight,vm.TextState.LayoutFirst,vm.TextState.LayoutSecond);
+                    //0045BB53..0045BC1A: 4590D0 for the part of the reading over the closed line; of an empty reading that part is empty.
+                    if(reading!=null){layout.Glyph(layout.GlyphCount-1)[0]=1;Ruby(slot,layout,reading,flags,unchecked(wrapRight-startX),0);}
                     vm.TextState.SetFontSize(size);
                     if(!font.SetSizeAndRebuild(size)||!font.IsCurrentNode(nodeId))throw new InvalidOperationException("Native ADV wrap 4163D0 rebuild diverged from its preflight.");
                     EndLine(slot,flags);WrapCount++;
@@ -441,18 +457,15 @@ internal sealed partial class Sys4NativeAdvText
     // Everything 4590D0 needs, checked before 45B710 mutates anything.
     private void RubyPreflight(byte[] reading)
     {
+        if(RubyLength(reading)==0)return; //4590D0 @00459284 -> 004595C4: no unit is measured or drawn.
         var record=font.RequireSecondaryFont448();
         if(rubyFont448==null||!rubyFont448.AsSpan().SequenceEqual(record))throw new NotSupportedException("Native ruby font448 extents unprepared for the current secondary LOGFONT.");
         if(font.Graph.SourceB61C!=0)throw new NotSupportedException("Native ruby B61C!=0 (extents on font355C8) remains unrecovered.");
-        var length=RubyLength(reading);
-        if(length==0)throw new NotSupportedException("Native empty ruby reading (zero-length GetTextExtentPoint32A) remains unrecovered.");
-        var mapped=new byte[length];
-        for(var at=0;at<length;at++)
+        var units=RubyUnits(reading,out var mapped);var length=mapped.Length;
+        foreach(var ch in units)
         {
-            if(Lead(reading[at]))throw new NotSupportedException("Native ruby double-byte reading remains unrecovered.");
-            var ch=mapped[at]=RubySingle(reading[at]);
             if(!rubyExtents.ContainsKey(ch))throw new NotSupportedException("Native ruby extent unprepared.");
-            if(ch==0x20)continue;
+            if(RubyIsBlank(ch))continue;
             if(!rubyGlyphs.TryGetValue(ch,out var glyph))throw new NotSupportedException("Native ruby font355C8 glyph unprepared.");
             if(!glyph.HasBitmap)throw new NotSupportedException("Native ruby zero-bitmap 45E4E0 glyph policy remains unrecovered.");
             if(rubyFont355C8==null||!font.RubyFont355C8Current(rubyFont355C8))throw new NotSupportedException("Native ruby font355C8 differs from the reached 355D4/355D0.");
@@ -464,8 +477,9 @@ internal sealed partial class Sys4NativeAdvText
     {
         var height50C=vm.TextState.SecondaryFontHeight;var size=unchecked(-height50C);
         layout.Set(0xc8,size);layout.Set(0xcc,font.Native355DC);
-        var length=RubyLength(reading);
-        var mapped=new byte[length];for(var at=0;at<length;at++)mapped[at]=RubySingle(reading[at]);
+        var units=RubyUnits(reading,out var mapped);var length=mapped.Length;
+        //Empty: the pen is set and restored without a draw or a record; the tail clears the flag of the pen record (004595F2).
+        if(length==0){layout.Glyph(layout.GlyphCount-1)[0]=0;EmptyReadings966++;return;}
         var cx=length==1?rubyExtents[mapped[0]].Cx:rubyStrings[RubyKey(mapped,length)].Cx; //GetTextExtentPoint32A(whole reading) on font448.
         var bc=unchecked(width-cx);var b0=0;
         if(bc<1){b0=-(bc/2);bc=0;}else bc=unchecked((int)((uint)bc/(uint)((length+3)>>1)));
@@ -473,19 +487,19 @@ internal sealed partial class Sys4NativeAdvText
         var count=layout.GlyphCount;var saveX=layout.GlyphWord(count-1,1);var saveY=layout.GlyphWord(count-1,2);
         var y=unchecked(layout.GlyphWord(start,2)+height50C); //+1 only when9D738!=1&&355E8==0.
         var pen=layout.Glyph(count-1);pen[1]=unchecked(layout.GlyphWord(start,1)-b0+bc);pen[2]=y;
-        for(var at=0;at<length;at++)
+        foreach(var ch in units)
         {
-            var ch=RubySingle(reading[at]);var extent=rubyExtents[ch];
+            var extent=rubyExtents[ch];
             pen=layout.Glyph(layout.GlyphCount-1);
             pen[3]=unchecked(pen[1]+extent.Cx);pen[4]=unchecked(pen[2]+extent.Cy);
             //Font355C8 selected,GetTextMetricsA,45EB30(slot+14,...)->45E4E0. A blank only measures (BlankExtentMode
             //404DA0) into its local pen and locks/unlocks the target;B61C==0 reselects font448.
-            if(ch==0x20)RubyBlank(unchecked(slot+20));else RubyGlyph(unchecked(slot+20),pen[1],pen[2],rubyGlyphs[ch]);
-            var chText=Sys4TextEncoding.ShiftJis.GetString(new[]{ch});
+            if(RubyIsBlank(ch))RubyBlank(unchecked(slot+20));else RubyGlyph(unchecked(slot+20),pen[1],pen[2],rubyGlyphs[ch]);
+            var chText=Sys4TextEncoding.ShiftJis.GetString(RubyBytes(ch));
             if(unchecked((int)flags)>=0)
                 layouts.AddTextHistory(slot,flags|4,pen[1],pen[2],pen[3],pen[4],size,0,vm.TextState.PrimaryColorBgr,vm.TextState.SecondaryColorBgr,unchecked((uint)Native558),chText); //457A10.
             layout.AddRetained(flags|4,pen[1],pen[2],pen[3],pen[4],size,0,chText,vm.TextState.PrimaryColorBgr,unchecked((uint)Native558),vm.TextState.SecondaryColorBgr,"",font.Native355DC,0,0); //454E90.
-            layout.PushGlyph(1,unchecked(bc/2+pen[3]),pen[2],0,0); //453800 single-byte advance bc/2.
+            layout.PushGlyph(1,unchecked(RubyStep(ch,bc)+pen[3]),pen[2],0,0); //453800.
             RubyGlyphs++;
         }
         var last=layout.Glyph(layout.GlyphCount-1);last[1]=saveX;last[2]=saveY;last[0]=0;

@@ -15,6 +15,22 @@ Three focused players, test raster library, private desktop, one run each. Sourc
 | Second load in one process | 1.98 s | 2.75 s | 3.0-3.3 s | missed by 0.8 s |
 | Save | 1.98 s | 1.59, 1.60 s | 1.7-1.8 s | met |
 
+## State of build CodexLoad967A, 25 December 2026
+
+Two focused player routes, test raster library, private desktop; this is comparison evidence, not user acceptance or a new L5 restart pass. Complete markers: `Tools/Artifacts/Save967Chain/logs/times.txt` (SHA-256 `f885c718eda219df61c0a3db7f1ae8ab8cef427dcd23e67e276737d0b43c615d`). The real-time Title path is TownA, which uses `--canonical-start966-real-time`; SavedStoryA does not use that flag and is not the measured user startup route. `CANONICAL_TEST966_TITLE` is the actual start-to-Title marker; `heldMs` is a separate wait after Title.
+
+| Path | Target | 967A measured | Scope |
+|---|---|---|---|
+| TownA process start to first picture | Original 0.67–0.82 s warm, 1.21 s slowest; engine start is separately marked | 1.847 s | Test raster/private desktop |
+| TownA process start to Title | Compare to original disclaimer/jingle; no fixed faster-than-original requirement | engine 7.5937 s; process 9.4985 s; separate hold 5.0056 s | Real-time startup route |
+| TownA first Title load, click to controllable | 1.98 s authored sound/fade target | 2.8518 s | Miss; same scoped route |
+| TownA same-process reload | 1.98 s | 2.7911 s | Miss; same process |
+| TownA save, click to controllable | 1.98 s | 1.5574 s; save marker total 486 ms | Meets measured target in this run |
+| SavedStoryA process start to Title | Not the real-time startup route | engine 6.0433 s; process 7.4688 s; separate hold 5.0001 s | Automated route omits real-time startup flag |
+| SavedStoryA slot 66 load, click to controllable | 1.98 s | 3.0286 s | Miss; message-log open 38.3 ms |
+
+No 967A measurement changes the 965A user acceptance scope or closes startup/load targets. 966A and 967A remain NOT TRIED by the user.
+
 ## Targets and state of build CodexLoad964F
 
 Times are from the seven focused players of 24 December 2026 (test raster library, private desktop).
@@ -115,3 +131,9 @@ python -I -B Tools/Artifacts/Timing965/mpeg965.py "$S/LOGOMPG.bin" "$S/OPMPG.bin
 ```
 
 Script listings: `Doc/Readable_BIN_Files/`. Measured times: `Tools/Artifacts/Save964Chain/logs/times.txt`; Mono host: `Tools/Artifacts/Save964Load/first-load.md`.
+
+## Save 967A candidate review: no player timing
+
+`Tools/Artifacts/Save967Review/run-967A/result.json` records six focused headless stages passing on base version 9 with the candidate `lines-1.patch` in an isolated candidate build. The patch was not applied to the workspace; no Unity player ran. This review supplies no new start, load, or save timing and does not change the 965A/966A measurements or the 1.98 s authored sound/fade target.
+
+The `play61` and `text5` stdout logs contain six `SLOW` diagnostics above 16.67 ms (18.7, 676.2, 545.1, 53.0, 32.7, and 21.5 ms). They are headless script/diagnostic intervals, not player timings or representative rendered frames. The 676.2 and 545.1 ms font/config transitions are isolated setup costs. Details and limits: `Doc/FrameBudgetLedger.md`, “Save 967A candidate patch: six headless diagnostics”; exact run pins: `Tools/Artifacts/Save967Status/run-967A-headless-evidence.json`.

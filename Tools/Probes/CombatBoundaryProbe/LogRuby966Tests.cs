@@ -117,13 +117,13 @@ internal static class LogRuby966Tests
             {
                 if(part.Text=="/"){x=(int)layout.Word(0x1c);y+=letters+vm.TextState.NativeField564;want.Add(new[]{x,y,x,-1,bx+x,by+y});continue;}
                 int start=x;foreach(char c in part.Text)x+=Wide(c.ToString())?(short)font.Current.Layout.ReferenceAdvance:advance;want.Add(new[]{start,y,x,y+letters+shift+2*shift,bx+start,by+y});
-                if(part.Reading==null)continue;
-                int width=x-start,gap=width-Extent(part.Reading).X,b0=0;if(gap<1){b0=-(gap/2);gap=0;}else gap=(int)((uint)gap/(uint)((part.Reading.Length+3)>>1));
+                if(string.IsNullOrEmpty(part.Reading))continue;
+                int width=x-start,gap=width-Extent(part.Reading).X,b0=0;if(gap<1){b0=-(gap/2);gap=0;}else gap=(int)((uint)gap/(uint)((Sys4TextEncoding.ShiftJis.GetByteCount(part.Reading)+3)>>1));
                 int rx=gap-width-b0+x,ry=y-size;
                 foreach(char c in part.Reading)
                 {
                     var e=Extent(c.ToString());int up=mode==0?2*shift-1:0;
-                    want.Add(new[]{rx,ry-up,rx+size/2,ry+e.Y-up,bx+rx,by+ry-(mode==0?shift:0)});rx+=e.X+gap/2;
+                    bool two=Wide(c.ToString());want.Add(new[]{rx,ry-up,rx+(two?size:size/2),ry+e.Y-up,bx+rx,by+ry-(mode==0?shift:0)});rx+=e.X+(two?gap:gap/2);
                 }
             }
             return want;
@@ -134,22 +134,38 @@ internal static class LogRuby966Tests
             ("plain2",new (string,string?)[]{("MMMM",null),("/",null),("MiMi",null),("/",null)}),
             ("blank",new (string,string?)[]{("MMMM"," "),("/",null)}),
             ("visible",new (string,string?)[]{("MMMM","Hg"),("/",null)}),
+            ("empty",new (string,string?)[]{("MMMM",""),("Mi",null),("/",null)}),
+            ("double",new (string,string?)[]{("MMMMMM","\u3042\u3044"),("/",null)}),
+            ("doubleblank",new (string,string?)[]{("MMMMMM","\u3042\u3000b"),("/",null)}),
+            ("doublewide",new (string,string?)[]{("MMMM",null),("MM","\u3042\u3044\u3046\u3048"),("/",null)}),
             ("wide",new (string,string?)[]{("MMMM",null),("MM","HgHgHgHgHg"),("/",null)}),
             ("several",new (string,string?)[]{("MMMM","Hg"),("MM"," "),("MMMMMM","abc"),("Mi",null),("/",null),("MM","a b"),("MM",null),("/",null)}),
         };
         // A line that the message itself refuses never reaches the log: an empty or a double-byte reading. Older refusals, not part of this repair.
-        int refusedLive=0;
+        int refusedLive=0,emptyLines=0;
+        foreach(var x in authentic.Where(x=>x.Reading.Length==0).Append(("staged","MMMM","")))
+        {
+            var shots=new List<string>();foreach(var reading in new[]{"",null})
+            {
+                int wraps=text.WrapCount,empties=text.EmptyReadings966,at=layouts.TextHistoryCount;Live(new (string,string?)[]{(x.Item2,reading)},0);wide=600;high=90;
+                shots.Add(Hash(Picture())+" glyphs="+string.Join(" ",Enumerable.Range(0,layout.GlyphCount).Select(n=>N(Enumerable.Range(0,5).Select(k=>(int)layout.GlyphWord(n,k)).ToArray())))+" history="+(layouts.TextHistoryCount-at)+" retained="+layout.RetainedCount);
+                wraps=text.WrapCount-wraps;Check(text.EmptyReadings966-empties==(reading==null?0:wraps+1),x.Item1+": one empty reading for each closed line and one at the end");
+                Console.WriteLine("EMPTY "+x.Item1+" reading="+(reading==null?"none":"empty")+" wraps="+wraps+" "+shots[^1].Substring(0,16));
+            }
+            Check(shots[0]==shots[1],x.Item1+": an empty reading changed the line\n"+shots[0]+"\n"+shots[1]);emptyLines++;
+        }
+        Console.WriteLine("EMPTY lines="+emptyLines);
         foreach(var x in authentic)
         {
             int at=layouts.TextHistoryCount;string why="";try{Live(new (string,string?)[]{(x.Text,x.Reading)},0);}catch(NotSupportedException e){why=e.Message;if(!Field<bool>(text,"sealedPreparation"))text.Seal();}
             if(why.Length!=0){refusedLive++;Check(layouts.TextHistoryCount==at,"a refused line leaves no record");Console.WriteLine("LIVE REFUSED "+x.At+"="+x.Text.Length+"/"+x.Reading.Length+": "+why);continue;}
+            if(x.Reading.Length==0)continue; //Compared above.
             cases=cases.Append((x.At,new (string,string?)[]{(x.Text,x.Reading),("/",null)})).ToArray();
         }
         var set=typeof(Sys4NativeMessageConfig).GetField("<RubyShiftMode>k__BackingField",Any)!;var done=new List<string>();
         foreach(var (name,line) in cases)
         {
             bool hasReading=line.Any(x=>x.Item2!=null);if(hasReading&&!repaired){int at=layouts.TextHistoryCount;Live(line,0);string refused="";try{text.RenderHistory(box,at,0);}catch(NotSupportedException e){refused=e.Message;}Console.WriteLine("REFUSED "+name+": "+refused);continue;}
-            Check(!line.Any(x=>Wide(x.Item2??"")),name+": the expectation knows single-byte readings only");
             int first=layouts.TextHistoryCount;Live(line,0);
             {var size0=Expected(line,(int)layout.Word(0x1c),(int)layout.Word(0x20),1).Where(v=>v[3]>=0).ToArray();wide=size0.Max(v=>v[2])+2-20;high=size0.Max(v=>v[3])-18;}
             var live=Picture();var liveRecords=text.InspectCurrentMessageRecords680();

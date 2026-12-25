@@ -16,6 +16,12 @@ internal static class MenuImageClosure957Tests
     private readonly record struct Source(string Kind,uint Base,int Stride,int Column,int Literal);
     internal static void Run(string root,string output,string slots)
     {
+        if(slots.StartsWith("cache:",StringComparison.Ordinal))
+        {
+            int slot=int.Parse(slots.Substring("cache:".Length));
+            MenuEntries957Tests.Restore(root,Path.Combine(output,"Save"+slot.ToString("000")),slot,(client,_)=>CachePlan(client.Session));
+            Console.WriteLine("PASS957_MENU_PLAN_CACHE slot="+slot);return;
+        }
         var failures=new List<string>();
         foreach(int slot in slots.Split(',').Select(int.Parse))MenuEntries957Tests.Restore(root,Path.Combine(output,"Save"+slot.ToString("000")),slot,(client,mode)=>Report(client,slot,mode,failures));
         Console.WriteLine((failures.Count==0?"PASS":"FAIL")+"957_MENU_IMAGE_CLOSURE saves="+slots+" failures="+failures.Count);
@@ -28,7 +34,7 @@ internal static class MenuImageClosure957Tests
         {
             var menu=client.Session.MenuImages957??throw new InvalidDataException("menu image owner");var samples=new List<Sys4ImagePreparationCosts938.Sample>();long pixels=0;
             long memory=GC.GetTotalMemory(true);var watch=new System.Diagnostics.Stopwatch();
-            for(int n=0;n<3;n++){watch.Restart();Sys4CanonicalMenuImages957.Plan(client.Session.Closure,Array.Empty<Sys4CanonicalMapImages.Fact>());double plan=watch.Elapsed.TotalMilliseconds;Console.WriteLine("PLAN ms="+plan.ToString("F1"));}
+            for(int n=0;n<3;n++){watch.Restart();Sys4CanonicalMenuImages957.PlanUncached957(client.Session.Closure,Array.Empty<Sys4CanonicalMapImages.Fact>());double plan=watch.Elapsed.TotalMilliseconds;Console.WriteLine("PLAN uncached ms="+plan.ToString("F1"));}
             foreach(int id in menu.Classified.Resources.Where(menu.Admits)){using var costs=new Sys4ImagePreparationCosts938();menu.Demand(id,0);samples.AddRange(costs.Samples);}
             foreach(var x in samples)pixels+=(long)x.Width*x.Height;
             Console.WriteLine("COST save="+slot+" mode="+mode+" prepared="+samples.Count+" pixels="+pixels+" totalMs="+samples.Sum(x=>x.TotalMilliseconds).ToString("F0")+" managedBytes="+(GC.GetTotalMemory(true)-memory));
@@ -38,9 +44,45 @@ internal static class MenuImageClosure957Tests
             foreach(var plan in samples.GroupBy(x=>x.Width*x.Height>=200000?"large":"small"))Console.WriteLine("  "+plan.Key+" n="+plan.Count()+" ms="+plan.Sum(x=>x.TotalMilliseconds).ToString("F0")+" pixels="+plan.Sum(x=>(long)x.Width*x.Height));
         });
     }
+    private static void CachePlan(Sys4CanonicalSession session)
+    {
+        var scripts=session.Closure;var facts=(IEnumerable<Sys4CanonicalMapImages.Fact>?)session.MapImages?.MapFacts??Array.Empty<Sys4CanonicalMapImages.Fact>();
+        var beforeHits=Sys4CanonicalMenuImages957.PlanCacheHits957;
+        var first=Sys4CanonicalMenuImages957.Plan(scripts,facts);var watch=System.Diagnostics.Stopwatch.StartNew();var second=Sys4CanonicalMenuImages957.Plan(scripts,facts);double cachedMs=watch.Elapsed.TotalMilliseconds;
+        if(Sys4CanonicalMenuImages957.PlanCacheHits957<=beforeHits||ReferenceEquals(first,second)||!first.Resources.SetEquals(second.Resources)||
+            !first.Order.SequenceEqual(second.Order)||!first.Sheets.SequenceEqual(second.Sheets)||!first.AppendUnprepared.SetEquals(second.AppendUnprepared)||
+            first.PerPlan.Count!=second.PerPlan.Count||first.PerPlan.Any(p=>!second.PerPlan.TryGetValue(p.Key,out var value)||value!=p.Value))
+            throw new InvalidDataException("menu plan exact-input hit did not return an equivalent fresh value");
+        watch.Restart();var oracle=Sys4CanonicalMenuImages957.PlanUncached957(scripts,facts);double freshMs=watch.Elapsed.TotalMilliseconds;
+        if(!first.Resources.SetEquals(oracle.Resources)||!first.Order.SequenceEqual(oracle.Order)||!first.Sheets.SequenceEqual(oracle.Sheets)||
+            !first.AppendUnprepared.SetEquals(oracle.AppendUnprepared)||first.PerPlan.Count!=oracle.PerPlan.Count||
+            first.PerPlan.Any(p=>!oracle.PerPlan.TryGetValue(p.Key,out var value)||value!=p.Value))
+            throw new InvalidDataException("cached menu plan differs from uncached oracle");
+        second.Resources.Add(900000001);var fresh=Sys4CanonicalMenuImages957.Plan(scripts,facts);
+        if(fresh.Resources.Contains(900000001))throw new InvalidDataException("mutating returned menu plan changed cached value");
+
+        var changedFacts=facts.Concat(new[]{new Sys4CanonicalMapImages.Fact(Sys4CanonicalMapImages.FactKind.Portrait,0,900000002,true,0,null)}).ToArray();
+        var beforeMisses=Sys4CanonicalMenuImages957.PlanCacheMisses957;var changed=Sys4CanonicalMenuImages957.Plan(scripts,changedFacts);
+        if(Sys4CanonicalMenuImages957.PlanCacheMisses957<=beforeMisses||!changed.Resources.Contains(900000002))
+            throw new InvalidDataException("changed map facts did not miss and recompute menu plan");
+        oracle=Sys4CanonicalMenuImages957.PlanUncached957(scripts,changedFacts);
+        if(!changed.Resources.SetEquals(oracle.Resources)||!changed.Order.SequenceEqual(oracle.Order)||!changed.Sheets.SequenceEqual(oracle.Sheets)||
+            !changed.AppendUnprepared.SetEquals(oracle.AppendUnprepared)||changed.PerPlan.Count!=oracle.PerPlan.Count||
+            changed.PerPlan.Any(p=>!oracle.PerPlan.TryGetValue(p.Key,out var value)||value!=p.Value))
+            throw new InvalidDataException("changed-input miss differs from uncached oracle");
+
+        Sys4CanonicalMenuImages957.Plan(scripts,facts); // re-prime exact original map facts for closure-only invalidation
+        var refusedClosure=new Dictionary<int,Sys4ResolvedScript>(scripts);var selstage=refusedClosure.Values.Single(x=>x.LogicalId=="SELSTAGE.BIN");
+        refusedClosure.Remove(selstage.NumericId);beforeMisses=Sys4CanonicalMenuImages957.PlanCacheMisses957;bool refused=false;
+        try{Sys4CanonicalMenuImages957.Plan(refusedClosure,facts);}catch(InvalidOperationException){refused=true;}
+        if(!refused||Sys4CanonicalMenuImages957.PlanCacheMisses957<=beforeMisses)
+            throw new InvalidDataException("changed closure did not miss and preserve missing-script refusal");
+        Console.WriteLine("MENU_PLAN_CACHE957 hit=PASS mapFactMiss=PASS closureOnlyRefusal=PASS freshValue=PASS cachedMs="+cachedMs.ToString("F2")+" freshMs="+freshMs.ToString("F2")+" hits="+Sys4CanonicalMenuImages957.PlanCacheHits957+" misses="+Sys4CanonicalMenuImages957.PlanCacheMisses957);
+    }
     private static void Report(Sys4CanonicalRestoreClient832 client,int slot,int restored,List<string> failures)
     {
         var s=client.Session;var vm=s.Core.Vm;var closure=s.Closure;var globals=vm.CaptureGlobalDataSnapshot().Integers;
+        CachePlan(s);
         // Every global table base any prepared script indexes, for table extents.
         var bases=new SortedSet<uint>(closure.Values.SelectMany(x=>x.Script.Instructions).Where(i=>i.Opcode is 0x61 or 0x12C or 0x12F&&i.ArgumentCount>=3&&i.Argument(1).Type==3).Select(i=>i.Argument(1).RawValue));
         bases.Add(GalleryCgCatalog.CategoryTableBase); // the end of the Gallery's resource table, whose own scripts are not prepared here

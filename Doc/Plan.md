@@ -1,22 +1,26 @@
 # Kamidori Unity Port Plan
 
-Current route to functional saving (2026-12-24, sessions 946 to 964). Stage: L5 passes in the player with the test raster library, not accepted; L6 is open. Checklist 191: 208 known, 91 scoped DONE, 117 outstanding, 14 blocked, 8 P0; 113 at start + 4 new (W14, X68, L09, X69) - 0 closed = 117.
+Current route to functional saving (2026-12-25, sessions 946 to 967). L5 passes remain those recorded for CodexLoad960B, 963B and 964F under their scoped test-raster/private-desktop runs. Builds 965A, 966A and 967A add focused same-session player checks; they do not extend the restart proof for L5. L6 remains open. The user accepted only a bounded 965A load/save-to-different-state/load sequence. 966A and 967A were NOT TRIED by the user on 25 December 2026. Checklist 193: 208 known, 91 scoped DONE, 117 outstanding, 14 blocked, 8 P0; 117 at start + 0 new - 0 closed = 117.
 
 1. Typed packet model and encoder: done headless; all 331 original payloads encode again byte for byte (947).
-2. Live owners to packet: done headless for Workshop 32 and Town 5 (948, 950, 951, 954). Map and Field are open (W13).
+2. Live owners to packet: done headless for Workshop 32 and Town 5 (948, 950, 951, 954). Map and Field remain open (W13).
 3. Comparison of a re-save with its original: done headless for Workshop 32 only, with differences recorded by section (Tools/Artifacts/Save948/live948.json). For Town 5 only the first and second save image were compared (954).
 4. In-memory reload with a verified outcome: done headless (954).
 5. Opt-in writer behind the closed default: done headless (949, 952, 955, 956). Shipping saves stay closed.
-6. One build that saves, exits, restarts and loads (L5): passes in CodexLoad960B, 963B and 964F, test raster library, private desktop. Not all saved values are compared. Not user-accepted.
-7. Save UI and user acceptance (L6): open. The user test of 960B failed at step 3; 964F is offered, no answer yet.
+6. One build that saves, exits, restarts and loads (L5): passes remain CodexLoad960B, 963B and 964F in their recorded test-raster/private-desktop scope. The 965A/966A focused player runs do not establish another restart.
+7. Save UI and user acceptance (L6): open. The 965A user test covers only load, save to a different state, and load that state; slot 66/story choice, sound details and other menus were not tested. 966A was not tried by the user.
 
-Next actionable step: take the answer of the user on 964F; a reported fault has priority. Then, in this order:
-1. Open checks of save964-load-3.patch, including the later failure of a damaged start track.
-2. Story opcodes 0xFA, 0x1D5 and 0x250 (X68).
-3. Saves made inside a story, 27 of the user's 28 (L09).
-4. Build 965: base version 7 + hitch + load-3 + op24f + the patches that are ready.
-5. Start and load time against Doc/LoadingTimeTargets.md: Title 5.0 s, load and save 1.98 s. The measurement does not recommend a disk cache (at most about 0.2 s); the user decides.
-6. Room, Gallery, Replay and Appendix from a normal Title start (X69); saves from Map and Field (W13); findings of the 963 load review; updates of 33 ms or more, ledger entries "Milestone 964".
+## 967A status (25 December 2026)
+
+v10 manifest `Tools/Artifacts/Save967Chain/composed-base.json` is pinned at SHA-256 `6a723019e1a18f27b000eee8b38191fb828c3c51fb78d440a1226b3dda6270ad` (313 files, 0 drift). Build `CodexLoad967A`, Unity 6000.5.8f1, assembly `b0d9f12c01ae56dcf659f01b3a98f990756c922839b43b5fefbcac97b5be9014`: two focused player routes pass on private desktop/test raster, plus a focused single-slot-5 menu cache test and six headless candidate stages. This records no new L5 pass, user acceptance, shipped-raster result, or broad Save/Load acceptance. User has NOT TRIED 967A (and 966A remains NOT TRIED). TownA story save/player route and SavedStoryA slot66 route are same-process observations; SavedStoryA loaded story save 66, opened the message log by wheel, and did not verify restart. Full measured markers and route semantics: `Tools/Artifacts/Save967Chain/logs/times.txt`; startup, load and save target status: `Doc/LoadingTimeTargets.md`.
+
+Keep the load stalls and frame spikes open: SAVE.BIN@2D28 up to 1,637.565 ms; SAVE.BIN@B0C up to 248.899 ms; HISTORY.BIN@564 up to 35.285 ms. Full inventory: `Tools/Artifacts/Save967Chain/logs/slow-frames-20261225T111315Z.tsv` (90 rows >16.67 ms, 34 >=33 ms, reset journals included), scoped to private desktop/test raster. Preserve all prior L1-L5 achievements and open W13/X68/L09/X69. Next step: request/record the user’s short 967A slot-66 wheel result with measured start, load and save times; resolve any mismatch before further scope. Voice channel 12 and older handoff items 7–9 remain subsequent work.
+
+965A (version 8, 294 files): focused headless/player lanes passed. See `Tools/Artifacts/Save965Chain/state.txt` and `Tools/Artifacts/Save965/Player/execution.json`.
+
+966A (version 9, 313 files): six focused headless lanes and three focused player routes passed. TownA includes a repeated load in the same process; StoryA loads Town save 5, enters story 10175 and saves after returning to Town; SavedStoryA loads save 66 inside a story and exercises the message log by wheel. None establishes a process restart. It starts to Title in 8.7 s in the real-time disclaimer run; first load is 2.76-3.01 s, repeated load 2.75 s, save 1.59-1.60 s. Against the 1.98 s authored sound/fade target, loads miss and saving meets it. The player runs use the test raster/private desktop and are not user acceptance. The 137 above-16.67 ms samples across 19 script positions are recorded in the frame ledger; 39 samples at or above 33 ms span 7 positions. The cause of the SAVE.BIN@B0C stall after slot choice is unproved. See `Doc/LoadingTimeTargets.md`, `Doc/FrameBudgetLedger.md` and `Tools/Artifacts/Save966Chain/state.txt`.
+
+Next actionable step: review the isolated candidate result in `Tools/Artifacts/Save967Review/run-967A/`. The version 9 candidate build and six focused headless stages passed; `lines-1.patch` remains unapplied, and no Unity build or player ran. The six `play61`/`text5` diagnostics above 16.67 ms are headless intervals, not frame-budget evidence. Preserve this scope and the open work items: W13 (Map/Field saves); X68 (story opcodes 0xFA, 0x1D5, 0x250); L09 (story-save coverage); X69 (registered scenes from a normal Title start); first/repeated load target and the unproved SAVE.BIN@B0C stall; remaining player-frame entries at or above 33 ms. Preserve prior L1-L5 evidence scopes and gates.
 
 Test rule (user decision 2026-12-23): a broad run needs the explicit permission of the user for that run, with a justification. Otherwise use short focused tests and report the unchecked part.
 
