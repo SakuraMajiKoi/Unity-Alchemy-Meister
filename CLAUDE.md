@@ -13,6 +13,13 @@ The imported file is the single authoritative, model-independent engineering pol
 - `.claude/settings.json` deny rules guard reference/save folders only for Claude's file-edit tools; shell commands remain governed by the policy above.
 - Documentation search (policy: `Doc/DocumentationAuthority.md`): `Doc/Darkshade/` is git-ignored, so Grep/Glob/`rg` skip it unless explicitly targeted. When targeting it, never pass `.AI/TEMP` or `docs/Wiki` and exclude them in globs (`!Doc/Darkshade/.AI/TEMP/**`, `!Doc/Darkshade/docs/Wiki/**`); never Read a Darkshade file ≥1 MB; for repo-wide searches prefer scoped paths over the whole tree (a whole-tree grep exceeded 120 s on 2026-10-19). Subagent briefs touching Darkshade restate these exclusions, the trust tier of the source and the no-execution rule.
 
+## Compact Instructions
+
+Dense, factual, LLM-oriented summary; semantic accuracy before compression.
+
+- Preserve: user intent, explicit requirements and decisions; active constraints; implementation state; modified files and relevant symbols; verification results, unresolved failures; pending tasks, blockers, dependencies; running agents and processes; non-obvious findings with their evidence.
+- Discard: filler, progress narration, superseded plans, redundant explanations, raw tool output whose findings are preserved, reconstructible details without decision value.
+
 ## Subagent utilization
 
 - Before each substantial investigation or implementation milestone, look for independent subtasks that can run in parallel without conflicting file ownership or compromising native-fidelity requirements. Delegate them early and do not wait for them before unrelated work.

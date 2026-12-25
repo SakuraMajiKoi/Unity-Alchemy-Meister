@@ -11,7 +11,7 @@ internal static class DriveRoutes964Tests
     internal static void Run(string root,string output,string route)
     {
         ThreadPool.GetMaxThreads(out int maxWorkers,out int maxIo);ThreadPool.SetMinThreads(Math.Min(256,maxWorkers),Math.Min(256,maxIo));
-        int slot=route=="lost"?24:route=="back"?32:5;timeBeginPeriod(1);
+        int slot=route=="wheel"?66:route=="lost"?24:route=="back"?32:5;timeBeginPeriod(1);
         MenuEntries957Tests.Restore(root,Path.Combine(output,"Drive"+slot),slot,(client,mode)=>
         {
             var s=client.Session;var vm=s.Core.Vm;var input=Sys4InputSnapshot.AvailableIdle;var clock=System.Diagnostics.Stopwatch.StartNew();int passes=0;int G(uint k)=>vm.TryGetGlobalInteger(k,out int n)?n:0;
@@ -28,6 +28,14 @@ internal static class DriveRoutes964Tests
             }
             void Ready(){while(!Sys4CanonicalRestoreModes837.Ready(mode,Go("first idle place"))){}}
             void Stage(Sys4InputSnapshot value)=>input=value;
+            if(route=="wheel")
+            {
+                // The message log by the wheel, as the player test of 966 opens it: the driver gives a turn to one pass only.
+                var log=new CanonicalStoryWheel966(s);int turns=0;
+                while(!log.Completed){input=log.Once();if(input.WheelDelta!=0)turns++;log.Step(Go("message log at "+log.OpenMs,40));}
+                if(turns!=1||vm.NativeRestoreFaulted817)throw new InvalidDataException("Drive964 wheel turns "+turns);
+                Console.WriteLine("WHEEL openMs="+log.OpenMs.ToString("F0")+" passes="+passes+" seconds="+clock.Elapsed.TotalSeconds.ToString("F1"));return;
+            }
             Ready();
             if(route=="back")
             {

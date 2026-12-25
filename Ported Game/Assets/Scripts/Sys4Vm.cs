@@ -1793,6 +1793,8 @@ public sealed partial class Sys4Vm
             return TryEntityComposition223Instruction(instruction, out error);
         if (instruction.Opcode == 0x24F && _nativeSurfaceTransitionQueue != null)
             return TryStripWipe24FInstruction(instruction, out error);
+        if (instruction.Opcode == 0x250)
+            return TrySlideBlur250Instruction(instruction, out error);
         if (instruction.Opcode == 0x71)
             return TryBeginTextBlock(instruction, out error);
         if (instruction.Opcode == 0x72)
@@ -1835,6 +1837,8 @@ public sealed partial class Sys4Vm
             return TryAssignString(script, instruction, out error);
         if (instruction.Opcode == 0x193)
             return TryConcatStrings(script, instruction, out error);
+        if (instruction.Opcode == 0x1C8)
+            return TryFormatInteger1C8(instruction, out error);
         if (instruction.Opcode == 0x147)
             return TryPolygonHitInstruction(instruction, out error);
         if (instruction.Opcode is 0x194 or 0x195)
@@ -2742,6 +2746,34 @@ public sealed partial class Sys4Vm
         return true;
     }
 
+    // 00422F60: marker 21, integer operands 10 to 1, then the producer 004869E0.
+    private bool TrySlideBlur250Instruction(Sys4Instruction instruction, out string? error)
+    {
+        error = null;
+        if (instruction.ArgumentCount != 10)
+        {
+            error = $"slide blur opcode 0x250 expects 10 arguments, got {instruction.ArgumentCount}";
+            return false;
+        }
+        if (_nativeSurfaceTransitionQueue == null || !_nativeSurfaceTransitionQueue.Type3Enabled)
+        {
+            error = "slide blur opcode 0x250 requires the native graphics queue with shader level 2 and effect 203; the native fallback 481200 is not modelled";
+            return false;
+        }
+        EntryControlState.SetProgress(21);
+        var values = new int[10];
+        for (var index = values.Length - 1; index >= 0; index--)
+        {
+            values[index] = Read(instruction.Argument(index), out error);
+            if (error != null)
+                return false;
+        }
+        try{_nativeSurfaceTransitionQueue.Enqueue250(values,_nativePrepareTransitionTarget!);}
+        catch(NotSupportedException e){error=e.Message;return false;}
+        _nativeSurfaceTransitionQueue.PrepareKeyTraversal();
+        return true;
+    }
+
     private bool TryEntityComposition223Instruction(Sys4Instruction instruction, out string? error)
     {
         error = null;
@@ -2971,7 +3003,7 @@ public sealed partial class Sys4Vm
         {
             if(_nativeInputCallbacks!=null&&(ControlTransferState.TransferFlags&0x02000000u)==0)EntryControlState.SetProgress(1);
             var ok=ControlTransferState.TryComplete(EntryControlState,_activeScriptName,out nextInstructionPointer,out error);
-            if(ok&&_nativeInputCallbacks!=null){NativeHostFlagsA5198=ControlTransferState.SavedControlFlags;MouseRegionState.ClearNativeHoverSelection();}
+            if(ok&&_nativeInputCallbacks!=null){NativeHostFlagsA5198=ControlTransferState.SavedControlFlags;ResumeNativeMessageCancel966();MouseRegionState.ClearNativeHoverSelection();}
             return ok;
         }
         // Native0xAE/416F10 writes progress1 even when load57FB0 is clear.
@@ -5172,6 +5204,25 @@ public sealed partial class Sys4Vm
     }
 
     public int StringConcatenationCount { get; private set; }
+
+    // Native 0x1C8 (handler 0042CB10): progress 5, integer operand 2 through 004198D0, sprintf_s 00407AB0 into 256 bytes with the
+    // format at 00577240 ("%d"), then the operand-1 string writer 0042C600 of 0x192. The digits stay half-width: the width expansion
+    // 004181F0 belongs to the integer operands of 0x193/0x204 only.
+    private bool TryFormatInteger1C8(Sys4Instruction instruction, out string? error)
+    {
+        error = null;
+        if (instruction.ArgumentCount != 2)
+        {
+            error = $"integer-to-string opcode 0x1C8 expects 2 arguments, got {instruction.ArgumentCount}";
+            return false;
+        }
+        EntryControlState.SetProgress(5);
+        var value = Read(instruction.Argument(1), out error);
+        if (error != null || !TryResolveStringAddress(instruction.Argument(0), out var destination, out error))
+            return false;
+        WriteStringAddress(destination, value.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        return true;
+    }
 
     private bool TryCompareStrings(Sys4Script script, Sys4Instruction instruction,
         out string? error)

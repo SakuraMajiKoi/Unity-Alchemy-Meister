@@ -55,10 +55,56 @@ internal sealed partial class Sys4NativeAdvText
    for(var n=first;n<layouts.TextHistoryCount;n++)
    {
     var r=layouts.TextHistoryAt(n);if(n!=first&&(r.Flags&1)!=0||(r.Flags&2)!=0)break;
-    if((r.Flags&0x60000004u)==0)try{PrepareText(nodeId,r.Text);}catch(NotSupportedException){}
+    if((r.Flags&0x60000000u)!=0)continue;
+    try{if((r.Flags&4)!=0)PrepareRuby(Sys4TextEncoding.ShiftJis.GetString(JoinReading966(ref n)));else PrepareText(nodeId,r.Text);}catch(NotSupportedException){}
    }
   }
   finally{Seal();}
+ }
+ //0045691D..00456994: a reading has one record per character; the texts of all following records with flag 4 are joined.
+ //No other flag is read there. n becomes the last joined record (004569A2).
+ private byte[] JoinReading966(ref int n)
+ {
+  var joined=new List<byte>();
+  for(;;n++)
+  {
+   //The native loop also reads the flags of the record behind the last one, which is not initialized.
+   if(n>=layouts.TextHistoryCount)throw new NotSupportedException("Native history reading at the end of the record vector has no defined end");
+   var r=layouts.TextHistoryAt(n);if((r.Flags&4)==0)break;
+   var bytes=Sys4TextEncoding.ShiftJis.GetBytes(r.Text);var end=Array.IndexOf(bytes,(byte)0);for(var at=0;at<(end<0?bytes.Length:end);at++)joined.Add(bytes[at]);
+  }
+  n--;
+  if(joined.Count>=0x400)throw new NotSupportedException("Native history reading exceeds the 0x400 byte buffer");
+  return joined.ToArray();
+ }
+ internal int HistoryReadings966 {get;private set;}
+ //004568E4..00456FDD, D3D, 548 nonzero, B61C zero (RubyPreflight). width: advance sum of the last text record (EBP-4D0);
+ //x,y: the pen behind that text, which the reading does not move. Differs from the live 4590D0 in three places: the source
+ //row is rounded, the record is as wide as half of 355D8 for a single byte, and it is written at once.
+ private void DrawReading966(int slot,Sys4NativeAdvLayouts.Layout layout,byte[] reading,uint flags,int width,int x,int y,ref int recordId,ref int count)
+ {
+  var height50C=vm.TextState.SecondaryFontHeight;var length=reading.Length;var shift=vm.TextState.LayoutSecond;var raised=Native355E8==0&&EffectiveEffect==3;
+  var mapped=new byte[length];for(var at=0;at<length;at++)mapped[at]=RubySingle(reading[at]);
+  var bc=unchecked(width-(length==1?rubyExtents[mapped[0]].Cx:rubyStrings[RubyKey(mapped,length)].Cx));var b0=0;
+  if(bc<1){b0=-(bc/2);bc=0;}else bc=unchecked((int)((uint)bc/(uint)((length+3)>>1)));
+  var penX=unchecked(bc-width-b0+x);var penY=unchecked(height50C+y);
+  foreach(var ch in mapped)
+  {
+   var extent=rubyExtents[ch];var right=unchecked(penX+extent.Cx);var bottom=unchecked(penY+extent.Cy);
+   var gx=Ftol((double)(font.Graph.ScaleX*(float)penX)+0.5);var gy=Ftol((double)(font.Graph.ScaleY*(float)penY)+0.5);
+   var gRight=unchecked(gx+Ftol((double)(font.Graph.ScaleX*(float)(vm.TextState.SecondaryFontSize/2))+0.5));
+   var gBottom=unchecked(gy+Ftol((double)(font.Graph.ScaleY*(float)extent.Cy)+0.5));
+   if(raised){gy=unchecked(gy-shift);gBottom=unchecked(gBottom-shift);} //00456C7B
+   if(ch==0x20)RubyBlank(unchecked(slot+20));else RubyGlyphAt(unchecked(slot+20),gx,gy,rubyGlyphs[ch]);
+   var fx=(float)unchecked((int)layout.Word(0xc)+penX);var fy=(float)unchecked((int)layout.Word(0x10)+penY);
+   if(Native355E8==0){gy=unchecked(gy+1);gBottom=unchecked(gBottom+1);} //00456D2A
+   if(raised){gy=unchecked(gy-shift);gBottom=unchecked(gBottom-shift);fy=(float)(fy-(double)shift/font.Graph.ScaleY);}
+   records.EnsureForCommand(recordId++).SetDraw(slot+20,gx,gy,gRight,gBottom,fx,fy,0f);
+   count++; //00456E6C: units; the reveal count 84 stays as it is.
+   layout.AddRetained(flags,penX,penY,right,bottom,unchecked(-height50C),0,Sys4TextEncoding.ShiftJis.GetString(new[]{ch}),vm.TextState.PrimaryColorBgr,unchecked((uint)Native558),vm.TextState.SecondaryColorBgr,"",font.Native355DC,0,0);
+   layout.Set(0x88,count);penX=unchecked(right+bc/2);
+  }
+  HistoryReadings966++;
  }
  //456490 ordinary D3D/current prepared aspect1 font, flags0. Unlike45B710,
  //history rendering neither appends history nor builds the per-glyph pen vector.
@@ -78,14 +124,21 @@ internal sealed partial class Sys4NativeAdvText
   var family=node.History.FindPrimary(Sys4TextEncoding.ShiftJis.GetBytes(node.Face));
   Sys4PreparedNativeTextEllipse? ellipse=null;
   if(effect==3&&!ellipses.TryGetValue(EllipseKey(vm.TextState.LayoutFirst,vm.TextState.LayoutSecond),out ellipse))throw new NotSupportedException("Native history ellipse unprepared");
-  var selected=new List<(Sys4NativeAdvLayouts.TextHistoryRecord Record,byte[] Bytes)>();
+  var selected=new List<(Sys4NativeAdvLayouts.TextHistoryRecord Record,byte[] Bytes,uint LineFlags)>();var based=false;
   PrepareHistory965(nodeId,first);
   using(var asked=new GlyphAnswers964(this))for(var n=first;n<layouts.TextHistoryCount;n++)
   {
    var r=layouts.TextHistoryAt(n);if(n!=first&&(r.Flags&1)!=0)break;
    if((r.Flags&2)!=0)break;
-   if((r.Flags&0x60000000u)!=0){selected.Add((r,Array.Empty<byte>()));continue;}
-   if((r.Flags&4)!=0)throw new NotSupportedException("Native history ruby replay4568D4 remains unrecovered");
+   if((r.Flags&0x60000000u)!=0){selected.Add((r,Array.Empty<byte>(),r.Flags));continue;}
+   if((r.Flags&4)!=0)
+   {
+    //Without a text before it the native width EBP-4D0 is not initialized.
+    if(!based)throw new NotSupportedException("Native history reading without a text before it has no defined width");
+    var reading=JoinReading966(ref n);RubyPreflight(reading);
+    selected.Add((layouts.TextHistoryAt(n),reading,r.Flags));continue; //Line break of the first joined record, flags of the last one.
+   }
+   based=true;
    var bytes=Sys4TextEncoding.ShiftJis.GetBytes(r.Text);var end=Array.IndexOf(bytes,(byte)0);if(end<0)end=bytes.Length;
    for(var at=0;at<end;at++)
    {
@@ -94,7 +147,7 @@ internal sealed partial class Sys4NativeAdvText
     if(nb==2&&node.CatalogIndex>=0&&(node.CatalogPitch&1)==0&&CentringClass(ch)==1)throw new NotSupportedException("Native history opener alignment313D8 remains unrecovered");
     if(ch!=0x20)asked.Require(nodeId,ch);
    }
-   selected.Add((r,bytes));
+   selected.Add((r,bytes,r.Flags));
   }
   //Preflight above refuses unsupported domains before clearing the target.
   shared.Native35598=1;layout.ResetEmptyGlyphState();
@@ -106,12 +159,14 @@ internal sealed partial class Sys4NativeAdvText
   }
   records.EraseRangeForOwner(unchecked((int)layout.Word(0x68)),unchecked((int)layout.Word(0x6c)));
   var x=layout.GlyphWord(layout.GlyphCount-1,1);var y=layout.GlyphWord(layout.GlyphCount-1,2);
+  var width=0;
   var recordId=unchecked((int)layout.Word(0x68));var count=0;var previousBottom=unchecked((int)layout.Word(0x18));
   foreach(var selectedRecord in selected)
   {
    var r=selectedRecord.Record;
    if((r.Flags&0x60000000u)!=0)continue; //flags0 never replays voice metadata.
-   if((r.Flags&8)!=0){x=unchecked((int)layout.Word(0x1c));y=unchecked(y+size+vm.TextState.NativeField564);}
+   if((selectedRecord.LineFlags&8)!=0){x=unchecked((int)layout.Word(0x1c));y=unchecked(y+size+vm.TextState.NativeField564);}
+   if((r.Flags&4)!=0){DrawReading966(slot,layout,selectedRecord.Bytes,r.Flags,width,x,y,ref recordId,ref count);continue;}
    var bytes=selectedRecord.Bytes;var length=Array.IndexOf(bytes,(byte)0);if(length<0)length=bytes.Length;
    var startX=x;var bottom=previousBottom;
    for(var at=0;at<length;at++)
@@ -129,6 +184,7 @@ internal sealed partial class Sys4NativeAdvText
     if(nb==1){if(!font.RebuildSameNode())throw new NotSupportedException("Native history glyph rebuild requires prepared self edge");SameNodeRebuilds++;}
     x=unchecked(x+(nb==2?(short)node.Layout.ReferenceAdvance:(short)node.Layout.ReferenceAdvance/2));bottom=unchecked(y+size+vm.TextState.LayoutSecond);count++;
    }
+   width=unchecked(x-startX);
    var left=Ftol((double)(startX*font.Graph.ScaleX)+0.5);var top=Ftol((double)(y*font.Graph.ScaleY)+0.5);
    var right=Ftol((double)(x*font.Graph.ScaleX)+0.5);
    var drawBottom=unchecked(Ftol((double)(bottom*font.Graph.ScaleY)+0.5)+vm.TextState.LayoutSecond*(effect==3?2:1));

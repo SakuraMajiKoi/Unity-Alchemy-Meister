@@ -13,7 +13,13 @@ public sealed partial class Sys4Vm
     internal string[] CaptureNativeSharedText768(int maximumLogicalBytes)
     {
         if(maximumLogicalBytes<0)throw new ArgumentOutOfRangeException(nameof(maximumLogicalBytes));
-        using var lease=EnterOwnerCapture();RequireNativeSharedStartupUsable767();
+        using var lease=EnterOwnerCapture();return ReadNativeSharedText965(maximumLogicalBytes);
+    }
+    // The same copy for a host hook between two instructions of this VM, on its thread: no instruction is writing the strings then.
+    internal string[] ReadNativeSharedText965(int maximumLogicalBytes)
+    {
+        if(!ReferenceEquals(Thread.CurrentThread,integerCaptureThread))throw new InvalidOperationException("Shared text capture requires the construction thread.");
+        RequireNativeSharedStartupUsable767();
         long bytes=0;
         foreach(var value in _currentDataStrings.Values)
         {

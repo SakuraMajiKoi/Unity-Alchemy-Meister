@@ -29,14 +29,17 @@ internal sealed class Sys4PreparedType0QueueHost : ISys4NativeType0QueueHost,ISy
     public bool HasAlphaShaderB55C=>initialization.AlphaResource!=0;
     public bool CanRenderType3=>ShaderLevelB614>=2&&initialization.BlurReady&&resources.ContainsKey(203)&&nativeTargets!=null;
     internal Action<Sys4NativeQueueType3.Command,Sys4NativeQueueType3.Sample>? DiagnosticType3;
+    internal bool TryReadDestination250(int slot,out ulong key){key=0;return nativeTargets!=null&&nativeTargets.TryReadCurrentPhysicalKey(slot,out key);}
     public void CompositeType3(Sys4NativeQueueType3.Command command,Sys4NativeQueueType3.Sample sample)
     {
-        if(!CanRenderType3||command.Mode34!=1)throw new NotSupportedException("Prepared type3 ZoomBlur requires native shader2; SlideBlur activation remains separate.");
+        if(!CanRenderType3)throw new NotSupportedException("Prepared type3 blur requires native shader2 and effect 203; the native fallback 481200 is not modelled.");
         if(!nativeTargets!.TryReadCurrentPhysicalKey(command.Target10,out var destination))
             throw new InvalidOperationException("Type3 destination lost its canonical physical epoch.");
         var token=raster.PreparedTarget(destination);
         raster.RequireTarget(targets[36],targetTokens[36]);raster.RequireEffect(resources[203],resourceTokens[203]);
-        raster.ZoomBlur(destination,targets[36],resources[203],(float)((double)sample.CenterX/token.Width),(float)((double)sample.CenterY/token.Height),(float)sample.Length);
+        // 489314: mode 1 is ZoomBlur, every other mode SlideBlur (48939B: Angle, Width, Height of the destination, Length).
+        if(command.Mode34!=1)raster.SlideBlur(destination,targets[36],resources[203],(float)sample.Angle,(float)token.Width,(float)token.Height,(float)sample.Length);
+        else raster.ZoomBlur(destination,targets[36],resources[203],(float)((double)sample.CenterX/token.Width),(float)((double)sample.CenterY/token.Height),(float)sample.Length);
         DiagnosticType3?.Invoke(command,sample);
     }
     // Type2 (0x24F): 47DAC0 draws each part with blend 2 and the center at the record position, so a part lands

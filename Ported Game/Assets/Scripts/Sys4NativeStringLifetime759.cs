@@ -63,8 +63,7 @@ internal static class Sys4NativeStringLifetime759
     }
     internal static string Hash(byte[] bytes)
     {
-        using var sha=SHA256.Create();
-        return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();
+        return BitConverter.ToString(Sys4Sha256Bytes961.Hash(bytes)).Replace("-","").ToLowerInvariant();
     }
     // Explicit length framing and UTF16LE preserve exact managed scalar values;
     // no strings or code points are returned or logged by this verifier.

@@ -1,7 +1,6 @@
 #nullable enable
 using System;
 using System.IO;
-using System.Security.Cryptography;
 
 namespace Kamidori.Scripting
 {
@@ -124,7 +123,7 @@ public sealed partial class Sys4Vm
         internal int ValueBytes=>values.Length;
         internal NativeSaveStage945(byte[] valueBytes,Sys4NativeSaveSlot710.Frame[] frames,int cutoff,int slot,int frame)
         {values=valueBytes;Frames=frames;Cutoff=cutoff;Slot=slot;Frame=frame;
-         using var hash=SHA256.Create();ValuesSha256=BitConverter.ToString(hash.ComputeHash(values)).Replace("-","").ToLowerInvariant();}
+         ValuesSha256=BitConverter.ToString(Sys4Sha256Bytes961.Hash(values)).Replace("-","").ToLowerInvariant();}
         internal byte[] CopyValuesForVerification()=>(byte[])values.Clone();
         internal void RequireCompletePacket()=>throw new InvalidOperationException("Capture945 is a value/frame subset;complete native packet and runtime reconstruction remain unverified. No writer permission.");
     }

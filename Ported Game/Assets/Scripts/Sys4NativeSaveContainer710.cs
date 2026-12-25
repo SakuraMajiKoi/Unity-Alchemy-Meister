@@ -41,6 +41,21 @@ internal static class Sys4NativeSaveContainer710
         internal Document(byte[] header,byte[] expanded,byte[] trailer,uint version,uint subtype)
         {Header=header;Payload=expanded.AsMemory(8);Trailer=trailer;Version=version;Subtype=subtype;}
     }
+    // 966: a load reads the same numbered and shared file several times: when its row is pressed, on trial and in the load command. The last
+    // decoded files stay with their complete input bytes; the same bytes give the same document. Only for readers that never write into
+    // the payload. A refusal is never kept.
+    private const int Kept966=3; // numbered file, shared file, its backup
+    private static readonly System.Collections.Generic.LinkedList<(byte[] File,int Budget,Document Document)> kept966=new();
+    internal static int KeptHits966; // diagnostic
+    internal static Document ReadKept966(ReadOnlySpan<byte> file,int maximumExpandedBytes)
+    {
+        lock(kept966)
+            for(var node=kept966.First;node!=null;node=node.Next)
+                if(node.Value.Budget==maximumExpandedBytes&&file.SequenceEqual(node.Value.File)){kept966.Remove(node);kept966.AddFirst(node);KeptHits966++;return node.Value.Document;}
+        var own=file.ToArray();var document=Read(own,maximumExpandedBytes);
+        lock(kept966){kept966.AddFirst((own,maximumExpandedBytes,document));if(kept966.Count>Kept966)kept966.RemoveLast();}
+        return document;
+    }
     internal static Document Read(ReadOnlySpan<byte> file,int maximumExpandedBytes)
     {
         if(maximumExpandedBytes<8)throw new ArgumentOutOfRangeException(nameof(maximumExpandedBytes));

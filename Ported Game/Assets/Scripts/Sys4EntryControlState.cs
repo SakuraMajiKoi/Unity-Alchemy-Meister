@@ -84,6 +84,15 @@ public sealed class Sys4ControlTransferState
         return ok;
     }
 
+    // 966: 004114ED..00411575, bit 0x20 (right button, Space) inside a message wait. Unlike 0x199 this always
+    // takes the first target and replaces the record 72070/72074/63998; progress 58014 is not written.
+    internal int RouteNativeMessageCancel966(Sys4EntryControlState context,int resumeByteOffset,string scriptName,ref uint liveFlags)
+    {
+        TransferFlags=liveFlags|PendingBit|SecondRouteBit;SavedControlFlags=0;liveFlags=0;
+        ResumeByteOffset=resumeByteOffset;PendingScriptName=scriptName;FirstRouteCount++;
+        return context.FirstTargetByteOffset;
+    }
+
     public bool TryRoute(Sys4EntryControlState context, int resumeByteOffset, string scriptName,
         out int? targetByteOffset, out string? error)
     {

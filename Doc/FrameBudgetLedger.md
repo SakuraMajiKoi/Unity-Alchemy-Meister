@@ -11238,3 +11238,29 @@ Registered failures: `6877103fdeff03c9ea86d420`
 | Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal-reset1.tsv | 1835.855 | journal row 3567, update 1834.474 ms, vm 1834.47 ms, present 0.001 ms, instructions 5, gc 5/5/5 |
 | Tools/Artifacts/Frontend576/CodexLoad964LostF/frame-journal.tsv | 2974.720 | journal row 4261, update 2972.809 ms, vm 2972.805 ms, present 0.001 ms, instructions 5, gc 18/18/18 |
 | Tools/Artifacts/Frontend576/CodexLoad964FieldF/frame-journal.tsv | 2683.948 | journal row 4142, update 2682.623 ms, vm 2682.619 ms, present 0.001 ms, instructions 5, gc 18/18/18 |
+
+## Build CodexLoad966A, 25 December 2026
+
+Source: `Tools/Artifacts/Save966Chain/logs/slow-frames.tsv` (all 137 rows above 16.67 ms, with player, journal, time and stop). Players TownA, StoryA, SavedStoryA; test raster library, private desktop. ms = longest update.
+
+| Script position | Frames | of them at least 33 ms | Longest ms | Players | Likely cause | Likely solution |
+|---|---|---|---|---|---|---|
+| SAVE.BIN@2D28 | 4 | 4 | 1662.9 | SavedStoryA, StoryA, TownA | Load command: session is built in one update | Share finished immutable results between loads (Review966/warm/reuse.md) |
+| SAVE.BIN@B0C | 7 | 6 | 345.8 | SavedStoryA, StoryA, TownA | After the choice of a slot. Already in 965A (148-225 ms), longer now. Suspected: opening of the chosen file plus competition with the trial preparation of warm.patch; not proved | Instrument one load; move the part off the main thread |
+| LOGO.BIN@28C | 67 | 22 | 193.4 | SavedStoryA, StoryA, TownA | Behind the standing disclaimer: steps of the start (start-1 to start-4) | Accepted by design: the picture stands still. Smaller steps where divisible (map images 185 ms, direct text) |
+| TITLE.BIN@26D0 | 4 | 2 | 48.1 | SavedStoryA, StoryA, TownA | First Title picture | Prepare its texture earlier |
+| SBUNKIMOVE.BIN@678 | 5 | 3 | 48.1 | SavedStoryA, StoryA, TownA | Not examined | Open |
+| SC1100.BIN@1B2D8 | 5 | 1 | 39.3 | StoryA | Not examined | Open |
+| SAVE.BIN@8138 | 16 | 1 | 35.0 | SavedStoryA, StoryA, TownA | Not examined | Open |
+| HISTORY.BIN@564 | 1 | 0 | 30.0 | SavedStoryA | Not examined | Open |
+| FELLOW.BIN@EC0 | 10 | 0 | 25.0 | TownA | Not examined | Open |
+| SC1100.BIN@1729C | 1 | 0 | 25.0 | StoryA | Not examined | Open |
+| SBUNKIMOVE.BIN@5E0 | 4 | 0 | 22.0 | SavedStoryA, StoryA, TownA | Not examined | Open |
+| SC1100.BIN@16AEC | 1 | 0 | 21.9 | StoryA | Not examined | Open |
+| TOWN.BIN@BAC | 2 | 0 | 21.4 | TownA | Not examined | Open |
+| SBUNKIMOVE.BIN@900 | 5 | 0 | 21.4 | SavedStoryA, StoryA, TownA | Not examined | Open |
+| TITLE.BIN@41C | 1 | 0 | 20.7 | SavedStoryA | Not examined | Open |
+| SBUNKI.BIN@CA8 | 1 | 0 | 18.9 | StoryA | Not examined | Open |
+| SC1100.BIN@18CE0 | 1 | 0 | 18.6 | StoryA | Not examined | Open |
+| LOGO.BIN@318 | 1 | 0 | 18.5 | StoryA | Not examined | Open |
+| SC1100.BIN@15770 | 1 | 0 | 17.5 | StoryA | Not examined | Open |

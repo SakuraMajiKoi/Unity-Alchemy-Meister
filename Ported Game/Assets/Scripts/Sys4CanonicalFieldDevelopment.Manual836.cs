@@ -23,6 +23,9 @@ internal static partial class Sys4CanonicalFieldDevelopment
     // Guarded diagnostic counterpart of the manual branch. Before handoff it
     // follows that branch exactly;after visible TITLE it injects snapshots
     // through the same capture/admission path while retaining real window bind.
+    // Options of player tests only: a wait at the Title before the driver's first click, and the disclaimer in real time as a person has it.
+    private const string TitleHold966="--canonical-title-hold966",RealTime966="--canonical-start966-real-time";private const int TitleHoldMilliseconds966=5000;
+    private static System.Diagnostics.Stopwatch? titleHeld966;
     private static bool ObserveManualStartup836(Sys4CanonicalUnityView view)
     {
         if(!restoreStartupTest836||!view.LastTick.HasValue)return false;
@@ -65,8 +68,17 @@ internal static partial class Sys4CanonicalFieldDevelopment
                 UnityEngine.Debug.Log("CANONICAL_PREFERENCES922_CHANGED key=sound_Volume0 before="+restorePreferenceBefore922+" changed="+restorePreferenceExpected922+" nativeSetter=True sameLiveSound=True diskWrite=False guarded=True");
             }
             UnityEngine.Debug.Log("CANONICAL_MANUAL836_TITLE_READY visible=True initializing=False inputHandedOff=True manualStartupBranch=True guarded=True");
+            LoadAhead966();if(Array.IndexOf(Environment.GetCommandLineArgs(),TitleHold966)>=0)titleHeld966=System.Diagnostics.Stopwatch.StartNew();
         }
         if(sharedTitle926Requested){ObserveSharedTitle926(view,t);return true;}
+        if(titleHeld966!=null)
+        {
+            // Player test: as long at the Title as a person may need before the first click; the work that the ready Title starts runs meanwhile.
+            if(titleHeld966.ElapsedMilliseconds<TitleHoldMilliseconds966)return true;
+            double held=titleHeld966.Elapsed.TotalMilliseconds;titleHeld966=null;
+            UnityEngine.Debug.Log("CANONICAL_TEST966_TITLE engineStartToTitleMs="+Sys4CanonicalDrive964.Ms(UnityEngine.Time.realtimeSinceStartupAsDouble*1000-held)+
+                " processStartToTitleMs="+Sys4CanonicalDrive964.Ms((DateTime.Now-System.Diagnostics.Process.GetCurrentProcess().StartTime).TotalMilliseconds-held)+" heldMs="+Sys4CanonicalDrive964.Ms(held)+" ahead=["+Sys4CanonicalLoadAhead965.Done966+"]");
+        }
         if(titleLoad734==null)
         {
             titleLoad734=new CanonicalTitleLoad734(client,snapshot=>staged=snapshot);

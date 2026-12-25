@@ -6,34 +6,39 @@ using Kamidori.Vfs;
 namespace Kamidori.Scripting
 {
 // First-run message configuration (no persisted values; PP3B owns persistence).
-// 00471270 registers message_MessageSpeed=5, message_ReadTextSkip=0,
-// set:ReDrawTextOnKey=1 and set:AutoLineFeed=1; importer 00473780 maps
-// SYS4INI AUTOLINEFEED through atoi to set:AutoLineFeed (no MessageSpeed key).
+// 00471270 registers the engine defaults: message_MessageSpeed=5, message_ReadTextSkip=0, set:ReDrawTextOnKey=1,
+// set:AutoLineFeed=1, set:WheelKeyUp=3, set:WheelKeyDown=1. Importer 00473780 then maps keys of SYS4INI through atoi:
+// AUTOLINEFEED, REDRAWTEXTONKEY @00473F70-00473F91, WHEELKEYUP @004743F9-00474420, WHEELKEYDOWN @00474448-00474469
+// (the two wheel values also go to message:WheelKey*OnTW). There is no MessageSpeed key. This game: 0, 8 and 9.
+// message:RubyShiftMode=0; RUBYSHIFTMODE @00474695-004746BA, this game: 1.
 internal sealed partial class Sys4NativeMessageConfig
 {
     internal int MessageSpeed {get;private set;}=5;
-    internal int ReDrawTextOnKey {get;}=1;
+    internal int ReDrawTextOnKey {get;}
     internal int AutoLineFeed {get;}
     internal int? AuthoredAutoLineFeed {get;}
     internal int MessageSpeedWriteCount {get;private set;}
-    // 00471270 registers message:AdvanceMesOnWheel=0 (EBX zero) and set:WheelKeyDown=1;
-    // SYS4INI WHEELKEYDOWN imports message:WheelKeyDownOnTW, not these keys.
+    // 00471270 registers message:AdvanceMesOnWheel=0 (EBX zero); SYS4INI has no key for it.
     internal int AdvanceMesOnWheel {get;}=0;
-    internal int WheelKeyDown {get;}=1;
+    internal int WheelKeyDown {get;} //key 00575404.
+    internal int WheelKeyUp {get;} //key 00575EF4.
+    internal int RubyShiftMode {get;} //key 005764AC.
     internal int CancelMesSkipOnClick {get;}
     internal int ControlDisibleCursor {get;}
-    private Sys4NativeMessageConfig(int? autoLineFeed,int? cancelMesSkipOnClick,int? controlDisibleCursor)
+    private Sys4NativeMessageConfig(int? autoLineFeed,int? cancelMesSkipOnClick,int? controlDisibleCursor,int? reDrawTextOnKey,int? wheelKeyUp,int? wheelKeyDown,int? rubyShiftMode)
     {
         AuthoredAutoLineFeed=autoLineFeed;AutoLineFeed=autoLineFeed??1;
         //00471270 registers both set keys0. Importer00473EE5/00473F11
         //passes atoi values to42DD80, keys575EBC/575F04 respectively.
         CancelMesSkipOnClick=cancelMesSkipOnClick??0;ControlDisibleCursor=controlDisibleCursor??0;
+        ReDrawTextOnKey=reDrawTextOnKey??1;WheelKeyUp=wheelKeyUp??3;WheelKeyDown=wheelKeyDown??1;RubyShiftMode=rubyShiftMode??0;
     }
     internal static Sys4NativeMessageConfig ResolveFirstRun(byte[] sys4ini)
     {
         if(sys4ini==null)throw new ArgumentNullException(nameof(sys4ini));
-        return new Sys4NativeMessageConfig(Sys4IndexReader.ReadStartupInteger(sys4ini,"AUTOLINEFEED"),
-            Sys4IndexReader.ReadStartupInteger(sys4ini,"CANCELMESSKIPONCLICK"),Sys4IndexReader.ReadStartupInteger(sys4ini,"CONTROLDISIBLECURSOR"));
+        var blob=Sys4IndexReader.ReadStartupBlob(sys4ini);int? Read(string key)=>Sys4IndexReader.ReadStartupIntegerBlob(blob,key);
+        return new Sys4NativeMessageConfig(Read("AUTOLINEFEED"),Read("CANCELMESSKIPONCLICK"),Read("CONTROLDISIBLECURSOR"),
+            Read("REDRAWTEXTONKEY"),Read("WHEELKEYUP"),Read("WHEELKEYDOWN"),Read("RUBYSHIFTMODE"));
     }
     internal void WriteMessageSpeed(int value){MessageSpeed=value;MessageSpeedWriteCount++;} //0041D620 config vtable+0C.
 }
@@ -101,7 +106,10 @@ internal sealed partial class Sys4NativeAdvText
     internal int RubyBlankLocks {get;private set;}
     internal int LastRubyB0 {get;private set;}
     internal int LastRubyBc {get;private set;}
-    private const int Native355E8=0; //588D0 @00458A70 is its only writer (NativeRuby507Fields scan).
+    // Font+355E8 is engine+49F20 (font object at engine+14938). Constructor 588D0 @00458A70 clears it, then startup 00415A20
+    // stores message:RubyShiftMode there @00415C12-00415C1D. Every native reader (4506BF, 450CBF, 45600B, 456256, 456C7B, 456D2A,
+    // 45773E, 45925B, 4593F5, 45A284, 45A453) only skips a shift when it is not 0; none has code of its own for that case.
+    private int Native355E8=>Config.RubyShiftMode;
     internal Sys4NativeAdvText(Sys4Vm vm,Sys4NativeAdvLayouts layouts,Sys4PreparedNativeSurfaceWriter writer,Sys4PreparedNativeFontSession font,
         Sys4NativeRecordRegistry records,Sys4NativeMessageConfig config,Sys4NativeWindowGeometry window,int device9D738)
     {
@@ -489,12 +497,16 @@ internal sealed partial class Sys4NativeAdvText
     internal int RubyNonblankGlyphs {get;private set;}
     private void RubyGlyph(int source,int penX,int penY,Sys4PreparedNativeFont.Glyph glyph)
     {
-        if(!sources.TryReadTextSource(source,out var geometry)||geometry==null)throw new NotSupportedException("Native ADV ruby source absent.");
-        writer.RequireTextBinding(source,geometry);
-        if(geometry.Width==0||geometry.Height==0)return;
         var x=Ftol((double)(font.Graph.ScaleX*(float)penX)+0.5);
         var y=Ftol((double)(font.Graph.ScaleY*(float)penY));
         if(Native355E8==0&&EffectiveEffect==3)y=unchecked(y-vm.TextState.LayoutSecond);
+        RubyGlyphAt(source,x,y,glyph);
+    }
+    private void RubyGlyphAt(int source,int x,int y,Sys4PreparedNativeFont.Glyph glyph)
+    {
+        if(!sources.TryReadTextSource(source,out var geometry)||geometry==null)throw new NotSupportedException("Native ADV ruby source absent.");
+        writer.RequireTextBinding(source,geometry);
+        if(geometry.Width==0||geometry.Height==0)return;
         if(!sources.BeginTextureWriteForCommand(source,out _))return;
         try
         {
@@ -737,6 +749,38 @@ public sealed partial class Sys4Vm
         if((NativeHostFlagsA5198&0x40000000u)==0)_nativeMessageWaitByteOffset=-1;
         NativeMessageRegionCallbacks++;
     }
+    // 966: right button or Space, wheel and the arrow keys during a message wait (00411390).
+    private int _nativeCancelWaitByteOffset966=-1;private uint _nativeCancelWaitOpcode966;
+    private int _nativeMessageWheelLevel966;
+    internal int NativeMessageCancelRoutes966 {get;private set;}
+    internal int NativeMessageCancelReturns966 {get;private set;}
+    internal int NativeMessageWheelKeys966 {get;private set;}
+    // 004115F5: with the caret armed the native engine shows the previous or next retained text in place (00451E10,
+    // no export). The port refuses the input and keeps waiting: no state changes, the last reason is kept here.
+    internal int NativeMessageRedrawRefusals966 {get;private set;}
+    internal string NativeMessageRefusal966 {get;private set;}="";
+    // 0048DD90 @0x20A sets 1<<WheelKeyUp or 1<<WheelKeyDown in A519C while A5198 has 0x80000000; a negative
+    // setting sets nothing. This game: 8 and 9, the actions of Page Up and Page Down.
+    // Host snapshots carry the sum of one pass; opposite steps within one pass cancel out.
+    private uint TakeNativeMessageWheel966()
+    {
+        var delta=InputState.TakeWheelDeltaAfter966(_nativeMessageWheelLevel966);if(delta==0)return 0;
+        NativeMessageWheelKeys966++;var config=nativeAdvText!.Config;var key=delta>0?config.WheelKeyUp:config.WheelKeyDown;return key<0?0:1u<<key;
+    }
+    private void RouteNativeMessageCancel966(int at,uint op)
+    {
+        // 72074 is the live instruction pointer: the instruction after the wait. 0x7C restores the saved flags
+        // with 0x80000000, so the same wait continues there; its arming place is a port trace only.
+        var flags=NativeHostFlagsA5198;
+        _instructionPointer=ControlTransferState.RouteNativeMessageCancel966(EntryControlState,_instructionPointer,_activeScriptName,ref flags);
+        NativeHostFlagsA5198=flags;_nativeCancelWaitByteOffset966=at;_nativeCancelWaitOpcode966=op;NativeMessageCancelRoutes966++;
+    }
+    private void ResumeNativeMessageCancel966()
+    {
+        if(_nativeCancelWaitByteOffset966<0)return;
+        _nativeMessageWaitByteOffset=_nativeCancelWaitByteOffset966;_nativeMessageWaitOpcode965=_nativeCancelWaitOpcode966;
+        _nativeCancelWaitByteOffset966=-1;_nativeMessageWheelLevel966=InputState.PendingWheelDelta;NativeMessageCancelReturns966++;
+    }
     internal int NativeHostShortSleeps {get;private set;}
     //0046E410(5800C,57FF8,57FF4) then 0046E6D0(57FF0,index,57FF4) for the active context record.
     private int RequireNativeReadMarkOwner()
@@ -792,8 +836,8 @@ public sealed partial class Sys4Vm
             if((NativeHostFlagsA5198&0x80000000u)==0)return null;
             //00411390 (AdvanceMesOnWheel==0;59390 auto mode fails closed). Region object VM+5238:
             //C6D4 tracking latch,C6E8 live hit,5640 count;403D20 key match,404CC0 click,403E20 hover.
-            bank.ClearPendingMask();bank.AccumulatePendingMask(input.ReadConsumingActionMask());
-            var mask=bank.PendingMask;var label="native-message-wait-pending";var regions=MouseRegionState;var tracking=regions.LifecycleLatch;
+            bank.ClearPendingMask();bank.AccumulatePendingMask(TakeNativeMessageWheel966()|input.ReadConsumingActionMask());
+            var mask=bank.PendingMask;var redraw966=(1u<<owner.Config.WheelKeyUp)|(1u<<owner.Config.WheelKeyDown);var automatic966=true;var label="native-message-wait-pending";var regions=MouseRegionState;var tracking=regions.LifecycleLatch;
             //Snapshots already carry game logical coordinates (same owner as
             //native0x096); never query or move the workstation cursor here.
             if(tracking){InputState.ReadPosition(out var x,out var y);regions.UpdateNativeLogicalHover(x,y);}
@@ -820,13 +864,27 @@ public sealed partial class Sys4Vm
                 if(regionClick)label="native-message-region-click";
                 else{NativeMessageWaitCompletions++;label="native-message-wait-completed";}
             }
-            else if(mask!=0)throw new NotSupportedException("Native 00411390 right-click/wheel/backlog input branches are not modelled");
-            else if(tracking)
+            else if((mask&0x20)!=0)
+            {
+                bank.ClearPendingMask();
+                if(EntryControlState.FirstTargetByteOffset<0)automatic966=false; //00411509: 71F30 is -1, return.
+                else{RouteNativeMessageCancel966(at,op);label="native-message-cancel-routed";}
+            }
+            else if((mask&redraw966)!=0&&(TbState&0x80000000u)==0&&owner.Config.ReDrawTextOnKey==1)
+            {
+                bank.ClearPendingMask(); //0041168B/00411672. Without a caret (0xFA) that is all.
+                if((NativeHostFlagsA5198&0x40000000u)!=0)
+                {
+                    NativeMessageRedrawRefusals966++;
+                    NativeMessageRefusal966="Native message redraw 00451E10 is not modelled; input 0x"+mask.ToString("X")+" ignored at "+at.ToString("X")+".";
+                }
+            }
+            else if(tracking) //00411390 has no other branch: every other action bit only reaches the hover test.
             {
                 var hover=regions.PollNativeHoverTarget();
                 if(hover!=-1){DispatchNativeMessageRegion(hover,at,false,false);label="native-message-region-hover";}
             }
-            var auto=PollNativeAutoMessage();if(auto!=null)label=auto;
+            var auto=automatic966?PollNativeAutoMessage():null;if(auto!=null)label=auto;
             TimerState.SleepNativeHostShort(2);NativeHostShortSleeps++;_nativeSleepByteOffset=at;
             return Trace(_activeScript!,0,label=="native-message-wait-pending"?Sys4VmStopReason.Waiting:Sys4VmStopReason.StepLimit,op,at,label);
         }
@@ -871,7 +929,7 @@ public sealed partial class Sys4Vm
                     NativeHostFlagsA5198|=0x40000000u;TextState.NativeField63A00=0;
                     nativeAdvLayouts!.WaitIndicatorTimer.Restart(TimerState.ObserveNativeDeadlineOrigin()); //0044C8F0.
                 }
-                _nativeMessageWaitByteOffset=instruction.ByteOffset;_nativeMessageWaitOpcode965=0x72;
+                _nativeMessageWaitByteOffset=instruction.ByteOffset;_nativeMessageWaitOpcode965=0x72;_nativeMessageWheelLevel966=InputState.PendingWheelDelta;
             }
             owner.SetNative59394(0);
             if(NativeField59390!=0&&VoiceTextPlaybackState.NativeField7208C==0)
@@ -905,7 +963,7 @@ public sealed partial class Sys4Vm
         if((NativeHostFlagsA5198&0x08000000u)!=0){NativePlainWaitSkips965++;return true;} //004175D8.
         //004661C0 drains the edges into A519C, which is then cleared: a click made before the wait does not end it.
         var bank=_nativeInputCallbacks;bank.AccumulatePendingMask(input.ReadConsumingActionMask());bank.ClearPendingMask();
-        NativeHostFlagsA5198|=0x80000000u;_nativeMessageWaitByteOffset=instruction.ByteOffset;_nativeMessageWaitOpcode965=0xFA;NativePlainWaits965++;
+        NativeHostFlagsA5198|=0x80000000u;_nativeMessageWaitByteOffset=instruction.ByteOffset;_nativeMessageWaitOpcode965=0xFA;_nativeMessageWheelLevel966=InputState.PendingWheelDelta;NativePlainWaits965++;
         return true;
     }
     private bool TryNativeAdvTextInstruction(Sys4Script script,Sys4Instruction instruction,out string? error)

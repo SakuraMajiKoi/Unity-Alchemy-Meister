@@ -84,6 +84,9 @@ internal static partial class Sys4CanonicalFieldDevelopment
     private static int arrivalPublication=-1;
     private static IntPtr ownedWindow;
     private static readonly Stopwatch elapsed=new();
+    private const int LoadAheadWords966=64*1024*1024/4; // the load's source limit, PrivateLoadBudget737 in words
+    private static Action? ahead966; // the work that the ready Title starts for a later load, once per session
+    private static void LoadAhead966(){var start=ahead966;ahead966=null;start?.Invoke();}
     private static long lastDiagnosticMilliseconds;
     [DllImport("user32.dll")]private static extern uint GetWindowThreadProcessId(IntPtr window,out uint process);
     private delegate bool ThreadWindow(IntPtr window,IntPtr argument);
@@ -350,7 +353,8 @@ internal static partial class Sys4CanonicalFieldDevelopment
                     +" music="+client.SelectedBattleMusicId+":"+client.SelectedBattleMusicPreparation+(client.SelectedBattleMusicReused?"/reused":" miss=["+client.SelectedBattleMusicMiss+"]")+" sources="+p.Sources.Count+" preparedAhead="+p.PreparedAhead+" perSource="+string.Join(",",p.PerSource.Select(x=>x.Source.ResourceId+"@"+x.Source.Width+"x"+x.Source.Height+":"+x.Milliseconds.ToString("F0")+(x.Error==null?"":"!"))));},
             StageReached=name=>UnityEngine.Debug.Log("CANONICAL_SETUP_STAGE "+name+" elapsedMs="+elapsed.Elapsed.TotalMilliseconds.ToString("F0")+" sinceStartupMs="+(UnityEngine.Time.realtimeSinceStartupAsDouble*1000).ToString("F0")),
             InputProvenance="Authored route initialization then real local Unity player input; no global input",
-            RangeProvenance="Shared setup range replaced by canonical native device range"
+            RangeProvenance="Shared setup range replaced by canonical native device range",
+            OverlapStart966=titleDevelopment // the rest of the start is prepared behind the disclaimer, see Observe
         };
         var runtimeFiles817=Sys4CanonicalRuntimeFiles.LoadMovieVideo657(Path.Combine(Application.streamingAssetsPath,Sys4CanonicalRuntimeFiles.MovieVideo657Directory));runtimeFiles817.Configure(host);
         if(titleLoad739Requested)host.StoredSoundInput739=Sys4NativeSoundInput724.Read(Sys4NativeSettings710.Read(File.ReadAllBytes(Path.Combine(root,"Saves","NativeImport710","InputsA","SYS4REG.INI"))));
@@ -401,6 +405,9 @@ internal static partial class Sys4CanonicalFieldDevelopment
         client=(Sys4CanonicalBootstrapClient)prepared.Client;
         if(secondLoad932Requested)
             client.Prepared.Core.Vm.AttachExecutionCostProbe902(Sys4VmFrameCostProbe902.CurrentThread());
+        // 966: the host's own work reads the whole prepared session: now, or as the last step behind the disclaimer.
+        void Finish966()
+        {
         if(request956!=null)RequireProfile956(host);
         else if(sharedStartup767Requested)
         {
@@ -517,6 +524,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
         UnityEngine.Debug.Log("CANONICAL_SETUP_STAGE font-selection elapsedMs="+elapsed.Elapsed.TotalMilliseconds.ToString("F0"));
         if(!field.TryGetInstruction(0x31528,out var publication)||publication.Opcode!=0x20C)
             throw new InvalidOperationException("Development FIELD publication source contract changed.");
+        ahead966=titleLoad736Requested?()=>Sys4CanonicalLoadAhead965.TitleReady966(client.Prepared,client.Inputs.System4,vfs,LoadAheadWords966,client.JoinStartMusic964):null;
         int? titleLoad742OriginStart=null;
         int? titleLoad744FlushStart=null;
         int? titleLoad745PollStart=null;
@@ -537,7 +545,8 @@ internal static partial class Sys4CanonicalFieldDevelopment
                 if(titleLoad735Requested&&instruction.Opcode==0x1AF&&instruction.ByteOffset==0x6c5c&&vm.NativeSaveThumbnail735!=null)return;
                 SelectOwnSlot956(vm);
                 if(titleLoad736Requested&&Sys4CanonicalLoadCaller736.InternalCallAllowed(vm,instruction,RestoreSlot837))return;
-                if(titleLoad736Requested&&Sys4CanonicalLoadCaller736.ConfirmationCallAllowed(vm,instruction,RestoreSlot837))return;
+                if(titleLoad736Requested&&Sys4CanonicalLoadCaller736.ConfirmationCallAllowed(vm,instruction,RestoreSlot837))
+                {Sys4CanonicalLoadAhead965.Begin(client.Prepared,client.Inputs.System4,vfs,LoadAheadWords966,()=>ReadLoadAhead966(Path.Combine(saveRoot734,"NativeImport710","InputsA")));return;}
                 if(titleLoad737Requested&&instruction.Opcode==0x1a1&&instruction.ByteOffset==0x2d28)
                 {
                     var privateElapsed738=System.Diagnostics.Stopwatch.StartNew();
@@ -715,6 +724,10 @@ internal static partial class Sys4CanonicalFieldDevelopment
             timings.WriteLine("scope=Existing preparation counters; overlapping stages are not additive; no gameplay/frame performance acceptance.");
         }
         UnityEngine.Debug.Log("CANONICAL_FIELD_DEVELOPMENT_PREPARED setupMs="+elapsed.Elapsed.TotalMilliseconds);
+        }
+        // For a person the disclaimer lasts its authored time; automatic runs keep their speed. Same virtual clock and passes.
+        if(titleDevelopment&&(request956?.Test==Sys4DevelopmentSaves956.Test.None||Array.IndexOf(Environment.GetCommandLineArgs(),RealTime966)>=0)&&!Application.isBatchMode)client.StartOverlap966.PassMilliseconds=16;
+        opening966=0;client.StartSteps966.Last("development",Finish966);
         return prepared;
         }catch(Exception setup){
             try{prepared.Game.EndCanonicalSession();prepared.Presenter.Dispose();prepared.Client.Dispose();prepared.ReleaseBorrowed();}
@@ -765,6 +778,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
         if(reportDirectory.Length!=0)Capture(titleDevelopment?"title688":"engine-reset-title");
         HandOff(view,vm,timer);
         UnityEngine.Debug.Log(titleDevelopment?"CANONICAL_TITLE688_READY; real local input at TITLE; shipping Save/Load disabled":"CANONICAL_ENGINE_RESET_TITLE_READY resets="+engineResets+" elapsedMs="+elapsed.Elapsed.TotalMilliseconds.ToString("F0")+"; real local input at TITLE");
+        LoadAhead966();
         if(room689?.AwaitingReturnReset==true&&!room689.Completed)
         {
             room689.CompleteTitleReset();if(reportDirectory.Length!=0)WriteEvents("room689-events.txt",room689.Events);
@@ -806,11 +820,27 @@ internal static partial class Sys4CanonicalFieldDevelopment
     }
     private static void WriteEvents(string name,IEnumerable<string> events)
     {using var file=new StreamWriter(new FileStream(Path.Combine(reportDirectory,name),FileMode.CreateNew));foreach(var item in events)file.WriteLine(item);}
+    private static double opening966; // start of the process to the first picture, milliseconds; below 0: reported
+    // 966: false while the session is not complete; then nothing else may look at it.
+    private static bool ObserveStart966(Sys4CanonicalUnityView view)
+    {
+        var overlap=client.StartOverlap966;double now=UnityEngine.Time.realtimeSinceStartupAsDouble*1000;
+        if(opening966==0){opening966=now;view.ShowOpening966=true;view.HoldStart966=()=>overlap.Early()||overlap.Hold(30);UnityEngine.Debug.Log("CANONICAL_START966 firstPictureMs="+now.ToString("F0"));}
+        if(overlap.Pending)return false;
+        if(opening966>0&&overlap.WaitEnded)
+        {
+            UnityEngine.Debug.Log("CANONICAL_START966 firstPictureMs="+opening966.ToString("F0")+" waitPasses="+overlap.Passes+" waitEndMs="+(now-overlap.HeldMilliseconds).ToString("F0")+" heldMs="+overlap.HeldMilliseconds.ToString("F0")+
+                " lastStepPass="+overlap.FinishedDuringPass+" steps "+client.StartSteps966.Report());
+            opening966=-1;view.HoldStart966=null;
+        }
+        return true;
+    }
     private static void Observe(Sys4CanonicalUnityView view)
     {
         view.DevelopmentInitializing=!handedOff;
         if(view.LastUpdateFailed||!view.LastTick.HasValue)throw new InvalidOperationException("Canonical development Update failed.");
         if(frameJournal!=null){var jvm=client.Prepared.Core.Vm;frameJournal.Record(view.LastUpdateMilliseconds,view.LastVmMilliseconds,view.LastFrameMilliseconds,view.LastFrameGate!=null,view.LastTick.Value.Status.ToString(),view.LastTick.Value.Trace,handedOff,view.LastFrameGate,jvm.NativeHostFlagsA5198,jvm.NativeHostField635D8,jvm.SceneControlState.NativeField9D73C,view.LastHostPasses);}
+        if(titleDevelopment&&!engineResetRestart&&!handedOff&&!ObserveStart966(view))return;
         if(CommitHandoff834(view))return;
         if(ObserveManualStartup836(view))return;
         PresentCursor();

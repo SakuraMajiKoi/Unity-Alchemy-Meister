@@ -287,6 +287,31 @@ internal sealed class Sys4PreparedNativeFontGraph
  // transitions; existing nodes and edges are never changed. Returns the first appended node id. Seal() closes it again.
  internal int BeginExtension(){if(!sealedGraph)throw new InvalidOperationException("Only a sealed prepared font graph can be extended.");sealedGraph=false;ExtensionCount++;return nodes.Count;}
  internal int ExtensionCount {get;private set;}
+ // 966: this sealed graph continues with the tables of a larger one that begins with exactly its states: every byte of every node and
+ // every transition of this graph is compared first, and nothing changes when one differs.
+ internal void Adopt966(Sys4PreparedNativeFontGraph larger)
+ {
+  if(!sealedGraph||!larger.sealedGraph||ReferenceEquals(this,larger)||sourceB61C!=larger.sourceB61C||scaleX!=larger.scaleX||scaleY!=larger.scaleY||displayAspect!=larger.displayAspect||larger.nodes.Count<nodes.Count)
+   throw new InvalidOperationException("Two sealed font graphs of the same scale required.");
+  for(var n=0;n<nodes.Count;n++)if(!Same966(nodes[n],larger.nodes[n]))throw new InvalidOperationException("Font state "+n+" differs in the complete graph.");
+  foreach(var e in edges)if(!larger.edges.TryGetValue(e.Key,out var to)||to!=e.Value)throw new InvalidOperationException("Font transition from state "+e.Key.From+" differs in the complete graph.");
+  tables=larger.tables;sharedTables=larger.sharedTables;stage963=larger.stage963;
+ }
+ private static bool Same966(Sys4PreparedNativeFontNode a,Sys4PreparedNativeFontNode b)
+ {
+  if(ReferenceEquals(a,b))return true;
+  if(a.Size!=b.Size||a.Weight!=b.Weight||a.Aspect!=b.Aspect||a.CatalogIndex!=b.CatalogIndex||a.CatalogPitch!=b.CatalogPitch||!string.Equals(a.Face,b.Face,StringComparison.Ordinal))return false;
+  for(var n=0;n<356;n++)if(a.Layout.ReadByte(n)!=b.Layout.ReadByte(n))return false;
+  for(var n=0;n<444;n++)if(a.Gdi.ReadByte(n)!=b.Gdi.ReadByte(n))return false;
+  return a.CopyRecordKnownness().AsSpan().SequenceEqual(b.CopyRecordKnownness())&&Same966(a.History,b.History)&&Same966(a.PrimaryHistory,b.PrimaryHistory);
+ }
+ private static bool Same966(Sys4PreparedNativeFontFamilyHistory a,Sys4PreparedNativeFontFamilyHistory b)
+ {
+  if(ReferenceEquals(a,b))return true;if(a.PrimaryCount!=b.PrimaryCount||a.RotatedCount!=b.RotatedCount)return false;
+  for(var n=0;n<a.PrimaryCount;n++)if(!a.CopyPrimary(n).AsSpan().SequenceEqual(b.CopyPrimary(n)))return false;
+  for(var n=0;n<a.RotatedCount;n++)if(!a.CopyRotated(n).AsSpan().SequenceEqual(b.CopyRotated(n)))return false;
+  return true;
+ }
  internal Sys4PreparedNativeFontCatalog Catalog=>catalog;
  internal bool IsSealed=>sealedGraph;
  internal int SourceB61C=>sourceB61C;
@@ -310,6 +335,10 @@ internal sealed class Sys4PreparedNativeFontSession:ISys4PreparedNativeFontSelec
      BitConverter.ToInt32(record,0)!=vm.TextState.SecondaryFontHeight||BitConverter.ToInt32(record,4)!=vm.TextState.SecondaryFontWidth)
    throw new InvalidOperationException("Inactive secondary LOGFONT matching logical 50C/510 required.");
   secondaryRecord=(byte[])record.Clone();
+  //58C10 writes 355D8 @00458D9C, then runs 44EFE0 @00458E5F at the constructor's unit scale (588D0 @00458A05): 355CC/355D0/355D4
+  //exist from the start of the engine, so also in a loaded session that has not reached a 0x197.
+  if(secondaryRecord[28]!=0&&graph.SourceB61C==0&&graph.ScaleX==1f&&graph.ScaleY==1f)
+  {native355CC=vm.TextState.SecondaryFontWidth;native355D4=vm.TextState.SecondaryFontSize;native355D0=native355D4/2;}
  }
  //58C10 @00458ECC zeroes355DC;its other writers 0x2BE (00423320) and 4596F0 are not modelled and fail closed.
  internal int Native355DC=>0;
@@ -396,6 +425,12 @@ internal sealed class Sys4PreparedNativeFontSession:ISys4PreparedNativeFontSelec
   if(!textProfilesSealed||!graph.IsSealed||changing||!sources.SourceSetupAllowed)throw new InvalidOperationException("Inactive sealed text profiles and graph required for extension.");
   if(textProfiles.Length<graph.Count*4)Array.Resize(ref textProfiles,graph.Count*4);textProfilesSealed=false;
  }
+ // 966: see Sys4PreparedNativeFontGraph.Adopt966. Before the first text profile; the state in use stays the same node with the same bytes.
+ internal void AdoptGraph966(Sys4PreparedNativeFontGraph larger)
+ {
+  if(textProfilesSealed||changing||!sources.SourceSetupAllowed||!EpochCurrent)throw new InvalidOperationException("Inactive font session without text profiles required.");
+  graph.Adopt966(larger);Array.Resize(ref textProfiles,graph.Count*4);CurrentHistory=Current.History;
+ }
  // 664 (development font selection only): called on a missing prepared transition before Change fails; it may extend the
  // sealed graph and text owners (never the current node or logical state) and return true to retry the lookup once.
  internal Func<Sys4NativeFontTransitionKey,bool>? MissingTransition {get;set;}
@@ -404,8 +439,12 @@ internal sealed class Sys4PreparedNativeFontSession:ISys4PreparedNativeFontSelec
  internal bool HasCurrentTextProfile=>CurrentText!=null;
  internal int CurrentTextDrawFailure=>CurrentText?.LastDrawFailure??-1;
  private Sys4PreparedNativeDirectText? CurrentText=>textProfilesSealed&&EpochCurrent&&(uint)vm.TextState.NativeField55C<=3?textProfiles[CurrentNode*4+vm.TextState.NativeField55C]:null;
+ // 965: a text that a script puts together while it runs (0x193, 0x1C8) and that the planner could not list, for example the unit name and
+ // title of SHOWCC (names times titles exceeds the planner's bound). The owner prepares it like the restored strings of 957; the draw is then
+ // tried once more. The first try refused it before any change.
+ internal Func<Sys4PreparedNativeDirectText,string,bool>? MissingText965 {get;set;}
  public bool DrawText(int slot,int x,int y,string text)
- {if(!sources.TryReadTextSource(slot,out var geometry))return false;if(geometry==null||text.Length==0||text[0]=='\0')return true;var producer=CurrentText;return producer!=null&&producer.DrawText(slot,x,y,text);}
+ {if(!sources.TryReadTextSource(slot,out var geometry))return false;if(geometry==null||text.Length==0||text[0]=='\0')return true;var producer=CurrentText;if(producer==null)return false;if(producer.DrawText(slot,x,y,text))return true;return producer.LastDrawFailure==1&&MissingText965?.Invoke(producer,text)==true&&producer.DrawText(slot,x,y,text);}
  public bool DrawAnsi(int slot,int x,int y,byte[] text,int length)
  {if(text==null||(uint)length>(uint)text.Length)return false;if(!sources.TryReadTextSource(slot,out var geometry))return false;if(geometry==null||length==0||text[0]==0)return true;var producer=CurrentText;return producer!=null&&producer.DrawAnsi(slot,x,y,text,length);}
  public bool FormatNumeric(int value,int width,uint flags,ref int x,byte[] output,out int length)

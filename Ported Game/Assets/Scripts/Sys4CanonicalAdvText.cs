@@ -69,6 +69,48 @@ internal sealed class Sys4CanonicalAdvText
         };
         var advText = r.Text = new Sys4NativeAdvText(vm, layouts, writer, session, registry, messageConfig819?.Create819()??Sys4NativeMessageConfig.ResolveFirstRun(settings), new Sys4NativeWindowGeometry(1, 0, 0, 0, 1, 1), 1);
         vm.AttachNativeAdvText(advText); // same D3D device word as the transition host
+        foreach (var _ in r.Texts966(gsmes, sizedNodes, partyText, readSupport821, opaqueRestoreStory908, false)) { }
+        r.PrepareEdges966(readSupport821);
+        foreach (var profile in ellipseProfiles) foreach (var ellipse in r.ellipses) profile.PrepareEllipseProfile(ellipse); // effect3 direct-text profiles use the same authored edge radii
+        advText.Seal();
+        return r;
+    }
+    // 966: the owner of a start whose texts come later: attached before the first instruction, with the authored edges and without a text. A text
+    // that is drawn before it is prepared is refused, as always.
+    internal static Sys4CanonicalAdvText First966(Sys4Vm vm, Sys4NativeAdvLayouts layouts, Sys4PreparedNativeSurfaceWriter writer, Sys4PreparedNativeFontSession session,
+        Sys4NativeRecordRegistry registry, byte[] settings, IReadOnlyVfs vfs, IReadOnlyList<int> sizedNodes, Dictionary<int, Sys4ResolvedScript> closure, SortedSet<int> unparsable,
+        Sys4PreparedCachedImageLoader? loader, Func<int, bool, Sys4NativeImageRgba>? prepareImage, SortedSet<uint> directGlobals, List<uint[]> directBanks, Action? beforeScenarioLoad, Action<ScenarioLoad>? scenarioLoaded, Sys4CanonicalScriptIdentityCatalog? scriptIdentities)
+    {
+        var r = new Sys4CanonicalAdvText
+        {
+            vm = vm, vfs = vfs, closure = closure, unparsable = unparsable, session = session, scenarioNodes = sizedNodes.ToArray(), loader = loader, prepareImage = prepareImage,
+            directGlobals = directGlobals, directBanks = directBanks, beforeScenarioLoad = beforeScenarioLoad, scenarioLoaded = scenarioLoaded, scriptIdentities = scriptIdentities
+        };
+        r.Text = new Sys4NativeAdvText(vm, layouts, writer, session, registry, Sys4NativeMessageConfig.ResolveFirstRun(settings), new Sys4NativeWindowGeometry(1, 0, 0, 0, 1, 1), 1);
+        vm.AttachNativeAdvText(r.Text); r.PrepareEdges966(null); r.Text.Seal(); return r;
+    }
+    // The texts of First966, in slices of the owner thread. The text owner is open inside a slice only.
+    internal IEnumerable<int> Rest966(Sys4Script gsmes, Sys4CanonicalPartyText.Plan? partyText, Func<IReadOnlyCollection<string>, int[]>? prepareStrings, IReadOnlyList<Sys4PreparedNativeDirectText> ellipseProfiles)
+    {
+        Require(partyPlan == null && eventScenarios.Count == 0 && Text.PreparedPacketCount == 0, "the texts of a start are prepared once");
+        prepareDirectStrings = prepareStrings; Text.ReopenAtLoadBoundary();
+        foreach (var n in Texts966(gsmes, scenarioNodes, partyText, null, false, true)) { Text.Seal(); yield return n; Text.ReopenAtLoadBoundary(); }
+        Text.Seal();
+        for (var n = 0; n < ellipseProfiles.Count; n++) { foreach (var ellipse in ellipses) ellipseProfiles[n].PrepareEllipseProfile(ellipse); if (n % 64 == 63) yield return n; }
+    }
+    private Sys4Script ReadSupport966(Func<string, Sys4Script>? readSupport821, string name) => readSupport821 != null ? readSupport821(name) : Sys4ScriptParser.Parse(vfs.ReadAllBytes(name));
+    private void PrepareEdges966(Func<string, Sys4Script>? readSupport821)
+    {
+        // GAMESTART 0x1A4(global FD49A,FD49A)@0x7A94 reads the edge radius authored by CHECKCONFIG mov FD49A literals (1 with colour545454/effect3, or 0); unwritten globals read 0.
+        var checkConfig = ReadSupport966(readSupport821, "CHECKCONFIG.BIN");
+        var edges = EdgeRadii = checkConfig.Instructions.Where(i => i.Opcode == 0x55 && i.ArgumentCount == 2 && i.Argument(0).Type == 3 && i.Argument(0).RawValue == 0xFD49A && i.Argument(1).Type == 0)
+            .Select(i => unchecked((int)i.Argument(1).RawValue)).Append(0).Distinct().OrderBy(x => x).ToArray();
+        Require(edges.SequenceEqual(new[] { 0, 1 }), "CHECKCONFIG authors edge radii 0/1");
+        foreach (var edge in edges) { var ellipse = Sys4PreparedNativeTextEllipse.Prepare(edge, edge, Sys4NativeWindowPrecision.Single24); Text.PrepareEllipse(ellipse); ellipses.Add(ellipse); }
+    }
+    private IEnumerable<int> Texts966(Sys4Script gsmes, IReadOnlyList<int> sizedNodes, Sys4CanonicalPartyText.Plan? partyText, Func<string,Sys4Script>? readSupport821, bool opaqueRestoreStory908, bool sliced)
+    {
+        var r = this; var advText = Text;
         Sys4Script ReadSupport(string name)=>readSupport821!=null?readSupport821(name):Sys4ScriptParser.Parse(vfs.ReadAllBytes(name));
         Sys4Script ReadNumeric(int id)=>readSupport821!=null?readSupport821(((IReadOnlyVfsResourceCatalog)vfs).GetNumericLogicalId(id)):Sys4ScriptParser.Parse(vfs.ResolveNumeric(id).ReadAllBytes());
         bool Literal908(Sys4Script source,uint word,bool scenario,out string? text)
@@ -80,14 +122,16 @@ internal sealed class Sys4CanonicalAdvText
         {
             if (!gsmes.TryGetDataString(show.Argument(1).RawValue, out var literal)) continue;
             foreach (var node in sizedNodes) { string? why = null; try { advText.PrepareText(node, literal); } catch (NotSupportedException e) { why = e.Message; } r.GsmesPrepared.Add((show.ByteOffset, node, literal.Length, why)); }
+            yield return 0;
         }
         // SC0000 (reached via SYSTEM4 call-script global4F6) 0x6E literals: same cold per-node packet preparation; DBCS/control text stays recorded and fail-closed at draw time.
         {
-            var watch = System.Diagnostics.Stopwatch.StartNew(); var sc = ReadNumeric(Sys4CanonicalColdResources.Sc0000Resource);
+            var watch = System.Diagnostics.Stopwatch.StartNew(); var sc = ReadNumeric(Sys4CanonicalColdResources.Sc0000Resource); yield return 0;
             foreach (var show in sc.Instructions.Where(i => i.Opcode == 0x6e && i.ArgumentCount == 2 && i.Argument(1).Type == 2))
             {
                 if (!Literal908(sc,show.Argument(1).RawValue,true,out var literal)) continue; r.Sc0000Shows++;
                 foreach (var node in sizedNodes) { try { advText.PrepareText(node, literal); } catch (NotSupportedException e) { r.Sc0000Refused++; r.Sc0000Reasons[e.Message] = r.Sc0000Reasons.GetValueOrDefault(e.Message) + 1; } }
+                if (r.Sc0000Shows % 32 == 0) yield return 0;
             }
             // 0x196 (0041D3C0) base literal packets as 0x6E; readings measured on font448 (GetTextExtentPoint32A, secondary LOGFONT50C).
             foreach (var ruby in sc.Instructions.Where(i => i.Opcode == 0x196 && i.ArgumentCount == 3 && i.Argument(1).Type == 2 && i.Argument(2).Type == 2))
@@ -95,19 +139,27 @@ internal sealed class Sys4CanonicalAdvText
                 if (!Literal908(sc,ruby.Argument(1).RawValue,true,out var rubyBase) || !Literal908(sc,ruby.Argument(2).RawValue,true,out var rubyReading)) continue; r.Sc0000Ruby++;
                 foreach (var node in sizedNodes) { try { advText.PrepareText(node, rubyBase); } catch (NotSupportedException e) { r.Sc0000RubyRefused++; r.Sc0000RubyReasons["base:" + e.Message] = r.Sc0000RubyReasons.GetValueOrDefault("base:" + e.Message) + 1; } }
                 try { advText.PrepareRuby(rubyReading); } catch (NotSupportedException e) { r.Sc0000RubyRefused++; r.Sc0000RubyReasons["reading:" + e.Message] = r.Sc0000RubyReasons.GetValueOrDefault("reading:" + e.Message) + 1; }
+                if (r.Sc0000Ruby % 32 == 0) yield return 0;
             }
             r.Sc0000Packets = advText.PreparedPacketCount; r.Sc0000RubyExtents = advText.PreparedRubyExtents; r.Sc0000Milliseconds = watch.Elapsed.TotalMilliseconds;
         }
         if (partyText != null)
         {
-            r.partyPlan = partyText; r.PreparePartyText(partyText, sizedNodes);
+            r.partyPlan = partyText; if (sliced) foreach (var n in r.PartySlices966(partyText, sizedNodes)) yield return n; else r.PreparePartyText(partyText, sizedNodes);
             //History replays previously admitted messages at HISTORY's own font.
             //Prepare common UI literals there too; never prepare at active draw.
             var replay=r.HistoryReplayNodes().Except(sizedNodes).ToArray();
             if(replay.Length!=0)foreach(var source in new[]{gsmes,ReadNumeric(Sys4CanonicalColdResources.Sc0000Resource)})
+            {
+                var shown=0;
                 foreach(var show in source.Instructions.Where(i=>i.Opcode==0x6E&&i.ArgumentCount==2&&i.Argument(1).Type==2))
+                {
                     if(Literal908(source,show.Argument(1).RawValue,!ReferenceEquals(source,gsmes),out var literal))foreach(var n in replay)
                     {try{advText.PrepareText(n,literal);}catch(NotSupportedException e){r.PartyRefused++;var key="history:"+e.Message;r.PartyReasons[key]=r.PartyReasons.GetValueOrDefault(key)+1;}}
+                    if(++shown%32==0)yield return 0;
+                }
+            }
+            yield return 0;
         }
         // Scenario-load boundary: the scheduled scenario must be a literal SCINIT event-table entry (0x1372DD..0x3D4180).
         // 668: each mounted append's $n$SCINIT (an INIT2 0x143 autorun child) writes the same event-table range with namespaced scenario IDs.
@@ -115,18 +167,6 @@ internal sealed class Sys4CanonicalAdvText
         foreach (var ns in (vfs as IReadOnlyVfsAppendMounts)?.MountedAppendNamespaces ?? Array.Empty<int>())
             if (vfs.TryResolve("$" + ns + "$SCINIT.BIN", out var appendScinit)) scinits.Add(readSupport821!=null?readSupport821(appendScinit.LogicalId):Sys4ScriptParser.Parse(appendScinit.ReadAllBytes()));
         r.eventScenarios = Sys4CanonicalStoryRestoreProfile907.Events(scinits);
-        // GAMESTART 0x1A4(global FD49A,FD49A)@0x7A94 reads the edge radius authored by CHECKCONFIG mov FD49A literals (1 with colour545454/effect3, or 0); unwritten globals read 0.
-        var checkConfig = ReadSupport("CHECKCONFIG.BIN");
-        var edges = r.EdgeRadii = checkConfig.Instructions.Where(i => i.Opcode == 0x55 && i.ArgumentCount == 2 && i.Argument(0).Type == 3 && i.Argument(0).RawValue == 0xFD49A && i.Argument(1).Type == 0)
-            .Select(i => unchecked((int)i.Argument(1).RawValue)).Append(0).Distinct().OrderBy(x => x).ToArray();
-        Require(edges.SequenceEqual(new[] { 0, 1 }), "CHECKCONFIG authors edge radii 0/1");
-        foreach (var edge in edges)
-        {
-            var ellipse = Sys4PreparedNativeTextEllipse.Prepare(edge, edge, Sys4NativeWindowPrecision.Single24); advText.PrepareEllipse(ellipse); r.ellipses.Add(ellipse);
-            foreach (var profile in ellipseProfiles) profile.PrepareEllipseProfile(ellipse); // effect3 direct-text profiles use the same authored edge radii
-        }
-        advText.Seal();
-        return r;
     }
 
     // 664 development font selection: after a font graph extension, the new direct-text effect-3 profiles get the prepared edge ellipses and
@@ -151,7 +191,22 @@ internal sealed class Sys4CanonicalAdvText
     // caller's literal size/weight and (0x1A5 authored) the faces already present; other nodes stay fail-closed at draw time.
     private void PreparePartyText(Sys4CanonicalPartyText.Plan plan, IReadOnlyList<int> sizedNodes)
     {
-        using var glyphBatch935=Text.BeginGlyphBatch935();
+        using var glyphBatch935=Text.BeginGlyphBatch935(); foreach (var _ in PartyTexts966(plan, sizedNodes)) { }
+    }
+    // 966: one glyph batch per slice, never open while the caller does something else. The batch only remembers answers: other slices, same packets.
+    private const double PartySlice966 = 4; // host bound in milliseconds
+    private IEnumerable<int> PartySlices966(Sys4CanonicalPartyText.Plan plan, IReadOnlyList<int> sizedNodes)
+    {
+        using var texts = PartyTexts966(plan, sizedNodes).GetEnumerator(); var more = true;
+        while (more)
+        {
+            var slice = System.Diagnostics.Stopwatch.StartNew();
+            using (Text.BeginGlyphBatch935()) while ((more = texts.MoveNext()) && slice.Elapsed.TotalMilliseconds < PartySlice966) { }
+            yield return 0;
+        }
+    }
+    private IEnumerable<int> PartyTexts966(Sys4CanonicalPartyText.Plan plan, IReadOnlyList<int> sizedNodes)
+    {
         var watch = System.Diagnostics.Stopwatch.StartNew(); var graph = session.Graph; var nodes = new SortedSet<int>(sizedNodes);
         var faces = plan.AuthorsFace ? nodes.Select(n => graph.Node(n).Face).Distinct().ToArray() : Array.Empty<string>();
         var q = new Queue<int>(nodes);
@@ -168,10 +223,11 @@ internal sealed class Sys4CanonicalAdvText
         {
             foreach (var show in sc.Instructions.Where(i => i.Opcode == 0x6e && i.ArgumentCount == 2 && i.Argument(1).Type == 2))
             {
-                if (!sc.TryGetDataString(show.Argument(1).RawValue, out var literal)) continue; PartyShows++; if (everywhere.Holds(literal!)) continue; var refused = PartyRefused;
+                if (!sc.TryGetDataString(show.Argument(1).RawValue, out var literal)) continue; PartyShows++; if (everywhere.Holds(literal!)) continue; var refused = PartyRefused; yield return 0;
                 foreach (var n in nodes) { try { Text.PrepareText(n, literal); } catch (NotSupportedException e) { PartyRefused++; PartyReasons[e.Message] = PartyReasons.GetValueOrDefault(e.Message) + 1; } }
                 if (refused == PartyRefused) everywhere.Add(literal!);
             }
+            yield return 0;
             foreach (var rb in sc.Instructions.Where(i => i.Opcode == 0x196 && i.ArgumentCount == 3 && i.Argument(1).Type == 2 && i.Argument(2).Type == 2))
             {
                 if (!sc.TryGetDataString(rb.Argument(1).RawValue, out var rubyBase) || !sc.TryGetDataString(rb.Argument(2).RawValue, out var reading)) continue; PartyRuby++;

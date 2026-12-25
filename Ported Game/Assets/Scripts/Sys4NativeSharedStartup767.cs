@@ -2,7 +2,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Security.Cryptography;
 using System.Text;
 
 namespace Kamidori.Scripting
@@ -25,8 +24,8 @@ internal sealed class Sys4NativeSharedStartup767
     private Sys4NativeSharedStartup767(SelectedSource source,byte[] bytes,
         Sys4NativeSaveContainer710.Document document,Sys4NativeSharedSnapshot762 snapshot)
     {
-        Source=source;using var hash=SHA256.Create();
-        SourceSha256=BitConverter.ToString(hash.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();
+        Source=source;
+        SourceSha256=BitConverter.ToString(Sys4Sha256Bytes961.Hash(bytes)).Replace("-","").ToLowerInvariant();
         header=document.Header.ToArray();this.snapshot=snapshot;
     }
 
@@ -53,7 +52,7 @@ internal sealed class Sys4NativeSharedStartup767
         }
         var source=primary!=null?SelectedSource.Primary:SelectedSource.Backup;
         var selected=Freeze(primary??backup)??throw new InvalidDataException("No admitted shared input is available.");
-        var document=Sys4NativeSaveContainer710.Read(selected,maximumExpandedBytes);
+        var document=Sys4NativeSaveContainer710.ReadKept966(selected,maximumExpandedBytes);
         var shared=Sys4NativeShared710.Read(document,identity);
         var raw=Sys4NativeSharedVariables710.Read(shared);
         var strings=new Dictionary<uint,string>(raw.Strings.Count);

@@ -1,7 +1,6 @@
 #nullable enable
 using System;
 using System.IO;
-using System.Security.Cryptography;
 using Kamidori.Scripting;
 using Kamidori.Vfs;
 namespace Kamidori.Runtime
@@ -27,15 +26,21 @@ internal static class Sys4CanonicalLoadCaller736
         //confirmation source may inherit this narrowly reviewed admission.
         foreach(var p in new[]{(Id:17529,Sha:"95c355ac9038558629ea6d3947c956c88166a488f7742c6f83d6f009e3cf0a06"),(Id:17466,Sha:"22ecd64e9ec047ef4651136d5c0b8f01ecccd44407b2a73699ea1de7e9bd4af0")})
         {
-            using var hash=SHA256.Create();var actual=BitConverter.ToString(hash.ComputeHash(vfs.ResolveNumeric(p.Id).ReadAllBytes())).Replace("-","").ToLowerInvariant();
+            var actual=BitConverter.ToString(Sys4Sha256Bytes961.Hash(vfs.ResolveNumeric(p.Id).ReadAllBytes())).Replace("-","").ToLowerInvariant();
             if(actual!=p.Sha)throw new InvalidOperationException("Guarded load UI source identity changed: "+p.Id);
         }
+    }
+    private static string HashFile966(FileStream file)
+    {
+        var bytes=new byte[checked((int)file.Length)];int got=0;
+        while(got<bytes.Length){int n=file.Read(bytes,got,bytes.Length-got);if(n==0)throw new EndOfStreamException("Short fixture read.");got+=n;}
+        return BitConverter.ToString(Sys4Sha256Bytes961.Hash(bytes)).Replace("-","").ToLowerInvariant();
     }
     internal static void RequireFixture(string root,int admittedSlot837=SafeTownSlot)
     {
         if(!PinnedSlot(admittedSlot837))throw new InvalidOperationException("Unadmitted development load slot.");
         using var file=new FileStream(Path.Combine(root,Sys4NativeSaveListing.SlotFileName(admittedSlot837)),FileMode.Open,FileAccess.Read,FileShare.None);
-        using var hash=SHA256.Create();var actual=BitConverter.ToString(hash.ComputeHash(file)).Replace("-","").ToLowerInvariant();
+        var actual=HashFile966(file);
         string expected=admittedSlot837 switch
         {
             SafeTownSlot=>"55affcea192aeca03e23ad504357c89c39226cbc2192c15d2aaf06c207c97f4e",
@@ -51,7 +56,7 @@ internal static class Sys4CanonicalLoadCaller736
         if(admittedSlot837==SafeStorySlot888||admittedSlot837==Sys4CanonicalStoryRequest911.Slot||admittedSlot837==Sys4CanonicalStoryRequest916.Slot)
         {
             using var ini=new FileStream(Path.Combine(Directory.GetParent(root)!.FullName,"SYS4REG.INI"),FileMode.Open,FileAccess.Read,FileShare.None);
-            if(BitConverter.ToString(hash.ComputeHash(ini)).Replace("-","").ToLowerInvariant()!="80572ef02779de243a612401d857843aabfbe45d4f10687b7d291c409f697f50")
+            if(HashFile966(ini)!="80572ef02779de243a612401d857843aabfbe45d4f10687b7d291c409f697f50")
                 throw new InvalidOperationException("Guarded story INI differs from its admitted immutable fixture.");
         }
     }

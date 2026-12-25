@@ -51,6 +51,13 @@ internal static partial class Sys4CanonicalFieldDevelopment
         admission946=Saves956.Admission(ownSlot956)??throw new InvalidOperationException("The own slot reached its load without an inspection.");
         return(Saves956.ReadSlot(ownSlot956)??throw new IOException("The own slot disappeared before its load."),Saves956.CopyIni());
     }
+    // 966: the same files for the trial preparation, while the load dialog closes. It admits nothing and changes nothing here; the load
+    // command reads them again.
+    private static (byte[] Dat,byte[] Ini)? ReadLoadAhead966(string imported)
+    {
+        if(!OwnSlots956)return(File.ReadAllBytes(Path.Combine(imported,"SAVE",Sys4NativeSaveListing.SlotFileName(RestoreSlot837))),File.ReadAllBytes(Path.Combine(imported,"SYS4REG.INI")));
+        return ownSlot956>=0&&Saves956.ReadSlot(ownSlot956) is {} dat?(dat,Saves956.CopyIni()):((byte[],byte[])?)null;
+    }
     // The restored session: its save menu, and in a test its driver.
     private static Action<Sys4CanonicalSession,Sys4Script>? AttachSaves956()=>request956==null?null:(session,save)=>
         Sys4CanonicalSaveCaller956.Attach(session,save,Saves956,client.Inputs.DrawMode,client.Inputs.CopySettings());

@@ -107,7 +107,7 @@ internal sealed partial class Sys4CanonicalDirectText
         var r=Plan(closure,directGlobals,directBanks,out watch,sharedText);
         if(usable)
         {
-            remembered=new PlanMemory953(r,directGlobals,directBanks,EncodePanel953(r),new Sys4PreparedNativeDirectText.PreparedNumericTemplates(r.NumericTemplates,IntegerSlot));
+            remembered=new PlanMemory953(r,directGlobals,directBanks,EncodePanel953(r),new Sys4PreparedNativeDirectText.PreparedNumericTemplates(r.NumericTemplates,IntegerSlot,PlainSlot965));
             Plans953.Keep(closure,text!,remembered);
         }
         return r;
@@ -119,15 +119,26 @@ internal sealed partial class Sys4CanonicalDirectText
     // as always: another closure, order or string plans again. A failure here is
     // left to that ordinary call, which meets the same input.
     internal static System.Threading.Tasks.Task PlanAhead963(Sys4Vm vm,IReadOnlyDictionary<int,Sys4ResolvedScript> closure)
+        =>PlanAhead966(closure,()=>vm.CaptureNativeSharedText768(SharedTextPlanningBudget768));
+    // 966: with the strings captured before the first instruction of a start that is already running.
+    internal static System.Threading.Tasks.Task PlanAhead966(IReadOnlyDictionary<int,Sys4ResolvedScript> closure,Func<string[]> sharedText)
     {
         if(DiagnosticOriginalPlan953||Sys4PartyTextPlans953.DiagnosticOriginal953||!closure.ContainsKey(PanelScript))return System.Threading.Tasks.Task.CompletedTask;
         var members=new Dictionary<int,Sys4ResolvedScript>();foreach(var p in closure)members.Add(p.Key,p.Value);
-        var text=vm.CaptureNativeSharedText768(SharedTextPlanningBudget768);
+        var text=sharedText();
         return System.Threading.Tasks.Task.Run(()=>
         {
+            Sys4CanonicalLoadAhead965.JoinPlans();
             try{PlanRemembered953(members,new SortedSet<uint>(),new List<uint[]>(),out _,text,out _);Sys4PartyTextPlans953.Inspect(members);}
             catch(Exception e)when(e is not OutOfMemoryException){}
         });
+    }
+    // 965: the same two plans for a closure that a load is going to have; the caller owns both inputs.
+    internal const int TextBudget965=SharedTextPlanningBudget768;
+    internal static void PlanFor965(IReadOnlyDictionary<int,Sys4ResolvedScript> closure,string[] text)
+    {
+        if(DiagnosticOriginalPlan953||Sys4PartyTextPlans953.DiagnosticOriginal953||!closure.ContainsKey(PanelScript))return;
+        PlanRemembered953(closure,new SortedSet<uint>(),new List<uint[]>(),out _,text,out _);Sys4PartyTextPlans953.Inspect(closure);
     }
     private static Sys4PreparedNativeDirectText.PreparedPanel953 EncodePanel953(Sys4CanonicalDirectText r)
         =>new(r.Strings.Select(Sys4PreparedNativeDirectText.EncodedString.Encode).ToArray());

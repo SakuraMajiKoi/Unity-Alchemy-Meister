@@ -35,9 +35,8 @@ internal sealed class Sys4CanonicalRegisteredSources
         if(!Sys4ReplayAdmission704.Contains(id)||id!=origin.Policy.SceneId||!registered.Contains(id)||!origin.Owns(vm)||vm.ReplayActiveScript698!=17717)
             throw new AdmissionFailure("Replay source capability refused before source resolution");
         var entry=sourceVfs698.ResolveNumeric(id);var bytes=entry.ReadAllBytes();
-        using(var hash=System.Security.Cryptography.SHA256.Create())
-            if(!Sys4ReplayAdmission704.MatchesHash(id,BitConverter.ToString(hash.ComputeHash(bytes)).Replace("-","")))
-                throw new AdmissionFailure("Replay control metadata identity differs from reviewed capability");
+        if(!Sys4ReplayAdmission704.MatchesHash(id,BitConverter.ToString(Sys4Sha256Bytes961.Hash(bytes)).Replace("-","")))
+            throw new AdmissionFailure("Replay control metadata identity differs from reviewed capability");
         var script=Sys4ScriptParser.Parse(bytes);identities?.Record(script,id,entry,bytes);return new Sys4ResolvedScript(id,entry.LogicalId,script);
     }
     internal static Sys4CanonicalRegisteredSources Read(IReadOnlyVfs vfs)

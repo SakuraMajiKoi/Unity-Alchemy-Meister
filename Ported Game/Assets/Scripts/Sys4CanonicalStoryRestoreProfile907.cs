@@ -48,8 +48,7 @@ internal sealed class Sys4CanonicalStoryRestoreProfile907
         if(!IsPreparationSource915(id)||bytes==null)throw new NotSupportedException("Unadmitted guarded story preparation source.");
         bool initial=id==unchecked((int)Source.Id);
         string expectedName=initial?Source.Name:SuccessorName915,expectedSha=initial?Source.Hash:SuccessorSha915;
-        using var sha=System.Security.Cryptography.SHA256.Create();
-        string actual=BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();
+        string actual=BitConverter.ToString(Sys4Sha256Bytes961.Hash(bytes)).Replace("-","").ToLowerInvariant();
         if(name!=expectedName||actual!=expectedSha)throw new NotSupportedException("Guarded story preparation source identity changed.");
     }
     private Sys4CanonicalStoryRestoreProfile907(Sys4NativeLoadPreparation733 preparation,Identity source)

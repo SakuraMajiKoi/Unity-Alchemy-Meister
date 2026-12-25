@@ -32,6 +32,8 @@ internal sealed partial class Sys4CanonicalDirectText
     // integer text itself (4181F0 two-byte digits and minus) is always in the prepared alphabet. Profiles admit a runtime string only when it is
     // exactly fixed parts joined by canonical Sys4NativeOperandText integer text (FIELD 0x8957 "Materials x" + c5 + " collected!").
     internal const char IntegerSlot = '\uE000';
+    // 965: the text of an integer that 0x1C8 wrote into a string ("%d", half-width), for example SHOWCC 0x114..0x26C drawn by MES.BIN.
+    internal const char PlainSlot965 = '\uE001'; internal static readonly char[] Slots965 = { IntegerSlot, PlainSlot965 };
     internal readonly SortedSet<string> NumericTemplates;
     internal readonly List<Consumer> Consumers = new();
     internal readonly List<Sys4PreparedNativeDirectText> EllipseProfiles = new();
@@ -149,7 +151,7 @@ internal sealed partial class Sys4CanonicalDirectText
         {
             if (!localDefs.TryGetValue(list, out var d))
             {
-                d = Enumerable.Range(0, list.Count).Where(m => { var q = list[m]; return (q.Opcode == 0x192 && q.ArgumentCount == 2 || q.Opcode == 0x193 && q.ArgumentCount == 3) && q.Argument(0).Type == 11; }).ToLookup(m => list[m].Argument(0).RawValue);
+                d = Enumerable.Range(0, list.Count).Where(m => { var q = list[m]; return (q.Opcode == 0x192 && q.ArgumentCount == 2 || q.Opcode == 0x193 && q.ArgumentCount == 3 || q.Opcode == 0x1C8 && q.ArgumentCount == 2) && q.Argument(0).Type == 11; }).ToLookup(m => list[m].Argument(0).RawValue);
                 localDefs.Add(list, d);
             }
             return d;
@@ -256,6 +258,7 @@ internal sealed partial class Sys4CanonicalDirectText
                             {
                                 var q = list[m];
                                 if (q.Opcode == 0x192 && q.ArgumentCount == 2 && q.Argument(0).Type == 11 && q.Argument(0).RawValue == value) { defs++; Source(owner, list, m, q.Argument(1).Type, q.Argument(1).RawValue); }
+                                if (q.Opcode == 0x1C8 && q.ArgumentCount == 2) { defs++; if (sink != null) sink.Add(PlainSlot965.ToString()); else panelStrings.Add(PlainSlot965.ToString()); }
                                 // 0x193 definition (native 0042CA00: operand2 + operand3): every combination of the left and right operand strings is prepared.
                                 if (q.Opcode == 0x193 && q.ArgumentCount == 3 && q.Argument(0).Type == 11 && q.Argument(0).RawValue == value)
                                 {
@@ -307,7 +310,7 @@ internal sealed partial class Sys4CanonicalDirectText
         }
         r.Effects = panelEffects;
         r.PlannerMilliseconds = textWatch.Elapsed.TotalMilliseconds;
-        foreach (var t in panelStrings.Where(t => t.IndexOf(IntegerSlot) >= 0).ToArray()) { panelStrings.Remove(t); r.NumericTemplates.Add(t); }
+        foreach (var t in panelStrings.Where(t => t.IndexOfAny(Slots965) >= 0).ToArray()) { panelStrings.Remove(t); r.NumericTemplates.Add(t); }
         // Native1AA can restore nonliteral strings later copied through pointer
         // banks (SAVE5318..53EC ->650C). Prepare the observed canonical values
         // before any profile/glyph sealing. Real private-use CP932 characters
@@ -322,7 +325,7 @@ internal sealed partial class Sys4CanonicalDirectText
             }
         }
         foreach (var t in panelStrings) r.Chars(t, r.Characters);
-        foreach (var t in r.NumericTemplates) foreach (var part in t.Split(IntegerSlot)) r.Chars(part, r.Characters);
+        foreach (var t in r.NumericTemplates) foreach (var part in t.Split(Slots965)) r.Chars(part, r.Characters);
         // 0x205 numeric output alphabet (Sys4NativeNumericText 407260/4181F0): half-width '0'..'9','-','+','#' or their full-width 0x824F..0x8258, 0x817C, 0x817B, 0x8194.
         foreach (var c in "0123456789-+#") r.Characters.Add(c); for (uint d = 0x824F; d <= 0x8258; d++) r.Characters.Add(d); r.Characters.Add(0x817C); r.Characters.Add(0x817B); r.Characters.Add(0x8194);
         return r;
@@ -333,8 +336,15 @@ internal sealed partial class Sys4CanonicalDirectText
         Sys4PreparedNativeFontGraph graph, IReadOnlyDictionary<int, Sys4ResolvedScript> closure, SortedSet<uint> directGlobals, List<uint[]> directBanks)
     {
         if (!closure.ContainsKey(PanelScript)) return null;
-        using var facts953=Sys4GdiFontFacts953.Begin();
-        var sharedText768=vm.CaptureNativeSharedText768(SharedTextPlanningBudget768);
+        using var facts953=Sys4GdiFontFacts953.Begin(); Sys4CanonicalDirectText? made = null;
+        foreach (var _ in Slices966(vm, sources, writer, session, graph, closure, directGlobals, directBanks, vm.CaptureNativeSharedText768(SharedTextPlanningBudget768), r => made = r)) { }
+        return made;
+    }
+    // 966: the same preparation in slices; between two of them the caller may do other work of the same thread, but nothing with these owners.
+    // sharedText768: the shared strings as they were before the first instruction. Windows is asked only for the metrics, inside one slice.
+    internal static IEnumerable<int> Slices966(Sys4Vm vm, Sys4NativeSurfaceGeometryRegistry sources, Sys4PreparedNativeSurfaceWriter writer, Sys4PreparedNativeFontSession session,
+        Sys4PreparedNativeFontGraph graph, IReadOnlyDictionary<int, Sys4ResolvedScript> closure, SortedSet<uint> directGlobals, List<uint[]> directBanks, string[] sharedText768, Action<Sys4CanonicalDirectText> completed)
+    {
         var r = PlanRemembered953(closure, directGlobals, directBanks, out var textWatch,sharedText768,out var planned953);
         r.session = session; r.graph = graph; r.vm = vm; r.sources = sources; r.writer = writer;
         var panelEffects = r.Effects;
@@ -343,17 +353,23 @@ internal sealed partial class Sys4CanonicalDirectText
         foreach (var n in textNodes)
         {
             var f = graph.Node(n); if (!packetSigs.Add(r.Keys953(f).Sig)) continue; r.signatureNodes.Add(n);
-            r.Packets += r.PrepareSignaturePackets(f, r.Characters);
+            r.Packets += r.PrepareSignaturePackets(f, r.Characters); yield return n;
         }
         r.Signatures = packetSigs.Count;
         r.PacketsMilliseconds = textWatch.Elapsed.TotalMilliseconds - r.PlannerMilliseconds;
         var encodedPanel = r.encodedPanel = planned953?.Panel ?? EncodePanel953(r);
-        r.preparedNumericTemplates=planned953?.Numeric??new Sys4PreparedNativeDirectText.PreparedNumericTemplates(r.NumericTemplates,IntegerSlot);
+        r.preparedNumericTemplates=planned953?.Numeric??new Sys4PreparedNativeDirectText.PreparedNumericTemplates(r.NumericTemplates,IntegerSlot,PlainSlot965);
         var vocabularies=r.vocabularies;
+        using (Sys4GdiFontFacts953.Begin())
+            foreach (var n in textNodes)
+            {
+                var f = graph.Node(n); var rawKey = r.Keys953(f).Raw;
+                if (!metricsBySig.ContainsKey(rawKey)) metricsBySig.Add(rawKey, Sys4PreparedNativeFont.Prepare(f.Layout.CopyRecord(0), new uint[] { 0x20, 0x8140 }, new[] { 0 }));
+            }
+        yield return 0;
         foreach (var n in textNodes)
         {
-            var f = graph.Node(n); var (rawKey, sig) = r.Keys953(f);
-            if (!metricsBySig.TryGetValue(rawKey, out var metrics)) { metrics = Sys4PreparedNativeFont.Prepare(f.Layout.CopyRecord(0), new uint[] { 0x20, 0x8140 }, new[] { 0 }); metricsBySig.Add(rawKey, metrics); }
+            var f = graph.Node(n); var (rawKey, sig) = r.Keys953(f); var metrics = metricsBySig[rawKey];
             var family = f.History.FindPrimary(Sys4TextEncoding.ShiftJis.GetBytes(f.Face));
             foreach (var effect in panelEffects)
             {
@@ -364,11 +380,13 @@ internal sealed partial class Sys4CanonicalDirectText
                 profile.UsePreparedVocabulary(vocabulary); profile.UseNumericTemplates(r.preparedNumericTemplates);
                 session.PrepareTextProfile(n, effect, profile); r.profileList.Add(profile); r.profileKeys953.Add(vocabularyKey); if (effect == 3) r.EllipseProfiles.Add(profile); r.Profiles++;
             }
+            yield return n;
         }
         r.Metrics = metricsBySig.Count;
         session.SealTextProfiles(); vm.PrepareNativeTextCommands(session);
+        session.MissingText965 = r.PrepareMissing965;
         r.TotalMilliseconds = textWatch.Elapsed.TotalMilliseconds; r.ProfilesMilliseconds = r.TotalMilliseconds - r.PlannerMilliseconds - r.PacketsMilliseconds;
-        return r;
+        completed(r);
     }
 
     private int PrepareSignaturePackets(Sys4PreparedNativeFontNode f, IEnumerable<uint> characters)
@@ -378,6 +396,21 @@ internal sealed partial class Sys4CanonicalDirectText
         foreach (var c in characters)
         { session.Shared.AddPreparedPacket(first = first?.With964(c) ?? Sys4PreparedNativeDirectGlyph.OnDemand964(raw, f.Size, f.Size, f.Aspect, f.Weight, f.CatalogIndex, f.CatalogPitch, unchecked((uint)f.Layout.ReadIntReferenceBox()), 0, c, session.Shared.Format, pgm)); added++; }
         return added;
+    }
+
+    internal int Missing965; internal double MissingWorstMilliseconds965;
+    // Only for the profile that draws it: another font or effect asks for itself.
+    private bool PrepareMissing965(Sys4PreparedNativeDirectText profile, string text)
+    {
+        if (!Sys4CanonicalSession.Drawable957(text)) return false;
+        var began = System.Diagnostics.Stopwatch.GetTimestamp(); var wanted = new SortedSet<uint>(); Chars(text, wanted); wanted.ExceptWith(Characters);
+        if (wanted.Count > 0)
+        {
+            using var facts = Sys4GdiFontFacts953.Begin(); foreach (var n in signatureNodes) PrepareSignaturePackets(graph.Node(n), wanted);
+            Characters.UnionWith(wanted); foreach (var known in profileList) known.SelectAppendedPackets();
+        }
+        profile.PrepareString(Sys4PreparedNativeDirectText.EncodedString.Encode(text)); Missing965++;
+        MissingWorstMilliseconds965 = Math.Max(MissingWorstMilliseconds965, (System.Diagnostics.Stopwatch.GetTimestamp() - began) * 1000.0 / System.Diagnostics.Stopwatch.Frequency); return true;
     }
 
     // Script-load boundary extension of the sealed vocabulary (append-only: packets for new characters per signature, then each registered profile prepares the new strings;

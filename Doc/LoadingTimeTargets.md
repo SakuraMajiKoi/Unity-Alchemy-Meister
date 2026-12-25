@@ -2,6 +2,19 @@
 
 User decision, 24 December 2026: "The specific load and start to title time targets can now be reconsidered and should be: Measure the disclaimer time (until it disappears) and the jingle that is sounded when loading and saving a game (for: all plus fade animation). Performance need not to be faster than them, it just must not be slower than them." This replaces the fixed maximum of 2 seconds. The frame rules (33 ms and 16.67 ms) are unchanged.
 
+## State of build CodexLoad966A, 25 December 2026
+
+Three focused players, test raster library, private desktop, one run each. Source: `Tools/Artifacts/Save966Chain/logs/times.txt`.
+
+| Path | Target | Measured, 966A | 965A | Result |
+|---|---|---|---|---|
+| Process start to first disclaimer picture | 0.67-0.82 s warm, 1.21 s slowest; Unity's own start (about 1.7 s) not counted | 2.2-3.0 s, of it 1.3-1.5 s after engine start | not measured (964F: 6.2 s) | about 0.1-0.8 s over the original after deducting Unity's 1.7 s |
+| After the disclaimer | nothing waited for | 0 ms in all three | - | met |
+| Process start to Title, disclaimer in real time | - | 8.7 s | 9.0-9.9 s, disclaimer rushed | - |
+| First load from the Title | 1.98 s | 2.76, 2.84, 3.01 s (the last one inside a story) | 4.0-4.6 s | missed by 0.8-1.0 s |
+| Second load in one process | 1.98 s | 2.75 s | 3.0-3.3 s | missed by 0.8 s |
+| Save | 1.98 s | 1.59, 1.60 s | 1.7-1.8 s | met |
+
 ## Targets and state of build CodexLoad964F
 
 Times are from the seven focused players of 24 December 2026 (test raster library, private desktop).
@@ -33,7 +46,8 @@ Strength: **proved** = read from the effective file, or from recovered native co
 | No authored wait before the disclaimer | proved | `SYSTEM4.BIN` before its call of LOGO at 0x27A, with LOADCONFIG, INITCONFIG, CHECKCONFIG, INIT2 and the scripts that INIT2 calls directly: no wait, fade or movie opcode |
 | After the disclaimer: `LOGO.MPG` 8.68 s, `OP.MPG` 127.53 s, then INIT and TITLE | proved | video time stamps, 29.97 frames per second |
 | Title: background 0-500 ms, menu 500-800 ms | proved | `TITLE.BIN` 0x86F-0x8C7 |
-| A click ends the disclaimer and goes to the opening; a click ends the opening | recorded | `PreTitleParity.md` |
+| A click during the disclaimer skips the logo film and goes to the opening; a click ends the opening | recorded | `PreTitleParity.md` |
+| That click does not shorten the disclaimer: it stays queued and ends `LOGO.MPG` at its first pass | derived from code, not observed | `EffectSkipOnClick` is 0 (default 00471270, no key in SYS4INI, 0 in the player's file), so the wait at 0x94 of `LOGO.BIN` reads no input; the last input flush is at 0x93, the film starts at 0xB7. Details: `Tools/Artifacts/Web966/proposals.md`, C |
 | Sound of load and save: resource 0x44F0 = `SE015.WAV`, channel 1 | proved | `SAVE.BIN`: load branch 0xB2D, save branch 0xB41, each followed by 0xB5 (start). Name: `TitleScreen.md` |
 | Length 1980.5 ms: 87,338 samples at 44,100 per second, stereo, 16 bit | proved | decoded from the effective file, SHA-256 daf507bf... |
 | Audible end 1963 ms (60 dB below the peak); 1840 ms at 40 dB | proved | same; trailing silence is only about 17 ms, so the full length is used |

@@ -52,7 +52,7 @@ internal sealed class Sys4CanonicalMovieStack : IDisposable
     }
 
     internal static Sys4CanonicalMovieStack Create(Sys4CanonicalSessionCore core, Sys4CanonicalDeviceStack device, IReadOnlyVfs vfs, string helperExecutable,
-        IReadOnlyList<Sys4BattleMovieCatalog.Source> openingSources, int preparationDeadlineMilliseconds, bool profileFrameCosts, Sys4PreparedBattleMovieRuntime? started963 = null)
+        IReadOnlyList<Sys4BattleMovieCatalog.Source> openingSources, int preparationDeadlineMilliseconds, bool profileFrameCosts, Sys4PreparedBattleMovieRuntime? started963 = null, bool wait966 = true)
     {
         if (core == null) throw new ArgumentNullException(nameof(core));
         if (device == null) throw new ArgumentNullException(nameof(device));
@@ -64,9 +64,10 @@ internal sealed class Sys4CanonicalMovieStack : IDisposable
         {
             runtime.EnableNativeGraphicsWait(vm.TimerState.ObserveNativeManager);
             runtime.EnableCanonicalPictures(core.Registry.Surfaces, device.Writer);
+            // 966: attaching needs untouched root owners, not finished movies. The caller then waits before the script can reach the first one.
             var prepared = runtime.PrepareSourcesAsync(openingSources);
-            if (!prepared.Wait(preparationDeadlineMilliseconds)) throw new TimeoutException("Owned opening movie preparation deadline");
-            prepared.GetAwaiter().GetResult();
+            if (wait966 && !prepared.Wait(preparationDeadlineMilliseconds)) throw new TimeoutException("Owned opening movie preparation deadline");
+            if (wait966) prepared.GetAwaiter().GetResult();
             var journal = new WorkspaceMovieJournal();
             vm.MovieRuntime = journal.RecordFreshNative(vm, vfs, runtime);
             vm.AttachNativeModalMovieRuntime((ISys4NativeDirectMovieRuntime)vm.MovieRuntime);

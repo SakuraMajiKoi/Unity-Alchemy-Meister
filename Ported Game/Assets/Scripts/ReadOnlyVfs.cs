@@ -26,12 +26,14 @@ public sealed class VfsEntry
     public int Length { get; }
     // Fresh metadata from this resolution, not a retained numeric-ID cache.
     internal (long Length,long LastWriteTicks)? SourceFileStamp { get; }
+    // 966: an archive of the base installation; its open handles are kept for the next read.
+    private readonly bool _keepArchiveOpen966;
     public string Provenance => Offset == 0
         ? $"{SourceKind}: {SourcePath}"
         : $"{SourceKind}: {SourcePath} @ 0x{Offset:X}";
 
     internal VfsEntry(string logicalId, VfsSourceKind sourceKind, string sourcePath, long offset, int length,
-        (long Length,long LastWriteTicks)? sourceFileStamp=null)
+        (long Length,long LastWriteTicks)? sourceFileStamp=null, bool keepArchiveOpen966=false)
     {
         LogicalId = logicalId;
         SourceKind = sourceKind;
@@ -39,6 +41,7 @@ public sealed class VfsEntry
         Offset = offset;
         Length = length;
         SourceFileStamp=sourceFileStamp;
+        _keepArchiveOpen966=keepArchiveOpen966&&sourceFileStamp!=null;
     }
 
     // 672D diagnostic: whole-entry bytes read (any thread), sampled by the frame journal to attribute managed heap growth.
@@ -68,7 +71,20 @@ public sealed class VfsEntry
         System.Threading.Interlocked.Add(ref DiagnosticBytesRead, Length);
         DiagnosticReadObserver850?.Invoke(this);
         var bytes = new byte[Length];
+        if (_keepArchiveOpen966)
+        {
+            var lease = VfsArchiveHandles966.Rent(SourcePath, SourceFileStamp!.Value);
+            var complete = false;
+            try { Fill(lease.Stream, bytes); complete = true; }
+            finally { VfsArchiveHandles966.Return(lease, complete); }
+            return bytes;
+        }
         using var stream = new FileStream(SourcePath, FileMode.Open, FileAccess.Read, FileShare.Read);
+        Fill(stream, bytes);
+        return bytes;
+    }
+    private void Fill(FileStream stream, byte[] bytes)
+    {
         stream.Position = Offset;
         var read = 0;
         while (read < bytes.Length)
@@ -78,8 +94,78 @@ public sealed class VfsEntry
                 throw new EndOfStreamException($"Short VFS read for {LogicalId}: {read}/{Length} bytes.");
             read += count;
         }
-        return bytes;
     }
+}
+
+// 966: open read handles of the base installation's archives. Opening costs about 0.2 ms, reading a small entry about
+// 0.02 ms. One handle serves one reader at a time, so parallel readers never share a file position. Loose, patch and mod
+// files and external append archives are not kept: a user may edit those while the game runs. Others may still delete or
+// replace an archive (FileShare.Delete); every resolution carries the file's current length and write time, and handles of
+// another version are not used for it. Kept handles end with the process.
+internal static class VfsArchiveHandles966
+{
+    internal const int IdlePerArchive = 8; // host bound; further handles close after their read
+    internal sealed class Archive
+    {
+        internal readonly string Path;
+        internal readonly (long Length,long LastWriteTicks) Stamp;
+        internal readonly Stack<FileStream> Idle = new();
+        internal Archive(string path, (long,long) stamp) { Path = path; Stamp = stamp; }
+    }
+    internal readonly struct Lease
+    {
+        internal readonly FileStream Stream;
+        internal readonly Archive? Owner; // null: this handle is closed after its read
+        internal Lease(FileStream stream, Archive? owner) { Stream = stream; Owner = owner; }
+    }
+    private static readonly Dictionary<string,Archive> archives = new(StringComparer.OrdinalIgnoreCase);
+    internal static long Opened { get; private set; }
+    internal static int IdleHandles { get { lock (archives) { var n = 0; foreach (var a in archives.Values) n += a.Idle.Count; return n; } } }
+
+    internal static Lease Rent(string path, (long Length,long LastWriteTicks) stamp)
+    {
+        lock (archives)
+            if (archives.TryGetValue(path, out var known) && known.Stamp == stamp && known.Idle.Count > 0)
+                return new Lease(known.Idle.Pop(), known);
+        // Unbuffered: whole entries are read directly into their array.
+        var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete, 1);
+        try
+        {
+            // The same version before and after opening is the version that was opened.
+            var current = stream.Length == stamp.Length && File.GetLastWriteTimeUtc(path).Ticks == stamp.LastWriteTicks;
+            lock (archives)
+            {
+                Opened++;
+                if (!current) return new Lease(stream, null);
+                if (!archives.TryGetValue(path, out var known) || known.Stamp != stamp)
+                {
+                    if (known != null) Close(known);
+                    archives[path] = known = new Archive(path, stamp);
+                }
+                return new Lease(stream, known);
+            }
+        }
+        catch { stream.Dispose(); throw; }
+    }
+
+    internal static void Return(Lease lease, bool complete)
+    {
+        if (complete && lease.Owner is { } owner)
+            lock (archives)
+                if (owner.Idle.Count < IdlePerArchive && archives.TryGetValue(owner.Path, out var known) && ReferenceEquals(known, owner))
+                {
+                    owner.Idle.Push(lease.Stream);
+                    return;
+                }
+        lease.Stream.Dispose();
+    }
+
+    // Closes every idle handle; one in use closes after its read.
+    internal static void ReleaseAll()
+    {
+        lock (archives) { foreach (var a in archives.Values) Close(a); archives.Clear(); }
+    }
+    private static void Close(Archive archive) { while (archive.Idle.Count > 0) archive.Idle.Pop().Dispose(); }
 }
 
 public interface IReadOnlyVfs
@@ -338,7 +424,7 @@ public sealed class LegacyGameVfs : IReadOnlyVfs, IReadOnlyVfsResourceCatalog, I
         if (archived.Offset < 0 || archived.Length < 0 || archived.Offset + archived.Length > archiveLength)
             throw new InvalidDataException($"Archive range outside file for {normalized}.");
         return new VfsEntry(normalized, kind, archivePath, archived.Offset, archived.Length,
-            (archiveLength,file.LastWriteTicks));
+            (archiveLength,file.LastWriteTicks), string.Equals(directory, _gameDataRoot, StringComparison.OrdinalIgnoreCase));
     }
 
     // Patch folders (built-in and external) use the installed patch layout. 670 (user decision 2026-10-21): no *.aroduc tier. Native

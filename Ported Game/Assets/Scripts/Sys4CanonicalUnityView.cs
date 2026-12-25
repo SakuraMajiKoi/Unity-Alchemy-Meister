@@ -25,6 +25,8 @@ internal sealed class Sys4CanonicalUnityView : MonoBehaviour
     private static readonly List<Sys4CanonicalUnityView> failedRetirements=new();
     internal bool IsRunning=>running;
     internal bool DevelopmentInitializing{get;set;}
+    internal Func<bool>? HoldStart966{get;set;} // Sys4StartOverlap966.Early and Hold, for a start with its disclaimer
+    internal bool ShowOpening966{get;set;} // a Title start shows its own pictures from the first one on, not the preparation text
     internal int HostUpdates {get;private set;}
     internal int UpdateAttempts {get;private set;}
     internal bool LastUpdateFailed {get;private set;}
@@ -58,6 +60,14 @@ internal sealed class Sys4CanonicalUnityView : MonoBehaviour
     private void Update()
     {
         if(!running)return;
+        if(HoldStart966!=null)
+        {
+            // 966: the disclaimer's wait has ended and the start is not complete, or its next pass is not due: no pass, no input; the last picture stays.
+            bool held;
+            try{held=HoldStart966();}
+            catch(Exception failure){running=false;LastUpdateFailed=true;Stop964(failure);throw;}
+            if(held)return;
+        }
         var started=System.Diagnostics.Stopwatch.GetTimestamp();
         // Snapshot the borrowed diagnostic observer for this entered Update.
         // A stopped callback may release the view before finally executes.
@@ -144,7 +154,7 @@ internal sealed class Sys4CanonicalUnityView : MonoBehaviour
         {
             GUI.color=Color.white;
             GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.blackTexture,ScaleMode.StretchToFill,false);
-            if(DevelopmentInitializing){GUI.Label(new Rect(20,20,500,40),"Preparing FIELD development session…");return;}
+            if(DevelopmentInitializing&&!ShowOpening966){GUI.Label(new Rect(20,20,500,40),"Preparing FIELD development session…");return;}
             var frame=presenter!.CurrentFrame;if(frame==null)return;
             var scale=Mathf.Min((float)Screen.width/frame.width,(float)Screen.height/frame.height);
             var width=frame.width*scale;var height=frame.height*scale;

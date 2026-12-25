@@ -128,20 +128,21 @@ internal sealed class Sys4PreparedNativeDirectText:ISys4PreparedNativeTextComman
         foreach(var vocabulary in appendedVocabularies953)if(vocabulary.TryGet(text,out bytes))return true;
         bytes=null!;return false;
     }
-    private string[][] numericTemplates=Array.Empty<string[]>();
+    private string[][] numericTemplates=Array.Empty<string[]>();private bool[][] plainSlots965=Array.Empty<bool[]>();
     internal sealed class PreparedNumericTemplates
     {
-        internal readonly string[][] Parts;
+        internal readonly string[][] Parts;internal readonly bool[][] Plain965; // per slot: true for the half-width text of 0x1C8
         private readonly string[] originals;
-        private readonly char slot;
-        internal PreparedNumericTemplates(IEnumerable<string> templates,char slot)
+        private readonly char[] slots;
+        internal PreparedNumericTemplates(IEnumerable<string> templates,char slot,char plain965='\0')
         {
-            originals=templates.ToArray();this.slot=slot;Parts=originals.Select(t=>t.Split(slot)).ToArray();
+            originals=templates.ToArray();slots=plain965=='\0'?new[]{slot}:new[]{slot,plain965};Parts=originals.Select(t=>t.Split(slots)).ToArray();
+            Plain965=originals.Select(t=>t.Where(c=>Array.IndexOf(slots,c)>=0).Select(c=>c!=slot).ToArray()).ToArray();
         }
         internal void Verify()
         {
             //Diagnostic comparison with the previous per-profile compilation.
-            for(var n=0;n<originals.Length;n++)if(!Parts[n].SequenceEqual(originals[n].Split(slot)))
+            for(var n=0;n<originals.Length;n++)if(!Parts[n].SequenceEqual(originals[n].Split(slots)))
                 throw new InvalidOperationException("Shared numeric template differs from original per-profile compilation.");
         }
     }
@@ -153,16 +154,16 @@ internal sealed class Sys4PreparedNativeDirectText:ISys4PreparedNativeTextComman
         if(drawing||!sources.SourceSetupAllowed||numericTemplates.Length!=0)throw new InvalidOperationException("Numeric templates require one inactive binding.");
         if(templates==null)throw new ArgumentNullException(nameof(templates));
         if(Sys4PreparedNativeDirectTextState.DiagnosticVerifyPacketIndex)templates.Verify();
-        numericTemplates=templates.Parts;
+        numericTemplates=templates.Parts;plainSlots965=templates.Plain965;
     }
     // Admission of a runtime 0x193 string: fixed parts in order, each slot exactly the canonical operand text of one signed32 value
     // (Sys4NativeOperandText, no leading zeros), then the same character preflight as a planned string. Admitted strings are cached.
     private bool TryAdmitNumeric(string text,out byte[] bytes)
     {
         bytes=null!;
-        foreach(var parts in numericTemplates)
+        for(var n=0;n<numericTemplates.Length;n++)
         {
-            if(!Matches(parts,0,text,0))continue;
+            if(!Matches(numericTemplates[n],plainSlots965[n],0,text,0))continue;
             var encoded=EncodedString.Encode(text);Preflight(encoded.Bytes,encoded.Length);strings[text]=bytes=encoded.Bytes;NumericAdmissions++;return true;
         }
         return false;
@@ -170,16 +171,26 @@ internal sealed class Sys4PreparedNativeDirectText:ISys4PreparedNativeTextComman
     internal int NumericAdmissions{get;private set;}
     private static readonly string[] DigitText=Enumerable.Range(0,10).Select(Sys4NativeOperandText.IntegerText).ToArray();
     private static readonly string MinusText=Sys4NativeOperandText.IntegerText(-1).Substring(0,Sys4NativeOperandText.IntegerText(-1).Length-DigitText[1].Length);
-    private static bool Matches(string[] parts,int part,string text,int at)
+    internal static bool Matches(string[] parts,bool[] plain,int part,string text,int at)
     {
         if(string.CompareOrdinal(text,at,parts[part],0,parts[part].Length)!=0||text.Length-at<parts[part].Length)return false;at+=parts[part].Length;
         if(part==parts.Length-1)return at==text.Length;
+        if(plain[part])
+        {
+            for(var end=at+(at<text.Length&&text[at]=='-'?1:0);end<text.Length&&text[end]>='0'&&text[end]<='9';)
+            {
+                end++;var slice=text.Substring(at,end-at);
+                if(int.TryParse(slice,System.Globalization.NumberStyles.AllowLeadingSign,System.Globalization.CultureInfo.InvariantCulture,out var value)&&value.ToString(System.Globalization.CultureInfo.InvariantCulture)==slice&&Matches(parts,plain,part+1,text,end))return true;
+                if(end-at>11)return false;
+            }
+            return false;
+        }
         var start=at;if(string.CompareOrdinal(text,at,MinusText,0,MinusText.Length)==0&&text.Length-at>=MinusText.Length)at+=MinusText.Length;
         for(var end=at;;)
         {
             var d=Array.FindIndex(DigitText,x=>text.Length-end>=x.Length&&string.CompareOrdinal(text,end,x,0,x.Length)==0);if(d<0)return false;end+=DigitText[d].Length;
             var slice=text.Substring(start,end-start);
-            if(int.TryParse(ToAscii(slice),out var value)&&Sys4NativeOperandText.IntegerText(value)==slice&&Matches(parts,part+1,text,end))return true;
+            if(int.TryParse(ToAscii(slice),out var value)&&Sys4NativeOperandText.IntegerText(value)==slice&&Matches(parts,plain,part+1,text,end))return true;
             if(end-start>40)return false;
         }
     }

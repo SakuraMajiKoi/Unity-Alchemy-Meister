@@ -77,6 +77,23 @@ internal sealed partial class Sys4NativeSurfaceTransitionQueue
         finally{enqueueDepth--;}
     }
 
+    // 004869E0 (0x250): the same tree, target step and record type as 0x251; mode 0 with an angle instead of a center.
+    internal void Enqueue250(int[] n,Action<int> prepareTarget)
+    {
+        if(n==null||n.Length!=10)throw new ArgumentException("250 requires ten operands.");
+        enqueueDepth++;
+        try
+        {
+            prepareTarget(n[1]);
+            if(!commands.TryGetValue(n[0],out var old))preparedKeys=null;
+            var payload=old.Type3??new Sys4NativeQueueType3.Command(n[0]);
+            Sys4NativeQueueType3.Write250(payload,n);
+            commands[n[0]]=new Command(n[0],0,n[8],n[9],n[1],n[2],n[3],old.FirstB18,old.CountB20,payload);
+            manager?.MarkCommandCreated();
+        }
+        finally{enqueueDepth--;}
+    }
+
     // 004862B0:the target step (004862BB..004862FA,see Sys4NativeQueueTargetPreparation) precedes the record
     // write even when replacing an existing key;004863C5 then sets B574=1 unconditionally (also on replacement).
     internal void Enqueue(int key,int surface,int firstA,int countA,int firstB,int countB,

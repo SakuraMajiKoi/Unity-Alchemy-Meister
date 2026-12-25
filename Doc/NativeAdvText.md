@@ -168,7 +168,10 @@ Evidence manifest: `Tools/Artifacts/CombatC3Animated/NativeRuby507Acceptance.jso
 - **`45E4E0` blank:** 47BA80 geometry (zero size returns) and the 47E580 lock (failure returns silently). A 0x20 only measures (BlankExtentMode = 1 → 404DA0) into its local pen, then unlocks (47E600); it draws no pixels.
 - **Fields:**
   - 355DC = 0, written by 58C10 @00458ECC; its other writers, 0x2BE (00423320) and 4596F0, are not modelled.
-  - 355E8 = 0; constructor 588D0 @00458A70 is its only writer.
+  - 355E8 = `RubyShiftMode`, which is **1 in this game** (corrected 25 December 2026). Constructor 588D0 @00458A70 clears it; startup 00415A20 @00415C12-00415C1D then stores `message:RubyShiftMode` at engine+49F20, and the font object starts at engine+14938. SYS4INI `RUBYSHIFTMODE=1` reaches that key through 00473780 @00474695-004746BA; the engine default is 0.
+    - Rejected claim: "355E8 = 0; the constructor is its only writer". That scan looked only for the offset 355E8 and missed the address relative to the engine object.
+    - All 11 readers were read with the value 1 (4506BF, 450CBF, 45600B, 456256, 456C7B, 456D2A, 45773E, 45925B, 4593F5, 45A284, 45A453): each skips a shift, and none has code of its own for that case. So the shifts by 56C described here for 355E8 = 0 never happen in this game.
+    - The change is in patch `Tools/Artifacts/Web966/web-ruby.patch`; state and limits: [EngineNotesWebsite966](EngineNotesWebsite966.md).
   - 355C8 is 44EFE0's scaled copy of 50C (lfHeight = 355D4, lfWidth = 355D0).
 - **`450AC0` reveal:** the loop continues while the revealed record's flag is 1, so a line's ruby records reveal in one pass after its base glyphs. A flagged record skips the 55C bottom (+56C) adjustment. When 355E8 = 0 and 55C = 3, its top and bottom are reduced by 56C and its y by 56C/355E4.
 - **`00411A40` fall-through bits:** 00412048 (0x4000 voice restoration) and 004120B1 (0x200 BGM fade) fall through to 004127D1 in the same pass (EAX reloaded at 00412445). The canonical wait therefore admits them; they are serviced by the pass-prologue `PollNativeBgm`. Every other bit stays exclusive. Independent Haiku review (static), checked by the primary.

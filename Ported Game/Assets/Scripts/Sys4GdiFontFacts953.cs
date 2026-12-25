@@ -126,6 +126,7 @@ internal sealed class Sys4GdiFontFacts953
     internal static Scope Begin(bool all=false)
     {
         if(current!=null||DiagnosticOriginal953)return default;
+        if(all)Sys4CanonicalLoadAhead965.JoinFonts(); // 965: a helper that prepares this load's fonts has the store
         var facts=Interlocked.Exchange(ref idle,null);
         // The previous scope's sample check. If it could not run, nothing of that store is used again.
         if(facts!=null)try{facts.Join();}catch(Exception){facts=null;}

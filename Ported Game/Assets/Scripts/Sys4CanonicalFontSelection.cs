@@ -47,28 +47,22 @@ internal sealed class Sys4CanonicalFontSelection
         session.MissingTransition=OnMissing;
     }
 
-    private string GlobalString(uint index)=>vm.TryGetGlobalString(index,out var value)?value:"";
-    private bool CatalogPresent(string face){if(string.IsNullOrEmpty(face))return false;var b=Sys4TextEncoding.ShiftJis.GetBytes(face);return graph.Catalog.FindAnsi(b,b.Length)>=0;}
+    // The configured faces 0x279/0x27A and the chooser's face 0x2262 as the VM has them now.
+    internal static string[] Configured965(Sys4Vm vm)=>new uint[]{0x279,0x27A,0x2262}.Select(index=>vm.TryGetGlobalString(index,out var value)?value:"").ToArray();
 
     internal bool OnMissing(Sys4NativeFontTransitionKey key)
     {
-        if(key.Kind==2&&!CatalogPresent(key.Face))return false; // absent family stays fail-closed (native logging policy unrecovered)
+        if(key.Kind==2&&!Sys4CanonicalFonts.Present965(graph.Catalog,key.Face))return false; // absent family stays fail-closed (native logging policy unrecovered)
         Require(graph.Count<GraphNodeBound,"bounded development font graph");using var facts953=Sys4GdiFontFacts953.Begin();
         var watch=System.Diagnostics.Stopwatch.StartNew();var list=vm.IsExecutingScript(selfont);int regionFaces=0,regionVisited=0;
         var begin=graph.BeginExtension();
         try
         {
-            string From(string stage,string[] faces)=>stage+":"+string.Join(",",new[]{key.From,key.Kind,key.Size,key.Weight,key.Aspect})+":"+Sys4CanonicalFonts.Key963(key.Face)+":"+string.Join(",",fonts.ClosureSizes)+":"+string.Join(",",fonts.ClosureWeights)+":"+string.Join(",",fonts.ClosureAspects)+":"+string.Join("/",faces.Select(Sys4CanonicalFonts.Key963));
             if(list)graph.PrepareCanonicalTransition(key.From,key.Kind,key.Size,key.Weight,key.Aspect,key.Face);
             else
             {
-                var faces=fonts.ClosureFaceNames.Concat(new[]{GlobalString(0x279),GlobalString(0x27A),GlobalString(0x2262),key.Face}).Where(CatalogPresent).Distinct(StringComparer.Ordinal).OrderBy(f=>f,StringComparer.Ordinal).ToArray();
-                // 963: a load that reaches the same region from the same kept graph takes the kept region.
-                regionVisited=graph.Stage963(From("region",faces),()=>
-                {
-                    var start=graph.PrepareCanonicalTransition(key.From,key.Kind,key.Size,key.Weight,key.Aspect,key.Face);
-                    return new[]{new[]{Sys4CanonicalFonts.CloseOver(graph,new[]{start},fonts.ClosureSizes,fonts.ClosureWeights,fonts.ClosureAspects,faces,RegionBound).Count}};
-                })[0][0];regionFaces=faces.Length;
+                var faces=Sys4CanonicalFonts.RegionFaces965(graph.Catalog,fonts.ClosureFaceNames,Configured965(vm),key.Face);
+                regionVisited=Sys4CanonicalFonts.Region965(graph,key,fonts.ClosureSizes,fonts.ClosureWeights,fonts.ClosureAspects,faces);regionFaces=faces.Length;
             }
         }
         finally{graph.Seal();}

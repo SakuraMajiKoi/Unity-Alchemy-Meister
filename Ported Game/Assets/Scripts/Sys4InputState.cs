@@ -153,6 +153,15 @@ public sealed partial class Sys4InputState
         }
     }
 
+    // 966: 0048DD90 WM_MOUSEWHEEL. While the manager waits (A5198 & 0x90100000) a wheel message becomes an
+    // action bit and never reaches 1C34. Removes and returns what arrived after the given level of 1C34.
+    internal int TakeWheelDeltaAfter966(int level)
+    {
+        var value = unchecked(PendingWheelDelta - level);
+        PendingWheelDelta = level;
+        return value;
+    }
+
     public int ConsumeWheelDelta()
     {
         var value = PendingWheelDelta;

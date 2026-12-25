@@ -3,7 +3,6 @@ using System;
 using System.IO;
 using System.Collections.Generic;
 using System.Buffers.Binary;
-using System.Security.Cryptography;
 namespace Kamidori.Scripting
 {
 //Development-only opaque thumbnail capability. File handles are read-only,
@@ -43,7 +42,7 @@ internal sealed class Sys4NativeSaveThumbnail735
         {
             var bytes=new byte[Sys4NativeSaveThumbnail955.FileBytes];int got=0;
             while(got<bytes.Length){int n=file.Read(bytes,got,bytes.Length-got);if(n==0)return -1;got+=n;}
-            string sha;using(var hash=SHA256.Create())sha=BitConverter.ToString(hash.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();
+            string sha=BitConverter.ToString(Sys4Sha256Bytes961.Hash(bytes)).Replace("-","").ToLowerInvariant();
             if(wanted!=AnyPicture959&&wanted!=sha)return -1;
             if(!pictures959.TryGetValue(sha,out int token))
             {token=PictureTokens+pictures959.Count;adopt959!(token,Sys4NativeSaveThumbnail955.Decode(bytes),sha);pictures959.Add(sha,token);}
@@ -61,7 +60,7 @@ internal sealed class Sys4NativeSaveThumbnail735
     internal readonly struct Header
     {
         internal readonly int Width,Height;internal readonly string Key;
-        internal string Sha256{get{using var hash=SHA256.Create();return BitConverter.ToString(hash.ComputeHash(Convert.FromBase64String(Key))).Replace("-","").ToLowerInvariant();}}
+        internal string Sha256{get{return BitConverter.ToString(Sys4Sha256Bytes961.Hash(Convert.FromBase64String(Key))).Replace("-","").ToLowerInvariant();}}
         internal Header(int width,int height,string key){Width=width;Height=height;Key=key;}
     }
     internal Header ReadHeader(FileStream file)

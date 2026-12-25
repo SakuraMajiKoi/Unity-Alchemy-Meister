@@ -3,12 +3,31 @@
     "type": "command",
     "command": "python -I Tools/Automation/Usage-Status.py --statusline"
   },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Monitor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I -S -B \"$CLAUDE_PROJECT_DIR/Tools/Automation/Guard-AgentCommands.py\"",
+            "shell": "bash",
+            "timeout": 20,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  },
   "permissions": {
     "deny": [
       "Edit(/Original Translated Game/**)",
       "Edit(/Original Save Games/**)",
       "Edit(/Ported Game/Original Game/**)",
       "Edit(/Doc/Readable_BIN_Files/**)",
+      "Edit(/Tools/Automation/Guard-AgentCommands.py)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/.claude/settings.local.json)",
       "Bash(git reset --hard:*)",
       "Bash(git clean:*)",
       "Bash(git checkout -- :*)",

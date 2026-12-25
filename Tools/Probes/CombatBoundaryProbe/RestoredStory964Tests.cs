@@ -5,7 +5,8 @@ using Kamidori.Scripting;
 // A story reached by play from a loaded original save, in the ordinary form:
 // its text, pictures and voices run as in a session from the Title (user
 // decision 2026-12-24). Prints numeric ids, offsets, counts and states only.
-// selection: <slot>[:<town row>][:scene=<id>][:filter] or <slot>:admission
+// noslide: the event chosen with FLAGS964=FEC10=<event> does not reach the slide blur of its script.
+// selection: <slot>[:<town row>][:scene=<id>][:filter][:mutevoice][:noslide] or <slot>:admission
 internal static class RestoredStory964Tests
 {
     internal static void Run(string root,string output,string selection)
@@ -15,7 +16,7 @@ internal static class RestoredStory964Tests
         ThreadPool.GetMaxThreads(out int maxWorkers,out int maxIo);ThreadPool.SetMinThreads(Math.Min(256,maxWorkers),Math.Min(256,maxIo));
         MenuEntries957Tests.Restore(root,Path.Combine(output,"Save"+slot),slot,(client,mode)=>
         {
-            var p=new MenuEntries957Tests.Player(client);try{result=part.Contains("admission")?Admission(client):Play(client,p,row,scene,filter,part.Contains("mutevoice"));}
+            var p=new MenuEntries957Tests.Player(client);try{result=part.Contains("admission")?Admission(client):Play(client,p,row,scene,filter,part.Contains("mutevoice"),part.Contains("noslide"));}
             finally{var s=client.Session.RestoredStory964;Console.WriteLine("AT "+client.Session.Core.Vm.NativeRestoreActiveSource857+" faulted="+client.Session.Core.Vm.NativeRestoreFaulted817+(s==null?"":" admitted="+string.Join(",",s.Admitted)+" pictures="+s.Pictures+" pictureWorst="+s.PictureWorstMilliseconds.ToString("F1")+" preparationWorst="+s.PreparationWorstMilliseconds.ToString("F0")));
                 foreach(var x in p.Slow.OrderByDescending(x=>double.Parse(x[(x.IndexOf(" ms=")+4)..].Split(' ')[0],System.Globalization.CultureInfo.InvariantCulture)).Take(8))Console.WriteLine("SLOW "+x);}
             p.Detach();
@@ -41,7 +42,13 @@ internal static class RestoredStory964Tests
         Check(refused.Count==0,"every story and registered scene is prepared: "+refused.Count+" refused");
         return "events="+s.Adv.EventScenarios946.Count+" sc5300="+string.Join(",",end)+" registered="+scenes.Length+" seconds="+clock.Elapsed.TotalSeconds.ToString("F1");
     }
-    internal static string Play(Sys4CanonicalRestoreClient832 client,MenuEntries957Tests.Player p,int row,int scene=0,bool filter=false,bool mute965=false)
+    // The lines that SHOWCC left for MES (global strings 2340..): length, number of ASCII characters, prepared by name, templates that fit. No text.
+    private static string Texts965(Sys4CanonicalSession s)
+    {
+        var all=(System.Collections.IDictionary)typeof(Sys4Vm).GetField("_globalStrings",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)!.GetValue(s.Core.Vm)!;var d=s.Direct!;var made=new Sys4PreparedNativeDirectText.PreparedNumericTemplates(d.NumericTemplates,Sys4CanonicalDirectText.IntegerSlot,Sys4CanonicalDirectText.PlainSlot965);int count=s.Core.Vm.TryGetGlobalInteger(0x137130,out int n)?n:0;
+        return "textsAtDraw="+d.Missing965+" worst="+d.MissingWorstMilliseconds965.ToString("F1")+"ms templates="+d.NumericTemplates.Count+"/"+d.NumericTemplates.Count(x=>x.Contains(Sys4CanonicalDirectText.PlainSlot965))+" lines="+string.Join(" ",Enumerable.Range(0,Math.Min(count,8)).Select(k=>all[(uint)(0x2340+k)] is string x?x.Length+"/"+x.Count(c=>c<128)+"/"+d.Strings.Contains(x)+"/"+Enumerable.Range(0,made.Parts.Length).Count(q=>Sys4PreparedNativeDirectText.Matches(made.Parts[q],made.Plain965[q],0,x,0)):"none"));
+    }
+    internal static string Play(Sys4CanonicalRestoreClient832 client,MenuEntries957Tests.Player p,int row,int scene=0,bool filter=false,bool mute965=false,bool noSlide965=false)
     {
         var s=client.Session;var vm=s.Core.Vm;int G(uint k)=>vm.TryGetGlobalInteger(k,out int n)?n:0;void Check(bool ok,string why){if(!ok)throw new InvalidDataException("Story964: "+why);}
         var pixels=new byte[Sys4CanonicalDeviceStack.Width*Sys4CanonicalDeviceStack.Height*4];
@@ -60,6 +67,8 @@ internal static class RestoredStory964Tests
             if(!now)return;if(i.Opcode is 0x6E or 0x196)texts++;else if(i.Opcode==0xC4){voices++;if(vm.AudioState.SuppressVoicePresentationRequests)muted++;if(vm.AudioState.SuppressVoicePresentationRequests!=Hidden())leaks++;}else if(i.Opcode is 0x1F9 or 0x249)images++;else if(i.Opcode==0x20F)saves++;
         }
         bool wipe=scene!=0&&vm.ExternalScriptResolver!=null&&Sys4ScriptParser.Parse(s.Vfs.ResolveNumeric(scene).ReadAllBytes()).Instructions.Any(i=>i.Opcode==0x24F);var wiped=wipe?StripWipe24FTests.Watch(s):null;
+        bool slide=scene!=0&&vm.ExternalScriptResolver!=null&&Sys4ScriptParser.Parse(s.Vfs.ResolveNumeric(scene).ReadAllBytes()).Instructions.Any(i=>i.Opcode==0x250);var slid=slide?SlideBlur250Tests.Watch(s):null;
+        var formatted=new List<string>();vm.ManagedInstruction+=(_,i)=>{if(i.Opcode==0x1C8)formatted.Add(vm.NativeRestoreActiveSource857+"@"+i.ByteOffset.ToString("X")+"="+vm.ReadReplayOperand698(i.Argument(1)));};
         // mutevoice: the voice switch of every character is off, as CONFIG4 leaves it (table 2C84, 1000 entries in INITCONFIG).
         int marks965=0,silent965=0;bool voiced965=false;if(mute965)for(uint k=0;k<1000;k++)vm.SetGlobalInteger(0x2C84+k,1);
         vm.ManagedInstruction+=(_,i)=>{if(voiced965)silent965+=vm.VoiceTextPlaybackState.NativeSoundField56C965;voiced965=i.Opcode==0xC4;if(i.Opcode==0x1D5)marks965++;};
@@ -70,7 +79,7 @@ internal static class RestoredStory964Tests
         while(true)
         {
             if(clock.Elapsed.TotalSeconds>limit)throw new TimeoutException("story at "+p.last+"@"+t0.StopByteOffset.ToString("X")+" op="+t0.StopOpcode.ToString("X")+" label="+t0.StopLabel+" reason="+t0.StopReason+" interactive="+vm.InteractiveMessageWaits+" pass="+pass+" same="+same+" ack="+vm.TextState.MessageAcknowledgementPending+" pending="+client.Game.CanonicalWorkPending+" route="+string.Join(">",route.TakeLast(12))+" texts="+texts+" event="+G(0xFEC10)+" waits="+vm.NativeMessageWaitCompletions);
-            Sys4VmTrace t;try{t=p.Step();}catch(Exception)when(wiped!=null){string seen;try{seen=wiped();}catch(InvalidDataException e){seen=e.Message;}Console.WriteLine("WIPE before the stop: "+seen);throw;}pass++;t0=t;if(pass%40==0&&s.RestoredStory964?.Running==true){bool lit=Lit()>0;if(Hidden()){hidden++;if(lit)leaks++;}else{samples++;if(lit)shown++;}}
+            Sys4VmTrace t;try{t=p.Step();}catch(Exception)when(wiped!=null||slid!=null){foreach(var watch in new[]{wiped,slid}){if(watch==null)continue;string seen;try{seen=watch();}catch(InvalidDataException e){seen=e.Message;}Console.WriteLine("EFFECT before the stop: "+seen);}throw;}finally{if(formatted.Count>0&&t0!=null&&vm.NativeRestoreFaulted817)Console.WriteLine("NUMBER1C8 before the stop: "+string.Join(" ",formatted)+" "+Texts965(s));}pass++;t0=t;if(pass%40==0&&s.RestoredStory964?.Running==true){bool lit=Lit()>0;if(Hidden()){hidden++;if(lit)leaks++;}else{samples++;if(lit)shown++;}}
             if(entered&&!s.RestoredStory964!.Running){if(t.StopOpcode==0xC8&&p.last!="SYSTEM4.BIN")away++;if(away>200){at=p.Settle();if(!s.RestoredStory964.Running)break;}}else away=0;
             // An ordinary place that the story opened (a shop) is controllable play: the right button leaves it.
             if(s.RestoredStory964?.Running==true&&t.StopOpcode==0xC8&&p.last!="SYSTEM4.BIN"){if(++held>200&&left<8){Console.WriteLine("INSIDE "+p.last+"@"+t.StopByteOffset.ToString("X")+" mode="+G(0));p.Press(true);held=0;left++;continue;}}else held=0;
@@ -83,6 +92,8 @@ internal static class RestoredStory964Tests
         Console.WriteLine("STORY seconds="+clock.Elapsed.TotalSeconds.ToString("F1")+" passes="+pass+" texts="+texts+" opaqueReads="+vm.OpaqueNativeTextReads698+" voices="+voices+"/"+muted+" shown="+shown+"/"+samples+" hidden="+hidden+" leaks="+leaks+" images="+images+" pictures="+story.Pictures+" targets="+story.Targets+" left="+left+" event="+G(0xFEC10)+" acknowledged="+vm.NativeMessageWaitCompletions+" route="+string.Join(">",route.Take(60)));
         Console.WriteLine("VOICE965 marks="+marks965+" silent="+silent965+"/"+voices);Check(marks965==silent965&&(!mute965||marks965>0),"every marked voice is silent and no other");
         Console.WriteLine("PLAINWAIT965 0xFA waits="+vm.NativePlainWaits965+" skips="+vm.NativePlainWaitSkips965+" indicatorDraws="+vm.NativeAdvText!.WaitIndicatorDrawCount);
+        if(formatted.Count>0)Console.WriteLine("NUMBER1C8 "+string.Join(" ",formatted)+" "+Texts965(s));
+        if(slid!=null&&!noSlide965)Console.WriteLine("SLIDE "+slid());
         if(wiped!=null)Console.WriteLine("WIPE "+wiped());
         bool registered=scene!=0;Check(!registered||swapped&&story.Admitted.Contains(scene),"the scene was the scheduled call");
         // The filter hides a registered scene only while it runs; everything else is presented as in a session from the Title.

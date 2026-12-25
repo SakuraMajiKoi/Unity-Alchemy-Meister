@@ -67,6 +67,13 @@ internal static class Sys4CanonicalScriptClosure
     internal static void Prepare(Sys4Vm vm, IReadOnlyVfs vfs, Sys4Script system4, Dictionary<int, Sys4ResolvedScript> scripts, SortedSet<int> unparsable, SortedSet<int> localTableTargets,
         Sys4NativeConstructorRandom? constructorRandom, Func<int, Sys4ResolvedScript?> scenarioBoundary, Options o)
     {
+        var rest = First966(vm, vfs, system4, scripts, constructorRandom, o); if (rest == null) return;
+        rest.Read(vm.ExternalScriptResolver!, scripts, unparsable, localTableTargets);
+        Finish966(vm, scripts, scenarioBoundary, o);
+    }
+    // 966: everything up to LOGO, the scripts that run before and during the disclaimer. They are the first of the closure in its order.
+    internal static Rest966? First966(Sys4Vm vm, IReadOnlyVfs vfs, Sys4Script system4, Dictionary<int, Sys4ResolvedScript> scripts, Sys4NativeConstructorRandom? constructorRandom, Options o)
+    {
         vm.ExternalScriptResolver = id =>
         {
             o.ScriptAdmission?.Invoke(id);
@@ -90,7 +97,7 @@ internal static class Sys4CanonicalScriptClosure
                 vm.PrepareNativeScriptPreload(unchecked((int)item.Argument(1).RawValue), vm.ExternalScriptResolver(unchecked((int)item.Argument(0).RawValue)));
             }
         }
-        if (!o.FollowInit2) return;
+        if (!o.FollowInit2) return null;
         Require(o.PrepareSharedCanvas, "INIT2 frontier requires authored shared canvas");
         foreach (var call in system4.Instructions.Where(i => i.ByteOffset <= Init2CallOffset && i.Opcode == 3 && i.ArgumentCount == 1 && i.Argument(0).Type == 0)) vm.ExternalScriptResolver(unchecked((int)call.Argument(0).RawValue));
         var pending = new Queue<int>(); var seen = new HashSet<int>(); pending.Enqueue(LiteralCall(system4, Init2CallOffset));
@@ -103,15 +110,67 @@ internal static class Sys4CanonicalScriptClosure
             foreach (var call in Sys4ScriptSources953.Calls(resolved.Script).LiteralCalls) pending.Enqueue(call);
         }
         if (o.PrepareOpening) vm.ExternalScriptResolver(Sys4CanonicalColdResources.LogoResource);
-        if (o.FollowOp) vm.ExternalScriptResolver(o.OpResource);
-        if (o.FollowTitle) { vm.ExternalScriptResolver(o.InitResource); vm.ExternalScriptResolver(o.TitleResource); }
+        return new Rest966(vfs, system4, o, pending, seen);
+    }
+    // While the rest is missing only the first scripts resolve; another one is refused, never read here.
+    internal static void FirstOnly966(Sys4Vm vm, Dictionary<int, Sys4ResolvedScript> scripts, Options o) => vm.ExternalScriptResolver = id =>
+    {
+        o.ScriptAdmission?.Invoke(id);
+        return scripts.TryGetValue(id, out var cached) ? cached : throw new NotSupportedException("Script " + id + " was called before the rest of the start was prepared");
+    };
+    // 966: the rest of the closure, read by a helper into lists of its own. The owner thread then adds the scripts in the same order and tells the
+    // observers. The helper sees the immutable game files, the parsed scripts and the constant admission tables only.
+    internal sealed class Ahead966
+    {
+        private readonly List<(int Id, Sys4CanonicalBootstrapInputs.Identity? Identity, VfsEntry Entry, byte[] Bytes, Sys4ResolvedScript Script)> read = new();
+        private readonly SortedSet<int> refused = new(), tables = new(); private readonly Options o;
+        internal System.Threading.Tasks.Task Work { get; }
+        private volatile bool stopped;
+        internal void Stop() => stopped = true; // closed during the start: no further script is read; the lists are never adopted
+        internal Ahead966(Rest966 rest, IReadOnlyDictionary<int, Sys4ResolvedScript> first)
+        {
+            o = rest.O; var vfs = rest.Vfs; Require(o.ReadScript820 == null, "a helper reads the ordinary sources only");
+            var known = new Dictionary<int, Sys4ResolvedScript>(); foreach (var p in first) known.Add(p.Key, p.Value);
+            Work = System.Threading.Tasks.Task.Run(() => rest.Read(id =>
+            {
+                if (stopped) throw new OperationCanceledException("The start was closed");
+                o.ScriptAdmission?.Invoke(id);
+                if (known.TryGetValue(id, out var cached)) return cached;
+                var entry = vfs.ResolveNumeric(id); var bytes = entry.ReadAllBytes(); var made = new Sys4ResolvedScript(id, entry.LogicalId, Sys4ScriptSources953.Parse(id, entry.LogicalId, bytes));
+                read.Add((id, o.ScriptIdentities == null ? null : new Sys4CanonicalBootstrapInputs.Identity(entry, bytes), entry, bytes, made)); known.Add(id, made); return made;
+            }, known, refused, tables));
+        }
+        // Owner thread, after Work has ended. The helper's failure is reported here.
+        internal IEnumerable<int> Adopt(Dictionary<int, Sys4ResolvedScript> scripts, SortedSet<int> unparsable, SortedSet<int> localTableTargets)
+        {
+            if (!Work.IsCompleted) throw new TimeoutException("Script preparation deadline");
+            Work.GetAwaiter().GetResult(); var n = 0;
+            foreach (var r in read)
+            {
+                if (r.Identity != null) o.ScriptIdentities!.Record(r.Script.Script, r.Id, r.Identity);
+                o.ScriptParsed?.Invoke(r.Id, r.Entry, r.Bytes, r.Script.Script);
+                scripts.Add(r.Id, r.Script); if (++n % 64 == 0) yield return n;
+            }
+            unparsable.UnionWith(refused); localTableTargets.UnionWith(tables);
+        }
+    }
+    internal sealed class Rest966
+    {
+    internal readonly IReadOnlyVfs Vfs; internal readonly Options O; private readonly Sys4Script system4; private readonly Queue<int> pending; private readonly HashSet<int> seen;
+    internal Rest966(IReadOnlyVfs vfs, Sys4Script system4, Options o, Queue<int> pending, HashSet<int> seen) { Vfs = vfs; this.system4 = system4; O = o; this.pending = pending; this.seen = seen; }
+    // Once, by one thread: resolve reads a script and adds it to scripts.
+    internal void Read(Func<int, Sys4ResolvedScript> resolve, IReadOnlyDictionary<int, Sys4ResolvedScript> scripts, SortedSet<int> unparsable, SortedSet<int> localTableTargets)
+    {
+        var o = O; var vfs = Vfs;
+        if (o.FollowOp) resolve(o.OpResource);
+        if (o.FollowTitle) { resolve(o.InitResource); resolve(o.TitleResource); }
         // TITLE item0 call-script GAMESTART: cold immutable preparation of its literal call closure; dynamic targets stay unprepared.
         // CALCCC 0x1A4 call-script local-ptr1 dispatches the authored global table 3D4260..3D427F (32 entries; INIT2 writes 3D4260=17699 CCINIT);
         // its literal table writes in prepared scripts join the cold closure. Entries outside the effective VFS stay unprepared (fail closed).
         if (o.PrepareTitleImages)
         {
             pending.Enqueue(Sys4CanonicalColdResources.GameStartResource);
-            if(o.PrepareRoomOverview689)pending.Enqueue(Sys4CanonicalRoomPreparation689.Resource(vm.ExternalScriptResolver(o.TitleResource).Script,vfs));
+            if(o.PrepareRoomOverview689)pending.Enqueue(Sys4CanonicalRoomPreparation689.Resource(resolve(o.TitleResource).Script,vfs));
             //Native skip cancellation dispatches the catalogue CALLBACK_SETTING
             //owner (17625), outside authored call-script edges; prepare it cold.
             Require(vfs.ResolveNumeric(17625).LogicalId=="CALLBACK_SETTING.BIN","native settings callback catalogue identity");
@@ -124,7 +183,7 @@ internal static class Sys4CanonicalScriptClosure
             // INITCONFIG/2, DRAW*, READICON, SELFONT) joins the cold closure. TITLE's other menu entries (SAVE, ROOM: protected collection) stay unprepared/fail closed.
             if (o.FollowConfig)
             {
-                var configResource = LiteralCall(vm.ExternalScriptResolver(o.TitleResource).Script, TitleConfigCallOffset);
+                var configResource = LiteralCall(resolve(o.TitleResource).Script, TitleConfigCallOffset);
                 Require(vfs.ResolveNumeric(configResource).LogicalId == "CONFIG.BIN", "TITLE 0xF7C literal call-script CONFIG.BIN");
                 pending.Enqueue(configResource);
             }
@@ -161,7 +220,7 @@ internal static class Sys4CanonicalScriptClosure
                 {
                     var scriptResource = pending.Dequeue(); if (!seen.Add(scriptResource)) continue;
                     if(o.ColdScriptAllowed!=null&&!o.ColdScriptAllowed(scriptResource))continue;
-                    Sys4ResolvedScript resolvedClosure; try { resolvedClosure = vm.ExternalScriptResolver(scriptResource); } catch (Sys4FormatException) { unparsable.Add(scriptResource); continue; }
+                    Sys4ResolvedScript resolvedClosure; try { resolvedClosure = resolve(scriptResource); } catch (Sys4FormatException) { unparsable.Add(scriptResource); continue; }
                     foreach (var call in Sys4ScriptSources953.Calls(resolvedClosure.Script).LiteralCalls) pending.Enqueue(call);
                 }
                 // SYSTEM4 call-script global-int[g] (0x13E0 global4F6) joins with SYSTEM4's own literal writes (0xC14 writes 109 on the New Game path).
@@ -189,6 +248,10 @@ internal static class Sys4CanonicalScriptClosure
                         && !seen.Contains(unchecked((int)i.Argument(1).RawValue))) pending.Enqueue(unchecked((int)i.Argument(1).RawValue));
             }
         }
+    }
+    }
+    internal static void Finish966(Sys4Vm vm, Dictionary<int, Sys4ResolvedScript> scripts, Func<int, Sys4ResolvedScript?> scenarioBoundary, Options o)
+    {
         // SYSTEM4 0x13E0 call-script global4F6 loads the scheduled scenario synchronously (loader 0040E6B0 parses at call time): a SCINIT event-table
         // scenario or a registered scene is prepared at that boundary (scenarioBoundary); anything else stays unprepared and fails closed.
         vm.ExternalScriptResolver = id =>

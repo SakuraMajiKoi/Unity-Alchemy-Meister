@@ -54,10 +54,15 @@ internal sealed class Sys4NativeQueueType3
     {
         if (n == null || n.Length != 10) throw new ArgumentException("0x250 requires ten operands.");
         var c = Ensure(n[0]);
+        Write250(c, n);
+        return c;
+    }
+    internal static void Write250(Command c, int[] n)
+    {
+        if (n == null || n.Length != 10 || c.Key != n[0]) throw new ArgumentException("250 payload/key mismatch.");
         c.Start4 = 0; c.Delay8 = n[8]; c.DurationC = n[9]; c.Target10 = n[1]; c.RangeStart14 = n[2]; c.Count1C = n[3]; c.Mode34 = 0;
         c.Start40[0] = n[4]; c.Start40[1] = 0; c.Start40[2] = 0; c.Start40[3] = n[5];
         c.End50[0] = n[6]; c.End50[1] = 0; c.End50[2] = 0; c.End50[3] = n[7];
-        return c;
     }
     private Command Ensure(int key)
     {

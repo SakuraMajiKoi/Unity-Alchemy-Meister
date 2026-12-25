@@ -90,6 +90,14 @@ internal static class Sys4IndexReader
             checked((int)ReadU32(data,triple)));
         return ReadStartupIntegerBlob(blob,wantedKey);
     }
+    // For several settings of one file: decompress once, then ReadStartupIntegerBlob.
+    internal static byte[] ReadStartupBlob(byte[] data)
+    {
+        if(data.Length<16||Encoding.ASCII.GetString(data,0,4)!="S4IC")
+            throw new InvalidDataException("Startup settings require an S4IC catalog.");
+        var triple=FindCompressionTriple(data);
+        return Lzss.Decompress(data.AsSpan(triple+12,checked((int)ReadU32(data,triple+8))),checked((int)ReadU32(data,triple)));
+    }
     internal static int? ReadStartupIntegerBlob(byte[] blob,string wantedKey)
     {
         var raw=ReadStartupValueBlob(blob,wantedKey);

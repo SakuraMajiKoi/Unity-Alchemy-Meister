@@ -225,7 +225,7 @@ internal sealed class Sys4DevelopmentSaves956
         try{Finish(false);}finally{closed=true;log("CANONICAL_SAVE956_CLOSED stopped="+store.Close(10000));}
     }
     private static string Hash(byte[] bytes)
-    {using var sha=System.Security.Cryptography.SHA256.Create();return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();}
+    =>BitConverter.ToString(Sys4Sha256Bytes961.Hash(bytes)).Replace("-","").ToLowerInvariant();
     // GetLocalTime: year, month, day of week, day, hour, minute, second, millisecond.
     private static ushort[] ReadLocalTime()
     {

@@ -1,7 +1,6 @@
 #nullable enable
 using System;
 using System.IO;
-using System.Security.Cryptography;
 
 namespace Kamidori.Scripting
 {
@@ -41,7 +40,7 @@ internal sealed class Sys4NativeSharedProfile952
             if(readTextFile.Length>maximumInputBytes)throw new InvalidDataException("Read-text input exceeds caller budget.");
             Sys4NativeSharedRefusal952.Require(Sys4NativeReadTextPacket952.FromFile(readTextFile,gameId).Intact!=false,Sys4NativeSharedField952.ReadTextFlags,"the read-text file is damaged");
             text=Sys4NativeReadTextDb.CreateFreshNativeCandidate710(Sys4NativeReadTextFile710.Read(readTextFile,gameId)).Capture764(maximumMapBytes);
-            using var hash=SHA256.Create();textHash=BitConverter.ToString(hash.ComputeHash(readTextFile)).Replace("-","").ToLowerInvariant();
+            textHash=BitConverter.ToString(Sys4Sha256Bytes961.Hash(readTextFile)).Replace("-","").ToLowerInvariant();
         }
         return new Sys4NativeSharedProfile952(maps,catalog,text,Sys4NativeSharedOrigin952.AtStart(maps?.SourceSha256,textHash));
     }

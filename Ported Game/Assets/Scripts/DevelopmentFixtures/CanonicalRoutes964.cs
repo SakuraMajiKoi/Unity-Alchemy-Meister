@@ -48,6 +48,38 @@ internal sealed class CanonicalRightClick964
         held=(held+1)%(3*Part);input(new Sys4InputSnapshot(true,false,held/Part==1,false,4,4));
     }
 }
+// 966: one turn of the wheel upwards at a waiting story line opens the message log; a right click closes it, and the same line waits again.
+// The host delivers a turn once: Once() gives the snapshot of the next pass.
+internal sealed class CanonicalStoryWheel966
+{
+    private const string Log="HISTORY.BIN",Waiting="native-message-wait-pending";
+    private readonly Sys4Vm vm;private readonly CanonicalPress964 press;private readonly System.Diagnostics.Stopwatch clock=new System.Diagnostics.Stopwatch();
+    private Sys4InputSnapshot input=Sys4InputSnapshot.AvailableIdle;private int stage,completions,offset;private string script="";
+    internal double OpenMs{get;private set;}=-1;internal bool Completed=>stage==4;
+    internal CanonicalStoryWheel966(Sys4CanonicalSession session){vm=session.Core.Vm;press=new CanonicalPress964(snapshot=>input=snapshot);}
+    internal Sys4InputSnapshot Once(){var now=input;if(now.WheelDelta!=0)input=Sys4InputSnapshot.AvailableIdle;return now;}
+    internal void Step(Sys4VmTrace t)
+    {
+        if(Completed)return;
+        if(stage>0&&vm.NativeMessageWaitCompletions!=completions)throw new InvalidOperationException("The message advanced under its log.");
+        if(stage==0)
+        {
+            if(t.StopLabel!=Waiting)return;
+            completions=vm.NativeMessageWaitCompletions;offset=t.StopByteOffset;script=t.ActiveScriptName??"";
+            input=new Sys4InputSnapshot(true,false,false,false,4,4,wheelDelta:120);clock.Restart();stage=1;return;
+        }
+        if(stage==1)
+        {
+            if(OpenMs<0&&t.ActiveScriptName==Log&&t.StopOpcode==0xC8)OpenMs=clock.Elapsed.TotalMilliseconds;
+            if(!CanonicalPress964.Deciding(t)||!press.Settled(t))return;
+            if(t.ActiveScriptName!=Log)throw new InvalidOperationException("The wheel opened "+t.ActiveScriptName+", not the message log.");
+            press.Start(true);stage=2;return;
+        }
+        press.Settled(t);if(press.Busy||t.StopLabel!=Waiting)return;
+        if(t.StopByteOffset!=offset||t.ActiveScriptName!=script)throw new InvalidOperationException("Another line waits after the log.");
+        stage=4;
+    }
+}
 // Every message of a story is acknowledged once, by one owned mouse event pair as the live window delivers it.
 internal sealed class CanonicalMessages964
 {

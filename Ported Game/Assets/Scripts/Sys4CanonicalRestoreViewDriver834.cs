@@ -38,6 +38,9 @@ internal sealed class Sys4CanonicalRestoreViewDriver834:ISys4CanonicalRestoreDri
     private int storyBefore897,storyTextBefore897,storyCaptureMark897;
     private int storyExpectedAfterDay916;
     private bool storyQueued897;
+    // --canonical-story-wheel966: before the click, the message log by the wheel and back to the same line.
+    private static readonly bool WheelRequested966=Array.IndexOf(Environment.GetCommandLineArgs(),"--canonical-story-wheel966")>=0;
+    private CanonicalStoryWheel966? wheel966;private int wheelSlow966,wheelUpdates966;private double wheelWorst966,lastUpdate966;
     private Sys4VmFrameCostProbe902? costProbe902;
     private long firstActiveCostPass902;
     private bool costsWritten902;
@@ -54,7 +57,7 @@ internal sealed class Sys4CanonicalRestoreViewDriver834:ISys4CanonicalRestoreDri
             throw new ArgumentException("Workshop919 requires its exclusive guarded original32 Title-load diagnostic.");
         if(report.Length!=0)journal=new Sys4CanonicalFrameJournal(Path.Combine(report,"restore834-frame-journal.tsv"));
     }
-    public Sys4InputSnapshot Capture()=>input;
+    public Sys4InputSnapshot Capture()=>wheel966 is {Completed:false} wheel?wheel.Once():input;
     internal bool Finished=>finished;
     public void Bind(Sys4CanonicalRestoreUnity834 next)
     {
@@ -141,7 +144,7 @@ internal sealed class Sys4CanonicalRestoreViewDriver834:ISys4CanonicalRestoreDri
     }
     public void Updated(Sys4CanonicalUnityView view)
     {
-        if(finished)return;
+        if(finished)return;lastUpdate966=view.LastUpdateMilliseconds;
         if(candidate==null||activation==null||view.LastUpdateFailed||!view.LastTick.HasValue)
             throw new InvalidOperationException("Restored Unity view/driver ownership unavailable.");
         var c=candidate.Outcome.Client;var s=c.Session;var vm=s.Core.Vm;var t=view.LastTick.Value.Trace;updates++;
@@ -283,15 +286,29 @@ internal sealed class Sys4CanonicalRestoreViewDriver834:ISys4CanonicalRestoreDri
     // Shown lines and published pictures of the story: with the guard its own counters.
     private static int StoryTexts965(Sys4CanonicalSession s)=>s.RestoreStoryGuard892!=null?s.Core.Vm.OpaqueNativeTextReads698:((Sys4NativeAdvText)s.Core.Vm.NativeAdvText!).TimedShowCount;
     private static int StoryCaptures965(Sys4CanonicalSession s)=>s.RestoreStoryGuard892?.Captures??s.RestoreNativePresents827;
+    private bool ObserveWheel966(Sys4CanonicalSession s,Sys4VmTrace t)
+    {
+        if(wheel966 is {Completed:true})return false;
+        if(wheel966==null){if(t.StopLabel!="native-message-wait-pending")return true;Sys4CanonicalDrive964.Times(1);wheel966=new CanonicalStoryWheel966(s);}
+        else
+        {
+            wheelUpdates966++;wheelWorst966=Math.Max(wheelWorst966,lastUpdate966);
+            if(lastUpdate966>16.67){wheelSlow966++;UnityEngine.Debug.Log("CANONICAL_TEST966_SLOW part=message-log update="+wheelUpdates966+" milliseconds="+Sys4CanonicalDrive964.Ms(lastUpdate966)+" source="+t.ActiveScriptName+" byte="+t.StopByteOffset.ToString("X"));}
+        }
+        wheel966.Step(t);
+        if(wheel966.Completed)UnityEngine.Debug.Log("CANONICAL_TEST966_LOG openedByWheel=True openMs="+Sys4CanonicalDrive964.Ms(wheel966.OpenMs)+" sameLine=True updates="+wheelUpdates966+" above16="+wheelSlow966+" worstMs="+Sys4CanonicalDrive964.Ms(wheelWorst966));
+        return true;
+    }
     private void UpdateStory897(Sys4VmTrace t)
     {
         var c=candidate!.Outcome.Client;var s=c.Session;var vm=s.Core.Vm;var guard=s.RestoreStoryGuard892;
         if(guard!=null&&(!guard.Owns(s)||vm.OpaqueNativePresentation698?.Invoke()!=true))throw new InvalidOperationException("Adopted story presentation guard changed.");
+        if(WheelRequested966&&ObserveWheel966(s,t))return;
         if(!storyQueued897&&t.StopLabel=="native-message-wait-pending")
         {
             if(vm.NativeMessageWaitCompletions!=storyBefore897||vm.MouseRegionState.ActiveRegionIndex!=-1)
                 throw new InvalidOperationException("Adopted story dialogue/input boundary changed.");
-            if(guard==null)Sys4CanonicalDrive964.Times(1); // 965: the loaded line is shown and waits for its click.
+            if(guard==null&&wheel966==null)Sys4CanonicalDrive964.Times(1); // 965: the loaded line is shown and waits for its click.
             s.RestoreDeviceInput788!.QueueMouseMessage(0,true);s.RestoreDeviceInput788.QueueMouseMessage(0,false);storyQueued897=true;
             s.BeginNextNativeRestoreWitness829();mark=s.RestoreNativePresents827;return;
         }

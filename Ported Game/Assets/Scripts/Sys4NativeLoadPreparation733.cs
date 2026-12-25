@@ -102,7 +102,7 @@ internal sealed class Sys4NativeLoadPreparation733
         if(maximumBytes<8||maximumSourceBytes<0)throw new ArgumentOutOfRangeException();
         if(numberedFile.Length>maximumBytes||ini.Length>maximumBytes)
             throw new InvalidDataException("Load input exceeds explicit host budget.");
-        var slot=Sys4NativeSaveSlot710.Read(Sys4NativeSaveContainer710.Read(numberedFile,maximumBytes));
+        var slot=Sys4NativeSaveSlot710.Read(Sys4NativeSaveContainer710.ReadKept966(numberedFile,maximumBytes));
         return PrepareSlot(vfs,slot,ini,arity,maximumBytes,maximumSourceBytes,preferences923,frameAdmission946);
     }
     // Catalogue metadata of every saved frame, before the first source is resolved.

@@ -1,7 +1,6 @@
 #nullable enable
 using System;
 using System.IO;
-using System.Security.Cryptography;
 using Kamidori.Scripting;
 using Kamidori.Vfs;
 namespace Kamidori.Runtime
@@ -122,7 +121,7 @@ internal sealed class Sys4CanonicalLoadAdmission946
         if(!Sys4CanonicalLoadCaller736.AdmittedSlot837(slot))throw new ArgumentOutOfRangeException(nameof(slot));
         if(vfs is not IReadOnlyVfsResourceCatalog catalogue)throw new NotSupportedException("Load admission requires catalogue metadata.");
         if(dat.Length>MaximumBytes||ini.Length>MaximumBytes)throw new InvalidDataException("Load input exceeds explicit host budget.");
-        var saved=Sys4NativeSaveSlot710.Read(Sys4NativeSaveContainer710.Read(dat,MaximumBytes));
+        var saved=Sys4NativeSaveSlot710.Read(Sys4NativeSaveContainer710.ReadKept966(dat,MaximumBytes));
         Sys4NativeLoadPreparation733.DemandSavedFrames(Sys4CanonicalRegisteredSources.Read(vfs),catalogue,saved);
         var (mode,day)=CheckFrames(saved,catalogue);
         return new Sys4CanonicalLoadAdmission946(slot,Hash(dat),Hash(ini),mode,day);
@@ -138,6 +137,6 @@ internal sealed class Sys4CanonicalLoadAdmission946
             throw new InvalidOperationException("Slot946 saved mode or day differs from its inspection.");
     }
     private static string Hash(byte[] bytes)
-    {using var sha=SHA256.Create();return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();}
+    =>BitConverter.ToString(Sys4Sha256Bytes961.Hash(bytes)).Replace("-","").ToLowerInvariant();
 }
 }
