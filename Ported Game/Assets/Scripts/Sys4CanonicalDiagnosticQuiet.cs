@@ -63,13 +63,22 @@ internal static class Sys4CanonicalDiagnosticQuiet
             var iid=typeof(IAudioSessionManager).GUID;
             hr=device.Activate(ref iid,0x17,IntPtr.Zero,out var managerObject);if(hr!=0){AudioStatus="activate:"+hr.ToString("X8");return;}
             sessionManager=managerObject as IAudioSessionManager2;
-            hr=((IAudioSessionManager)managerObject).GetSimpleAudioVolume(IntPtr.Zero,0,out var volume);if(hr!=0){AudioStatus="session:"+hr.ToString("X8");return;}
+            hr=((IAudioSessionManager)managerObject).GetSimpleAudioVolume(IntPtr.Zero,0,out var volume);if(hr!=0){AudioStatus="session:"+hr.ToString("X8");return;}ownVolume=volume;
             var context=Guid.Empty;hr=volume.SetMute(true,ref context);if(hr!=0){AudioStatus="mute:"+hr.ToString("X8");return;}
             volume.GetMute(out var muted);AudioStatus=muted?"session-muted":"mute-not-confirmed";
         }
         catch(Exception error){AudioStatus="exception:"+error.GetType().Name;}
     }
     private static IAudioSessionManager2? sessionManager;
+    private static ISimpleAudioVolume? ownVolume;
+    // AudioStatus records startup setup. Proof routes recheck the same process
+    // session immediately before a guarded DirectSound gain release.
+    internal static bool ConfirmOwnSessionMuted969()
+    {
+        if(!Active||AudioStatus!="session-muted"||ownVolume==null)return false;
+        try{return ownVolume.GetMute(out var muted)==0&&muted;}
+        catch{return false;}
+    }
     private static uint ownProcess;
     private static readonly System.Collections.Generic.HashSet<uint> mutedHelpers=new();
     // Mutes sessions of this process and of helpers it started itself (owned-process registry). Other apps untouched.

@@ -182,7 +182,8 @@ internal sealed class Sys4CanonicalSecondLoad932:ISys4CanonicalRestoreDriver932
         var prepared=boundary.Preparation;var candidate=prepared.Candidate;
         Require(candidate.MatchesNativeSharedSnapshot932(shared)&&history.Matches(candidate.NativeReadText764)&&!ReferenceEquals(vm.NativeReadText764,candidate.NativeReadText764),"all current shared maps/independent read history transferred");
         string secondReport=report.Length==0?"":Path.Combine(report,"second932");if(secondReport.Length!=0)Directory.CreateDirectory(secondReport);
-        var driver=ManualUser933?null:new Sys4CanonicalRestoreViewDriver834(secondReport);var live=new Sys4CanonicalRestoreLive835(window,driver);
+        var driver=ManualUser933?null:new Sys4CanonicalRestoreViewDriver834(secondReport);
+        var live=new Sys4CanonicalRestoreLive835(window,driver,releaseAudioAfterRetirement969:ManualUser933);
         Sys4CanonicalRestoreUnity834? next=null;
         try
         {

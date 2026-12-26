@@ -1,6 +1,7 @@
 #if UNITY_5_3_OR_NEWER
 #nullable enable
 using System;
+using System.Linq;
 using Kamidori.Scripting;
 using Kamidori.Runtime.Fixtures;
 namespace Kamidori.Runtime
@@ -12,11 +13,16 @@ internal sealed class Sys4CanonicalRestoreLive835:IDisposable
     private readonly IntPtr window;
     private readonly ISys4CanonicalRestoreDriver932? test;
     private readonly bool useDriverInput;
+    private readonly bool releaseAudioAfterRetirement969;
+    private readonly bool verifyAudioReadback969;
+    private readonly int audioProofOccurrence969;
     private Sys4CanonicalRestoreUnity834? candidate;
     private Sys4CanonicalUnityLiveInput? live;
     private bool ready;
-    internal Sys4CanonicalRestoreLive835(IntPtr ownedWindow,ISys4CanonicalRestoreDriver932? testDriver,bool useDriverInput=true)
-    {window=ownedWindow;test=testDriver;this.useDriverInput=useDriverInput;}
+    internal Sys4CanonicalRestoreLive835(IntPtr ownedWindow,ISys4CanonicalRestoreDriver932? testDriver,bool useDriverInput=true,
+        bool releaseAudioAfterRetirement969=false,bool verifyAudioReadback969=false,int audioProofOccurrence969=0)
+    {window=ownedWindow;test=testDriver;this.useDriverInput=useDriverInput;this.releaseAudioAfterRetirement969=releaseAudioAfterRetirement969;
+        this.verifyAudioReadback969=verifyAudioReadback969;this.audioProofOccurrence969=audioProofOccurrence969;}
     internal void Bind(Sys4CanonicalRestoreUnity834 value){candidate=value;test?.Bind(value);}
     internal Sys4InputSnapshot Capture()=>test!=null&&useDriverInput?test.Capture():live?.Capture()??Sys4InputSnapshot.AvailableIdle;
     internal void Sample()=>live?.Sample();
@@ -25,6 +31,29 @@ internal sealed class Sys4CanonicalRestoreLive835:IDisposable
         var c=candidate?.Outcome.Client??throw new InvalidOperationException("Live restore candidate unavailable.");
         live=new Sys4CanonicalUnityLiveInput(window,c.Session.RestoreDeviceInput788??throw new InvalidOperationException("Restored native input owner unavailable."));
         c.Session.RestoreInputBridge834!.AttachLive(live.DeviceInput,c.Session.Core.Vm,c.Session.Closure[Sys4CanonicalSaveListingGuard.Field].Script);
+        if(releaseAudioAfterRetirement969)
+        {
+            if(verifyAudioReadback969)
+            {
+                if(!Sys4CanonicalDiagnosticQuiet.ConfirmOwnSessionMuted969())
+                    throw new InvalidOperationException("Audio release proof requires a confirmed process session mute.");
+                var bank=c.Sound.Bank;var protocol=c.Sound.Protocol;
+                var music=bank.ReadDevice(11);
+                var expected=music?.LastSuccessfulAttenuation969;
+                if(protocol.Disabled538!=0||protocol.ReadGainBypass(11)!=0||music==null||!music.BufferPresent||expected is not int attenuation||attenuation<=-10000)
+                    throw new InvalidOperationException("Audio release proof requires an existing enabled BGM buffer with an accepted audible attenuation.");
+                var result=music.DiagnosticVolume(out var before);
+                if(result!=0||before!=-10000)
+                    throw new InvalidOperationException("Audio release proof candidate was not physically muted before handoff: "+result.ToString("X8")+"/"+before);
+                var restored=c.Sound.ReleaseDiagnosticMute969(true);
+                var musicResult=restored.FirstOrDefault(x=>x.Channel==11);
+                if(musicResult.Channel!=11||musicResult.Attenuation!=attenuation)
+                    throw new InvalidOperationException("Audio release proof did not restore the accepted BGM attenuation.");
+                UnityEngine.Debug.Log("CANONICAL_RESTORE_AUDIO969_HANDOFF occurrence="+audioProofOccurrence969+" channel=11 before="+before+
+                    " expected="+attenuation+" after="+musicResult.Attenuation+" verifiedChannels="+restored.Count+" osSessionMuted=True verified=True guarded=True");
+            }
+            else c.Sound.ReleaseDiagnosticMute969(false);
+        }
         UnityEngine.Debug.Log("CANONICAL_RESTORE835_WINDOW boundAfterOldRetirement=True sameDevice=True guarded=True shippingLoad=False");
     }
     internal void Committed(Sys4CanonicalUnityActivation activation)=>test?.Committed(activation);

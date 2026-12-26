@@ -650,6 +650,9 @@ Target 16.67 ms; hard gate below 33.0 ms.
 | FB-639 | open | Milestone 968 restored session, story of save 66: SC1150.BIN at 0x14B5C | 17.57 | 1 |
 | FB-640 | open | Milestone 968 restored session, Town: TOWN.BIN at 0xBAC | 16.78 | 1 |
 | FB-641 | open | Milestone 968 headless: start of a voice that was not decoded ahead | 120.00 | 2 |
+| FB-642 | open | 969B controlled startup/title/setup: CodexLoad969B, private desktop/test raster | 129.22 | 69 |
+| FB-643 | open | 969B controlled loading and Save/Load UI: CodexLoad969B, private desktop/test raster | 1332.52 | 26 |
+| FB-644 | open | 969B controlled post-load active reference actions: CodexLoad969B, private desktop/test raster | 30.48 | 11 |
 
 ## FB-001: TITLE entry pass: first SE and BGM loads (open)
 
@@ -11906,3 +11909,142 @@ Registered failures: `6877103fdeff03c9ea86d420`
 |---|---|---|
 | Tools/Artifacts/Save968Voice/logs/f-b2-cost.log | 100.100 | longest of 40, not foreseen; median 82.2, 39 at or above 33 ms |
 | Tools/Artifacts/Save968Voice/state.txt | 120.000 | longest of an earlier pass, median 90 (rounded) |
+
+## FB-642: 969B controlled startup/title/setup: CodexLoad969B, private desktop/test raster (open)
+
+**Where:** 69 observations above 16.67 ms, 10 at or above 33 ms, longest 129.221 ms during startup/title setup across frame-journal.tsv and frame-journal-reset1.tsv. Private desktop, test raster library, quiet OS session; controlled diagnostic, not timing acceptance. Evidence: Tools/Artifacts/Save969/AudioRestoreB/frame-observations.json.
+
+**Likely cause:** Unknown. The journal includes LOGO.BIN at 0x28C and TITLE.BIN startup work; test-raster/private-desktop intervals do not establish native or shipped performance cause.
+
+**Likely solution:** Keep these observations diagnostic. Attribute and compare again in a valid shipped-raster/visible-window performance route before drawing a performance conclusion.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 25.286 | t=2482.070 ms; update=4.804; VM=0.701; present=4.100; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 17.143 | t=2993.831 ms; update=4.872; VM=0.016; present=4.853; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 16.987 | t=3105.480 ms; update=4.513; VM=0.017; present=4.493; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 18.163 | t=3123.643 ms; update=6.297; VM=0.019; present=6.275; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 17.227 | t=3154.506 ms; update=5.544; VM=0.019; present=5.520; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 18.207 | t=3491.623 ms; update=6.503; VM=0.021; present=6.479; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 17.865 | t=3523.331 ms; update=6.133; VM=0.019; present=6.110; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 16.788 | t=3586.444 ms; update=5.423; VM=0.019; present=5.400; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 16.761 | t=3650.286 ms; update=5.324; VM=0.016; present=5.305; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 17.521 | t=3667.807 ms; update=4.621; VM=0.015; present=4.603; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 16.856 | t=3746.571 ms; update=5.548; VM=0.017; present=5.528; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 17.165 | t=3779.626 ms; update=6.655; VM=0.016; present=6.634; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 18.100 | t=3812.118 ms; update=6.969; VM=0.018; present=6.949; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 18.459 | t=3876.238 ms; update=7.276; VM=0.021; present=7.252; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 17.605 | t=3923.248 ms; update=5.946; VM=0.022; present=5.920; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 17.762 | t=3956.156 ms; update=7.189; VM=0.023; present=7.162; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 17.557 | t=4003.360 ms; update=6.386; VM=0.017; present=6.366; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 16.958 | t=4098.559 ms; update=5.588; VM=0.017; present=5.569; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 22.926 | t=4121.486 ms; update=12.401; VM=0.016; present=12.382; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 126.837 | t=4248.323 ms; update=100.160; VM=0.020; present=100.136; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 123.160 | t=4371.483 ms; update=122.377; VM=0.024; present=122.348; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 25.590 | t=4397.073 ms; update=24.883; VM=0.018; present=24.861; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 47.112 | t=4444.185 ms; update=46.158; VM=0.021; present=46.133; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 27.008 | t=4486.005 ms; update=26.082; VM=0.017; present=26.061; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 41.223 | t=4527.229 ms; update=40.293; VM=0.021; present=40.269; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 51.415 | t=4578.644 ms; update=50.497; VM=0.091; present=50.403; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 25.272 | t=4603.915 ms; update=24.147; VM=0.018; present=24.125; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 22.767 | t=4640.201 ms; update=22.068; VM=0.018; present=22.047; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 63.013 | t=4703.214 ms; update=62.056; VM=0.016; present=62.036; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 18.134 | t=4761.205 ms; update=12.776; VM=0.029; present=12.743; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 19.715 | t=4796.287 ms; update=13.198; VM=0.581; present=12.613; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 21.528 | t=4833.714 ms; update=15.666; VM=0.086; present=13.881; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 19.665 | t=4853.379 ms; update=8.056; VM=0.067; present=7.985; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 22.154 | t=4875.533 ms; update=10.440; VM=0.024; present=10.412; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 27.020 | t=5069.437 ms; update=25.353; VM=0.017; present=25.332; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 98.697 | t=5168.134 ms; update=98.010; VM=0.018; present=97.988; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 26.077 | t=5194.211 ms; update=25.244; VM=0.018; present=25.223; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 17.898 | t=5224.857 ms; update=11.903; VM=0.019; present=11.880; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 20.769 | t=5286.054 ms; update=19.996; VM=0.017; present=19.975; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 28.913 | t=5314.967 ms; update=28.097; VM=0.018; present=28.075; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 18.043 | t=5333.010 ms; update=17.269; VM=0.018; present=17.247; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 27.084 | t=5374.624 ms; update=26.447; VM=0.018; present=26.425; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 20.615 | t=5441.299 ms; update=19.716; VM=0.017; present=19.695; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 20.623 | t=5558.972 ms; update=19.490; VM=0.017; present=19.469; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 23.242 | t=5582.215 ms; update=22.293; VM=0.020; present=22.269; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 17.805 | t=5600.020 ms; update=16.881; VM=0.018; present=16.859; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 129.221 | t=5729.241 ms; update=128.203; VM=0.016; present=128.184; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 17.975 | t=6212.035 ms; update=5.329; VM=0.019; present=5.305; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 18.681 | t=6276.482 ms; update=7.509; VM=0.017; present=7.488; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 19.572 | t=6357.091 ms; update=7.658; VM=0.019; present=7.635; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 16.748 | t=6466.536 ms; update=5.220; VM=0.018; present=5.199; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 17.071 | t=6594.648 ms; update=5.691; VM=0.016; present=5.672; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 19.246 | t=6645.421 ms; update=5.834; VM=0.020; present=5.811; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 17.861 | t=6691.784 ms; update=6.827; VM=0.019; present=6.805; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 17.324 | t=6722.989 ms; update=6.025; VM=0.018; present=6.004; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 17.296 | t=6755.463 ms; update=6.201; VM=0.023; present=6.173; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 17.164 | t=7027.394 ms; update=6.415; VM=0.023; present=6.388; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 17.321 | t=7090.996 ms; update=5.980; VM=0.018; present=5.959; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 16.924 | t=7155.098 ms; update=6.050; VM=0.019; present=6.027; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 18.614 | t=7188.528 ms; update=7.554; VM=0.017; present=7.533; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 16.933 | t=7283.454 ms; update=6.493; VM=0.017; present=6.472; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 16.749 | t=7330.152 ms; update=5.191; VM=0.020; present=5.169; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 17.307 | t=7347.459 ms; update=6.493; VM=0.017; present=6.472; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 17.598 | t=7427.248 ms; update=6.249; VM=0.016; present=6.229; presented=1; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 19.585 | t=7504.599 ms; update=18.564; VM=18.561; present=0.001; presented=0; LOGO.BIN@318; stop=native-modal-Run-submitted |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 22.726 | t=7676.009 ms; update=22.506; VM=15.853; present=6.650; presented=1; TITLE.BIN@26D0; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 61.227 | t=8118.274 ms; update=2.445; VM=0.604; present=0.012; presented=1; TITLE.BIN@41C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 26.029 | t=10026.085 ms; update=0.069; VM=0.056; present=0.009; presented=1; TITLE.BIN@41C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal-reset1.tsv | 51.713 | t=1970.770 ms; update=0.075; VM=0.059; present=0.012; presented=1; TITLE.BIN@41C; stop=native-short-sleep-pending |
+
+## FB-643: 969B controlled loading and Save/Load UI: CodexLoad969B, private desktop/test raster (open)
+
+**Where:** 26 observations above 16.67 ms, 6 at or above 33 ms, longest 1332.521 ms during loading and Save/Load UI across the two route journals. SAVE.BIN@2D28 load peaks are 1332.521 and 1243.783 ms; other observations include SAVE.BIN@B0C/0x8138 and SBUNKIMOVE.BIN. Private desktop, test raster; controlled diagnostic, not timing acceptance. Evidence: Tools/Artifacts/Save969/AudioRestoreB/frame-observations.json.
+
+**Likely cause:** Unknown. The load and menu journal rows show the long intervals, including VM-dominated SAVE.BIN work; the controlled test-raster route does not isolate a production performance cause.
+
+**Likely solution:** Keep these observations diagnostic. Attribute and compare again in a valid shipped-raster/visible-window performance route before drawing a performance conclusion.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 301.879 | t=13578.086 ms; update=301.437; VM=301.425; present=0.010; presented=1; SAVE.BIN@B0C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 30.694 | t=13672.876 ms; update=30.622; VM=30.568; present=0.023; presented=1; SBUNKIMOVE.BIN@678; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 33.296 | t=13752.469 ms; update=16.808; VM=16.774; present=0.030; presented=1; SBUNKIMOVE.BIN@678; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 20.922 | t=14164.676 ms; update=19.749; VM=19.707; present=0.037; presented=1; SBUNKIMOVE.BIN@5E0; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 28.099 | t=14377.485 ms; update=27.041; VM=27.024; present=0.013; presented=1; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 16.720 | t=14569.294 ms; update=16.151; VM=16.133; present=0.014; presented=1; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 16.728 | t=14601.643 ms; update=15.953; VM=15.936; present=0.013; presented=1; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 17.180 | t=14713.607 ms; update=16.566; VM=16.536; present=0.025; presented=1; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 16.754 | t=14808.554 ms; update=16.081; VM=16.057; present=0.019; presented=1; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 17.931 | t=14842.101 ms; update=17.303; VM=17.283; present=0.016; presented=1; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 17.145 | t=14905.813 ms; update=16.531; VM=16.506; present=0.020; presented=1; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 17.279 | t=14953.716 ms; update=16.548; VM=16.530; present=0.014; presented=1; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal.tsv | 1332.521 | t=16338.085 ms; update=1331.129; VM=1331.123; present=0.001; presented=0; SAVE.BIN@2D28; stop=verified-native-load-handoff834 |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal-reset1.tsv | 47.633 | t=7152.296 ms; update=47.246; VM=47.236; present=0.008; presented=1; SAVE.BIN@B0C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal-reset1.tsv | 50.698 | t=7248.625 ms; update=48.884; VM=48.866; present=0.014; presented=1; SAVE.BIN@B0C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal-reset1.tsv | 22.694 | t=7785.481 ms; update=20.673; VM=20.634; present=0.035; presented=1; SBUNKIMOVE.BIN@5E0; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal-reset1.tsv | 29.361 | t=8000.799 ms; update=27.484; VM=27.466; present=0.013; presented=1; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal-reset1.tsv | 17.988 | t=8034.315 ms; update=17.678; VM=17.660; present=0.015; presented=1; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal-reset1.tsv | 17.183 | t=8113.433 ms; update=16.418; VM=16.401; present=0.013; presented=1; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal-reset1.tsv | 18.207 | t=8290.399 ms; update=17.514; VM=17.496; present=0.014; presented=1; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal-reset1.tsv | 17.253 | t=8353.247 ms; update=16.078; VM=16.060; present=0.013; presented=1; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal-reset1.tsv | 17.719 | t=8385.325 ms; update=16.892; VM=16.873; present=0.015; presented=1; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal-reset1.tsv | 16.849 | t=8513.544 ms; update=15.851; VM=15.833; present=0.014; presented=1; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal-reset1.tsv | 17.650 | t=8562.085 ms; update=16.669; VM=16.651; present=0.014; presented=1; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal-reset1.tsv | 17.051 | t=8624.831 ms; update=16.266; VM=16.243; present=0.019; presented=1; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/frame-journal-reset1.tsv | 1243.783 | t=9876.068 ms; update=1241.648; VM=1241.644; present=0.001; presented=0; SAVE.BIN@2D28; stop=verified-native-load-handoff834 |
+
+## FB-644: 969B controlled post-load active reference actions: CodexLoad969B, private desktop/test raster (open)
+
+**Where:** 11 observations above 16.67 ms, 0 at or above 33 ms, longest 30.481 ms in the two post-load active reference journals. Private desktop, test raster library, quiet OS session; controlled diagnostic, not timing acceptance. Evidence: Tools/Artifacts/Save969/AudioRestoreB/frame-observations.json.
+
+**Likely cause:** Unknown. The worst active reference interval is FELLOW.BIN@EC0; no causal attribution or shipped-raster comparison was made.
+
+**Likely solution:** Keep these observations diagnostic. Attribute and compare again in a valid shipped-raster/visible-window performance route before drawing a performance conclusion.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/Reference/equip963-frame-journal.tsv | 30.312 | t=330.782 ms; update=30.055; VM=30.032; present=0.018; presented=1; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/Reference/equip963-frame-journal.tsv | 30.481 | t=613.778 ms; update=30.192; VM=30.172; present=0.015; presented=1; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/Reference/equip963-frame-journal.tsv | 20.105 | t=644.347 ms; update=8.950; VM=8.923; present=0.021; presented=1; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/Reference/equip963-frame-journal.tsv | 20.711 | t=710.351 ms; update=20.419; VM=20.398; present=0.015; presented=1; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/Reference/equip963-frame-journal.tsv | 17.785 | t=1163.569 ms; update=17.023; VM=16.997; present=0.022; presented=1; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/Reference/equip963-frame-journal.tsv | 17.428 | t=1367.593 ms; update=17.229; VM=17.215; present=0.011; presented=1; TOWN.BIN@BAC; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/Reference-reset1/equip963-frame-journal.tsv | 24.716 | t=640.898 ms; update=24.126; VM=24.106; present=0.014; presented=1; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/Reference-reset1/equip963-frame-journal.tsv | 16.787 | t=739.984 ms; update=16.555; VM=16.532; present=0.018; presented=1; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/Reference-reset1/equip963-frame-journal.tsv | 21.518 | t=781.069 ms; update=21.268; VM=21.248; present=0.016; presented=1; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/Reference-reset1/equip963-frame-journal.tsv | 20.077 | t=944.654 ms; update=16.686; VM=16.662; present=0.019; presented=1; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad969AudioRestoreB/Reference-reset1/equip963-frame-journal.tsv | 19.094 | t=1050.008 ms; update=18.510; VM=18.493; present=0.013; presented=1; TOWN.BIN@BAC; stop=native-short-sleep-pending |

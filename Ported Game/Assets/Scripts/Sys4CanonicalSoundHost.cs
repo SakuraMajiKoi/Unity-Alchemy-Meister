@@ -157,6 +157,11 @@ internal class Sys4CanonicalSoundHost : IDisposable
     internal bool StoredBootInput726 {get;}
     internal bool Retired729=>retired;
 
+    // Called only after a private restore candidate has passed first-frame
+    // verification and its predecessor has retired.
+    internal IReadOnlyList<(int Channel,int Attenuation)> ReleaseDiagnosticMute969(bool verifyReadback)
+        =>Bank.ReleaseDiagnosticMute969(verifyReadback);
+
     internal Sys4CanonicalSoundHost(IReadOnlyVfs vfs,byte[] settings,string worker,string workerSha,string codecDll,IntPtr gameWindow,bool allowHiddenFixtureWindow,bool diagnosticMute,Sys4NativePcmPrecision mainThreadPrecision,Sys4NativeSoundInput724? storedBootInput726=null,Sys4NativeSeManager? seOwner729=null)
     {
         if(gameWindow==IntPtr.Zero&&!allowHiddenFixtureWindow)throw new InvalidOperationException("A supplied game-owned window is required for runtime Sound.");

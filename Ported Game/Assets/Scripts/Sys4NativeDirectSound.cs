@@ -1,5 +1,6 @@
 #nullable enable
 using System;
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Threading;
 
@@ -256,6 +257,78 @@ internal sealed class Sys4NativeDirectSoundBank : IDisposable
         return 1;
     }
 
+    // A private restore candidate stays physically muted until the previous
+    // owner has retired. Then restore only successful, known buffer gains;
+    // native failed writes leave the previous physical gain in place.
+    internal IReadOnlyList<(int Channel, int Attenuation)> ReleaseDiagnosticMute969(bool verifyReadback)
+    {
+        RequireLive();
+        if (!DiagnosticMute) throw new InvalidOperationException("Sound candidate is not diagnostic-muted.");
+        var restored = new List<(int Channel, int Attenuation)>();
+        var changed = new List<Sys4NativeDirectSoundChannel>();
+        DiagnosticMute = false;
+        try
+        {
+            if (protocol.Disabled538 == 0)
+            {
+                for (var channel = 0; channel < Sys4NativeSoundBankProtocol.ChannelCount; channel++)
+                {
+                    if (protocol.ReadGainBypass(channel) != 0 || protocol.ReadKnownChannel(channel) == null) continue;
+                    var owner = devices[channel];
+                    if (owner == null || !owner.BufferPresent || owner.LastSuccessfulAttenuation969 is not int attenuation) continue;
+                    changed.Add(owner);
+                    var result = owner.ApplyPhysicalAttenuation969(attenuation);
+                    if (result != 0) throw new InvalidOperationException("Sound gain restore failed for channel " + channel + ": " + result.ToString("X8"));
+                    if (verifyReadback)
+                    {
+                        result = owner.DiagnosticVolume(out var actual);
+                        if (result != 0 || actual != attenuation)
+                            throw new InvalidOperationException("Sound gain readback mismatch for channel " + channel + ": expected " + attenuation + ", actual " + actual + ", result " + result.ToString("X8"));
+                    }
+                    restored.Add((channel, attenuation));
+                }
+            }
+            return restored;
+        }
+        catch (Exception releaseFailure)
+        {
+            DiagnosticMute = true;
+            var rollbackFailures = new List<Exception>();
+            foreach (var owner in changed)
+            {
+                Exception? volumeFailure = null;
+                try
+                {
+                    var result = owner.ApplyPhysicalAttenuation969(-10000);
+                    if (result != 0)
+                        volumeFailure=new InvalidOperationException("Sound mute rollback failed for channel " + owner.ChannelId969 + ": " + result.ToString("X8"));
+                }
+                catch (Exception rollbackFailure) { volumeFailure=rollbackFailure; }
+                if(volumeFailure==null)continue;
+                rollbackFailures.Add(volumeFailure);
+                try
+                {
+                    var stopped=owner.StopBuffer();
+                    if(stopped==0)continue;
+                    rollbackFailures.Add(new InvalidOperationException("Sound stop after mute rollback failure failed for channel " + owner.ChannelId969 + ": " + stopped.ToString("X8")));
+                }
+                catch(Exception stopFailure){rollbackFailures.Add(stopFailure);}
+                try
+                {
+                    var unloaded=protocol.Unload(owner.ChannelId969);
+                    if(unloaded!=1)rollbackFailures.Add(new InvalidOperationException("Sound unload after mute rollback failure failed for channel " + owner.ChannelId969 + "."));
+                }
+                catch(Exception unloadFailure){rollbackFailures.Add(unloadFailure);}
+            }
+            if (rollbackFailures.Count != 0)
+            {
+                rollbackFailures.Insert(0, releaseFailure);
+                throw new AggregateException("Sound gain release and mute rollback failed.", rollbackFailures);
+            }
+            throw;
+        }
+    }
+
     private void RequireLive() { if (retired) throw new ObjectDisposedException(nameof(Sys4NativeDirectSoundBank)); }
 
     // Owned retirement order (native bank destructor not recovered): event52
@@ -299,6 +372,7 @@ internal sealed class Sys4NativeDirectSoundChannel : ISys4NativeSoundChannelDevi
     private uint lockedFirstBytes, lockedSecondBytes;
     private int lockedOffset = -1;
     private bool retired;
+    private int? lastSuccessfulAttenuation969;
     // Factory-wired decoder for 0048BD20 rewind (native buffer+decoder pointer).
     internal ISys4NativeSoundStreamDecoder? Decoder { get; set; }
     internal Sys4NativeDirectSoundChannel(Sys4NativeDirectSoundBank bank, int channel, IntPtr[] handles, Action<string> diagnostic)
@@ -308,6 +382,8 @@ internal sealed class Sys4NativeDirectSoundChannel : ISys4NativeSoundChannelDevi
     public bool BufferPresent => buffer != IntPtr.Zero;
     public bool NotificationPresent => notify != IntPtr.Zero;
     internal int RingBytes => staging.Length;
+    internal int ChannelId969 => channel;
+    internal int? LastSuccessfulAttenuation969 => lastSuccessfulAttenuation969;
 
     public int Prepare(object format, int bufferBytes)
     {
@@ -353,10 +429,18 @@ internal sealed class Sys4NativeDirectSoundChannel : ISys4NativeSoundChannelDevi
     internal int SetVolume(int attenuation)
     {
         bank.ObserveAttenuation?.Invoke(channel, attenuation);
-        if (!bank.DiagnosticMute) return PhysicalVolume(attenuation);
-        // DirectSound range contract (physically verified in491) decides the result; physical level stays muted.
-        return attenuation < -10000 || attenuation > 0 ? unchecked((int)0x80070057) : PhysicalVolume(-10000);
+        // DirectSound range contract (physically verified in491) decides the result.
+        // A successful diagnostic request records its logical accepted value while
+        // the actual buffer remains at minimum; failed requests retain prior state.
+        if (bank.DiagnosticMute && (attenuation < -10000 || attenuation > 0))
+            return unchecked((int)0x80070057);
+        var result = PhysicalVolume(bank.DiagnosticMute ? -10000 : attenuation);
+        if (result == 0) lastSuccessfulAttenuation969 = attenuation;
+        return result;
     }
+    // Handoff gain restoration is a physical compensation for the diagnostic
+    // mute, not a new SYS4/native volume request or journal observation.
+    internal int ApplyPhysicalAttenuation969(int attenuation)=>PhysicalVolume(attenuation);
     private int PhysicalVolume(int attenuation) => Sys4DirectSoundCom.Slot<Sys4DirectSoundCom.Volume>(buffer, Sys4DirectSoundCom.SlotVolume)(buffer, attenuation);
     internal int DiagnosticVolume(out int attenuation) => Sys4DirectSoundCom.Slot<Sys4DirectSoundCom.ReadVolume>(buffer, Sys4DirectSoundCom.SlotReadVolume)(buffer, out attenuation);
 

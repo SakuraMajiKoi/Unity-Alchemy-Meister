@@ -124,6 +124,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
         restoreMessagePreference930=Sys4CanonicalMessagePreference930.Read(args);
         secondLoad932Requested=Sys4CanonicalSecondLoadRequest932.Read(args);
         repeatedLoadUser933=Sys4CanonicalRepeatedLoadRequest933.Read(args);
+        ReadRestoreAudioRelease969(args);
         Sys4CanonicalLoadCostRequest934.Read(args);
         sharedTitle926Requested=Sys4CanonicalSharedMenuRequest926.Read(args);
         if(restoreStory897&&(!restoreManual835||!titleDevelopment||restoreMap837||restoreField855||restoreWorkshop873||restoreStory888||
@@ -611,11 +612,11 @@ internal static partial class Sys4CanonicalFieldDevelopment
                             var settings932=client.Inputs.CopySettings();var worker932=host.CodecWorker;var workerSha932=host.CodecWorkerSha256;
                             var dll932=host.CodecDll;var precision932=host.MainThreadPrecision!.Value;
                             second932=new Sys4CanonicalSecondLoad932(reportDirectory,saveRoot734,ownedWindow,vfs,settings932,client.Inputs.DrawMode,runtimeFiles817,private737.Preparation,
-                                next932=>new Sys4CanonicalSoundHost(vfs,settings932,worker932,workerSha932,dll932,IntPtr.Zero,true,true,
+                                next932=>new Sys4CanonicalSoundHost(vfs,settings932,worker932,workerSha932,dll932,UseOwnedSoundWindow969?ownedWindow:IntPtr.Zero,!UseOwnedSoundWindow969,true,
                                     precision932,next932.SoundInput,next932.Candidate.AudioState.NativeSavedSeManager729));
                         }
                         PrepareHandoff834(private737,()=>new Sys4CanonicalSoundHost(vfs,client.Inputs.CopySettings(),
-                            host.CodecWorker,host.CodecWorkerSha256,host.CodecDll,IntPtr.Zero,true,true,
+                            host.CodecWorker,host.CodecWorkerSha256,host.CodecDll,UseOwnedSoundWindow969?ownedWindow:IntPtr.Zero,!UseOwnedSoundWindow969,true,
                             host.MainThreadPrecision!.Value,private737.Preparation.SoundInput,candidate737.AudioState.NativeSavedSeManager729),runtimeFiles817,saveRoot734,vm,second932);
                         return;
                     }

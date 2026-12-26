@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "document_version": 194,
-  "session": "20261225-968",
+  "document_version": 198,
+  "session": "20261226-969B-audio-restore",
   "baseline": "Verified components through724; requirements recovered from709-724 and native-timing policy. Initial inventory is not a claim of graph completeness.",
   "graph_completeness": "not established",
   "counting": "Count stable requirement rows, not tests or weighted effort. Outstanding=all rows exceptdone, includingnew/blocked. Initial imported historical requirements are baseline, not discoveries this session. New child requirements retain parent IDs; never remove/merge existing rows.",
@@ -1443,11 +1443,12 @@
       "stages": {
         "implementation": "partial or unassessed",
         "component": "not complete",
-        "integration": "not verified for original-save resume",
+        "integration": "not verified for original-save resume;969B one guarded Town title:7 Unity route verified two saved-BGM handoffs through the promoted candidate-to-production Sound bank: channel 11 physical before=-10000 and expected/after=-1207; two channels each matched their own expected values per handoff; the other channel numeric value was not reported; quiet OS session; test raster/private desktop. This is a selected gain-owner/readback result only, not broad restore, native or audible-output acceptance.",
         "gameplay": "not accepted"
       },
       "evidence": [
-        "Doc/NativeSaveMusic724Verification.md"
+        "Doc/NativeSaveMusic724Verification.md",
+        "Tools/Artifacts/Save969Status/milestone969B.json"
       ],
       "introduced_session": "baseline724",
       "revealed_by": [],
@@ -2575,7 +2576,7 @@
         "implementation": "partial or unassessed",
         "component": "not complete",
         "integration": "not verified for original-save resume",
-        "gameplay": "not accepted;901currentmust:test separate originalVisualNovel66 TitleLoadData/page7row7/normalstory,then finish line/click\u2192choice. Four earlier mode entries remain confirmed;newStorynormaloutput has not been agent-run or viewed. Not native/fullC3manualacceptance.;902userconfirmed VisualNovel66normalstoryentry/dialogue-to-choice,clearing that currentmajorentrygate. Fullnative/manualsubjectiveacceptance remains blocked."
+        "gameplay": "not accepted;901currentmust:test separate originalVisualNovel66 TitleLoadData/page7row7/normalstory,then finish line/click\u2192choice. Four earlier mode entries remain confirmed;newStorynormaloutput has not been agent-run or viewed. Not native/fullC3manualacceptance.;902userconfirmed VisualNovel66normalstoryentry/dialogue-to-choice,clearing that currentmajorentrygate. Fullnative/manualsubjectiveacceptance remains blocked.;968A user result 2026-12-26: title music/sounds played until loading; transition audibility unreported; sole own save has no music, SFX or voice. Startup/load felt fast without measured timing; no save timing reported. Source review at pinned HEAD found candidate Sound host diagnostic-mute persists through adoption; soundtrace owns unbuilt fix. Mismatch only; no L6/C3 acceptance. See Tools/Artifacts/Save968Status/user-result-968A-20261226.json.;969B agent route confirms selected physical BGM gain readback. The user separately reports music, menu audio and voice play in their own save; no numeric timing or broader save/load result was given. No L6/C3 acceptance."
       },
       "evidence": [
         "Doc/NativeSaveImport710.md",
@@ -2584,7 +2585,10 @@
         "Tools/Artifacts/Save901/adopted-user-profiles-A.json",
         "Tools/Artifacts/Save901/adoption-result-A.json",
         "Tools/Artifacts/Save901/CheckOnlyA/execution.json",
-        "Tools/Artifacts/Save902/user-confirmation-A.json"
+        "Tools/Artifacts/Save902/user-confirmation-A.json",
+        "Tools/Artifacts/Save968Status/user-result-968A-20261226.json",
+        "Tools/Artifacts/Save969Status/milestone969B.json",
+        "Tools/Artifacts/Save969Status/user-result-969B-20261226.json"
       ],
       "introduced_session": "baseline724",
       "revealed_by": [],
@@ -6288,7 +6292,7 @@
       "priority_scope": "User work order 2026-10-23; not needed for an ordinary load."
     }
   ],
-  "session_status": "Session 968, 2026-12-25: build CodexLoad968A (version 11). W13 part 1: saving from Map and Field of a session restored from a save, headless and in one player pair each, two processes, test raster/private desktop. Outdated texts of L09, X68 and R08 corrected against source and recorded runs. No new requirement and no row closure. 968A was NOT TRIED by the user; no 966A or 967A user result. No L6, C3, performance, shipped-raster or native acceptance. 208 known, 91 scoped DONE, 117 outstanding, 14 blocked, 8 P0; 117 at start + 0 new - 0 closed = 117.",
+  "session_status": "Session 969B user result, 2026-12-26: own-save report says music, menu and voice play; no numeric timing or broader save/load result was given. One guarded Town title:7 route on CodexLoad969B, test raster/private desktop, quiet OS session. At two saved-BGM handoffs, channel 11 read back -1207; two channels each matched their own expected gain, while the other channel numeric value was not reported. Original runner FAIL_VERIFIER is retained; offline recheck passed 35 of 35 markers without a new player launch. The earlier A failure is classified as a test-only Slot946 argument prefix issue; original evidence retained. Startup 10.0308 s, first load 2.5607 s, save 1.5767 s, own reload 2.4507 s; both loads miss 1.98 s. Diagnostic frame observations recorded. No L6 or C3 acceptance, no requirement closure or new discovery. 208 known, 91 scoped DONE, 117 outstanding, 14 blocked, 8 P0; 117 at start + 0 new - 0 closed = 117.",
   "critical_path": {
     "directive": "Doc/SaveLoadCriticalPathDirective20261028.md",
     "selected_route": "Functional saving to L5 and L6. Step 6 (save, exit, restart, load in one build) passes in the player with 960B, 963B and 964F, test raster library. Step 7 (Save UI and user acceptance) is open: 960B failed the user test, 964F waits for the user. P0 rows are unchanged. Session 968: saves from Map and Field load again in a second process (test raster library, private desktop); 965A has a bounded user pass, 966A to 968A have no user result.",

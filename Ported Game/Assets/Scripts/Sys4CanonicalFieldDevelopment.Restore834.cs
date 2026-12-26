@@ -10,13 +10,36 @@ internal static partial class Sys4CanonicalFieldDevelopment
     private static ISys4CanonicalRestoreDriver932? restoreDriver834;
     private static Sys4CanonicalRestoreLive835? restoreLive835;
     private static bool restoreManual835,restoreInputTest835,restoreFailure835;
+    private const string RestoreAudioRelease969Flag="--canonical-audio-release969-test";
+    private static bool restoreAudioRelease969;
     private sealed class InjectedHandoffFailure835:Exception{}
+    private static bool InteractiveAudioRelease969=>restoreManual835&&!restoreStartupTest836&&!restoreInputTest835&&!restoreFailure835&&
+        !UnityEngine.Application.isBatchMode&&!Sys4CanonicalDiagnosticQuiet.Active&&
+        Array.IndexOf(Environment.GetCommandLineArgs(),"--canonical-diagnostic-quiet")<0&&
+        (request956?.Test==Sys4DevelopmentSaves956.Test.None||repeatedLoadUser933);
+    private static bool ReleaseAudioAfterHandoff969=>InteractiveAudioRelease969||restoreAudioRelease969;
+    private static bool UseOwnedSoundWindow969=>ReleaseAudioAfterHandoff969;
+    private static int AudioProofOccurrence969=>engineResets==0?1:engineResets==1?2:0;
+    private static void ReadRestoreAudioRelease969(string[] args)
+    {
+        restoreAudioRelease969=Array.IndexOf(args,RestoreAudioRelease969Flag)>=0;
+        if(!restoreAudioRelease969)return;
+        if(!restoreManual835||!restoreStartupTest836||restoreFailure835||
+            Array.IndexOf(args,"--canonical-diagnostic-quiet")<0||Array.IndexOf(args,"-batchmode")>=0||
+            Array.IndexOf(args,"--canonical-title-restore835-failure-test")>=0||
+            request956==null||request956.Test!=Sys4DevelopmentSaves956.Test.Title||request956.Slot!=7||request956.IsolatedRoot==null||
+            repeatedLoadUser933||!Sys4CanonicalDiagnosticQuiet.ConfirmOwnSessionMuted969())
+            throw new ArgumentException("Audio release969 requires the guarded quiet manual Save956 title:7 route and a confirmed muted process session.");
+    }
     private static void PrepareHandoff834(Sys4NativeLoadBoundary737 boundary,Func<Sys4CanonicalSoundHost> sound,Sys4CanonicalRuntimeFiles files,string saveRoot,Sys4Vm caller,ISys4CanonicalRestoreDriver932? selected932=null)
     {
         if(pendingRestore834!=null||restoreDriver834!=null||restoreLive835!=null)throw new InvalidOperationException("A restore handover is already pending.");
+        if(restoreAudioRelease969&&AudioProofOccurrence969==0)throw new InvalidOperationException("Audio release969 permits only the initial and post-reset title:7 handoffs.");
         ISys4CanonicalRestoreDriver932? driver=selected932??Driver956()??(Drive964==Sys4CanonicalDrive964.Route.Lost?new Sys4CanonicalDrive964(Drive964,reportDirectory):(ISys4CanonicalRestoreDriver932?)null)??(restoreManual835&&!restoreStartupTest836?null:new Sys4CanonicalRestoreViewDriver834(reportDirectory));
         var live=restoreManual835||restoreInputTest835?new Sys4CanonicalRestoreLive835(ownedWindow,driver,
-            useDriverInput:!(selected932 is Sys4CanonicalSecondLoad932 manual933&&manual933.ManualUser933)):null;
+            useDriverInput:!(selected932 is Sys4CanonicalSecondLoad932 manual933&&manual933.ManualUser933),
+            releaseAudioAfterRetirement969:ReleaseAudioAfterHandoff969,verifyAudioReadback969:restoreAudioRelease969,
+            audioProofOccurrence969:restoreAudioRelease969?AudioProofOccurrence969:0):null;
         Sys4CanonicalRestoreUnity834? next=null;
         try
         {
