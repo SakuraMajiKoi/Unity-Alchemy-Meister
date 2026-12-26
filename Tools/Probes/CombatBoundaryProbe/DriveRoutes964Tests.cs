@@ -67,9 +67,10 @@ internal static class DriveRoutes964Tests
                     Console.WriteLine("LOST messages="+lost.Messages+" passes="+passes+" seconds="+clock.Elapsed.TotalSeconds.ToString("F1"));return;
                 }
             }
-            bool story=route=="story";using var travel=new CanonicalTravel964(s,Stage,story);while(!travel.Completed)travel.Step(Go(route));
+            var event971=route.StartsWith("story971:",StringComparison.Ordinal)?new CanonicalStoryEvent971(route[9..]):null;bool story=route=="story"||event971!=null;using var travel=new CanonicalTravel964(s,Stage,story,event971);while(!travel.Completed)travel.Step(Go(route));
             Console.WriteLine("TRAVEL "+route+" mode="+G(0)+" day="+G(Sys4CanonicalRestoreAction829.ElapsedDays)+" stories="+string.Join(",",s.RestoredStory964!.Admitted)+" messages="+travel.Messages+" presses="+travel.Presses+" passes="+travel.Passes+" seconds="+clock.Elapsed.TotalSeconds.ToString("F1"));
-            if(G(0)!=(story?Sys4CanonicalRestoreModes837.Town:Sys4CanonicalRestoreModes837.Workshop871)||vm.NativeRestoreFaulted817)throw new InvalidDataException("Drive964 ended in another place");
+            if(event971!=null)Console.WriteLine("EVENT971 called="+event971.Called+" wraps="+event971.Wraps+" stepsBehindUnits="+event971.StepsBehindUnits+" firstWrap="+event971.FirstWrap+" fontSize="+event971.FirstSize);
+            if(G(0)!=(story&&event971==null?Sys4CanonicalRestoreModes837.Town:Sys4CanonicalRestoreModes837.Workshop871)||vm.NativeRestoreFaulted817)throw new InvalidDataException("Drive964 ended in another place");
         });
         Console.WriteLine("PASS964_DRIVE_ROUTE "+route);
     }

@@ -45,7 +45,7 @@ internal sealed partial class Sys4NativeAdvText
  {
   var key=new Sys4NativeFontTransitionKey(from,kind,size,vm.TextState.FontWeight,vm.TextState.NativeField313D0,vm.TextState.FontFace);
   if(font.Graph.TryNext(key,out var next)||font.MissingTransition!=null&&font.MissingTransition(key)&&font.Graph.TryNext(key,out next))return next;
-  throw new NotSupportedException("Native message redraw needs an unprepared font state (step "+kind+", size "+size+").");
+  throw new NotSupportedException("Native text needs an unprepared font state (step "+kind+", size "+size+").");
  }
  private void RequireFont970(bool rebuilt,int node)
  {if(!rebuilt||!font.IsCurrentNode(node))throw new InvalidOperationException("Native message redraw font rebuild diverged from its plan.");}

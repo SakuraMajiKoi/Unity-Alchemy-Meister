@@ -117,10 +117,9 @@ internal sealed partial class Sys4NativeAdvText
   var layout=layouts.RequireDirectSlot(slot);
   if(layout.GlyphCount==0)throw new NotSupportedException("Native history rendering requires reached layout pen");
   var node=font.Current;var nodeId=font.CurrentNode;var effect=EffectiveEffect;var size=vm.TextState.FontSize;
-  if(effect is <1 or >3||!font.IsCurrentNode(nodeId)||node.Aspect!=1||!font.HasSelfSizeEdge(size))throw new NotSupportedException("Native history current font/effect outside prepared domain");
-  var primary=node.Layout.CopyRecord(0);var height=BitConverter.ToInt32(primary,0);var weight=BitConverter.ToInt32(primary,16);
-  if((byte)Ftol(size*(double)f38)!=(byte)unchecked(-height))throw new NotSupportedException("Native history cache height differs from current prepared node");
-  var family=node.History.FindPrimary(Sys4TextEncoding.ShiftJis.GetBytes(node.Face));
+  if(effect is <1 or >3||!font.IsCurrentNode(nodeId)||node.Aspect!=1)throw new NotSupportedException("Native history current font/effect outside prepared domain");
+  //456490 takes no size step; 00452320 @0045749F behind every half-width unit may lead to another state, which the rest of the page keeps.
+  var line=LineFont(nodeId,size);var plan=line;var steps=new Queue<LineFont971>();
   Sys4PreparedNativeTextEllipse? ellipse=null;
   if(effect==3&&!ellipses.TryGetValue(EllipseKey(vm.TextState.LayoutFirst,vm.TextState.LayoutSecond),out ellipse))throw new NotSupportedException("Native history ellipse unprepared");
   var selected=new List<(Sys4NativeAdvLayouts.TextHistoryRecord Record,byte[] Bytes,uint LineFlags)>();var based=false;
@@ -139,12 +138,14 @@ internal sealed partial class Sys4NativeAdvText
    }
    based=true;
    var bytes=Sys4TextEncoding.ShiftJis.GetBytes(r.Text);var end=Array.IndexOf(bytes,(byte)0);if(end<0)end=bytes.Length;
+   if(plan.Id!=nodeId)PrepareRest(plan.Id,bytes,0,end,asked);
    for(var at=0;at<end;at++)
    {
     var ch=HistoryUnit(bytes,end,ref at,out var nb);
-    if(!DrawsNothing970(ch)&&!packetIds.ContainsKey((nodeId,ch)))throw new NotSupportedException("Native history glyph packet unprepared node="+nodeId+" unitBytes="+nb+" record="+n+" control="+(ch<0x20)+" preparedAtOtherNode="+packetIds.Keys.Any(k=>k.Item2==ch));
-    if(nb==2&&node.CatalogIndex>=0&&(node.CatalogPitch&1)==0&&CentringClass(ch)==1)throw new NotSupportedException("Native history opener alignment313D8 remains unrecovered");
-    if(!DrawsNothing970(ch))asked.Require(nodeId,ch);
+    if(!DrawsNothing970(ch)&&!packetIds.ContainsKey((plan.Id,ch)))throw new NotSupportedException("Native history glyph packet unprepared node="+plan.Id+" unitBytes="+nb+" record="+n+" control="+(ch<0x20)+" preparedAtOtherNode="+packetIds.Keys.Any(k=>k.Item2==ch));
+    if(nb==2&&plan.Node.CatalogIndex>=0&&(plan.Node.CatalogPitch&1)==0&&CentringClass(ch)==1)throw new NotSupportedException("Native history opener alignment313D8 remains unrecovered");
+    if(!DrawsNothing970(ch))asked.Require(plan.Id,ch);
+    if(nb==1){var behind=FontAfter(plan,0,size,bytes,at+1,end,asked);if(behind.Id!=plan.Id)steps.Enqueue(plan=behind);}
    }
    selected.Add((r,bytes,r.Flags));
   }
@@ -171,17 +172,17 @@ internal sealed partial class Sys4NativeAdvText
    for(var at=0;at<length;at++)
    {
     var ch=HistoryUnit(bytes,length,ref at,out var nb);Sys4PreparedNativeDirectGlyph? packet=null;var ascent=0;
-    if(!DrawsNothing970(ch)){packet=shared.Packet(packetIds[(nodeId,ch)]);ascent=packet.Ascent;}
+    if(!DrawsNothing970(ch)){packet=shared.Packet(packetIds[(line.Id,ch)]);ascent=packet.Ascent;}
     var gx=Ftol((double)(font.Graph.ScaleX*(float)x)+0.5);var gy=Ftol((double)(font.Graph.ScaleY*(float)y)+0.5);
     if(packet!=null)
     {
      var referenceY=BitConverter.ToInt32(new[]{shared.ReferenceByte(12),shared.ReferenceByte(13),shared.ReferenceByte(14),shared.ReferenceByte(15)},0);
-     var a=Ftol(ascent-((double)(node.Layout.ReferenceAscent*font.Graph.ScaleY)+0.5));
+     var a=Ftol(ascent-((double)(line.Node.Layout.ReferenceAscent*font.Graph.ScaleY)+0.5));
      var b=Ftol((double)((float)(ascent-referenceY)-font.Graph.ScaleY));gy=unchecked(gy-(a!=0&&a<b?b:a));
     }
-    Glyph(slot+20,gx,gy,ascent,ch,packet,height,weight,family,node,effect,ellipse);
-    if(nb==1){if(!font.RebuildSameNode())throw new NotSupportedException("Native history glyph rebuild requires prepared self edge");SameNodeRebuilds++;}
-    x=unchecked(x+(nb==2?(short)node.Layout.ReferenceAdvance:(short)node.Layout.ReferenceAdvance/2));bottom=unchecked(y+size+vm.TextState.LayoutSecond);count++;
+    Glyph(slot+20,gx,gy,ascent,ch,packet,line.Height,line.Weight,line.Family,line.Node,effect,ellipse);
+    if(nb==1)line=RebuildBehindUnit(line,steps);
+    x=unchecked(x+line.Advance(nb));bottom=unchecked(y+size+vm.TextState.LayoutSecond);count++;
    }
    width=unchecked(x-startX);
    var left=Ftol((double)(startX*font.Graph.ScaleX)+0.5);var top=Ftol((double)(y*font.Graph.ScaleY)+0.5);

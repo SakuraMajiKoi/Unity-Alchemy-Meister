@@ -57,6 +57,7 @@ public sealed partial class Sys4Vm
             }
             var frames=CollectNativeSaveFrames948(Unproved);
             RefuseUnloadableSave968(frames,primary,secondary,Unproved);
+            RefuseUnprovedStorySave971(frames,primary,secondary,Unproved);
 
             //Bank lengths are S4IC header+F0. Every saved cell must be known.
             var integers=ReadOnlySpan<int>.Empty;int integerCount=checked((int)admission.SavedLength(0));

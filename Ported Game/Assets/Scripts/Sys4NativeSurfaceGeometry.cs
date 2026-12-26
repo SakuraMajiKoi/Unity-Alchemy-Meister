@@ -52,6 +52,20 @@ internal sealed class Sys4NativeSurfaceGeometryRegistry
         freshDescriptorsInitialized=true;
         CaptureDescriptorBackupForCommand(); //478940 initializes the separate5538 bank too.
     }
+    //Opcode258 (423090): bit0 is word2 (+720), bit1 word3 (+724), each written to the
+    //live bank and to the5538 backup. Word2 is the reload flag that40FAA0@410C54 reads.
+    internal void SetDescriptorFlagsForCommand(int slot,int mask)
+    {
+        if((uint)slot>=SourceCount)throw new ArgumentOutOfRangeException(nameof(slot));
+        WriteDescriptorFlags(slot,(uint)(mask&1),(uint)(mask>>1&1));
+    }
+    //Opcode259 (417F30) clears the same two words of all1000 rows in both banks.
+    internal void ResetDescriptorFlagsForCommand(){for(int n=0;n<SourceCount;n++)WriteDescriptorFlags(n,0,0);}
+    private void WriteDescriptorFlags(int slot,uint word2,uint word3)
+    {
+        descriptor720[slot]=descriptorBackup[slot*5+2]=word2;descriptor724[slot]=descriptorBackup[slot*5+3]=word3;
+        descriptorMiddleKnown[slot]=descriptorBackupKnown[slot*5+2]=descriptorBackupKnown[slot*5+3]=true;
+    }
     internal void CaptureDescriptorBackupForCommand()
     {CopyDescriptorWords(descriptorBackup,descriptorBackupKnown);descriptorBackupWritten=true;}
     internal bool TryReadDescriptorBackup(int slot,int word,out uint value)

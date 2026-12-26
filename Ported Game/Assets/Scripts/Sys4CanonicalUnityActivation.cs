@@ -94,7 +94,9 @@ internal sealed class Sys4CanonicalUnityActivation : MonoBehaviour, IDisposable
         {
             replacement.Outcome.Claim();
             var previous=prepared;var previousView=view;
-            previousView.enabled=false;previousView.Release();previous.Client.Dispose();previous.ReleaseBorrowed();
+            previousView.enabled=false;
+            using(Kamidori.Scripting.Sys4RasterDevices971.Handover()){previousView.Release();previous.Client.Dispose();}
+            previous.ReleaseBorrowed();
             // Window hooks cannot be stacked over a retired predecessor. Live
             // input binds only after that predecessor restored its procedure.
             replacement.Prepared.AfterPreviousRetired834?.Invoke();

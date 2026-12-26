@@ -108,7 +108,7 @@ internal sealed partial class Sys4CanonicalSession
         RestoreFontSelection838=new Sys4CanonicalFontSelection(vm,fonts,direct,Adv,ReadSupport("SELFONT.BIN"));
         vm.AttachNativeSkipInputPolicy(()=>Adv.Text.Config.CancelMesSkipOnClick,()=>17625,()=>vm.TextState.ReadTextSkipEnabled=false);
         costs934?.Record("font-selection");
-        Preload();RestoreTextPrepared820=true;
+        Preload();RestoreTextPrepared820=true;Raster.SealPictures971();
         costs934?.Record("preload");
     }
     internal void PrepareNativeRestoreFontRegion838()

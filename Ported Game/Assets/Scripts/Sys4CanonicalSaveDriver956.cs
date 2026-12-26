@@ -32,7 +32,7 @@ internal sealed class Sys4CanonicalSaveDriver956:ISys4CanonicalRestoreDriver932
     private Sys4InputSnapshot input=Sys4InputSnapshot.AvailableIdle;private Sys4CanonicalRestoreUnity834? candidate;private Sys4CanonicalUnityActivation? activation;
     private CanonicalWorkshopCraft676? craft;private RouteTrace? trace;private RouteTableClick? day;private CanonicalSave956? route;
     private readonly int ring963;private readonly bool back963;private CanonicalPartyEquip963? party;private Sys4CanonicalFrameJournal? partyFrames;private int partyWeapon,partyUpdates,above16,atLeast33;private double partyWorst;private long savePress;
-    private readonly Sys4CanonicalDrive964.Route drive964;private readonly bool load,kept963,read964;private CanonicalTravel964? travel;private Sys4CanonicalDriveFrames964? frames964;private CanonicalPress964? press964;private string from964="";
+    private readonly Sys4CanonicalDrive964.Route drive964;private readonly bool load,kept963,read964;private CanonicalTravel964? travel;private CanonicalStoryEvent971? event971;private Sys4CanonicalDriveFrames964? frames964;private CanonicalPress964? press964;private string from964="";
     private string before="",held="";private int stage,updates,mark;private double longestHeld;private int heldUpdates;
     private string Expected=>saves.DirectoryPath+".expected956.txt";
     internal Sys4CanonicalSaveDriver956(Sys4DevelopmentSaves956.Request request,Sys4DevelopmentSaves956 saves,string report,bool load)
@@ -130,11 +130,12 @@ internal sealed class Sys4CanonicalSaveDriver956:ISys4CanonicalRestoreDriver932
     {
         craft?.Dispose();trace?.Detach();route=new CanonicalSave956(Session,CanonicalInputTimes963.Watch(snapshot=>input=snapshot),()=>Session.RestoreNativePresents827);route.Save(request.Slot);stage=2;
     }
-    private void Travel964(){frames964=new Sys4CanonicalDriveFrames964(report,"travel");travel=new CanonicalTravel964(Session,snapshot=>input=snapshot,drive964==Sys4CanonicalDrive964.Route.Story);}
+    private void Travel964(){frames964=new Sys4CanonicalDriveFrames964(report,"travel");event971=drive964==Sys4CanonicalDrive964.Route.Story?CanonicalStoryEvent971.Read(Environment.GetCommandLineArgs()):null;travel=new CanonicalTravel964(Session,snapshot=>input=snapshot,drive964==Sys4CanonicalDrive964.Route.Story,event971);}
     private void FinishTravel964(Sys4Vm vm)
     {
         frames964!.Finish();var story=Session.RestoredStory964!;
         UnityEngine.Debug.Log("CANONICAL_DRIVE964_TRAVEL mode="+G(vm,0)+" stories="+(story.Admitted.Count==0?"none":string.Join(",",story.Admitted))+" messages="+travel!.Messages+" pictures="+story.Pictures+" pictureWorstMs="+Ms(story.PictureWorstMilliseconds)+" preparationWorstMs="+Ms(story.PreparationWorstMilliseconds));
+        if(event971!=null)UnityEngine.Debug.Log("CANONICAL_DRIVE971_EVENT scene="+event971.Scene+" event="+event971.Event+" called="+event971.Called+" testState=True wraps="+event971.Wraps+" stepsBehindUnits="+event971.StepsBehindUnits+" firstWrap="+event971.FirstWrap+" fontSize="+event971.FirstSize);
         travel.Dispose();
     }
     // The second process: one right click from the loaded screen to the next one, Workshop to Town or Town to its menu.

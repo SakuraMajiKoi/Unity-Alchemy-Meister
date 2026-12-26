@@ -137,6 +137,7 @@ internal static class Sys4CanonicalLoadAhead965
             parts.Add(new Part("files",()=>{if(Loaded() is {} c)MenuFiles(r,vfs,c);}));
         }
         else parts.Add(r.FontPart);
+        parts.Add(new Part("play-code",Sys4PlayCodeWarm971.Run)); // last: a load needs the others
         r.Parts=parts.ToArray();return r;
     }
     // Before a preparation that checks every font: the store belongs to the helper until it is done. Waiting is never longer than doing its
@@ -192,13 +193,16 @@ internal static class Sys4CanonicalLoadAhead965
     // The literal pictures of Town, map, shop, arena and Workshop, as PrepareNativeRestoreContinuation820 asks for them.
     // 968: and the two of the message log. A restored story asks for them in the frame that first opens the log (Sys4CanonicalStoryPictures964).
     private static void Pictures(Round round,IReadOnlyVfs vfs,Dictionary<int,Sys4ResolvedScript> scripts)
+        =>round.Work(PlanPictures971(scripts,1).Select(p=>p.Resource).Distinct().ToArray(),id=>Sys4NativeImageRgba.DecodeKept963(vfs.ResolveNumeric(id),32));
+    internal static Sys4RasterDevices971.Picture[] PlanPictures971(IReadOnlyDictionary<int,Sys4ResolvedScript> scripts,int division)
     {
-        var ids=Sys4CanonicalTownTransition673.PlanImages(scripts).Concat(Sys4CanonicalMapPreparation681.PlanImages(scripts)).Select(i=>i.Resource)
+        var whole=Array.Empty<int>()
             .Concat(Sys4CanonicalShopPreparation682.PlanImages(scripts.Values.Single(s=>s.LogicalId=="SHOP.BIN").Script))
             .Concat(Sys4CanonicalArenaPreparation683.PlanImages(scripts.Values.Single(s=>s.LogicalId=="ARENA.BIN").Script))
             .Concat(Sys4CanonicalWorkshopPreparation674.PlanImages(scripts))
-            .Concat(scripts.TryGetValue(Sys4CanonicalHistoryImages679.History,out var log)?Sys4CanonicalHistoryImages679.Plan(log.Script):Array.Empty<int>()).Distinct().Where(id=>!Sys4CanonicalScriptClosure.AppendUnmounted(id,scripts)).ToArray();
-        round.Work(ids,id=>Sys4NativeImageRgba.DecodeKept963(vfs.ResolveNumeric(id),32));
+            .Concat(scripts.TryGetValue(Sys4CanonicalHistoryImages679.History,out var log)?Sys4CanonicalHistoryImages679.Plan(log.Script):Array.Empty<int>());
+        return Sys4CanonicalTownTransition673.PlanImages(scripts).Concat(Sys4CanonicalMapPreparation681.PlanImages(scripts)).Concat(whole.Select(id=>(Resource:id,Divided:false)))
+            .Where(i=>!Sys4CanonicalScriptClosure.AppendUnmounted(i.Resource,scripts)).Select(i=>new Sys4RasterDevices971.Picture(i.Resource,0,i.Divided?division:0)).Distinct().ToArray();
     }
 }
 }

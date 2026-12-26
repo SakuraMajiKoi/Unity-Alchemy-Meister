@@ -185,21 +185,36 @@ internal sealed class Sys4CanonicalDeferredImages963
 internal sealed class Sys4ImageBuffers963
 {
     internal const long MaximumBytes=48L<<20; // host bound of unused arrays
-    private readonly Dictionary<int,Stack<byte[]>> free=new Dictionary<int,Stack<byte[]>>();private long held;
+    private sealed class Kept971{internal readonly Stack<byte[]> Arrays=new Stack<byte[]>();internal long Used;}
+    private readonly Dictionary<int,Kept971> free=new Dictionary<int,Kept971>();private long held,uses;
+    internal long HeldBytes971{get{lock(free)return held;}}internal long NewBytes971{get;private set;} // diagnostics
     // At least length bytes, with the contents of the former use; every caller overwrites the part it uses.
+    // 971: a free array of up to four times the length serves as well.
     internal byte[] Rent(int length)
     {
         int size=4096;while(size<length)size=checked(size*2);length=size;
-        lock(free)if(free.TryGetValue(length,out var stack)&&stack.Count!=0){held-=length;return stack.Pop();}
+        lock(free)
+        {
+            for(int fit=length,n=0;n<3&&fit>0;n++,fit*=2)
+                if(free.TryGetValue(fit,out var kept)&&kept.Arrays.Count!=0){held-=fit;kept.Used=++uses;return kept.Arrays.Pop();}
+            NewBytes971+=length;
+        }
         return new byte[length];
     }
     internal void Return(byte[] array)
     {
         lock(free)
         {
-            if((array.Length&(array.Length-1))!=0||held+array.Length>MaximumBytes)return; // Rent gives powers of two only
-            if(!free.TryGetValue(array.Length,out var stack))free.Add(array.Length,stack=new Stack<byte[]>());
-            stack.Push(array);held+=array.Length;
+            if((array.Length&(array.Length-1))!=0||array.Length>MaximumBytes)return; // Rent gives powers of two only
+            if(!free.TryGetValue(array.Length,out var mine))free.Add(array.Length,mine=new Kept971());
+            mine.Used=++uses;
+            // 971: when full, the length not used for the longest time makes room, so that the lengths in use stay.
+            while(held+array.Length>MaximumBytes)
+            {
+                int oldest=0;foreach(var p in free)if(p.Value.Arrays.Count!=0&&(oldest==0||p.Value.Used<free[oldest].Used))oldest=p.Key;
+                free[oldest].Arrays.Pop();held-=oldest;
+            }
+            mine.Arrays.Push(array);held+=array.Length;
         }
     }
 }

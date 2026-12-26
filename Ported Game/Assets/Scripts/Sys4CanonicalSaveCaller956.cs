@@ -2,13 +2,14 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Kamidori.Scripting;
 
 namespace Kamidori.Runtime
 {
 // Which rows and commands of the authored SAVE menu are open to the development
 // saves of 956. Saving: any of the 200 numbered rows, from the Town, Workshop,
-// Map or Field (968) of a restored session. Loading: an own slot, from the Title and (970) from the same menu of
+// Map or Field (968) or a story (971) of a restored session. Loading: an own slot, from the Title and (970) from the same menu of
 // that session. Everything else that can change a slot (clear, copy, move, the automatic-save page) stays refused.
 internal static class Sys4CanonicalSaveCaller956
 {
@@ -20,7 +21,7 @@ internal static class Sys4CanonicalSaveCaller956
             (!vm.TryGetLocalInteger(0x139,out int mode)||mode==0);
     }
     private static bool SaveContext(Sys4Vm vm,out int page)
-    {page=-1;return vm.TryGetGlobalInteger(0,out int mode)&&Sys4Vm.SaveMenuMode956(mode)&&Menu(vm,0,out page);}
+    {page=-1;return vm.TryGetGlobalInteger(0,out int mode)&&Sys4Vm.SaveModeOpen971(mode)&&Menu(vm,0,out page);}
     private static bool Row(int hit)=>hit>=0&&hit<Sys4CanonicalDevelopmentInput.SaveRows;
     internal static bool SaveEntryAllowed(Sys4Vm vm,int hit)=>Sys4CanonicalDevelopmentInput.SaveEntryAllowed(hit)||Row(hit)&&SaveContext(vm,out _);
     internal static bool LoadEntryAllowed(Sys4Vm vm,int hit,Func<int,bool> admits)
@@ -64,7 +65,7 @@ internal static class Sys4CanonicalSaveCaller956
         Sys4CanonicalLoadCaller736.ValidateConfirmation(session.Closure[17466].Script);
         vm.AttachNativeSaveListing(new Sys4NativeSaveMetadataListing734(saves.DirectoryPath,Sys4NativeGameAdmission711.FromIndex(index)));
         vm.AttachNativeSaveThumbnail735(Thumbnails(session,saves,drawMode,true));
-        vm.ArmNativeSaveMenu956(save,slot=>slot>=0&&slot<Sys4NativeSaveStore949.SlotCount);
+        vm.ArmNativeSaveMenu956(save,slot=>slot>=0&&slot<Sys4NativeSaveStore949.SlotCount,session.Adv is {} adv?adv.EventScenarios946.Contains:null);
         var bridge=session.RestoreInputBridge834??throw new InvalidOperationException("Save956 requires the restored production input bridge.");
         Func<int,bool>? loads=null;Func<int,Func<bool>?>? refused=null;
         if(load!=null){loads=slot=>saves.Admission(slot)!=null;refused=slot=>saves.RefusedRow970(vm,slot);}
@@ -73,6 +74,7 @@ internal static class Sys4CanonicalSaveCaller956
             if(!ReferenceEquals(actual,save)||!Sys4CanonicalSaveListingGuard.Forbidden(i))return;
             if(!EffectAllowed(vm,actual,i,loads))
                 throw new InvalidOperationException("Save956 effect refused: "+i.Opcode.ToString("X")+"@"+i.ByteOffset.ToString("X"));
+            if(loads!=null&&LoadSlot(vm,loads) is >=0 and var asked&&Sys4CanonicalLoadCaller736.ConfirmationCallAllowed(vm,i,asked))Sys4CanonicalDeviceStack.PrepareNext971(session); // 971
             if(i.Opcode==0x1A1)load!(actual,i,LoadSlot(vm,loads!));
         };
     }

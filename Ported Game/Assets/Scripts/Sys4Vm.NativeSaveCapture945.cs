@@ -65,7 +65,7 @@ public sealed partial class Sys4Vm
         if(saveCapturePhase945==1&&ReferenceEquals(_activeScript,saveCaptureSource945)&&_instructionPointer==SaveCaptureByte945)
         {
             if(!nativeRestoreCallersStaged815||!TryGetGlobalInteger(0,out int mode)||
-                (saveMenuSlots956!=null?!SaveMenuMode956(mode):mode!=(saveCaptureWorkshop945?SaveMenuCaptureMode954:Kamidori.Runtime.Sys4CanonicalRestoreModes837.Map))||
+                (saveMenuSlots956!=null?!SaveModeOpen971(mode):mode!=(saveCaptureWorkshop945?SaveMenuCaptureMode954:Kamidori.Runtime.Sys4CanonicalRestoreModes837.Map))||
                 !KnownSaveSlot945(out saveCaptureSlot945)||
                 (saveCaptureWorkshop945?(_activeScriptId!=Kamidori.Runtime.Sys4CanonicalSaveListingGuard.Save||!(saveMenuSlots956?.Invoke(saveCaptureSlot945)??saveCaptureSlot945==0)||QuarantinedSaveCopies945!=1||
                     !TryGetGlobalInteger(0xFD40F,out int saveMode)||saveMode!=0):_activeNativeContextId!=_nativeInputSlot))

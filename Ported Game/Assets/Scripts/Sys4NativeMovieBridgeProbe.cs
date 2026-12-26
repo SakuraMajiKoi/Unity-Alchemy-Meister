@@ -26,6 +26,20 @@ public sealed class Sys4NativeMovieBridgeProbe
         {PlaybackPass=pass;Hresult=hr;Current=current;Stop=stop;Rate=rate;WorkerMilliseconds=milliseconds;Timing=timing;
             AttenuationBefore=before;AttenuationAfter=after;AttenuationRestored=restored;AudioQueryHresult=audioQueryHr;AudioRestoreHresult=audioRestoreHr;AudioAttempted=attempted;}
     }
+    // 971: what one preparation owns outside this program. Set from observed facts only: the helper has exited, and both readers of its pipes
+    // have ended. Its pictures then belong to nobody. A caller asks this, never the kind or text of an exception.
+    internal sealed class Helper971
+    {
+        private int state; // 0 no helper was started, 1 owned, 2 proved gone
+        internal bool Owned=>Volatile.Read(ref state)==1;
+        internal int ProcessId{get;private set;}
+        internal Sys4NativeMovieBridgeProbe? Bridge{get;set;} // only after a completed preparation; its receiver retires it
+        internal void Started(int processId){ProcessId=processId;Volatile.Write(ref state,1);}
+        internal void Released()=>Volatile.Write(ref state,2);
+    }
+    internal const int FirstPacketMilliseconds=10000; // host bound, not a native value
+    private const int ReleaseMilliseconds971=5000;
+    private readonly Helper971 helper;
     private readonly object gate=new object();
     private readonly Process process;
     private readonly Sys4PreparedMovieFrames.Identity key;
@@ -53,13 +67,14 @@ public sealed class Sys4NativeMovieBridgeProbe
     public long PlaybackPass {get{lock(gate)return playbackPass;}}
     internal long LatestNativeSegmentEpoch {get{lock(gate)return latestSegment;}}
     public const string KnownOrdinaryFixtureSha256="426C91DBFEFB908D64147F688C93E527A73478B656D1C16D90960189E595BA11";
-    private Sys4NativeMovieBridgeProbe(string executable,Sys4PreparedMovieFrames.Identity identity,byte[] bytes,bool controls,bool runtime=false,bool systemClock=false,int observeFrames=0)
+    private Sys4NativeMovieBridgeProbe(string executable,Sys4PreparedMovieFrames.Identity identity,byte[] bytes,bool controls,bool runtime=false,bool systemClock=false,int observeFrames=0,Helper971? helper=null,CancellationToken cancellation=default)
     {
-        key=identity;this.controls=controls;inlineControlContinuations=runtime;
+        this.helper=helper??new Helper971();key=identity;this.controls=controls;inlineControlContinuations=runtime;
         if(observeFrames!=0){observedFrames=new byte[observeFrames][];observedSequences=new long[observeFrames];observedTicks=new long[observeFrames];}
         var mode=runtime?(systemClock?"--bridge-runtime-system":"--bridge-runtime"):controls?"--bridge-controls":"--bridge";
         var info=new ProcessStartInfo {FileName=executable,Arguments=$"{mode} {key.Width} {key.Height} {key.SurfaceGeneration}",UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true};
         process=Kamidori.Scripting.Sys4OwnedProcessStart.Start(info)??throw new InvalidOperationException("Native bridge did not start.");
+        this.helper.Started(process.Id);
         stderr=process.StandardError.ReadToEndAsync();
         // Pipe reads are blocking for the worker lifetime. A dedicated reader
         // must not consume the thread-pool slots needed by parallel preparation
@@ -67,13 +82,33 @@ public sealed class Sys4NativeMovieBridgeProbe
         readerTask=Task.Factory.StartNew(ReadLoop,CancellationToken.None,TaskCreationOptions.LongRunning,TaskScheduler.Default);
         try
         {
-            using var writer=new BinaryWriter(process.StandardInput.BaseStream,System.Text.Encoding.UTF8,true);
-            writer.Write(bytes.Length);writer.Write(bytes);writer.Flush();
+            // The write blocks until the helper reads. A cancelled preparation must not wait for that: a helper without its movie is stopped.
+            using(cancellation.Register(StopOwned971))
+            {
+                using var writer=new BinaryWriter(process.StandardInput.BaseStream,System.Text.Encoding.UTF8,true);
+                writer.Write(bytes.Length);writer.Write(bytes);writer.Flush();
+            }
+            cancellation.ThrowIfCancellationRequested();
         }
-        catch
+        catch(Exception)
         {
-            if(!process.HasExited)process.Kill();process.WaitForExit(5000);process.Dispose();throw;
+            ReleaseOwned971().GetAwaiter().GetResult();process.Dispose();
+            cancellation.ThrowIfCancellationRequested();throw;
         }
+    }
+    // Asks only; whether the helper is gone is observed in ReleaseOwned971.
+    private void StopOwned971()
+    {
+        try{if(!process.HasExited)process.Kill();}
+        catch(InvalidOperationException){}catch(System.ComponentModel.Win32Exception){}
+    }
+    private async Task ReleaseOwned971()
+    {
+        StopOwned971();
+        if(!process.WaitForExit(ReleaseMilliseconds971))return;
+        var readers=Task.WhenAll(readerTask,stderr);
+        if(!readers.IsCompleted)await Task.WhenAny(readers,Task.Delay(ReleaseMilliseconds971)).ConfigureAwait(false);
+        if(readerTask.IsCompleted&&stderr.IsCompleted)helper.Released();
     }
     public static Task<Sys4NativeMovieBridgeProbe> PrepareAsync(string executable,Sys4PreparedMovieFrames.Identity key,byte[] source,CancellationToken cancellation,bool controls=false)
     {
@@ -82,6 +117,9 @@ public sealed class Sys4NativeMovieBridgeProbe
     public static Task<Sys4NativeMovieBridgeProbe> PrepareRuntimeAsync(string executable,
         Sys4PreparedMovieFrames.Identity key,byte[] source,CancellationToken cancellation,bool systemClock=false)
         => PrepareCore(executable,key,source,cancellation,true,true,systemClock);
+    internal static Task<Sys4NativeMovieBridgeProbe> PrepareOwned971(string executable,Sys4PreparedMovieFrames.Identity key,byte[] source,
+        CancellationToken cancellation,bool systemClock,Helper971 helper,int firstPacketMilliseconds)
+        => PrepareCore(executable,key,source,cancellation,true,true,systemClock,0,helper,firstPacketMilliseconds);
     //Bounded diagnostic observer retains already immutable reader packets.
     //Normal transport has no history allocation/copy or cadence change.
     internal static Task<Sys4NativeMovieBridgeProbe> PrepareObservedAsync(string executable,
@@ -93,7 +131,7 @@ public sealed class Sys4NativeMovieBridgeProbe
     }
     private static Task<Sys4NativeMovieBridgeProbe> PrepareCore(string executable,
         Sys4PreparedMovieFrames.Identity key,byte[] source,CancellationToken cancellation,
-        bool controls,bool runtime,bool systemClock,int observeFrames=0)
+        bool controls,bool runtime,bool systemClock,int observeFrames=0,Helper971? helper=null,int firstPacketMilliseconds=FirstPacketMilliseconds)
     {
         cancellation.ThrowIfCancellationRequested();var bytes=(byte[])source.Clone();
         return Task.Run(async ()=>
@@ -101,17 +139,25 @@ public sealed class Sys4NativeMovieBridgeProbe
                 if(BitConverter.ToString(Kamidori.Scripting.Sys4Sha256Bytes961.Hash(bytes)).Replace("-",string.Empty)!=key.PayloadSha256||(!runtime&&key.PayloadSha256!=KnownOrdinaryFixtureSha256)||key.SurfaceGeneration<=0)
                     throw new InvalidOperationException("Native research bridge requires approved source and positive generation.");
             cancellation.ThrowIfCancellationRequested();
-            var value=new Sys4NativeMovieBridgeProbe(executable,key,bytes,controls,runtime,systemClock,observeFrames);
+            var value=new Sys4NativeMovieBridgeProbe(executable,key,bytes,controls,runtime,systemClock,observeFrames,helper,cancellation);
             try
             {
-                var watch=Stopwatch.StartNew();
-                while(watch.ElapsedMilliseconds<10000)
+                // 971: the state decides before the limit does. This continuation shares the thread pool with the picture work; held up there
+                // for the whole limit, it found the first picture ready, or the session closed, and still reported a time-out.
+                var watch=Stopwatch.StartNew();long checkedAt=0,longestGap=0;
+                while(true)
                 {
                     cancellation.ThrowIfCancellationRequested();
-                    lock(value.gate){value.ThrowFailure();if(value.first!=null)return value;}
+                    var now=watch.ElapsedMilliseconds;longestGap=Math.Max(longestGap,now-checkedAt);checkedAt=now;
+                    lock(value.gate)
+                    {
+                        value.ThrowFailure();if(value.first!=null)return value;
+                        if(now>=firstPacketMilliseconds)
+                            throw new TimeoutException("Native bridge preparation timed out. Waited "+now+" ms of "+firstPacketMilliseconds+", longest time between two checks "+longestGap+
+                                " ms, helper protocol "+(value.nativeSegmentProtocol?"started":"not started")+", helper phase "+value.phase+".");
+                    }
                     await Task.Delay(1,cancellation).ConfigureAwait(false);
                 }
-                throw new TimeoutException("Native bridge preparation timed out.");
             }
             catch{await value.RetireAsync().ConfigureAwait(false);throw;}
         });
@@ -322,13 +368,13 @@ public sealed class Sys4NativeMovieBridgeProbe
                 var deadline=Stopwatch.StartNew();
                 while(!process.HasExited)
                 {
-                    if(deadline.ElapsedMilliseconds>=10000){process.Kill();throw new TimeoutException("Owned native bridge retirement timed out.");}
+                    if(deadline.ElapsedMilliseconds>=10000){StopOwned971();throw new TimeoutException("Owned native bridge retirement timed out.");}
                     await Task.Delay(1).ConfigureAwait(false);
                 }
                 await readerTask.ConfigureAwait(false);var error=await stderr.ConfigureAwait(false);
                 lock(gate){if(failure!=null)throw new InvalidOperationException("Native retirement failed: "+error,failure);if(!retired||process.ExitCode!=0)throw new InvalidOperationException("Native retirement failed: "+error);first=null;latest=null;firstRendered=null;}
             }
-            finally{lock(gate){first=null;latest=null;firstRendered=null;if(observedFrames!=null)Array.Clear(observedFrames,0,observedFrames.Length);observedCount=0;}process.Dispose();}
+            finally{await ReleaseOwned971().ConfigureAwait(false);lock(gate){first=null;latest=null;firstRendered=null;if(observedFrames!=null)Array.Clear(observedFrames,0,observedFrames.Length);observedCount=0;}process.Dispose();}
         });
     }
 }

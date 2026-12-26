@@ -7545,6 +7545,32 @@
       "subsystem": "native parsed residue lookup composition",
       "test": "Build-NativeParsedResidueLook453"
     },
+    "1e0fded215144c3ddc8ca2bf": {
+      "build": null,
+      "candidate_family": "fe8b02ab268b84c54b97b7d0",
+      "cause": "Test fault, as recorded in Tools/Artifacts/Save971Wrap/state.txt.",
+      "classification": "observed-failure",
+      "normalized_signature": "Wrap971: log place 2",
+      "occurrences": {
+        "421a45a885e462040f10f9f2": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save971Wrap/logs/draw0-2.err",
+            "sha256": "e10d34e983c52311ff300935855ec051cc5257bd5ebef7f47b40e3ba46cb5117"
+          },
+          "measurements": {
+            "context": "draw0-7 passed on the final patch"
+          },
+          "raw_signature": "FAIL: System.IO.InvalidDataException: Wrap971: twice@3223: log place 2",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save971Chain/milestone971A.json"
+          ]
+        }
+      },
+      "resolution": "resolved",
+      "subsystem": "story text line wrap test",
+      "test": "Save971Wrap headless --wrap971 draw:0"
+    },
     "1e637f989daf57a911c1c131": {
       "build": "CodexLoad831A",
       "candidate_family": "1772799e7ed911c529e41366",
@@ -7832,6 +7858,32 @@
       "resolution": "unresolved",
       "subsystem": "workflow",
       "test": "879source path search"
+    },
+    "1f9317993c4b746a439f929c": {
+      "build": null,
+      "candidate_family": "43ca7a5c760ba80b37d4f978",
+      "cause": "Test defect, as recorded in Tools/Artifacts/Save971Movie/state.txt.",
+      "classification": "observed-failure",
+      "normalized_signature": "timeout: the live session sees the failure at the source",
+      "occurrences": {
+        "4740fe53170c6452f5ef80c9": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save971Movie/logs/lane-src-retire971-2.txt",
+            "sha256": "ed2b8cbced4717a87892d5119cf80430e67af2001be48895ab27ab72f25e4e0f"
+          },
+          "measurements": {
+            "context": "lane-src-retire971-3 and the built composition pass"
+          },
+          "raw_signature": "FAIL timeout: the live session sees the failure at the source",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save971Chain/milestone971A.json"
+          ]
+        }
+      },
+      "resolution": "resolved",
+      "subsystem": "movie retirement test",
+      "test": "Save971Movie headless --movie-retire971"
     },
     "1fdaaabe1a472fde84b2f570": {
       "build": "frozen834HeadlessA",
@@ -8127,6 +8179,32 @@
       "resolution": "unresolved",
       "subsystem": "canonical-presentation",
       "test": "CombatBoundaryProbe --native-startup-title364 (TITLE New Game selection 499)"
+    },
+    "20e0aaebf9ad32b7f9e3078d": {
+      "build": "CodexLoad970A",
+      "candidate_family": "c3ae2d8071297e9d7f61071e",
+      "cause": null,
+      "classification": "User-reported mismatch",
+      "normalized_signature": "User report: hit sounds are missing during animated combat",
+      "occurrences": {
+        "2c79b612eb19bd98036f178c": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save971Status/user-report-970A-hit-sound.json",
+            "sha256": "c53eab716e3ead594f171435416c08371e3fb81617d0bb58e4d3908b53676f1d"
+          },
+          "measurements": {
+            "context": "User report 2026-12-26; not measured or reproduced. Deferred by the user behind the save/load performance work; open for C3 combat. Possibly related, no common cause claimed: Doc/Plan.md first-battle audio backend timing not proved; Doc/CombatDelayedChannelPlayback.md (battle audio not auditioned)."
+          },
+          "raw_signature": "missing hit sounds during animated combat",
+          "recorded_build": "CodexLoad970A",
+          "supporting_manifests": [
+            "Tools/Artifacts/Save970Chain/milestone970A.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "animated combat presentation",
+      "test": "User test 970A animated combat"
     },
     "20e0dbe34dd10e83f3461ad5": {
       "build": null,
@@ -13499,6 +13577,32 @@
       "subsystem": "performance",
       "test": "Save744 player frame budget CodexLoad744PlayerA"
     },
+    "40acc9cdfd2264f37f044e0d": {
+      "build": null,
+      "candidate_family": "4fc2445f5b6a4b63d838a530",
+      "cause": "Test fault, as recorded in Tools/Artifacts/Save971Wrap/state.txt.",
+      "classification": "observed-failure",
+      "normalized_signature": "Wrap971: size 24",
+      "occurrences": {
+        "3a61073c613d58f3b99e4742": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save971Wrap/logs/draw0-3.err",
+            "sha256": "62a603634aef6233cb764a833a18da4d63a5e39575d85397d9d2deda22721346"
+          },
+          "measurements": {
+            "context": "draw0-7 passed on the final patch"
+          },
+          "raw_signature": "FAIL: System.IO.InvalidDataException: Wrap971: size 24",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save971Chain/milestone971A.json"
+          ]
+        }
+      },
+      "resolution": "resolved",
+      "subsystem": "story text line wrap test",
+      "test": "Save971Wrap headless --wrap971 draw:0"
+    },
     "4109106d1caf9341b54cc90f": {
       "build": "a577dde5ba5030eccc5841d0b8b5f8befccc4ffe5accc0ef516204ab5409a29e",
       "candidate_family": "bab40099608963e24db0ed3d",
@@ -16823,6 +16927,32 @@
       "subsystem": "Room702",
       "test": "CodexRoom702PlayerMusicB-performance"
     },
+    "542a8b9bca8eeb62417dc6cb": {
+      "build": null,
+      "candidate_family": "cc1fe24bfffcba1165aa6563",
+      "cause": null,
+      "classification": "observed-failure",
+      "normalized_signature": "Sequence contains more than one element",
+      "occurrences": {
+        "487c9b8e57dc962c0e6111d5": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save971Movie/logs/lane-src-retire971-1.txt",
+            "sha256": "433af33b47d345c1a3710ecd5c10082ef5f95fa52c138573126c0616c5c13c7e"
+          },
+          "measurements": {
+            "context": "lane-src-retire971-3 and the built composition pass"
+          },
+          "raw_signature": "FAIL timeout: System.InvalidOperationException: Sequence contains more than one element",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save971Chain/milestone971A.json"
+          ]
+        }
+      },
+      "resolution": "resolved",
+      "subsystem": "movie retirement test",
+      "test": "Save971Movie headless --movie-retire971"
+    },
     "5462dc8f9d9fe8fbdb899313": {
       "build": null,
       "candidate_family": "4aac971cb54f750a93c81e85",
@@ -17022,6 +17152,32 @@
       "resolution": "unresolved",
       "subsystem": "workflow",
       "test": "Save734 discovery"
+    },
+    "55e0c20afab009fb25949ed0": {
+      "build": null,
+      "candidate_family": "2227c000185f82fc490da172",
+      "cause": null,
+      "classification": "observed-failure",
+      "normalized_signature": "the save equals the original save of this moment except for explained cells: unexplained cells",
+      "occurrences": {
+        "6bc7391fe107a53f26dd8024": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save971StorySave/logs/lane-src-story62-3.txt",
+            "sha256": "f1bdcd1df2b39bf73e2eee0106c4fc261c49c9eeaf4cf8a02c3b222e48a82504"
+          },
+          "measurements": {
+            "context": "Open: the choice box of original save 62 is 21 wider and 10 higher in the port and has two more records (60016, 60017) than in the file (contract.md, section 4). Slot 162 replaced 62 in the tests; the difference is not repaired."
+          },
+          "raw_signature": "story-62-write: the save equals the original save of this moment except for explained cells (SecondaryResources=27; Integers=129; StringWords=1; Strings=40; StringSlack=1; RecordHeader=1; Records=28; AllocationTail=1); unexplained: 30 RecordHeader.Count[0] 26>28 Records.Word[4][60000] 326>347 Records.Word[5][60000] 112>122 Records.Word[9][60000] 1135509504>1135181824 Records.Word[10][60000] 1138032640>1137803264 Records.Word[9][60010] 1134723072>1134395392 Records.Word[10][60010] 1137246208>1137016832 Records.Word[9][60011] 1134723072>1134395392 Records.Word[10][60011] 1139867648>1139965952 Records.Word[9][60012] 1142603776>1142784000 Records.Word[10][60012] 1137246208>1137016832 Records.Word[9][60013] 1142603776>1142784000 Records.Word[10][60013] 1139867648>1139965952 Records.Word[6][60014] 1137344512>1137016832 Records.Word[7][60014] 1137246208>1137016832 Records.Word[9][60014] 1137344512>1137016832 Records.Word[10][60014] 1137246208>1137016832 Records.Word[27][60014] 1129709568>1131085824 Records.Word[6][60015] 1137344512>1137016832 Records.Word[7][60015] 1139867648>1139965952 Records.Word[9][60015] 1137344512>1137016832 Records.Word[10][60015] 1139867648>1139965952 Records.Word[27][60015] 1129709568>1131085824 Records.Word[4][60050] 374>395",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save971Chain/milestone971A.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "story save",
+      "test": "Save971StorySave headless --save956:story-62"
     },
     "56625a99cc6032c69157d68d": {
       "build": null,
@@ -18503,6 +18659,32 @@
       "resolution": "resolved",
       "subsystem": "FIELD map-effect movie preparation",
       "test": "665 Debug Field Map build/diagnostic (Claude666G)"
+    },
+    "5f365eb865f9167ab476ba6d": {
+      "build": null,
+      "candidate_family": "ac13c0f039ae123369e12bbc",
+      "cause": null,
+      "classification": "observed-failure",
+      "normalized_signature": "Native retirement failed: Bridge input ended",
+      "occurrences": {
+        "b4181cb2230d215ce1a398b0": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save971Load/logs/tex-p1c.txt",
+            "sha256": "a6b98f080d438ac933b9e224fec2070742a721f5bc514f41d9fb2b0156f095cc"
+          },
+          "measurements": {
+            "context": "at the program start, before any load; 1 of about 50 starts; repeat tex-p1d passed. Cause unknown, open."
+          },
+          "raw_signature": "FAILED Kamidori.Runtime.Sys4CanonicalBootstrapClient+IncompleteRetirement: Canonical bootstrap has retained live dependencies. (Canonical construction and retirement both failed. (Native retirement failed: Bridge input ended",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save971Chain/milestone971A.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "movie helper pipe at program start",
+      "test": "Save971Load host picture comparison tex"
     },
     "5f3973416656fbdbcbf6f59d": {
       "build": "ed6bda55ad55566d1c4e1af4498a0907fc2a7545a77a1651d08ac01026f402d3/cf2c8788e142fe1232e4aa92076ebf21cc5bba8e725aa90c3d50b24ccf30db1c",
@@ -24776,6 +24958,32 @@
       "subsystem": "Workshop673",
       "test": "VN679PerformanceD"
     },
+    "8312b8175f6d7393aa995872": {
+      "build": null,
+      "candidate_family": "9ec3f92363a8ee948b5d2a99",
+      "cause": "Test fault, as recorded in Tools/Artifacts/Save971Wrap/state.txt.",
+      "classification": "observed-failure",
+      "normalized_signature": "ArgumentOutOfRangeException in the wrap test",
+      "occurrences": {
+        "7b22706e5d5817a2ea7eba08": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save971Wrap/logs/draw0-5.err",
+            "sha256": "d5fbe03bc329c246ea158a2a582c6e6dc8e35544e15d3c02fd2bedf070f80e04"
+          },
+          "measurements": {
+            "context": "draw0-7 passed on the final patch"
+          },
+          "raw_signature": "FAIL: System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection. (Parameter 'index')",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save971Chain/milestone971A.json"
+          ]
+        }
+      },
+      "resolution": "resolved",
+      "subsystem": "story text line wrap test",
+      "test": "Save971Wrap headless --wrap971 draw:0"
+    },
     "8332127be582c14a4508b02a": {
       "build": "Save935/HeadlessA",
       "candidate_family": "c0129699d594ece9b9796713",
@@ -26433,6 +26641,32 @@
       "subsystem": "workflow",
       "test": "Save757 source lookup"
     },
+    "8c5e7d4e64cdd51227acc4ff": {
+      "build": null,
+      "candidate_family": "e53bfd987f9bd3939c8ea6d1",
+      "cause": "Native 0x1CE(0) (41D9D0@41DA2C) erases the waiting sign, record 54900; the port only counted it. Repaired in Sys4Vm.TryToggleMessageControl.",
+      "classification": "observed-failure",
+      "normalized_signature": "the loaded moment saves as it was loaded, except for explained cells: unexplained cells",
+      "occurrences": {
+        "9e18a3b7f3c7bea91086c6b8": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save971StorySave/logs/lane-src-story66-3.txt",
+            "sha256": "c417a98cac0f0d12d7bd0139d9dd06e37f0a478d02e213852df973e9da24cf82"
+          },
+          "measurements": {
+            "context": "Intermediate task tree; the delivered tree and the built composition 971A pass this lane."
+          },
+          "raw_signature": "story-66-read: the loaded moment saves as it was loaded, except for explained cells (Integers=66; StringWords=1; Strings=22; StringSlack=1; Records=2); unexplained: 2 Records.Word[2][54900] 150>180 Records.Word[4][54900] 180>210",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save971Chain/milestone971A.json"
+          ]
+        }
+      },
+      "resolution": "resolved",
+      "subsystem": "story save",
+      "test": "Save971StorySave headless --save956:story-66"
+    },
     "8cb93946c9dd9956ec8158de": {
       "build": "frozen headless943A or944A/B;see evidence",
       "candidate_family": "bbd1a96b1be28ee13fa49908",
@@ -26654,6 +26888,32 @@
       "resolution": "unresolved",
       "subsystem": "performance",
       "test": "Unity923family CodexLoad923StoryPlayerA-title"
+    },
+    "8e0361191faf13149b7e66eb": {
+      "build": null,
+      "candidate_family": "e6d115400b61d2fedf747041",
+      "cause": null,
+      "classification": "observed-failure",
+      "normalized_signature": "Capture945 requires the unchanged paused command and no pending host work",
+      "occurrences": {
+        "ce0a5d7985fcbef12fa56b9b": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save971StorySave/logs/lane-src-story66-1.txt",
+            "sha256": "b610361f25392b915d200eb961e56f74754eba05391012cc086cc8061567eda5"
+          },
+          "measurements": {
+            "context": "Intermediate task tree; the delivered tree and the built composition 971A pass this lane."
+          },
+          "raw_signature": "story-66-write: story-66-write: System.InvalidOperationException: Capture945 requires the unchanged paused command and no pending host work.",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save971Chain/milestone971A.json"
+          ]
+        }
+      },
+      "resolution": "resolved",
+      "subsystem": "story save",
+      "test": "Save971StorySave headless --save956:story-66"
     },
     "8e06d76fde193f1809fcf5de": {
       "build": "762tooling",
@@ -28283,6 +28543,32 @@
       "resolution": "unresolved",
       "subsystem": "Room691",
       "test": "CodexRoom691PlayerMusicD-performance"
+    },
+    "97b0b9be56003d5fa44071cf": {
+      "build": null,
+      "candidate_family": "ad122872c134e1f2e825d615",
+      "cause": "Native 0x1CE(0) (41D9D0@41DA2C) erases the waiting sign, record 54900; the port only counted it. Repaired in Sys4Vm.TryToggleMessageControl.",
+      "classification": "observed-failure",
+      "normalized_signature": "the save equals the original save of this moment except for explained cells: unexplained cells",
+      "occurrences": {
+        "c9f4400ed7ed847d37882c26": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save971StorySave/logs/lane-src-story67-4.txt",
+            "sha256": "e494facb9dcd88099760297d128500b74531f301f4e47404a81d7d37692bcf18"
+          },
+          "measurements": {
+            "context": "Intermediate task tree; the delivered tree and the built composition 971A pass this lane."
+          },
+          "raw_signature": "story-67-write: the save equals the original save of this moment except for explained cells (SecondaryResources=10; Integers=66; StringWords=1; Strings=20; StringSlack=1; RecordHeader=1; Records=249; AllocationTail=1); unexplained: 3 RecordHeader.Count[0] 75>76 Records.Present[54900] >1 AllocationTail.ByteLength[0] 69960>69972",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save971Chain/milestone971A.json"
+          ]
+        }
+      },
+      "resolution": "resolved",
+      "subsystem": "story save",
+      "test": "Save971StorySave headless --save956:story-67"
     },
     "97cc037320e1b35abf3cd220": {
       "build": null,
@@ -32319,7 +32605,7 @@
     "ae189141a6977aec625f2a78": {
       "build": null,
       "candidate_family": "4cd25209f44afef14882d4ab",
-      "cause": null,
+      "cause": "Suspected only: thread pool starvation under load. The effect (a failed preparation blocked the retirement) is reproduced by an injected time-out (Tools/Artifacts/Save971Movie/logs/lane-old-menuload-town-timeout.txt, lane-old-retire971-1.txt) and repaired by movie971.patch.",
       "classification": "observed-failure",
       "normalized_signature": "Restore movie frame retirement failed before device release: Native bridge preparation timed out",
       "occurrences": {
@@ -32339,7 +32625,7 @@
           ]
         }
       },
-      "resolution": "unresolved",
+      "resolution": "repaired in 971A, shown by injected tests; original cause under load only suspected",
       "subsystem": "movie bridge retirement at closing",
       "test": "Save968MapField headless --save956"
     },
@@ -34216,6 +34502,32 @@
       "subsystem": "native-save-load",
       "test": "Save825 exact binary restoration controls"
     },
+    "b6cbaf045354360b2ee91db9": {
+      "build": null,
+      "candidate_family": "84b0964fbb49d772d10ad09a",
+      "cause": "Original 162 holds sound identity 17905 in one channel, the port 0; explained in contract.md section 4 (the original was saved without a load since that sound).",
+      "classification": "observed-failure",
+      "normalized_signature": "the save equals the original save of this moment except for explained cells: unexplained cells",
+      "occurrences": {
+        "88eb329a588beaf2f36b48c4": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save971StorySave/logs/lane-src-story162-1.txt",
+            "sha256": "f57eef475b9a3a66ebfd880fd119bad6b86d1b4807d2e90fdedf74b5f1b9cffd"
+          },
+          "measurements": {
+            "context": "story162-2 passed with the explained cell on the task tree; not run on the built composition."
+          },
+          "raw_signature": "story-162-write: the save equals the original save of this moment except for explained cells (SoundEffects=1; SecondaryResources=29; Integers=126; StringWords=1; Strings=40; StringSlack=1; Records=9); unexplained: 2 SoundEffects.Identity[0] 17905>0 Integers.Cell[518717] 0>11",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save971Chain/milestone971A.json"
+          ]
+        }
+      },
+      "resolution": "resolved",
+      "subsystem": "story save",
+      "test": "Save971StorySave headless --save956:story-162"
+    },
     "b6e69ed53cfdb6e4cda9029c": {
       "build": null,
       "candidate_family": "69e4bef9be391086a2a53453",
@@ -34259,6 +34571,32 @@
       "resolution": "unresolved",
       "subsystem": "canonical development stop diagnostic",
       "test": "653user terminal observation"
+    },
+    "b7100462b9ad41e6309952d8": {
+      "build": null,
+      "candidate_family": "c5b5284a6a222b4d7da58e83",
+      "cause": null,
+      "classification": "observed-failure",
+      "normalized_signature": "the save equals the original save of this moment except for explained cells: unexplained cells",
+      "occurrences": {
+        "45ba2bc09408009d09d159bd": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save971StorySave/logs/lane-src-story66-2.txt",
+            "sha256": "653a998e81944dfc706381c6b11aaffd70b8e16e2da0ff6b956286f992e8e1fe"
+          },
+          "measurements": {
+            "context": "Intermediate task tree; the delivered tree and the built composition 971A pass this lane. Cause of the single cells not recorded separately."
+          },
+          "raw_signature": "story-66-write: the save equals the original save of this moment except for explained cells (SecondaryResources=60; Integers=126; StringWords=1; Strings=40; StringSlack=1; Records=9); unexplained: 1 Integers.Cell[1272] 1>0",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save971Chain/milestone971A.json"
+          ]
+        }
+      },
+      "resolution": "resolved",
+      "subsystem": "story save",
+      "test": "Save971StorySave headless --save956:story-66"
     },
     "b736dafe07d2ab1240f7c13c": {
       "build": null,
@@ -35731,6 +36069,32 @@
       "resolution": "unresolved",
       "subsystem": "Room689",
       "test": "CodexRoom689PlayerE-performance"
+    },
+    "be5b3755961d7002e36c31ff": {
+      "build": null,
+      "candidate_family": "e0ecf446ef01baa46d523a46",
+      "cause": "Suspected only: thread pool starvation under load. The effect (a failed preparation blocked the retirement) is reproduced by an injected time-out (Tools/Artifacts/Save971Movie/logs/lane-old-menuload-town-timeout.txt, lane-old-retire971-1.txt) and repaired by movie971.patch.",
+      "classification": "observed-failure",
+      "normalized_signature": "Restore movie frame retirement failed before device release: Native bridge preparation timed out",
+      "occurrences": {
+        "62692e177942e60a8a4ae76b": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save971Load/logs/lane-p1-save956-town.txt",
+            "sha256": "57b08b1712744c1d62e961940d037359e3ec3740e059f56df153bf0ab5255004"
+          },
+          "measurements": {
+            "context": "device patch without movie971.patch; repeat lane-p1-save956-town-2 passed"
+          },
+          "raw_signature": "FAIL: Kamidori.Scripting.Sys4CanonicalMovieStack+ConstructionCleanupFailure: Movie construction and retirement both failed. (Restore movie frame retirement failed before device release.) (One or more errors occurred. (Movie preparation failed before joined retirement. (Native bridge preparation timed out.)))",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save971Chain/milestone971A.json"
+          ]
+        }
+      },
+      "resolution": "repaired in 971A, shown by injected tests; original cause under load only suspected",
+      "subsystem": "movie bridge retirement at closing",
+      "test": "Save971Load headless --save956:town"
     },
     "be69f169e9fff88da1642fd4": {
       "build": "4f08d9d7ad020f862f6ebb742bff4f9a2bfb7fca7681a0de108a6a6f953d160c",
@@ -41119,6 +41483,32 @@
       "subsystem": "Room708",
       "test": "CodexUnified708PlayerEntryG-performance"
     },
+    "c4fb694ef9c63b2801071768": {
+      "build": null,
+      "candidate_family": "ad122872c134e1f2e825d615",
+      "cause": "Native 0x1CE(0) (41D9D0@41DA2C) erases the waiting sign, record 54900; the port only counted it. Repaired in Sys4Vm.TryToggleMessageControl.",
+      "classification": "observed-failure",
+      "normalized_signature": "the save equals the original save of this moment except for explained cells: unexplained cells",
+      "occurrences": {
+        "5b5c39ace9667d901a104441": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save971StorySave/logs/lane-src-sign-2.txt",
+            "sha256": "e494facb9dcd88099760297d128500b74531f301f4e47404a81d7d37692bcf18"
+          },
+          "measurements": {
+            "context": "Intermediate task tree; the delivered tree and the built composition 971A pass this lane."
+          },
+          "raw_signature": "story-67-write: the save equals the original save of this moment except for explained cells (SecondaryResources=10; Integers=66; StringWords=1; Strings=20; StringSlack=1; RecordHeader=1; Records=249; AllocationTail=1); unexplained: 3 RecordHeader.Count[0] 75>76 Records.Present[54900] >1 AllocationTail.ByteLength[0] 69960>69972",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save971Chain/milestone971A.json"
+          ]
+        }
+      },
+      "resolution": "resolved",
+      "subsystem": "story save",
+      "test": "Save971StorySave headless --save956:story-67"
+    },
     "c50b92e7b164c1f172fc106c": {
       "build": "Save853",
       "candidate_family": "b07522ea17a3fe266dd5436c",
@@ -41647,6 +42037,32 @@
       "subsystem": "Workshop673",
       "test": "Workshop675-headlessA"
     },
+    "c90d38f2cdb9f2ec84b6edc9": {
+      "build": "CodexLoad970A",
+      "candidate_family": "2f72d46fa2628277fe6aee8f",
+      "cause": null,
+      "classification": "User-reported mismatch",
+      "normalized_signature": "User report: hit animation noticeably faster in animated combat; reference and amount not stated",
+      "occurrences": {
+        "63316cd21cc63051df3e4179": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save971Status/user-report-970A-hit-animation.json",
+            "sha256": "39de51953189969416541d30d5e5eb41dc5431cbc9e775503f5e8a6d7ae43b76"
+          },
+          "measurements": {
+            "context": "User report 2026-12-26; not measured or reproduced. Deferred by the user behind the save/load performance work; open for C3 combat. Possibly related, no common cause claimed: registry 64e369d2de3c500a007e14d0 (669V, animations skipped; fix pending verification), 3d5d8e49a3e8aa9e908be8ca and 5ad610eecee4960006c01356 (hit intervals, animations-off route)."
+          },
+          "raw_signature": "hit animation being noticeably faster",
+          "recorded_build": "CodexLoad970A",
+          "supporting_manifests": [
+            "Tools/Artifacts/Save970Chain/milestone970A.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "animated combat presentation",
+      "test": "User test 970A animated combat"
+    },
     "c93f6746ec56c3be01a80e6b": {
       "build": "1060AF73CFFA9E86339D02E63CE446E27E1B57DE27D27A6638EFBCAD5BFCBBCE",
       "candidate_family": "7701ff8b4b097b4404922afb",
@@ -41734,6 +42150,32 @@
       "resolution": "unresolved",
       "subsystem": "performance",
       "test": "Unity913 story66-title"
+    },
+    "c9caf27fe541acb2bede986f": {
+      "build": null,
+      "candidate_family": "7993cc252e5712c2f7f6fd64",
+      "cause": "Half-width unit at a font state whose rebuild leads on to another state.",
+      "classification": "observed-failure",
+      "normalized_signature": "Native ADV per-glyph 52320 rebuild requires a proven self edge",
+      "occurrences": {
+        "2271d4ec8fc82a983119b4eb": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save971Wrap/logs/draw0-1.err",
+            "sha256": "515ca753ae024ce785d207f0cd46ee11c2b784c2092842d408d8fe795a052a5d"
+          },
+          "measurements": {
+            "context": "draw0-7 passed on the final patch"
+          },
+          "raw_signature": "FAIL: System.NotSupportedException: Native ADV per-glyph 52320 rebuild requires a proven self edge.",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save971Chain/milestone971A.json"
+          ]
+        }
+      },
+      "resolution": "resolved",
+      "subsystem": "story text line wrap",
+      "test": "Save971Wrap headless --wrap971 draw:0"
     },
     "c9e7aff9b370af178b6a8814": {
       "build": "736UnityA",
@@ -43884,6 +44326,32 @@
       "subsystem": "performance",
       "test": "Guarded private story 907 VerifiedA oldStoryOwned story897-first.json"
     },
+    "d50a000b19f34c84d6a0357b": {
+      "build": null,
+      "candidate_family": "18dce78a1cb77a628299b0eb",
+      "cause": "Superseded expectation of the test: contract.md section 3 saves a displayed catalogue CG and leaves only the list picture out.",
+      "classification": "observed-failure",
+      "normalized_signature": "a displayed CG is refused",
+      "occurrences": {
+        "faf0fd050dac114e06e7dfa3": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save971StorySave/logs/lane-src-story62-1.txt",
+            "sha256": "cccb1131d94c1aed99f24ab8c178d8de57d469bd3e37d61414e62a36f0d709c2"
+          },
+          "measurements": {
+            "context": "Intermediate task tree; the delivered tree and the built composition 971A pass this lane."
+          },
+          "raw_signature": "story-62-closed: a displayed CG is refused: 0 ",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save971Chain/milestone971A.json"
+          ]
+        }
+      },
+      "resolution": "resolved",
+      "subsystem": "story save",
+      "test": "Save971StorySave headless --save956:story-62"
+    },
     "d5977289cad3123f83713734": {
       "build": "working-source828",
       "candidate_family": "39c60f890371923fd7c5805d",
@@ -43937,10 +44405,36 @@
       "subsystem": "logo-modal-frame-budget",
       "test": "CombatBoundaryProbe --native-startup-title364 single dev run (LOGO modal movie frame budget)"
     },
+    "d5c6c0aaf7aa8c7cdd48660e": {
+      "build": null,
+      "candidate_family": "57dc6d207ad3cdae77e949eb",
+      "cause": null,
+      "classification": "observed-failure",
+      "normalized_signature": "the loaded moment saves as it was loaded, except for explained cells: unexplained cells",
+      "occurrences": {
+        "07200ce6cdd08dcadce3ee89": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save971StorySave/logs/lane-src-story5-2.txt",
+            "sha256": "38927fb451a9fd49646a2673f7cfca311e209ae2de179772413a8cf7ba8fe7e7"
+          },
+          "measurements": {
+            "context": "Intermediate task tree; the delivered tree and the built composition 971A pass this lane. The text size of the first message after the load (24, then 22) is not proved against the original (contract.md, section 4)."
+          },
+          "raw_signature": "story-5-read: the loaded moment saves as it was loaded, except for explained cells (SecondaryResources=1; Integers=5; Records=512); unexplained: 96 Records.Word[2][59000] 1>10 Records.Word[3][59000] 1>15 Records.Word[4][59000] 12>22 Records.Word[5][59000] 25>41 Records.Word[9][59000] 1122107392>1123287040 Records.Word[10][59000] 1137016832>1137475584 Records.Word[2][59001] 12>22 Records.Word[3][59001] 1>15 Records.Word[4][59001] 23>34 Records.Word[5][59001] 25>41 Records.Word[9][59001] 1123549184>1124466688 Records.Word[10][59001] 1137016832>1137475584",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save971Chain/milestone971A.json"
+          ]
+        }
+      },
+      "resolution": "resolved",
+      "subsystem": "story save",
+      "test": "Save971StorySave headless --save956:story-5"
+    },
     "d5caa81d48fa7355e13b51c5": {
       "build": null,
       "candidate_family": "4cd25209f44afef14882d4ab",
-      "cause": null,
+      "cause": "Suspected only: thread pool starvation under load. The effect (a failed preparation blocked the retirement) is reproduced by an injected time-out (Tools/Artifacts/Save971Movie/logs/lane-old-menuload-town-timeout.txt, lane-old-retire971-1.txt) and repaired by movie971.patch.",
       "classification": "observed-failure",
       "normalized_signature": "Restore movie frame retirement failed before device release: Native bridge preparation timed out",
       "occurrences": {
@@ -43960,7 +44454,7 @@
           ]
         }
       },
-      "resolution": "unresolved",
+      "resolution": "repaired in 971A, shown by injected tests; original cause under load only suspected",
       "subsystem": "movie bridge retirement at closing",
       "test": "Save968MapField headless --save956"
     },
@@ -44741,6 +45235,32 @@
       "resolution": "unresolved",
       "subsystem": "workflow",
       "test": "Save763 seal preparation count assertion"
+    },
+    "dc710f02ce5dbdbf8926e26c": {
+      "build": null,
+      "candidate_family": "5361b1db3debf279f7ceb7a1",
+      "cause": null,
+      "classification": "observed-failure",
+      "normalized_signature": "FormatException: The input string 'Present' was not in a correct format",
+      "occurrences": {
+        "68f7e202a0a9edeb4b5a1495": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save971StorySave/logs/lane-src-story67-3.txt",
+            "sha256": "3343a16ce6b12eb8cb46c233d53edf85a9d8ead9606f1fc6a661b4da826d4fec"
+          },
+          "measurements": {
+            "context": "Intermediate task tree; the delivered tree and the built composition 971A pass this lane."
+          },
+          "raw_signature": "story-67-write: story-67-write: System.FormatException: The input string 'Present' was not in a correct format.",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save971Chain/milestone971A.json"
+          ]
+        }
+      },
+      "resolution": "resolved",
+      "subsystem": "story save",
+      "test": "Save971StorySave headless --save956:story-67"
     },
     "dcb9e5f670ba2eeb9dc61789": {
       "build": null,
@@ -48695,6 +49215,32 @@
       "subsystem": "native PCM static audit orchestration",
       "test": "Audit-NativePcm422.py"
     },
+    "ef90c9ae6a64ab7381754beb": {
+      "build": null,
+      "candidate_family": "57dc6d207ad3cdae77e949eb",
+      "cause": null,
+      "classification": "observed-failure",
+      "normalized_signature": "the loaded moment saves as it was loaded, except for explained cells: unexplained cells",
+      "occurrences": {
+        "e9c20a840fee3e9addf43f13": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save971StorySave/logs/lane-src-story5-1.txt",
+            "sha256": "8a81153a400de102ad3154b932deb6ed1692af1b97f5ae3e40037a217e4737f8"
+          },
+          "measurements": {
+            "context": "Intermediate task tree; the delivered tree and the built composition 971A pass this lane. The text size of the first message after the load (24, then 22) is not proved against the original (contract.md, section 4)."
+          },
+          "raw_signature": "story-5-read: the loaded moment saves as it was loaded, except for explained cells (SecondaryResources=1; Integers=5; Records=512); unexplained: 512 Records.Word[4][55000] 63>64 Records.Word[5][55000] 52>54 Records.Word[2][55001] 63>64 Records.Word[4][55001] 74>76 Records.Word[5][55001] 52>54 Records.Word[9][55001] 1126105088>1126170624 Records.Word[2][55002] 74>76 Records.Word[4][55002] 85>88 Records.Word[5][55002] 52>54 Records.Word[9][55002] 1126825984>1126957056 Records.Word[2][55003] 85>88 Records.Word[4][55003] 96>100",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save971Chain/milestone971A.json"
+          ]
+        }
+      },
+      "resolution": "resolved",
+      "subsystem": "story save",
+      "test": "Save971StorySave headless --save956:story-5"
+    },
     "efd100759b87c61a0c0066e1": {
       "build": null,
       "candidate_family": "10bced41d26ac5aab228d9ab",
@@ -49446,6 +49992,32 @@
       "subsystem": "read-only source discovery",
       "test": "save711-development-path-discovery"
     },
+    "f6c13256688c4067a1e470c6": {
+      "build": null,
+      "candidate_family": "2227c000185f82fc490da172",
+      "cause": null,
+      "classification": "observed-failure",
+      "normalized_signature": "the save equals the original save of this moment except for explained cells: unexplained cells",
+      "occurrences": {
+        "1b1c74bb73b7cb837d687cb7": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save971StorySave/logs/lane-src-story62-2.txt",
+            "sha256": "98a0a2182fb8f287423b11f88528cca5fade80a05280769c9a4ad7bf65a75db6"
+          },
+          "measurements": {
+            "context": "Open: the choice box of original save 62 is 21 wider and 10 higher in the port and has two more records (60016, 60017) than in the file (contract.md, section 4). Slot 162 replaced 62 in the tests; the difference is not repaired."
+          },
+          "raw_signature": "story-62-write: the save equals the original save of this moment except for explained cells (SecondaryResources=27; Integers=129; StringWords=1; Strings=40; StringSlack=1; RecordHeader=1; Records=28; AllocationTail=1); unexplained: 30 RecordHeader.Count[0] 26>28 Records.Word[4][60000] 326>347 Records.Word[5][60000] 112>122 Records.Word[9][60000] 1135509504>1135181824 Records.Word[10][60000] 1138032640>1137803264 Records.Word[9][60010] 1134723072>1134395392 Records.Word[10][60010] 1137246208>1137016832 Records.Word[9][60011] 1134723072>1134395392 Records.Word[10][60011] 1139867648>1139965952 Records.Word[9][60012] 1142603776>1142784000 Records.Word[10][60012] 1137246208>1137016832 Records.Word[9][60013] 1142603776>1142784000 Records.Word[10][60013] 1139867648>1139965952 Records.Word[6][60014] 1137344512>1137016832 Records.Word[7][60014] 1137246208>1137016832 Records.Word[9][60014] 1137344512>1137016832 Records.Word[10][60014] 1137246208>1137016832 Records.Word[27][60014] 1129709568>1131085824 Records.Word[6][60015] 1137344512>1137016832 Records.Word[7][60015] 1139867648>1139965952 Records.Word[9][60015] 1137344512>1137016832 Records.Word[10][60015] 1139867648>1139965952 Records.Word[27][60015] 1129709568>1131085824 Records.Word[4][60050] 374>395",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save971Chain/milestone971A.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "story save",
+      "test": "Save971StorySave headless --save956:story-62"
+    },
     "f6c22afbd040c12d4a5ea9d3": {
       "build": "731 audit publication",
       "candidate_family": "0d44c578974092f2e2c8a477",
@@ -49871,6 +50443,32 @@
       "resolution": "unresolved",
       "subsystem": "Actual canonical frontend bounded controller fixture",
       "test": "581actual frontend safeTITLE route A"
+    },
+    "f8e928ac71a073268d80fa57": {
+      "build": null,
+      "candidate_family": "67d425c0ec7dbd19b215da7b",
+      "cause": "Test fault, as recorded in Tools/Artifacts/Save971Wrap/state.txt.",
+      "classification": "observed-failure",
+      "normalized_signature": "Wrap971: no rebuild step",
+      "occurrences": {
+        "3a9fb84a95a9f48bc95c5e9a": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save971Wrap/logs/draw0-4.err",
+            "sha256": "1c739a4bd7dfadc72205e7ee723ffaae7e6197d5f9a57f98da1e3b8a46252c10"
+          },
+          "measurements": {
+            "context": "draw0-7 passed on the final patch"
+          },
+          "raw_signature": "FAIL: System.IO.InvalidDataException: Wrap971: no rebuild step: ",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save971Chain/milestone971A.json"
+          ]
+        }
+      },
+      "resolution": "resolved",
+      "subsystem": "story text line wrap test",
+      "test": "Save971Wrap headless --wrap971 draw:0"
     },
     "f918700df493dee7dd1c7b96": {
       "build": null,
@@ -51103,6 +51701,32 @@
       "subsystem": "Room690",
       "test": "CodexRoom690PlayerOracleA-performance"
     },
+    "fefdb729bf6e958a5402594b": {
+      "build": null,
+      "candidate_family": "ad122872c134e1f2e825d615",
+      "cause": "Native 0x1CE(0) (41D9D0@41DA2C) erases the waiting sign, record 54900; the port only counted it. Repaired in Sys4Vm.TryToggleMessageControl.",
+      "classification": "observed-failure",
+      "normalized_signature": "the save equals the original save of this moment except for explained cells: unexplained cells",
+      "occurrences": {
+        "93ccf6786bd4c5894b06b1dc": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save971StorySave/logs/lane-src-sign-1.txt",
+            "sha256": "e494facb9dcd88099760297d128500b74531f301f4e47404a81d7d37692bcf18"
+          },
+          "measurements": {
+            "context": "Intermediate task tree; the delivered tree and the built composition 971A pass this lane."
+          },
+          "raw_signature": "story-67-write: the save equals the original save of this moment except for explained cells (SecondaryResources=10; Integers=66; StringWords=1; Strings=20; StringSlack=1; RecordHeader=1; Records=249; AllocationTail=1); unexplained: 3 RecordHeader.Count[0] 75>76 Records.Present[54900] >1 AllocationTail.ByteLength[0] 69960>69972",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save971Chain/milestone971A.json"
+          ]
+        }
+      },
+      "resolution": "resolved",
+      "subsystem": "story save",
+      "test": "Save971StorySave headless --save956:story-67"
+    },
     "ff449453462312faf76c051c": {
       "build": null,
       "candidate_family": "7163b4738dfca57dcc2c0ebc",
@@ -51366,6 +51990,7 @@
     "064506c62156f4125023f438": "pinned",
     "06917a52aad4de3839c8ebd5": "pinned",
     "06961310fa663db30ba1e2a5": "pinned",
+    "07200ce6cdd08dcadce3ee89": "pinned",
     "07392d6c174ae3a2fd0ff32e": "pinned",
     "074f3485135f8ab9dea062f2": "pinned",
     "078fa27940cd81df751eccde": "pinned",
@@ -51514,6 +52139,7 @@
     "1a8fef5c9d7314ca0e48fc4d": "pinned",
     "1a953f60eb5fbf26c0d486cd": "pinned",
     "1ade9c34ddcab9dfa7992e88": "pinned",
+    "1b1c74bb73b7cb837d687cb7": "pinned",
     "1b35cbcabef0f06e81116f36": "pinned",
     "1b5bff533fdeafda00333cb1": "pinned",
     "1b62651894e7ce7dfffdfe80": "pinned",
@@ -51557,6 +52183,7 @@
     "2233e918aac110470032f392": "pinned",
     "225417b16f2fbc6b18be2b86": "pinned",
     "22612859ec3e4c4ec66392e0": "pinned",
+    "2271d4ec8fc82a983119b4eb": "pinned",
     "229e0550d06a3a59a0c09366": "pinned",
     "22ce92584d51353fab982ede": "pinned",
     "22d35fa5371fc3b60304ee29": "pinned",
@@ -51640,6 +52267,7 @@
     "2c57d300738a815297539681": "pinned",
     "2c5ccdfc4636f99eec0eb8a1": "pinned",
     "2c5d2ed1a965e9c7df7b6934": "pinned",
+    "2c79b612eb19bd98036f178c": "pinned",
     "2c7c9e6471d2b71989b0eff3": "pinned",
     "2c984326ed5f2fb48fe3be33": "pinned",
     "2cba30d9537a16b7c14c0f62": "pinned",
@@ -51734,6 +52362,8 @@
     "3a2123f126df0b23d12e64bf": "pinned",
     "3a2fd2a678a0d08b25b3645d": "pinned",
     "3a4f003abfaf09129f2e5acb": "pinned",
+    "3a61073c613d58f3b99e4742": "pinned",
+    "3a9fb84a95a9f48bc95c5e9a": "pinned",
     "3aa1129ced22d2204d2d5a3a": "pinned",
     "3adc56eee7ea5ce6a3bb5601": "pinned",
     "3b04a81188af384da03274c0": "pinned",
@@ -51785,6 +52415,7 @@
     "414274563b6b133e517f2a23": "pinned",
     "416b8aa198066f5116e57852": "pinned",
     "41bc9193c018af7e0034b170": "pinned",
+    "421a45a885e462040f10f9f2": "pinned",
     "422d3006a48db8d3ab6d482b": "pinned",
     "42737d07d930693737ae5566": "pinned",
     "428513e4623b167796214f29": "pinned",
@@ -51808,6 +52439,7 @@
     "456f6f510031d7c9ce5b1d74": "pinned",
     "45919ea4ca9c3dec7d77511d": "pinned",
     "4591e24a79d2ec2de64c6713": "pinned",
+    "45ba2bc09408009d09d159bd": "pinned",
     "45ba8eee90e629a13516bbfa": "pinned",
     "45cbd548ef6080bdd6b2264b": "pinned",
     "4634994c6e2594d364e712b4": "pinned",
@@ -51818,6 +52450,7 @@
     "46d6da5d33a2ce28075ea435": "pinned",
     "470004189e36cf8ada74156c": "pinned",
     "472598070338ddc40f5fd245": "pinned",
+    "4740fe53170c6452f5ef80c9": "pinned",
     "4765173d690606ab42d85b8b": "pinned",
     "477f3db8a89adc39d0f39211": "pinned",
     "47835edd0d013d5fb0395d3e": "pinned",
@@ -51830,6 +52463,7 @@
     "484a0663fe0ea0d1be13f848": "pinned",
     "484c626af5f7949c005980b8": "pinned",
     "484c73a3ef4a36cbb3534ef2": "pinned",
+    "487c9b8e57dc962c0e6111d5": "pinned",
     "489db02cf4614b1255787c2e": "pinned",
     "48d0630e4cbab78877366ceb": "pinned",
     "48d288cd87323b3068137f3b": "pinned",
@@ -51977,6 +52611,7 @@
     "5ac1ac2a8a12be73e66db74a": "pinned",
     "5b217c14cdce97ac36333b2a": "pinned",
     "5b456ebe116e17f435a01f17": "pinned",
+    "5b5c39ace9667d901a104441": "pinned",
     "5b9680bbf251ce0894e14de0": "pinned",
     "5ba105605cf9ee3cc47715b9": "pinned",
     "5bbdebe639a337448adb361b": "pinned",
@@ -52030,12 +52665,14 @@
     "61b617e0950b9d08995c8c05": "pinned",
     "624b3a3340e25d5d9c071d87": "pinned",
     "625715abdaef827cb0e1a318": "pinned",
+    "62692e177942e60a8a4ae76b": "pinned",
     "6294f5a8bce840a89f06151d": "pinned",
     "629f76a385540facd33de42f": "pinned",
     "62f8f661a0fb2cdd10b6686e": "pinned",
     "6302b1df1efe364a27a800b3": "pinned",
     "6321ff3df7d6f7b2be2356aa": "pinned",
     "6329034fdc316f637b82178b": "pinned",
+    "63316cd21cc63051df3e4179": "pinned",
     "637842a447ba5c692f336ebf": "pinned",
     "63949653265bf11d5169ecec": "pinned",
     "63c17362eceb14b42bb06002": "pinned",
@@ -52079,6 +52716,7 @@
     "68decc8b2e24569b50e64be5": "pinned",
     "68e338370efd40491d304303": "pinned",
     "68f303b21782f89cf0b50889": "pinned",
+    "68f7e202a0a9edeb4b5a1495": "pinned",
     "68f94f6c4297b282d2804782": "pinned",
     "691c7d9caf748108fe41454f": "pinned",
     "69352d050b9bf025fe500239": "pinned",
@@ -52105,6 +52743,7 @@
     "6b5cbd3c1429181f1684b50e": "pinned",
     "6b95972d138080c800e49492": "pinned",
     "6b998cb93d452a944eabcf13": "pinned",
+    "6bc7391fe107a53f26dd8024": "pinned",
     "6bce67bb71e10d2944ffd55a": "pinned",
     "6bff1f32ba75193ac44203ad": "pinned",
     "6c057fc9235f5a9f2381de61": "pinned",
@@ -52197,6 +52836,7 @@
     "7af36a89902cf50327df7d14": "pinned",
     "7b0721a93c1745277c62d4f0": "pinned",
     "7b17c4d0d3e658569f099d59": "pinned",
+    "7b22706e5d5817a2ea7eba08": "pinned",
     "7b3ef46e96e03a47df8e88bc": "pinned",
     "7b488f30c0c1f31b6d99c08b": "pinned",
     "7b6ed9c9ca9d75d1ff8c650a": "pinned",
@@ -52304,6 +52944,7 @@
     "887ade53cb8d5652709be04b": "pinned",
     "8887a93f2d332ed5fb0f957c": "pinned",
     "88aefb7c11782735a22c665b": "pinned",
+    "88eb329a588beaf2f36b48c4": "pinned",
     "88f990f93799b2720b0e260a": "pinned",
     "8903fcb1ef327edc9fdbeb8a": "pinned",
     "895cf8a0712409d7af5a0e2f": "pinned",
@@ -52384,6 +53025,7 @@
     "92edcedff2c373e92469aac3": "pinned",
     "933dda0b8d5dabe2c2cca3e5": "pinned",
     "93638cea4b2bbfb2746b343c": "pinned",
+    "93ccf6786bd4c5894b06b1dc": "pinned",
     "93e39db18ee3e0ba49851158": "pinned",
     "9415be6cbf62d8a60138877e": "pinned",
     "943b8b571e2706bc8a50e982": "pinned",
@@ -52452,6 +53094,7 @@
     "9dd9ac507a43ad12389720b4": "pinned",
     "9de1aab4a6b51dde1c045db7": "pinned",
     "9e13841cb868502a3ecba789": "pinned",
+    "9e18a3b7f3c7bea91086c6b8": "pinned",
     "9e27d03995b0593d2142b684": "pinned",
     "9e29c3065464e76bacde131e": "pinned",
     "9e34ea93c96928597cc344eb": "pinned",
@@ -52590,6 +53233,7 @@
     "b3c2b1dfae90d75545e96ba1": "pinned",
     "b3fa0798c7f79b12a4e51ad5": "pinned",
     "b417dbd1e3c7d8a2089c1ab8": "pinned",
+    "b4181cb2230d215ce1a398b0": "pinned",
     "b442a9a33becdda1626a8bed": "pinned",
     "b459ba3af0fe5a2d6a84e88e": "pinned",
     "b490f33288f5fc321b6021b3": "pinned",
@@ -52744,6 +53388,7 @@
     "c9bd02b09d26ec69a4d1c469": "pinned",
     "c9ccee0a169706af042951bc": "pinned",
     "c9f2cee6d3168b5e891d9cd6": "pinned",
+    "c9f4400ed7ed847d37882c26": "pinned",
     "c9fde53764490df6b94ab1a4": "pinned",
     "ca1c17dbb99ef1aab45b2f68": "pinned",
     "ca3d8d92b26bdd289030319d": "pinned",
@@ -52779,6 +53424,7 @@
     "cd982c55f5670cf382c2d278": "pinned",
     "cdc0100001e86d55819660a6": "pinned",
     "cddac1772d1c4e7776f8fd54": "pinned",
+    "ce0a5d7985fcbef12fa56b9b": "pinned",
     "ce1e3ee09aa39fdcf44165f5": "pinned",
     "ce351552335af3d0cbe5cbbf": "pinned",
     "ce44ab4a44ebcc560f758cf7": "pinned",
@@ -52984,6 +53630,7 @@
     "e9371692d56c2d0a6ec9869f": "pinned",
     "e96febe7224a3a2d5c6b229f": "pinned",
     "e98f86bd74a66b60efb794d9": "pinned",
+    "e9c20a840fee3e9addf43f13": "pinned",
     "e9d765b5dc9b93c4e86f7028": "pinned",
     "ea16525bf3786a8d80b00c50": "pinned",
     "ea1937fbe03847fa33bef425": "pinned",
@@ -53114,6 +53761,7 @@
     "fac814a48e844279dc697285": "pinned",
     "facc8a1881480074d25f60be": "pinned",
     "fad965986c90585959d33a9d": "pinned",
+    "faf0fd050dac114e06e7dfa3": "pinned",
     "fafc4d49b39d919e2bebc1cb": "pinned",
     "fb13c85721699434d38fd78a": "pinned",
     "fb276504d7ee692dc817ea15": "pinned",
@@ -53196,6 +53844,7 @@
     "064506c62156f4125023f438": "6cd832c1ac7145b50f62ac00",
     "06917a52aad4de3839c8ebd5": "171709b9491c257d528a5a53",
     "06961310fa663db30ba1e2a5": "dde4835141cc188849e78205",
+    "07200ce6cdd08dcadce3ee89": "d5c6c0aaf7aa8c7cdd48660e",
     "07392d6c174ae3a2fd0ff32e": "d2b23475d32a34bbaaac9ced",
     "074f3485135f8ab9dea062f2": "473ee1a812f09adb264d898c",
     "078fa27940cd81df751eccde": "d75e4682f3615913cde0cb49",
@@ -53352,6 +54001,7 @@
     "1a8fef5c9d7314ca0e48fc4d": "39f1aac51012267284b91755",
     "1a953f60eb5fbf26c0d486cd": "b941a6f506109a3f8b0c3bfc",
     "1ade9c34ddcab9dfa7992e88": "42aa89b79e312bec9e379285",
+    "1b1c74bb73b7cb837d687cb7": "f6c13256688c4067a1e470c6",
     "1b35cbcabef0f06e81116f36": "6b5bda3873aca7aede041fb2",
     "1b5bff533fdeafda00333cb1": "20d8320d41c62639a9ebb7c3",
     "1b62651894e7ce7dfffdfe80": "5b0c1e65824332d51d9cf1af",
@@ -53398,6 +54048,7 @@
     "2233e918aac110470032f392": "7731c9671a821cf775140955",
     "225417b16f2fbc6b18be2b86": "6e4fe2f2e99e91bf1803234b",
     "22612859ec3e4c4ec66392e0": "12f09f94107ede86571ea0f4",
+    "2271d4ec8fc82a983119b4eb": "c9caf27fe541acb2bede986f",
     "229e0550d06a3a59a0c09366": "438617402261a836ba9af778",
     "22ce92584d51353fab982ede": "eb220895dd9f5658bd8b98a5",
     "22d35fa5371fc3b60304ee29": "8c214fe461bf8c69854d3ea9",
@@ -53484,6 +54135,7 @@
     "2c57d300738a815297539681": "8332127be582c14a4508b02a",
     "2c5ccdfc4636f99eec0eb8a1": "206f92f468b91193edd1671a",
     "2c5d2ed1a965e9c7df7b6934": "b7d83f96061e288191393654",
+    "2c79b612eb19bd98036f178c": "20e0aaebf9ad32b7f9e3078d",
     "2c7c9e6471d2b71989b0eff3": "967473b8638e677be48cce0b",
     "2c984326ed5f2fb48fe3be33": "f63a3c7697dc5033458715ef",
     "2cba30d9537a16b7c14c0f62": "5f7f65d749f39f061e4d673f",
@@ -53580,6 +54232,8 @@
     "3a2123f126df0b23d12e64bf": "e61f02bf63fa3e47bd0cb95b",
     "3a2fd2a678a0d08b25b3645d": "42a2100b53a1d37c313a4036",
     "3a4f003abfaf09129f2e5acb": "e2c7db6de98944d951ee66e2",
+    "3a61073c613d58f3b99e4742": "40acc9cdfd2264f37f044e0d",
+    "3a9fb84a95a9f48bc95c5e9a": "f8e928ac71a073268d80fa57",
     "3aa1129ced22d2204d2d5a3a": "6f2798df4887f28266670e22",
     "3adc56eee7ea5ce6a3bb5601": "fe66c82af95ccee7aed84375",
     "3b04a81188af384da03274c0": "14bacf73e868310f2758a33c",
@@ -53634,6 +54288,7 @@
     "414274563b6b133e517f2a23": "9932458f3dc80364092649ea",
     "416b8aa198066f5116e57852": "d0e9b202c1b12e0c6548cf62",
     "41bc9193c018af7e0034b170": "e668026c1ecfdd67155a88a2",
+    "421a45a885e462040f10f9f2": "1e0fded215144c3ddc8ca2bf",
     "422d3006a48db8d3ab6d482b": "6db9aa4175937e6f445b4d33",
     "42737d07d930693737ae5566": "6128e08478c9b86110232834",
     "428513e4623b167796214f29": "018396c209c76246be6dc650",
@@ -53657,6 +54312,7 @@
     "456f6f510031d7c9ce5b1d74": "7e7d6b7cea9cae897b49b0db",
     "45919ea4ca9c3dec7d77511d": "384b68da730008aab990f12f",
     "4591e24a79d2ec2de64c6713": "43dd5c5a4a704de6b9909e4c",
+    "45ba2bc09408009d09d159bd": "b7100462b9ad41e6309952d8",
     "45ba8eee90e629a13516bbfa": "801d79a870df43e87179f206",
     "45cbd548ef6080bdd6b2264b": "b35ec3c57568a3d4a8fa2791",
     "4634994c6e2594d364e712b4": "058d9c3c6e21d454a8464234",
@@ -53667,6 +54323,7 @@
     "46d6da5d33a2ce28075ea435": "ba5c9a9b2b71e6fa743fcd17",
     "470004189e36cf8ada74156c": "719508e25ad4a462a88af741",
     "472598070338ddc40f5fd245": "3b3608b646a60a713999494c",
+    "4740fe53170c6452f5ef80c9": "1f9317993c4b746a439f929c",
     "4765173d690606ab42d85b8b": "924fcb2b60287345bb73dabe",
     "477f3db8a89adc39d0f39211": "04b83d134711c81953ee9e17",
     "47835edd0d013d5fb0395d3e": "9eae920dacec632b6f362f04",
@@ -53680,6 +54337,7 @@
     "484a0663fe0ea0d1be13f848": "25c7084482d4fe4a40deaf13",
     "484c626af5f7949c005980b8": "75cfb3d09feb7bb4e59bb4e5",
     "484c73a3ef4a36cbb3534ef2": "7f17c4aec980a82f2717a4b6",
+    "487c9b8e57dc962c0e6111d5": "542a8b9bca8eeb62417dc6cb",
     "489db02cf4614b1255787c2e": "3dcd822c3a88a6d65e37c4e9",
     "48d0630e4cbab78877366ceb": "7086dfe11f866f7f59db25e5",
     "48d288cd87323b3068137f3b": "0eee610ce3a7722c1a48a8d5",
@@ -53831,6 +54489,7 @@
     "5ac1ac2a8a12be73e66db74a": "3573343ba59697daaf90b9d5",
     "5b217c14cdce97ac36333b2a": "5dab1b7c69a525f36e400b96",
     "5b456ebe116e17f435a01f17": "39ec59d85e135949ce52786a",
+    "5b5c39ace9667d901a104441": "c4fb694ef9c63b2801071768",
     "5b9680bbf251ce0894e14de0": "e1d97385fbf0bfc25ed7ec26",
     "5ba105605cf9ee3cc47715b9": "65af9479688bc0e78e1a6fa0",
     "5bbdebe639a337448adb361b": "b736dafe07d2ab1240f7c13c",
@@ -53888,12 +54547,14 @@
     "61b617e0950b9d08995c8c05": "5d546370de897ac71659db06",
     "624b3a3340e25d5d9c071d87": "fa758443e14c61554de5f1df",
     "625715abdaef827cb0e1a318": "defd2e1b1c379b25c4a5ebb6",
+    "62692e177942e60a8a4ae76b": "be5b3755961d7002e36c31ff",
     "6294f5a8bce840a89f06151d": "5bca89bfb67fa8c3e2e64b45",
     "629f76a385540facd33de42f": "7dba1ef3717d6cd629a81343",
     "62f8f661a0fb2cdd10b6686e": "4916d71e8266eb2f8801ac39",
     "6302b1df1efe364a27a800b3": "b36ec27ae4ad9d118157785d",
     "6321ff3df7d6f7b2be2356aa": "0e056301b2a376dc1b9a14ce",
     "6329034fdc316f637b82178b": "dfe70fc9194fafdbb1e145ea",
+    "63316cd21cc63051df3e4179": "c90d38f2cdb9f2ec84b6edc9",
     "637842a447ba5c692f336ebf": "f93942fa15676acf72d590c8",
     "63949653265bf11d5169ecec": "d17c0f17f0287f58d766b6dc",
     "63c17362eceb14b42bb06002": "76d4de5b77a1158090af6f4c",
@@ -53939,6 +54600,7 @@
     "68decc8b2e24569b50e64be5": "eea7b851b492a59e735c4c51",
     "68e338370efd40491d304303": "5510bf7fb30126a138bf9869",
     "68f303b21782f89cf0b50889": "e02fda6f058b906030e9610f",
+    "68f7e202a0a9edeb4b5a1495": "dc710f02ce5dbdbf8926e26c",
     "68f94f6c4297b282d2804782": "59cb0597f16465db3379d5e3",
     "691c7d9caf748108fe41454f": "b4c0a34fb89f443f68d77e15",
     "69352d050b9bf025fe500239": "8f79a82ca65bc437c9eb0db4",
@@ -53967,6 +54629,7 @@
     "6b5cbd3c1429181f1684b50e": "7b5c2249b2dec2f1909afc9b",
     "6b95972d138080c800e49492": "5912cd25fd1894d9e8881202",
     "6b998cb93d452a944eabcf13": "626c14868bf67bfe19632523",
+    "6bc7391fe107a53f26dd8024": "55e0c20afab009fb25949ed0",
     "6bce67bb71e10d2944ffd55a": "1d8c85219bd004032c3c3169",
     "6bff1f32ba75193ac44203ad": "aee985e9a960ef7860725a4d",
     "6c057fc9235f5a9f2381de61": "8160c22b6f587bbf91657f9c",
@@ -54060,6 +54723,7 @@
     "7af36a89902cf50327df7d14": "e38da8f9e934e956be666177",
     "7b0721a93c1745277c62d4f0": "c644c4d4b87e5edd0ccc89a2",
     "7b17c4d0d3e658569f099d59": "a09065fcab44e48c4e9fc83c",
+    "7b22706e5d5817a2ea7eba08": "8312b8175f6d7393aa995872",
     "7b3ef46e96e03a47df8e88bc": "907610746dec47f2d204919d",
     "7b488f30c0c1f31b6d99c08b": "808197170e973239b223d209",
     "7b6ed9c9ca9d75d1ff8c650a": "bd33294a5aa61d138f9ff60d",
@@ -54171,6 +54835,7 @@
     "887ade53cb8d5652709be04b": "6f42e76d4e58074972a0b927",
     "8887a93f2d332ed5fb0f957c": "079fd8bc226acaafe39091ab",
     "88aefb7c11782735a22c665b": "21ff0fc4902b99f55b2d429f",
+    "88eb329a588beaf2f36b48c4": "b6cbaf045354360b2ee91db9",
     "88f990f93799b2720b0e260a": "22acf0a0c74b282300a94995",
     "8903fcb1ef327edc9fdbeb8a": "1101f73a70e3fcfd1ee1716e",
     "895cf8a0712409d7af5a0e2f": "cb22eb8253412eb70024a929",
@@ -54252,6 +54917,7 @@
     "92edcedff2c373e92469aac3": "4bfe571f441d412c2e241154",
     "933dda0b8d5dabe2c2cca3e5": "34ba584d528f18c665991e2b",
     "93638cea4b2bbfb2746b343c": "c6c632418b5a3bc1c41a9b6f",
+    "93ccf6786bd4c5894b06b1dc": "fefdb729bf6e958a5402594b",
     "93e39db18ee3e0ba49851158": "694c2053a3cb68698f9a3e2f",
     "9415be6cbf62d8a60138877e": "c105facdb7b93f399dba0e14",
     "943b8b571e2706bc8a50e982": "588b9c86c34cbdb41cb7cb65",
@@ -54321,6 +54987,7 @@
     "9dd9ac507a43ad12389720b4": "35b1330f223917cae291cd56",
     "9de1aab4a6b51dde1c045db7": "538147f5afa03f3a5759207c",
     "9e13841cb868502a3ecba789": "048c96d9238ddd515e41ef03",
+    "9e18a3b7f3c7bea91086c6b8": "8c5e7d4e64cdd51227acc4ff",
     "9e27d03995b0593d2142b684": "e081fae98e68bbc93ef9b082",
     "9e29c3065464e76bacde131e": "367b117ee5cfe20a29bc324b",
     "9e34ea93c96928597cc344eb": "5ff4821a118bb94256e95db0",
@@ -54469,6 +55136,7 @@
     "b3c2b1dfae90d75545e96ba1": "2ee097de1ace50cdae2a177e",
     "b3fa0798c7f79b12a4e51ad5": "75a90ff5658d0842b37f4754",
     "b417dbd1e3c7d8a2089c1ab8": "c2dab64da6322b25d253821d",
+    "b4181cb2230d215ce1a398b0": "5f365eb865f9167ab476ba6d",
     "b442a9a33becdda1626a8bed": "e95a01261a15ffe7d32976c8",
     "b459ba3af0fe5a2d6a84e88e": "350d7a32e62336df03dbdd05",
     "b490f33288f5fc321b6021b3": "516594895ea251e7bbcdaec2",
@@ -54630,6 +55298,7 @@
     "c9bd02b09d26ec69a4d1c469": "c3ed9a113b8037e4d0941b56",
     "c9ccee0a169706af042951bc": "7b4081a1b80e88b3629cfae7",
     "c9f2cee6d3168b5e891d9cd6": "22f5e1a4a0c6cb8ab30b0ce0",
+    "c9f4400ed7ed847d37882c26": "97b0b9be56003d5fa44071cf",
     "c9fde53764490df6b94ab1a4": "3613141c5e2a8a9272ed7c2e",
     "ca1c17dbb99ef1aab45b2f68": "9894faf39a911f42303843e2",
     "ca3d8d92b26bdd289030319d": "fae32c58726b13d71e2661e8",
@@ -54665,6 +55334,7 @@
     "cd982c55f5670cf382c2d278": "cb9ea082a668505a8fcda5fc",
     "cdc0100001e86d55819660a6": "b7fd79411ac85892abbb4616",
     "cddac1772d1c4e7776f8fd54": "1ffda7769d294da13c890545",
+    "ce0a5d7985fcbef12fa56b9b": "8e0361191faf13149b7e66eb",
     "ce1e3ee09aa39fdcf44165f5": "8e16205a192ffaf1f01df80f",
     "ce351552335af3d0cbe5cbbf": "2e377258aea6ae0d6cf46c73",
     "ce44ab4a44ebcc560f758cf7": "64f0795d55704d11855384ca",
@@ -54878,6 +55548,7 @@
     "e9371692d56c2d0a6ec9869f": "4182c3966d8b795a2178cc54",
     "e96febe7224a3a2d5c6b229f": "225c20dc1f6375edbfcd72cb",
     "e98f86bd74a66b60efb794d9": "c16edaa4f77527489d7f742f",
+    "e9c20a840fee3e9addf43f13": "ef90c9ae6a64ab7381754beb",
     "e9d765b5dc9b93c4e86f7028": "8e7fc01cd2b7b17d62640cfe",
     "ea16525bf3786a8d80b00c50": "10e7a739e5563367aa33be23",
     "ea1937fbe03847fa33bef425": "7c628ad05991adb0e616dd09",
@@ -55013,6 +55684,7 @@
     "fac814a48e844279dc697285": "053580d085d880876de4e6fe",
     "facc8a1881480074d25f60be": "a1dcd5666e801e89c7053580",
     "fad965986c90585959d33a9d": "266486792d2b8d41a0887eac",
+    "faf0fd050dac114e06e7dfa3": "d50a000b19f34c84d6a0357b",
     "fafc4d49b39d919e2bebc1cb": "2040507b22332a6f6707298a",
     "fb13c85721699434d38fd78a": "10447f65bb57d62812220e62",
     "fb276504d7ee692dc817ea15": "7d35086f216c0a3537bfc11d",

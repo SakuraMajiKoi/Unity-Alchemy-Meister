@@ -405,6 +405,14 @@ internal sealed class Sys4PreparedNativeFontSession:ISys4PreparedNativeFontSelec
   if(!graph.TryNext(new Sys4NativeFontTransitionKey(CurrentNode,0,node.Size,node.Weight,node.Aspect,node.Face),out var next)||next!=CurrentNode)return false;
   shared.ApplyFontRebuild(node.Layout);RebuildGeneration++;return true;
  }
+ // 0045BF6A, 0045749F: 00452320 on unchanged logical state where the prepared step leads to another state. The caller has planned it.
+ internal bool RebuildToNode971(int expected)
+ {
+  if(changing||!sources.SourceSetupAllowed||!EpochCurrent)return false;var from=Current;
+  if(!graph.TryNext(new Sys4NativeFontTransitionKey(CurrentNode,0,from.Size,from.Weight,from.Aspect,from.Face),out var next)||next!=expected)return false;
+  var node=graph.Node(next);if(!LogicalMatches(node))return false;
+  shared.ApplyFontRebuild(node.Layout);CurrentNode=next;CurrentHistory=node.History;RebuildGeneration++;return true;
+ }
  internal Sys4PreparedNativeFontNode PreparedNode(int id)=>graph.Node(id);
  internal bool KnowsTextProfile(int id,int nativeEffect,byte[] raw,int size,int nativeAspect,int nativeWeight,string selectedFace)
  {

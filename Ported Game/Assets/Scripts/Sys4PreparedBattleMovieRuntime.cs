@@ -27,6 +27,7 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
     {
         internal Task<Prepared> Ready=null!;
         internal bool Leased;
+        internal readonly Sys4NativeMovieBridgeProbe.Helper971 Helper=new();
     }
     private sealed class Playback
     {
@@ -238,12 +239,15 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
             var key=(source.ResourceId,source.Width,source.Height);
             if(pools.ContainsKey(key))continue;
             var leases=new List<Pool>();
-            for(var n=0;n<leasesPerSource;n++)leases.Add(new Pool{Ready=Prepare(source,checked(++generation))});
+            for(var n=0;n<leasesPerSource;n++)leases.Add(NewPool971(source));
             pools.Add(key,leases);
         }
         return Task.WhenAll(pools.Values.SelectMany(p=>p).Select(p=>p.Ready));
     }
-    private async Task<Prepared> Prepare(Sys4BattleMovieCatalog.Source source,long epoch)
+    internal int FirstPacketMilliseconds971{get;set;}=Sys4NativeMovieBridgeProbe.FirstPacketMilliseconds;
+    private Pool NewPool971(Sys4BattleMovieCatalog.Source source)
+    {var pool=new Pool();pool.Ready=Prepare(source,checked(++generation),pool.Helper);return pool;}
+    private async Task<Prepared> Prepare(Sys4BattleMovieCatalog.Source source,long epoch,Sys4NativeMovieBridgeProbe.Helper971 helper)
     {
         var data=await Task.Run(()=>
         {
@@ -252,14 +256,14 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
             return (entry.LogicalId,bytes,sha);
         },cancellation.Token).ConfigureAwait(false);
         var key=new Sys4PreparedMovieFrames.Identity(data.LogicalId,data.sha,source.ResourceId,0,epoch,source.Width,source.Height);
-        var bridge=await Sys4NativeMovieBridgeProbe.PrepareRuntimeAsync(executable,key,data.bytes,cancellation.Token,systemClock).ConfigureAwait(false);
+        var bridge=await Sys4NativeMovieBridgeProbe.PrepareOwned971(executable,key,data.bytes,cancellation.Token,systemClock,helper,FirstPacketMilliseconds971).ConfigureAwait(false);
         try
         {
             var query=await bridge.ControlAsync(key,0).ConfigureAwait(false);
             var pixels=new byte[checked(key.Width*key.Height*4)];
             if(!bridge.CopyPlaybackPass(key,bridge.PlaybackPass,pixels,true,out _,out _))
                 throw new InvalidOperationException("Completed native preparation lacks matching preroll.");
-            WarmCanonicalPublication(key,pixels);
+            WarmCanonicalPublication(key,pixels);helper.Bridge=bridge;
             return new Prepared{Key=key,Bridge=bridge,Stop=query.Stop,Pass=bridge.PlaybackPass,Pixels=pixels};
         }
         catch{await bridge.RetireAsync().ConfigureAwait(false);throw;}
@@ -309,7 +313,7 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
             var watch=System.Diagnostics.Stopwatch.StartNew();
             if(leases==null){PrepareSourcesAsync(new[]{new Sys4BattleMovieCatalog.Source(resourceId,width,height)},1);pools.TryGetValue((resourceId,width,height),out leases);}
             var pending=leases!.Find(candidate=>!candidate.Leased);
-            if(pending==null){pending=new Pool{Ready=Prepare(new Sys4BattleMovieCatalog.Source(resourceId,width,height),checked(++generation))};leases.Add(pending);} // 963: every lease plays (one movie per grown value)
+            if(pending==null){pending=NewPool971(new Sys4BattleMovieCatalog.Source(resourceId,width,height));leases.Add(pending);} // 963: every lease plays (one movie per grown value)
             if(pending!=null&&pending.Ready.Wait(DevelopmentLoadWaitMilliseconds)&&pending.Ready.Status==TaskStatus.RanToCompletion)pool=pending;
             DevelopmentLoadWaits.Add(resourceId+":"+Math.Round(watch.Elapsed.TotalMilliseconds)+"ms"+(pool==null?":timeout":""));
         }
@@ -318,7 +322,7 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
         var prepared=pool.Ready.GetAwaiter().GetResult();pool.Leased=true;
         if(resourceId==RepeatedResource964&&resourceId>0)
             for(int free=leases!.Count(p=>!p.Leased);free<RepeatedAhead964&&leases!.Count<RepeatedLeases964;free++)
-                leases.Add(new Pool{Ready=Prepare(new Sys4BattleMovieCatalog.Source(resourceId,width,height),checked(++generation))});
+                leases.Add(NewPool971(new Sys4BattleMovieCatalog.Source(resourceId,width,height)));
         if(nativeWaitPass!=null&&!prepared.Bridge.SupportsNativeSegmentControls)
         {pool.Leased=false;throw new NotSupportedException("Native movie wait/effect mode requires prepared KMB4 controls.");}
         Sys4MovieRecord owner;
@@ -581,13 +585,42 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
         // Cancel already submitted control requests before joining their lease
         // continuations. No stale owner can issue its next seek/Run afterward.
         if(nativeWaitPass!=null)foreach(var bridge in bridges)_=RetireBridge(bridge);
-        foreach(var pool in pools.Values.SelectMany(p=>p))
-            try{bridges.Add((await pool.Ready.ConfigureAwait(false)).Bridge);}catch(OperationCanceledException){}catch(Exception error){errors.Add(error);}
+        var unprepared=new List<(int Resource,Pool Pool,Exception Error)>();var settled=new List<Exception>();
+        foreach(var source in pools)
+            foreach(var pool in source.Value)
+            {
+                try{await pool.Ready.ConfigureAwait(false);}catch(Exception error){unprepared.Add((source.Key.Item1,pool,error));}
+                // Also when a returned lease failed or was cancelled while it prepared its next pass: its helper still runs.
+                if(pool.Helper.Bridge!=null)bridges.Add(pool.Helper.Bridge);
+            }
         try{await Task.WhenAll(bridges.Select(RetireBridge)).ConfigureAwait(false);}
-        finally{cancellation.Dispose();}
+        finally
+        {
+            cancellation.Dispose();
+            // 971: nobody can ask for these movies any more. A preparation that failed is no failed retirement, once its helper is proved
+            // gone. Whoever needed the movie in the live session has met the same error there (Load, SourceReady).
+            var report=new System.Text.StringBuilder();
+            foreach(var (resource,pool,error) in unprepared)
+                if(pool.Helper.Owned)errors.Add(new InvalidOperationException("Movie preparation "+resource+" ended, but its helper process "+pool.Helper.ProcessId+" is not proved retired.",error));
+                else
+                {
+                    settled.Add(error);if(error is OperationCanceledException)continue;
+                    RetiredPreparationFailures971++;report.Append("\n resource=").Append(resource).Append(" helperRetired=True ").Append(error);
+                }
+            if(report.Length!=0)Report971("MOVIE_PREPARATION971_FAILED_BEFORE_RETIREMENT count="+RetiredPreparationFailures971+report);
+        }
         foreach(var lease in leases)
-            try{await lease.ConfigureAwait(false);}catch(OperationCanceledException){}catch(Exception error){errors.Add(error);}
+            try{await lease.ConfigureAwait(false);}catch(OperationCanceledException){}catch(Exception error){if(!settled.Contains(error))errors.Add(error);} // the same preparation, seen by its lease
         if(errors.Count!=0)throw new AggregateException("Movie preparation failed before joined retirement.",errors);
+    }
+    internal int RetiredPreparationFailures971{get;private set;}
+    private static void Report971(string text)
+    {
+#if UNITY_5_3_OR_NEWER
+        UnityEngine.Debug.LogWarning(text);
+#else
+        Console.Error.WriteLine(text);
+#endif
     }
 }
 }

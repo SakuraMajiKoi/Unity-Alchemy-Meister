@@ -547,7 +547,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
                 SelectOwnSlot956(vm);
                 if(titleLoad736Requested&&Sys4CanonicalLoadCaller736.InternalCallAllowed(vm,instruction,RestoreSlot837))return;
                 if(titleLoad736Requested&&Sys4CanonicalLoadCaller736.ConfirmationCallAllowed(vm,instruction,RestoreSlot837))
-                {Sys4CanonicalLoadAhead965.Begin(client.Prepared,client.Inputs.System4,vfs,LoadAheadWords966,()=>ReadLoadAhead966(Path.Combine(saveRoot734,"NativeImport710","InputsA")));return;}
+                {Sys4CanonicalDeviceStack.PrepareNext971(client.Prepared);Sys4CanonicalLoadAhead965.Begin(client.Prepared,client.Inputs.System4,vfs,LoadAheadWords966,()=>ReadLoadAhead966(Path.Combine(saveRoot734,"NativeImport710","InputsA")));return;}
                 if(titleLoad737Requested&&instruction.Opcode==0x1a1&&instruction.ByteOffset==0x2d28)
                 {
                     var privateElapsed738=System.Diagnostics.Stopwatch.StartNew();

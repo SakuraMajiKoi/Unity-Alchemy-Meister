@@ -91,6 +91,23 @@ internal sealed class CanonicalMessages964
         answered=vm.NativeMessageWaitCompletions;Count++;session.RestoreDeviceInput788!.QueueMouseMessage(0,true);session.RestoreDeviceInput788.QueueMouseMessage(0,false);
     }
 }
+// 971, test state and no input: SYSTEM4.BIN@13E0 calls this scene with this event (FEC10) in place of the one of the Town's row. For sections
+// that no known offer reaches, like SC1010 1016 and 1019. Afterwards it only watches: the first line that the message text wraps.
+internal sealed class CanonicalStoryEvent971
+{
+    internal const string Flag="--canonical-story-event971=";internal readonly int Scene,Event;private Sys4Vm? vm;private string show="";private int size;
+    internal bool Called{get;private set;}internal string FirstWrap{get;private set;}="none";internal int FirstSize{get;private set;}
+    internal CanonicalStoryEvent971(string value){var part=value.Split(':');if(part.Length!=2)throw new ArgumentException("Story event 971 is <scene>:<event>.");Scene=int.Parse(part[0],System.Globalization.CultureInfo.InvariantCulture);Event=int.Parse(part[1],System.Globalization.CultureInfo.InvariantCulture);}
+    internal static CanonicalStoryEvent971? Read(string[] args){var all=args.Where(x=>x.StartsWith(Flag,StringComparison.Ordinal)).ToArray();return all.Length==0?null:new CanonicalStoryEvent971(all.Single().Substring(Flag.Length));}
+    internal int Wraps=>((Sys4NativeAdvText)vm!.NativeAdvText!).WrapCount;internal int StepsBehindUnits=>((Sys4NativeAdvText)vm!.NativeAdvText!).FontStepsBehindUnits971;
+    internal void Attach(Sys4Vm value){vm=value;vm.ManagedInstruction+=Observe;}internal void Detach(){if(vm!=null)vm.ManagedInstruction-=Observe;}
+    private void Observe(Sys4Script script,Sys4Instruction i)
+    {
+        if(!Called&&i.ByteOffset==0x13E0&&i.Opcode==3&&vm!.NativeRestoreActiveSource857=="SYSTEM4.BIN"){Called=true;vm.SetGlobalInteger(i.Argument(0).RawValue,Scene);vm.SetGlobalInteger(0xFEC10,Event);}
+        else if(i.Opcode==0x6E&&FirstWrap=="none"){Watch();show=vm!.NativeRestoreActiveSource857+"@"+i.ByteOffset.ToString("X");size=vm.TextState.FontSize;}
+    }
+    internal void Watch(){if(FirstWrap=="none"&&show.Length>0&&Wraps>0){FirstWrap=show;FirstSize=size;}}
+}
 // From the idle Town: one of its rows. Row 5 returns to SYSTEM4, which opens the
 // Workshop. Row 0 of original save 5 calls story 10175; its messages are
 // acknowledged, a place that it opens is left by a right click, and the route
@@ -99,11 +116,11 @@ internal sealed class CanonicalTravel964:IDisposable
 {
     internal const int StoryRow=0,WorkshopRow=5;private const int PassLimit=60000,PressLimit=16; // Bounds of a broken route, not native times.
     private readonly Sys4CanonicalSession session;private readonly Sys4Vm vm;private readonly RouteTrace trace;private readonly RouteTableClick click;
-    private readonly CanonicalPress964 press;private readonly CanonicalMessages964 messages;private readonly bool story;private int passes,presses;
+    private readonly CanonicalPress964 press;private readonly CanonicalMessages964 messages;private readonly bool story;private readonly CanonicalStoryEvent971? event971;private int passes,presses;
     internal bool Completed{get;private set;}internal int Messages=>messages.Count;internal int Presses=>presses;internal int Passes=>passes;
-    internal CanonicalTravel964(Sys4CanonicalSession session,Action<Sys4InputSnapshot> input,bool story)
+    internal CanonicalTravel964(Sys4CanonicalSession session,Action<Sys4InputSnapshot> input,bool story,CanonicalStoryEvent971? event971=null)
     {
-        this.session=session;vm=session.Core.Vm;this.story=story;trace=new RouteTrace(vm);press=new CanonicalPress964(input);messages=new CanonicalMessages964(session);
+        this.session=session;vm=session.Core.Vm;this.event971=event971;event971?.Attach(vm);this.story=story;trace=new RouteTrace(vm);press=new CanonicalPress964(input);messages=new CanonicalMessages964(session);
         if(!vm.TryGetGlobalInteger(0,out int mode)||mode!=Sys4CanonicalRestoreModes837.Town)throw new InvalidOperationException("Travel964 starts in a Town.");
         int row=2+(story?StoryRow:WorkshopRow);click=new RouteTableClick("Travel964",CanonicalWorkshop674.Point(L,row,0xB,0xF,0x19F,0x203,0x267),row,1,CanonicalInputTimes963.Watch(input));
         click.Step(vm,trace,0,false);
@@ -112,17 +129,17 @@ internal sealed class CanonicalTravel964:IDisposable
     internal void Step(Sys4VmTrace t)
     {
         if(Completed)return;
-        messages.Observe(t);if(!CanonicalPress964.Deciding(t))return;
+        event971?.Watch();messages.Observe(t);if(!CanonicalPress964.Deciding(t))return;
         if(++passes>PassLimit)throw new InvalidOperationException("Travel964 did not finish: story="+story+" messages="+Messages+" presses="+presses+" at "+t.ActiveScriptName+"/"+t.StopByteOffset.ToString("X"));
         if(!click.Complete){click.Step(vm,trace,passes);return;}
         if(!press.Settled(t))return;
         string at=t.ActiveScriptName??"";var stories=session.RestoredStory964;bool running=stories?.Running==true;
         if(at=="SYSTEM4.BIN")return;
-        if(!running&&(story?stories?.Admitted.Count>0&&Sys4CanonicalRestoreModes837.Ready(Sys4CanonicalRestoreModes837.Town,t):Sys4CanonicalRestoreModes837.Ready(Sys4CanonicalRestoreModes837.Workshop871,t))){Completed=true;return;}
+        if(!running&&(story?stories?.Admitted.Count>0&&Sys4CanonicalRestoreModes837.Ready(event971==null?Sys4CanonicalRestoreModes837.Town:Sys4CanonicalRestoreModes837.Workshop871,t):Sys4CanonicalRestoreModes837.Ready(Sys4CanonicalRestoreModes837.Workshop871,t))){Completed=true;return;}
         if(++presses>PressLimit)throw new InvalidOperationException("Travel964 cannot leave "+at+"/"+t.StopByteOffset.ToString("X")+": story="+story);
         press.Start(at!="MES.BIN");
     }
-    public void Dispose()=>trace.Detach();
+    public void Dispose(){trace.Detach();event971?.Detach();}
 }
 // From the idle FIELD: its Party button (entry 10), the page with its text, and back by a right click.
 internal sealed class CanonicalFieldPage964:IDisposable

@@ -9,6 +9,7 @@ using Kamidori.Scripting;
 //            play:<slot>:<row>:<script>[:sized] a real scene (FLAGS964=FEC10=<section>) past its first such line, with the message log;
 //                                             sized: test input, the present font size is set again before a message, because a line that
 //                                             wraps stops at a font node that a repeated size set would leave (older refusal, not the blank);
+//                                             at=<offset>: past the line at this offset instead of the first one with the blank;
 //                                             wraps: counts the lines of all scenes that are wider than the box at the live font
 internal static class Blank970Tests
 {
@@ -24,13 +25,13 @@ internal static class Blank970Tests
         MenuEntries957Tests.Restore(root,Path.Combine(output,"Save"+slot),slot,(client,_)=>
         {
             var p=new MenuEntries957Tests.Player(client);
-            try{result=part[0]=="draw"?Draw(client,p,lines):Play(client,p,int.Parse(part[2]),part[3]+".BIN",part.Contains("sized"),part[0]=="play"&&part.Contains("wraps")?Wide(root,output):null);}
+            try{result=part[0]=="draw"?Draw(client,p,lines):Play(client,p,int.Parse(part[2]),part[3]+".BIN",part.Contains("sized"),part[0]=="play"&&part.Contains("wraps")?Wide(root,output):null,part.Where(x=>x.StartsWith("at=")).Select(x=>Convert.ToInt32(x[3..],16)).DefaultIfEmpty(-1).First());}
             finally{Console.WriteLine("AT "+p.last+" faulted="+client.Session.Core.Vm.NativeRestoreFaulted817);foreach(var x in p.Slow.OrderByDescending(x=>double.Parse(x[(x.IndexOf(" ms=")+4)..].Split(' ')[0],System.Globalization.CultureInfo.InvariantCulture)).Take(6))Console.WriteLine("SLOW "+x);}
             p.Detach();
         });
         Console.WriteLine("PASS970_BLANK "+selection+" checks="+checks+" "+result);
     }
-    private sealed record Line(string Script,int At,string Text,string? Reading);
+    internal sealed record Line(string Script,int At,string Text,string? Reading);
     // Every literal line of every effective script that holds the blank, in its text or its reading.
     private static List<Line> Authentic(string root,string output)
     {
@@ -48,7 +49,7 @@ internal static class Blank970Tests
         }
         Console.WriteLine("LINES scripts="+scripts+" texts="+texts+" notLiteral="+open+" withBlank="+found.Count+" "+string.Join(" ",found.GroupBy(x=>x.Script).Select(g=>g.Key+":"+g.Count())));return found;
     }
-    private static List<Line> Wide(string root,string output)
+    internal static List<Line> Wide(string root,string output)
     {
         var vfs=LoadAdmission946Tests.Vfs(root,output);var found=new List<Line>();
         for(int id=0;id<60000;id++)
@@ -155,17 +156,29 @@ internal static class Blank970Tests
         return "sizes="+done.Count+" lines="+authentic.Count+" scripts="+authentic.Select(x=>x.Script).Distinct().Count()+" nodes="+nodes.Length+" prepared="+asked+" wrapped="+wrapped+" cut="+cuts+" logs="+logs+" seconds="+clock.Elapsed.TotalSeconds.ToString("F1");
     }
 
-    private static string Play(Sys4CanonicalRestoreClient832 client,MenuEntries957Tests.Player p,int row,string name,bool sized,List<Line>? wide)
+    // A scene from the town, up to where its first message comes.
+    internal static void Enter(Sys4CanonicalRestoreClient832 client,MenuEntries957Tests.Player p,int row,string name)
+    {
+        var s=client.Session;var vm=s.Core.Vm;var names=(Kamidori.Vfs.IReadOnlyVfsResourceCatalog)s.Vfs;bool swapped=false;
+        int scene=s.Adv!.EventScenarios946.Append(Sys4CanonicalColdResources.Sc0000Resource).Distinct().Single(id=>names.GetNumericLogicalId(id).EndsWith(name,StringComparison.OrdinalIgnoreCase));
+        vm.ManagedInstruction+=(_,i)=>
+        {
+            if(swapped||i.ByteOffset!=0x13E0||i.Opcode!=3||vm.NativeRestoreActiveSource857!="SYSTEM4.BIN")return;swapped=true;vm.SetGlobalInteger(i.Argument(0).RawValue,scene);
+            foreach(string f in(Environment.GetEnvironmentVariable("FLAGS964")??"").Split(',',StringSplitOptions.RemoveEmptyEntries)){var v=f.Split('=');vm.SetGlobalInteger(Convert.ToUInt32(v[0],16),int.Parse(v[1]));}
+        };
+        p.Settle();int[] point=CanonicalWorkshop674.Point(p.L,2+row,0xB,0xF,0x19F,0x203,0x267);p.Hover(point);p.Press(false,point);
+    }
+    private static string Play(Sys4CanonicalRestoreClient832 client,MenuEntries957Tests.Player p,int row,string name,bool sized,List<Line>? wide,int target)
     {
         var s=client.Session;var vm=s.Core.Vm;var text=vm.NativeAdvText!;var layouts=Field<Sys4NativeAdvLayouts>(text,"layouts");var device=s.RestoreDeviceInput788!;var names=(Kamidori.Vfs.IReadOnlyVfsResourceCatalog)s.Vfs;var clock=System.Diagnostics.Stopwatch.StartNew();
         double limit=double.TryParse(Environment.GetEnvironmentVariable("LIMIT964"),out var l)?l:150;int G(uint k)=>vm.TryGetGlobalInteger(k,out int n)?n:0;
         int scene=s.Adv!.EventScenarios946.Append(Sys4CanonicalColdResources.Sc0000Resource).Distinct().Single(id=>names.GetNumericLogicalId(id).EndsWith(name,StringComparison.OrdinalIgnoreCase));
-        bool swapped=false;int blanks=0,lines=0,choices=0;string site="";var pages=new List<int>();
+        bool swapped=false;int blanks=0,lines=0,choices=0;string line=Blank.ToString();string site="";var pages=new List<int>();
         vm.ManagedInstruction+=(script,i)=>
         {
             string at=vm.NativeRestoreActiveSource857;
             if(!swapped&&i.ByteOffset==0x13E0&&i.Opcode==3&&at=="SYSTEM4.BIN"){swapped=true;vm.SetGlobalInteger(i.Argument(0).RawValue,scene);foreach(string f in(Environment.GetEnvironmentVariable("FLAGS964")??"").Split(',',StringSplitOptions.RemoveEmptyEntries)){var v=f.Split('=');vm.SetGlobalInteger(Convert.ToUInt32(v[0],16),int.Parse(v[1]));}}
-            if(i.Opcode is 0x6E or 0x196&&at==name){lines++;if(vm.PeekText964(script,i.Argument(1))?.Contains(Blank)==true){blanks++;if(site=="")site=i.ByteOffset.ToString("X");}}
+            if(i.Opcode is 0x6E or 0x196&&at==name){lines++;if(target<0?vm.PeekText964(script,i.Argument(1))?.Contains(Blank)==true:i.ByteOffset==target){blanks++;if(target>=0)line=vm.PeekText964(script,i.Argument(1))![..12];if(site=="")site=i.ByteOffset.ToString("X");}}
             if(i.Opcode==0x1D1&&at=="HISTORY.BIN")pages.Add(vm.ReadReplayOperand698(i.Argument(1)));
         };
         p.Settle();int[] point=CanonicalWorkshop674.Point(p.L,2+row,0xB,0xF,0x19F,0x203,0x267);p.Hover(point);p.Press(false,point);p.Stage(new Sys4InputSnapshot(true,false,false,false,4,4));
@@ -201,9 +214,9 @@ internal static class Blank970Tests
         try{Until(Pending,"first message");Console.WriteLine("FONT first "+Node());if(wide!=null)Wraps(wide);while(blanks==0){Again();Next();clicks++;}Console.WriteLine("FONT line "+Node());}
         catch(MenuEntries957Tests.Stopped){Console.WriteLine("FONT stop "+Node()+" lines="+lines+" clicks="+clicks);throw;}
         double reached=clock.Elapsed.TotalSeconds;
-        bool Holds(int first){for(int n=first;n<layouts.TextHistoryCount;n++){var r=layouts.TextHistoryAt(n);if(n!=first&&(r.Flags&1)!=0||(r.Flags&2)!=0)return false;if(r.Text.Contains(Blank))return true;}return false;}
+        bool Holds(int first){for(int n=first;n<layouts.TextHistoryCount;n++){var r=layouts.TextHistoryAt(n);if(n!=first&&(r.Flags&1)!=0||(r.Flags&2)!=0)return false;if(r.Text.Contains(line))return true;}return false;}
         var (opened,first)=Log();int with=first.Count(Holds);Check(with>0,"the log page draws the line with the blank: "+first.Length+" messages");
         int here=lines;for(int n=0;n<3&&s.RestoredStory964?.Running==true;n++){Again();Next();}Check(lines>here&&!vm.NativeRestoreFaulted817,"the story goes on");
-        return "scene="+scene+" event="+G(0xFEC10)+" first="+site+" clicks="+clicks+" lines="+lines+" blanks="+blanks+" logDraws="+opened+" withBlank="+with+" choices="+choices+" sizeSetAgain="+again+" reachedSeconds="+reached.ToString("F1")+" seconds="+clock.Elapsed.TotalSeconds.ToString("F1");
+        return "wraps="+text.WrapCount+" scene="+scene+" event="+G(0xFEC10)+" first="+site+" clicks="+clicks+" lines="+lines+" blanks="+blanks+" logDraws="+opened+" withBlank="+with+" choices="+choices+" sizeSetAgain="+again+" reachedSeconds="+reached.ToString("F1")+" seconds="+clock.Elapsed.TotalSeconds.ToString("F1");
     }
 }

@@ -15,12 +15,12 @@ using Store=Kamidori.Runtime.Sys4NativeSaveStore949;
 // Numeric ids, words, counts and hashes only.
 internal static partial class NativeSaveReload954Tests
 {
-    private static int Slot968(string kind)=>kind.Contains("map",StringComparison.Ordinal)?2:1;
+    private static int Slot968(string kind)=>kind.StartsWith("stage-story-",StringComparison.Ordinal)?int.Parse(kind.Split('-')[2]):kind.Contains("map",StringComparison.Ordinal)?2:1;
     private static string FrameText968(Sys4NativeSavePacket947.Frame f)=>$"parent={f.Parent} script={f.ScriptId} returns=[{string.Join(",",f.ReturnIndices.ToArray())}] block={f.BlockIndex} code={f.CodeIndex} marker={f.StoppedAtUnmatchedReturn}";
     private const int Map968=Sys4CanonicalRestoreModes837.Map,Field968=Sys4CanonicalRestoreModes837.Field855;
     private static int Mode968(string kind)=>kind.StartsWith("map-",StringComparison.Ordinal)?Map968:kind.StartsWith("field-",StringComparison.Ordinal)?Field968:
         kind.StartsWith("town",StringComparison.Ordinal)?Sys4CanonicalRestoreModes837.Town:Sys4CanonicalRestoreModes837.Workshop871;
-    private static void Modes968(S.Checks c)=>c.Check(Enumerable.Range(-1,12).Where(Sys4Vm.SaveMenuMode956).SequenceEqual(new[]{2,3,4,6}),"saving is open in Map, Town, Field and Workshop only; a story (1) stays closed");
+    private static void Modes968(S.Checks c)=>c.Check(Enumerable.Range(-1,12).Where(Sys4Vm.SaveModeOpen971).SequenceEqual(new[]{1,2,3,4,6})&&Enumerable.Range(-1,12).Where(Sys4Vm.SaveMenuMode956).SequenceEqual(new[]{2,3,4,6}),"saving is open in Map, Town, Field and Workshop");
     // What the shared maps and the random stream were while 19E was held; the script writes the new labels afterwards.
     internal sealed class Held968
     {
@@ -66,7 +66,7 @@ internal static partial class NativeSaveReload954Tests
                 case Section.Strings:return held.Strings.TryGetValue((uint)d.Index,out var s)&&Sys4NativeSaveText948.TryEncode(s,out var bytes,out _)&&bytes.AsSpan().SequenceEqual(b.StringBytes((int)d.Index));
                 case Section.StringWords:case Section.StringSlack:return all.Any(x=>x.Section==Section.Strings); // Follow from the names above.
                 // +20C..+21C: start clocks of repeating animations, set by the first draw after their command (Sys4NativeRecordAmbient).
-                case Section.Records:int word=int.Parse(d.Field[(d.Field.IndexOf('[')+1)..].TrimEnd(']'));return word is >=0x20C/4 and <=0x21C/4&&(records[(int)d.Index][0]&4)!=0&&d.Right is uint start&&start<=clock;
+                case Section.Records:return int.TryParse(d.Field[(d.Field.IndexOf('[')+1)..].TrimEnd(']'),out int word)&&word is >=0x20C/4 and <=0x21C/4&&(records[(int)d.Index][0]&4)!=0&&d.Right is uint start&&start<=clock;
                 default:return false;
             }
         }
@@ -130,11 +130,14 @@ internal static partial class NativeSaveReload954Tests
         var vm=play.Vm;var save=Live.Get<Sys4Script>(vm,"saveCaptureSource945");save.TryGetInstruction(0x33F0,out var command);vm.TryGetLocalInteger(0x13C,out int row);
         bool Effect()=>Sys4CanonicalSaveCaller956.EffectAllowed(vm,save,command);bool Entry()=>Sys4CanonicalSaveCaller956.SaveEntryAllowed(vm,row);
         c.Check(vm.NativeSaveCapturePending945&&Effect()&&Entry(),"the held row "+row+" is open in mode "+mode);
-        foreach(int other in new[]{0,1,5,7}) // 1: a story.
+        foreach(int other in new[]{0,5,7})
         {
             vm.SetGlobalInteger(0,other);bool effect=Effect(),entry=Entry();vm.SetGlobalInteger(0,mode);
-            c.Check(!effect&&!entry,"mode "+other+(other==1?" (story)":"")+": row and save command stay refused");
+            c.Check(!effect&&!entry,"mode "+other+": row and save command stay refused");
         }
+        // 971: in a story (1) the row is open; the packet decides about the moment. This one is none.
+        vm.SetGlobalInteger(0,Story971);bool storyRow=Effect()&&Entry();string? moment=play.Live.InspectNativeSave948(()=>(ushort[])FirstTime.Clone(),null).Refusal(Field.Frames);vm.SetGlobalInteger(0,mode);
+        c.Check(storyRow&&(moment??"").Contains("waiting message and at a choice only"),"mode 1 on a main screen: the row is open, the save is refused: "+moment);
         // ALLMAP@12E4 is the automatic save; the menu owner admits its own script only.
         var map=Sys4ScriptParser.Parse(play.Session.Client.Session.Vfs.ReadAllBytes("ALLMAP.BIN"));
         c.Check(map.TryGetInstruction(0x12E4,out var automatic)&&automatic.Opcode==0x19E&&!vm.OwnsSaveMenu956(map)&&!Sys4CanonicalSaveCaller956.EffectAllowed(vm,map,automatic),"the automatic save of the Map stays refused by the menu owner");
@@ -162,9 +165,11 @@ internal static partial class NativeSaveReload954Tests
         try
         {
             using var play=new Play956(root,output,kind,file,saves,index,true);var vm=play.Vm;r["restored"]=watch.Elapsed.TotalSeconds;
+            if(kind.StartsWith("stage-story-",StringComparison.Ordinal)){Waiting971(play);for(int n=int.Parse(kind.Split('-')[3]);n>0;n--)Next971(play);r["moment"]=play.Session.Vm.SaveBoundaryCensus709();}
             play.Route.Save(7);
             try{play.Until(()=>vm.NativeSaveCapturePending945,"the held command");}
             catch(Exception e){r["stopped"]=e.ToString();throw;}
+            r["contexts"]=Contexts971(vm);
             r["held"]=new{script=vm.ReplayActiveScript698,inputSlot=vm.NativeInputSlot,boundary=vm.SaveBoundaryCensus709(),mode=play.Session.G(0),g4290=play.Session.G(0x4290)};
             byte[]? history=null;string? refusal=null;try{var h=vm.CaptureNativeHistory950();history=h.Write();r["history"]=h.Records.Length+" records, "+h.Groups.Length+" groups";}catch(Exception e){refusal=e.GetType().Name+": "+e.Message;}
             var capture=play.Live.InspectNativeSave948(()=>(ushort[])FirstTime.Clone(),history);

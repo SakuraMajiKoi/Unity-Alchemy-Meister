@@ -129,8 +129,8 @@ internal sealed class Sys4CanonicalDeviceStack : IDisposable
         if (transitionReports == null) throw new ArgumentNullException(nameof(transitionReports));
         var vm = core.Vm; var manager = core.Manager; var registry = core.Registry; var sources = registry.Surfaces; var view = core.View; var queue = core.Queue; var state = core.ViewState;
         var identity = new uint[16]; for (var n = 0; n < 16; n++) identity[n] = n % 5 == 0 ? 0x3f800000u : 0;
-        var raster = new Sys4PreparedTargetRaster(parameters, 1, 0);
-        if (!DisplayUnchanged953(raster)) { raster.Dispose(); raster = new Sys4PreparedTargetRaster(QueryParameters(), 1, 0); }
+        var raster = Sys4PreparedTargetRaster.CreateCanonical971(parameters, 1, 0);
+        if (!DisplayUnchanged953(raster)) { raster.Dispose(); raster = Sys4PreparedTargetRaster.CreateCanonical971(QueryParameters(), 1, 0); }
         ReleaseQuery964();
         try
         {
@@ -186,6 +186,19 @@ internal sealed class Sys4CanonicalDeviceStack : IDisposable
             return new Sys4CanonicalDeviceStack(raster, initialTarget, projection, sprite, host, writer, targets, creator, profile, queueHost, device, worker, rangeHost, range, transition);
         }
         catch { raster.Dispose(); throw; }
+    }
+
+    // 971: the player is asked whether to load: the next session's device begins, with the pictures that a load prepares.
+    internal static void PrepareNext971(Sys4CanonicalSession running)
+    {
+        try
+        {
+            if (running.Device is not { } device) return; Func<Sys4RasterDevices971.Picture[]> plan;
+            if (device.Raster.Pictures971 is { } same) plan = () => same;
+            else { var scripts = new Dictionary<int, Sys4ResolvedScript>(running.Closure); var division = running.Cold.Images!.Division; plan = () => Sys4CanonicalLoadAhead965.PlanPictures971(scripts, division); } // the Title prepares none of them
+            Sys4RasterDevices971.Prepare(QueryParameters(), 1, 0, running.Vfs, running, plan);
+        }
+        catch (Exception e) when (e is not OutOfMemoryException) { Sys4HostNotice964.Write("DEVICE971_FAILED part=begin reason=" + e.GetBaseException().Message); } // the load makes its own
     }
 
     public void Dispose() => Raster.Dispose();

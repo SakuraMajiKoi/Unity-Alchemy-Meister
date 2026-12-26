@@ -29,7 +29,7 @@ internal static class MenuImagePasses962Tests
         void Expect(bool ok,string why){if(!ok)failures.Add("save "+slot+": "+why);}
         var s=client.Session;var vm=s.Core.Vm;var menu=s.MenuImages957??throw new InvalidDataException("menu image owner");var loader=s.Cold.Loader!;
         var sheets=Sheets(menu);Expect(sheets.Length==2&&sheets.All(menu.Admits),"two admitted menu sheets");
-        int before=0,atSleep=0,sleeps=0,adopting=0,early=0,unslept=0,passes=0;
+        var arrays971=MenuImageArrays971Tests.Begin(menu);int before=0,atSleep=0,sleeps=0,adopting=0,early=0,unslept=0,passes=0;
         void Observe(Sys4Script _,Sys4Instruction i){if(i.Opcode==0xC8)atSleep=menu.Adopted-before;}
         vm.ManagedInstruction+=Observe;var player=new MenuEntries957Tests.Player(client);var clock=System.Diagnostics.Stopwatch.StartNew();double worst=0;
         while(!menu.AheadComplete)
@@ -43,6 +43,7 @@ internal static class MenuImagePasses962Tests
         player.Detach();vm.ManagedInstruction-=Observe;
         Expect(adopting>0,"no pass adopted an image");Expect(early==0,early+" of "+adopting+" adopting passes did it before their authored sleep started");Expect(unslept==0,unslept+" passes adopted without an authored sleep");
         var open=menu.Classified.Resources.Where(id=>menu.Admits(id)&&!loader.HasVariant(id,0,false)).ToArray();Expect(open.Length==0,"not prepared: "+string.Join(",",open.Take(20)));
+        MenuImageArrays971Tests.End(s,menu,arrays971,Expect);
         // The decoder itself needs its planes and one picture; a second picture would be garbage for the collector during play.
         var data=s.Vfs.ResolveNumeric(sheets[1]).ReadAllBytes();Sys4NativeImageRgba.Decode(data,32);s.Cold.Images!.Decode957(sheets[1],0,data);
         long a=GC.GetAllocatedBytesForCurrentThread();var plain=Sys4NativeImageRgba.Decode(data,32);long b=GC.GetAllocatedBytesForCurrentThread();var ahead=s.Cold.Images.Decode957(sheets[1],0,data);long c=GC.GetAllocatedBytesForCurrentThread();

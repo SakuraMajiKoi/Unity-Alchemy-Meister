@@ -23,22 +23,29 @@ internal static class Sys4LoadCodeWarm966
     {
         if(Interlocked.Exchange(ref ran,1)!=0)return;
         var watch=Stopwatch.StartNew();
-        Prepare("Kamidori.Runtime.",Runtime,pause);Prepare("Kamidori.Scripting.",Scripting,pause);
+        (Methods,Missing)=Compile971(Runtime,Scripting,pause);
         Milliseconds=watch.Elapsed.TotalMilliseconds;
     }
-    private const BindingFlags Declared=BindingFlags.Static|BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.DeclaredOnly;
-    private static void Prepare(string space,string table,Action? pause)
+    // The two tables of one list: how many methods were compiled, how many of its types do not exist.
+    internal static (int Methods,int Missing) Compile971(string runtime,string scripting,Action? pause=null)
     {
+        var a=Prepare("Kamidori.Runtime.",runtime,pause);var b=Prepare("Kamidori.Scripting.",scripting,pause);return(a.Methods+b.Methods,a.Missing+b.Missing);
+    }
+    private const BindingFlags Declared=BindingFlags.Static|BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.DeclaredOnly;
+    private static (int Methods,int Missing) Prepare(string space,string table,Action? pause)
+    {
+        int methods=0,missing=0;
         var assembly=typeof(Sys4LoadCodeWarm966).Assembly;
         foreach(var row in table.Split(new[]{';'},StringSplitOptions.RemoveEmptyEntries))
         {
             int at=row.IndexOf(':');var type=assembly.GetType(space+row.Substring(0,at),false);
-            if(type==null||type.ContainsGenericParameters){Missing++;continue;}
+            if(type==null||type.ContainsGenericParameters){missing++;continue;}
             var names=new HashSet<string>(row.Substring(at+1).Split(','),StringComparer.Ordinal);
-            Methods+=One(type,names,false,pause);
+            methods+=One(type,names,false,pause);
             foreach(var inner in type.GetNestedTypes(BindingFlags.NonPublic))
-                if(inner.Name.StartsWith("<",StringComparison.Ordinal)&&!inner.ContainsGenericParameters)Methods+=One(inner,names,Of(inner.Name,names),pause);
+                if(inner.Name.StartsWith("<",StringComparison.Ordinal)&&!inner.ContainsGenericParameters)methods+=One(inner,names,Of(inner.Name,names),pause);
         }
+        return(methods,missing);
     }
     // "<Name>b__1_0", "<Name>g__Local|1_0" and "<Name>d__1" were made from Name.
     private static bool Of(string made,HashSet<string> names){int end=made.IndexOf('>');return end>1&&made[0]=='<'&&names.Contains(made.Substring(1,end-1));}

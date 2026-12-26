@@ -9,6 +9,7 @@ namespace Kamidori.Runtime.Fixtures
 // Save button): page tab, row, the
 // authored question if the script asks it, then the next idle menu. It can start
 // from any of these menus, so it can be repeated; Leave returns to the main one.
+// 971: from a story too: the right click goes to the waiting message or to the choice.
 // 970: Load does the same on the Load side; it completes only when the slot is refused, a load ends the session.
 internal sealed class CanonicalSave956:IDisposable
 {
@@ -23,8 +24,8 @@ internal sealed class CanonicalSave956:IDisposable
     internal CanonicalSave956(Sys4CanonicalSession session,Action<Sys4InputSnapshot> input,Func<int> publications)
     {
         this.session=session??throw new ArgumentNullException(nameof(session));vm=session.Core.Vm;this.input=input;right=new CanonicalRightClick964(input);this.publications=publications;
-        if(session.SaveOwner956==null||!vm.TryGetGlobalInteger(0,out int mode)||!Sys4Vm.SaveMenuMode956(mode))throw new InvalidOperationException("Save956 route needs a restored main screen with its save owner.");
-        this.mode=mode;tabs=mode is Sys4CanonicalRestoreModes837.Town or Sys4CanonicalRestoreModes837.Map;
+        if(session.SaveOwner956==null||!vm.TryGetGlobalInteger(0,out int mode)||!Sys4Vm.SaveModeOpen971(mode))throw new InvalidOperationException("Save956 route needs a restored main screen with its save owner.");
+        this.mode=mode;tabs=story||mode is Sys4CanonicalRestoreModes837.Town or Sys4CanonicalRestoreModes837.Map;
         if(mode==Sys4CanonicalRestoreModes837.Workshop871)CanonicalWorkshopSave709.ValidateSources(session.Closure[17736].Script,session.Closure[17576].Script);
         trace=new RouteTrace(vm);
     }
@@ -45,6 +46,9 @@ internal sealed class CanonicalSave956:IDisposable
         if(!Completed||!tabs)throw new InvalidOperationException("Save956 route is busy or its menu has no Title entry.");
         titling=true;asked=leaving=Completed=false;passes=0;right.Reset();mark=-1;
     }
+    private bool story=>mode==Sys4CanonicalStoryRestoreProfile891.Mode;
+    // The message wait takes window messages, not the pointer sample.
+    private bool waitsMessage;private void OpenStory(){if(waitsMessage){if(right.Busy)return;mark=publications();session.RestoreDeviceInput788!.QueueMouseMessage(1,true);session.RestoreDeviceInput788.QueueMouseMessage(1,false);waitsMessage=false;}else right.Step();}
     private int L(uint key)=>vm.TryGetLocalInteger(key,out int n)?n:vm.ReadReplayOperand698(new Sys4Argument(9,key));
     // The menus hit-test only after the pointer moved, and remember their own last
     // position across a child menu. The same button therefore gets another pixel.
@@ -52,8 +56,14 @@ internal sealed class CanonicalSave956:IDisposable
     {presses.TryGetValue(why,out int n);presses[why]=n+1;point=new[]{point[0]+n%3,point[1]};click=new RouteTableClick("Save956 "+why,point,entry,1,input,ox,oy);mark=publications();click.Step(vm,trace,passes,false);}
     private void Answer(int row)=>Press("answer "+row,new[]{L((uint)(0x11+row))+(L((uint)(0x39+4*row))+L((uint)(0x3A+4*row)))/2+L(0),L((uint)(0x25+row))+(L((uint)(0x3B+4*row))+L((uint)(0x3C+4*row)))/2+L(1)},row,L(0),L(1)); // SBUNKI row.
     private int[] SavePoint(int entry)=>CanonicalWorkshop674.Point(L,entry,7,0x6F,0x0B,0x3D,0x137);
+    private const int ChoiceIdle=0xCC8; // BUNKI's input loop.
     private string IdleMenu(Sys4VmTrace t)
     {
+        if(story)
+        {
+            waitsMessage=t.StopOpcode==0x72&&t.StopLabel=="native-message-wait-pending";if(waitsMessage)return t.ActiveScriptName;
+            if(t.ActiveScriptName=="BUNKI.BIN"&&CanonicalRoutePass570.IsAuthoredShortSleep(t,ChoiceIdle))return t.ActiveScriptName;
+        }
         foreach(var (name,at) in new[]{("STUDIO.BIN",0x10C0),("STUDIO5.BIN",0x1C8),("TOWN.BIN",0xBAC),("ALLMAP.BIN",0x1CB0),("FIELD.BIN",0x5284),("FELLOW.BIN",0xEC0),("SAVE.BIN",0xB0C),("SBUNKI.BIN",0xCA8)})
             if(t.ActiveScriptName==name&&CanonicalRoutePass570.IsAuthoredShortSleep(t,at))return name;
         return "";
@@ -66,7 +76,7 @@ internal sealed class CanonicalSave956:IDisposable
         string at=IdleMenu(t);
         if(leaving)
         {
-            if(at==Sys4CanonicalRestoreModes837.Source855(mode)&&!right.Busy){Finish(at);return;}
+            if((story?waitsMessage||at=="BUNKI.BIN":at==Sys4CanonicalRestoreModes837.Source855(mode))&&!right.Busy){Finish(at);return;}
             if(at.Length!=0||right.Busy)right.Step();
             return;
         }
@@ -111,7 +121,7 @@ internal sealed class CanonicalSave956:IDisposable
         else if(at=="STUDIO5.BIN"){int row=loading?1:0;Press("System row "+row,CanonicalWorkshop674.Point(L,row,1,5,0x195,0x1F9,0),row);}
         else if(at=="FELLOW.BIN"){int tab=loading?3:2;right.Reset();Press("tab "+tab,CanonicalWorkshop674.Point(L,tab,1,5,0x195,0x1F9,0),tab);}
         else if(at=="FIELD.BIN"){int entry=loading?14:13;Press("Field entry "+entry,CanonicalPartyEntry623.ReadFieldPoint(vm,entry),entry);}
-        else right.Step(); // Town and Map open their menu.
+        else if(story)OpenStory();else right.Step(); // Town and Map open their menu.
     }
     private void Finish(string at){Idle=at;Completed=true;click=null;input(Sys4InputSnapshot.AvailableIdle);}
     public void Dispose()=>trace.Detach();

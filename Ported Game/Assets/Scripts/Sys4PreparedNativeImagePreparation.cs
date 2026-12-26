@@ -43,8 +43,10 @@ internal sealed partial class Sys4PreparedNativeImagePreparation
         {
             image=Sys4NativeImageRgba.Decode(read957,nativeDisplayBits);cost?.Mark("decode");
         }
-        var edge=divided?division:Math.Max(image.Width,image.Height);var pixels=packedKey==0?image.Pixels:image.WithColorKey(packedKey);cost?.Mark("key");
-        raster.PrepareSource(physicalKey,image.Width,image.Height,edge,pixels);cost?.Mark("upload");
+        var edge=divided?division:Math.Max(image.Width,image.Height);cost?.Mark("key");
+        if(read957==null)raster.PreparePicture971(physicalKey,sourceId,image,packedKey,divided?division:0);
+        else raster.PrepareSource(physicalKey,image.Width,image.Height,edge,packedKey==0?image.Pixels:image.WithColorKey(packedKey));
+        cost?.Mark("upload");
         var payload=host.PrepareSourcePayload(physicalKey,raster.PreparedSource(physicalKey),edge);cost?.Mark("payload");
         loader.PrepareImage(sourceId,packedKey,divided,image.Width,image.Height,image.SourceSha256,payload);cost?.Mark("variant");
         if(cost!=null){cost.Width=image.Width;cost.Height=image.Height;cost.Complete=true;}return image;

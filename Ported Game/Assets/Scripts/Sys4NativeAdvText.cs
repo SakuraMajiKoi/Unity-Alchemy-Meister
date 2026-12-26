@@ -317,14 +317,9 @@ internal sealed partial class Sys4NativeAdvText
         var node=font.Current;var nodeId=font.CurrentNode;var text55C=EffectiveEffect;var aspect=vm.TextState.NativeField313D0;
         if(!font.IsCurrentNode(nodeId)||aspect!=node.Aspect||aspect!=1)throw new NotSupportedException("Native ADV text requires current prepared aspect1 font node.");
         if(Native548==0||text55C is < 1 or > 3)throw new NotSupportedException("Native ADV 44F180/45EB30 glyph producers remain unrecovered.");
-        var size=vm.TextState.FontSize;var primary=node.Layout.CopyRecord(0);var height=BitConverter.ToInt32(primary,0);var weight=BitConverter.ToInt32(primary,16);
-        //460250 cache key height byte: (byte)trunc(313D4*(488?1:4E4)) when35598&&B61C==0, else (byte)-4D0. Require both agree.
-        if((byte)Ftol(size*(double)f38)!=(byte)unchecked(-height))throw new NotSupportedException("Native ADV cache-key height branches disagree.");
-        var ansiFace=Sys4TextEncoding.ShiftJis.GetBytes(node.Face);var family=node.History.FindPrimary(ansiFace);
+        var size=vm.TextState.FontSize;var line=LineFont(nodeId,size);var steps=new Queue<LineFont971>(); //The states of the line behind each wrap and each rebuild that leads to another one.
         Sys4PreparedNativeTextEllipse? ellipse=null;
         if(text55C==3&&!ellipses.TryGetValue(EllipseKey(vm.TextState.LayoutFirst,vm.TextState.LayoutSecond),out ellipse))throw new NotSupportedException("Native ADV ellipse remains unprepared.");
-        var advance=(short)node.Layout.ReferenceAdvance/2;var wideAdvance=(int)(short)node.Layout.ReferenceAdvance; //(short)313E8/(3-nb).
-        var cellY=(short)node.Layout.ReferenceCellIncY;
         var lineBottom=unchecked(size+(text55C!=0?vm.TextState.LayoutSecond:0));
         //Preflight before any mutation: packets, wrap/overflow flags (4647D0).
         //Vertical overflow (bit2 without bit1, 0045B9DC..0045C013): native formats the engine warning
@@ -335,25 +330,26 @@ internal sealed partial class Sys4NativeAdvText
         {
             var last=layout.Glyph(layout.GlyphCount-1);var x=last[1];var y=last[2];
             var right=unchecked((int)layout.Word(0x24));var bottom=unchecked((int)layout.Word(0x28));
-            var wraps=0;var drawn=0;
+            var wraps=0;var drawn=0;var plan=line; //313E8 and 313EA are read again for every unit (0045B9AD, 0045BD0D, 0045BFBB).
             for(var at=0;at<length;at++)
             {
-                var ch=Unit(bytes,length,ref at,out var nb);var unitAdvance=nb==2?wideAdvance:advance;
-                var f=(right<unchecked(x+unitAdvance)?1:0)|((bottom<unchecked(y+cellY)?1:0)<<1);
+                var ch=Unit(bytes,length,ref at,out var nb);
+                var f=(right<unchecked(x+plan.Advance(nb))?1:0)|((bottom<unchecked(y+plan.CellY)?1:0)<<1);
                 if((f&1)==0){if((f&2)!=0){drawLimit=at-(nb-1);VerticalOverflowBreaks++;break;}}
                 else if(Wraps(ch))
                 {
                     //0045B9E4:57C==1 and not 8141/8142/8176:the line so far is closed and 45B0A0 moves the pen (aspect1:size+564).
                     if(layout.GlyphCount+drawn<2)throw new NotSupportedException("Native ADV wrap before any glyph record reads an absent rec[n-2].");
-                    if(!font.HasSelfSizeEdge(size))throw new NotSupportedException("Native ADV wrap 4163D0 same-size rebuild requires a proven self edge.");
+                    plan=FontAfter(plan,1,size,bytes,at-(nb-1),length,asked);steps.Enqueue(plan);
                     x=unchecked((int)layout.Word(0x1c));y=unchecked(y+vm.TextState.NativeField564+vm.TextState.FontSize);wraps++;
                 }
                 //Only units native actually draws need packets/alignment (the overflowing unit is never drawn).
-                if(!DrawsNothing970(ch)&&!packetIds.ContainsKey((nodeId,ch))){UnpreparedNode=nodeId;UnpreparedUnitBytes=nb;throw new NotSupportedException("Native ADV glyph packet unprepared.");}
-                if(nb==2&&node.CatalogIndex>=0&&(node.CatalogPitch&1)==0&&CentringClass(ch)==1)
+                if(!DrawsNothing970(ch)&&!packetIds.ContainsKey((plan.Id,ch))){UnpreparedNode=plan.Id;UnpreparedUnitBytes=nb;throw new NotSupportedException("Native ADV glyph packet unprepared.");}
+                if(nb==2&&plan.Node.CatalogIndex>=0&&(plan.Node.CatalogPitch&1)==0&&CentringClass(ch)==1)
                     throw new NotSupportedException("Native ADV opening-bracket 45C560==1 alignment (313D8) remains unrecovered.");
-                if(!DrawsNothing970(ch))asked.Require(nodeId,ch);
-                x=unchecked(x+unitAdvance);drawn++;
+                if(!DrawsNothing970(ch))asked.Require(plan.Id,ch);
+                if(nb==1){var behind=FontAfter(plan,0,size,bytes,at+1,length,asked);if(behind.Id!=plan.Id)steps.Enqueue(plan=behind);} //0045BF6A before the advance 0045BFBB.
+                x=unchecked(x+plan.Advance(nb));drawn++;
             }
             if(reading!=null)
             {
@@ -368,10 +364,10 @@ internal sealed partial class Sys4NativeAdvText
         for(var at=0;at<drawLimit;at++)
         {
             var unitStart=at;
-            var ch=Unit(bytes,length,ref at,out var nb);var unitAdvance=nb==2?wideAdvance:advance;
+            var ch=Unit(bytes,length,ref at,out var nb);
             {
                 var last=layout.Glyph(layout.GlyphCount-1);
-                var f=(unchecked((int)layout.Word(0x24))<unchecked(last[1]+unitAdvance)?1:0)|((unchecked((int)layout.Word(0x28))<unchecked(last[2]+cellY)?1:0)<<1);
+                var f=(unchecked((int)layout.Word(0x24))<unchecked(last[1]+line.Advance(nb))?1:0)|((unchecked((int)layout.Word(0x28))<unchecked(last[2]+line.CellY)?1:0)<<1);
                 if((f&1)!=0&&Wraps(ch))
                 {
                     //0045BA18..0045BC4C:line so far -> 459640 history (flags>=0),454E90 retained,4163D0(313D4),45B0A0(slot,flags);restart the line.
@@ -382,30 +378,30 @@ internal sealed partial class Sys4NativeAdvText
                     layout.AddRetained(flags,startX,startY,wrapRight,wrapBottom,size,text55C,lineText,vm.TextState.PrimaryColorBgr,unchecked((uint)Native558),vm.TextState.SecondaryColorBgr,vm.TextState.FontFace,vm.TextState.FontWeight,vm.TextState.LayoutFirst,vm.TextState.LayoutSecond);
                     //0045BB53..0045BC1A: 4590D0 for the part of the reading over the closed line; of an empty reading that part is empty.
                     if(reading!=null){layout.Glyph(layout.GlyphCount-1)[0]=1;Ruby(slot,layout,reading,flags,unchecked(wrapRight-startX),0);}
-                    vm.TextState.SetFontSize(size);
-                    if(!font.SetSizeAndRebuild(size)||!font.IsCurrentNode(nodeId))throw new InvalidOperationException("Native ADV wrap 4163D0 rebuild diverged from its preflight.");
+                    //The state behind 4163D0 stays: for this unit, the rest of the line and the next message.
+                    vm.TextState.SetFontSize(size);line=steps.Dequeue();
+                    if(!font.SetSizeAndRebuild(size)||!font.IsCurrentNode(line.Id))throw new InvalidOperationException("Native ADV wrap 4163D0 rebuild diverged from its preflight.");
                     EndLine(slot,flags);WrapCount++;
                     var restart=layout.Glyph(layout.GlyphCount-1);startX=restart[1];startY=restart[2];lineStart=unitStart;
                 }
             }
-            var pen=layout.Glyph(layout.GlyphCount-1);var saveX=pen[1];var saveY=pen[2];
+            var pen=layout.Glyph(layout.GlyphCount-1);var saveX=pen[1];var saveY=pen[2];var unitAdvance=line.Advance(nb);
             pen[3]=unchecked(saveX+unitAdvance);pen[4]=unchecked(saveY+lineBottom);
             Sys4PreparedNativeDirectGlyph? packet=null;var ascent=0;
-            if(!DrawsNothing970(ch)){packet=shared.Packet(packetIds[(nodeId,ch)]);ascent=packet.Ascent;}
+            if(!DrawsNothing970(ch)){packet=shared.Packet(packetIds[(line.Id,ch)]);ascent=packet.Ascent;}
             var gx=Ftol((double)(font.Graph.ScaleX*(float)saveX)+0.5);var gy=Ftol((double)(font.Graph.ScaleY*(float)saveY)+0.5);
             if(packet!=null)
             {
                 var referenceY=BitConverter.ToInt32(new[]{shared.ReferenceByte(12),shared.ReferenceByte(13),shared.ReferenceByte(14),shared.ReferenceByte(15)},0);
-                var a=Ftol(ascent-((double)(node.Layout.ReferenceAscent*font.Graph.ScaleY)+0.5));
+                var a=Ftol(ascent-((double)(line.Node.Layout.ReferenceAscent*font.Graph.ScaleY)+0.5));
                 var bb=Ftol((double)((float)(ascent-referenceY)-font.Graph.ScaleY));
                 gy=unchecked(gy-(a!=0&&a<bb?bb:a));
             }
             //nb==2:SelectObject(44C) so GetTextMetricsA reads font44C (the DBCS packet's own font) and no51B70/52320.
-            Glyph(unchecked(slot+20),gx,gy,ascent,ch,packet,height,weight,family,node,text55C,ellipse);
+            Glyph(unchecked(slot+20),gx,gy,ascent,ch,packet,line.Height,line.Weight,line.Family,line.Node,text55C,ellipse);
             if(nb==1)
             {
-                if(!font.RebuildSameNode())throw new NotSupportedException("Native ADV per-glyph 52320 rebuild requires a proven self edge.");
-                SameNodeRebuilds++;
+                line=RebuildBehindUnit(line,steps);unitAdvance=line.Advance(nb);
             }
             else DoubleByteGlyphs++;
             pen=layout.Glyph(layout.GlyphCount-1);pen[1]=saveX;pen[2]=saveY;pen[4]=unchecked(saveY+lineBottom);
@@ -437,7 +433,7 @@ internal sealed partial class Sys4NativeAdvText
             if(!packet.Answered964){if(!opened){scope=Sys4GdiFontFacts953.BeginDraw964();opened=true;}packet.Answer964();}
             if(packet.KnownWithoutBitmap964)throw new NotSupportedException(character<0x100?"Native ADV glyph outside calibrated aspect1 bitmap domain.":"Native ADV double-byte glyph outside the uncalibrated bitmap domain.");
         }
-        public void Dispose(){if(opened)scope.Dispose();}
+        public void Dispose(){if(opened){opened=false;scope.Dispose();}}
     }
     internal int WrapCount {get;private set;}
     //Host diagnostic count of native vertical-overflow breaks (the native engine log write is not reproduced).

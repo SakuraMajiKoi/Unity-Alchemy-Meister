@@ -19,7 +19,7 @@ public sealed partial class Sys4Vm
     // effects behind SAVE@34C0 are refused.
     internal bool SavedSlot956(int slot)=>savedSlot956>=0&&savedSlot956==slot;
     // 968: the four main screens. ALLMAP calls SAVE through its right-click menu,
-    // FIELD@A390 directly. A story (mode 1) stays refused.
+    // FIELD@A390 directly. A story (mode 1): SaveModeOpen971.
     internal static bool SaveMenuMode956(int mode)=>LoadableSaveMode968(mode)||mode is Sys4CanonicalRestoreModes837.Town or Sys4CanonicalRestoreModes837.Workshop871;
     private static bool LoadableSaveMode968(int mode)=>mode is Sys4CanonicalRestoreModes837.Map or Sys4CanonicalRestoreModes837.Field855;
     // 968: a Map or Field save that the load admission (946) would refuse is
@@ -41,7 +41,7 @@ public sealed partial class Sys4Vm
         if(second>=0)unproved(Sys4NativeSaveField948.SecondaryRows,"picture row "+second+" must be loaded again; loading such a save is not supported yet");
     }
 
-    internal void ArmNativeSaveMenu956(Sys4Script source,Func<int,bool> admitsSlot)
+    internal void ArmNativeSaveMenu956(Sys4Script source,Func<int,bool> admitsSlot,Func<int,bool>? storyEvents971=null)
     {
         if(source==null||admitsSlot==null)throw new ArgumentNullException();
         using var lease=EnterOwnerCapture();
@@ -51,7 +51,7 @@ public sealed partial class Sys4Vm
             !source.TryGetInstruction(0x33F0,out var save)||save.Opcode!=0x19E||save.ArgumentCount!=2||!Is(save,0,9,4)||!Is(save,1,9,0x13B)||
             !source.TryGetInstruction(0x34C0,out var picture)||picture.Opcode!=0x1AE||picture.ArgumentCount!=3||!Is(picture,0,9,4)||!Is(picture,1,9,0x13B)||!Is(picture,2,0,195))
             throw new InvalidOperationException("Save956 requires a restored session and its source-authenticated SAVE script.");
-        saveMenuSlots956=admitsSlot;saveCaptureSource945=source;saveCaptureWorkshop945=true;saveCapturePhase945=1;
+        saveMenuSlots956=admitsSlot;saveStoryEvents971=storyEvents971;saveCaptureSource945=source;saveCaptureWorkshop945=true;saveCapturePhase945=1;
     }
     // Between two passes, while 19E is held. The next pass executes the held
     // command with this result; the script then continues as authored.

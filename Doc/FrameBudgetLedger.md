@@ -661,6 +661,16 @@ Target 16.67 ms; hard gate below 33.0 ms.
 | FB-650 | open | 970A restored session, party page: FELLOW.BIN at 0xEC0 | 42.00 | 9 |
 | FB-651 | open | 970A restored session, story 10175: SC1100.BIN at 0x160E4 | 25.95 | 1 |
 | FB-652 | open | 970 headless: font change in CONFIG, SELFONT.BIN>CONFIG2.BIN at 0xCE4 | 1340.60 | 7 |
+| FB-653 | open | 971A controlled startup/title/setup | 1615.54 | 95 |
+| FB-654 | open | 971A controlled loading and Save/Load UI | 1048.02 | 47 |
+| FB-655 | open | 971A controlled play after a load, other positions | 25.79 | 20 |
+| FB-656 | open | 971A Save/Load list: SAVE.BIN at 0xB0C | 325.56 | 11 |
+| FB-657 | open | 971A restored session, Town: TOWN.BIN at 0xBAC | 20.35 | 3 |
+| FB-658 | open | 971A restored session, party page: FELLOW.BIN at 0xEC0 | 28.98 | 9 |
+| FB-659 | open | 971A restored session, story 10175: SC1100.BIN at 0x1B2D8 | 50.16 | 3 |
+| FB-660 | open | 971A story entry: SC1010.BIN at 0x5748C | 209.67 | 2 |
+| FB-661 | open | 971 headless: story entry SC0510.BIN at 0x37348, first music | 336.90 | 7 |
+| FB-662 | open | 971 headless: waiting Town after a load, adoption of prepared menu pictures | 156.20 | 9 |
 
 ## FB-001: TITLE entry pass: first SE and BGM loads (open)
 
@@ -12234,7 +12244,7 @@ Registered failures: `6877103fdeff03c9ea86d420`
 
 **Where:** 5 observations above 16.67 ms, 1 at or above 33 ms, longest 49.558 ms. Build CodexLoad970A, player runs TownA, StoryA and MenuLoadA, one run each; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save970Chain/logs/slow-frames-073957.tsv (SHA-256 6f8ae45e4672d685b1291827d11f41187f5e0c6ecca0bb9ebcf0b8c44760fc0b).
 
-**Likely cause:** The longest update (49.6 ms) is at the story entry and started 2 decoders (journal ogg=2); share of the decode not measured, cause not proved. 968A: FB-620.
+**Likely cause:** The longest update (49.6 ms) is at the story entry and started 2 decoders (journal ogg=2); share of the decode not measured, cause not proved. 968A: FB-620. Update 971A: see FB-659.
 
 **Likely solution:** Attribute the entry update, then prepare what it decodes. Over the 33 ms gate. OPEN.
 
@@ -12250,7 +12260,7 @@ Registered failures: `6877103fdeff03c9ea86d420`
 
 **Where:** 2 observations above 16.67 ms, 1 at or above 33 ms, longest 44.532 ms. Build CodexLoad970A, player runs TownA, StoryA and MenuLoadA, one run each; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save970Chain/logs/slow-frames-073957.tsv (SHA-256 6f8ae45e4672d685b1291827d11f41187f5e0c6ecca0bb9ebcf0b8c44760fc0b).
 
-**Likely cause:** Unknown. The longest update is 44.5 ms here against 16.8 ms in 968A (FB-640), single runs each.
+**Likely cause:** Unknown. The longest update is 44.5 ms here against 16.8 ms in 968A (FB-640), single runs each. Update 971A: see FB-657.
 
 **Likely solution:** Repeat alone and attribute before optimizing. Over the 33 ms gate. OPEN.
 
@@ -12263,7 +12273,7 @@ Registered failures: `6877103fdeff03c9ea86d420`
 
 **Where:** 9 observations above 16.67 ms, 1 at or above 33 ms, longest 42.000 ms. Build CodexLoad970A, player runs TownA, StoryA and MenuLoadA, one run each; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save970Chain/logs/slow-frames-073957.tsv (SHA-256 6f8ae45e4672d685b1291827d11f41187f5e0c6ecca0bb9ebcf0b8c44760fc0b).
 
-**Likely cause:** Unknown. Longest 42.0 ms in the MenuLoadA session after a load from the System menu; same place as FB-621 (968A).
+**Likely cause:** Unknown. Longest 42.0 ms in the MenuLoadA session after a load from the System menu; same place as FB-621 (968A). Update 971A: see FB-658.
 
 **Likely solution:** Attribute before optimizing. Over the 33 ms gate. OPEN.
 
@@ -12295,7 +12305,7 @@ Registered failures: `6877103fdeff03c9ea86d420`
 
 **Where:** Font change in CONFIG inside a story (opcodes 0x82/0x83 route): one pass of 597 to 1341 ms, 95 to 97 percent of it in opcode 0x75 at 6F3C. Headless lanes only; not measured in a player. Evidence: Tools/Artifacts/Save970Config/logs.
 
-**Likely cause:** Unknown beyond the longest instruction.
+**Likely cause:** Unknown beyond the longest instruction. Update 971A: 0x75@6F3C unchanged and not measured again; open, planned for 972.
 
 **Likely solution:** Measure in a player, then attribute 0x75@6F3C (font preparation).
 
@@ -12308,3 +12318,319 @@ Registered failures: `6877103fdeff03c9ea86d420`
 | Tools/Artifacts/Save970Config/logs/history5b.log | 628.500 | headless; 0x75@6F3C 611.2 ms; gc pause 88.3 ms |
 | Tools/Artifacts/Save970Config/logs/final-fontsign5.log | 597.500 | headless; 0x75@6F3C 570.3 ms; gc pause 85.5 ms |
 | Tools/Artifacts/Save970Config/logs/final-fontsign66.log | 607.900 | headless; 0x75@6F3C 589.4 ms; gc pause 88.4 ms |
+
+## FB-653: 971A controlled startup/title/setup (open)
+
+**Where:** 95 observations above 16.67 ms, 41 at or above 33 ms, longest 1615.542 ms. At or above 33 ms: LOGO.BIN@28C 40 x, longest 1615.5 ms, TITLE.BIN@26D0 1 x, longest 51.1 ms. Build CodexLoad971A, player runs TownA, MenuLoadA, StoryWrapA and StoryA, one run each; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save971Chain/logs/slow-frames-135034.tsv (SHA-256 9538c2373ef4f744c3b38486563ddcb814ccc540caa113a68d1b5b4a892f82ab).
+
+**Likely cause:** Unknown; not attributed for this build, except the authored parts of a load (Doc/LoadingTimeTargets.md).
+
+**Likely solution:** Keep diagnostic. Attribute and compare again with the shipped raster library in a visible window before a performance conclusion.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal-reset1.tsv | 51.099 | t=1548.395 ms; VM=43.917; present=7.178; ogg=41; lock_source=8.748; TITLE.BIN@26D0; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 121.115 | t=1401.883 ms; VM=97.655; present=23.063; ogg=1; lock_source=6.6; LOGO.BIN@28C; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 110.710 | t=2296.071 ms; VM=0.023; present=110.683; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 105.916 | t=2402.743 ms; VM=0.020; present=105.892; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 36.173 | t=2458.607 ms; VM=0.149; present=36.020; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 40.724 | t=2541.442 ms; VM=0.018; present=40.703; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 38.416 | t=2580.630 ms; VM=0.057; present=38.356; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 21.370 | t=2603.226 ms; VM=0.028; present=21.337; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 52.422 | t=2686.051 ms; VM=0.021; present=52.398; ogg=5; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 26.495 | t=3000.439 ms; VM=0.017; present=26.475; ogg=1; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 67.613 | t=3090.772 ms; VM=0.019; present=67.590; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 19.687 | t=3177.111 ms; VM=0.015; present=19.669; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 26.892 | t=3204.617 ms; VM=0.016; present=26.874; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 20.452 | t=3253.995 ms; VM=0.022; present=20.427; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 1301.099 | t=4555.677 ms; VM=0.015; present=1301.080; ogg=7; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 89.199 | t=4645.807 ms; VM=0.020; present=89.175; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 17.328 | t=4679.554 ms; VM=0.016; present=17.309; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 22.786 | t=4798.020 ms; VM=0.017; present=22.766; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 23.303 | t=4821.885 ms; VM=0.016; present=23.283; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 25.434 | t=4847.899 ms; VM=0.015; present=25.417; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 99.104 | t=4947.946 ms; VM=0.017; present=99.083; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 18.444 | t=6449.511 ms; VM=18.441; present=0.001; ogg=0; lock_source=none; LOGO.BIN@318; stop=native-modal-Run-submitted |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 25.025 | t=6635.041 ms; VM=17.752; present=7.269; ogg=0; lock_source=none; TITLE.BIN@26D0; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 18.851 | t=8572.521 ms; VM=18.836; present=0.013; ogg=0; lock_source=none; TITLE.BIN@41C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 120.316 | t=1466.867 ms; VM=100.835; present=19.210; ogg=1; lock_source=9.591; LOGO.BIN@28C; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 104.224 | t=2367.756 ms; VM=0.024; present=104.195; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 111.660 | t=2480.202 ms; VM=0.029; present=111.626; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 17.823 | t=2498.765 ms; VM=0.021; present=17.798; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 36.404 | t=2535.879 ms; VM=0.021; present=36.380; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 16.747 | t=2556.303 ms; VM=0.021; present=16.723; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 42.147 | t=2614.461 ms; VM=0.017; present=42.126; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 36.721 | t=2651.825 ms; VM=0.019; present=36.699; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 21.301 | t=2673.881 ms; VM=0.018; present=21.280; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 21.293 | t=2711.414 ms; VM=0.016; present=21.274; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 54.318 | t=2766.440 ms; VM=0.017; present=54.298; ogg=6; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 22.872 | t=3125.745 ms; VM=0.020; present=22.847; ogg=1; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 104.700 | t=3231.213 ms; VM=0.020; present=104.677; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 19.771 | t=3251.696 ms; VM=0.019; present=19.748; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 25.518 | t=3364.869 ms; VM=0.020; present=25.494; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 1163.670 | t=4581.420 ms; VM=0.019; present=1163.647; ogg=6; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 95.809 | t=4694.857 ms; VM=0.018; present=95.788; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 21.240 | t=4733.759 ms; VM=0.021; present=21.215; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 19.509 | t=4847.859 ms; VM=0.016; present=19.490; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 20.597 | t=4868.980 ms; VM=0.017; present=20.576; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 117.865 | t=5002.933 ms; VM=0.019; present=117.842; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 19.222 | t=6515.092 ms; VM=19.219; present=0.002; ogg=0; lock_source=none; LOGO.BIN@318; stop=native-modal-Run-submitted |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 23.301 | t=6702.582 ms; VM=15.991; present=7.307; ogg=0; lock_source=none; TITLE.BIN@26D0; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 17.102 | t=9316.543 ms; VM=17.085; present=0.016; ogg=0; lock_source=none; TITLE.BIN@41C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 128.450 | t=1375.784 ms; VM=93.933; present=34.104; ogg=1; lock_source=7.444; LOGO.BIN@28C; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 90.205 | t=1874.529 ms; VM=0.017; present=90.184; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 106.599 | t=1981.851 ms; VM=0.021; present=106.574; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 20.563 | t=2003.097 ms; VM=0.313; present=20.248; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 30.544 | t=2034.392 ms; VM=0.021; present=30.519; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 19.481 | t=2054.630 ms; VM=0.016; present=19.462; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 44.753 | t=2114.596 ms; VM=0.015; present=44.735; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 24.716 | t=2139.909 ms; VM=0.021; present=24.691; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 23.307 | t=2178.472 ms; VM=0.028; present=23.275; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 67.368 | t=2284.959 ms; VM=0.218; present=67.146; ogg=8; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 20.895 | t=2693.430 ms; VM=0.017; present=20.874; ogg=1; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 75.181 | t=2769.755 ms; VM=0.019; present=75.157; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 35.812 | t=2866.947 ms; VM=0.016; present=35.792; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 25.826 | t=2893.447 ms; VM=0.017; present=25.806; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 17.977 | t=2937.613 ms; VM=0.015; present=17.958; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 1615.542 | t=4553.729 ms; VM=0.015; present=1615.524; ogg=1; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 23.397 | t=4610.836 ms; VM=0.018; present=23.376; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 21.458 | t=4736.781 ms; VM=0.016; present=21.439; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 19.716 | t=4757.086 ms; VM=0.016; present=19.697; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 103.208 | t=4876.020 ms; VM=0.025; present=103.178; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 17.950 | t=6003.819 ms; VM=17.946; present=0.001; ogg=0; lock_source=none; LOGO.BIN@318; stop=native-modal-Run-submitted |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 23.213 | t=6172.349 ms; VM=15.663; present=7.547; ogg=0; lock_source=none; TITLE.BIN@26D0; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 122.897 | t=1417.880 ms; VM=103.878; present=18.749; ogg=1; lock_source=6.847; LOGO.BIN@28C; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 90.824 | t=1901.572 ms; VM=0.018; present=90.802; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 112.157 | t=2014.501 ms; VM=0.033; present=112.120; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 18.412 | t=2033.610 ms; VM=0.268; present=18.142; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 36.731 | t=2071.051 ms; VM=0.019; present=36.709; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 17.717 | t=2089.383 ms; VM=0.019; present=17.694; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 45.591 | t=2152.265 ms; VM=0.018; present=45.569; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 27.512 | t=2180.613 ms; VM=0.023; present=27.486; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 19.151 | t=2214.125 ms; VM=0.019; present=19.129; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 101.052 | t=2342.096 ms; VM=0.020; present=101.028; ogg=9; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 20.735 | t=2707.384 ms; VM=0.017; present=20.715; ogg=1; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 73.314 | t=2781.469 ms; VM=0.020; present=73.291; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 24.403 | t=2867.168 ms; VM=0.015; present=24.384; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 26.701 | t=2894.465 ms; VM=0.017; present=26.681; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 17.071 | t=2930.934 ms; VM=0.016; present=17.052; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 18.248 | t=2952.819 ms; VM=0.096; present=18.149; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 17.363 | t=2971.311 ms; VM=0.029; present=17.330; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 1558.025 | t=4546.254 ms; VM=0.018; present=1558.004; ogg=1; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 16.969 | t=4593.106 ms; VM=0.017; present=16.949; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 18.321 | t=4699.871 ms; VM=0.018; present=18.300; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 19.683 | t=4720.128 ms; VM=0.017; present=19.663; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 26.635 | t=4747.824 ms; VM=0.015; present=26.617; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 99.907 | t=4848.345 ms; VM=0.020; present=99.884; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 18.574 | t=5930.663 ms; VM=18.570; present=0.001; ogg=0; lock_source=none; LOGO.BIN@318; stop=native-modal-Run-submitted |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 21.821 | t=6084.524 ms; VM=15.319; present=6.500; ogg=0; lock_source=none; TITLE.BIN@26D0; stop=native-graphics-wait-requested |
+
+## FB-654: 971A controlled loading and Save/Load UI (open)
+
+**Where:** 47 observations above 16.67 ms, 15 at or above 33 ms, longest 1048.024 ms. At or above 33 ms: SAVE.BIN@2D28 5 x, longest 1048.0 ms, SAVE.BIN@8138 4 x, longest 64.2 ms, SBUNKIMOVE.BIN@678 4 x, longest 52.5 ms, SAVE.BIN@33F0 1 x, longest 47.2 ms, SBUNKIMOVE.BIN@900 1 x, longest 36.3 ms. SAVE.BIN@2D28 is the load update from the Title: 916 to 1048 ms (970A 1347 to 1597 ms); the two loads from the System menu, 888 and 899 ms, are in the milestone record. SAVE.BIN@B0C has its own entry. GAP: 34 further updates of the MenuLoadA sessions between 16.67 and 33 ms are only counted (17, 17 and 8 above 16.67; 4, 3 and 1 at or above 33). Build CodexLoad971A, player runs TownA, MenuLoadA, StoryWrapA and StoryA, one run each; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save971Chain/logs/slow-frames-135034.tsv (SHA-256 9538c2373ef4f744c3b38486563ddcb814ccc540caa113a68d1b5b4a892f82ab).
+
+**Likely cause:** Unknown; not attributed for this build, except the authored parts of a load (Doc/LoadingTimeTargets.md).
+
+**Likely solution:** Keep diagnostic. Attribute and compare again with the shipped raster library in a visible window before a performance conclusion.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal-reset1.tsv | 22.316 | t=7197.314 ms; VM=22.293; present=0.020; ogg=0; lock_source=1.797; SBUNKIMOVE.BIN@678; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal-reset1.tsv | 19.996 | t=7682.874 ms; VM=19.964; present=0.027; ogg=0; lock_source=none; SBUNKIMOVE.BIN@5E0; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal-reset1.tsv | 25.327 | t=7893.207 ms; VM=25.313; present=0.011; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal-reset1.tsv | 17.175 | t=8262.714 ms; VM=17.159; present=0.013; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal-reset1.tsv | 915.685 | t=9438.584 ms; VM=915.681; present=0.001; ogg=3; lock_source=6.625; SAVE.BIN@2D28; stop=verified-native-load-handoff834 |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 47.120 | t=12650.110 ms; VM=47.094; present=0.013; ogg=0; lock_source=1.328; SBUNKIMOVE.BIN@678; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 20.666 | t=13143.996 ms; VM=20.637; present=0.025; ogg=0; lock_source=none; SBUNKIMOVE.BIN@5E0; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 25.814 | t=13354.189 ms; VM=25.800; present=0.011; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 17.070 | t=13420.396 ms; VM=17.055; present=0.012; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 17.905 | t=13755.992 ms; VM=17.887; present=0.014; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 16.682 | t=13802.651 ms; VM=16.666; present=0.013; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 16.892 | t=13915.624 ms; VM=16.876; present=0.013; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 972.660 | t=14956.623 ms; VM=972.656; present=0.001; ogg=3; lock_source=7.821; SAVE.BIN@2D28; stop=verified-native-load-handoff834 |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 26.252 | t=12639.612 ms; VM=26.212; present=0.020; ogg=0; lock_source=0.849; SBUNKIMOVE.BIN@678; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 20.533 | t=13139.031 ms; VM=20.508; present=0.021; ogg=0; lock_source=none; SBUNKIMOVE.BIN@5E0; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 26.457 | t=13350.368 ms; VM=26.442; present=0.012; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 16.863 | t=13399.085 ms; VM=16.846; present=0.014; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 944.106 | t=14924.028 ms; VM=944.102; present=0.001; ogg=3; lock_source=8.643; SAVE.BIN@2D28; stop=verified-native-load-handoff834 |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 47.801 | t=7063.136 ms; VM=47.765; present=0.016; ogg=0; lock_source=2.27; SBUNKIMOVE.BIN@678; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 43.283 | t=7264.962 ms; VM=43.263; present=0.016; ogg=0; lock_source=none; SBUNKIMOVE.BIN@678; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 23.180 | t=7317.892 ms; VM=23.161; present=0.014; ogg=0; lock_source=none; SBUNKIMOVE.BIN@900; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 20.661 | t=7358.526 ms; VM=20.626; present=0.029; ogg=0; lock_source=none; SBUNKIMOVE.BIN@900; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 18.303 | t=7392.409 ms; VM=18.237; present=0.061; ogg=0; lock_source=none; SBUNKI.BIN@CA8; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 20.278 | t=7421.019 ms; VM=19.971; present=0.303; ogg=0; lock_source=none; SBUNKI.BIN@CA8; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 21.401 | t=7590.508 ms; VM=21.367; present=0.028; ogg=0; lock_source=none; SBUNKIMOVE.BIN@5E0; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 28.786 | t=7805.085 ms; VM=28.763; present=0.019; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 17.464 | t=7823.279 ms; VM=17.445; present=0.016; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 17.474 | t=7886.692 ms; VM=17.452; present=0.018; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 23.342 | t=7943.195 ms; VM=23.323; present=0.016; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 23.971 | t=8055.973 ms; VM=23.944; present=0.022; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 18.086 | t=8095.309 ms; VM=18.062; present=0.020; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 1004.074 | t=9438.818 ms; VM=1004.069; present=0.001; ogg=3; lock_source=10.173; SAVE.BIN@2D28; stop=verified-native-load-handoff834 |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 52.508 | t=6990.025 ms; VM=52.476; present=0.015; ogg=0; lock_source=3.93; SBUNKIMOVE.BIN@678; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 36.279 | t=7222.247 ms; VM=36.231; present=0.044; ogg=0; lock_source=none; SBUNKIMOVE.BIN@900; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 17.939 | t=7262.765 ms; VM=17.897; present=0.036; ogg=0; lock_source=none; SBUNKIMOVE.BIN@900; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 20.231 | t=7298.339 ms; VM=20.184; present=0.041; ogg=0; lock_source=none; SBUNKIMOVE.BIN@900; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 17.014 | t=7377.069 ms; VM=16.985; present=0.026; ogg=0; lock_source=none; SBUNKI.BIN@CA8; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 17.633 | t=7395.423 ms; VM=17.599; present=0.029; ogg=0; lock_source=none; SBUNKIMOVE.BIN@900; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 20.422 | t=7516.067 ms; VM=20.383; present=0.032; ogg=0; lock_source=none; SBUNKIMOVE.BIN@5E0; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 37.160 | t=7743.165 ms; VM=37.044; present=0.026; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 22.338 | t=7988.231 ms; VM=22.316; present=0.015; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 16.802 | t=8157.193 ms; VM=16.784; present=0.015; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 1048.024 | t=9418.092 ms; VM=1048.020; present=0.001; ogg=3; lock_source=11.686; SAVE.BIN@2D28; stop=verified-native-load-handoff834 |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/Player.log | 47.200 | CANONICAL_MENU970_SLOW session=1 stage=2 update=326; VM=47.2; present=0.0; SAVE.BIN@33F0 |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/Player.log | 48.700 | CANONICAL_MENU970_SLOW session=1 stage=2 update=1829; VM=48.7; present=0.0; SAVE.BIN@8138 |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/Player.log | 64.200 | CANONICAL_MENU970_SLOW session=2 stage=2 update=1811; VM=64.2; present=0.0; SAVE.BIN@8138 |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/Player.log | 56.600 | CANONICAL_MENU970_SLOW session=3 stage=2 update=2046; VM=56.6; present=0.0; SAVE.BIN@8138 |
+
+## FB-655: 971A controlled play after a load, other positions (open)
+
+**Where:** 20 observations above 16.67 ms, 0 at or above 33 ms, longest 25.793 ms. At or above 33 ms: none. Positions with their own 971A entry are not repeated here. Build CodexLoad971A, player runs TownA, MenuLoadA, StoryWrapA and StoryA, one run each; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save971Chain/logs/slow-frames-135034.tsv (SHA-256 9538c2373ef4f744c3b38486563ddcb814ccc540caa113a68d1b5b4a892f82ab).
+
+**Likely cause:** Unknown; not attributed for this build, except the authored parts of a load (Doc/LoadingTimeTargets.md).
+
+**Likely solution:** Keep diagnostic. Attribute and compare again with the shipped raster library in a visible window before a performance conclusion.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/Reference/drive964-travel.tsv | 16.706 | t=2415.553 ms; VM=12.416; present=4.288; ogg=0; lock_source=6.671; SC1010.BIN@4D620; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/Reference/drive964-travel.tsv | 16.860 | t=6433.205 ms; VM=12.162; present=4.697; ogg=0; lock_source=9.663; SC1010.BIN@4E424; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/Reference/drive964-travel.tsv | 17.115 | t=6734.324 ms; VM=12.538; present=4.575; ogg=0; lock_source=8.3; SC1010.BIN@4E5BC; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/Reference/drive964-travel.tsv | 22.570 | t=9098.300 ms; VM=19.199; present=3.368; ogg=0; lock_source=2.748; SC1010.BIN@4EC1C; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/Reference/drive964-travel.tsv | 21.991 | t=14924.560 ms; VM=16.959; present=5.029; ogg=0; lock_source=11.757; SC1010.BIN@5019C; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/Reference/drive964-travel.tsv | 21.797 | t=18092.361 ms; VM=16.669; present=5.125; ogg=1; lock_source=11.067; SC1010.BIN@51128; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/Reference/drive964-travel.tsv | 17.677 | t=26801.699 ms; VM=13.095; present=4.578; ogg=0; lock_source=9.898; SC1010.BIN@535F0; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/Reference/drive964-travel.tsv | 20.418 | t=27335.418 ms; VM=16.127; present=4.287; ogg=0; lock_source=11.576; SC1010.BIN@53834; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/Reference/drive964-travel.tsv | 18.978 | t=30780.353 ms; VM=14.631; present=4.344; ogg=0; lock_source=11.61; SC1010.BIN@54968; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/Reference/drive964-travel.tsv | 20.749 | t=33991.704 ms; VM=14.890; present=5.856; ogg=0; lock_source=2.643; ENTERMAP.BIN@6E0; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/Reference/drive964-travel.tsv | 20.946 | t=1775.853 ms; VM=15.810; present=5.133; ogg=0; lock_source=12.007; SC1100.BIN@15770; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/Reference/drive964-travel.tsv | 25.793 | t=3419.642 ms; VM=20.895; present=4.896; ogg=0; lock_source=15.628; SC1100.BIN@160E4; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/Reference/drive964-travel.tsv | 21.870 | t=4038.950 ms; VM=17.298; present=4.570; ogg=0; lock_source=13.258; SC1100.BIN@1629C; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/Reference/drive964-travel.tsv | 17.098 | t=4734.134 ms; VM=12.692; present=4.404; ogg=0; lock_source=11.043; SC1100.BIN@16368; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/Reference/drive964-travel.tsv | 22.118 | t=7618.520 ms; VM=17.400; present=4.715; ogg=0; lock_source=12.922; SC1100.BIN@16EC4; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/Reference/drive964-travel.tsv | 24.671 | t=8766.721 ms; VM=19.914; present=4.754; ogg=1; lock_source=15.125; SC1100.BIN@1729C; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/Reference/drive964-travel.tsv | 20.171 | t=11610.323 ms; VM=15.557; present=4.613; ogg=0; lock_source=11.366; SC1100.BIN@18268; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/Reference/drive964-travel.tsv | 20.274 | t=12706.577 ms; VM=16.068; present=4.204; ogg=0; lock_source=11.88; SC1100.BIN@184A8; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/Reference/drive964-travel.tsv | 17.787 | t=13839.327 ms; VM=13.533; present=4.251; ogg=0; lock_source=9.596; SC1100.BIN@186E8; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/Reference/drive964-travel.tsv | 18.979 | t=14665.062 ms; VM=14.188; present=4.788; ogg=0; lock_source=4.367; SC1100.BIN@18AA0; stop=native-timed-text-requested |
+
+## FB-656: 971A Save/Load list: SAVE.BIN at 0xB0C (open)
+
+**Where:** 11 observations above 16.67 ms, 10 at or above 33 ms, longest 325.563 ms. Build CodexLoad971A, player runs TownA, MenuLoadA, StoryWrapA and StoryA, one run each; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save971Chain/logs/slow-frames-135034.tsv (SHA-256 9538c2373ef4f744c3b38486563ddcb814ccc540caa113a68d1b5b4a892f82ab).
+
+**Likely cause:** Mostly lock_source of the test raster library, a known cost: 115 to 226 ms of 191 to 326 ms at the first list of each run (970A: 80 to 118 of 160 to 215 ms). The increase against 970A is lock time: 40 of 40 ms (StoryA), 100 of 126 ms (MenuLoadA), 108 of 111 ms (TownA). Why the lock time grew is unknown.
+
+**Likely solution:** Measure with the shipped raster library in a player; not done. Over the 33 ms gate. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal-reset1.tsv | 70.701 | t=7085.735 ms; VM=70.691; present=0.009; ogg=0; lock_source=45.338; SAVE.BIN@B0C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal-reset1.tsv | 34.469 | t=7166.188 ms; VM=34.454; present=0.011; ogg=0; lock_source=none; SAVE.BIN@B0C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/frame-journal.tsv | 325.563 | t=12537.223 ms; VM=325.550; present=0.011; ogg=0; lock_source=226.174; SAVE.BIN@B0C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/frame-journal.tsv | 295.885 | t=12547.432 ms; VM=295.875; present=0.009; ogg=0; lock_source=188.71; SAVE.BIN@B0C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/frame-journal.tsv | 190.967 | t=6948.013 ms; VM=190.958; present=0.009; ogg=0; lock_source=114.806; SAVE.BIN@B0C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 200.342 | t=6864.442 ms; VM=200.332; present=0.008; ogg=0; lock_source=119.814; SAVE.BIN@B0C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/frame-journal.tsv | 24.106 | t=6920.381 ms; VM=24.082; present=0.022; ogg=0; lock_source=5.973; SAVE.BIN@B0C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/Player.log | 33.400 | CANONICAL_MENU970_SLOW session=1 stage=4 update=3267; VM=33.4; present=0.0; SAVE.BIN@B0C |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/Player.log | 50.900 | CANONICAL_MENU970_SLOW session=1 stage=4 update=3274; VM=50.9; present=0.0; SAVE.BIN@B0C |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/Player.log | 39.300 | CANONICAL_MENU970_SLOW session=2 stage=2 update=335; VM=39.3; present=0.0; SAVE.BIN@B0C |
+| Tools/Artifacts/Frontend576/CodexLoad971MenuLoadA/Player.log | 49.500 | CANONICAL_MENU970_SLOW session=2 stage=4 update=3393; VM=49.4; present=0.0; SAVE.BIN@B0C |
+
+## FB-657: 971A restored session, Town: TOWN.BIN at 0xBAC (open)
+
+**Where:** 3 observations above 16.67 ms, 0 at or above 33 ms, longest 20.354 ms. Build CodexLoad971A, player runs TownA, MenuLoadA, StoryWrapA and StoryA, one run each; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save971Chain/logs/slow-frames-135034.tsv (SHA-256 9538c2373ef4f744c3b38486563ddcb814ccc540caa113a68d1b5b4a892f82ab).
+
+**Likely cause:** Cause of the 970A value: pauses of the collector, driven by the arrays of the menu picture decoder, shown in the Mono host with the collector off (no update above 16.67 ms in the second and third route). Reused arrays (971-frames-1) lowered the collections per party route from 4-6 to 0-1. Rest above 16.67 ms: unknown.
+
+**Likely solution:** Below the 33 ms gate in this run, above the 16.67 ms target. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/Reference/equip963-frame-journal.tsv | 18.216 | t=1371.019 ms; VM=18.201; present=0.012; ogg=0; lock_source=0.041; TOWN.BIN@BAC; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/Reference-reset1/equip963-frame-journal.tsv | 18.648 | t=1040.023 ms; VM=18.633; present=0.012; ogg=0; lock_source=0.074; TOWN.BIN@BAC; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/Reference-reset1/equip963-frame-journal.tsv | 20.354 | t=1130.654 ms; VM=20.333; present=0.019; ogg=0; lock_source=none; TOWN.BIN@BAC; stop=native-short-sleep-pending |
+
+## FB-658: 971A restored session, party page: FELLOW.BIN at 0xEC0 (open)
+
+**Where:** 9 observations above 16.67 ms, 0 at or above 33 ms, longest 28.977 ms. Build CodexLoad971A, player runs TownA, MenuLoadA, StoryWrapA and StoryA, one run each; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save971Chain/logs/slow-frames-135034.tsv (SHA-256 9538c2373ef4f744c3b38486563ddcb814ccc540caa113a68d1b5b4a892f82ab).
+
+**Likely cause:** Cause of the 970A value: pauses of the collector, driven by the arrays of the menu picture decoder, shown in the Mono host with the collector off (no update above 16.67 ms in the second and third route). Reused arrays (971-frames-1) lowered the collections per party route from 4-6 to 0-1. Rest above 16.67 ms: unknown.
+
+**Likely solution:** Below the 33 ms gate in this run, above the 16.67 ms target. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/Reference/equip963-frame-journal.tsv | 26.344 | t=278.305 ms; VM=26.327; present=0.013; ogg=0; lock_source=8.081; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/Reference/equip963-frame-journal.tsv | 28.624 | t=610.755 ms; VM=28.606; present=0.014; ogg=0; lock_source=13.386; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/Reference/equip963-frame-journal.tsv | 19.610 | t=705.216 ms; VM=19.591; present=0.017; ogg=0; lock_source=7.242; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/Reference/equip963-frame-journal.tsv | 22.194 | t=964.162 ms; VM=22.176; present=0.015; ogg=0; lock_source=7.749; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/Reference/equip963-frame-journal.tsv | 25.128 | t=1076.515 ms; VM=25.109; present=0.015; ogg=0; lock_source=9.093; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/Reference-reset1/equip963-frame-journal.tsv | 17.946 | t=316.231 ms; VM=17.931; present=0.012; ogg=0; lock_source=7.005; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/Reference-reset1/equip963-frame-journal.tsv | 17.141 | t=379.864 ms; VM=17.113; present=0.025; ogg=0; lock_source=none; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/Reference-reset1/equip963-frame-journal.tsv | 28.977 | t=644.855 ms; VM=28.957; present=0.016; ogg=0; lock_source=15.387; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad971TownA/Reference-reset1/equip963-frame-journal.tsv | 19.506 | t=738.112 ms; VM=19.488; present=0.015; ogg=0; lock_source=7.869; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+
+## FB-659: 971A restored session, story 10175: SC1100.BIN at 0x1B2D8 (open)
+
+**Where:** 3 observations above 16.67 ms, 2 at or above 33 ms, longest 50.163 ms. Build CodexLoad971A, player runs TownA, MenuLoadA, StoryWrapA and StoryA, one run each; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save971Chain/logs/slow-frames-135034.tsv (SHA-256 9538c2373ef4f744c3b38486563ddcb814ccc540caa113a68d1b5b4a892f82ab).
+
+**Likely cause:** Mono host, 970A code: 43.5 to 53.7 ms, of it first use of code 27.4 ms (149 methods) and one picture read and decoded 11.6 to 16.7 ms. Precompiled play code (971-frames-2) gave 24.6 to 47.3 ms there. The player still shows 50.2 ms (no decoder started) and 33.4 ms (2 decoders); not attributed in the player.
+
+**Likely solution:** Prepare the first pictures of a story in Town (Tools/Artifacts/Save971Frames/wip-story-ahead, for 972), then attribute in a player. Over the 33 ms gate. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/Reference/drive964-travel.tsv | 33.407 | t=283.929 ms; VM=28.102; present=5.302; ogg=2; lock_source=none; SC1100.BIN@1B2D8; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/Reference/drive964-travel.tsv | 50.163 | t=1449.850 ms; VM=44.116; present=6.043; ogg=0; lock_source=none; SC1100.BIN@1B2D8; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryA/Reference/drive964-travel.tsv | 18.595 | t=7448.904 ms; VM=8.614; present=9.978; ogg=0; lock_source=none; SC1100.BIN@1B2D8; stop=native-graphics-wait-requested |
+
+## FB-660: 971A story entry: SC1010.BIN at 0x5748C (open)
+
+**Where:** 2 observations above 16.67 ms, 1 at or above 33 ms, longest 209.674 ms. Build CodexLoad971A, player runs TownA, MenuLoadA, StoryWrapA and StoryA, one run each; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save971Chain/logs/slow-frames-135034.tsv (SHA-256 9538c2373ef4f744c3b38486563ddcb814ccc540caa113a68d1b5b4a892f82ab).
+
+**Likely cause:** Suspected, not proved: the same cause as SC0510.BIN@37348, the first music is prepared too late (3 decoders started). The event (1019) was put in place by test state.
+
+**Likely solution:** Attribute; then the story look-ahead for 972. Over the 33 ms gate. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/Reference/drive964-travel.tsv | 209.674 | t=458.056 ms; VM=204.739; present=4.931; ogg=3; lock_source=none; SC1010.BIN@5748C; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad971StoryWrapA/Reference/drive964-travel.tsv | 17.763 | t=2649.363 ms; VM=7.331; present=10.430; ogg=0; lock_source=none; SC1010.BIN@5748C; stop=native-graphics-wait-requested |
+
+## FB-661: 971 headless: story entry SC0510.BIN at 0x37348, first music (open)
+
+**Where:** Entry of SC0510 (event 512), whole update 189.9 to 336.9 ms here, of it opcode 0xBF at 0x37348 117 to 189 ms in the note of the task and up to 244.0 ms in load7-SC0510.txt. Headless in the Mono host; not measured in a player. Evidence: Tools/Artifacts/Save971Frames/state.txt and Tools/Artifacts/Save971Frames/wip-story-ahead/state.txt.
+
+**Likely cause:** Proved by sampling: the command starts the codec process (about 50 ms) and decodes the first 1.5 s of music in the command (100 to 115 ms). Restored music prepares the first two music literals in file order; track 0xE of this event is not among them.
+
+**Likely solution:** Story look-ahead along the event flow (wip-story-ahead, for 972); its final runs gave 46.0 and 25.7 ms, identity of whole stories not compared. Over the 33 ms gate. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save971Frames/logs/ahead-p2k-SC0510-b.txt | 189.900 | entry of event 512; Mono host, no player: >SC0510.BIN@63354 ms=189.9 present=0.9 n=351 gc=0 heapKB=21544 readKB=7304 adopted=0/0.0 BF@37348=138.5 |
+| Tools/Artifacts/Save971Frames/logs/ahead-p2k-SC0510-c.txt | 270.300 | entry of event 512; Mono host, no player: >SC0510.BIN@63354 ms=270.3 present=1.7 n=351 gc=1 heapKB=-27444 readKB=7258 adopted=0/0.0 BF@37348=189.2 |
+| Tools/Artifacts/Save971Frames/logs/ahead-p2k-SC0510-d.txt | 201.100 | entry of event 512; Mono host, no player: >SC0510.BIN@63354 ms=201.1 present=1.1 n=351 gc=1 heapKB=-31044 readKB=7304 adopted=0/0.0 BF@37348=144.5 |
+| Tools/Artifacts/Save971Frames/logs/jit-sc0510.txt | 201.000 | entry of event 512; Mono host, no player: >SC0510.BIN@63354 ms=201.0 present=1.1 n=351 gc=0 heapKB=27860 readKB=7304 adopted=0/8.6 BF@37348=138.1 |
+| Tools/Artifacts/Save971Frames/logs/jit-sc0510.txt | 237.500 | entry of event 512; Mono host, no player: >SC0510.BIN@63354 ms=237.5 present=1.2 n=351 gc=1 heapKB=-27652 readKB=7258 adopted=0/9.3 BF@37348=187.5 |
+| Tools/Artifacts/Save971Frames/logs/load7-SC0510.txt | 209.700 | entry of event 512; Mono host, no player: >SC0510.BIN@63354 ms=209.7 present=1.5 n=351 gc=0 heapKB=27696 readKB=7304 adopted=0/11.0 BF@37348=158.3 |
+| Tools/Artifacts/Save971Frames/logs/load7-SC0510.txt | 336.900 | entry of event 512; Mono host, no player: >SC0510.BIN@63354 ms=336.9 present=1.1 n=351 gc=1 heapKB=-19708 readKB=7258 adopted=0/13.1 BF@37348=244.0 |
+
+## FB-662: 971 headless: waiting Town after a load, adoption of prepared menu pictures (open)
+
+**Where:** 9 observations above 16.67 ms, 4 at or above 33 ms, longest 156.200 ms. While the Town waits after a load, the adoption of one or a few prepared menu pictures sometimes takes 17 to 46 ms on the main thread without a collection. Also on the base without the 971 patches: 156.2 ms at FELLOW.BIN@EC0 in party-b0-ua.txt. Mono host only; the listed logs are examples, not a full count. Evidence: Tools/Artifacts/Save971Frames/state.txt, Tools/Artifacts/Save971Frames/wip-story-ahead/state.txt.
+
+**Likely cause:** Unknown.
+
+**Likely solution:** Attribute the adoption of a picture, then bound it per update. Over the 33 ms gate. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save971Frames/logs/ahead-p2k-SC1100-b.txt | 20.900 | adoption of prepared menu pictures; Mono host, no player: TOWN.BIN>TOWN.BIN@BAC ms=20.9 present=0.0 n=7 gc=0 heapKB=16424 readKB=0 adopted=4/20.8 |
+| Tools/Artifacts/Save971Frames/logs/ahead-p4-SC0510-a.txt | 31.700 | adoption of prepared menu pictures; Mono host, no player: TOWN.BIN>TOWN.BIN@BAC ms=31.7 present=0.0 n=7 gc=0 heapKB=16508 readKB=0 adopted=6/31.6 |
+| Tools/Artifacts/Save971Frames/logs/ahead-p4-SC0510-b.txt | 19.000 | adoption of prepared menu pictures; Mono host, no player: TOWN.BIN>TOWN.BIN@BAC ms=19.0 present=0.0 n=7 gc=0 heapKB=56 readKB=0 adopted=10/18.9 |
+| Tools/Artifacts/Save971Frames/logs/ahead-p4-SC0510-b.txt | 36.900 | adoption of prepared menu pictures; Mono host, no player: TOWN.BIN>TOWN.BIN@BAC ms=36.9 present=0.0 n=7 gc=0 heapKB=288 readKB=0 adopted=1/36.8 |
+| Tools/Artifacts/Save971Frames/logs/ahead-p4-SC0510-b.txt | 45.600 | adoption of prepared menu pictures; Mono host, no player: TOWN.BIN>TOWN.BIN@BAC ms=45.6 present=0.0 n=7 gc=0 heapKB=688 readKB=0 adopted=1/44.2 |
+| Tools/Artifacts/Save971Frames/logs/jit4-sc0510.txt | 20.400 | adoption of prepared menu pictures; Mono host, no player: TOWN.BIN>TOWN.BIN@BAC ms=20.4 present=0.0 n=7 gc=0 heapKB=8264 readKB=0 adopted=1/20.3 |
+| Tools/Artifacts/Save971Frames/logs/load8-SC0510-b.txt | 17.600 | adoption of prepared menu pictures; Mono host, no player: TOWN.BIN>TOWN.BIN@BAC ms=17.6 present=0.1 n=7 gc=0 heapKB=16400 readKB=0 adopted=1/17.5 |
+| Tools/Artifacts/Save971Frames/logs/load8-SC0510-b.txt | 37.300 | adoption of prepared menu pictures; Mono host, no player: TOWN.BIN>TOWN.BIN@BAC ms=37.3 present=0.0 n=7 gc=0 heapKB=228 readKB=0 adopted=1/37.2 |
+| Tools/Artifacts/Save971Frames/logs/party-b0-ua.txt | 156.200 | adoption of prepared menu pictures; Mono host, no player: FELLOW.BIN>FELLOW.BIN@EC0 ms=156.2 present=0.0 n=4 gc=0 heapKB=1572 readKB=0 adopted=1/156.0 |

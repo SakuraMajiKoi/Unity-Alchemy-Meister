@@ -36,7 +36,7 @@ internal static partial class NativeSaveReload954Tests
         internal Sys4CanonicalRestoreClient832 Commit970()
         {
             var old=Session.Client;var vm=old.Session.Core.Vm;if(!Handoff970||!vm.OwnsNativeLoadHandoff834(next970!))throw new InvalidOperationException("No handoff to commit.");
-            next970!.RequireReady();next970.Claim();Saves970.RetireForLoad970();Route.Dispose();old.Dispose();
+            next970!.RequireReady();next970.Claim();Saves970.RetireForLoad970();Route.Dispose();Leaving971(old);old.Dispose();
             Session.Adopt970(next970.Client,loaded970!);Saves970.CommitLoad970();Handoff970=false;next970=null;load970=null;Held=null;Loads970++;
             Live.Clock!.StopRecordingForDevelopmentLive();Route=new CanonicalSave956(Live,Send970,()=>Live.RestoreNativePresents827);return old;
         }

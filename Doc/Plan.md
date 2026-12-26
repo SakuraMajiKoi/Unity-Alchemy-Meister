@@ -1,6 +1,6 @@
 # Kamidori Unity Port Plan
 
-Current route to functional saving (2026-12-26, sessions 946 to 969). L5 passes remain those recorded for CodexLoad960B, 963B and 964F under their scoped test-raster/private-desktop runs. Builds 965A, 966A and 967A add focused same-session player checks; they do not extend the restart proof for L5. L6 remains open. The user accepted only a bounded 965A load/save-to-different-state/load sequence. 966A and 967A were NOT TRIED by the user. On 26 December, the user tried 968A and reported an audio mismatch; the user now reports music, menu audio and voice play in their own 969B save. Checklist 198: 208 known, 91 scoped DONE, 117 outstanding, 14 blocked, 8 P0; 117 at start + 0 new - 0 closed = 117. Session 970 (26 December): 970A is built and not tested by the user; see "970A status". Checklist 199: counts unchanged.
+Current route to functional saving (2026-12-26, sessions 946 to 969). L5 passes remain those recorded for CodexLoad960B, 963B and 964F under their scoped test-raster/private-desktop runs. Builds 965A, 966A and 967A add focused same-session player checks; they do not extend the restart proof for L5. L6 remains open. The user accepted only a bounded 965A load/save-to-different-state/load sequence. 966A and 967A were NOT TRIED by the user. On 26 December, the user tried 968A and reported an audio mismatch; the user now reports music, menu audio and voice play in their own 969B save. Checklist 198: 208 known, 91 scoped DONE, 117 outstanding, 14 blocked, 8 P0; 117 at start + 0 new - 0 closed = 117. Session 970 (26 December): the user tested 970A and observed no issues in the offered test; see "970A status". Checklist 200: counts unchanged.
 
 1. Typed packet model and encoder: done headless; all 331 original payloads encode again byte for byte (947).
 2. Live owners to packet: done headless for Workshop 32 and Town 5 (948, 950, 951, 954). Map and Field: done headless and in the player for a session restored from a save (968); the rest of W13 stays open.
@@ -10,9 +10,32 @@ Current route to functional saving (2026-12-26, sessions 946 to 969). L5 passes 
 6. One build that saves, exits, restarts and loads (L5): passes remain CodexLoad960B, 963B and 964F in their recorded test-raster/private-desktop scope. The 965A/966A focused player runs do not establish another restart.
 7. Save UI and user acceptance (L6): open. The 965A user test covers only load, save to a different state, and load that state; slot 66/story choice, sound details and other menus were not tested. 966A was not tried by the user.
 
+## 971A status (26 December 2026)
+
+`CodexLoad971A`, Unity 6000.5.8f1, assembly SHA-256 `d3011edf0989bcfd66120d7c178a9576790c243cffcbb082e026a14b06094549`. Thirteen patches on commit `d7e11da`, 46 files (14 new), uncommitted; manifest version 13, 379 files. Root start file `Play Development Saves 971A.cmd` (SHA-256 `1a8dcc41a4be8c724d78945da7701684b6558367011623aab6e09dbd89169313`); 970A is archived. **The user has not tested 971A.** Record: `Tools/Artifacts/Save971Chain/milestone971A.json`.
+
+New:
+
+- A story line that wraps at font node 10 no longer stops the game (`Tools/Artifacts/Save971Wrap`).
+- A failed movie preparation no longer blocks the retirement of a session (`Save971Movie`).
+- A prepared reserve of graphics devices for loads (`Save971Load`, patch 1).
+- Reused picture arrays and play code compiled during the Title (`Save971Frames`, patches 1 and 2).
+- Saving inside a story, at a waiting message and at a choice (`Save971StorySave`, contract in `contract.md`). Headless only.
+
+Evidence: 21 focused headless lanes, one Unity build, players TownA, MenuLoadA, StoryWrapA and StoryA, one run each, all PASS, test raster library and private desktop. Times: start 8.50 s, loads 2.07 to 2.19 s, save 1.61 s; the 1.98 s target is missed by 88 to 213 ms (`Doc/LoadingTimeTargets.md`). Frames: FB-653 to FB-662. TOWN.BIN@BAC and FELLOW.BIN@EC0 are below 33 ms. Still over it in play: SC1010.BIN@5748C 209.7 ms (story entry), SC1100.BIN@1B2D8 50.2 and 33.4 ms; headless SC0510.BIN@37348 (first music).
+
+Limits:
+
+- Saving inside a story and the movie failure ran headless only. The line wrap ran in a player in one story at font size 22; its event (SC1010, 1019) was put in place by test state.
+- Refused as before: a load out of a story, saves of a story in another state than the two named, New Game sessions, the automatic save of ALLMAP.
+- Not proved: the text size of the first message after a load of a story save (24 in the port, the following ones 22). Open: the choice box of original save 62 differs from the port.
+- No comparison with the original; shipped raster library not measured. No L6, C3, performance or broad Save/Load acceptance; no broad suite. C3 stays OPEN.
+
+Next actionable step: (1) the user's test of 971A; a mismatch comes first. (2) Build 972: story look-ahead (`Tools/Artifacts/Save971Frames/wip-story-ahead/`), load time by the ranking in `Tools/Artifacts/Save971Load/state.txt`, text patch 971-2 after four or more quiet timing pairs, font change 0x75@6F3C. (3) The two combat mismatches of 970A when the user says so.
+
 ## 970A status (26 December 2026)
 
-`CodexLoad970A`, Unity 6000.5.8f1, assembly SHA-256 `7425e3e1522135038eb8705df4c6aa286c0f86c1c8c275c1e062ad063e5038aa`. Twelve patches on commit `bca5ea1`, 44 files (12 new). Root start file `Play Development Saves 970A.cmd`; 969B is archived. **The user has not tested 970A.** Record: `Tools/Artifacts/Save970Chain/milestone970A.json`.
+`CodexLoad970A`, Unity 6000.5.8f1, assembly SHA-256 `7425e3e1522135038eb8705df4c6aa286c0f86c1c8c275c1e062ad063e5038aa`. Twelve patches on commit `bca5ea1`, 44 files (12 new). Former root start file `Play Development Saves 970A.cmd`, now archived. **User result, 26 December: "No issues I could observe. Testing further in it only revealed missing hit sounds during animated combat and hit animation being noticeably faster but that's currently out of the scope for the current save-load perfomace."** This covers the test as offered; no times were given, no stage is promoted, C3 stays OPEN, no comparison with the original. Records: `Tools/Artifacts/Save970Chain/milestone970A.json`, `Tools/Artifacts/Save971Status/user-result-970A-20261226.json`. The two combat mismatches are under "Current C3 fresh native-timing acceptance baseline". The player log of the session is marked as not for agents and is not evaluated; see `Tools/Artifacts/Save971Status/state.txt`.
 
 New:
 
@@ -28,11 +51,11 @@ Limits:
 
 - Menu load ran in a player from Town only; Workshop, Map, Field and refused slots headless only. CONFIG in a story, blank 8140 and the three opcodes headless only.
 - Intentional port divergence: when the port refuses a menu load (damaged slot, story), it also writes L0=3, the script's own "No" (recorded in [SaveLoadChecklist](SaveLoadChecklist.md) L06; not behind a profile setting).
-- A line that wraps at font node 10 still stops the game (in work for 971).
+- A line that wraps at font node 10 still stops the game (repaired in 971A).
 - First voices in ROOM, SHOWGROW and early battle lines are not prepared.
 - No comparison with the original; shipped raster library not measured. No L6, C3, performance or broad Save/Load acceptance; no broad suite.
 
-Next actionable step: (1) the user's quick test of 970A with measured start, load and save times; record the result, a mismatch comes first. (2) Integrate the font node 10 line wrap (971). (3) Then the remaining first voices (ROOM, SHOWGROW, battle), and attribution of the three places above 33 ms.
+Former next step (see 971A): build 971 with (1) the line wrap at font node 10, (2) the movie bridge timeout when a session retires, (3) load time towards 1.98 s, (4) the frames above 33 ms. The two mismatches in animated combat follow after that, or when the user says so. Then the remaining first voices (ROOM, SHOWGROW, battle).
 
 ## 968A status (25 December 2026)
 
@@ -482,6 +505,8 @@ Current development priority (user2026-10-18): finish FIELDmenus one at a time t
 ### Current C3 fresh native-timing acceptance baseline — 2026-10-08
 
 User selected fresh native-timing save for C3 acceptance. Timing preference resolved. Missing timestamps in protected format1 checkpoints must never be inferred or synthesized. Existing checkpoints remain unchanged legacy regression fixtures. Future labelled compatibility migration stays separate from native save fidelity and cannot satisfy C3 acceptance. See Doc/NativePresentationSaveMigration.md.
+
+Open combat mismatches, 26 December 2026: User-reported on 970A, open, cause unknown, deferred by the user behind the save/load performance work: hit sounds missing in animated combat (registry 20e0aaebf9ad32b7f9e3078d); hit animation noticeably faster, reference and amount not stated (registry c90d38f2cdb9f2ec84b6edc9). Not measured or reproduced. Possibly related, no common cause claimed: Doc/Plan.md first-battle audio backend timing not proved; Doc/CombatDelayedChannelPlayback.md (battle audio not auditioned). Possibly related, no common cause claimed: registry 64e369d2de3c500a007e14d0 (669V, animations skipped; fix pending verification), 3d5d8e49a3e8aa9e908be8ca and 5ad610eecee4960006c01356 (hit intervals, animations-off route).
 
 C3 OPEN; C4 gated; shipping179 unchanged. Joined cold producer proofs through331 remain valid within their scope; live native presentation factory is not installed. Native-timing acceptance requires a new Unity workspace checkpoint from actual recorded clock observations during canonical startup/live execution, not original executable access or native S4SD compatibility.
 

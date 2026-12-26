@@ -2587,7 +2587,7 @@ public sealed partial class Sys4Vm
                 error = $"native slot reset expects 0 arguments, got {instruction.ArgumentCount}";
                 return false;
             }
-            EntryControlState.SetProgress(1);SceneSlotState.Reset();
+            EntryControlState.SetProgress(1);SceneSlotState.Reset();_nativeRangeRenderPass?.NativeRecordRegistry?.Surfaces.ResetDescriptorFlagsForCommand();
             return true;
         }
 
@@ -2601,7 +2601,10 @@ public sealed partial class Sys4Vm
         if (error != null)
             return false;
         var index = Read(instruction.Argument(0), out error);
-        return error == null && SceneSlotState.TrySet(index, mask, out error);
+        if (error != null || !SceneSlotState.TrySet(index, mask, out error))
+            return false;
+        _nativeRangeRenderPass?.NativeRecordRegistry?.Surfaces.SetDescriptorFlagsForCommand(index, mask);
+        return true;
     }
 
     private bool TrySceneEntityInstruction(Sys4Instruction instruction, out string? error)
@@ -5724,7 +5727,10 @@ public sealed partial class Sys4Vm
         else if ((TransitionState.NativeControlFlags & 0x40000000u) != 0)
         {
             if ((TransitionState.NativeControlFlags & 0x00100000u) == 0)
+            {
                 MessageControlManagerSubmissionCount++;
+                nativeAdvText?.DrawWaitIndicator(TextState.NativeField71F2C, -2); // 41DA2C: 452730(71F2C,-2) erases the waiting sign.
+            }
             TransitionState.ClearNativeControlFlag(0x40000000u);
         }
         MessageControlToggleCount++;

@@ -170,6 +170,7 @@ internal sealed class Sys4CanonicalMenuImages957
     internal const double IdleBudgetMilliseconds=2;
     // Decoded but not yet adopted: at most two batches of this many images.
     internal const int BatchImages=8;
+    internal const long BatchPixels971=1000000; // host bound: a batch takes no further image from here on, so few large arrays live at once
     internal const int Readers961=4; // host bound for the file readers of one load
     private readonly Sys4PreparedCachedImageLoader loader;private readonly Sys4PreparedNativeImagePreparation images;private readonly Sys4HostKeyCursor keys;
     private readonly HashSet<int> admitted;private readonly Queue<int> waiting;
@@ -178,6 +179,9 @@ internal sealed class Sys4CanonicalMenuImages957
     private readonly Queue<Task<List<Sys4PreparedNativeImagePreparation.DecodedImage957>>> decoding=new();
     private readonly Queue<Sys4PreparedNativeImagePreparation.DecodedImage957> decoded=new();
     private readonly Task<List<Sys4PreparedNativeImagePreparation.DecodedImage957>> sheets962;
+    // 971: the look-ahead decodes some 1800 images within the first seconds of play. With new arrays for each that was 430 MB, and the
+    // collections it caused stopped single updates for 20 to 45 ms. The arrays are used again after the upload, until the list is done.
+    private Sys4ImageBuffers963? buffers971=new Sys4ImageBuffers963();
     // 962 measurement only: the frame journal shows them per pass. All sessions; numbers of the main thread.
     internal static long DiagnosticAdopted962{get;private set;}internal static long DiagnosticTicks962{get;private set;}
     internal static (long Ticks,int Resource,int Width,int Height) DiagnosticWorst962; // the journal clears it
@@ -223,7 +227,7 @@ internal sealed class Sys4CanonicalMenuImages957
     {
         stopped=true;AheadEnabled=false;Task.WaitAny(reading);_=reading.Exception;Task.WaitAny(sheets962);_=sheets962.Exception;
         while(decoding.Count>0){var batch=decoding.Dequeue();Task.WaitAny(batch);_=batch.Exception;}
-        decoded.Clear();waiting.Clear();files.Clear();
+        decoded.Clear();waiting.Clear();files.Clear();buffers971=null;
     }
     internal static Sys4CanonicalMenuImages957 Attach(Sys4Vm vm,IReadOnlyVfs vfs,IReadOnlyDictionary<int,Sys4ResolvedScript> scripts,IEnumerable<Sys4CanonicalMapImages.Fact> mapFacts,Sys4PreparedCachedImageLoader loader,Sys4PreparedNativeImagePreparation images,Sys4HostKeyCursor keys)
     {
@@ -247,6 +251,7 @@ internal sealed class Sys4CanonicalMenuImages957
     private void Adopt(Sys4PreparedNativeImagePreparation.DecodedImage957 image)
     {
         long began=System.Diagnostics.Stopwatch.GetTimestamp();images.Adopt957(image,keys.Next());long ticks=System.Diagnostics.Stopwatch.GetTimestamp()-began;
+        buffers971?.Return(image.Pixels); // the upload has copied them
         Adopted++;double ms=ticks*1000.0/System.Diagnostics.Stopwatch.Frequency;AdoptedMilliseconds+=ms;AdoptedWorstMilliseconds=Math.Max(AdoptedWorstMilliseconds,ms);
         DiagnosticAdopted962++;DiagnosticTicks962+=ticks;if(ticks>DiagnosticWorst962.Ticks)DiagnosticWorst962=(ticks,image.Resource,image.Width,image.Height);
     }
@@ -259,7 +264,7 @@ internal sealed class Sys4CanonicalMenuImages957
         {
             if(decoded.Count==0)
             {
-                if(decoding.Count==0){AheadComplete=waiting.Count==0;if(AheadComplete)files.Clear();return;}
+                if(decoding.Count==0){AheadComplete=waiting.Count==0;if(AheadComplete){files.Clear();buffers971=null;}return;}
                 if(!decoding.Peek().IsCompleted)return;
                 var batch=decoding.Dequeue();
                 // An undecodable image is not reported here either.
@@ -274,16 +279,20 @@ internal sealed class Sys4CanonicalMenuImages957
     }
     private void Schedule()
     {
-        var ids=new List<int>();
-        while(waiting.Count>0&&ids.Count<BatchImages){int id=waiting.Dequeue();if(!loader.HasVariant(id,0,false)&&!images.Excluded957(id)&&files.ContainsKey(id))ids.Add(id);}
+        var ids=new List<int>();long pixels=0;
+        while(waiting.Count>0&&ids.Count<BatchImages&&pixels<BatchPixels971)
+        {
+            int id=waiting.Dequeue();if(loader.HasVariant(id,0,false)||images.Excluded957(id)||!files.TryGetValue(id,out var read))continue;
+            ids.Add(id);if(Kamidori.Legacy.LegacyImageMetadata.TryRead(read,out var size))pixels+=(long)size.Width*size.Height;
+        }
         if(ids.Count==0)return;
         decoding.Enqueue(Task.Run(()=>Decode962(ids,id=>files.TryGetValue(id,out var read)?read:null)));
     }
     private List<Sys4PreparedNativeImagePreparation.DecodedImage957> Decode962(IEnumerable<int> ids,Func<int,byte[]?> file)
     {
-        var result=new List<Sys4PreparedNativeImagePreparation.DecodedImage957>();
+        var result=new List<Sys4PreparedNativeImagePreparation.DecodedImage957>();var buffers=buffers971;
         // Whatever a damaged file makes the decoder throw (a cut-off one throws ArgumentException), only its own image is left out.
-        foreach(int id in ids)if(stopped)break;else try{if(file(id) is {} read)result.Add(images.Decode957(id,0,read));}catch(Exception e)when(e is not OutOfMemoryException){}
+        foreach(int id in ids)if(stopped)break;else try{if(file(id) is {} read)result.Add(images.Decode957(id,0,read,buffers));}catch(Exception e)when(e is not OutOfMemoryException){}
         return result;
     }
 }
@@ -296,9 +305,11 @@ internal sealed partial class Sys4PreparedNativeImagePreparation
     }
     internal bool Excluded957(int sourceId)=>ExcludedPixelSource693?.Invoke(sourceId)==true;
     // The decode/key half of Prepare: no physical, loader or script owner is touched, so it may run on a worker.
-    internal DecodedImage957 Decode957(int sourceId,uint packedKey,byte[]? read=null)
+    internal DecodedImage957 Decode957(int sourceId,uint packedKey,byte[]? read=null,Sys4ImageBuffers963? buffers=null)
     {
-        var image=Sys4NativeImageRgba.Decode(read??vfs.ResolveNumeric(sourceId).ReadAllBytes(),nativeDisplayBits);
+        var image=Sys4NativeImageRgba.Decode(read??vfs.ResolveNumeric(sourceId).ReadAllBytes(),nativeDisplayBits,buffers);
+        // 971: a reused array may be longer than the image, and it belongs to this variant alone.
+        if(buffers!=null&&packedKey!=0){Sys4NativeImageRgba.ApplyColorKey963(image.Pixels,checked(image.Width*image.Height*4),packedKey);return new DecodedImage957(sourceId,packedKey,image,image.Pixels);}
         return new DecodedImage957(sourceId,packedKey,image,packedKey==0?image.Pixels:image.WithColorKey(packedKey)); // key 0: as Prepare, without a second copy
     }
     // The physical half of Prepare, with the same owner, key and exclusion checks.
@@ -306,7 +317,7 @@ internal sealed partial class Sys4PreparedNativeImagePreparation
     {
         loader.RequirePreparationHost(host);host.RequireInactivePreparation(raster);if(raster.HasPreparedSource(physicalKey))throw new InvalidOperationException("Image preparation requires fresh physical source key.");
         if(Excluded957(image.Resource))throw new InvalidOperationException("Quarantined collection source refused before adoption: resource="+image.Resource);
-        var edge=Math.Max(image.Width,image.Height);raster.PrepareSource(physicalKey,image.Width,image.Height,edge,image.Pixels);
+        var edge=Math.Max(image.Width,image.Height);raster.PrepareSource(physicalKey,image.Width,image.Height,edge,image.Pixels,checked(image.Width*image.Height*4));
         loader.PrepareImage(image.Resource,image.Key,false,image.Width,image.Height,image.Sha256,host.PrepareSourcePayload(physicalKey,raster.PreparedSource(physicalKey),edge));
     }
 }

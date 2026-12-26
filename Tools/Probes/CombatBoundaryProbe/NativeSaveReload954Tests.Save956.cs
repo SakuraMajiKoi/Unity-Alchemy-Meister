@@ -26,7 +26,9 @@ internal static partial class NativeSaveReload954Tests
         string inputs=Path.Combine(root,"Ported Game/Saves/NativeImport710/InputsA");var fixtures=Directory.GetFiles(inputs,"*",SearchOption.AllDirectories).OrderBy(p=>p,StringComparer.Ordinal).ToArray();
         string Stamp()=>HashOf(fixtures.Select(p=>p+":"+new FileInfo(p).Length+":"+File.GetLastWriteTimeUtc(p).Ticks));string before=Stamp();
         if(part=="contracts")Contracts956(root,output,c,report);
-        else if(part is "stage-map" or "stage-field"){if(Start956(root,output,part,Path.Combine(output,"Tools","Artifacts",part),c) is {} staged)report["stage"]=staged with{Failures=Array.Empty<string>()};}
+        else if(part=="story-bytes")Bytes971(root,output,c);
+        else if(part=="story"||part.StartsWith("story-",StringComparison.Ordinal))Story971Test(root,output,part,c,report);
+        else if(part is "stage-map" or "stage-field"||part.StartsWith("stage-story-",StringComparison.Ordinal)){if(Start956(root,output,part,Path.Combine(output,"Tools","Artifacts",part),c) is {} staged)report["stage"]=staged with{Failures=Array.Empty<string>()};}
         else if(part is "workshop" or "town" or "map" or "field")
         {
             bool town=part=="town";string folder=Path.Combine(output,"Tools","Artifacts",part);if(town)Modes968(c);
@@ -144,6 +146,7 @@ internal static partial class NativeSaveReload954Tests
     {
         if(kind.StartsWith(Menu970,StringComparison.Ordinal)){MenuLoadChild970(root,output,kind,folder,result);return;}
         if(kind.StartsWith("stage-",StringComparison.Ordinal)){StageChild968(root,output,kind,folder,result);return;}
+        if(kind.StartsWith("story-",StringComparison.Ordinal)){StoryChild971(root,output,kind,folder,result);return;}
         if(kind.StartsWith("frames964-",StringComparison.Ordinal)){FramesChild964(root,output,kind,folder,result);return;}
         var watch=Stopwatch.StartNew();var c=new S.Checks();checks.Clear();failures.Clear();var log=new List<string>();
         int start=Mode968(kind);bool here=start is Sys4CanonicalRestoreModes837.Map or Sys4CanonicalRestoreModes837.Field855,town=here||start==Sys4CanonicalRestoreModes837.Town,read=kind.EndsWith("-read",StringComparison.Ordinal);
