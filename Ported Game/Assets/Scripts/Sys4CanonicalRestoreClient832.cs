@@ -127,6 +127,9 @@ internal sealed class Sys4CanonicalRestoreClient832 : IDisposable
             else if(story)r.session.PrepareNativeRestoreUserStory899(preparation);
             r.session.AttachNativeRestoreMovieFrame817(preparation,files);
             costs934?.Record("movies");
+            // 970: a story save goes on with its next voice in the first frame. It is decoded while the fonts are prepared.
+            r.session.VoiceAhead968=new Sys4CanonicalVoiceAhead968(r.session,r.sound);
+            if(story&&vm.NativeSavedSource716(1) is {} voiced)r.session.VoiceAhead968.PrepareStory(voiced.Script,vm.NativeSavedInstructionByte716);
             // 963: the codec workers decode the first music buffers while the fonts are prepared; no VM step lies between.
             var music963=r.StartTransitionAudio963();
             r.session.PrepareNativeRestoreFontRegion838();
@@ -134,7 +137,6 @@ internal sealed class Sys4CanonicalRestoreClient832 : IDisposable
             r.PrepareTransitionAudio851(music963);
             costs934?.Record("transition-audio");
             r.session.RestoredMusic964=new Sys4CanonicalRestoredMusic964(r.session,r.sound,r.TransitionMusicIds851);
-            r.session.VoiceAhead968=new Sys4CanonicalVoiceAhead968(r.session,r.sound);
             r.session.RestoredPictures964=Sys4CanonicalRestoredPictures964.Create(r.session);
             if(r.session.RestoreStoryGuard892==null)r.session.AttachRestoredStory964(preparation,sceneSafety964,story965=>{r.session.RestoredMusic964!.PrepareStory(story965);r.session.VoiceAhead968!.PrepareStory(story965,-1);});
             if(story&&!story897)

@@ -606,18 +606,10 @@ internal static partial class Sys4CanonicalFieldDevelopment
                     if(!restoreStory888&&(restoreManual835||restoreInputTest835||restoreFailure835||Array.IndexOf(Environment.GetCommandLineArgs(),"--canonical-title-restore834-test")>=0))
                     {
                         if(!titleRestore790Requested)throw new InvalidOperationException("Verified handover requires the admitted actual Title caller.");
-                        ISys4CanonicalRestoreDriver932? second932=null;
-                        if(secondLoad932Requested||repeatedLoadUser933)
-                        {
-                            var settings932=client.Inputs.CopySettings();var worker932=host.CodecWorker;var workerSha932=host.CodecWorkerSha256;
-                            var dll932=host.CodecDll;var precision932=host.MainThreadPrecision!.Value;
-                            second932=new Sys4CanonicalSecondLoad932(reportDirectory,saveRoot734,ownedWindow,vfs,settings932,client.Inputs.DrawMode,runtimeFiles817,private737.Preparation,
-                                next932=>new Sys4CanonicalSoundHost(vfs,settings932,worker932,workerSha932,dll932,UseOwnedSoundWindow969?ownedWindow:IntPtr.Zero,!UseOwnedSoundWindow969,true,
-                                    precision932,next932.SoundInput,next932.Candidate.AudioState.NativeSavedSeManager729));
-                        }
-                        PrepareHandoff834(private737,()=>new Sys4CanonicalSoundHost(vfs,client.Inputs.CopySettings(),
-                            host.CodecWorker,host.CodecWorkerSha256,host.CodecDll,UseOwnedSoundWindow969?ownedWindow:IntPtr.Zero,!UseOwnedSoundWindow969,true,
-                            host.MainThreadPrecision!.Value,private737.Preparation.SoundInput,candidate737.AudioState.NativeSavedSeManager729),runtimeFiles817,saveRoot734,vm,second932);
+                        // 970: what every later load of this process needs as well; the Title's own owners retire with this load.
+                        var hosts970=loadHost970=new LoadHost970(vfs,client.Inputs.CopySettings(),client.Inputs.DrawMode,runtimeFiles817,saveRoot734,host);
+                        var second932=secondLoad932Requested||repeatedLoadUser933?new Sys4CanonicalSecondLoad932(reportDirectory,saveRoot734,ownedWindow,vfs,hosts970.CopySettings(),hosts970.DrawMode,runtimeFiles817,private737.Preparation,hosts970.Sound):null;
+                        PrepareHandoff834(private737,()=>hosts970.Sound(private737.Preparation),runtimeFiles817,saveRoot734,vm,second932);
                         return;
                     }
                     Sys4NativeInitializationResult718 prefix737;

@@ -60,9 +60,20 @@ internal static partial class Sys4CanonicalFieldDevelopment
     }
     // The restored session: its save menu, and in a test its driver.
     private static Action<Sys4CanonicalSession,Sys4Script>? AttachSaves956()=>request956==null?null:(session,save)=>
-        Sys4CanonicalSaveCaller956.Attach(session,save,Saves956,client.Inputs.DrawMode,client.Inputs.CopySettings());
+    {
+        var hosts=loadHost970??throw new InvalidOperationException("The hosts of this load are not known.");
+        Sys4CanonicalSaveCaller956.Attach(session,save,Saves956,hosts.DrawMode,hosts.CopySettings(),(source,at,slot)=>LoadInPlay970(session,source,at,slot));
+    };
+    // 970: the load command of the System menu's Load side, by the same handoff as the Title's.
+    private static void LoadInPlay970(Sys4CanonicalSession session,Sys4Script source,Sys4Instruction at,int slot)
+    {
+        var hosts=loadHost970!;var current=running970?.Outcome.Client;
+        if(current==null||!ReferenceEquals(current.Session,session))throw new InvalidOperationException("Only the running restored session can load.");
+        Saves956.LoadInPlay970(current,source,at,slot,load=>PrepareHandoff834(load.Boundary,()=>hosts.Sound(load.Boundary.Preparation),hosts.Files,hosts.SaveRoot,session.Core.Vm,null,load));
+    }
     private static Sys4CanonicalDrive964.Route Drive964=>Sys4CanonicalDrive964.Read(Environment.GetCommandLineArgs());
     private static ISys4CanonicalRestoreDriver932? Driver956()=>request956==null||request956.Test==Sys4DevelopmentSaves956.Test.None?null:
+        request956.Test==Sys4DevelopmentSaves956.Test.Menu?new Sys4CanonicalMenuDriver970(request956,Saves956,reportDirectory,handoffs970):
         Drive964==Sys4CanonicalDrive964.Route.Stop?new Sys4CanonicalDrive964(Drive964,reportDirectory):new Sys4CanonicalSaveDriver956(request956,Saves956,reportDirectory,request956.Test==Sys4DevelopmentSaves956.Test.Load||engineResets!=0);
     // Opcode 009. The shared files are written and the running state is kept for
     // the next Title, which then lists the own folder. 964: a restored session
@@ -76,7 +87,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
         if(restored)
         {
             UnityEngine.Debug.Log("CANONICAL_ENGINE_RESET_REQUESTED script="+tick.Trace.ActiveScriptId+" offset="+tick.Trace.StopByteOffset.ToString("X")+" resets="+(engineResets+1)+" restored=True");
-            restartPending=true;
+            running970=null;restoreMenu970=null;restartPending=true;
         }
         return true;
     }

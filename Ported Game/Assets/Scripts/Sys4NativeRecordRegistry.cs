@@ -99,6 +99,12 @@ internal sealed partial class Sys4NativeRecordRegistry
         RequireUsable();x=y=z=0;if(!records.TryGetValue(id,out var record))return;
         var at=position?0x24:0x18;x=record.Word(at);y=record.Word(at+4);z=record.Word(at+8);
     }
+    //00484510 (0x227): current axis+1EC..1F4 and degrees+204 of an existing record;004522B0 creates nothing and the active bit is not tested.
+    internal bool TryReadRotation(int id,out uint x,out uint y,out uint z,out uint degrees)
+    {
+        x=y=z=degrees=0;if(!TryGetExisting(id,out var record))return false;
+        x=record.Word(0x1ec);y=record.Word(0x1f0);z=record.Word(0x1f4);degrees=record.Word(0x204);return true;
+    }
     internal bool CopyForCommand(int source,int destination)
     {
         RequireMutation();if(!records.TryGetValue(source,out var record))return false;

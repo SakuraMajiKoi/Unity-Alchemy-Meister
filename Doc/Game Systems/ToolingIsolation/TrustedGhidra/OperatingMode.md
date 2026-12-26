@@ -26,6 +26,8 @@ The separately reviewed fixed **`native-save715c`** indirect-case collection ope
 
 Safe static/synthetic checks:
 
+Fixed **`native-save970a`** under [Save970](Save970.md): 4553C0/450410/451E10, exact windows, 2048 instructions, 20 safety checks, all limits retained; source reviewed by the primary on 2026-12-26. No arbitrary target/native execution/semantic grant.
+
 Fixed **`native-save782a`** under [Save782](Save782.md):4provenrawINIreceiverCALLtargets;unifiedfull/historical/windowadmission/20safetychecks/alllimits.No original/API/registryexecutionorsemanticgrant.
 
 Fixed **`native-save781a`** under [Save781](Save781.md):48C120plus6pinnedtableblocks;21safetychecks/alllimits;no arbitrarytargets/nativeexecution/semanticgrant.

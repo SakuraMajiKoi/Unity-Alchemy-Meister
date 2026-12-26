@@ -1287,7 +1287,7 @@ public sealed partial class Sys4Vm
             }
             // 0041AE80 leaves flag8 set; 004198D0 routing (mask 0x045005D8) blocks the
             // next instruction until the 00411A40 pump clears it.
-            if(_nativeTargetTransition!=null&&(instruction.Opcode is 0x22 or 0x24 or 0x25&&(NativeHostFlagsA5198&8)!=0||instruction.Opcode==0x28&&(NativeHostFlagsA5198&0x10)!=0))
+            if(_nativeTargetTransition!=null&&(instruction.Opcode is 0x22 or 0x24 or 0x25&&(NativeHostFlagsA5198&8)!=0||instruction.Opcode is 0x27 or 0x28&&(NativeHostFlagsA5198&0x10)!=0))
                 return Trace(_activeScript,frameExecuted,Sys4VmStopReason.Waiting,instruction.Opcode,
                     instruction.ByteOffset,"native-transition-requested");
             // 0041C410 timed branch leaves bit0x20000000 set; the 0xB0800021 routing mask
@@ -1440,19 +1440,20 @@ public sealed partial class Sys4Vm
     // 0041B150 (0x28):progress9;op4 (direction) read twice and validated 0..4 (failure logs 407AB0/4034F0);op3 strip count;
     // count<1 or skip bit 0x08000000 draws 0043A3D0(op1,0);else 0043CE80(op1,op3,op4+8),on success A5198|=0x10 and
     // 0044C8C0(op2) on VM+63650. No input flush.
+    // 0041B070 (0x27) is the same handler with op4+4 instead of op4+8 (modes4..8).
     private bool TryNativeStripeTransition(Sys4Instruction instruction,out string? error)
     {
         error=null;
         var transition=_nativeTargetTransition;
-        if(transition==null){error="Native 0x28 transition (0041B150/0043CE80) requires the attached canonical transition owner.";return false;}
-        if(instruction.ArgumentCount!=4){error=$"native 0x28 expects 4 arguments, got {instruction.ArgumentCount}";return false;}
+        if(transition==null){error=$"Native 0x{instruction.Opcode:X} transition ({(instruction.Opcode==0x27?"0041B070":"0041B150")}/0043CE80) requires the attached canonical transition owner.";return false;}
+        if(instruction.ArgumentCount!=4){error=$"native 0x{instruction.Opcode:X} expects 4 arguments, got {instruction.ArgumentCount}";return false;}
         EntryControlState.SetProgress(9);
         try
         {
             var direction=Read(instruction.Argument(3),out error);if(error!=null)return false;
-            if(direction<0){error="Native 0x28 negative direction error report (407AB0/4034F0) is not modelled";return false;}
+            if(direction<0){error=$"Native 0x{instruction.Opcode:X} negative direction error report (407AB0/4034F0) is not modelled";return false;}
             direction=Read(instruction.Argument(3),out error);if(error!=null)return false;
-            if(direction>4){error="Native 0x28 direction above4 error report (407AB0/4034F0) is not modelled";return false;}
+            if(direction>4){error=$"Native 0x{instruction.Opcode:X} direction above4 error report (407AB0/4034F0) is not modelled";return false;}
             var count=Read(instruction.Argument(2),out error);if(error!=null)return false;
             if(count<1||(NativeHostFlagsA5198&0x08000000u)!=0)
             {
@@ -1462,10 +1463,10 @@ public sealed partial class Sys4Vm
             var mode=Read(instruction.Argument(3),out error);if(error!=null)return false;
             count=Read(instruction.Argument(2),out error);if(error!=null)return false;
             var source=Read(instruction.Argument(0),out error);if(error!=null)return false;
-            transition.SetupStripes(source,count,unchecked(mode+8));
+            transition.SetupStripes(source,count,unchecked(mode+(instruction.Opcode==0x27?4:8)));
             TransitionState.SetNativeControlFlag(0x10);
             var duration=Read(instruction.Argument(1),out error);if(error!=null)return false;
-            _nativeTargetTransitionByteOffset=instruction.ByteOffset;_nativeTargetTransitionOpcode=0x28;
+            _nativeTargetTransitionByteOffset=instruction.ByteOffset;_nativeTargetTransitionOpcode=instruction.Opcode;
             transition.StripeTimer.Start(TimerState.ObserveNativeDeadlineOrigin(),duration);
         }
         catch(NotSupportedException e){error=e.Message;return false;}
@@ -1623,6 +1624,7 @@ public sealed partial class Sys4Vm
         if(instruction.Opcode==0x32&&TryQuarantinedSaveCopy945(script,instruction))return true;
         if(instruction.Opcode is 0x19E or 0x1AE&&OwnsSaveMenu956(script))return TryNativeSaveMenuResult956(instruction,out error);
         if(instruction.Opcode==0x19E&&ReferenceEquals(script,developmentMapSaveRefusal681))return TryDevelopmentMapSaveRefusal681(instruction,out error);
+        if(instruction.Opcode==0x1A1&&nativeLoadRefused970!=null)return TryNativeLoadRefused970(script,instruction,out error);
         if(instruction.Opcode==6&&nativeScriptLoadGuard!=null)return TryNativePreloadScript(instruction,out error);
         if(instruction.Opcode==0x25a&&nativeDisplayBackground!=null)return TryNativeDisplayBackground(instruction,out error);
         if(instruction.Opcode is 0x10b or 0x10c&&_nativeInputHost is ISys4NativeDeviceBindingHost {BindingsAvailable:true})return TryNativeDeviceBinding(instruction,out error);
@@ -1631,6 +1633,8 @@ public sealed partial class Sys4Vm
             if(instruction.Opcode==0x20a&&nativeAdvText!=null)return TryNativeRedraw680(instruction,out error);
             if(instruction.Opcode is 0x1d0 or 0x1d2 or 0x1d3 or 0x1d4)return TryNativeHistory679(instruction,out error);
             if(instruction.Opcode==0x1d1&&nativeAdvText!=null)return TryNativeHistoryRender679(instruction,out error);
+            if(instruction.Opcode==0x83)return TryNativeHistoryEntry970(instruction,out error);
+            if(instruction.Opcode==0x82&&nativeAdvText!=null)return TryNativeMessageRedraw970(instruction,out error);
             if(instruction.Opcode is 0x70 or 0x79 or 0x1c1)return TryNativeAdvLayout(instruction,out error);
             if(instruction.Opcode==0x71)return TryNativeAdvReset(instruction,out error);
             if(instruction.Opcode==0x1bb)return TryNativeAdvHistoryFlag(instruction,out error);
@@ -1727,7 +1731,7 @@ public sealed partial class Sys4Vm
             return TryNativeTargetTransition(instruction, out error);
         if (instruction.Opcode is 0x22 or 0x24 && _nativeRangeRenderPass != null)
             return TryNativeTargetFade(instruction, out error);
-        if (instruction.Opcode == 0x28 && _nativeRangeRenderPass != null)
+        if (instruction.Opcode is 0x27 or 0x28 && _nativeRangeRenderPass != null)
             return TryNativeStripeTransition(instruction, out error);
         if (instruction.Opcode == 0x21 && _nativeRangeRenderPass != null)
             return TryNativeRevealTransition698(instruction,out error);
@@ -1930,6 +1934,8 @@ public sealed partial class Sys4Vm
             return TryFieldVectorInstruction(instruction, out error);
         if (instruction.Opcode is 0x22D or 0x22F)
             return TryTimedFieldVectorInstruction(instruction, out error);
+        if (instruction.Opcode == 0x22E)
+            return TryTimedViewRotationInstruction(instruction, out error);
         if (instruction.Opcode == 0x23B)
             return TryFieldDigitDrawInstruction(instruction, out error);
         if (instruction.Opcode == 0x21B)
@@ -2467,6 +2473,39 @@ public sealed partial class Sys4Vm
             if(_nativeConfiguredViewState!=null)_nativeConfiguredViewState.SetTimedTranslation(delay,duration,values[0],values[1],values[2]);
             else{FieldRenderState.SetTimedDirectVector(delay, duration, values[0], values[1], values[2]);_nativeConfiguredViewPrefix?.SetTimedTranslation(delay,duration,values[0],values[1],values[2]);}
         }
+        return true;
+    }
+
+    // 00421940 (0x22E): progress 13, operands 3..6 as float, then 2 and 1; 00479020 schedules the rotation of the embedded view record.
+    private bool TryTimedViewRotationInstruction(Sys4Instruction instruction, out string? error)
+    {
+        error = null;
+        if (instruction.ArgumentCount != 6)
+        {
+            error = $"native 0x22E expects 6 arguments, got {instruction.ArgumentCount}";
+            return false;
+        }
+        if (_nativeConfiguredViewState == null || _nativeRangeRenderPass?.NativeRecordRegistry is not { RotationCommandsPrepared: true })
+        {
+            error = "Native 0x22E view rotation (00421940/00479020) requires the attached configured view and prepared rotation owners.";
+            return false;
+        }
+        EntryControlState.SetProgress(13);
+        Span<float> values = stackalloc float[4];
+        for (var index = 0; index < values.Length; index++)
+        {
+            values[index] = ReadRawRecordNumber(instruction.Argument(index + 2), false, out error);
+            if (error != null)
+                return false;
+        }
+        var duration = Read(instruction.Argument(1), out error);
+        if (error != null)
+            return false;
+        var delay = Read(instruction.Argument(0), out error);
+        if (error != null)
+            return false;
+        try { _nativeConfiguredViewState.SetTimedRotation(delay, duration, values[0], values[1], values[2], values[3]); }
+        catch (NotSupportedException e) { error = e.Message; return false; }
         return true;
     }
 

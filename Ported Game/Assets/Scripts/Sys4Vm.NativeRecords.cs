@@ -11,7 +11,7 @@ public sealed partial class Sys4Vm
     private static bool IsNativeRawRecordCommand(uint op)=>op is 0x75 or 0x76 or 0x77 or 0x78 or 0x197 or 0x2bd or 0x2db or 0x2dc or 0x2dd or 0x2de or 0x1a4 or 0x1a5 or 0x1f6 or 0x1f7 or 0x1f8 or 0x1f9 or 0x1fa or 0x1fb or 0x1fc or
         0x1fd or 0x1fe or 0x1ff or 0x202 or 0x203 or 0x204 or 0x205 or 0x207 or 0x208 or 0x209 or 0x20b or 0x214 or 0x215 or 0x216 or
         0x217 or 0x218 or 0x219 or 0x21a or 0x21d or 0x21e or 0x21f or
-        0x220 or 0x230 or 0x231 or 0x232 or 0x233 or 0x234 or 0x235 or 0x239 or 0x23b or 0x23d or 0x242 or 0x249 or 0x2da;
+        0x220 or 0x227 or 0x230 or 0x231 or 0x232 or 0x233 or 0x234 or 0x235 or 0x239 or 0x23b or 0x23d or 0x242 or 0x249 or 0x2da;
 
     private float ReadRawRecordNumber(Sys4Argument argument,bool percentage,out string? error)
     {
@@ -40,7 +40,7 @@ public sealed partial class Sys4Vm
         if(op is 0x1f8 or 0x1f9 or 0x1fa or 0x207 or 0x208 or 0x209 or 0x20b or 0x216 or 0x23d or 0x249)return TryNativeSurfaceGeometryInstruction(records.Surfaces,instruction,out error);
         var count=op switch {0x1f6=>0,0x1a4 or 0x1f7 or 0x214 or 0x215 or 0x21d or 0x242=>2,
             0x1fb=>8,0x1fd or 0x1ff or 0x217 or 0x218 or 0x219 or 0x21a or 0x203 or 0x231 or 0x232=>4,
-            0x21e or 0x220 or 0x239=>6,0x202 or 0x1fe or 0x233 or 0x234 or 0x235=>5,0x21f=>7,0x230=>1,_=>-1};
+            0x21e or 0x220 or 0x227 or 0x239=>6,0x202 or 0x1fe or 0x233 or 0x234 or 0x235=>5,0x21f=>7,0x230=>1,_=>-1};
         if(count<0)return false; //honest unsupported raw ownership gate
         if(op is 0x1fe or 0x21f&&!records.RotationCommandsPrepared)return false;
         if(instruction.ArgumentCount!=count)
@@ -49,6 +49,15 @@ public sealed partial class Sys4Vm
         if(op==0x1f6){records.ResetForCommand();return true;}
         if(op==0x230)
         {var id=Read(instruction.Argument(0),out error);if(error!=null)return false;records.EnsureForCommand(id).ClearAmbient();return true;}
+        if(op==0x227)
+        {
+            //0042B230: operand2 is the only one read;1=missing (3..6 untouched),else 3..6 and then 0.
+            var id=Read(instruction.Argument(1),out error);if(error!=null)return false;
+            if(!records.TryReadRotation(id,out var rx,out var ry,out var rz,out var angle))return TryWrite(instruction.Argument(0),1,ref error);
+            return TryWriteRawRecordNumber(instruction.Argument(2),rx,ref error)&&TryWriteRawRecordNumber(instruction.Argument(3),ry,ref error)&&
+                TryWriteRawRecordNumber(instruction.Argument(4),rz,ref error)&&TryWriteRawRecordNumber(instruction.Argument(5),angle,ref error)&&
+                TryWrite(instruction.Argument(0),0,ref error);
+        }
         if(op is 0x218 or 0x21a)
         {
             var id=Read(instruction.Argument(0),out error);if(error!=null)return false;

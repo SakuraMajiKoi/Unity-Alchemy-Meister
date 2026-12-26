@@ -21,7 +21,7 @@ internal static class StoryText965Tests
         MenuEntries957Tests.Restore(root,Path.Combine(output,"Save"+slot),slot,(client,mode)=>
         {
             var p=new MenuEntries957Tests.Player(client);
-            try{result=new Story(client,p).Play(part.Skip(1).ToArray());}
+            try{result=new Story(client,p,mode==1).Play(part.Skip(1).ToArray());}
             finally{Console.WriteLine("AT "+p.last+" faulted="+client.Session.Core.Vm.NativeRestoreFaulted817);foreach(var x in p.Slow.OrderByDescending(x=>double.Parse(x[(x.IndexOf(" ms=")+4)..].Split(' ')[0],System.Globalization.CultureInfo.InvariantCulture)).Take(6))Console.WriteLine("SLOW "+x);}
             p.Detach();
         });
@@ -30,9 +30,10 @@ internal static class StoryText965Tests
     private sealed class Story
     {
         private readonly Sys4CanonicalSession s;private readonly Sys4Vm vm;private readonly MenuEntries957Tests.Player p;
+        private readonly bool loaded; private bool Running=>loaded||s.RestoredStory964?.Running==true; // loaded: the save itself lies in a story; no further message then, because a choice can follow
         private int clicked=-1,shown;private string script="";private bool entered;
         private readonly byte[] pixels=new byte[Sys4CanonicalDeviceStack.Width*Sys4CanonicalDeviceStack.Height*4];
-        internal Story(Sys4CanonicalRestoreClient832 client,MenuEntries957Tests.Player player){s=client.Session;vm=s.Core.Vm;p=player;vm.ManagedInstruction+=(_,i)=>{if(s.RestoredStory964?.Running!=true)return;entered=true;if(i.Opcode is 0x6E or 0x196)shown++;};}
+        internal Story(Sys4CanonicalRestoreClient832 client,MenuEntries957Tests.Player player,bool inStory){loaded=inStory;s=client.Session;vm=s.Core.Vm;p=player;vm.ManagedInstruction+=(_,i)=>{if(!Running)return;entered=true;if(i.Opcode is 0x6E or 0x196)shown++;};}
         private static void Check(bool ok,string why){if(!ok)throw new InvalidDataException("StoryText965: "+why);}
         private string Face=>vm.TryGetGlobalString(0x279,out var f)?f:"";
         private string State=>"node="+s.Fonts!.Session.CurrentNode+" partyNodes="+s.Adv!.PartyNodes.Length+" history="+s.Cold.AdvLayouts.TextHistoryCount;
@@ -46,7 +47,7 @@ internal static class StoryText965Tests
         {
             for(int n=0;n<count;n++)
             {
-                clicked=vm.NativeMessageWaitCompletions;Mouse(0);Until(t=>t.StopLabel=="native-message-wait-pending"&&vm.NativeMessageWaitCompletions!=clicked&&s.RestoredStory964!.Running,"next message");
+                clicked=vm.NativeMessageWaitCompletions;Mouse(0);Until(t=>t.StopLabel=="native-message-wait-pending"&&vm.NativeMessageWaitCompletions!=clicked&&Running,"next message");
             }
             script=p.last;Console.WriteLine("MESSAGE "+vm.NativeMessageWaitCompletions+" "+script+" lines="+shown+" "+State);
         }
@@ -82,13 +83,13 @@ internal static class StoryText965Tests
         }
         internal string Play(string[] steps)
         {
-            p.Settle();var point=CanonicalWorkshop674.Point(p.L,2,0xB,0xF,0x19F,0x203,0x267);p.Hover(point);p.Press(false,point);
-            Until(t=>t.StopLabel=="native-message-wait-pending"&&s.RestoredStory964?.Running==true,"first message");Next(3);
+            if(!loaded){p.Settle();var point=CanonicalWorkshop674.Point(p.L,2,0xB,0xF,0x19F,0x203,0x267);p.Hover(point);p.Press(false,point);}
+            Until(t=>t.StopLabel=="native-message-wait-pending"&&Running,"first message");Next(loaded?0:3);
             foreach(string step in steps)switch(step)
             {
                 case "history":case "history2":History(step);Next(1);break;
                 case "older":break; // with font: the page directly behind the change, only lines from before it
-                case "font":case "fontsign":{int node=s.Fonts!.Session.CurrentNode;Font(step=="fontsign");if(steps.Contains("older"))History("older");Next(3);Check(s.Fonts.Session.CurrentNode!=node,"later lines use the new font");break;}
+                case "font":case "fontsign":{int node=s.Fonts!.Session.CurrentNode;Font(step=="fontsign");if(steps.Contains("older"))History("older");Next(loaded?0:3);Check(s.Fonts.Session.CurrentNode!=node,"later lines use the new font");break;}
                 case "end":
                 {
                     int away=0;clicked=-1;Until(t=>{if(t.StopLabel=="native-message-wait-pending"&&vm.NativeMessageWaitCompletions!=clicked){clicked=vm.NativeMessageWaitCompletions;Mouse(0);}away=entered&&!s.RestoredStory964!.Running&&t.StopOpcode==0xC8&&p.last!="SYSTEM4.BIN"?away+1:0;return away>200;},"end of the story",150);

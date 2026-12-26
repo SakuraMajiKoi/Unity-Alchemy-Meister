@@ -76,7 +76,7 @@ internal sealed partial class Sys4NativeAdvLayouts
     internal sealed class TextHistoryRecord
     {
         internal readonly int Slot,Left,Top,Right,Bottom,Effect55C,Size313D4;internal readonly uint Flags,Color550,Color554,Color558;private readonly string text="";
-        internal readonly Sys4NativeHistory950.Record? Restored950; //Opaque file bytes; never decoded for display.
+        internal readonly Sys4NativeHistory950.Record? Restored950; //File bytes; only 0x82 draws them (MessageBytes970).
         internal string Text=>Restored950==null?text:throw new NotSupportedException("Restored message history is opaque");
         internal TextHistoryRecord(Sys4NativeHistory950.Record r):this(r.Slot,r.Flags,r.Left,r.Top,r.Right,r.Bottom,r.Word550,r.Word554,r.Word558,r.Effect,r.Size,""){Restored950=r;}
         internal TextHistoryRecord(int slot,uint flags,int left,int top,int right,int bottom,uint c550,uint c554,uint c558,int effect,int size,string text)

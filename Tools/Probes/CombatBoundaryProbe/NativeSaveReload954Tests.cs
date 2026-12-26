@@ -156,8 +156,14 @@ internal static partial class NativeSaveReload954Tests
     {
         private sealed class Silent:ISys4NativeBgmFadeBackend
         {public int ReadStoredBaseVolume()=>7100;public void SetBaseAndPhysicalVolume(int v){}public void StoreBaseVolume(int v){}public void ApplyPhysicalVolume(int v){}public void Start(int id,int mode){}public bool IsPlaying()=>false;public void Stop(){}}
-        internal readonly Sys4CanonicalRestoreClient832 Client;internal readonly Live.Watch Watch;internal readonly State? Loaded;internal readonly long SavedIntegers,SavedStrings;
+        internal Sys4CanonicalRestoreClient832 Client{get;private set;}internal readonly Live.Watch Watch;internal State? Loaded{get;private set;}internal readonly long SavedIntegers,SavedStrings;
         private readonly string name,empty;
+        // 970: a load in play builds its candidate with the same hosts, and replaces the client.
+        private readonly Func<Sys4NativeLoadPreparation733,Sys4CanonicalSoundHost> sound970;private readonly Sys4CanonicalRuntimeFiles files970;
+        internal Sys4CanonicalRestoreClient832 Build970(Sys4CanonicalLiveLoad970 load,Action<Sys4CanonicalSession> menu)=>Sys4CanonicalRestoreClient832.Prepare(load.Boundary.Preparation,load.Boundary.Runtime788,load.Boundary.CallerAudio,
+            ()=>sound970(load.Boundary.Preparation),files970,load.CatalogInputs,load.Catalog,beforeFirst834:menu,prepareHostInput834:true,costs934:Costs970=new Sys4CanonicalLoadCosts934());internal Sys4CanonicalLoadCosts934? Costs970;
+        internal void Adopt970(Sys4CanonicalRestoreClient832 next,State loaded){Client=next;Loaded=loaded;}
+        internal State Values970(Sys4Vm vm)=>Values(vm);
         internal Sys4Vm Vm=>Client.Session.Core.Vm;
         internal int G(uint at)=>Vm.TryGetGlobalInteger(at,out int v)?v:throw new InvalidDataException("Reload954 "+name+": global "+at+" is not known.");
         internal Session(string root,string output,string name,byte[] file,byte[] ini,byte[] shared,byte[] backup,Dictionary<uint,int>? integers,Dictionary<uint,string>? strings,string trace,bool town,Sys4NativeSharedProfile952? profile=null,Action<Sys4CanonicalSession>? menu956=null,bool sceneSafety964=false)
@@ -187,6 +193,7 @@ internal static partial class NativeSaveReload954Tests
             var fade=new Sys4NativeBgmFadeManager(new Sys4NativeBgmFade(new Silent()){DesiredTrack=36,LoopMode=1},new Sys4TransitionState());fade.StartAuthored(4321,99,()=>0xfffffff0);
             string art=Path.Combine(root,"Tools/Artifacts/CombatC3Animated"),worker=Path.Combine(art,"OggCodecWorker489Final/Build/kamidori_ogg_codec_worker489.exe"),codec=Path.Combine(art,"ManagedOgg384Final/x86/ogg_codec_candidate382.dll");
             var files=Sys4CanonicalRuntimeFiles.LoadMovieVideo657(Path.Combine(root,"Tools/Artifacts/Frontend576/CodexLoad944A/Build/KamidoriPort_Data/StreamingAssets",Sys4CanonicalRuntimeFiles.MovieVideo657Directory));
+            files970=files;sound970=p=>new Sys4CanonicalSoundHost(vfs,index,worker,"e09309c56d34c91c454fae988559ce840792ce21934446e330cf24ae98d74f0b",codec,IntPtr.Zero,true,true,Sys4NativePcmPrecision.Single24,p.SoundInput,p.Candidate.AudioState.NativeSavedSeManager729);
             Watch=new Live.Watch(trace);Watch.AttachCandidate(vm);Loaded=Values(vm);
             Client=Sys4CanonicalRestoreClient832.Prepare(prep,caller,fade.CaptureForCandidate730(),()=>new Sys4CanonicalSoundHost(vfs,index,worker,"e09309c56d34c91c454fae988559ce840792ce21934446e330cf24ae98d74f0b",codec,IntPtr.Zero,true,true,
                     Sys4NativePcmPrecision.Single24,prep.SoundInput,vm.AudioState.NativeSavedSeManager729),files,Sys4CanonicalCatalogInputCapture.Capture(prep.CopyIndex788()).CreateInputs(),

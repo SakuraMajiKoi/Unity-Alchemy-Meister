@@ -46,7 +46,7 @@ internal sealed partial class Sys4NativeMessageConfig
 // D3D 462DD0/460250 ->450AC0 reveal) and 0x6F (0041C580 ->45B0A0).
 // Glyph packets are prepared outside gameplay at the live font node; drawing
 // never creates GDI objects. Wrap (57C==1 overflow), aspect0/2, 548==0, 55C==0,
-// line-layout mode (L.70==1), DBCS openers (45C560==1/313D8), 8140 and nonblank/DBCS ruby glyphs fail closed.
+// line-layout mode (L.70==1), DBCS openers (45C560==1/313D8) and nonblank/DBCS ruby glyphs fail closed.
 // DBCS (45B710 nb=2): SelectObject(44C) instead of51B70, full313E8 advance, no52320 rebuild;460250 GGO on 44C.
 // 0x196 (0041D3C0) ruby: 45B710 tail 4590D0 over the base records with the secondary font448.
 internal sealed partial class Sys4NativeAdvText
@@ -157,7 +157,7 @@ internal sealed partial class Sys4NativeAdvText
                 if(at+1>=bytes.Length||bytes[at+1]==0)throw new NotSupportedException("Native ADV truncated double-byte character remains unrecovered.");
                 var code=(uint)(ch<<8|bytes[at+1]);at++;
                 if(packetIds.ContainsKey((nodeId,code)))continue;
-                if(code==0x8140)throw new NotSupportedException("Native ADV full-width blank 8140 (460250 special case) remains unrecovered.");
+                if(DrawsNothing970(code))continue;
                 //460250 skips51B70 for >=0x100:GGO runs on the selected font44C = 52320 layout record3 (scaled 4D0 copy).
                 var current=inputs??=PrepareGlyphInputs935(nodeId,node);
                 var wide=PrepareGlyph935(current.Wide,-node.Layout.Field(2),node.Size,node.Aspect,current.Weight,node.CatalogIndex,node.CatalogPitch,
@@ -349,10 +349,10 @@ internal sealed partial class Sys4NativeAdvText
                     x=unchecked((int)layout.Word(0x1c));y=unchecked(y+vm.TextState.NativeField564+vm.TextState.FontSize);wraps++;
                 }
                 //Only units native actually draws need packets/alignment (the overflowing unit is never drawn).
-                if(ch!=0x20&&!packetIds.ContainsKey((nodeId,ch))){UnpreparedNode=nodeId;UnpreparedUnitBytes=nb;throw new NotSupportedException("Native ADV glyph packet unprepared.");}
+                if(!DrawsNothing970(ch)&&!packetIds.ContainsKey((nodeId,ch))){UnpreparedNode=nodeId;UnpreparedUnitBytes=nb;throw new NotSupportedException("Native ADV glyph packet unprepared.");}
                 if(nb==2&&node.CatalogIndex>=0&&(node.CatalogPitch&1)==0&&CentringClass(ch)==1)
                     throw new NotSupportedException("Native ADV opening-bracket 45C560==1 alignment (313D8) remains unrecovered.");
-                if(ch!=0x20)asked.Require(nodeId,ch);
+                if(!DrawsNothing970(ch))asked.Require(nodeId,ch);
                 x=unchecked(x+unitAdvance);drawn++;
             }
             if(reading!=null)
@@ -391,7 +391,7 @@ internal sealed partial class Sys4NativeAdvText
             var pen=layout.Glyph(layout.GlyphCount-1);var saveX=pen[1];var saveY=pen[2];
             pen[3]=unchecked(saveX+unitAdvance);pen[4]=unchecked(saveY+lineBottom);
             Sys4PreparedNativeDirectGlyph? packet=null;var ascent=0;
-            if(ch!=0x20){packet=shared.Packet(packetIds[(nodeId,ch)]);ascent=packet.Ascent;}
+            if(!DrawsNothing970(ch)){packet=shared.Packet(packetIds[(nodeId,ch)]);ascent=packet.Ascent;}
             var gx=Ftol((double)(font.Graph.ScaleX*(float)saveX)+0.5);var gy=Ftol((double)(font.Graph.ScaleY*(float)saveY)+0.5);
             if(packet!=null)
             {
@@ -551,7 +551,7 @@ internal sealed partial class Sys4NativeAdvText
         try
         {
             y=unchecked(y+ascent);
-            if(ch==0x20)return; //Advance only;the per-call pen is discarded by45B710.
+            if(DrawsNothing970(ch))return; //Advance only;the per-call pen is discarded by45B710.
             var key=Sys4NativeDecoratedGlyphKey.Create(height,weight,family,ch);Sys4PreparedNativeDirectGlyph packet;
             if(!shared.Cache.TryFind(key,out _,out var resident))
             {shared.Cache.BeginMiss();packet=prepared!;shared.ApplyCalibration(packet);shared.Cache.CompleteMiss(key,packetIds[(font.CurrentNode,ch)]);}

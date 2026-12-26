@@ -8,8 +8,8 @@ namespace Kamidori.Runtime
 {
 // Which rows and commands of the authored SAVE menu are open to the development
 // saves of 956. Saving: any of the 200 numbered rows, from the Town, Workshop,
-// Map or Field (968) of a restored session. Loading: an own slot, from the Title only. Everything else that can
-// change a slot (clear, copy, move, the automatic-save page) stays refused.
+// Map or Field (968) of a restored session. Loading: an own slot, from the Title and (970) from the same menu of
+// that session. Everything else that can change a slot (clear, copy, move, the automatic-save page) stays refused.
 internal static class Sys4CanonicalSaveCaller956
 {
     // G[FD40F] 0: save. L139 0: the normal mode, not delete, copy or move.
@@ -28,24 +28,36 @@ internal static class Sys4CanonicalSaveCaller956
         if(Sys4CanonicalDevelopmentInput.SaveEntryAllowed(hit))return true;if(!Row(hit)||!Menu(vm,1,out int page))return false;
         int slot=page*Sys4CanonicalDevelopmentInput.SaveRows+hit;return Sys4CanonicalLoadCaller736.LoadContext(vm,slot)&&admits(slot);
     }
+    // 970: the menu of a restored session. FD40F tells which side the script shows; loads null: only saving.
+    internal static bool MenuEntryAllowed(Sys4Vm vm,int hit,Func<int,bool>? loads)=>SaveEntryAllowed(vm,hit)||loads!=null&&LoadMode970(vm)&&LoadEntryAllowed(vm,hit,loads);
+    private static bool LoadMode970(Sys4Vm vm)=>vm.TryGetGlobalInteger(0,out int mode)&&Sys4Vm.SaveMenuMode956(mode);
+    // The slot of a row of the Load side that lists a save (L272: 0), or -1. The script itself ignores every other row (23F8).
+    internal static int ListedLoad970(Sys4Vm vm,int hit)=>Row(hit)&&Menu(vm,1,out int page)&&vm.TryGetLocalInteger(0x272+(uint)hit,out int status)&&status==0?page*Sys4CanonicalDevelopmentInput.SaveRows+hit:-1;
     // At a guarded effect of the Load menu: the slot of the script's own row, or -1.
     internal static int LoadSlot(Sys4Vm vm,Func<int,bool> admits)=>vm.TryGetLocalInteger(0x13B,out int slot)&&Menu(vm,1,out _)&&Sys4CanonicalLoadCaller736.LoadContext(vm,slot)&&admits(slot)?slot:-1;
     // The slot that the script itself selected: L13C is the row, L13B its number.
     internal static bool Selected(Sys4Vm vm,int page,out int slot)=>vm.TryGetLocalInteger(0x13B,out slot)&&vm.TryGetLocalInteger(0x13C,out int row)&&Row(row)&&slot==page*Sys4CanonicalDevelopmentInput.SaveRows+row;
-    internal static bool EffectAllowed(Sys4Vm vm,Sys4Script source,Sys4Instruction i)
+    internal static bool EffectAllowed(Sys4Vm vm,Sys4Script source,Sys4Instruction i,Func<int,bool>? loads=null)
     {
         if(!vm.OwnsSaveMenu956(source))return false;
         if(i.Opcode==0x1AF)return i.ByteOffset==0x6C5C&&vm.NativeSaveThumbnail735!=null; // Shows a row, opaque.
-        if(!SaveContext(vm,out int page)||!Selected(vm,page,out int slot))return false;
         bool Literal(uint opcode,int at,uint value)=>i.Opcode==opcode&&i.ByteOffset==at&&i.ArgumentCount==1&&i.Argument(0).Type==0&&i.Argument(0).RawValue==value;
+        if(loads!=null&&LoadMode970(vm)&&Menu(vm,1,out int from))
+        {
+            int load=LoadSlot(vm,loads);if(load<0||!Selected(vm,from,out int row)||row!=load)return false;
+            // Question, internal load call, load command; or the script's own message for a save that needs a newer game (2168: L27C).
+            return Sys4CanonicalLoadCaller736.ConfirmationCallAllowed(vm,i,load)||Sys4CanonicalLoadCaller736.InternalCallAllowed(vm,i,load)||i.Opcode==0x1A1&&i.ByteOffset==0x2D28||Literal(3,0x2290,13375);
+        }
+        if(!SaveContext(vm,out int page)||!Selected(vm,page,out int slot))return false;
         if(Literal(3,0x2674,17466)||Literal(0x8F,0x27C8,0xB41)||Literal(3,0x2DFC,17499)||Literal(3,0x2E08,17467))return true; // Question, commit, picture labels.
         if(i.Opcode==0x32)return i.ByteOffset==0x2F14;
         if(i.Opcode==0x19E)return i.ByteOffset==0x33F0;
         return vm.SavedSlot956(slot)&&(i.Opcode==0x1AE&&i.ByteOffset==0x34C0||Literal(3,0x36CC,17472)); // Only after a successful 19E.
     }
     // In the restore hook, before the first frame. The menu lists and writes the
-    // own folder; Thumbnails decides which pictures may be seen.
-    internal static void Attach(Sys4CanonicalSession session,Sys4Script save,Sys4DevelopmentSaves956 saves,int drawMode,byte[] index)
+    // own folder; Thumbnails decides which pictures may be seen. load (970): the host's part of 1A1 for an admitted
+    // slot; without it the Load side stays closed.
+    internal static void Attach(Sys4CanonicalSession session,Sys4Script save,Sys4DevelopmentSaves956 saves,int drawMode,byte[] index,Action<Sys4Script,Sys4Instruction,int>? load=null)
     {
         if(session==null||save==null||saves==null)throw new ArgumentNullException();
         var vm=session.Core.Vm;Sys4CanonicalLoadCaller736.Validate(save);Sys4CanonicalLoadCaller736.RequireSources(session.Vfs);
@@ -54,10 +66,14 @@ internal static class Sys4CanonicalSaveCaller956
         vm.AttachNativeSaveThumbnail735(Thumbnails(session,saves,drawMode,true));
         vm.ArmNativeSaveMenu956(save,slot=>slot>=0&&slot<Sys4NativeSaveStore949.SlotCount);
         var bridge=session.RestoreInputBridge834??throw new InvalidOperationException("Save956 requires the restored production input bridge.");
-        bridge.EnableSaveMenu956(vm,save);saves.Bind(session);
+        Func<int,bool>? loads=null;Func<int,Func<bool>?>? refused=null;
+        if(load!=null){loads=slot=>saves.Admission(slot)!=null;refused=slot=>saves.RefusedRow970(vm,slot);}
+        bridge.EnableSaveMenu956(vm,save,loads,refused);saves.Bind(session);
         vm.ManagedInstruction+=(actual,i)=>{
-            if(ReferenceEquals(actual,save)&&Sys4CanonicalSaveListingGuard.Forbidden(i)&&!EffectAllowed(vm,actual,i))
+            if(!ReferenceEquals(actual,save)||!Sys4CanonicalSaveListingGuard.Forbidden(i))return;
+            if(!EffectAllowed(vm,actual,i,loads))
                 throw new InvalidOperationException("Save956 effect refused: "+i.Opcode.ToString("X")+"@"+i.ByteOffset.ToString("X"));
+            if(i.Opcode==0x1A1)load!(actual,i,LoadSlot(vm,loads!));
         };
     }
     // 735: headers only, generated black sources. ownPictures also prepares the

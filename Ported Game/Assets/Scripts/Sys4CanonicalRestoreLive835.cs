@@ -70,6 +70,7 @@ internal sealed class Sys4CanonicalRestoreLive835:IDisposable
     }
     internal void Updated(Sys4CanonicalUnityView view)
     {
+        if(Sys4CanonicalFieldDevelopment.CommitMenuLoad970(view,candidate))return; // 970: this session is retired.
         if(test!=null){test.Updated(view);if(useDriverInput)return;}
         if(view.LastUpdateFailed||!view.LastTick.HasValue)throw new InvalidOperationException("Restored user Update failed.");
         var trace=view.LastTick.Value.Trace;

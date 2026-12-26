@@ -26,7 +26,7 @@ internal sealed class Sys4DevelopmentSaves956
 {
     internal const string Flag="--canonical-native-save956",RootFlag=Flag+"-root=",TestFlag=Flag+"-test=",PicturesFlag=Flag+"-user-pictures",Profile="manual956";
     private const int Budget=64*1024*1024; // Host allocation ceiling, not a native constant.
-    internal enum Test{None,Save,Load,Title} // Title (958): save, the authored return to the Title by 009, load, in one process.
+    internal enum Test{None,Save,Load,Title,Menu} // Title (958): save, the authored return to the Title by 009, load, in one process. Menu (970): save and load twice from the System menu.
     internal sealed class Request
     {
         internal readonly string? IsolatedRoot;internal readonly Test Test;internal readonly int Slot; //Slot only with a test.
@@ -49,8 +49,8 @@ internal sealed class Sys4DevelopmentSaves956
             else if(arg.StartsWith(RootFlag,StringComparison.Ordinal)&&arg.Length>RootFlag.Length&&root==null)root=arg.Substring(RootFlag.Length);
             else if(arg.StartsWith(TestFlag,StringComparison.Ordinal)&&test==Test.None)
             {
-                string value=arg.Substring(TestFlag.Length);test=value.StartsWith("save:",StringComparison.Ordinal)?Test.Save:value.StartsWith("load:",StringComparison.Ordinal)?Test.Load:value.StartsWith("title:",StringComparison.Ordinal)?Test.Title:Test.None;
-                if(test==Test.None||!int.TryParse(value.Substring(value.IndexOf(':')+1),NumberStyles.None,CultureInfo.InvariantCulture,out slot)||slot>=Store.SlotCount)throw new ArgumentException("Save956 test needs save:<slot>, load:<slot> or title:<slot>, slot 0 to 199.");
+                string value=arg.Substring(TestFlag.Length);test=value.StartsWith("save:",StringComparison.Ordinal)?Test.Save:value.StartsWith("load:",StringComparison.Ordinal)?Test.Load:value.StartsWith("title:",StringComparison.Ordinal)?Test.Title:value.StartsWith("menu:",StringComparison.Ordinal)?Test.Menu:Test.None;
+                if(test==Test.None||!int.TryParse(value.Substring(value.IndexOf(':')+1),NumberStyles.None,CultureInfo.InvariantCulture,out slot)||slot>=Store.SlotCount)throw new ArgumentException("Save956 test needs save:<slot>, load:<slot>, title:<slot> or menu:<slot>, slot 0 to 199.");
             }
             else throw new ArgumentException("Unknown or repeated Save956 option: "+arg);
         }
@@ -72,7 +72,7 @@ internal sealed class Sys4DevelopmentSaves956
                     "--canonical-workshop-save-capture945" or "--canonical-load-preparation-cost934")
                 throw new ArgumentException("Save956 cannot share another original-save, repeat or observation profile: "+arg);
         }
-        if((test==Test.Save||test==Test.Title)&&!original||test==Test.Load&&original)throw new ArgumentException("The save test starts from --canonical-original-slot; the load test starts from its own slot.");
+        if((test==Test.Save||test==Test.Title||test==Test.Menu)&&!original||test==Test.Load&&original)throw new ArgumentException("The save test starts from --canonical-original-slot; the load test starts from its own slot.");
         return new Request(root,test,slot,Sys4CanonicalSceneSafety964.Read(args));
     }
 
@@ -97,7 +97,9 @@ internal sealed class Sys4DevelopmentSaves956
         log("CANONICAL_SAVE956_NOTICE slot="+notice.Slot+" kind="+notice.Kind+" nativeText="+notice.Native+" shown="+(ShowNotice959!=null));
         return ShowNotice959?.Invoke(notice);
     }
-    private Sys4NativeSharedProfile952? running;private Sys4CanonicalSession? session;private bool profileTaken,closed;
+    private Sys4NativeSharedProfile952? running;private Sys4CanonicalSession? session;private Sys4CanonicalSession? candidate970; // The second one: built by a load in play, not yet the running game.
+    private readonly Dictionary<int,string> refusals970=new Dictionary<int,string>();
+    private bool profileTaken,closed;
     internal string DirectoryPath=>store.DirectoryPath;
     internal string IniSha256{get;}
     internal bool Seeded{get;}
@@ -172,18 +174,67 @@ internal sealed class Sys4DevelopmentSaves956
             }
         }
         catch(Exception e)when(e is IOException or InvalidDataException or NotSupportedException or InvalidOperationException or ArgumentException or UnauthorizedAccessException)
-        {log("CANONICAL_SAVE956_SLOT_REFUSED slot="+slot+" "+e.GetType().Name+": "+e.Message);}
+        {refusals970[slot]=e.Message;log("CANONICAL_SAVE956_SLOT_REFUSED slot="+slot+" "+e.GetType().Name+": "+e.Message);}
         admissions[slot]=result;return result;
     }
     internal byte[]? ReadSlot(int slot)=>store.ReadFile956(Sys4NativeSaveListing.SlotFileName(slot));
 
-    // A restored session gets its own save menu. Every new session replaces the
-    // former one; its owner has retired with it.
+    // 970: a pressed row of the Load side of a running game that is not admitted. The next press looks at the file again.
+    internal Func<bool>? RefusedRow970(Sys4Vm vm,int slot)
+    {
+        bool known=refusals970.Remove(slot,out var why);admissions.Remove(slot);
+        return Refuse970(slot,!vm.TryGetGlobalInteger(0,out int mode)||!Sys4Vm.SaveMenuMode956(mode)?"Loading is not possible inside a story yet.":known?why!:"The file cannot be read.");
+    }
+    private Func<bool>? Refuse970(int slot,string why)
+    {
+        log("CANONICAL_LOAD970_REFUSED slot="+slot+" shown="+(ShowNotice959!=null)+" reason="+why);
+        return ShowNotice959?.Invoke(Sys4SaveNotice959.ForLoad970(slot,why));
+    }
+    // 970: 1A1 of the running session current. handOver builds the complete candidate, checks it and requests the handoff as its last step.
+    // Until then nothing of the running game has changed, so every refusal leaves it as it was: the script goes on as after its own
+    // question answered with No (RefuseNativeLoad970) and its list stays open. Two problems still end the session: no memory, and owners that could not retire.
+    // No file is written: a numbered native load (428A70, 40FAA0) writes none.
+    internal void LoadInPlay970(Sys4CanonicalRestoreClient832 current,Sys4Script source,Sys4Instruction at,int slot,Action<Sys4CanonicalLiveLoad970> handOver)
+    {
+        if(current==null||handOver==null)throw new ArgumentNullException();
+        if(closed||!ReferenceEquals(session,current.Session)||candidate970!=null)throw new InvalidOperationException("A load in play needs the one running session of this save folder.");
+        var vm=current.Session.Core.Vm;Sys4CanonicalLiveLoad970? load=null;var clock=Stopwatch.StartNew();
+        try
+        {
+            var admission=Admission(slot)??throw new InvalidDataException("The save was not admitted.");
+            load=Sys4CanonicalLiveLoad970.Prepare(current,source,at,vfs,ReadSlot(slot)??throw new FileNotFoundException("The save file is missing."),CopyIni(),slot,admission);
+            handOver(load);
+            if(!vm.NativeLoadHandoffPending834||candidate970==null)throw new InvalidOperationException("The load in play ended without its verified candidate.");
+            log("CANONICAL_LOAD970_VERIFIED slot="+slot+" mode="+admission.Mode+" day="+admission.Day+" datSha256="+admission.DatSha+" beforeReplacement=True milliseconds="+clock.Elapsed.TotalMilliseconds.ToString("F1",CultureInfo.InvariantCulture));
+        }
+        catch(Exception e)when(!vm.NativeLoadHandoffPending834&&Refusable970(e))
+        {
+            candidate970=null;admissions.Remove(slot);load?.Boundary.RequireCallerUnchanged();vm.RefuseNativeLoad970(source,at);
+            log("CANONICAL_LOAD970_FAILED slot="+slot+" "+e.GetType().Name+": "+e.Message);
+            current.Session.RestoreInputBridge834!.HoldForNotice970(Refuse970(slot,e.Message));
+        }
+    }
+    private static bool Refusable970(Exception e)=>e is not OutOfMemoryException&&e is not Sys4CanonicalRestoreClient832.IncompleteRetirement&&!(e is AggregateException{InnerExceptions:{Count:>1}});
+    // The verified candidate takes over. Retire before the old session's owners do, Commit after it.
+    internal void RetireForLoad970()
+    {
+        if(candidate970==null)throw new InvalidOperationException("No verified candidate waits for the running session.");
+        session!.SaveOwner956!.Retire();
+    }
+    internal void CommitLoad970()
+    {
+        session=candidate970??throw new InvalidOperationException("No verified candidate waits for the running session.");candidate970=null;
+        log("CANONICAL_LOAD970_SAVES_BOUND saveOwner=next sharedFilesWritten=False");
+    }
+
+    // A restored session gets its own save menu. The first one is the running
+    // game at once; one that a load in play builds beside it waits for CommitLoad970.
     internal void Bind(Sys4CanonicalSession value)
     {
         if(closed||value==null)throw new InvalidOperationException("The development saves need an open folder and a session.");
         var owner=new Sys4CanonicalSaveOwner956(value,store,localTime,slot=>{admissions.Remove(slot);pictures959.Remove(slot);},log){PictureProved959=(slot,sha)=>pictures959[slot]=sha,Notify959=Notify959};
-        (value.Clock??throw new InvalidOperationException("The development saves need the session clock.")).AllowUnrecordedDataSaves956();value.AttachNativeSaves956(owner);session=value;
+        (value.Clock??throw new InvalidOperationException("The development saves need the session clock.")).AllowUnrecordedDataSaves956();value.AttachNativeSaves956(owner);
+        if(session==null)session=value;else if(candidate970==null)candidate970=value;else throw new InvalidOperationException("One candidate at a time.");
     }
     // Between two passes, before the session's owners retire. restart: opcode 009,
     // whose next session continues with the running shared state.

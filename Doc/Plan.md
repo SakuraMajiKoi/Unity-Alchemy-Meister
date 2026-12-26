@@ -1,6 +1,6 @@
 # Kamidori Unity Port Plan
 
-Current route to functional saving (2026-12-26, sessions 946 to 969). L5 passes remain those recorded for CodexLoad960B, 963B and 964F under their scoped test-raster/private-desktop runs. Builds 965A, 966A and 967A add focused same-session player checks; they do not extend the restart proof for L5. L6 remains open. The user accepted only a bounded 965A load/save-to-different-state/load sequence. 966A and 967A were NOT TRIED by the user. On 26 December, the user tried 968A and reported an audio mismatch; the user now reports music, menu audio and voice play in their own 969B save. Checklist 198: 208 known, 91 scoped DONE, 117 outstanding, 14 blocked, 8 P0; 117 at start + 0 new - 0 closed = 117.
+Current route to functional saving (2026-12-26, sessions 946 to 969). L5 passes remain those recorded for CodexLoad960B, 963B and 964F under their scoped test-raster/private-desktop runs. Builds 965A, 966A and 967A add focused same-session player checks; they do not extend the restart proof for L5. L6 remains open. The user accepted only a bounded 965A load/save-to-different-state/load sequence. 966A and 967A were NOT TRIED by the user. On 26 December, the user tried 968A and reported an audio mismatch; the user now reports music, menu audio and voice play in their own 969B save. Checklist 198: 208 known, 91 scoped DONE, 117 outstanding, 14 blocked, 8 P0; 117 at start + 0 new - 0 closed = 117. Session 970 (26 December): 970A is built and not tested by the user; see "970A status". Checklist 199: counts unchanged.
 
 1. Typed packet model and encoder: done headless; all 331 original payloads encode again byte for byte (947).
 2. Live owners to packet: done headless for Workshop 32 and Town 5 (948, 950, 951, 954). Map and Field: done headless and in the player for a session restored from a save (968); the rest of W13 stays open.
@@ -9,6 +9,30 @@ Current route to functional saving (2026-12-26, sessions 946 to 969). L5 passes 
 5. Opt-in writer behind the closed default: done headless (949, 952, 955, 956). Shipping saves stay closed.
 6. One build that saves, exits, restarts and loads (L5): passes remain CodexLoad960B, 963B and 964F in their recorded test-raster/private-desktop scope. The 965A/966A focused player runs do not establish another restart.
 7. Save UI and user acceptance (L6): open. The 965A user test covers only load, save to a different state, and load that state; slot 66/story choice, sound details and other menus were not tested. 966A was not tried by the user.
+
+## 970A status (26 December 2026)
+
+`CodexLoad970A`, Unity 6000.5.8f1, assembly SHA-256 `7425e3e1522135038eb8705df4c6aa286c0f86c1c8c275c1e062ad063e5038aa`. Twelve patches on commit `bca5ea1`, 44 files (12 new). Root start file `Play Development Saves 970A.cmd`; 969B is archived. **The user has not tested 970A.** Record: `Tools/Artifacts/Save970Chain/milestone970A.json`.
+
+New:
+
+- The first voice of a story is prepared along the event's control flow, not by file order. At SC1100.BIN@160E4: 25.9 ms and 0 decoders (968A: 65.4 ms, 2).
+- Opcodes 0x27, 0x227 and 0x22E.
+- Full-width blank 8140 in story text.
+- Load from the System menu of a loaded game, out of Town, Workshop, Map and Field. A load out of a story is refused with a notice.
+- CONFIG inside a story (opcodes 0x82 and 0x83).
+
+Evidence: focused headless lanes, one Unity build and three player routes (TownA, StoryA, MenuLoadA), each PASS, on the test raster library and a private desktop. Times: `Doc/LoadingTimeTargets.md` (start 8.71 s, loads 2.56 to 2.72 s, target 1.98 s missed). Frames: FB-645 to FB-652; over 33 ms after a load: SC1100.BIN@1B2D8 49.6 ms, TOWN.BIN@BAC 44.5 ms, FELLOW.BIN@EC0 42.0 ms.
+
+Limits:
+
+- Menu load ran in a player from Town only; Workshop, Map, Field and refused slots headless only. CONFIG in a story, blank 8140 and the three opcodes headless only.
+- Intentional port divergence: when the port refuses a menu load (damaged slot, story), it also writes L0=3, the script's own "No" (recorded in [SaveLoadChecklist](SaveLoadChecklist.md) L06; not behind a profile setting).
+- A line that wraps at font node 10 still stops the game (in work for 971).
+- First voices in ROOM, SHOWGROW and early battle lines are not prepared.
+- No comparison with the original; shipped raster library not measured. No L6, C3, performance or broad Save/Load acceptance; no broad suite.
+
+Next actionable step: (1) the user's quick test of 970A with measured start, load and save times; record the result, a mismatch comes first. (2) Integrate the font node 10 line wrap (971). (3) Then the remaining first voices (ROOM, SHOWGROW, battle), and attribution of the three places above 33 ms.
 
 ## 968A status (25 December 2026)
 

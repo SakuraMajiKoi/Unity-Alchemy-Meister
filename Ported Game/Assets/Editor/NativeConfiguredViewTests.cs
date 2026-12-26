@@ -49,9 +49,13 @@ internal static class NativeConfiguredViewTests
         Pass(1);view.PrepareFiniteMatrices(1);Check(view.RecordWord(0x34)==1,"next pass starts zero sentinel at captured nonzero clock");manager.EndManager();
         var rejected=false;try{view.PrepareFiniteMatrices(1);}catch(InvalidOperationException){rejected=true;}Check(rejected,"inactive manager rejects");
         Pass(2);rejected=false;try{view.PrepareFiniteMatrices(3);}catch(InvalidOperationException){rejected=true;}Check(rejected,"foreign clock rejects");
-        view.RestoreRecordWord(0x54,100);var retained=view.RecordWord(0x34);rejected=false;
-        try{view.PrepareFiniteMatrices(2);}catch(NotSupportedException){rejected=true;}
-        Check(rejected&&view.RecordWord(0x34)==retained,"unsupported finite rotation rejects before mutation");view.RestoreRecordWord(0x54,0);
+        // 970: the rotation channel (+54) is recovered (Opcodes970Tests); color (+4C) and atlas (+5C) stay refused.
+        foreach(var channel in new[]{0x4c,0x5c})
+        {
+            view.RestoreRecordWord(channel,100);var retained=view.RecordWord(0x34);rejected=false;
+            try{view.PrepareFiniteMatrices(2);}catch(NotSupportedException){rejected=true;}
+            Check(rejected&&view.RecordWord(0x34)==retained,"unsupported finite color/atlas rejects before mutation");view.RestoreRecordWord(channel,0);
+        }
         for(var n=0;n<1000;n++)view.PrepareFiniteMatrices(2);
         var allocated=GC.GetAllocatedBytesForCurrentThread();for(var n=0;n<10000;n++)view.PrepareFiniteMatrices(2);
         allocated=GC.GetAllocatedBytesForCurrentThread()-allocated;Check(allocated==0,"prepared finite view allocation");manager.EndManager();

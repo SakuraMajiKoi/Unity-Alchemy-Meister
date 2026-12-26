@@ -9,13 +9,14 @@ namespace Kamidori.Runtime.Fixtures
 // Save button): page tab, row, the
 // authored question if the script asks it, then the next idle menu. It can start
 // from any of these menus, so it can be repeated; Leave returns to the main one.
+// 970: Load does the same on the Load side; it completes only when the slot is refused, a load ends the session.
 internal sealed class CanonicalSave956:IDisposable
 {
     private const int PassLimit=20000; // Bound of a broken route, not a native time.
     private readonly Sys4CanonicalSession session;private readonly Sys4Vm vm;private readonly Action<Sys4InputSnapshot> input;private readonly Func<int> publications;
     private readonly RouteTrace trace;private readonly int mode;private readonly bool tabs; // tabs: the right-click menu of Town and Map.
     private RouteTableClick? click;
-    private readonly CanonicalRightClick964 right;private int slot=-1,passes,mark,before;private bool confirm,asked,leaving,titling,rowPressed;private readonly Dictionary<string,int> presses=new();
+    private readonly CanonicalRightClick964 right;private int slot=-1,passes,mark,before;private bool confirm,asked,leaving,titling,rowPressed,loading,switching;private int denied,refusals;private readonly Dictionary<string,int> presses=new();
     internal bool Completed{get;private set;}=true;
     internal bool Asked=>asked; // The script showed its own question.
     internal string Idle{get;private set;}="";
@@ -31,7 +32,11 @@ internal sealed class CanonicalSave956:IDisposable
     internal void Save(int slot,bool confirm=true)
     {
         if(!Completed||(uint)slot>=Sys4NativeSaveStore949.SlotCount)throw new InvalidOperationException("Save956 route is busy or its slot is invalid.");
-        this.slot=slot;this.confirm=confirm;Completed=false;asked=rowPressed=leaving=false;passes=0;mark=-1;before=session.SaveOwner956!.Attempts.Count;
+        this.slot=slot;this.confirm=confirm;Completed=false;asked=rowPressed=leaving=loading=switching=false;passes=0;mark=-1;before=session.SaveOwner956!.Attempts.Count;
+    }
+    internal void Load(int slot,bool confirm=true)
+    {
+        Save(slot,confirm);loading=true;denied=session.RestoreInputBridge834!.DeniedGestures;refusals=vm.NativeLoadRefusals970;
     }
     internal void Leave(){if(!Completed)throw new InvalidOperationException("Save956 route is busy.");leaving=true;Completed=false;passes=0;right.Reset();mark=-1;}
     // Town only: right click, Title tab, Yes if the script asks. 009 ends the session, so this never completes.
@@ -65,6 +70,14 @@ internal sealed class CanonicalSave956:IDisposable
             if(at.Length!=0||right.Busy)right.Step();
             return;
         }
+        if(loading&&at=="SAVE.BIN"&&rowPressed&&(session.RestoreInputBridge834!.DeniedGestures>denied||vm.NativeLoadRefusals970>refusals)){Finish(at);return;}
+        if(!titling&&(switching||at=="SAVE.BIN"&&vm.TryGetGlobalInteger(0xFD40F,out int side)&&side!=(loading?1:0)))
+        {
+            // The list shows the other side: back to its menu first.
+            if(!switching){switching=true;right.Reset();}
+            if(right.Busy||at=="SAVE.BIN")right.Step();else if(at.Length!=0){switching=false;right.Reset();mark=-1;}
+            return;
+        }
         if(at.Length==0||publications()<=mark){if(tabs&&right.Busy)right.Step();return;}
         if(titling)
         {
@@ -95,9 +108,9 @@ internal sealed class CanonicalSave956:IDisposable
             rowPressed=true;Press("row "+entry,SavePoint(entry),entry);
         }
         else if(at=="STUDIO.BIN")Press("System",CanonicalWorkshop674.Point(L,4,0,0xCC,4,0x68,0x25C),4);
-        else if(at=="STUDIO5.BIN")Press("System Save",CanonicalWorkshop674.Point(L,0,1,5,0x195,0x1F9,0),0);
-        else if(at=="FELLOW.BIN"){right.Reset();Press("Save tab",CanonicalWorkshop674.Point(L,2,1,5,0x195,0x1F9,0),2);}
-        else if(at=="FIELD.BIN")Press("Field Save",CanonicalPartyEntry623.ReadFieldPoint(vm,13),13);
+        else if(at=="STUDIO5.BIN"){int row=loading?1:0;Press("System row "+row,CanonicalWorkshop674.Point(L,row,1,5,0x195,0x1F9,0),row);}
+        else if(at=="FELLOW.BIN"){int tab=loading?3:2;right.Reset();Press("tab "+tab,CanonicalWorkshop674.Point(L,tab,1,5,0x195,0x1F9,0),tab);}
+        else if(at=="FIELD.BIN"){int entry=loading?14:13;Press("Field entry "+entry,CanonicalPartyEntry623.ReadFieldPoint(vm,entry),entry);}
         else right.Step(); // Town and Map open their menu.
     }
     private void Finish(string at){Idle=at;Completed=true;click=null;input(Sys4InputSnapshot.AvailableIdle);}

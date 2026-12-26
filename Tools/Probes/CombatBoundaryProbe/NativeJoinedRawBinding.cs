@@ -1214,7 +1214,7 @@ var deviationMax=new int[4];var idleLoop=true;var idleCallbacks=new List<int>();
                  {var synReset71=Run1(One(0x71,new Sys4Argument(0,1)));Syn(synReset71.StopReason==Sys4VmStopReason.StepLimit&&l1.GlyphCount==1,"0x71(1) fixture resets layout1 to a single pen record:"+synReset71.StopReason+":"+synReset71.StopLabel);}
                  var count1=l1.GlyphCount;var shows1=advText.ShowCount;
                  var preflight=new List<string>();
-                 foreach(var (label,text,expected) in new[]{("unprepared glyph","~~~","Native ADV glyph packet unprepared."),("full-width blank","　","Native ADV glyph packet unprepared.")}){
+                 foreach(var (label,text,expected) in new[]{("unprepared glyph","~~~","Native ADV glyph packet unprepared.")}){
                   string? refusal=null;var penBefore=l1.Glyph(l1.GlyphCount-1).ToArray();try{advText.ShowImmediate(1,text,0x80000000u);}catch(NotSupportedException e){refusal=e.Message;}preflight.Add(label+":"+refusal);
                   Syn(nodeOk&&refusal==expected&&l1.GlyphCount==count1&&advText.ShowCount==shows1&&l1.Glyph(l1.GlyphCount-1).SequenceEqual(penBefore),label+" text: current-epoch 45B710 preflight refuses before any glyph/pen mutation:"+refusal);
                  }

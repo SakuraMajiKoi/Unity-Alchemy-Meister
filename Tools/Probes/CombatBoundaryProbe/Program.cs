@@ -132,6 +132,7 @@ if(args.Length==4&&args[2]=="--load-cost953"){LoadCost953Tests.Run(args[0],args[
 if(args.Length==4&&args[2]=="--glyphs-on-demand964"){GlyphsOnDemand964Tests.Run(args[0],args[1],args[3]);return;}
 if(args.Length==4&&args[2]=="--load-repairs964"){LoadRepairs964Tests.Run(args[0],args[1],args[3]);return;}
 if(args.Length==3&&args[2]=="--load-caches963"){LoadCaches963Tests.Run(args[0],args[1]);return;}
+if(args.Length==4&&args[2]=="--redraw970"){Redraw970Tests.Run(args[0],args[1],args[3]);return;}
 if(args.Length==4&&args[2]=="--story-text965"){StoryText965Tests.Run(args[0],args[1],args[3]);return;}
 if(args.Length==4&&args[2]=="--damaged-start965"){DamagedStart965Tests.Run(args[0],args[1],args[3]);return;}
 if(args.Length==3&&args[2]=="--save-costs963"){SaveCosts963Tests.Run(args[0]);return;}
@@ -273,10 +274,14 @@ if(args.Length==3&&args[2]=="--room689-availability"){Room689AvailabilityTests.R
 if(args.Length==3&&args[2]=="--arena686-queue"){NativeQueueType3Tests.Run(args[0],args[1]);NativeSurfaceTransitionQueueTests.Run(args[1]);NativeType0QueueWorkerTests.Run(args[1]);Arena686QueueTests.Run(args[0],args[1]);return;}
 if(args.Length==3&&args[2]=="--opcode-reach964"){OpcodeReach964Tests.Run(args[0],args[1]);return;}
 if(args.Length==3&&args[2]=="--plain-wait965"){WaitVoice965Tests.Wait(args[0],args[1]);return;}
+if(args.Length==3&&args[2]=="--opcodes970"){Opcodes970Tests.Run(args[0]);return;}
+if(args.Length==4&&args[2]=="--blank970"){Blank970Tests.Run(args[0],args[1],args[3]);return;}
+if(args.Length==4&&args[2]=="--story970"){Story970Tests.Run(args[0],args[1],args[3]);return;}
 if(args.Length==3&&args[2]=="--number1c8"){Number1C8Tests.Run();return;}
 if(args.Length==3&&args[2]=="--slide-blur250"){SlideBlur250Tests.Run(args[0]);return;}
 if(args.Length==3&&args[2]=="--voice965"){WaitVoice965Tests.Voice(args[0],false);WaitVoice965Tests.Voice(args[0],true);return;}
-if(args.Length==3&&args[2]=="--voice968"){Voice968Tests.Rules();return;}
+if(args.Length==3&&args[2]=="--voice-flow970"){VoiceFlow970Tests.Run(args[0]);return;}
+if(args.Length==3&&args[2]=="--voice968"){Voice968Tests.Rules(args[0]);return;}
 if(args.Length==4&&args[2]=="--voice-session968"){VoiceSession968Tests.Run(args[0],args[1],args[3]);return;}
 if(args.Length==4&&args[2]=="--voice-live968"){VoiceLive968Tests.Run(args[0],args[1],args[3]);return;}
 if(args.Length==3&&args[2]=="--strip-wipe24f"){StripWipe24FTests.Run(args[0],args[1]);return;}

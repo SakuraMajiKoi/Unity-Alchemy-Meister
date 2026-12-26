@@ -169,33 +169,21 @@ internal sealed class Sys4CanonicalSecondLoad932:ISys4CanonicalRestoreDriver932
     private void PrepareSecond(Sys4Vm vm,Sys4Script source,Sys4Instruction instruction)
     {
         Require((ManualUser933||changed)&&second==null&&first!=null&&activation!=null&&ReferenceEquals(activation.Game.ActiveVm,vm)&&!first!.Outcome.Client.Lifetime.Started,"live exclusive second caller");
-        var current=first!.Outcome.Client;var s=current.Session;
-        int expectedMaster=current.Sound.Protocol.Master530,expectedAlpha=vm.MessageWindowAlpha;
-        Require(vm.AudioState.TryGetNativeVolumeBank(0,out int expectedBank),"current native master bank known");
-        Sys4NativeLoadSoundCoherence739.Require(vm,current.Sound,current.Preparation834.SoundInput);
-        var shared=vm.CaptureNativeLoadShared762(source,instruction,Budget);var history=vm.CaptureNativeLoadReadText764(source,instruction,Budget);
-        Require(vm.TryReadNativeSharedInteger762(0x4F1,out int page)&&page==Sys4CanonicalLoadCaller736.Page873(Sys4CanonicalSecondLoadRequest932.SecondSlot),"authored shared page changed to second selection");
-        var boundary=Sys4NativeLoadBoundary737.Prepare(vm,source,instruction,vfs,
+        // 970: the common part of every load out of a running restored session.
+        var load=Sys4CanonicalLiveLoad970.Prepare(first!.Outcome.Client,source,instruction,vfs,
             File.ReadAllBytes(Path.Combine(fixture,"SAVE",Sys4NativeSaveListing.SlotFileName(Sys4CanonicalSecondLoadRequest932.SecondSlot))),
-            File.ReadAllBytes(Path.Combine(fixture,"SYS4REG.INI")),Budget,Budget,s.RestoreDeviceInput788,s.Core.View,Sys4CanonicalSecondLoadRequest932.SecondSlot);
-        Sys4NativeLoadSoundCoherence739.RequirePrepared740(vm,current.Sound,boundary.Preparation);
-        var prepared=boundary.Preparation;var candidate=prepared.Candidate;
-        Require(candidate.MatchesNativeSharedSnapshot932(shared)&&history.Matches(candidate.NativeReadText764)&&!ReferenceEquals(vm.NativeReadText764,candidate.NativeReadText764),"all current shared maps/independent read history transferred");
+            File.ReadAllBytes(Path.Combine(fixture,"SYS4REG.INI")),Sys4CanonicalSecondLoadRequest932.SecondSlot,null);
+        Require(load.BankKnown,"current native master bank known");
+        var boundary=load.Boundary;var prepared=boundary.Preparation;int expectedMaster=load.Master,expectedAlpha=load.Alpha,page=load.Page;
         string secondReport=report.Length==0?"":Path.Combine(report,"second932");if(secondReport.Length!=0)Directory.CreateDirectory(secondReport);
         var driver=ManualUser933?null:new Sys4CanonicalRestoreViewDriver834(secondReport);
         var live=new Sys4CanonicalRestoreLive835(window,driver,releaseAudioAfterRetirement969:ManualUser933);
         Sys4CanonicalRestoreUnity834? next=null;
         try
         {
-            var fonts=s.Fonts??throw new InvalidOperationException("Current restored fonts unavailable.");
-            var inputs=fonts.Inputs??throw new InvalidOperationException("Current restored catalogue inputs unavailable.");
-            var frozenInputs=new Sys4CanonicalFonts.CatalogInputs{Blocked=Array.ConvertAll(inputs.Blocked,x=>(byte[])x.Clone()),Glyphs=(uint[])inputs.Glyphs.Clone()};
-            next=Sys4CanonicalRestoreUnity834.Prepare(boundary,()=>soundFactory(prepared),files,frozenInputs,fonts.Catalog.Capture794(Budget),saveRoot,
+            next=Sys4CanonicalRestoreUnity834.Prepare(boundary,()=>soundFactory(prepared),files,load.CatalogInputs,load.Catalog,saveRoot,
                 live.Capture,live.Stopped,live.Updated,afterPreviousRetired:live.AfterPreviousRetired,sampleInput:live.Sample,releaseBorrowed:live.Dispose);
-            var fresh=next.Outcome.Client;var restored=fresh.Session.Core.Vm;
-            Require(restored.MatchesNativeSharedSnapshot932(shared)&&history.Matches(restored.NativeReadText764)&&!ReferenceEquals(vm.NativeReadText764,restored.NativeReadText764),"whole current maps/history survive actual second first outcome");
-            Require(fresh.Sound.Protocol.Master530==expectedMaster&&restored.AudioState.TryGetNativeVolumeBank(0,out int master)&&master==expectedBank&&
-                restored.NativeRestoreMessageAlphaKnown882&&restored.MessageWindowAlpha==expectedAlpha,"current master/alpha survive before second replacement");
+            var fresh=next.Outcome.Client;load.RequireContinued(fresh);
             if(Sys4CanonicalFrameCapture944Probe.Requested)Sys4CanonicalFrameCapture944Probe.Record(fresh,report,"before",fresh.ExpectedDays);
             boundary.RequireCallerUnchanged();live.Bind(next);boundary.RequireCallerUnchanged();
             if(report.Length!=0)using(var f=new StreamWriter(new FileStream(Path.Combine(report,"second932-before-replacement.txt"),FileMode.CreateNew)))

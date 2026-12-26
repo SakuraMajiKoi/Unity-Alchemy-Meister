@@ -375,8 +375,9 @@ internal sealed class Sys4CanonicalBootstrapClient : IDisposable
             var admitted=Prepared.Closure.TryGetValue(id,out var supplied)&&load.ReplayOrigin702?.OwnsPreparedMusic702(Prepared.Core.Vm,supplied)==true;
             if(!admitted)RegisteredSources?.DemandNumeric(id);
             if(!Prepared.Closure.TryGetValue(id,out var resolved))throw new InvalidOperationException("Admitted scenario script is unavailable for literal music preparation.");
-            loopMusic.PrepareScript(resolved.Script);Prepared.VoiceAhead968?.PrepareStory(resolved.Script,-1);
+            loopMusic.PrepareScript(resolved.Script);
         }
+        Prepared.VoiceAhead968?.PrepareStory(Prepared.Closure[load.Id].Script,-1); // 970: only the story that runs now; a script that it calls asks at its own entry
     }
     // 671D (FB-037): FIELD 0x8D5E..0x8DE6 selects battle music as 32 + max(|G2B66AC[definition]|) of both battlers (4 -> 8; 0 -> literal 32/31).
     // The literal alternatives are prepared at startup; the computed ones are prepared once at FIELD entry from the live, already initialized

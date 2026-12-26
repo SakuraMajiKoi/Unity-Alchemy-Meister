@@ -21131,6 +21131,32 @@
       "subsystem": "native-save-load/tooling",
       "test": "Save776A native containing-function availability"
     },
+    "7083978625093f095f905b61": {
+      "build": null,
+      "candidate_family": "4d5a05854584493c29c9ad74",
+      "cause": "Reported by the 970 session coordinator: outdated test expectation since commit 985a91a; native 004843D1 supports the code. The review is not recorded in a file here; the test is unchanged.",
+      "classification": "observed-failure",
+      "normalized_signature": "Raw record VM: zero digit count still single raw erase",
+      "occurrences": {
+        "2491ac174b82f77ea9036a2a": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save970Opcodes/logs/view2.err",
+            "sha256": "ebc3f74cafb00eeb34ee5311e95f511401ba1b8f951368110bc0c8594d3bd35e"
+          },
+          "measurements": {
+            "context": "patched tree"
+          },
+          "raw_signature": "FAIL: System.InvalidOperationException: Raw record VM: zero digit count still single raw erase",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save970Chain/milestone970A.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "configured-view record VM",
+      "test": "NativeConfiguredViewVmTests RunRawRecordCommands (headless)"
+    },
     "7086dfe11f866f7f59db25e5": {
       "build": "CodexLoad899A",
       "candidate_family": "af981a48eea9f300bca0156a",
@@ -25708,6 +25734,32 @@
       "subsystem": "native-save-load/review",
       "test": "Save771 allocator wrapper review wrap correction"
     },
+    "897a2f01346531ae3006ad25": {
+      "build": null,
+      "candidate_family": "4cd25209f44afef14882d4ab",
+      "cause": null,
+      "classification": "observed-failure",
+      "normalized_signature": "Restore movie frame retirement failed before device release: Native bridge preparation timed out",
+      "occurrences": {
+        "6f311f22d1e59a31124416fe": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save970MenuLoad/logs/c2-field.txt",
+            "sha256": "547386900449d47dfae0fdf7ec37311510693cc0a852e2fc05a545d6524fd512"
+          },
+          "measurements": {
+            "context": "Save970MenuLoad final build c2, --save956:field first run under load; repeat alone c2-field-2 85 checks, 0 failures"
+          },
+          "raw_signature": "FAIL: Kamidori.Scripting.Sys4CanonicalMovieStack+ConstructionCleanupFailure: Movie construction and retirement both failed. (Restore movie frame retirement failed before device release.) (One or more errors occurred. (Movie preparation failed before joined retirement. (Native bridge preparation timed out.)))",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save970Chain/milestone970A.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "movie bridge retirement at closing",
+      "test": "Save968MapField headless --save956"
+    },
     "89d07bcc854051eec17f31ad": {
       "build": "6b17610b7745699e0a6b353387704be2d6ff10d1172c1ea72816b94685100161",
       "candidate_family": "db956a5cd2c130a627de18f6",
@@ -27769,6 +27821,32 @@
       "resolution": "unresolved",
       "subsystem": "workflow",
       "test": "880preparation bookkeeping"
+    },
+    "93ea6e5d052f340b03252809": {
+      "build": null,
+      "candidate_family": "4d5a05854584493c29c9ad74",
+      "cause": "Reported by the 970 session coordinator: outdated test expectation since commit 985a91a; native 004843D1 supports the code. The review is not recorded in a file here; the test is unchanged.",
+      "classification": "observed-failure",
+      "normalized_signature": "Raw record VM: zero digit count still single raw erase",
+      "occurrences": {
+        "18477311e4a3e9cd01213b25": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save970Opcodes/logs/base-view.err",
+            "sha256": "faf8aec5d39d9f37d2b59b253d441f55322327a86cd1180b3eea28627b6bfa86"
+          },
+          "measurements": {
+            "context": "unchanged base"
+          },
+          "raw_signature": "FAIL: System.InvalidOperationException: Raw record VM: zero digit count still single raw erase",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save970Chain/milestone970A.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "configured-view record VM",
+      "test": "NativeConfiguredViewVmTests RunRawRecordCommands (headless)"
     },
     "93f37711dba31bdf8d2aece4": {
       "build": null,
@@ -31767,6 +31845,32 @@
       "subsystem": "Arena687",
       "test": "CodexArena684User-20261023-130152-performance"
     },
+    "ab890d29ce770fe5b8c80bf7": {
+      "build": null,
+      "candidate_family": "ddac74fd132c65ac627411bc",
+      "cause": null,
+      "classification": "observed-failure",
+      "normalized_signature": "Restore movie frame retirement failed before device release: Native bridge preparation timed out",
+      "occurrences": {
+        "f3b2eead53077045b15ce00b": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save970MenuLoad/logs/b7-field.txt",
+            "sha256": "2b654f39b889602202f76b2744a7f4ee87de58065c752a734b4f53de5f6e65ad"
+          },
+          "measurements": {
+            "context": "Save970MenuLoad intermediate build b7"
+          },
+          "raw_signature": "FAIL: Kamidori.Scripting.Sys4CanonicalMovieStack+ConstructionCleanupFailure: Movie construction and retirement both failed. (Restore movie frame retirement failed before device release.) (One or more errors occurred. (Movie preparation failed before joined retirement. (Native bridge preparation timed out.) (Native bridge preparation timed out.)))",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save970Chain/milestone970A.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "movie bridge retirement at closing",
+      "test": "Save970MenuLoad headless --save956:menuload-field"
+    },
     "abaa09544fabc3730ae7d9d4": {
       "build": "ed6bda55ad55566d1c4e1af4498a0907fc2a7545a77a1651d08ac01026f402d3/50f84225828503552047bbc1e9c7fb0d9c9af521e702e436bedcced55b9efb8e",
       "candidate_family": null,
@@ -33975,6 +34079,32 @@
       "resolution": "unresolved",
       "subsystem": "Native save records723",
       "test": "save723 progress inspection"
+    },
+    "b583ebfda33be2c00ed39b18": {
+      "build": null,
+      "candidate_family": "8464231a1018bc40d489f11c",
+      "cause": null,
+      "classification": "observed-failure",
+      "normalized_signature": "damaged: the intact row is shown beside the damaged ones",
+      "occurrences": {
+        "680af8e15febab3a0a18b4a0": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save970MenuLoad/logs/b0-damaged.txt",
+            "sha256": "2f1f563a867a9cdd15ef396915efbfb0357a5ed45f23e683ba1f393a8afa8532"
+          },
+          "measurements": {
+            "context": "unchanged base"
+          },
+          "raw_signature": "damaged: the intact row is shown beside the damaged ones",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save970Chain/milestone970A.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-save-load",
+      "test": "Save970MenuLoad headless --save956:damaged"
     },
     "b59b01dcf60dd2b0f0ea485d": {
       "build": "none",
@@ -42919,6 +43049,32 @@
       "subsystem": "workflow",
       "test": "Save753 tooling runner-generation"
     },
+    "d00e93a5850fefa316dd0950": {
+      "build": null,
+      "candidate_family": "4d5a05854584493c29c9ad74",
+      "cause": "Reported by the 970 session coordinator: outdated test expectation since commit 985a91a; native 004843D1 supports the code. The review is not recorded in a file here; the test is unchanged.",
+      "classification": "observed-failure",
+      "normalized_signature": "Raw record VM: zero digit count still single raw erase",
+      "occurrences": {
+        "57acb7e688530827a6f46f03": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save970Opcodes/logs/matrices2.err",
+            "sha256": "ea71627c586d04871d9ccefe951907d200921b9a0026040961d71482de9a5d16"
+          },
+          "measurements": {
+            "context": "patched tree"
+          },
+          "raw_signature": "FAIL: System.InvalidOperationException: Raw record VM: zero digit count still single raw erase",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save970Chain/milestone970A.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "configured-view record VM",
+      "test": "NativeConfiguredViewVmTests RunRawRecordCommands (headless)"
+    },
     "d03b4df5cf6721a5caa1490a": {
       "build": null,
       "candidate_family": "6bef8c89c83d785c95e98dd5",
@@ -49176,6 +49332,32 @@
       "subsystem": "native PCM owner oracle build",
       "test": "NativePcmOwner427Build"
     },
+    "f5bd8e71f5d97e4f5069e16c": {
+      "build": null,
+      "candidate_family": "8464231a1018bc40d489f11c",
+      "cause": null,
+      "classification": "observed-failure",
+      "normalized_signature": "damaged: the intact row is shown beside the damaged ones",
+      "occurrences": {
+        "5a3818bdc6499704ea3df9fe": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save970MenuLoad/logs/b8-old-damaged.txt",
+            "sha256": "621eb06f0a8866c1566694c45064101d33c9d066990802a1edf8a649e9080b76"
+          },
+          "measurements": {
+            "context": "Save970MenuLoad build b8"
+          },
+          "raw_signature": "damaged: the intact row is shown beside the damaged ones",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save970Chain/milestone970A.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-save-load",
+      "test": "Save970MenuLoad headless --save956:damaged"
+    },
     "f5ce5bb5f6e78f83a5876566": {
       "build": "CodexEnhance706C",
       "candidate_family": "69a3caa592ecb47f393b08ba",
@@ -49554,6 +49736,32 @@
       "resolution": "unresolved",
       "subsystem": "performance",
       "test": "Save833 actual private first-frame and settled day action"
+    },
+    "f89010b703d177d4d4899f39": {
+      "build": null,
+      "candidate_family": "4d5a05854584493c29c9ad74",
+      "cause": "Reported by the 970 session coordinator: outdated test expectation since commit 985a91a; native 004843D1 supports the code. The review is not recorded in a file here; the test is unchanged.",
+      "classification": "observed-failure",
+      "normalized_signature": "Raw record VM: zero digit count still single raw erase",
+      "occurrences": {
+        "25eca821c75d7edfdd4ac46e": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save970Opcodes/logs/viewcp2.err",
+            "sha256": "6a603b8bea1c91a26772423d8cba678e063fdb5016a18b29a689d0841d5451f1"
+          },
+          "measurements": {
+            "context": "patched tree"
+          },
+          "raw_signature": "FAIL: System.InvalidOperationException: Raw record VM: zero digit count still single raw erase",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save970Chain/milestone970A.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "configured-view record VM",
+      "test": "NativeConfiguredViewVmTests RunRawRecordCommands (headless)"
     },
     "f8911592c5c33101f84fc539": {
       "build": null,
@@ -51284,6 +51492,7 @@
     "180415a5e500454d4f4a2b7c": "pinned",
     "181eb2a0d486a815e04181b7": "pinned",
     "1834c94c372acf5635d12a18": "pinned",
+    "18477311e4a3e9cd01213b25": "pinned",
     "184a159a51fda370f118cf98": "pinned",
     "1861225adfb0790d49f9b4ac": "pinned",
     "18805ca16419f48709b807d1": "pinned",
@@ -51364,6 +51573,7 @@
     "242c62e93e63577fb79eee3f": "pinned",
     "244fa6a3a965781c1e8c6d8b": "pinned",
     "247b20c4ae04eef9515f6e41": "pinned",
+    "2491ac174b82f77ea9036a2a": "pinned",
     "24c277f9836f5b2ee85f6503": "pinned",
     "24c93d7292760f0f5082f0de": "pinned",
     "251e01fdfdcd7c8b0e603965": "pinned",
@@ -51374,6 +51584,7 @@
     "25dd264a067fad24f069c4c8": "pinned",
     "25e1a860f48673cc5ed30ba1": "pinned",
     "25e28536a5cac7b7012d1a50": "pinned",
+    "25eca821c75d7edfdd4ac46e": "pinned",
     "26024d73dcae7e0cb08f8801": "pinned",
     "260eb58453760b5faa195291": "pinned",
     "261cf3550c3c6d1238b5386a": "pinned",
@@ -51735,6 +51946,7 @@
     "578a692e6bd76557b1e02d86": "pinned",
     "579e2b57a30728e24621081d": "pinned",
     "579fedb73789684b2abd8b8d": "pinned",
+    "57acb7e688530827a6f46f03": "pinned",
     "57e319c88ff36ef2452413c9": "pinned",
     "57e6e69403d0a030bc249c1c": "pinned",
     "5815a92fa6a2d6ed084dc6f7": "pinned",
@@ -51756,6 +51968,7 @@
     "59d6bab8ef3015ce2bb30360": "pinned",
     "5a2fde7571799bb96b57574b": "pinned",
     "5a334b8c1ea2e7ac32f26944": "pinned",
+    "5a3818bdc6499704ea3df9fe": "pinned",
     "5a78c750a62532c34d0f4939": "pinned",
     "5a9c4fbe0c11e287e7498106": "pinned",
     "5aa4ac7649f0dbf609c8c6dd": "pinned",
@@ -51855,6 +52068,7 @@
     "67a0c0e961392bb31332a3df": "pinned",
     "67c3a99a51632649ebe4f324": "pinned",
     "67e0a3b61c1426f716d95bfa": "pinned",
+    "680af8e15febab3a0a18b4a0": "pinned",
     "682053069eff917fd1b2f2fd": "pinned",
     "683dc4e81519d7f92ed96f0a": "pinned",
     "68532360b32c84f7d764243a": "pinned",
@@ -51912,6 +52126,7 @@
     "6ee53c3ac97ce32cd1204be2": "pinned",
     "6eeb229e55c9b2fb16f7aa05": "pinned",
     "6f1562624a1656c7cb6778e5": "pinned",
+    "6f311f22d1e59a31124416fe": "pinned",
     "6f660c7da3cb12e146b45870": "pinned",
     "6f7a9b06e7049095ed2602b1": "pinned",
     "6f8c2c8e75d5ee52732651ea": "pinned",
@@ -52850,6 +53065,7 @@
     "f364d2a8ffe8ecc20689814f": "pinned",
     "f3882046551bbd2acdc23f87": "pinned",
     "f3aab95d46b5e99d80fca891": "pinned",
+    "f3b2eead53077045b15ce00b": "pinned",
     "f3b96519ee67fc6f14b1ac9a": "pinned",
     "f3c6b7a5470c67bf436ad0f7": "pinned",
     "f3f4b5e9ed89015404b3db92": "pinned",
@@ -53114,6 +53330,7 @@
     "180415a5e500454d4f4a2b7c": "ffafa676904d0c6f5803ac68",
     "181eb2a0d486a815e04181b7": "3041cf8241d76ccc40291384",
     "1834c94c372acf5635d12a18": "52a2c9c52bee1d4a11903fe2",
+    "18477311e4a3e9cd01213b25": "93ea6e5d052f340b03252809",
     "184a159a51fda370f118cf98": "9b8466dd7966fd0d86960166",
     "1861225adfb0790d49f9b4ac": "eb60eaa875469a29e587dd8b",
     "18805ca16419f48709b807d1": "f6c22afbd040c12d4a5ea9d3",
@@ -53198,6 +53415,7 @@
     "244fa6a3a965781c1e8c6d8b": "65fe3b5e3263f5e04aea12f2",
     "24588bdaf1ae6f6326bd0c4b": "19cabd2019ca234f842bad1a",
     "247b20c4ae04eef9515f6e41": "85d7f6220f2526d42200f977",
+    "2491ac174b82f77ea9036a2a": "7083978625093f095f905b61",
     "24c277f9836f5b2ee85f6503": "9911a0d1eabef0a070c4050c",
     "24c93d7292760f0f5082f0de": "bf2657676952d3bcb5ec8ccb",
     "251e01fdfdcd7c8b0e603965": "8e06d76fde193f1809fcf5de",
@@ -53208,6 +53426,7 @@
     "25dd264a067fad24f069c4c8": "8861aca97b71abde37b549b3",
     "25e1a860f48673cc5ed30ba1": "280953d560b937b98307ecf5",
     "25e28536a5cac7b7012d1a50": "70ab0fb7f617f2b1b43b3e47",
+    "25eca821c75d7edfdd4ac46e": "f89010b703d177d4d4899f39",
     "26024d73dcae7e0cb08f8801": "628de865a244b3617f5138ae",
     "260eb58453760b5faa195291": "152b76fee22066f6d8512e4f",
     "261cf3550c3c6d1238b5386a": "b0db38433601978d233e7303",
@@ -53580,6 +53799,7 @@
     "578a692e6bd76557b1e02d86": "bcaf9e16c49e025c53ad8131",
     "579e2b57a30728e24621081d": "add406117f32d10151d388dc",
     "579fedb73789684b2abd8b8d": "e0df9f4172459a5ba6b80f0f",
+    "57acb7e688530827a6f46f03": "d00e93a5850fefa316dd0950",
     "57e319c88ff36ef2452413c9": "00e8380f0417f81720823c34",
     "57e6e69403d0a030bc249c1c": "f42769fe2e1442ba27be8d7a",
     "5815a92fa6a2d6ed084dc6f7": "3c41102e2c3e8feb67dc152c",
@@ -53602,6 +53822,7 @@
     "59d6bab8ef3015ce2bb30360": "aefb6542d8fc9a1e7da1e25c",
     "5a2fde7571799bb96b57574b": "be6dcaf8c65d15f93e27049e",
     "5a334b8c1ea2e7ac32f26944": "b52f48b916a5e0004b6e8c3e",
+    "5a3818bdc6499704ea3df9fe": "f5bd8e71f5d97e4f5069e16c",
     "5a78c750a62532c34d0f4939": "8027e14fb2c535632e070ec7",
     "5a9c4fbe0c11e287e7498106": "874ce542f55a1fbb5139491d",
     "5aa4ac7649f0dbf609c8c6dd": "b0262192ca16b8bd6c6e002d",
@@ -53707,6 +53928,7 @@
     "67a0c0e961392bb31332a3df": "c3486d9a74a57241658c8bbf",
     "67c3a99a51632649ebe4f324": "5c7dc19c5c0ee0a67a66c445",
     "67e0a3b61c1426f716d95bfa": "43a5c269bf9ac1096c267daa",
+    "680af8e15febab3a0a18b4a0": "b583ebfda33be2c00ed39b18",
     "682053069eff917fd1b2f2fd": "04c3953b50c493c50844a5f9",
     "683dc4e81519d7f92ed96f0a": "0378a87d4564d7408e17ea5d",
     "68532360b32c84f7d764243a": "6ebd07986c9f342b95349df1",
@@ -53766,6 +53988,7 @@
     "6ee53c3ac97ce32cd1204be2": "82856034c4fe461dba1daea9",
     "6eeb229e55c9b2fb16f7aa05": "67b7206a55b44e366035e1cb",
     "6f1562624a1656c7cb6778e5": "2d8bf4c68d0698594a177b13",
+    "6f311f22d1e59a31124416fe": "897a2f01346531ae3006ad25",
     "6f660c7da3cb12e146b45870": "4c5bdc823b07f0ce79e012db",
     "6f7a9b06e7049095ed2602b1": "80b7f898edd17a25ce733e75",
     "6f8c2c8e75d5ee52732651ea": "b56551d81f26530d9e3c319d",
@@ -54739,6 +54962,7 @@
     "f364d2a8ffe8ecc20689814f": "beb235e681315a67ed5b22c5",
     "f3882046551bbd2acdc23f87": "9f5e5f71512cb8d170336e19",
     "f3aab95d46b5e99d80fca891": "060d5fb5c044087f017186ef",
+    "f3b2eead53077045b15ce00b": "ab890d29ce770fe5b8c80bf7",
     "f3b96519ee67fc6f14b1ac9a": "808b3cb826cc3a32173336cb",
     "f3c6b7a5470c67bf436ad0f7": "b3d7ca9a09bf54b365888d78",
     "f3f4b5e9ed89015404b3db92": "ffa5906022f64b001d6d0f31",

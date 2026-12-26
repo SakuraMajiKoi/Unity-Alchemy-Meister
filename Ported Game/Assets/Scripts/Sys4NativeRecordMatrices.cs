@@ -102,13 +102,19 @@ internal sealed partial class Sys4NativeRecordMatrices
     internal bool SetTimedRotation(int delay,int duration,float x,float y,float z,float degrees)
     {
         if((record[0]&1)==0)return false;
-        GenerateRotation(x,y,z,degrees);
-        Array.Copy(rotationScratch,0,record,0x12c/4,16);
+        WriteTimedRotation(record,rotationScratch,rotationPrimitives,delay,duration,x,y,z,degrees);
+        manager.MarkCommandCreated();manager.ReportOtherManagerPending(true);return true;
+    }
+    // The words of a timed rotation: 0x21F in an ordinary record and 00479020 (0x22E) in the embedded view record.
+    internal static void WriteTimedRotation(uint[] record,uint[] scratch,float[] primitives,int delay,int duration,float x,float y,float z,float degrees)
+    {
+        // Generate first: unsupported arithmetic cannot alter the record.
+        Sys4NativeRotationMath.Matrix24(scratch,0,x,y,z,Sys4NativeRotationMath.Radians24(degrees),primitives);
+        Array.Copy(scratch,0,record,0x12c/4,16);
         record[0x1f8/4]=Raw(x);record[0x1fc/4]=Raw(y);record[0x200/4]=Raw(z);
         record[0x208/4]=Raw(degrees);record[0x68/4]=1;
         record[0]|=2;record[0x34/4]=0;
         record[0x40/4]=unchecked((uint)delay);record[0x54/4]=unchecked((uint)duration);
-        manager.MarkCommandCreated();manager.ReportOtherManagerPending(true);return true;
     }
     private bool SetTimed(int delay,int duration,float x,float y,float z,bool scale)
     {
@@ -142,7 +148,7 @@ internal sealed partial class Sys4NativeRecordMatrices
         var force=manager.ForceAppliesToRecord(unchecked((int)record[0x2d0/4]));
         var pending=PrepareColor(capturedClock,force);
         pending|=PrepareChannel(capturedClock,force,0x3c,0x50,0x6c,0xac,0);
-        pending|=PrepareRotation(capturedClock,force);
+        pending|=PrepareRotation(record,prepared,rotationScratch,rotationPrimitives,capturedClock,force);
         pending|=PrepareChannel(capturedClock,force,0x44,0x58,0x16c,0x1ac,32);
         pending|=PrepareAtlas(capturedClock,force);
         if(!pending){record[0]&=~2u;record[0x2d0/4]&=~1u;record[0x34/4]=0;}
@@ -173,7 +179,8 @@ internal sealed partial class Sys4NativeRecordMatrices
         record[0x38/4]=record[0x4c/4]=0;
         record[0x60/4]=record[0x64/4];record[0x64/4]=uint.MaxValue;argb=record[0x60/4];return false;
     }
-    private bool PrepareRotation(uint clock,bool force)
+    //00479170 rotation channel. 004864E0 passes an ordinary record,0047D450 the embedded view record (+430).
+    internal static bool PrepareRotation(uint[] record,uint[] prepared,uint[] rotationScratch,float[] rotationPrimitives,uint clock,bool force)
     {
         var duration=unchecked((int)record[0x54/4]);if(duration<=0)return false;
         var delayed=unchecked(record[0x34/4]+record[0x40/4]);var end=unchecked(delayed+(uint)duration);

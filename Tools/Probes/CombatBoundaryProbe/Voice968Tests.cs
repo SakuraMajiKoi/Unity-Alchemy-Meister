@@ -50,7 +50,7 @@ internal static class Voice968Tests
     }
     private static Exception? Throws(Action a){try{a();return null;}catch(TargetInvocationException e){return e.InnerException;}catch(Exception e){return e;}}
 
-    internal static void Rules()
+    internal static void Rules(string root)
     {
         // A failed load: resource closed, 10007, no field, history or Auto word written. The stored word is cleared before (0041E6A0), and kept by a stored voice that throws.
         {
@@ -98,9 +98,64 @@ internal static class Voice968Tests
             Check(!vm.DelayedVoiceState.Advance(1000,v,vm.AudioState)&&!vm.DelayedVoiceState.Advance(1049,v,vm.AudioState),"delay runs");Check(vm.DelayedVoiceState.Advance(1050,v,vm.AudioState),"delay over");Same(events,"open 44;load;gain 8000;start 0","delayed voice");
             v.LowerMusic968(vm.AudioState,vm.TransitionState);v.ApplyDelayedPlaybackActivity();Check((vm.TransitionState.NativeControlFlags&0x4000)!=0&&v.NativeField72094==1&&v.NativeField7208C==1&&v.NativeField14934==0,"00411C8A..00411CC6");
         }
-        Queries();Auto();Order();
+        Queries();Auto();Order();Ahead(root);Workers();
         foreach(string f in failures)Console.WriteLine("FAIL "+f);if(failures.Count!=0)throw new InvalidDataException("Voice968: "+failures.Count+" of "+checks+" checks failed");
         Console.WriteLine("PASS968_VOICE_RULES checks="+checks);
+    }
+    // 970: which voices are asked for ahead, and when. Reflection, so that the same test runs on the state before 970.
+    private static (Action<Sys4Script,int> Prepare,Action<Sys4Script,int> At,List<int[]> Asked) AheadOf(Sys4Vm vm)
+    {
+        var asked=new List<int[]>();var type=typeof(Sys4CanonicalVoiceAhead968);var make=type.GetConstructors(Any).Single(c=>c.GetParameters()[0].ParameterType==typeof(Sys4Vm));
+        object want=make.GetParameters()[1].ParameterType==typeof(Action<IEnumerable<int>>)?(Action<IEnumerable<int>>)(ids=>asked.Add(ids.ToArray())):(Action<IEnumerable<int>,int>)((ids,_)=>asked.Add(ids.ToArray()));
+        var ahead=make.Invoke(new[]{vm,want,(Func<Sys4Script,string?>)(_=>null)});var before=type.GetMethod("Before",Any)!;
+        return((script,place)=>type.GetMethod("PrepareStory",Any)!.Invoke(ahead,new object[]{script,place}),(script,at)=>{if(!script.TryGetInstruction(at,out var i))throw new InvalidDataException("no command at "+at.ToString("X"));before.Invoke(ahead,new object[]{script,i});},asked);
+    }
+    private static void Ahead(string root)
+    {
+        // The reproduced case: save 5, story 10175 (SC1100), event 1109. Its first voice is 4F at 160D8; the wait before it is at 15F60.
+        const uint Event=0xFEC10;var vfs=new Kamidori.Vfs.LegacyGameVfs(Path.Combine(root,"Ported Game/Original Game"),Path.Combine(root,"Ported Game/Mods"),Path.Combine(root,"Ported Game/Remaster"));
+        var story=Sys4ScriptParser.Parse(vfs.ResolveNumeric(10175).ReadAllBytes());Check(story.TryGetInstruction(0x160D8,out var voice)&&voice.Opcode==0xC4&&voice.Argument(0).RawValue==0x4F&&story.TryGetInstruction(0x15F60,out var wait)&&wait.Opcode==0x72,"SC1100 is the known script");
+        {
+            var vm=new Sys4Vm();vm.VoiceTextPlaybackState.NativeField14914=1;vm.SetGlobalInteger(Event,1109);var a=AheadOf(vm);
+            a.Prepare(story,-1);Check(a.Asked.Count==1&&a.Asked[0].Length>0&&a.Asked[0][0]==0x4F,"the story call asks for the first voice of its event: "+Ids(a.Asked));a.Asked.Clear();
+            a.At(story,story.Instructions[0].ByteOffset);Check(a.Asked.Count==1&&a.Asked[0][0]==0x4F,"the entry asks for the first voice of its event: "+Ids(a.Asked));a.Asked.Clear();
+            a.At(story,0x15F60);Check(a.Asked.Count==1&&a.Asked[0].Length>0&&a.Asked[0][0]==0x4F,"the wait before the voice asks for it: "+Ids(a.Asked));a.Asked.Clear();
+            a.At(story,0x15F60);Check(a.Asked.Count==0,"the same wait asks once");
+            vm.VoiceTextPlaybackState.NativeField14914=0;a.At(story,story.Instructions[0].ByteOffset);a.At(story,0x157A4);Check(a.Asked.Count==0,"voice off: nothing is asked for");
+        }
+        // Small scripts: a choice, a call and its return, a computed target, a loop, a skipped voice.
+        {
+            var code=new List<(uint Op,(uint Type,uint Value)[] Args)>();var at=new List<int>();int next=Sys4Header.Size;
+            void Op(uint op,params (uint,uint)[] args){code.Add((op,args));at.Add(next);next+=4+args.Length*8;}
+            // 0 wait; 1 branch on a local: 2.. or 5..; both sides meet at 8, which calls 11 and ends.
+            int[] size={12,28,12,12,12,12,12,12,12,12,4,12,4};int[] place=new int[size.Length];for(int n=0,p=Sys4Header.Size;n<size.Length;p+=size[n++])place[n]=p;uint W(int n)=>(uint)((place[n]-Sys4Header.Size)/4);
+            Op(0x72,(0,0));Op(0xA0,(9,0),(0,W(2)),(0,W(5)));Op(0xC4,(0,101));Op(0xC4,(0,102));Op(0x8C,(0,W(8)));Op(0xC4,(0,201));Op(0xC4,(0,202));Op(0x72,(0,0));Op(0x8F,(0,W(11)));Op(0xC4,(0,301));Op(0x2);Op(0xC4,(0,401));Op(0x5);
+            Check(at.SequenceEqual(place),"test layout");var header=new byte[60];System.Text.Encoding.ASCII.GetBytes("SYS4433").CopyTo(header,0);header[32]=28;
+            var script=new Sys4Script(Sys4Header.Parse(header),code.Select((c,n)=>new Sys4Instruction(place[n],c.Op,"x",c.Args.Select(x=>new Sys4Argument(x.Type,x.Value)).ToArray())).ToArray(),next);
+            var vm=new Sys4Vm();vm.VoiceTextPlaybackState.NativeField14914=1;var a=AheadOf(vm);
+            a.At(script,place[0]);Check(a.Asked.Count==1&&a.Asked[0].Take(2).Order().SequenceEqual(new[]{101,201})&&a.Asked[0].Order().SequenceEqual(new[]{101,102,201,202,301,401}),"a choice asks for both sides, the nearest first: "+Ids(a.Asked));a.Asked.Clear();
+            a.At(script,place[5]);Check(a.Asked.Count==1&&!a.Asked[0].Contains(101)&&a.Asked[0][0]==202,"after the choice only its side: "+Ids(a.Asked));a.Asked.Clear();
+            a.At(script,place[7]);Check(a.Asked.Count==1&&a.Asked[0].SequenceEqual(new[]{401,301}),"a call and the place behind it: "+Ids(a.Asked));a.Asked.Clear();
+            // Inside the called part the return place counts.
+            var stack=(Sys4IntegerReturnStack)typeof(Sys4Vm).GetField("_returnStack",Any)!.GetValue(vm)!;stack.Push(place[9]);a.At(script,place[11]);Check(a.Asked.Count==1&&a.Asked[0].Contains(301),"the end of a called part leads to its caller: "+Ids(a.Asked));stack.Pop();a.Asked.Clear();
+            vm.NativeHostFlagsA5198=0x08000000;a.At(script,place[9]);Check(a.Asked.Count==1&&a.Asked[0].SequenceEqual(new[]{301}),"a voice stored by a skip is prepared: "+Ids(a.Asked));
+        }
+    }
+    private static string Ids(List<int[]> asked)=>string.Join(" | ",asked.Select(x=>string.Join(",",x.Select(id=>id.ToString("X")))));
+    // A voice that is needed now starts before the ones that can follow, never beside two of them; a failed preparation leaves the command its live codec.
+    private static void Workers()
+    {
+        var started=new List<int>();using var hold=new ManualResetEventSlim();int made=0;
+        var protocol=new Sys4NativeSoundBankProtocol((_,_)=>{},(_,_)=>{},(_,_)=>0);var bank=new Sys4NativeDirectSoundBank(protocol,_=>{});
+        var streams=new Sys4NativeOggPreparedStreams(()=>{Interlocked.Increment(ref made);throw new InvalidOperationException("no codec in this test");},_=>{});
+        streams.AttachVoices968(id=>{lock(started)started.Add(id);hold.Wait(10000);return new Sys4NativePcmResource(id,"synthetic",new byte[]{79,103,103,83});},bank);
+        int Started(){lock(started)return started.Count;}var want=typeof(Sys4NativeOggPreparedStreams).GetMethod("WantVoices968",Any)!;
+        // As the play command does it: the hook asks for the next voices, then the command loads its own.
+        want.Invoke(streams,want.GetParameters().Length==1?new object[]{new[]{11,12,13}}:new object[]{new[]{11,12,13},10});Exception? live=null;var load=Task.Run(()=>live=Throws(()=>streams.CreateVoice968(10)));
+        SpinWait.SpinUntil(()=>{lock(started)return started.Contains(10)&&started.Count>=2;},5000);Thread.Sleep(100);int beside;lock(started)beside=started.Count;
+        Check(started.Contains(10)&&beside==2,"the needed voice and one other are in work: "+string.Join(",",started));Check(streams.Unforeseen968==1,"it counts as unforeseen");
+        hold.Set();Check(load.Wait(10000)&&live is InvalidOperationException&&live.Message=="no codec in this test"&&streams.Direct968==1,"a failed preparation leaves the live codec to the command: "+live);
+        SpinWait.SpinUntil(()=>streams.VoicesIdle968,5000);Check(streams.VoicesIdle968&&Started()==4&&streams.Replayed968==0,"the others follow");streams.Dispose();Check(streams.RetirementCompleted,"retired");
     }
     private static int Local(Sys4Vm vm,uint op)
     {

@@ -3,7 +3,7 @@ using System;
 
 namespace Kamidori.Scripting
 {
-// Embedded record430 and raw signed428/42C. Reached scale/translation state only.
+// Embedded record430 and raw signed428/42C. Reached scale/rotation/translation state only.
 // Pivot/window adjustment and matrix composition must be separately prepared.
 // Opt-in typed VM binding; no production factory. Ordinary FIELD preview retains legacy policy.
 internal sealed partial class Sys4NativeConfiguredViewState
@@ -11,6 +11,8 @@ internal sealed partial class Sys4NativeConfiguredViewState
     private readonly Sys4NativeGraphicsWaitState manager;
     private readonly uint[] record=new uint[185];
     private readonly uint[] prepared=new uint[48];
+    private readonly uint[] rotationScratch=new uint[16];
+    private readonly float[] rotationPrimitives=new float[5];
     internal int First428 {get;private set;}
     internal int Count42C {get;private set;}
     internal Sys4NativeConfiguredViewState(Sys4NativeGraphicsWaitState manager)
@@ -61,6 +63,12 @@ internal sealed partial class Sys4NativeConfiguredViewState
     }
     internal void SetTimedScale(int delay,int duration,float x,float y,float z)=>SetTimed(delay,duration,x,y,z,true);
     internal void SetTimedTranslation(int delay,int duration,float x,float y,float z)=>SetTimed(delay,duration,x,y,z,false);
+    //00479020 (0x22E): the words of 0x21F in the embedded record, without a test of the active bit.
+    internal void SetTimedRotation(int delay,int duration,float x,float y,float z,float degrees)
+    {
+        Sys4NativeRecordMatrices.WriteTimedRotation(record,rotationScratch,rotationPrimitives,delay,duration,x,y,z,degrees);
+        manager.MarkCommandCreated();manager.ReportOtherManagerPending(true);
+    }
 
     internal bool PrepareFiniteMatrices(uint clock)
     {
@@ -68,8 +76,8 @@ internal sealed partial class Sys4NativeConfiguredViewState
             throw new InvalidOperationException("Configured view requires active captured graphics manager.");
         if(Count42C==0)return false;
         var finite=(record[0]&2)!=0;
-        if(finite&&(unchecked((int)record[0x4c/4])>0||unchecked((int)record[0x54/4])>0||unchecked((int)record[0x5c/4])>0))
-            throw new NotSupportedException("Configured view color/rotation/atlas requires separate channel recovery.");
+        if(finite&&(unchecked((int)record[0x4c/4])>0||unchecked((int)record[0x5c/4])>0))
+            throw new NotSupportedException("Configured view color/atlas requires separate channel recovery.");
         Array.Copy(record,0x6c/4,prepared,0,16);
         Array.Copy(record,0xec/4,prepared,16,16);
         Array.Copy(record,0x16c/4,prepared,32,16);
@@ -77,6 +85,7 @@ internal sealed partial class Sys4NativeConfiguredViewState
         if(record[0x34/4]==0)record[0x34/4]=clock;
         var force=manager.ForceAppliesToRecord(unchecked((int)record[0x2d0/4]));
         var pending=PrepareChannel(clock,force,0x3c,0x50,0x6c,0xac,0);
+        pending|=Sys4NativeRecordMatrices.PrepareRotation(record,prepared,rotationScratch,rotationPrimitives,clock,force);
         pending|=PrepareChannel(clock,force,0x44,0x58,0x16c,0x1ac,32);
         if(!pending){record[0]&=~2u;record[0x2d0/4]&=~1u;record[0x34/4]=0;}
         manager.ReportEmbeddedFiniteRecord(pending&&(record[0x2d0/4]&1)==0);

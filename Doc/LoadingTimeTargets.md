@@ -52,6 +52,22 @@ Eight focused player runs, one run per route, test raster library, private deskt
 
 The load is one long update (SAVE.BIN@2D28, 1.14 to 1.61 s); see `Doc/FrameBudgetLedger.md`, FB-615. No load meets the target and no target is closed.
 
+## State of build CodexLoad970A, 26 December 2026
+
+Three focused player runs (TownA, StoryA, MenuLoadA), one run each, test raster library, private desktop, quiet OS session, processor load before the players 17 to 20 %: comparison evidence, not user acceptance. The user has not tested 970A. Source: `Tools/Artifacts/Save970Chain/logs/times-final.txt` (SHA-256 `f8431899a293e52c1e672b865337572875293d68c9e780e065d8ccbcf184816d`) and `Tools/Artifacts/Save970Chain/milestone970A.json`.
+
+| Path (TownA) | Target | 970A | 969B | Result |
+|---|---|---|---|---|
+| Process start to Title | about 5 s (decision of 24 December) | 8.71 s | 10.03 s | missed |
+| First load, click to controllable | 1.98 s | 2.63 s | 2.56 s | missed |
+| Save, click to controllable | none set | 1.62 s | 1.58 s | measured |
+| Reload of the own save | 1.98 s | 2.56 s | 2.45 s | missed |
+
+- Load from the System menu out of Town (MenuLoadA): 2.67 and 2.70 s (load update 1.44 and 1.46 s); the first load of that run from the Title 2.72 s. All miss 1.98 s. Saves of that run 1.62, 1.51 and 1.54 s.
+- StoryA: start to Title 8.16 s, load into the story 2.80 s (misses 1.98 s), save 1.61 s.
+- Workshop, Map and Field loads from the System menu ran headless only; no time.
+- Every measured load misses the 1.98 s target. Test raster and private desktop: not the shipped raster library, not a visible window, not user timings.
+
 ## Targets and state of build CodexLoad964F
 
 Times are from the seven focused players of 24 December 2026 (test raster library, private desktop).

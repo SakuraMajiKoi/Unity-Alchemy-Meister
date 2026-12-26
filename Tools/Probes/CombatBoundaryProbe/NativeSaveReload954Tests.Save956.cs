@@ -47,6 +47,7 @@ internal static partial class NativeSaveReload954Tests
                 report["process1"]=a with{Failures=Array.Empty<string>()};
             }
         }
+        else if(part.StartsWith(Menu970,StringComparison.Ordinal)){if(Start956(root,output,part,Path.Combine(output,"Tools","Artifacts",part),c) is {} loads)report[part]=loads with{Failures=Array.Empty<string>()};}
         else if(part.StartsWith("frames964-",StringComparison.Ordinal))Frames964(root,output,part,c,report);
         else if(part is "failures" or "quit" or "restart" or "loadmenu" or "title" or "pictures" or "notice" or "damaged" or "stop")
         {
@@ -73,34 +74,36 @@ internal static partial class NativeSaveReload954Tests
     }
 
     // One session of the process: its own menu, one input route, host passes.
-    private sealed class Play956:IDisposable
+    private sealed partial class Play956:IDisposable
     {
-        internal readonly Session Session;internal CanonicalSave956 Route;private Sys4InputSnapshot input=Sys4InputSnapshot.AvailableIdle;
+        internal readonly Session Session;private readonly Action<Sys4CanonicalSession> Setup970;internal CanonicalSave956 Route;private Sys4InputSnapshot input=Sys4InputSnapshot.AvailableIdle;
         internal string Folder968="";internal readonly List<string> Effects=new();internal int Shown,HeldPasses;internal Sys4VmTrace? Reset; // The pass that ended with 009.
         internal int[] AtSave=Array.Empty<int>(); // Saved integers while the last 19E was held.
         internal Held968? Held; // 968: shared words, names and random states of the last held 19E.
         internal Sys4Vm Vm=>Session.Vm;internal Sys4CanonicalSession Live=>Session.Client.Session;internal Sys4CanonicalSaveOwner956 Owner=>Live.SaveOwner956!;
-        internal Play956(string root,string output,string name,byte[] file,Saves saves,byte[] index,bool town,Action<Sys4CanonicalSession>? early=null,Action<Sys4CanonicalSession,Sys4Script>? loadMenu=null,bool sceneSafety964=false)
+        internal Play956(string root,string output,string name,byte[] file,Saves saves,byte[] index,bool town,Action<Sys4CanonicalSession>? early=null,Action<Sys4CanonicalSession,Sys4Script>? loadMenu=null,bool sceneSafety964=false,bool menuLoad970=false)
         {
-            Folder968=saves.DirectoryPath;Session=new Session(root,output,name,file,saves.CopyIni(),null!,null!,null,null,"",town,saves.TakeProfile(),s=>
+            Folder968=saves.DirectoryPath;Saves970=saves;Setup970=s=>
             {
                 early?.Invoke(s);var save=Sys4CanonicalSaveListingGuard.ValidateSource(s.Closure[Sys4CanonicalSaveListingGuard.Field].Script,s.Closure[Sys4CanonicalSaveListingGuard.Save]);
                 var bridge=s.RestoreInputBridge834!;bridge.EnableFieldGuard(s.Core.Vm,s.Closure[Sys4CanonicalSaveListingGuard.Field].Script);bridge.EnableSaveListing(save);bridge.SuppressEnteringConfirm834();
                 if(loadMenu!=null){loadMenu(s,save);return;}
-                Sys4CanonicalSaveCaller956.Attach(s,save,saves,1,index);
+                Sys4CanonicalSaveCaller956.Attach(s,save,saves,1,index,menuLoad970?Load970:null);
                 s.Core.Vm.ManagedInstruction+=(source,i)=>{if(ReferenceEquals(source,save)&&Sys4CanonicalSaveListingGuard.Forbidden(i)&&i.Opcode!=0x1AF)Effects.Add(i.Opcode.ToString("X")+"@"+i.ByteOffset.ToString("X"));if(ReferenceEquals(source,save)&&i.Opcode==0x1AF)Shown++;};
-            },sceneSafety964);
+            };
+            Session=new Session(root,output,name,file,saves.CopyIni(),null!,null!,null,null,"",town,saves.TakeProfile(),Setup970,sceneSafety964);
             Live.Clock!.StopRecordingForDevelopmentLive();
-            Route=loadMenu!=null?null!:new CanonicalSave956(Live,s=>input=s,()=>Live.RestoreNativePresents827);
+            Route=loadMenu!=null?null!:new CanonicalSave956(Live,Send970,()=>Live.RestoreNativePresents827);
         }
         // 964: after the mode changed in play, the route of the current screen.
-        internal void Reroute964(){Route.Dispose();Route=new CanonicalSave956(Live,s=>input=s,()=>Live.RestoreNativePresents827);}
+        internal void Reroute964(){Route.Dispose();Route=new CanonicalSave956(Live,Send970,()=>Live.RestoreNativePresents827);}
         internal Sys4VmTrace Pass()
         {
             var game=Session.Client.Game;var tick=game.Tick(game.CanonicalWorkPending?default:Live.RestoreInputBridge834!.Observe(input));var t=tick.Trace;
             if(Vm.EngineResetRequested&&t.StopLabel=="native-engine-reset"){Reset=t;return t;}
+            if(t.StopLabel==Sys4Vm.NativeLoadHandoffLabel834){Handoff970=true;return t;}
             if(tick.Status!=GameTickStatus.Advanced)throw new InvalidOperationException("Save956 stopped: "+t.ActiveScriptName+"/"+t.StopByteOffset.ToString("X")+"/"+t.StopLabel);
-            if(t.StopLabel==Sys4Vm.NativeSaveCaptureLabel945){HeldPasses++;AtSave=Live956(this);Held968.Observe(this);}
+            if(t.StopLabel==Sys4Vm.NativeSaveCaptureLabel945){HeldPasses++;AtSave=Live956(this);if(Setup970!=null)Strings970=new(NativeSaveLive948Tests.Get<Dictionary<uint,string>>(Vm,"_globalStrings"));Held968.Observe(this);}
             if(!game.CanonicalWorkPending)game.PresentCanonicalFrame();
             if(t.FrameExecutedInstructionCount==0||Sys4CanonicalFrameHost.IsBlockedHostPass(t))Thread.Sleep(1);
             return t;
@@ -111,7 +114,7 @@ internal static partial class NativeSaveReload954Tests
             while(!done())
             {
                 if(clock.Elapsed.TotalSeconds>90)throw new TimeoutException("Save956 "+what+": "+string.Join(" ",seen.TakeLast(24)));
-                var t=Pass();Route.Step(t);string at=t.ActiveScriptName+"/"+t.StopByteOffset.ToString("X");if(seen.Count==0||!seen.TakeLast(6).Contains(at))seen.Add(at);
+                var t=Pass();if(!Handoff970)Route.Step(t);string at=t.ActiveScriptName+"/"+t.StopByteOffset.ToString("X");if(seen.Count==0||!seen.TakeLast(6).Contains(at))seen.Add(at);
             }
         }
         internal void Input(Sys4InputSnapshot value)=>input=value;
@@ -139,6 +142,7 @@ internal static partial class NativeSaveReload954Tests
 
     private static void Child956(string root,string output,string kind,string folder,string result)
     {
+        if(kind.StartsWith(Menu970,StringComparison.Ordinal)){MenuLoadChild970(root,output,kind,folder,result);return;}
         if(kind.StartsWith("stage-",StringComparison.Ordinal)){StageChild968(root,output,kind,folder,result);return;}
         if(kind.StartsWith("frames964-",StringComparison.Ordinal)){FramesChild964(root,output,kind,folder,result);return;}
         var watch=Stopwatch.StartNew();var c=new S.Checks();checks.Clear();failures.Clear();var log=new List<string>();

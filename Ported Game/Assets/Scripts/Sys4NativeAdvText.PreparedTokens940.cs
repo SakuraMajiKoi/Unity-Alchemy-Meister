@@ -39,7 +39,7 @@ internal sealed partial class Sys4NativeAdvText
             if(token.Wide)
             {
                 if(packetIds.ContainsKey((nodeId,code)))continue;
-                if(code==0x8140)throw new NotSupportedException("Native ADV full-width blank 8140 (460250 special case) remains unrecovered.");
+                if(DrawsNothing970(code))continue;
                 var current=inputs??=batch.Inputs(nodeId,node);
                 var templates=batch.Templates953(current,true,shared.Format);
                 if(templates.TryGetValue(code,out var wide))batch.TemplateHits953++;

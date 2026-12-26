@@ -16,6 +16,9 @@ internal sealed class Sys4CanonicalDevelopmentInput:ISys4NativeDeviceInputHost,I
     private bool guardedLoad736;
     private bool guardedSave945,saveMenu956;
     private Func<int,bool>? ownLoads956; // Not null: rows of the own save folder decide by their inspected slot.
+    private Func<int,bool>? menuLoads970; // Not null: the save menu of 956 also loads; FD40F decides which side is open.
+    private Func<int,Func<bool>?>? refusedLoad970; // Told about a pressed, listed slot that is refused; returns whether its notice was answered.
+    private Func<bool>? notice970;private bool entering970;
     private int guardedLoadSlot837=Sys4CanonicalLoadCaller736.SafeTownSlot;
     internal bool SaveInputBound736=>fieldGuard&&vm!=null&&save!=null;
     internal int GuardConfirmations{get;private set;}
@@ -25,6 +28,10 @@ internal sealed class Sys4CanonicalDevelopmentInput:ISys4NativeDeviceInputHost,I
     // Opt-in restore handover uses the existing denied-gesture release latch:
     // the selecting Title/SAVE confirmation is not a Town confirmation.
     internal void SuppressEnteringConfirm834(){deniedGesture=true;}
+    // 970: into a session that replaces a running one, no button or key at all is carried over; everything has to be released once.
+    internal void SuppressEntering970(){deniedGesture=true;entering970=true;}
+    // 970: until the notice is answered the script gets no input; afterwards the press that answered it does not count.
+    internal void HoldForNotice970(Func<bool>? answered){if(answered!=null)notice970=answered;}
     internal void AttachLive(ISys4NativeDeviceInputHost window,Sys4Vm vm,Sys4Script field)
     {if(live)throw new InvalidOperationException("Development input handoff is one-shot.");EnableFieldGuard(vm,field);source=window;live=true;}
     // Activate at the authored FIELD boundary, before diagnostic menu input as
@@ -60,12 +67,12 @@ internal sealed class Sys4CanonicalDevelopmentInput:ISys4NativeDeviceInputHost,I
             throw new InvalidOperationException("Save945 requires its exclusive prebound same-owner capture-only policy.");
         guardedSave945=true;
     }
-    // 956: every numbered row of the authored Save menu, in this restored session.
-    internal void EnableSaveMenu956(Sys4Vm owner,Sys4Script script)
+    // 956: every numbered row of the authored Save menu, in this restored session. 970: loads also opens the rows of its Load side.
+    internal void EnableSaveMenu956(Sys4Vm owner,Sys4Script script,Func<int,bool>? loads=null,Func<int,Func<bool>?>? refused=null)
     {
         if(!SaveInputBound736||guardedLoad736||guardedSave945||saveMenu956||ownLoads956!=null||!ReferenceEquals(vm,owner)||!ReferenceEquals(save,script)||!owner.OwnsSaveMenu956(script))
             throw new InvalidOperationException("Save956 requires its exclusive prebound same-owner policy.");
-        saveMenu956=true;
+        saveMenu956=true;menuLoads970=loads;refusedLoad970=refused;
     }
     // 956: Title Load of the own save folder. admits inspects the pressed slot.
     internal void EnableOwnLoads956(Sys4Vm owner,Sys4Script script,Func<int,bool> admits)
@@ -96,7 +103,7 @@ internal sealed class Sys4CanonicalDevelopmentInput:ISys4NativeDeviceInputHost,I
         return -1;
     }
     // Pointer hit and the script's current selection L14A must both be a page tab, cancel or nothing.
-    private bool AllowedSave(int hit)=>saveMenu956?Sys4CanonicalSaveCaller956.SaveEntryAllowed(vm!,hit):ownLoads956!=null?Sys4CanonicalSaveCaller956.LoadEntryAllowed(vm!,hit,ownLoads956):guardedSave945?Sys4CanonicalSaveCaller945.EntryAllowed(vm!,hit):guardedLoad736?Sys4CanonicalLoadCaller736.EntryAllowed(vm!,hit,guardedLoadSlot837):SaveEntryAllowed(hit);
+    private bool AllowedSave(int hit)=>saveMenu956?Sys4CanonicalSaveCaller956.MenuEntryAllowed(vm!,hit,menuLoads970):ownLoads956!=null?Sys4CanonicalSaveCaller956.LoadEntryAllowed(vm!,hit,ownLoads956):guardedSave945?Sys4CanonicalSaveCaller945.EntryAllowed(vm!,hit):guardedLoad736?Sys4CanonicalLoadCaller736.EntryAllowed(vm!,hit,guardedLoadSlot837):SaveEntryAllowed(hit);
     private bool DeniedSave()=>InSave()&&(!AllowedSave(SaveHit())||vm!.TryGetLocalInteger(0x14A,out var selected)&&!AllowedSave(selected));
     private bool DeniedFocus()=>save==null&&fieldGuard&&vm!.IsExecutingScript(field!)&&vm.TryGetLocalInteger(0x2F57,out var focus)&&(focus==13||focus==14);
     private bool DeniedPointer()
@@ -114,11 +121,17 @@ internal sealed class Sys4CanonicalDevelopmentInput:ISys4NativeDeviceInputHost,I
     // Inside SAVE only cancel/right (actions 5,6), neutral (10) and an allowed confirm (4) pass; other
     // keyboard/joystick actions (directional selection) are dropped: no slot can be selected or applied.
     private const uint SaveAllowedActions=(1u<<4)|(1u<<5)|(1u<<6)|(1u<<10);
+    private void Deny()
+    {
+        deniedGesture=true;DeniedGestures++;
+        if(refusedLoad970!=null&&InSave()&&Sys4CanonicalSaveCaller956.ListedLoad970(vm!,SaveHit()) is var slot&&slot>=0)HoldForNotice970(refusedLoad970(slot));
+    }
     private uint Filter(uint value,bool raw=false)
     {
+        if(entering970||notice970!=null)return 0;
         if(!raw&&InSave())value&=SaveAllowedActions;
         var bit=raw?1u:0x10u;
-        if((value&bit)!=0&&!deniedGesture&&(DeniedFocus()||DeniedPointer())){deniedGesture=true;DeniedGestures++;}
+        if((value&bit)!=0&&!deniedGesture&&(DeniedFocus()||DeniedPointer())){Deny();if(notice970!=null)return 0;}
         return deniedGesture?(raw?0:value&~bit):value;
     }
     internal Sys4InputSnapshot Observe(Sys4InputSnapshot value)
@@ -126,7 +139,14 @@ internal sealed class Sys4CanonicalDevelopmentInput:ISys4NativeDeviceInputHost,I
         pointerX=value.CursorX;pointerY=value.CursorY;
         var confirmDown=value.SwapMouseButtons?value.PhysicalRightButtonDown:value.PhysicalLeftButtonDown;
         if(fieldGuard&&confirmDown)GuardConfirmations++;
-        if(confirmDown&&!deniedGesture&&(DeniedFocus()||DeniedPointer())){deniedGesture=true;DeniedGestures++;}
+        if(notice970!=null&&notice970())notice970=null;
+        if(notice970!=null||entering970)
+        {
+            deniedGesture=true;bool released=!value.PhysicalLeftButtonDown&&!value.PhysicalRightButtonDown&&source.ReadHeldActionMask()==0;source.ConsumeEdges();
+            if(notice970==null&&released)deniedGesture=entering970=false;
+            return new Sys4InputSnapshot(value.IsAvailable,false,false,value.SwapMouseButtons,Sys4InputState.UnavailableCoordinate,Sys4InputState.UnavailableCoordinate);
+        }
+        if(confirmDown&&!deniedGesture&&(DeniedFocus()||DeniedPointer()))Deny();
         if(!deniedGesture)
             return InSave()&&((value.HeldActionMask|value.TriggeredActionMask)&~SaveAllowedActions)!=0
                 ?new Sys4InputSnapshot(value.IsAvailable,value.PhysicalLeftButtonDown,value.PhysicalRightButtonDown,value.SwapMouseButtons,

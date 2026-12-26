@@ -2,6 +2,7 @@
 #nullable enable
 using System;
 using Kamidori.Scripting;
+using Kamidori.Vfs;
 namespace Kamidori.Runtime
 {
 internal static partial class Sys4CanonicalFieldDevelopment
@@ -13,13 +14,25 @@ internal static partial class Sys4CanonicalFieldDevelopment
     private const string RestoreAudioRelease969Flag="--canonical-audio-release969-test";
     private static bool restoreAudioRelease969;
     private sealed class InjectedHandoffFailure835:Exception{}
+    // 970: the restored session that runs now; null while the Title runs.
+    private static Sys4CanonicalRestoreUnity834? running970;private static int handoffs970;private static LoadHost970? loadHost970;
+    private sealed class LoadHost970
+    {
+        private readonly IReadOnlyVfs vfs;private readonly byte[] settings;private readonly string worker,workerSha,codec;private readonly Sys4NativePcmPrecision precision;
+        internal readonly int DrawMode;internal readonly Sys4CanonicalRuntimeFiles Files;internal readonly string SaveRoot;
+        internal LoadHost970(IReadOnlyVfs vfs,byte[] settings,int drawMode,Sys4CanonicalRuntimeFiles files,string saveRoot,Sys4CanonicalBootstrapClient.Host host)
+        {this.vfs=vfs;this.settings=settings;DrawMode=drawMode;Files=files;SaveRoot=saveRoot;worker=host.CodecWorker;workerSha=host.CodecWorkerSha256;codec=host.CodecDll;precision=host.MainThreadPrecision!.Value;}
+        internal byte[] CopySettings()=>(byte[])settings.Clone();
+        internal Sys4CanonicalSoundHost Sound(Sys4NativeLoadPreparation733 next)=>new Sys4CanonicalSoundHost(vfs,CopySettings(),worker,workerSha,codec,UseOwnedSoundWindow969?ownedWindow:IntPtr.Zero,!UseOwnedSoundWindow969,true,
+            precision,next.SoundInput,next.Candidate.AudioState.NativeSavedSeManager729);
+    }
     private static bool InteractiveAudioRelease969=>restoreManual835&&!restoreStartupTest836&&!restoreInputTest835&&!restoreFailure835&&
         !UnityEngine.Application.isBatchMode&&!Sys4CanonicalDiagnosticQuiet.Active&&
         Array.IndexOf(Environment.GetCommandLineArgs(),"--canonical-diagnostic-quiet")<0&&
         (request956?.Test==Sys4DevelopmentSaves956.Test.None||repeatedLoadUser933);
     private static bool ReleaseAudioAfterHandoff969=>InteractiveAudioRelease969||restoreAudioRelease969;
     private static bool UseOwnedSoundWindow969=>ReleaseAudioAfterHandoff969;
-    private static int AudioProofOccurrence969=>engineResets==0?1:engineResets==1?2:0;
+    private static int AudioProofOccurrence969=>handoffs970<(request956?.Test==Sys4DevelopmentSaves956.Test.Menu?3:2)?handoffs970+1:0;
     private static void ReadRestoreAudioRelease969(string[] args)
     {
         restoreAudioRelease969=Array.IndexOf(args,RestoreAudioRelease969Flag)>=0;
@@ -27,14 +40,14 @@ internal static partial class Sys4CanonicalFieldDevelopment
         if(!restoreManual835||!restoreStartupTest836||restoreFailure835||
             Array.IndexOf(args,"--canonical-diagnostic-quiet")<0||Array.IndexOf(args,"-batchmode")>=0||
             Array.IndexOf(args,"--canonical-title-restore835-failure-test")>=0||
-            request956==null||request956.Test!=Sys4DevelopmentSaves956.Test.Title||request956.Slot!=7||request956.IsolatedRoot==null||
+            request956==null||request956.Test is not (Sys4DevelopmentSaves956.Test.Title or Sys4DevelopmentSaves956.Test.Menu)||request956.Slot!=7||request956.IsolatedRoot==null||
             repeatedLoadUser933||!Sys4CanonicalDiagnosticQuiet.ConfirmOwnSessionMuted969())
-            throw new ArgumentException("Audio release969 requires the guarded quiet manual Save956 title:7 route and a confirmed muted process session.");
+            throw new ArgumentException("Audio release969 requires the guarded quiet manual Save956 title:7 or menu:7 route and a confirmed muted process session.");
     }
-    private static void PrepareHandoff834(Sys4NativeLoadBoundary737 boundary,Func<Sys4CanonicalSoundHost> sound,Sys4CanonicalRuntimeFiles files,string saveRoot,Sys4Vm caller,ISys4CanonicalRestoreDriver932? selected932=null)
+    private static void PrepareHandoff834(Sys4NativeLoadBoundary737 boundary,Func<Sys4CanonicalSoundHost> sound,Sys4CanonicalRuntimeFiles files,string saveRoot,Sys4Vm caller,ISys4CanonicalRestoreDriver932? selected932=null,Sys4CanonicalLiveLoad970? menu970=null)
     {
         if(pendingRestore834!=null||restoreDriver834!=null||restoreLive835!=null)throw new InvalidOperationException("A restore handover is already pending.");
-        if(restoreAudioRelease969&&AudioProofOccurrence969==0)throw new InvalidOperationException("Audio release969 permits only the initial and post-reset title:7 handoffs.");
+        if(restoreAudioRelease969&&AudioProofOccurrence969==0)throw new InvalidOperationException("Audio release969 permits only the two title:7 or three menu:7 handoffs.");
         ISys4CanonicalRestoreDriver932? driver=selected932??Driver956()??(Drive964==Sys4CanonicalDrive964.Route.Lost?new Sys4CanonicalDrive964(Drive964,reportDirectory):(ISys4CanonicalRestoreDriver932?)null)??(restoreManual835&&!restoreStartupTest836?null:new Sys4CanonicalRestoreViewDriver834(reportDirectory));
         var live=restoreManual835||restoreInputTest835?new Sys4CanonicalRestoreLive835(ownedWindow,driver,
             useDriverInput:!(selected932 is Sys4CanonicalSecondLoad932 manual933&&manual933.ManualUser933),
@@ -44,8 +57,8 @@ internal static partial class Sys4CanonicalFieldDevelopment
         try
         {
         next=Sys4CanonicalRestoreUnity834.Prepare(boundary,sound,files,
-            client.Catalog?.CreateInputs()??throw new InvalidOperationException("Actual Title catalogue inputs unavailable."),
-            client.Prepared.Fonts?.Catalog.Capture794(64*1024*1024)??throw new InvalidOperationException("Actual Title catalogue unavailable."),
+            menu970?.CatalogInputs??client.Catalog?.CreateInputs()??throw new InvalidOperationException("Actual Title catalogue inputs unavailable."),
+            menu970?.Catalog??client.Prepared.Fonts?.Catalog.Capture794(64*1024*1024)??throw new InvalidOperationException("Actual Title catalogue unavailable."),
             saveRoot,live!=null?live.Capture:driver!.Capture,live!=null?live.Stopped:driver!.Stopped,live!=null?live.Updated:driver!.Updated,
             afterPreviousRetired:restoreFailure835?()=>throw new InjectedHandoffFailure835():live==null?null:live.AfterPreviousRetired,
             sampleInput:live==null?null:live.Sample,releaseBorrowed:live==null?null:live.Dispose,story897:restoreStory897,userPresentation899:restoreStory897&&!sceneSafety964,
@@ -54,6 +67,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
         RequireRestoredMessage930(next.Outcome.Client);
         RequireStory964(next.Outcome.Client);
         if(live!=null)live.Bind(next);else driver!.Bind(next);
+        menu970?.RequireContinued(next.Outcome.Client);
         boundary.RequireCallerUnchanged();caller.RequestNativeLoadHandoff834(boundary,next.Outcome);
         pendingRestore834=next;restoreDriver834=driver;restoreLive835=live;
         var first=next.Outcome.Client.First;
@@ -88,15 +102,19 @@ internal static partial class Sys4CanonicalFieldDevelopment
             throw;
         }
     }
+    private static ISys4CanonicalRestoreDriver932? restoreMenu970; // The test driver of the running session.
+    // 970: from the view of a restored session. True: another one has taken over.
+    internal static bool CommitMenuLoad970(Sys4CanonicalUnityView view,Sys4CanonicalRestoreUnity834? current)=>current!=null&&ReferenceEquals(running970,current)&&CommitHandoff834(view);
     private static bool CommitHandoff834(Sys4CanonicalUnityView oldView)
     {
         if(pendingRestore834==null)return false;
         if(oldView.LastTick?.Trace.StopLabel!=Sys4Vm.NativeLoadHandoffLabel834)throw new InvalidOperationException("Candidate pending without its old caller pause.");
         var owner=oldView.GetComponent<Sys4CanonicalUnityActivation>()??throw new InvalidOperationException("Canonical activation missing.");
-        var next=pendingRestore834;
-        if(secondLoad932Requested)
+        var next=pendingRestore834;bool menu970=running970!=null; // The old owner: a restored session, or the Title.
+        var oldGame=running970?.Outcome.Client.Game??client.Game;var oldSound=running970?.Outcome.Client.Sound??client.Sound;
+        if(secondLoad932Requested&&!menu970)
             Sys4CanonicalSecondLoad932.ExportCosts(reportDirectory,"title932-vm-cost.tsv",client.Prepared.Core.Vm);
-        if(restoreInputTest835||restoreFailure835)
+        if(!menu970&&(restoreInputTest835||restoreFailure835))
         {
             var old=client.Game.ActiveVm!;long frames=old.FrameCount;uint random=old.RandomState;int pointer=old.NativeSavedInstructionByte716,ordinal=client.Game.NativeInputOrdinal;
             var replacement=next.Outcome.Client.Session.Core.Vm;
@@ -109,6 +127,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
                 throw new InvalidOperationException("Invalid candidate touched the old canonical session.");
             UnityEngine.Debug.Log("CANONICAL_RESTORE835_REJECT rejected=True oldOwnerUnchanged=True candidateOnlyIntervention=True guarded=True shippingLoad=False");
         }
+        if(menu970){(restoreMenu970 as Sys4CanonicalMenuDriver970)?.Leaving(oldView);Saves956.RetireForLoad970();}
         try{owner.ReplaceVerifiedNativeLoad834(next);}
         catch(InjectedHandoffFailure835)when(restoreFailure835)
         {
@@ -119,8 +138,9 @@ internal static partial class Sys4CanonicalFieldDevelopment
             UnityEngine.Debug.Log("CANONICAL_RESTORE835_EXPECTED_FAILURE oldOwnerRetired=True candidateRetained=True consumerDisabled=True authorityHeld=True guarded=True shippingLoad=False");
             return true;
         }
-        if(client.Game.HasCanonicalSession||client.Sound?.Retired729!=true)throw new InvalidOperationException("Old Title canonical owner did not retire.");
-        if(restoreInputTest835)
+        if(oldGame.HasCanonicalSession||oldSound?.Retired729!=true)throw new InvalidOperationException("The old canonical owner did not retire.");
+        if(menu970)Saves956.CommitLoad970();
+        if(restoreInputTest835&&!menu970)
         {
             bool rejected=false;try{owner.ReplaceVerifiedNativeLoad834(next);}catch(InvalidOperationException){rejected=true;}
             if(!rejected||!ReferenceEquals(owner.Game,next.Prepared.Game)||next.Outcome.Client.Lifetime.Started)
@@ -128,7 +148,8 @@ internal static partial class Sys4CanonicalFieldDevelopment
             UnityEngine.Debug.Log("CANONICAL_RESTORE835_DUPLICATE rejected=True activeOwnerUnchanged=True guarded=True shippingLoad=False");
         }
         if(restoreLive835!=null)restoreLive835.Committed(owner);else restoreDriver834!.Committed(owner);
-        pendingRestore834=null;restoreDriver834=null;restoreLive835=null;return true;
+        if(menu970)UnityEngine.Debug.Log("CANONICAL_LOAD970_COMMITTED mode="+next.Outcome.Client.Preparation834.SavedMode834+" day="+next.Outcome.Client.ExpectedDays+" oldSessionRetired=True oldSoundRetired=True sameWindow=True shippingLoad=False");
+        restoreMenu970=restoreDriver834;running970=next;handoffs970++;pendingRestore834=null;restoreDriver834=null;restoreLive835=null;return true;
     }
 }
 }

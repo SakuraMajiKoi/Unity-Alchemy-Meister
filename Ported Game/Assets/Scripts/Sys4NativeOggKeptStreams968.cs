@@ -27,11 +27,13 @@ internal sealed partial class Sys4NativeOggPreparedStreams
     internal void AttachVoices968(Func<int,Sys4NativePcmResource> read,Sys4NativeDirectSoundBank bank){readVoice968=read;voiceBank968=bank;}
 
     // The voices that can follow now, the next one first. It replaces what an earlier call still had to do.
-    internal void WantVoices968(IEnumerable<int> ids)
+    // now: the voice that a command is about to load (0: none). If it was not foreseen it starts before the others, not beside two of them.
+    internal void WantVoices968(IEnumerable<int> ids,int now=0)
     {
         lock(gate)
         {
             if(disposed)return;wanted968.Clear();
+            if(now!=0&&!kept968.ContainsKey(now)&&!refused968.Contains(now)&&readVoice968!=null){Keep968(now);Unforeseen968++;}
             foreach(int id in ids)
                 if(kept968.TryGetValue(id,out var known))known.Used=++uses968;else if(!refused968.Contains(id)&&!wanted968.Contains(id))wanted968.Add(id);
             while(running968<VoiceWork968&&wanted968.Count>0)Keep968(wanted968[0]);

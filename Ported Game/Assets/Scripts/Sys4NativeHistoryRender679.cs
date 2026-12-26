@@ -142,9 +142,9 @@ internal sealed partial class Sys4NativeAdvText
    for(var at=0;at<end;at++)
    {
     var ch=HistoryUnit(bytes,end,ref at,out var nb);
-    if(ch!=0x20&&!packetIds.ContainsKey((nodeId,ch)))throw new NotSupportedException("Native history glyph packet unprepared node="+nodeId+" unitBytes="+nb+" record="+n+" control="+(ch<0x20)+" preparedAtOtherNode="+packetIds.Keys.Any(k=>k.Item2==ch));
+    if(!DrawsNothing970(ch)&&!packetIds.ContainsKey((nodeId,ch)))throw new NotSupportedException("Native history glyph packet unprepared node="+nodeId+" unitBytes="+nb+" record="+n+" control="+(ch<0x20)+" preparedAtOtherNode="+packetIds.Keys.Any(k=>k.Item2==ch));
     if(nb==2&&node.CatalogIndex>=0&&(node.CatalogPitch&1)==0&&CentringClass(ch)==1)throw new NotSupportedException("Native history opener alignment313D8 remains unrecovered");
-    if(ch!=0x20)asked.Require(nodeId,ch);
+    if(!DrawsNothing970(ch))asked.Require(nodeId,ch);
    }
    selected.Add((r,bytes,r.Flags));
   }
@@ -171,7 +171,7 @@ internal sealed partial class Sys4NativeAdvText
    for(var at=0;at<length;at++)
    {
     var ch=HistoryUnit(bytes,length,ref at,out var nb);Sys4PreparedNativeDirectGlyph? packet=null;var ascent=0;
-    if(ch!=0x20){packet=shared.Packet(packetIds[(nodeId,ch)]);ascent=packet.Ascent;}
+    if(!DrawsNothing970(ch)){packet=shared.Packet(packetIds[(nodeId,ch)]);ascent=packet.Ascent;}
     var gx=Ftol((double)(font.Graph.ScaleX*(float)x)+0.5);var gy=Ftol((double)(font.Graph.ScaleY*(float)y)+0.5);
     if(packet!=null)
     {
