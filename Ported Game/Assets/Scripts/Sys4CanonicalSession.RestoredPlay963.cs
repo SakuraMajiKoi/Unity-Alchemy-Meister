@@ -30,6 +30,9 @@ internal sealed partial class Sys4CanonicalSession
             (id,divided)=>Record(id,packedKey,divided),(id,key)=>Record(id,key,false),Keys,true);
         if(!planned.MapPrepared)throw new InvalidOperationException("Restored session requires its canonical map image closure.");
         if(field)MapImages=planned;
+        // 972: on the map FELLOW@88AC draws the unit pictures of master columns 0..2 ordinary (FELLOW@8574..8714), which the map itself loads
+        // divided. A Field load has them in its menu plan (957); a map entered later needs them here too. Checked planner of the same sites.
+        foreach(var portrait in Sys4CanonicalPartyImages.Plan(Closure[Sys4CanonicalPartyImages.FellowResource],planned.MapFacts))Record(portrait.Resource,0,false);
         return planned.TargetCreations;
     }
     // After every picture plan of the load: what those prepare, or the menu owner (957) prepares at its command, stays theirs.

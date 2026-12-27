@@ -40,7 +40,7 @@ internal sealed class CanonicalSave956:IDisposable
         Save(slot,confirm);loading=true;denied=session.RestoreInputBridge834!.DeniedGestures;refusals=vm.NativeLoadRefusals970;
     }
     internal void Leave(){if(!Completed)throw new InvalidOperationException("Save956 route is busy.");leaving=true;Completed=false;passes=0;right.Reset();mark=-1;}
-    // Town only: right click, Title tab, Yes if the script asks. 009 ends the session, so this never completes.
+    // Town, or from 972 a story: right click, Title tab, Yes if the script asks. 009 ends the session, so this never completes.
     internal void Title()
     {
         if(!Completed||!tabs)throw new InvalidOperationException("Save956 route is busy or its menu has no Title entry.");
@@ -93,7 +93,7 @@ internal sealed class CanonicalSave956:IDisposable
         {
             if(at=="SBUNKI.BIN"){asked=true;Answer(0);}
             else if(at=="FELLOW.BIN"){right.Reset();Press("Title tab",CanonicalWorkshop674.Point(L,5,1,5,0x195,0x1F9,0),5);}
-            else right.Step();
+            else if(story)OpenStory();else right.Step();
             return;
         }
         var owner=session.SaveOwner956!;

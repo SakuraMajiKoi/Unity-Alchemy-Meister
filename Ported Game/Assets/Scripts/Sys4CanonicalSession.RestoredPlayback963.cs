@@ -44,11 +44,12 @@ internal sealed partial class Sys4CanonicalSession
     }
     internal Sys4CanonicalRestoredMusic964? RestoredMusic964{get;set;}
     internal Sys4CanonicalRestoredPictures964? RestoredPictures964{get;set;}
+    internal Sys4CanonicalStoryAhead971? StoryAhead971{get;set;}
     // After a pass that started its authored sleep: the feedback movies one after another, the FIELD movies once FIELD runs.
     // A failure is kept and ends the early preparation; the command that needs the movie reports its own error.
     internal void AfterPass963(Sys4VmTrace trace)
     {
-        RestoredMusic964?.AfterPass(trace);RestoredPictures964?.AfterPass();
+        RestoredMusic964?.AfterPass(trace);RestoredPictures964?.AfterPass();StoryAhead971?.AfterPass(trace);
         if(restoredPlayback963==null||RestoredMovieFailure963!=null||trace.StopOpcode!=0xC8||trace.FrameExecutedInstructionCount==0)return;
         if(trace.ActiveScriptName=="FIELD.BIN")fieldReached963=true;
         try

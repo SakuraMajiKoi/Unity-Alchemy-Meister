@@ -8,7 +8,7 @@ namespace Kamidori.Scripting
 //Glyph/history records are produced by Sys4NativeAdvText; read-text queue and non-D3D/error policies remain open.
 internal sealed partial class Sys4NativeAdvLayouts
 {
-    internal sealed class Layout
+    internal sealed partial class Layout
     {
         private readonly uint[] words=new uint[0xe0/4];
         private readonly bool[] known=new bool[0xe0/4];

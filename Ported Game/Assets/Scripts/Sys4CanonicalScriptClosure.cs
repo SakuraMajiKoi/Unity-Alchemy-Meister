@@ -69,6 +69,7 @@ internal static class Sys4CanonicalScriptClosure
     {
         var rest = First966(vm, vfs, system4, scripts, constructorRandom, o); if (rest == null) return;
         rest.Read(vm.ExternalScriptResolver!, scripts, unparsable, localTableTargets);
+        if (o.ReadScript820 != null) Sys4LoadSources972.Remember(scripts.Keys); // 972: what the next load reads ahead
         Finish966(vm, scripts, scenarioBoundary, o);
     }
     // 966: everything up to LOGO, the scripts that run before and during the disclaimer. They are the first of the closure in its order.
@@ -154,6 +155,26 @@ internal static class Sys4CanonicalScriptClosure
             unparsable.UnionWith(refused); localTableTargets.UnionWith(tables);
         }
     }
+    // 972: the cells of [base,base+4096) of all bases, as sorted intervals. A base whose end exceeds the address range holds no cell, as in the plain comparison.
+    internal readonly struct CallTables972
+    {
+        private readonly uint[] starts, ends;
+        internal CallTables972(IEnumerable<uint> bases)
+        {
+            var from = new List<uint>(); var to = new List<uint>();
+            foreach (var b in bases.OrderBy(b => b))
+            {
+                var end = unchecked(b + 4096); if (end < b) continue;
+                if (to.Count != 0 && b <= to[to.Count - 1]) to[to.Count - 1] = end; else { from.Add(b); to.Add(end); }
+            }
+            starts = from.ToArray(); ends = to.ToArray();
+        }
+        internal bool Holds(uint cell)
+        {
+            int low = 0, high = starts.Length; while (low < high) { var middle = (low + high) >> 1; if (starts[middle] <= cell) low = middle + 1; else high = middle; }
+            return low != 0 && cell < ends[low - 1];
+        }
+    }
     internal sealed class Rest966
     {
     internal readonly IReadOnlyVfs Vfs; internal readonly Options O; private readonly Sys4Script system4; private readonly Queue<int> pending; private readonly HashSet<int> seen;
@@ -229,7 +250,7 @@ internal static class Sys4CanonicalScriptClosure
                 // Authored call tables: a 0x61/0x12C (1-D/2-D) index-int-pointer whose register feeds an opcode-3 call within the next three instructions names a global table base;
                 // literal 0x55 writes of .BIN resource ids into [base,base+4096) in prepared scripts join the closure (parse-only), to a fixpoint (CALCCC 3D4260, FIELD 3D4180, ...).
                 var callTables = new HashSet<uint>(); foreach (var r in scripts.Values) callTables.UnionWith(Sys4ScriptSources953.Calls(r.Script).GlobalTables);
-                bool CallTable(uint cell) { if (cell is >= 0x3D4260 and < 0x3D4280) return true; foreach (var b in callTables) if (cell >= b && cell < b + 4096) return true; return false; }
+                var tables = new CallTables972(callTables); bool CallTable(uint cell) => cell is >= 0x3D4260 and < 0x3D4280 || tables.Holds(cell);
                 // Local call tables (e.g. MVRTN 0x61 ptr0=local7[local2] -> call-script ptr0): literal .BIN writes into the same script's local range [base,base+256).
                 foreach (var r in scripts.Values)
                 {

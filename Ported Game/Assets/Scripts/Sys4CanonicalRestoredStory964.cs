@@ -19,7 +19,7 @@ internal sealed class Sys4CanonicalRestoredStory964
     private int preparing=-1;
     internal IReadOnlyCollection<int> Admitted=>admitted.Keys;
     internal int Targets=>pictures.Targets;internal int Pictures=>pictures.Pictures;internal double PictureWorstMilliseconds=>pictures.PictureWorstMilliseconds;
-    internal double PreparationWorstMilliseconds{get;private set;}
+    internal double PreparationWorstMilliseconds{get;private set;}internal Sys4CanonicalAdvText.ScenarioLoad? LastLoad972{get;private set;} // diagnostics
     // The scenario or anything it called is running.
     internal bool Running=>admitted.Count!=0&&vm.TryFindActiveScriptId(admitted.ContainsKey,out _);
     internal Sys4CanonicalRestoredStory964(Sys4CanonicalSession session,Sys4CanonicalRegisteredSources registered,Action<Sys4Script> prepareMusic)
@@ -49,7 +49,7 @@ internal sealed class Sys4CanonicalRestoredStory964
         long began=System.Diagnostics.Stopwatch.GetTimestamp();Sys4ResolvedScript? source;Sys4CanonicalAdvText.ScenarioLoad? load;
         preparing=id;try{source=session.Adv!.PrepareRestoredStory964(id,this,out load);}finally{preparing=-1;}
         if(source==null||load==null)throw new NotSupportedException("Story script "+id+" could not be prepared.");
-        admitted.Add(id,source);
+        admitted.Add(id,source);LastLoad972=load;
         if(music)foreach(int part in load.Added.Append(id).Distinct())prepareMusic(session.Closure[part].Script);
         PreparationWorstMilliseconds=Math.Max(PreparationWorstMilliseconds,(System.Diagnostics.Stopwatch.GetTimestamp()-began)*1000.0/System.Diagnostics.Stopwatch.Frequency);
         return source;

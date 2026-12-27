@@ -60,6 +60,8 @@ internal sealed partial class Sys4NativeAdvText
             }
             return coverage;
         }
+        // 971: a packet added beside Coverage940.
+        internal void Covered971(int id,byte code){if(coverage940.TryGetValue(id,out var known))known.Prepared.Add(code);}
         public void Dispose()
         {
             if(disposed)return;

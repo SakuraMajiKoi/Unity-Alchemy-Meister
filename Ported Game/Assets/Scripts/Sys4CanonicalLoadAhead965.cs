@@ -149,6 +149,8 @@ internal static class Sys4CanonicalLoadAhead965
         part.Wait(); // later than that the load takes a store of its own and builds its fonts itself
         WaitMilliseconds=watch.Elapsed.TotalMilliseconds;
     }
+    // 972: true if JoinFonts would have to wait now. The helper that has not begun does not begin any more, as there.
+    internal static bool FontsBusy972=>helper||round?.FontPart is {} part&&!part.Skip()&&part.Working;
     // The load's own planning helper: rather wait for the same plans than make them twice. An unfinished helper is left alone.
     internal static void JoinPlans(){if(!helper&&round?.PlanPart is {Working:true} running)running.Wait();}
     private static void Failure(string part,Exception e)

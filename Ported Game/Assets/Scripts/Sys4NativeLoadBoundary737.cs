@@ -61,6 +61,7 @@ internal sealed class Sys4NativeLoadBoundary737
             !caller.TryGetLocalInteger(0x13b,out int slot)||slot!=admittedSlot837)
             throw new InvalidOperationException("Private diagnostic requires its admitted Title Load slot.");
         admission946?.RequireInput(admittedSlot837,dat,ini);
+        Sys4GdiFontFacts953.CheckAhead972(); // 972: beside the preparation of the save; the client's first scope takes it
         int? Arity(uint op)=>Sys4StartupOpcodeCatalog.TryGet(op,out var row)?row.ArgumentCount:null;
         var prepared=Sys4NativeLoadPreparation733.Prepare(vfs,dat,ini,Arity,maximumBytes,maximumSourceBytes,preferences,admission946==null?null:admission946.RequireFrames);
         if(admission946!=null&&Sys4CanonicalLoadAdmission946.CheckSources(prepared)!=admission946.Mode)

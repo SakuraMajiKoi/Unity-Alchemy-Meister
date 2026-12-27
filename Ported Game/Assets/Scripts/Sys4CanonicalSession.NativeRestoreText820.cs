@@ -106,6 +106,7 @@ internal sealed partial class Sys4CanonicalSession
         if(!caller.MessageConfig819.Matches819(Adv.Text.Config))
             throw new InvalidOperationException("Restored message configuration changed during cold preparation.");
         RestoreFontSelection838=new Sys4CanonicalFontSelection(vm,fonts,direct,Adv,ReadSupport("SELFONT.BIN"));
+        caller.Text972?.Apply(vm,fonts.Session,cold.AdvLayouts); // 972: before the callback and the repeated setup, which write only a part of it
         vm.AttachNativeSkipInputPolicy(()=>Adv.Text.Config.CancelMesSkipOnClick,()=>17625,()=>vm.TextState.ReadTextSkipEnabled=false);
         costs934?.Record("font-selection");
         Preload();RestoreTextPrepared820=true;Raster.SealPictures971();

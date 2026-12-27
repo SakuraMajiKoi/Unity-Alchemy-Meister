@@ -129,7 +129,7 @@ internal sealed partial class Sys4CanonicalDirectText
         return System.Threading.Tasks.Task.Run(()=>
         {
             Sys4CanonicalLoadAhead965.JoinPlans();
-            try{PlanRemembered953(members,new SortedSet<uint>(),new List<uint[]>(),out _,text,out _);Sys4PartyTextPlans953.Inspect(members);}
+            try{PlanRemembered953(members,new SortedSet<uint>(),new List<uint[]>(),out _,text,out _);_=Sys4PartyTextPlans953.Inspect(members).Steps;}
             catch(Exception e)when(e is not OutOfMemoryException){}
         });
     }
@@ -138,7 +138,7 @@ internal sealed partial class Sys4CanonicalDirectText
     internal static void PlanFor965(IReadOnlyDictionary<int,Sys4ResolvedScript> closure,string[] text)
     {
         if(DiagnosticOriginalPlan953||Sys4PartyTextPlans953.DiagnosticOriginal953||!closure.ContainsKey(PanelScript))return;
-        PlanRemembered953(closure,new SortedSet<uint>(),new List<uint[]>(),out _,text,out _);Sys4PartyTextPlans953.Inspect(closure);
+        PlanRemembered953(closure,new SortedSet<uint>(),new List<uint[]>(),out _,text,out _);_=Sys4PartyTextPlans953.Inspect(closure).Steps;
     }
     private static Sys4PreparedNativeDirectText.PreparedPanel953 EncodePanel953(Sys4CanonicalDirectText r)
         =>new(r.Strings.Select(Sys4PreparedNativeDirectText.EncodedString.Encode).ToArray());

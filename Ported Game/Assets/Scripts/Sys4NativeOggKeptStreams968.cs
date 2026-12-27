@@ -42,7 +42,7 @@ internal sealed partial class Sys4NativeOggPreparedStreams
     // Under the gate.
     private Kept968 Keep968(int id)
     {
-        var kept=new Kept968{Used=++uses968};wanted968.Remove(id);running968++;kept968.Add(id,kept);kept.Work=Task.Run(()=>RecordVoice968(id,kept));return kept;
+        var kept=new Kept968{Used=++uses968};wanted968.Remove(id);running968++;kept968.Add(id,kept);kept.Work=Sys4WorkerStart972.Run(()=>RecordVoice968(id,kept));return kept;
     }
     private void RecordVoice968(int id,Kept968 kept)
     {
@@ -113,7 +113,7 @@ internal sealed partial class Sys4NativeOggPreparedStreams
     // Ending a codec process takes some milliseconds, so the one of a replaced voice ends on a worker. Its failure stays one at retirement.
     internal void Retire968(IDisposable codec)
     {
-        lock(gate)if(!disposed){loose968.RemoveAll(t=>t.Status==TaskStatus.RanToCompletion);loose968.Add(Task.Run(codec.Dispose));return;}
+        lock(gate)if(!disposed){loose968.RemoveAll(t=>t.Status==TaskStatus.RanToCompletion);loose968.Add(Sys4WorkerStart972.Run(codec.Dispose));return;}
         codec.Dispose();
     }
     private void RetireKept968()

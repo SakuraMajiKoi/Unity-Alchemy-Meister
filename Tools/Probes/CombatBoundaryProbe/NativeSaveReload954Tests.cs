@@ -189,7 +189,7 @@ internal static partial class NativeSaveReload954Tests
             var caller=new Sys4NativeRestoreCaller788(c.NativeHostFlagsA5198,c.RandomState,c.TimerState.VirtualTimeMilliseconds,c.InputState.NativeActionCount,c.TextState.NativeField13DC,1,
                 bank.Capture788(Budget),input.Capture788(Budget),Enumerable.Range(0,16).Select(witness.View.MatrixWord).ToArray(),guard,c.NativeHostField635D8,c.NativeHostCallbackQueueCount,c.NativeHostCallbackActive,
                 Sys4NativeMessageConfig.ResolveFirstRun(index).Capture819(),c.InteractiveMessageWaits,c.MessageWindowAlpha,c.NativeField59390,c.TextState.NativeField7207C,c.TextState.NativeField73D14,
-                c.MouseRegionState.CaptureNativeLoadCaller886(),new Sys4NativeRestorePointer886(c.InputState)){Effects964=Blur964Tests.Effects(root)};
+                c.MouseRegionState.CaptureNativeLoadCaller886(),new Sys4NativeRestorePointer886(c.InputState)){Effects964=Blur964Tests.Effects(root),Text972=Text972Tests.Caller(vm)};
             var fade=new Sys4NativeBgmFadeManager(new Sys4NativeBgmFade(new Silent()){DesiredTrack=36,LoopMode=1},new Sys4TransitionState());fade.StartAuthored(4321,99,()=>0xfffffff0);
             string art=Path.Combine(root,"Tools/Artifacts/CombatC3Animated"),worker=Path.Combine(art,"OggCodecWorker489Final/Build/kamidori_ogg_codec_worker489.exe"),codec=Path.Combine(art,"ManagedOgg384Final/x86/ogg_codec_candidate382.dll");
             var files=Sys4CanonicalRuntimeFiles.LoadMovieVideo657(Path.Combine(root,"Tools/Artifacts/Frontend576/CodexLoad944A/Build/KamidoriPort_Data/StreamingAssets",Sys4CanonicalRuntimeFiles.MovieVideo657Directory));

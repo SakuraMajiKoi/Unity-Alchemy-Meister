@@ -125,7 +125,7 @@ def main(argv):
     line = command(args.build, original, out / 'Quarantined-User-Player.log')
     (out / 'launch.json').write_text(json.dumps(dict(
         command=line, identity=identity, userOwnsLifetime=True, scope='User test of the development saves, normal presentation. Two-second loading and native acceptance stay open.',
-        agentMustNotInspect=['Quarantined-User-Player.log', 'user gameplay/protected output', 'pictures of the user save folder']), indent=2), encoding='utf-8')
+        agentMayRead=True, agentMayReadSince='2026-12-26'), indent=2), encoding='utf-8')  # user decision: reading anything in the workspace needs no permission
     player = subprocess.Popen(line, cwd=ROOT, creationflags=subprocess.DETACHED_PROCESS)
     (out / 'owned-process.json').write_text(json.dumps(dict(pid=player.pid, userOwnsLifetime=True)), encoding='utf-8')
     print(instructions(original))

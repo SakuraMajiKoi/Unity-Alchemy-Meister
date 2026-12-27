@@ -23,8 +23,12 @@ internal sealed class Sys4NativeLoadPreparation733
         internal SourceIdentity(uint id,string name,byte[] bytes)
         {
             Id=id;LogicalId=name;
-            Sha256=BitConverter.ToString(Sys4Sha256Bytes961.Hash(bytes)).Replace("-","").ToLowerInvariant();
+            Sha256=Text972(Sys4Sha256Bytes961.Hash(bytes));
         }
+        private static string Text972(byte[] sha256)=>BitConverter.ToString(sha256).Replace("-","").ToLowerInvariant();
+        private SourceIdentity(uint id,string name,string sha256){Id=id;LogicalId=name;Sha256=sha256;}
+        // 972: the same identity from the SHA-256 that the script store has just computed.
+        internal static SourceIdentity Of972(uint id,string name,byte[] sha256)=>new SourceIdentity(id,name,Text972(sha256));
     }
     internal Sys4Vm Candidate {get;}
     internal Sys4NativeSoundInput724 SoundInput {get;}
@@ -208,6 +212,19 @@ internal sealed class Sys4NativeLoadPreparation733
         Candidate.RunNativeSaveInitialization718(0);
         return ReadSupportSource793(id);
     }
+    private Sys4LoadSources972? ahead972;
+    // 972: owner thread, before the closure is planned. The returned scope ends the reading.
+    internal IDisposable? ReadSourcesAhead972()
+    {
+        if(ahead972!=null)return null;
+        ahead972=Sys4LoadSources972.Begin(guardedVfs788,id=>pinnedSources787.ContainsKey(unchecked((uint)id))||auxiliary791.ContainsKey(id),maximumNativeWords791);
+        return ahead972==null?null:new AheadScope972(this);
+    }
+    private sealed class AheadScope972:IDisposable // the running session keeps nothing of the reading
+    {
+        private readonly Sys4NativeLoadPreparation733 owner;internal AheadScope972(Sys4NativeLoadPreparation733 owner){this.owner=owner;}
+        public void Dispose(){owner.ahead972?.Dispose();owner.ahead972=null;}
+    }
     internal Sys4NativeAuxiliarySource791 PrepareRuntimeSupport797(int id)
     {
         if(!ReferenceEquals(thread,Thread.CurrentThread)||!PrefixAttempted||!Candidate.NativeRestoreCallbackReturned787)
@@ -221,12 +238,17 @@ internal sealed class Sys4NativeLoadPreparation733
         var name=catalog.GetNumericLogicalId(id);
         if(string.IsNullOrWhiteSpace(name))
             throw new InvalidDataException("Auxiliary source has no catalogue name.");
+        if(ahead972?.Take(id) is {} ready&&string.Equals(ready.Name,name,StringComparison.Ordinal)&&ready.Length<=remainingSourceBytes791)
+        {
+            remainingSourceBytes791-=ready.Length;
+            supportIdentities793.Add(id,ready.Identity);auxiliary791.Add(id,ready.Prepared);return ready.Prepared;
+        }
         var entry=guardedVfs788.ResolveNumeric(id);
         if(entry.Length<0||entry.Length>remainingSourceBytes791)throw new InvalidDataException("Auxiliary closure exceeds remaining source budget.");
         remainingSourceBytes791-=entry.Length;
         var bytes=entry.ReadAllBytes();
-        var result=Sys4ScriptSources953.Auxiliary(id,name,bytes,maximumNativeWords791);
-        supportIdentities793.Add(id,new SourceIdentity(unchecked((uint)id),name,bytes));
+        var result=Sys4ScriptSources953.Auxiliary(id,name,bytes,maximumNativeWords791,out var sha972);
+        supportIdentities793.Add(id,SourceIdentity.Of972(unchecked((uint)id),name,sha972));
         auxiliary791.Add(id,result);return result;
     }
 

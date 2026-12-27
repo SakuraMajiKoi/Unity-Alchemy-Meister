@@ -578,7 +578,7 @@ internal sealed partial class Sys4CanonicalSession : IDisposable
 
     // 966: ends the picture work done ahead. Its hundreds of tasks fill the thread pool, and the movie bridges retire on the same pool: closed soon
     // after the start, they would wait behind every picture (measured 20 to 25 s, beyond their 15 s limit). Idempotent; Dispose repeats it.
-    internal void StopAhead966(){scriptsAhead966?.Stop();MenuImages957?.Stop();Cold?.Images?.Deferred963?.Stop();}
+    internal void StopAhead966(){scriptsAhead966?.Stop();MenuImages957?.Stop();Cold?.Images?.Deferred963?.Stop();StoryAhead971?.Stop();}
     private Sys4CanonicalScriptClosure.Ahead966? scriptsAhead966;
     public void Dispose()
     {

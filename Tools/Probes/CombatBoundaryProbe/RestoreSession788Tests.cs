@@ -26,7 +26,8 @@ internal static class RestoreSession788Tests
             r.GetProperty("DatSha256").GetString()=="55affcea192aeca03e23ad504357c89c39226cbc2192c15d2aaf06c207c97f4e"&&
             r.GetProperty("Fixture").GetString()!.StartsWith("Original Save Games")):corpus.RootElement.GetProperty("firstRanked")).GetProperty("Fixture").GetString()!;
         string? fixturePin907=null;
-        if(fixture907!=null)
+        if(fixture907!=null&&Path.IsPathRooted(fixture907))fixture=fixture907; // 972: a copy of a save made in play, not in the corpus
+        else if(fixture907!=null)
         {
             var match=corpus.RootElement.GetProperty("cases").EnumerateArray().Single(c=>c.GetProperty("Fixture").GetString()==fixture907&&c.GetProperty("Failure").ValueKind==JsonValueKind.Null);
             fixture=match.GetProperty("Fixture").GetString()!;
@@ -98,7 +99,7 @@ internal static class RestoreSession788Tests
                 packet=new Sys4NativeRestoreCaller788(packet.Flags,packet.Random,packet.Time,packet.ActionCount,packet.Skip13DC,packet.InitialRoot,
                     packet.Callbacks,packet.Device,matrix,observed,packet.HostGate802,packet.HostQueue802,packet.HostActive802,packet.MessageConfig819,packet.InteractiveMessageWaits824,packet.MessageWindowAlpha882,packet.Host59390_883,packet.Message7207C_884,packet.Message73D14_884,packet.Mouse886,packet.Pointer886);
             }
-            packet.Effects964=Blur964Tests.Effects(root);
+            packet.Effects964=Blur964Tests.Effects(root);packet.Text972=Text972Tests.Caller(prep.Candidate);
             if(owned832)
             {
                 var ownedFiles=Sys4CanonicalRuntimeFiles.LoadMovieVideo657(Path.Combine(root,"Tools/Artifacts/Frontend576/CodexLoad944A/Build/KamidoriPort_Data/StreamingAssets",Sys4CanonicalRuntimeFiles.MovieVideo657Directory));

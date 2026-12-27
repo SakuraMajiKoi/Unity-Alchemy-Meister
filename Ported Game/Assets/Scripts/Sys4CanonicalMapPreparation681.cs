@@ -31,9 +31,8 @@ internal static class Sys4CanonicalMapPreparation681
       !selector.TryGetInstruction(0x4DD8,out var load)||load.Opcode!=0x1F9||load.ArgumentCount!=3||load.Argument(0).Type!=9||load.Argument(0).RawValue!=preview.Argument(0).RawValue||load.Argument(1).Type!=0||load.Argument(1).RawValue!=66||load.Argument(2).Type!=9||load.Argument(2).RawValue!=key.Argument(0).RawValue)
       throw new InvalidOperationException("SELSTAGE Town preview image/key/slot dataflow changed.");
   foreach(var i in sites)if(i.Argument(0).Type==0)images.Add((unchecked((int)i.Argument(0).RawValue),i.Opcode==0x249));
-  foreach(var s in scripts.Values)foreach(var i in s.Script.Instructions)
-   if(i.Opcode==0x55&&i.ArgumentCount==2&&i.Argument(0).Type==3&&i.Argument(1).Type==0&&
-       (i.Argument(0).RawValue>basis&&i.Argument(0).RawValue<basis+exclusive||i.Argument(0).RawValue==preview.Argument(1).RawValue)&&i.Argument(1).RawValue!=0)
+  foreach(var s in scripts.Values)foreach(var i in Sys4ScriptSources953.Plan968(s.Script).LiteralWrites)
+   if((i.Argument(0).RawValue>basis&&i.Argument(0).RawValue<basis+exclusive||i.Argument(0).RawValue==preview.Argument(1).RawValue)&&i.Argument(1).RawValue!=0)
     images.Add((unchecked((int)i.Argument(1).RawValue),false));
   return images.OrderBy(x=>x.Item1).ThenBy(x=>x.Item2).ToArray();
  }

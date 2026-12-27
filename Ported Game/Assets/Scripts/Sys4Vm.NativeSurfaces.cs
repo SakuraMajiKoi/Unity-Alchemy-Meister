@@ -84,7 +84,7 @@ public sealed partial class Sys4Vm
                 var packedKey=Sys4NativeImagePreparation701.PackKey(rawKey);
                 var repeatedSlot=Read(instruction.Argument(1),out error);if(error!=null)return false;
                 if(!surfaces.LoadForCommand(image,repeatedSlot,packedKey,instruction.Opcode==0x249))
-                {error="Native image loader failure/error policy requires recovery";return false;}
+                {error="Native image loader failure/error policy requires recovery: resource="+resource+" slot="+repeatedSlot+" key="+rawKey+" divided="+(instruction.Opcode==0x249);return false;}
                 return true;
             }
             finally{surfaces.ReleaseResolvedImage(image);} //Owned transport cleanup; native invalid/error paths remain gated.

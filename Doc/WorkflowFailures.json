@@ -176,6 +176,32 @@
       "subsystem": "Workshop673",
       "test": "Arena687-obsolete-build-validation"
     },
+    "0112accc711d20e1c5a741c6": {
+      "build": "7425e3e1522135038eb8705df4c6aa286c0f86c1c8c275c1e062ad063e5038aa",
+      "candidate_family": "315ee21c8796cae227103226",
+      "cause": "The portraits of the party page were planned only for a session loaded from a Field save; after a Town, Workshop or Map load the ordinary portrait was not prepared.",
+      "classification": "User-reported mismatch",
+      "normalized_signature": "User report: the game stops on the combat map when the party menu is opened (FELLOW.BIN@88AC, opcode 1F9, InvalidOperand)",
+      "occurrences": {
+        "826c8d1e0787e6a3fce58fdf": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save972Status/user-report-970A-party-menu-stop.json",
+            "sha256": "68983e5f6121b39a321383b1b5cee9143c5d6d2541b25f265dc97a51dbb2ff2c"
+          },
+          "measurements": {
+            "context": "user session of 2026-12-26 11:55; reproduced headless with the exact text (Save972Party/logs/lane-base-old-user1-drawn.txt)"
+          },
+          "raw_signature": "  \"userWords\": \"The built before stopped on the combat map when opening the party menu\",",
+          "recorded_build": "7425e3e1522135038eb8705df4c6aa286c0f86c1c8c275c1e062ad063e5038aa",
+          "supporting_manifests": [
+            "Tools/Artifacts/Save972Chain/milestone972A.json"
+          ]
+        }
+      },
+      "resolution": "repaired in 972A (headless old fails, new passes; player MapPartyA passes); user confirmation open",
+      "subsystem": "user-report",
+      "test": "User session 970A combat map, party menu"
+    },
     "014068ada98f0bbde9ef0ea7": {
       "build": null,
       "candidate_family": "711da7251e0f485d361a495f",
@@ -14148,6 +14174,32 @@
       "subsystem": "performance",
       "test": "Guarded private story 908 FamilyA case0 first-costs907.json"
     },
+    "43e8700a85ec17601f5254dc": {
+      "build": null,
+      "candidate_family": "5da504d05a04d103165d5e65",
+      "cause": "Outdated test line Audit963Tests.cs:80: it expects a refusal hook that no longer refuses.",
+      "classification": "observed-failure",
+      "normalized_signature": "Audit 963, save 5: the exclusion hook refuses before the file is read",
+      "occurrences": {
+        "107a10489344da3b258531b4": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save972Party/logs/lane-joined-coverage3.txt",
+            "sha256": "c663e88040dd9160598793ba37613b42eed62dad8f28466da2b73467c3ef0f9e"
+          },
+          "measurements": {
+            "context": "coverage itself missing=0; the same on the base and on the new source"
+          },
+          "raw_signature": "FAIL: System.IO.InvalidDataException: Audit 963, save 5: the exclusion hook refuses before the file is read",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save972Chain/milestone972A.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "test",
+      "test": "Audit963 headless --audit963-coverage 5"
+    },
     "442394ed39350038522f34d1": {
       "build": null,
       "candidate_family": "e6b0c278dff066461e3688f7",
@@ -17747,6 +17799,32 @@
       "subsystem": "performance",
       "test": "CodexLoad862MapPlayerA private precommit probe"
     },
+    "59ce360e681130c26f0971a0": {
+      "build": null,
+      "candidate_family": "18a9d4cbb7a15c9e46716556",
+      "cause": "Test fault: a race in the test.",
+      "classification": "observed-failure",
+      "normalized_signature": "load972: every file is taken once or left to the owner",
+      "occurrences": {
+        "3eef0fdcfa555907dc7a942d": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save972Chain/logs/lane-cand1-load972.txt",
+            "sha256": "50db938d3435b5a0e678b62e20c8d7b59c61fb324f4e049ca9dcea7b89d13803"
+          },
+          "measurements": {
+            "context": "composition cand1; passes alone and beside other lanes with load972-tests-2.patch"
+          },
+          "raw_signature": "FAIL every file is taken once or left to the owner",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save972Chain/milestone972A.json"
+          ]
+        }
+      },
+      "resolution": "resolved, test corrected (load972-tests-2.patch)",
+      "subsystem": "test",
+      "test": "Save972Chain headless --load972"
+    },
     "59dd9b0bb23a1e4217cfb71a": {
       "build": null,
       "candidate_family": "28203dd86fb9ee46cebd4c60",
@@ -19038,6 +19116,32 @@
       "subsystem": "native-save-load",
       "test": "Save858 exact binary restoration controls"
     },
+    "61951dee1b36b3b1847fd546": {
+      "build": "d3011edf0989bcfd66120d7c178a9576790c243cffcbb082e026a14b06094549",
+      "candidate_family": "15ab9912019afde8eef77698",
+      "cause": "The text state of the calling session was not kept over a load: size 24 instead of 22, weight 0 instead of 700, fill 000000 instead of FFFFFF, spacing 6 instead of 10, name pen 10,15 instead of 1,1. The original keeps it (18 first messages after 54 native loads in original logs, Save972Text/logs/lane-src-logs.txt).",
+      "classification": "User-reported mismatch",
+      "normalized_signature": "User report: story text after the load of a story save has a wrong font (at least the colour) and is nearly unreadable; backlog after it affected",
+      "occurrences": {
+        "8aed0a29632b307ff19fb82d": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save972Status/user-report-971A-story-text.json",
+            "sha256": "d91d247f2b826b735fc5792dd2a820977e6df02da28419e955eff4afaeb0ca3a"
+          },
+          "measurements": {
+            "context": "user test; reproduced headless on the old source (Save972Text/logs/lane-old-load-user3e.txt, 11 of 23 checks fail)"
+          },
+          "raw_signature": "  \"userWords\": \"Tested and while it is the same message, the first image shows that the font is wrong (at least the color) and it stays nearly unreadable for the story. The second image shows the backlog (backlog before loading a scene is fine). Also no load within a story but outside is fine.\",",
+          "recorded_build": "d3011edf0989bcfd66120d7c178a9576790c243cffcbb082e026a14b06094549",
+          "supporting_manifests": [
+            "Tools/Artifacts/Save972Chain/milestone972A.json"
+          ]
+        }
+      },
+      "resolution": "repaired in 972A (headless 23 of 23 checks, players StoryLoadA before its driver stop and StoryUserA); user confirmation open",
+      "subsystem": "user-report",
+      "test": "User test 971A load of a story save"
+    },
     "62136bf8587baa10119a5b7f": {
       "build": "CodexRoom702B",
       "candidate_family": "5f3b9e671b31fbba34d19e97",
@@ -20241,6 +20345,32 @@
       "subsystem": "Workshop673",
       "test": "VN679SourceSearch"
     },
+    "6aac1013ad295b14a3a476ef": {
+      "build": null,
+      "candidate_family": "5529e8776a6044de179020be",
+      "cause": "Test driver under construction; drive972 is a test part only. The route asked for more messages than the save offers before a choice.",
+      "classification": "observed-failure",
+      "normalized_signature": "StoryLoad972 met a choice",
+      "occurrences": {
+        "b048a4db704c9838bf1e25e7": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save972Chain/logs/lane-drv2-drive972-story66.txt",
+            "sha256": "cac0cb5f0767c374a189c08fda63d3a5d7a96134e729d5c8cfa952cf91593529"
+          },
+          "measurements": {
+            "context": "second driver"
+          },
+          "raw_signature": "FAIL: System.InvalidOperationException: StoryLoad972 met a choice after 1 messages.",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save972Chain/milestone972A.json"
+          ]
+        }
+      },
+      "resolution": "superseded by the shortened route on save 67",
+      "subsystem": "test driver",
+      "test": "Save972Chain headless drive972 story66"
+    },
     "6ab44723a138c638e8631ea5": {
       "build": "CodexVisualNovel679J",
       "candidate_family": "a5f427f806afd24734e06262",
@@ -20394,6 +20524,32 @@
       "resolution": "unresolved",
       "subsystem": "workflow",
       "test": "Save736 finalization"
+    },
+    "6b8d4f9ce129f70fa186a43b": {
+      "build": null,
+      "candidate_family": "5da504d05a04d103165d5e65",
+      "cause": "Outdated test line Audit963Tests.cs:80: it expects a refusal hook that no longer refuses.",
+      "classification": "observed-failure",
+      "normalized_signature": "Audit 963, save 5: the exclusion hook refuses before the file is read",
+      "occurrences": {
+        "93c4d66388e61bf6b2d80ec1": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save972Party/logs/lane-base-coverage-base3.txt",
+            "sha256": "7aa69849af3b7c1da54df67e6acd29ec25c3019a0f0b2450862968ec336a12a1"
+          },
+          "measurements": {
+            "context": "coverage itself missing=0; the same on the base and on the new source"
+          },
+          "raw_signature": "FAIL: System.IO.InvalidDataException: Audit 963, save 5: the exclusion hook refuses before the file is read",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save972Chain/milestone972A.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "test",
+      "test": "Audit963 headless --audit963-coverage 5"
     },
     "6b8ff15165acb43499411344": {
       "build": "CodexLoad922A",
@@ -20894,6 +21050,32 @@
       "resolution": "unresolved",
       "subsystem": "Focused managed controller fixture",
       "test": "CodexRelease589ManagedA"
+    },
+    "6dd809de2b71eabb75184648": {
+      "build": null,
+      "candidate_family": "a293ae8530d5df3194e68369",
+      "cause": "Test driver under construction; drive972 is a test part only. Cause of the time-out not recorded separately.",
+      "classification": "observed-failure",
+      "normalized_signature": "TimeoutException: Save956 route of story 66",
+      "occurrences": {
+        "b4d67a9117578235c485201d": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save972Chain/logs/lane-drv-drive972-story66.txt",
+            "sha256": "89a8e9fa438d0d79f002af0c6b55620fa7791b58f29be2502ac36e68eac9a7be"
+          },
+          "measurements": {
+            "context": "first driver"
+          },
+          "raw_signature": "FAIL: System.TimeoutException: Save956 route of story 66",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save972Chain/milestone972A.json"
+          ]
+        }
+      },
+      "resolution": "superseded by the shortened route on save 67",
+      "subsystem": "test driver",
+      "test": "Save972Chain headless drive972 story 66"
     },
     "6ddecc860d2a21d4297bea0f": {
       "build": null,
@@ -26234,6 +26416,32 @@
       "resolution": "unresolved",
       "subsystem": "native-text",
       "test": "native-direct-text-stall-phases358.json"
+    },
+    "8ac1139b1c0f74e8219882f7": {
+      "build": null,
+      "candidate_family": "6998742ff099dc48a7f430f9",
+      "cause": "The branch 313D8 of the native text layout is not recovered; the port refuses it.",
+      "classification": "observed-failure",
+      "normalized_signature": "Native ADV opening-bracket 45C560==1 alignment (313D8) remains unrecovered at SC1150.BIN/139680",
+      "occurrences": {
+        "80695c5efe54ea437550743c": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save972Text/logs/lane-face-face-67.txt",
+            "sha256": "1f06ec0802b3d2f64c3c3d16d1d13cd5a261d078fa131c404fabd2315e66e803"
+          },
+          "measurements": {
+            "context": "player setting MS PGothic or Meiryo; story save at an opening bracket: the load is refused. Repeat lane-face-face-67b the same. The refusal is old and also stops running play."
+          },
+          "raw_signature": "FAIL: System.InvalidOperationException: Private restore frame failed at SC1150.BIN/139680/110: Native ADV opening-bracket 45C560==1 alignment (313D8) remains unrecovered.",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save972Chain/milestone972A.json"
+          ]
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "story text after a load",
+      "test": "Save972Text headless load of a story save with a proportional font"
     },
     "8ae40fe28ca52c2eddf45a4b": {
       "build": "CodexRoom700A",
@@ -31866,6 +32074,28 @@
       "resolution": "unresolved",
       "subsystem": "Room699",
       "test": "CodexReplay699PlayerRepeatD2-performance"
+    },
+    "a97ce7f1fe55260375b91df2": {
+      "build": "8aac26eb655b1b70e520c50954d14b4b7e538556cc7a920ea13e55efe1ed3062+d0813347eddec7328cc5d2a63f62332339b02fe0f80f0fb874e2e609de09b403",
+      "candidate_family": "9087d9318a65bf14b6fa1f0b",
+      "cause": "Test driver, proved by reading: Sys4CanonicalRestoreLive835.Stopped (Sys4CanonicalRestoreLive835.cs:60-66) hands opcode 009 only to Sys4CanonicalSaveDriver956 and Sys4CanonicalDrive964; Sys4CanonicalDrive972 is not named there, so the wanted return to the Title counts as a stop. The run stays FAIL. Fix in the next build.",
+      "classification": "Retained milestone runner failure",
+      "normalized_signature": "FAIL_EXCEPTION: Rethrow as AggregateException: Canonical Update and diagnostic observer both failed. (Restored user session stopped: Terminal/native-engine-reset reason=Completed script=MENU.BIN offset=70C opcode=9) (The 972 test lost its session at story.)",
+      "occurrences": {
+        "44d0b96e9817e3272f6d15dd": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save972/StoryLoadA/results/player-CodexLoad972StoryLoadA-failure.json",
+            "sha256": "6c1c17fdf65d6ae43502855c2ce8d6c04ebd87bd9d49b99a6c0386f24e930d16"
+          },
+          "measurements": {},
+          "raw_signature": "Mono path[0] = 'D:/Downloads/Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)/Kamidori Alchemy Meister - Copy/Tools/Artifacts/Frontend576/TestRaster972StoryLoadA/Build/KamidoriPort_Data/Managed'\nMono config path = 'D:/Downloads/Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)/Kamidori Alchemy Meister - Copy/Tools/Artifacts/Frontend576/TestRaster972StoryLoadA/Build/MonoBleedingEdge/etc'\nCodeReloadManager initialized\nInput System module state changed to: Initialized.\n[Physics::Module] Initialized fallback backend.\n[Physics::Module] Id: 0xdecafbad\nInitialize engine version: 6000.5.8f1 (5cb7df797b7d)\n[Subsystems] Discovering subsystems at path D:/Downloads/Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)/Kamidori Alchemy Meister - Copy/Tools/Artifacts/Frontend576/TestRaster972StoryLoadA/Build/KamidoriPort_Data/UnitySubsystems\n[D3D12 Device Filter] Vendor Name: NVIDIA\n[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 4050 Laptop GPU\n[D3D12 Device Filter] Driver Version: 32.0.16.1078\n[D3D12 Device Filter] Feature Level: 12.2\n[D3D12 Device Filter] Graphics Memory: 5920 MB\n[D3D12 Device Filter] Processor Count: 12\n[D3D12 Device Filter] Device Type: Discrete\nGfxDevice: creating device client; kGfxThreadingModeSplitJobs\nd3d12: failed to query info queue interface (0x80004002).\nDirect3D:\n    Version:         Direct3D 12 [level 12.2]\n    Renderer:        NVIDIA GeForce RTX 4050 Laptop GPU (ID=0x28a1)\n    Vendor:          NVIDIA\n    VRAM:            5920 MB\n    App VRAM Budget: 5152 MB\n    Driver:          32.0.16.1078\nBegin MonoManager ReloadAssembly\n- Finished resetting the current domain, in  0.026 seconds\n[Physics::Module] Selected backend.\n[Physics::Module] Name: PhysX\n[Physics::Module] Id: 0xf2b8ea05\n[Physics::Module] SDK Version: 4.1.2\n[Physics::Module] Integration Version: 1.0.0\n[Physics::Module] Threading Mode: Multi-Threaded\nCANONICAL_DIAGNOSTIC_QUIET audio=session-muted hideCalls=0\n<RI> Initializing input.\n\n<RI> Input initialized.\n\nUnloadTime: 0.743900 ms\nCANONICAL_THREADPOOL_MIN requested=256 workers=256 io=200 applied=True previous=12/12 max=1200/200\nCANONICAL_FRAME_JOURNAL D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Artifacts\\Frontend576\\CodexLoad972StoryLoadA\\frame-journal.tsv\nCANONICAL_VFS append=[Original:APPEND01,Original:APPEND02,Original:APPEND03] patch=[Original:Patch] mods=[] mounted=1,2,3\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False device=00000000 counts=32/32\nCANONICAL_SAVE956_OPEN userFolder=False seededFromImport=True slots=0 iniSha256=80572ef02779de243a612401d857843aabfbe45d4f10687b7d291c409f697f50 iniSource=NativeImport710/InputsA/SYS4REG.INI shippingSave=False\nCANONICAL_SAVE956_PROFILE source=files shared=Imported readText=Imported integers=125251 strings=460 scripts=310\nCANONICAL_SETUP_STAGE timing-ready elapsedMs=60 sinceStartupMs=671\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False device=00000000 counts=1024/576\nCANONICAL_SETUP_STAGE cold-resources elapsedMs=258 sinceStartupMs=867\nCANONICAL_SETUP_STAGE script-closure elapsedMs=398 sinceStartupMs=1006\nCANONICAL_SETUP_STAGE first-pass-ready elapsedMs=731 sinceStartupMs=1340\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=1/1\nCANONICAL_START966 firstPictureMs=1512\nCANONICAL_SETUP_STAGE map-images elapsedMs=1298 sinceStartupMs=1906\nCANONICAL_SETUP_STAGE party-images elapsedMs=1586 sinceStartupMs=2194\nCANONICAL_SETUP_STAGE info-images elapsedMs=1616 sinceStartupMs=2224\nCANONICAL_SETUP_STAGE config-images elapsedMs=1647 sinceStartupMs=2255\nCANONICAL_SETUP_STAGE save-images elapsedMs=1648 sinceStartupMs=2257\nCANONICAL_SETUP_STAGE history-images elapsedMs=1649 sinceStartupMs=2258\nCANONICAL_SETUP_STAGE fonts elapsedMs=1764 sinceStartupMs=2372\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=100/100\nCANONICAL_SETUP_STAGE adv-text elapsedMs=2297 sinceStartupMs=2905\nCANONICAL_SETUP_STAGE session-built elapsedMs=3748 sinceStartupMs=4357\nCANONICAL_SETUP_STAGE opening-movies-prepared elapsedMs=3760 sinceStartupMs=4369\nCANONICAL_SETUP_STAGE se-retained elapsedMs=3781 sinceStartupMs=4390\nCANONICAL_SETUP_STAGE music-prepared elapsedMs=3791 sinceStartupMs=4399\nCANONICAL_SAVE956_PROFILE_BOUND strings=460 added=24 readTextScripts=310 beforeFrames=True shippingLoad=False\nCANONICAL_SETUP_STAGE bootstrap-returned elapsedMs=3796\nCANONICAL_TITLE_LOAD735_PREPARED headers=179 bytes=9666 guarded=True\nCANONICAL_LOAD946_INSPECTED slot=67 mode=1 day=0 datSha256=bc22393d9b53f106c20245fafb8ba44256a8123d569873a1cdd61f72c37255bb iniSha256=80572ef02779de243a612401d857843aabfbe45d4f10687b7d291c409f697f50 metadataOnly=True shippingLoad=False\nCANONICAL_SETUP_STAGE save-listing elapsedMs=3864\nCANONICAL_SETUP_STAGE font-selection elapsedMs=3876\nCANONICAL_FIELD_DEVELOPMENT_PREPARED setupMs=3879.787\nCANONICAL_MANUAL836_STAGE source=LOGO.BIN opcode=21C byte=652 initializing=True handedOff=False publications=165 legacy=False guarded=True\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=200/200\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=300/300\nCANONICAL_START966 firstPictureMs=1512 waitPasses=314 waitEndMs=5567 heldMs=0 lastStepPass=165 steps inputs-timing=14.5/14.5 sound=73.6/73.6 core=121.8/121.8 cold=139.8/139.8 first-scripts=73.6/73.6 first-movies=19.9/19.9 first-fonts=214.7/214.7 first-text=25.2/25.2 =0.1/0.1 scripts-helper=0.8/0.8 scripts=2.3/1.4@4 helpers=4.7/4.7 map-images=245.9/116.1@386 party-images=22.8/22.8 info-images=26.4/26.4 config-save-images=2.5/2.5 history-images=2.3/2.3 town-images=13.5/13.5 map-menu-images=4.5/4.5 shop-images=1.9/1.9 arena-images=1.1/1.1 workshop-images=4.0/4.0 movies-helper=2.3/2.3 music-start=64.2/64.2 fonts-helper=0.0/0.0 fonts=4.8/4.8 plans-helper=0.0/0.0 direct-text=119.5/62.1@46 party-text-plan=0.1/0.1 adv-text=1390.1/1037.9@98 menu-sheets=11.3/11.3 preload=0.3/0.3 attach-movies=12.1/12.1 title-music=0.0/0.0 sound-effects=15.6/15.6 music=3.5/3.5 draw-observer=0.5/0.5 file-stamps=0.0/0.0 development=88.6/88.6\nCANONICAL_MANUAL836_STAGE source=OP.BIN opcode=20F byte=168 initializing=True handedOff=False publications=315 legacy=False guarded=True\nCANONICAL_MANUAL836_STAGE source=TITLE.BIN opcode=21C byte=9936 initializing=True handedOff=False publications=318 legacy=False guarded=True\nCANONICAL_TITLE688_READY; real local input at TITLE; shipping Save/Load disabled\nCANONICAL_MANUAL836_TITLE_READY visible=True initializing=False inputHandedOff=True manualStartupBranch=True guarded=True\nCANONICAL_MANUAL836_STAGE source=SAVE.BIN opcode=C8 byte=2828 initializing=False handedOff=True publications=373 legacy=False guarded=True\nCANONICAL_TITLE_LOAD873_PAGE page=6 row=7 slot=67 guarded=True\nCANONICAL_MANUAL836_STAGE source=SBUNKIMOVE.BIN opcode=D5 byte=1656 initializing=False handedOff=True publications=380 legacy=False guarded=True\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False device=00000000 counts=1024/576\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=400/400\nCANONICAL_MANUAL836_STAGE source=SBUNKI.BIN opcode=C8 byte=3240 initializing=False handedOff=True publications=411 legacy=False guarded=True\nCANONICAL_TITLE_LOAD736_CONFIRM rows=2 row=0 guarded=True\nCANONICAL_MANUAL836_STAGE source=SBUNKIMOVE.BIN opcode=D5 byte=2304 initializing=False handedOff=True publications=415 legacy=False guarded=True\nCANONICAL_MANUAL836_STAGE source=SAVE.BIN opcode=D5 byte=33080 initializing=False handedOff=True publications=452 legacy=False guarded=True\nCANONICAL_TITLE_LOAD744_INPUT flushes=1 pending=0 inputSlot=2 guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD745_MANAGER polls=41 cursor=41 pending=0 guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD746_SORT sorts=1 rows=42 profile=nativeInput guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD742_CLOCK originSamplesDelta=1 observedPortTick=7414 originalEpochKnown=False guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD739_CALLER_COHERENT master=6100 music=7100 paired=7100 guarded=True shippingLoad=False\nCANONICAL_LOAD946_ADMITTED slot=67 mode=1 day=0 datSha256=bc22393d9b53f106c20245fafb8ba44256a8123d569873a1cdd61f72c37255bb iniSha256=80572ef02779de243a612401d857843aabfbe45d4f10687b7d291c409f697f50 sourcesPinned=True beforePrivateDevices=True seMusicFurnitureIdsChecked=False shippingLoad=False\nCANONICAL_TITLE_LOAD740_PREPARED_SOUND_COHERENT beforePrivateDevices=True guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD762_SHARED integers=125251 strings=460 authoredPagePresent=True canonicalMapsBound=True nativePreservation=False guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD764_OWNERS readTextScripts=310 queue=0 capacity=256 primaryResources=0 secondaryResources=1 canonicalReadText=True independent=True metadataOnly=True nativePreservation=False guarded=True shippingLoad=False\nCANONICAL_LOAD964_STORY events=278 registeredScenes=ordinary sceneSafety=False beforeReplacement=True shippingLoad=False\nCANONICAL_LOAD965_SAVED_STORY source=SC1150.BIN pictures=1 running=True beforeReplacement=True shippingLoad=False\nCANONICAL_DRIVE972_SESSION route=Story load=1 mode=1 day=0\nCANONICAL_RESTORE835_FIRST complete=1 milliseconds=25.5943\nCANONICAL_RESTORE835_COST milliseconds=25.4662 source=SC1150.BIN opcode=6E byte=139680 complete=True guarded=True\nCANONICAL_RESTORE834_VERIFIED savedMode=1 savedDay=0 receiptReady=True firstUnityFrameReady=True callerUnchanged=True guarded=True shippingLoad=False\nCANONICAL_RESTORE835_REJECT rejected=True oldOwnerUnchanged=True candidateOnlyIntervention=True guarded=True shippingLoad=False\nCANONICAL_RESTORE835_WINDOW boundAfterOldRetirement=True sameDevice=True guarded=True shippingLoad=False\nCANONICAL_RESTORE835_DUPLICATE rejected=True activeOwnerUnchanged=True guarded=True shippingLoad=False\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=500/500\nCANONICAL_DRIVE964_LOAD number=1 processStartToTitleMs=7947.2 engineStartToTitleMs=6176.0 resetToTitleMs=0.0 clickToControllableMs=2167.1\nCANONICAL_DRIVE964_FRAMES part=972-1-after-load updates=81 above16=0 atLeast33=0 worstMs=6.8 first=4.5/6.8/4.0\nCANONICAL_DRIVE972_MESSAGE load=1 name=loaded state=size=22;weight=700;fill=FFFFFF;edge=545454;effect=3;spacing=10;secondary=8;namePen=1,1 message=block=8845;text=afe7fe24f13ee3b9;glyphs=61/db3ed7ffd562478d;name=0/e3b0c44298fc1c14 sameAsSaved=none picture=drive972-1-loaded.rgba:14a415a3f198bf08d7d9b5d7c673e44c40782545c7fb19df40f4f07763184683\nCANONICAL_DRIVE964_SLOW part=972-1-story update=7095 milliseconds=23.9 vm=19.8 present=4.1 source=SC1150.BIN byte=2224C\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=600/600\nCANONICAL_DRIVE972_MESSAGE load=1 name=message1 state=size=22;weight=700;fill=FFFFFF;edge=545454;effect=3;spacing=10;secondary=8;namePen=1,1 message=block=8870;text=a25489deff0c3bc7;glyphs=59/61a1c5dcf4eec7e0;name=0/e3b0c44298fc1c14 sameAsSaved=none picture=drive972-1-message1.rgba:9b5746ff441af05238e17b569baf7243f13ca167e5c97ebe8b662a200fe6b801\nCANONICAL_DRIVE964_SLOW part=972-1-story update=14256 milliseconds=42.7 vm=42.6 present=0.1 source=FELLOW.BIN byte=EC0\nCANONICAL_DRIVE964_SLOW part=972-1-story update=14326 milliseconds=26.7 vm=26.7 present=0.0 source=SAVE.BIN byte=B0C\nCANONICAL_DRIVE964_SLOW part=972-1-story update=14336 milliseconds=22.2 vm=22.2 present=0.0 source=SAVE.BIN byte=B0C\nCANONICAL_DRIVE964_SLOW part=972-1-story update=14337 milliseconds=22.8 vm=22.8 present=0.0 source=SAVE.BIN byte=B0C\nCANONICAL_DRIVE964_SLOW part=972-1-story update=14350 milliseconds=18.1 vm=18.0 present=0.0 source=SBUNKIMOVE.BIN byte=678\nCANONICAL_DRIVE964_SLOW part=972-1-story update=14394 milliseconds=19.3 vm=19.2 present=0.0 source=SBUNKI.BIN byte=CA8\nCANONICAL_DRIVE964_SLOW part=972-1-story update=14399 milliseconds=19.5 vm=19.5 present=0.0 source=SBUNKIMOVE.BIN byte=900\nCANONICAL_DRIVE964_SLOW part=972-1-story update=14413 milliseconds=22.7 vm=22.7 present=0.0 source=SBUNKIMOVE.BIN byte=5E0\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=700/700\nCANONICAL_DRIVE964_SLOW part=972-1-story update=14433 milliseconds=24.4 vm=24.4 present=0.0 source=SAVE.BIN byte=33F0\nCANONICAL_SAVE956_BEGIN slot=7 existed=False black=False milliseconds=46.9\nCANONICAL_DRIVE964_SLOW part=972-1-story update=14434 milliseconds=62.2 vm=62.2 present=0.0 source=SAVE.BIN byte=33F0\nCANONICAL_SAVE956_RESULT slot=7 result=0 picture=0 state=Saved reason=None existed=False retired=False datSha256=82b966e99ef68a7fca68ab01fd9e81bf82c09c094c4151528147dabf592c7769 passes=11231 beginMs=46.9 longestPollMs=1.2 totalMs=799.7\nCANONICAL_DRIVE964_SLOW part=972-1-story update=25665 milliseconds=71.7 vm=71.7 present=0.0 source=SAVE.BIN byte=8138\nCANONICAL_DRIVE964_SLOW part=972-1-story update=25669 milliseconds=16.8 vm=16.8 present=0.0 source=SAVE.BIN byte=8138\nCANONICAL_DRIVE964_SLOW part=972-1-story update=25707 milliseconds=20.7 vm=20.7 present=0.0 source=FELLOW.BIN byte=EC0\nCANONICAL_DRIVE972_SAVED slot=7 insideStory=True clickToSavedMs=1912.4 datSha256=82b966e99ef68a7fca68ab01fd9e81bf82c09c094c4151528147dabf592c7769\nCANONICAL_DRIVE964_SLOW part=972-1-story update=25751 milliseconds=20.4 vm=20.4 present=0.0 source=FELLOW.BIN byte=EC0\nCANONICAL_DRIVE964_SLOW part=972-1-story update=27061 milliseconds=17.7 vm=17.7 present=0.0 source=FELLOW.BIN byte=EC0\nCANONICAL_DRIVE964_SLOW part=972-1-story update=27179 milliseconds=24.0 vm=23.9 present=0.0 source=SBUNKIMOVE.BIN byte=678\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=800/800\nCANONICAL_DRIVE964_SLOW part=972-1-story update=27274 milliseconds=20.0 vm=20.0 present=0.0 source=SBUNKIMOVE.BIN byte=900\nCANONICAL_DRIVE964_SLOW part=972-1-story update=27287 milliseconds=20.7 vm=20.6 present=0.0 source=SBUNKIMOVE.BIN byte=5E0\nCANONICAL_DRIVE964_SLOW part=972-1-story update=27307 milliseconds=17.3 vm=11.9 present=5.4 source=MENU.BIN byte=708\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=900/900\nCANONICAL_STOP964 place=\"MENU.BIN @70C, opcode 009\" error=InvalidOperationException sessionClosed=True savingClosed=True noticeShown=True\nInvalidOperationException: Restored user session stopped: Terminal/native-engine-reset reason=Completed script=MENU.BIN offset=70C opcode=9\n  at Kamidori.Runtime.Sys4CanonicalRestoreLive835.Stopped (Kamidori.Runtime.GameTickResult tick) [0x00133] in <47d89e52724d4c84b7d26c0fe2b7e8a2>:0 \n  at Kamidori.Runtime.Sys4CanonicalUnityView.Update () [0x002a9] in <47d89e52724d4c84b7d26c0fe2b7e8a2>:0 \nRethrow as AggregateException: Canonical Update and diagnostic observer both failed. (Restored user session stopped: Terminal/native-engine-reset reason=Completed script=MENU.BIN offset=70C opcode=9) (The 972 test lost its session at story.)\n  at Kamidori.Runtime.Sys4CanonicalUnityView.Update () [0x0033c] in <47d89e52724d4c84b7d26c0fe2b7e8a2>:0 \n\n",
+          "recorded_build": "8aac26eb655b1b70e520c50954d14b4b7e538556cc7a920ea13e55efe1ed3062+d0813347eddec7328cc5d2a63f62332339b02fe0f80f0fb874e2e609de09b403",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-save-load",
+      "test": "972 972 focused player check StoryLoadA; test raster library, private desktop; build CodexLoad972A: player-CodexLoad972StoryLoadA"
     },
     "a97ecb049a562674028b2664": {
       "build": "CodexLoad837A",
@@ -44194,6 +44424,32 @@
       "subsystem": "Arena686",
       "test": "CodexArena686PlayerC-performance"
     },
+    "d4892ab78dd15a4628635a48": {
+      "build": null,
+      "candidate_family": "5522826ffd7706869cda45b8",
+      "cause": "Test fault: the test looked while slices of the story look-ahead were still open.",
+      "classification": "observed-failure",
+      "normalized_signature": "texts971 save 5: profileValues and selections differ",
+      "occurrences": {
+        "b3f503c9f55fe4a67eff7548": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save972Chain/logs/lane-full2-texts971-5.txt",
+            "sha256": "3c7e88d9884a5b7bbed98369b8a3090ccad5ea99fa7db210c52e48b145c0ad18"
+          },
+          "measurements": {
+            "context": "composition full2; passes in drv2 and final with texts971-tests-2.patch"
+          },
+          "raw_signature": "FAIL save 5 profileValues: 8910FA88B7F9C04699598085 / 159DDD3E3C1F38E682FDF5B0",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save972Chain/milestone972A.json"
+          ]
+        }
+      },
+      "resolution": "resolved, test corrected (texts971-tests-2.patch)",
+      "subsystem": "test",
+      "test": "Save972Chain headless --texts971 5"
+    },
     "d498accd177867171abe6f83": {
       "build": "834A",
       "candidate_family": "7f55e62b741979560482a858",
@@ -49395,6 +49651,32 @@
       "subsystem": "native-save-review",
       "test": "save713-native-review-version-dispatch"
     },
+    "f0b17711351fa3b7eb9353a6": {
+      "build": null,
+      "candidate_family": "c9c5963b7f73f14218ab45e9",
+      "cause": "Test driver under construction; drive972 is a test part only. The route asked for more messages than the save offers before a choice.",
+      "classification": "observed-failure",
+      "normalized_signature": "StoryLoad972 met a choice",
+      "occurrences": {
+        "9c49c3a9bdfbe2e254f7a0d3": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save972Chain/logs/lane-drv2-drive972-story67.txt",
+            "sha256": "883f1ad8669e8636ddd044ca0663429b0351efad7acaf4204531591bfb44e417"
+          },
+          "measurements": {
+            "context": "second driver"
+          },
+          "raw_signature": "FAIL: System.InvalidOperationException: StoryLoad972 met a choice after 2 messages.",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save972Chain/milestone972A.json"
+          ]
+        }
+      },
+      "resolution": "resolved for save 67 (one further message, lane-final-drive972-story67)",
+      "subsystem": "test driver",
+      "test": "Save972Chain headless drive972 story67"
+    },
     "f0c0b33bcceeae9b01a01912": {
       "build": "CodexRoom700A",
       "candidate_family": "a852b754ecdf69271c8f98a5",
@@ -51793,6 +52075,32 @@
       "subsystem": "native-save-load",
       "test": "964 964 focused player check; test raster library, private desktop; build CodexLoad964A: player-CodexLoad964TownLoadA"
     },
+    "ff9bd6e2fc4ef275f04f5e59": {
+      "build": null,
+      "candidate_family": "261e321dc558107226154ff2",
+      "cause": "The picture planner did not cover the pictures of BTL.BIN@11E40 and @121B0 (columns 15 and 16 of the unit tables).",
+      "classification": "observed-failure",
+      "normalized_signature": "NotSupportedException: Reached image source is not prepared: resource=14367",
+      "occurrences": {
+        "5c0ef399dab13595a370d8e0": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt",
+            "sha256": "abb66d7aff337c3f5dd3650e820ecb08e1cf2a730b2aa80099751b4312e84055"
+          },
+          "measurements": {
+            "context": "source of 971A; joint attack of two units, skill 601; a game option was cleared by the test"
+          },
+          "raw_signature": "FAIL: System.NotSupportedException: Reached image source is not prepared: resource=14367",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save972Chain/milestone972A.json"
+          ]
+        }
+      },
+      "resolution": "repaired in 972A, headless only (lane-src-new-pair-142b, lane-joined-pair-142); no player run",
+      "subsystem": "battle pictures",
+      "test": "Save972Party headless pair battle, original save 142"
+    },
     "ffa5906022f64b001d6d0f31": {
       "build": null,
       "candidate_family": "53ecbb434e49df75d7cbbf89",
@@ -52057,6 +52365,7 @@
     "10324406c02832be77f606c1": "pinned",
     "1041bc4b7835e45256f61c28": "pinned",
     "10693fb49f5f0ddf4f2a7b8a": "pinned",
+    "107a10489344da3b258531b4": "pinned",
     "10b4c1c41c1549a765e2d09c": "pinned",
     "10d9968f957c9ed4ab6e035a": "pinned",
     "112a7f3715fb7d6ce2db736b": "pinned",
@@ -52391,6 +52700,7 @@
     "3ea52c88b0ced3f0862f5c0b": "pinned",
     "3edbbf6eee57757349c58d84": "pinned",
     "3edfa0467f6ac260c8d9b152": "pinned",
+    "3eef0fdcfa555907dc7a942d": "pinned",
     "3f0b355bddddc183d4aca924": "pinned",
     "3f48adcf1075266983e85102": "pinned",
     "3f64617b9d2e2e7b3dcf62a8": "pinned",
@@ -52432,6 +52742,7 @@
     "4448beeef84f87a4f06c4915": "pinned",
     "44ba99886991c4d2a0587ad5": "pinned",
     "44cf2e13bcc2776fc631b92a": "pinned",
+    "44d0b96e9817e3272f6d15dd": "pinned",
     "44fab24d2ae59b22b5b7ddb7": "pinned",
     "45190cb9fbf1f11e05284687": "pinned",
     "4546b9d2429f41c72b036cc4": "pinned",
@@ -52616,6 +52927,7 @@
     "5ba105605cf9ee3cc47715b9": "pinned",
     "5bbdebe639a337448adb361b": "pinned",
     "5bc105285941d1f1c3977189": "pinned",
+    "5c0ef399dab13595a370d8e0": "pinned",
     "5c2ba81d54df457466ef9287": "pinned",
     "5c3393c076193ae3871f61fb": "pinned",
     "5c4052db10d658f682881d2c": "pinned",
@@ -52871,6 +53183,7 @@
     "802347fb954ff51896495b97": "pinned",
     "80301264a4e6166e22251c64": "pinned",
     "8061a333b63461735fbd1783": "pinned",
+    "80695c5efe54ea437550743c": "pinned",
     "8070dbc59713855b3333a56c": "pinned",
     "807219c5c3fc98d802cbaa56": "pinned",
     "8077c69250dde962aa746c3e": "pinned",
@@ -52895,6 +53208,7 @@
     "823784d73691c59c2ef24596": "pinned",
     "824c27d83ca501c5f2cd3fbb": "pinned",
     "8256d889265f88050963ded5": "pinned",
+    "826c8d1e0787e6a3fce58fdf": "pinned",
     "82918c65a38b64e64fb1c3cf": "pinned",
     "82b0b3452a54184f5190e1c2": "pinned",
     "82b968c183ca3c16cf2d6608": "pinned",
@@ -52959,6 +53273,7 @@
     "8a84e5a47a4a3071e4550a29": "pinned",
     "8aa97cd5be824c50dac7d654": "pinned",
     "8adf2c879e4a8b3b598f3684": "pinned",
+    "8aed0a29632b307ff19fb82d": "pinned",
     "8af969d44facb9aa6758891e": "pinned",
     "8b2ae7d7ec803ea4de7183e0": "pinned",
     "8b37bb78d414367cb6a63ca1": "pinned",
@@ -53025,6 +53340,7 @@
     "92edcedff2c373e92469aac3": "pinned",
     "933dda0b8d5dabe2c2cca3e5": "pinned",
     "93638cea4b2bbfb2746b343c": "pinned",
+    "93c4d66388e61bf6b2d80ec1": "pinned",
     "93ccf6786bd4c5894b06b1dc": "pinned",
     "93e39db18ee3e0ba49851158": "pinned",
     "9415be6cbf62d8a60138877e": "pinned",
@@ -53079,6 +53395,7 @@
     "9c1da606700e63c97d70e085": "pinned",
     "9c35d6be6d2e9f0c4d043c76": "pinned",
     "9c3bf3f481be6152cbd1a726": "pinned",
+    "9c49c3a9bdfbe2e254f7a0d3": "pinned",
     "9c594461d0de84549f3ebca5": "pinned",
     "9c94aabc044595597f12f6c2": "pinned",
     "9ca16e935442e695dda4effc": "pinned",
@@ -53205,6 +53522,7 @@
     "afebf88852d92ce5253cbbe0": "pinned",
     "aff1b1bb8b9a4f7022f3a5d0": "pinned",
     "aff4d6264b756937a43b9bdf": "pinned",
+    "b048a4db704c9838bf1e25e7": "pinned",
     "b04dcd3dda3669d3c9c18739": "pinned",
     "b05e5b453849fdf1c022c2f1": "pinned",
     "b0971c2f6e67d4c5521f0512": "pinned",
@@ -53231,12 +53549,14 @@
     "b335793fff8bc1cc37cc56ca": "pinned",
     "b37eead079e6cab09e071aa5": "pinned",
     "b3c2b1dfae90d75545e96ba1": "pinned",
+    "b3f503c9f55fe4a67eff7548": "pinned",
     "b3fa0798c7f79b12a4e51ad5": "pinned",
     "b417dbd1e3c7d8a2089c1ab8": "pinned",
     "b4181cb2230d215ce1a398b0": "pinned",
     "b442a9a33becdda1626a8bed": "pinned",
     "b459ba3af0fe5a2d6a84e88e": "pinned",
     "b490f33288f5fc321b6021b3": "pinned",
+    "b4d67a9117578235c485201d": "pinned",
     "b4e1db1bb9c8afa985d0503d": "pinned",
     "b4f10230d59176bd2d3646d9": "pinned",
     "b51c328f31a3908d63ad12fb": "pinned",
@@ -53913,6 +54233,7 @@
     "10324406c02832be77f606c1": "dd686818f3093dae69c9b9bd",
     "1041bc4b7835e45256f61c28": "014d228dcd7db4817888dbc7",
     "10693fb49f5f0ddf4f2a7b8a": "0e5de1b7795cbbc76aeba3af",
+    "107a10489344da3b258531b4": "43e8700a85ec17601f5254dc",
     "10b4c1c41c1549a765e2d09c": "ba7725832b16d96ca46ee0e8",
     "10d9968f957c9ed4ab6e035a": "7842b0abbbc1e9d4ccf7ff4b",
     "112a7f3715fb7d6ce2db736b": "06619049a707291a742ba65a",
@@ -54264,6 +54585,7 @@
     "3ea52c88b0ced3f0862f5c0b": "d2c0ee04e41d0e35c0d2e859",
     "3edbbf6eee57757349c58d84": "4a11b0d75c85691e837cf90c",
     "3edfa0467f6ac260c8d9b152": "7e984a8afb63b7602a41b749",
+    "3eef0fdcfa555907dc7a942d": "59ce360e681130c26f0971a0",
     "3f0b355bddddc183d4aca924": "6a32ce282bee9745788be231",
     "3f48adcf1075266983e85102": "760e8405d5862028c92942bb",
     "3f64617b9d2e2e7b3dcf62a8": "c27990a2444b6d0b46c95837",
@@ -54305,6 +54627,7 @@
     "4448beeef84f87a4f06c4915": "9acb74713d77dabc5b1e3253",
     "44ba99886991c4d2a0587ad5": "fb9062d760278764260e8342",
     "44cf2e13bcc2776fc631b92a": "eaadb2a14b9122566af02fc7",
+    "44d0b96e9817e3272f6d15dd": "a97ce7f1fe55260375b91df2",
     "44fab24d2ae59b22b5b7ddb7": "4715e854015625d076a11264",
     "45190cb9fbf1f11e05284687": "09677803204493552ccf239a",
     "4546b9d2429f41c72b036cc4": "ec4621fca8523fdd05b9fba6",
@@ -54494,6 +54817,7 @@
     "5ba105605cf9ee3cc47715b9": "65af9479688bc0e78e1a6fa0",
     "5bbdebe639a337448adb361b": "b736dafe07d2ab1240f7c13c",
     "5bc105285941d1f1c3977189": "66944a79a414570e0d832280",
+    "5c0ef399dab13595a370d8e0": "ff9bd6e2fc4ef275f04f5e59",
     "5c2ba81d54df457466ef9287": "ec78dc369d644b3690bcc1ef",
     "5c3393c076193ae3871f61fb": "670db98f31e3748eb010655d",
     "5c3e4d3c575ca9c9f87fbb00": "5f1a01b99d5b4959086bcff2",
@@ -54760,6 +55084,7 @@
     "802347fb954ff51896495b97": "c1980097681f2f5abed1932d",
     "80301264a4e6166e22251c64": "07838bfefa5d1a132be2e3a9",
     "8061a333b63461735fbd1783": "bead6b369c18f1782b7e79a8",
+    "80695c5efe54ea437550743c": "8ac1139b1c0f74e8219882f7",
     "8070dbc59713855b3333a56c": "cc67ab517a800e4fb5a6fec8",
     "807219c5c3fc98d802cbaa56": "27a129500154aa0b070e5b42",
     "8077c69250dde962aa746c3e": "19a0aa9448f52a721c235ac6",
@@ -54785,6 +55110,7 @@
     "823784d73691c59c2ef24596": "d07139aa72a316cbafa29515",
     "824c27d83ca501c5f2cd3fbb": "40315d2ce05e99fe555b23ee",
     "8256d889265f88050963ded5": "38a964979f268438688f9bc9",
+    "826c8d1e0787e6a3fce58fdf": "0112accc711d20e1c5a741c6",
     "82918c65a38b64e64fb1c3cf": "355735c838ffccbff36a3bdc",
     "82b0b3452a54184f5190e1c2": "44fed1b1906002fa98c5373d",
     "82b968c183ca3c16cf2d6608": "b4c0a34fb89f443f68d77e15",
@@ -54850,6 +55176,7 @@
     "8a84e5a47a4a3071e4550a29": "3adc793a6be7502b40a64aaa",
     "8aa97cd5be824c50dac7d654": "5e801c3c515d396b04d90e56",
     "8adf2c879e4a8b3b598f3684": "eb49c12d7f58527418b644d6",
+    "8aed0a29632b307ff19fb82d": "61951dee1b36b3b1847fd546",
     "8af969d44facb9aa6758891e": "187e677b28858611110f0942",
     "8b2ae7d7ec803ea4de7183e0": "696faa57932ceb46cba0ccb7",
     "8b37bb78d414367cb6a63ca1": "d6154fa7a7afc549d6369f18",
@@ -54917,6 +55244,7 @@
     "92edcedff2c373e92469aac3": "4bfe571f441d412c2e241154",
     "933dda0b8d5dabe2c2cca3e5": "34ba584d528f18c665991e2b",
     "93638cea4b2bbfb2746b343c": "c6c632418b5a3bc1c41a9b6f",
+    "93c4d66388e61bf6b2d80ec1": "6b8d4f9ce129f70fa186a43b",
     "93ccf6786bd4c5894b06b1dc": "fefdb729bf6e958a5402594b",
     "93e39db18ee3e0ba49851158": "694c2053a3cb68698f9a3e2f",
     "9415be6cbf62d8a60138877e": "c105facdb7b93f399dba0e14",
@@ -54971,6 +55299,7 @@
     "9c1da606700e63c97d70e085": "43a5c269bf9ac1096c267daa",
     "9c35d6be6d2e9f0c4d043c76": "ce6b06646477ecd0bd843d3f",
     "9c3bf3f481be6152cbd1a726": "a4d94269283dfe73606f4db8",
+    "9c49c3a9bdfbe2e254f7a0d3": "f0b17711351fa3b7eb9353a6",
     "9c594461d0de84549f3ebca5": "9d291212151d501478b13762",
     "9c94aabc044595597f12f6c2": "9219bdbc7196c8e00041623c",
     "9ca16e935442e695dda4effc": "dda628754202727d9e633598",
@@ -55107,6 +55436,7 @@
     "afebf88852d92ce5253cbbe0": "d3920d77af956a3ad9057e12",
     "aff1b1bb8b9a4f7022f3a5d0": "a6815f2600cf0f004d83de08",
     "aff4d6264b756937a43b9bdf": "2d2932b570a2576dce3a6855",
+    "b048a4db704c9838bf1e25e7": "6aac1013ad295b14a3a476ef",
     "b04dcd3dda3669d3c9c18739": "21e18d6d0f8304bfe01a8207",
     "b05e5b453849fdf1c022c2f1": "128852e2ddb6353fdee80bb5",
     "b0971c2f6e67d4c5521f0512": "c9bdcbae61e00af2b42bae91",
@@ -55134,12 +55464,14 @@
     "b335793fff8bc1cc37cc56ca": "c068025c2a13e4ebdf8d16d3",
     "b37eead079e6cab09e071aa5": "a577f815bdba9ef98d8ceb6c",
     "b3c2b1dfae90d75545e96ba1": "2ee097de1ace50cdae2a177e",
+    "b3f503c9f55fe4a67eff7548": "d4892ab78dd15a4628635a48",
     "b3fa0798c7f79b12a4e51ad5": "75a90ff5658d0842b37f4754",
     "b417dbd1e3c7d8a2089c1ab8": "c2dab64da6322b25d253821d",
     "b4181cb2230d215ce1a398b0": "5f365eb865f9167ab476ba6d",
     "b442a9a33becdda1626a8bed": "e95a01261a15ffe7d32976c8",
     "b459ba3af0fe5a2d6a84e88e": "350d7a32e62336df03dbdd05",
     "b490f33288f5fc321b6021b3": "516594895ea251e7bbcdaec2",
+    "b4d67a9117578235c485201d": "6dd809de2b71eabb75184648",
     "b4e1db1bb9c8afa985d0503d": "5a3777257e02848094cb2576",
     "b4f10230d59176bd2d3646d9": "b9c1f83f32c70fb8a46ff190",
     "b51c328f31a3908d63ad12fb": "8cb93946c9dd9956ec8158de",

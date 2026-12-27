@@ -151,13 +151,17 @@ internal sealed class Sys4CanonicalAdvText
             var replay=r.HistoryReplayNodes().Except(sizedNodes).ToArray();
             if(replay.Length!=0)foreach(var source in new[]{gsmes,ReadNumeric(Sys4CanonicalColdResources.Sc0000Resource)})
             {
-                var shown=0;
+                var shown=0;var alike=Text.BeginNodes971(replay);var batch971=Text.BeginGlyphBatch935(); // 971: closed whenever the caller gets its turn
+                try
+                {
                 foreach(var show in source.Instructions.Where(i=>i.Opcode==0x6E&&i.ArgumentCount==2&&i.Argument(1).Type==2))
                 {
-                    if(Literal908(source,show.Argument(1).RawValue,!ReferenceEquals(source,gsmes),out var literal))foreach(var n in replay)
+                    if(Literal908(source,show.Argument(1).RawValue,!ReferenceEquals(source,gsmes),out var literal)&&!alike.Prepare(literal))foreach(var n in replay)
                     {try{advText.PrepareText(n,literal);}catch(NotSupportedException e){r.PartyRefused++;var key="history:"+e.Message;r.PartyReasons[key]=r.PartyReasons.GetValueOrDefault(key)+1;}}
-                    if(++shown%32==0)yield return 0;
+                    if(++shown%32==0){batch971.Dispose();yield return 0;batch971=Text.BeginGlyphBatch935();}
                 }
+                }
+                finally{batch971.Dispose();}
             }
             yield return 0;
         }
@@ -217,6 +221,25 @@ internal sealed class Sys4CanonicalAdvText
             Next(0, at.Size, at.Weight, at.Face); foreach (var z in plan.Sizes) Next(1, z, at.Weight, at.Face); foreach (var w in plan.Weights) Next(0, at.Size, w, at.Face); foreach (var f in faces) Next(2, at.Size, at.Weight, f);
         }
         PartyNodes = nodes.ToArray();
+        var alike = Text.BeginNodes971(nodes);
+        if (alike.Plain && plan.Steps is { Plain: true } steps)
+        {
+            // 971: the loop below for texts that no node can refuse; which of them have nothing left to prepare is known from the plan.
+            void All(string text) { if (!alike.Prepare(text)) throw new InvalidOperationException("Party text preparation lost its glyph batch."); }
+            foreach (var part in steps.Scripts)
+            {
+                PartyShows += part.Shown; PartyRuby += part.Rubies.Length; Text.CountCovered971(part.Held);
+                foreach (var text in part.Shows) { yield return 0; All(text); }
+                yield return 0;
+                foreach (var (shown, reading) in part.Rubies)
+                {
+                    if (shown != null) All(shown);
+                    try { Text.PrepareRuby(reading); } catch (NotSupportedException e) { PartyRubyRefused++; PartyReasons["reading:" + e.Message] = PartyReasons.GetValueOrDefault("reading:" + e.Message) + 1; }
+                }
+            }
+            Text.CountCovered971(steps.UiHeld); foreach (var text in steps.Ui) All(text);
+            PartyPackets = Text.PreparedPacketCount; PartyMilliseconds = watch.Elapsed.TotalMilliseconds; yield break;
+        }
         // 953: characters every node of this set already holds; a text made only of them has nothing left to prepare or refuse.
         var everywhere = Text.BeginCoverage953();
         foreach (var sc in plan.Scripts)
@@ -291,6 +314,16 @@ internal sealed class Sys4CanonicalAdvText
     internal void IndexScriptsAhead964()
     {var known=closure.Values.ToArray();callWrites964??=System.Threading.Tasks.Task.Run(()=>Sys4CanonicalLiteralCallWrites.Of(known));}
     private ScenarioLoad? lastLoad964;
+    // 972: the strings of a story that direct text can draw. Reads only what never changes after the setup, so the Town's look-ahead asks on a worker.
+    internal List<string> StoryStrings972(Sys4Script sc,Sys4CanonicalStoryFacts972 facts,bool opaque,out int nonLiteral)
+    {
+        var texts=new List<string>();int other=0;bool Drawn(uint cell)=>directGlobals.Contains(cell)||directBanks.Any(b=>cell>=b[0]&&cell<b[1]);
+        void Add(Sys4Instruction write){string? text=opaque?Sys4Vm.ReplayOpaqueText698:null;if(write.Argument(1).Type==2&&(opaque||sc.TryGetDataString(write.Argument(1).RawValue,out text)))texts.Add(text!);else other++;}
+        foreach(var write in facts.StringWrites)if(Drawn(write.Argument(0).RawValue))Add(write);
+        // ...and assignments made through a string pointer bound (0x61/0x12C within four instructions) to a drawn bank (SC2500 choice rows into BUNKI's 0x2263 bank).
+        foreach(var (write,bank) in facts.PointerWrites)if(Drawn(bank))Add(write);
+        nonLiteral=other;return texts;
+    }
     private Sys4ResolvedScript? PrepareScenarioCore700(int id,Sys4ResolvedScript? userSource,Sys4CanonicalReplayPlayback698? userOrigin,bool opaque702=false,Action<int>? guardedImage892=null,Action<int,string,byte[]>? guardedSource915=null,bool picturesOnDemand964=false)
     {
         var admissionWatch=System.Diagnostics.Stopwatch.StartNew();
@@ -309,6 +342,7 @@ internal sealed class Sys4CanonicalAdvText
         double stageMark=0;
         double Stage(){var now=watch.Elapsed.TotalMilliseconds;var duration=now-stageMark;stageMark=now;return duration;}
         bool IsScript(int res) { try { return vfs.ResolveNumeric(res).LogicalId.EndsWith(".BIN", StringComparison.OrdinalIgnoreCase); } catch (Exception e) when (e is IOException or InvalidDataException or KeyNotFoundException or ArgumentException) { return false; } }
+        Sys4ResolvedScript[]? snapshot971=null; // the closure only grows
         var pending = new Queue<int>(); pending.Enqueue(id);Sys4CanonicalLiteralCallWrites? callWrites=picturesOnDemand964?callWrites964?.GetAwaiter().GetResult():null;
         while (pending.Count != 0)
         {
@@ -325,26 +359,15 @@ internal sealed class Sys4CanonicalAdvText
             else
             {
                 if (closure.ContainsKey(res) || unparsable.Contains(res) || !IsScript(res)) continue;
-                var entry = vfs.ResolveNumeric(res);byte[] parsedBytes; try { parsedBytes=entry.ReadAllBytes();if(res==id)guardedSource915?.Invoke(res,entry.LogicalId,parsedBytes);parsed = Sys4ScriptParser.Parse(parsedBytes); } catch (Sys4FormatException) { unparsable.Add(res); continue; }
+                var entry = vfs.ResolveNumeric(res);byte[] parsedBytes; try { parsedBytes=entry.ReadAllBytes();if(res==id)guardedSource915?.Invoke(res,entry.LogicalId,parsedBytes);parsed = Sys4ScriptSources953.Parse(res,entry.LogicalId,parsedBytes); } catch (Sys4FormatException) { unparsable.Add(res); continue; }
                 scriptIdentities?.Record(parsed,res,entry,parsedBytes);
                 closure.Add(res, new Sys4ResolvedScript(res, entry.LogicalId, parsed)); load.Added.Add(res);
             }
-            foreach (var c in parsed.Instructions.Where(i => i.Opcode == 3 && i.ArgumentCount == 1 && i.Argument(0).Type == 0)) pending.Enqueue(unchecked((int)c.Argument(0).RawValue));
+            var calls972=Sys4ScriptSources953.Calls(parsed);foreach (int called in calls972.LiteralCalls) pending.Enqueue(called);
             // authored call tables (0x61/0x12C base feeding an opcode-3 call within three instructions): literal .BIN writes into [base,base+4096) across the closure.
-            var ins = parsed.Instructions;
-            for (var k = 0; k < ins.Count; k++)
+            foreach(uint first in calls972.GlobalTables)
             {
-                var i = ins[k]; if (!(i.Opcode == 0x61 && i.ArgumentCount == 3 || i.Opcode == 0x12c && i.ArgumentCount == 5) || i.Argument(0).Type != 12 || i.Argument(1).Type != 3) continue;
-                for (var m = k + 1; m < Math.Min(ins.Count, k + 4); m++)
-                {
-                    var c = ins[m];
-                    if (c.Opcode == 3 && c.ArgumentCount == 1 && c.Argument(0).Type == 12 && c.Argument(0).RawValue == i.Argument(0).RawValue)
-                    {
-                        var b = i.Argument(1).RawValue;
-                        (callWrites??=new Sys4CanonicalLiteralCallWrites()).Append(closure.Values.ToArray(),b,pending);
-                        break;
-                    }
-                }
+                if(snapshot971==null||snapshot971.Length!=closure.Count)snapshot971=closure.Values.ToArray();(callWrites??=new Sys4CanonicalLiteralCallWrites()).Append(snapshot971,first,pending);
             }
         }
         load.CallTableQueries=callWrites?.Queries??0;load.LiteralWriteScriptsIndexed=callWrites?.ScriptsIndexed??0;
@@ -354,9 +377,9 @@ internal sealed class Sys4CanonicalAdvText
         // Text nodes: the reached ADV nodes, the live node at the load boundary, and every node the sealed canonical graph reaches from them under the scenario's own literal
         // 0x75 sizes, 0x2BD weights and (if it authors 0x1A5) the prepared faces; other nodes stay fail-closed at draw time.
         var fontGraph = session.Graph; var boundaryNode = load.BoundaryNode = session.CurrentNode;
-        var scSizes = sc.Instructions.Where(i => i.Opcode == 0x75 && i.ArgumentCount == 1 && i.Argument(0).Type == 0).Select(i => unchecked((int)i.Argument(0).RawValue)).Distinct().ToArray();
-        var scWeights = sc.Instructions.Where(i => i.Opcode == 0x2bd && i.ArgumentCount == 1 && i.Argument(0).Type == 0).Select(i => i.Argument(0).RawValue != 0 ? 700 : 0).Distinct().ToArray();
-        var scFaces = sc.Instructions.Any(i => i.Opcode == 0x1a5) ? scenarioNodes.Append(boundaryNode).Select(n => fontGraph.Node(n).Face).Distinct().ToArray() : Array.Empty<string>();
+        var facts972 = Sys4CanonicalStoryFacts972.Of(sc); var scSizes = facts972.Sizes;
+        var scWeights = facts972.Weights.Select(w => w != 0 ? 700 : 0).Distinct().ToArray();
+        var scFaces = facts972.ChangesFace ? scenarioNodes.Append(boundaryNode).Select(n => fontGraph.Node(n).Face).Distinct().ToArray() : Array.Empty<string>();
         var textNodes = new SortedSet<int>(scenarioNodes) { boundaryNode };
         {
             var q = new Queue<int>(textNodes);
@@ -413,33 +436,13 @@ internal sealed class Sys4CanonicalAdvText
         finally { Text.Seal(); }
         load.TextMilliseconds=Stage();
         // Direct-text globals/banks drawn by cold consumers (e.g. AIM objective strings 0x27B..0x280) assigned by the loaded scenario's literal 0x192.
-        var directTexts = new List<string>();
-        foreach (var i in sc.Instructions.Where(i => i.Opcode == 0x192 && i.ArgumentCount == 2 && i.Argument(0).Type == 5 && (directGlobals.Contains(i.Argument(0).RawValue) || directBanks.Any(b => i.Argument(0).RawValue >= b[0] && i.Argument(0).RawValue < b[1]))))
-        { if (i.Argument(1).Type == 2 && Literal702(sc,i.Argument(1).RawValue, out var t)) directTexts.Add(t); else load.DirectNonLiteral++; }
-        // ...and assignments made through a string pointer bound (0x61/0x12C within four instructions) to a drawn bank (SC2500 choice rows into BUNKI's 0x2263 bank).
-        {
-            var si = sc.Instructions;
-            for (var k = 0; k < si.Count; k++)
-            {
-                var i = si[k]; if (i.Opcode != 0x192 || i.ArgumentCount != 2 || i.Argument(0).Type is not (8 or 14)) continue;
-                for (var m = k - 1; m >= Math.Max(0, k - 4); m--)
-                {
-                    var q = si[m];
-                    if ((q.Opcode == 0x61 && q.ArgumentCount == 3 || q.Opcode == 0x12c && q.ArgumentCount == 5) && q.Argument(0).Type == i.Argument(0).Type && q.Argument(0).RawValue == i.Argument(0).RawValue)
-                    {
-                        var b = q.Argument(1).RawValue;
-                        if (q.Argument(1).Type == 5 && (directGlobals.Contains(b) || directBanks.Any(x => b >= x[0] && b < x[1]))) { if (i.Argument(1).Type == 2 && Literal702(sc,i.Argument(1).RawValue, out var t)) directTexts.Add(t); else load.DirectNonLiteral++; }
-                        break;
-                    }
-                }
-            }
-        }
+        var directTexts = StoryStrings972(sc, facts972, opaque702, out load.DirectNonLiteral);
         load.DirectAssignments = directTexts.Count; load.DirectAdded = prepareDirectStrings?.Invoke(directTexts) ?? Array.Empty<int>();
         load.DirectMilliseconds=Stage();
-        var pictureSites = sc.Instructions.Where(i => i.Opcode == 0x1f9 && i.ArgumentCount >= 2 && i.Argument(0).Type == 3 && i.Argument(0).RawValue == 0xFD41B).ToArray();
-        foreach (var site in pictureSites)
+        var pictureSites = facts972.PictureSites.Select(x => x.Site).ToArray();
+        foreach (var (site, before) in facts972.PictureSites)
         {
-            var k = sc.Instructions.Last(i => i.ByteOffset < site.ByteOffset);
+            var k = before ?? throw new InvalidOperationException("scenario " + id + " begins with its picture command");
             Require(site.Argument(1).Type == 3 && site.Argument(1).RawValue == 0xFD437 && k.Opcode == 0x51 && k.Arguments.Select(a => a.RawValue).SequenceEqual(new uint[] { 0, 0, 1 }), "scenario " + id + " picture routine authors image global FD41B, slot FD437, key local0=-1 @" + site.ByteOffset.ToString("X"));
         }
         load.PictureSites = pictureSites.Select(x => x.ByteOffset).ToArray();

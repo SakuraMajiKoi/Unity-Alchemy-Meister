@@ -44,7 +44,7 @@ internal sealed class Sys4NativeOggWorkerPool : IDisposable
         lock (gate)
         {
             if (disposed) throw new ObjectDisposedException(nameof(Sys4NativeOggWorkerPool));
-            ready = next!; next = Task.Run(start);unclaimed.Add(next);Taken++;
+            ready = next!; next = Sys4WorkerStart972.Run(start);unclaimed.Add(next);Taken++;
         }
         var began = System.Diagnostics.Stopwatch.GetTimestamp();
         if (!ready.Wait(deadlineMilliseconds)) throw new TimeoutException("Owned codec worker start deadline.");

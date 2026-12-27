@@ -122,12 +122,35 @@ internal sealed class Sys4GdiFontFacts953
     // The draw store of this thread, for tests and at the end of its use.
     internal static Sys4GdiFontFacts953? Draws964=>draws964;
     internal static void CloseDraws964(){var facts=draws964;if(facts==null)return;if(ReferenceEquals(current,facts))throw new InvalidOperationException("A draw is still asking for glyphs.");draws964=null;facts.Close();}
+    // 972: the check of all fonts may begin when the load command begins, while the save file is still being prepared; the load's scope then
+    // takes the running check instead of a new one. Only the thread that began it takes it, and only within FreshMilliseconds (a refused save
+    // leaves it behind): later, or by another kind of scope, the store is used like one of an earlier scope and every font is checked again.
+    private const int FreshMilliseconds=2000; // host bound, not a native constant
+    private sealed class Early{internal readonly Sys4GdiFontFacts953 Facts;internal readonly Thread By=Thread.CurrentThread;internal readonly System.Diagnostics.Stopwatch Age=System.Diagnostics.Stopwatch.StartNew();
+        internal Early(Sys4GdiFontFacts953 facts){Facts=facts;}internal bool Fresh=>Age.ElapsedMilliseconds<FreshMilliseconds;}
+    private static Early? early972;internal static int EarlyUsed972;internal static bool DiagnosticNoEarly972; // tests and measurements
+    internal static void CheckAhead972()
+    {
+        if(current!=null||DiagnosticOriginal953||DiagnosticNoEarly972||early972!=null||Sys4CanonicalLoadAhead965.FontsBusy972)return;
+        var facts=Interlocked.Exchange(ref idle,null);if(facts==null)return;
+        try{facts.Join();}catch(Exception){return;} // as in Begin: nothing of that store is used again
+        if(facts.fonts.Count==0){Interlocked.CompareExchange(ref idle,facts,null);return;}
+        facts.scope++;facts.Start(new List<Font>(facts.fonts.Values),false);early972=new Early(facts);
+    }
+    private static Sys4GdiFontFacts953? TakeEarly972(bool all,out bool running)
+    {
+        running=false;var early=early972;if(early==null||early.Fresh&&!ReferenceEquals(early.By,Thread.CurrentThread))return null;
+        if(!ReferenceEquals(Interlocked.CompareExchange(ref early972,null,early),early))return null;
+        running=all&&early.Fresh;if(running)EarlyUsed972++;return early.Facts;
+    }
     // Nested scopes join the outer one. A second thread gets its own fresh facts.
     internal static Scope Begin(bool all=false)
     {
         if(current!=null||DiagnosticOriginal953)return default;
         if(all)Sys4CanonicalLoadAhead965.JoinFonts(); // 965: a helper that prepares this load's fonts has the store
-        var facts=Interlocked.Exchange(ref idle,null);
+        var facts=TakeEarly972(all,out bool running);
+        if(running){facts!.allChecked=true;current=facts;return new Scope(facts);}
+        facts??=Interlocked.Exchange(ref idle,null);
         // The previous scope's sample check. If it could not run, nothing of that store is used again.
         if(facts!=null)try{facts.Join();}catch(Exception){facts=null;}
         facts??=new Sys4GdiFontFacts953();
@@ -151,9 +174,10 @@ internal sealed class Sys4GdiFontFacts953
         // check took 3 to 5 ms of its frame. Startup prepares music on its own workers at this point; there the owner checks.
         bool owner=!load&&used.Count>SmallScope;
         if(used.Count>0){Start(used,true,owner);if(owner)try{Join();}catch(InvalidOperationException){return;}} // logged and dropped by Join
-        if(!DiagnosticScopeOnly953)Interlocked.CompareExchange(ref idle,this,null);
+        if(DiagnosticScopeOnly953)return;
+        if(load)Interlocked.Exchange(ref idle,this);else Interlocked.CompareExchange(ref idle,this,null); // 972: the store of a load has the most fonts; one that another thread left meanwhile gives way
     }
-    internal static void Forget()=>Interlocked.Exchange(ref idle,null);
+    internal static void Forget(){Interlocked.Exchange(ref idle,null);Interlocked.Exchange(ref early972,null);}
     // Helper answers for one font; Sample alone after a scope.
     private struct Answer{internal byte[] Metrics,Head,Sample;}
     private void Start(List<Font> which,bool after,bool inline=false)

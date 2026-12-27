@@ -671,6 +671,45 @@ Target 16.67 ms; hard gate below 33.0 ms.
 | FB-660 | open | 971A story entry: SC1010.BIN at 0x5748C | 209.67 | 2 |
 | FB-661 | open | 971 headless: story entry SC0510.BIN at 0x37348, first music | 336.90 | 7 |
 | FB-662 | open | 971 headless: waiting Town after a load, adoption of prepared menu pictures | 156.20 | 9 |
+| FB-663 | open | 972A controlled startup/title/setup | 1041.84 | 134 |
+| FB-664 | open | 972A controlled loading and Save/Load UI | 669.24 | 73 |
+| FB-665 | open | 972A Save/Load list: SAVE.BIN at 0xB0C | 340.43 | 16 |
+| FB-666 | open | 972A saving inside a story: SAVE, SBUNKI, party page and MENU | 71.73 | 19 |
+| FB-667 | open | 972A restored session: DRAWMINIMAP.BIN at 0x302C | 233.33 | 1 |
+| FB-668 | open | 972A restored session: FIELD.BIN at 0x5284 | 163.79 | 7 |
+| FB-669 | open | 972A restored session: ENTERMAP.BIN at 0x6E0 | 134.91 | 1 |
+| FB-670 | open | 972A restored session: DRAWMAP.BIN at 0x1510 | 123.73 | 1 |
+| FB-671 | open | 972A restored session: DRAWMINIMAP.BIN at 0x2604 | 114.29 | 1 |
+| FB-672 | open | 972A restored session: DRAWMINIMAP.BIN at 0x24DC | 106.27 | 1 |
+| FB-673 | open | 972A restored session: SELBOMB.BIN at 0x8C0 | 91.56 | 1 |
+| FB-674 | open | 972A restored session: DRAWMINIMAP.BIN at 0x3460 | 87.36 | 1 |
+| FB-675 | open | 972A restored session: DRAWMINIMAP.BIN at 0x3B54 | 86.72 | 1 |
+| FB-676 | open | 972A restored session: FIELD.BIN at 0x2A300 | 85.88 | 1 |
+| FB-677 | open | 972A restored session: DRAWMINIMAP.BIN at 0x404 | 84.03 | 1 |
+| FB-678 | open | 972A restored session: DRAWMINIMAP.BIN at 0x2B6C | 80.89 | 1 |
+| FB-679 | open | 972A restored session: DRAWMAP.BIN at 0x2574 | 80.28 | 1 |
+| FB-680 | open | 972A restored session: DRAWMINIMAP.BIN at 0x1CF0 | 73.37 | 1 |
+| FB-681 | open | 972A restored session: FIELD.BIN at 0x14DF0 | 65.08 | 2 |
+| FB-682 | open | 972A restored session: CALCOCC.BIN at 0x1104 | 59.92 | 1 |
+| FB-683 | open | 972A restored session: FIELD.BIN at 0x252B0 | 49.34 | 2 |
+| FB-684 | open | 972A restored session: FELLOW.BIN at 0xEC0 | 41.81 | 22 |
+| FB-685 | open | 972A restored session: AIM.BIN at 0x35C | 31.34 | 1 |
+| FB-686 | open | 972A restored session: SELSTAGE.BIN at 0x2FC | 28.20 | 1 |
+| FB-687 | open | 972A restored session: ALLMAP.BIN at 0xEF4 | 24.96 | 1 |
+| FB-688 | open | 972A restored session: SC1150.BIN at 0x2224C | 23.86 | 1 |
+| FB-689 | open | 972A restored session: SC1100.BIN at 0x1B2D8 | 22.83 | 2 |
+| FB-690 | open | 972A restored session: SC1100.BIN at 0x16C84 | 22.59 | 1 |
+| FB-691 | open | 972A restored session: SETROOM.BIN at 0xF90 | 21.61 | 1 |
+| FB-692 | open | 972A restored session: SC1100.BIN at 0x16AEC | 21.41 | 1 |
+| FB-693 | open | 972A restored session: SC1100.BIN at 0x18CE0 | 20.64 | 1 |
+| FB-694 | open | 972A restored session: TOWN.BIN at 0xBAC | 19.49 | 2 |
+| FB-695 | open | 972A restored session: SC1100.BIN at 0x186E8 | 19.46 | 1 |
+| FB-696 | open | 972A restored session: SC1100.BIN at 0x16368 | 18.11 | 1 |
+| FB-697 | open | 972A restored session: FIELD.BIN at 0xC590 | 17.39 | 1 |
+| FB-698 | open | 972A restored session, other positions with earlier entries | 24.67 | 12 |
+| FB-699 | open | 972 headless: one move on the map | 26.70 | 17 |
+| FB-700 | open | 972 headless: first full battle scene, BTL.BIN | 750.80 | 345 |
+| FB-701 | open | 972 headless: story entries from the Town with look-ahead | 25.90 | 9 |
 
 ## FB-001: TITLE entry pass: first SE and BGM loads (open)
 
@@ -10383,7 +10422,7 @@ Registered failures: `6877103fdeff03c9ea86d420`
 
 **Where:** Active displayed updates of the player runs on build CodexLoad964F, restored session: ENTERMAP.BIN at 0x6E0. No entry for this place in 963. Scope: private desktop, test raster library (not the shipped one), hidden window, single runs; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Timing965/frames964.json.
 
-**Likely cause:** Unknown. The journal shows: 0 of 3 frames contain a garbage collection (its share of the time is not measured); in 2 of 3 more than half of the time is outside Update. Suspected from the headless measurement: music and stage pictures decoded inside the update (Tools/Artifacts/Save964Hitch/ledger-rows.md).
+**Likely cause:** Unknown. The journal shows: 0 of 3 frames contain a garbage collection (its share of the time is not measured); in 2 of 3 more than half of the time is outside Update. Suspected from the headless measurement: music and stage pictures decoded inside the update (Tools/Artifacts/Save964Hitch/ledger-rows.md). Update 972A: see FB-669.
 
 **Likely solution:** Tools/Artifacts/Save964Hitch/save964-hitch.patch is delivered, NOT integrated and not measured in a player; it needs load-3.
 
@@ -12518,7 +12557,7 @@ Registered failures: `6877103fdeff03c9ea86d420`
 
 **Where:** 11 observations above 16.67 ms, 10 at or above 33 ms, longest 325.563 ms. Build CodexLoad971A, player runs TownA, MenuLoadA, StoryWrapA and StoryA, one run each; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save971Chain/logs/slow-frames-135034.tsv (SHA-256 9538c2373ef4f744c3b38486563ddcb814ccc540caa113a68d1b5b4a892f82ab).
 
-**Likely cause:** Mostly lock_source of the test raster library, a known cost: 115 to 226 ms of 191 to 326 ms at the first list of each run (970A: 80 to 118 of 160 to 215 ms). The increase against 970A is lock time: 40 of 40 ms (StoryA), 100 of 126 ms (MenuLoadA), 108 of 111 ms (TownA). Why the lock time grew is unknown.
+**Likely cause:** Mostly lock_source of the test raster library, a known cost: 115 to 226 ms of 191 to 326 ms at the first list of each run (970A: 80 to 118 of 160 to 215 ms). The increase against 970A is lock time: 40 of 40 ms (StoryA), 100 of 126 ms (MenuLoadA), 108 of 111 ms (TownA). Why the lock time grew is unknown. Update 972A: see FB-665.
 
 **Likely solution:** Measure with the shipped raster library in a player; not done. Over the 33 ms gate. OPEN.
 
@@ -12540,7 +12579,7 @@ Registered failures: `6877103fdeff03c9ea86d420`
 
 **Where:** 3 observations above 16.67 ms, 0 at or above 33 ms, longest 20.354 ms. Build CodexLoad971A, player runs TownA, MenuLoadA, StoryWrapA and StoryA, one run each; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save971Chain/logs/slow-frames-135034.tsv (SHA-256 9538c2373ef4f744c3b38486563ddcb814ccc540caa113a68d1b5b4a892f82ab).
 
-**Likely cause:** Cause of the 970A value: pauses of the collector, driven by the arrays of the menu picture decoder, shown in the Mono host with the collector off (no update above 16.67 ms in the second and third route). Reused arrays (971-frames-1) lowered the collections per party route from 4-6 to 0-1. Rest above 16.67 ms: unknown.
+**Likely cause:** Cause of the 970A value: pauses of the collector, driven by the arrays of the menu picture decoder, shown in the Mono host with the collector off (no update above 16.67 ms in the second and third route). Reused arrays (971-frames-1) lowered the collections per party route from 4-6 to 0-1. Rest above 16.67 ms: unknown. Update 972A: see FB-694.
 
 **Likely solution:** Below the 33 ms gate in this run, above the 16.67 ms target. OPEN.
 
@@ -12554,7 +12593,7 @@ Registered failures: `6877103fdeff03c9ea86d420`
 
 **Where:** 9 observations above 16.67 ms, 0 at or above 33 ms, longest 28.977 ms. Build CodexLoad971A, player runs TownA, MenuLoadA, StoryWrapA and StoryA, one run each; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save971Chain/logs/slow-frames-135034.tsv (SHA-256 9538c2373ef4f744c3b38486563ddcb814ccc540caa113a68d1b5b4a892f82ab).
 
-**Likely cause:** Cause of the 970A value: pauses of the collector, driven by the arrays of the menu picture decoder, shown in the Mono host with the collector off (no update above 16.67 ms in the second and third route). Reused arrays (971-frames-1) lowered the collections per party route from 4-6 to 0-1. Rest above 16.67 ms: unknown.
+**Likely cause:** Cause of the 970A value: pauses of the collector, driven by the arrays of the menu picture decoder, shown in the Mono host with the collector off (no update above 16.67 ms in the second and third route). Reused arrays (971-frames-1) lowered the collections per party route from 4-6 to 0-1. Rest above 16.67 ms: unknown. Update 972A: see FB-684; the first page with every unit on the map is over 33 ms.
 
 **Likely solution:** Below the 33 ms gate in this run, above the 16.67 ms target. OPEN.
 
@@ -12574,7 +12613,7 @@ Registered failures: `6877103fdeff03c9ea86d420`
 
 **Where:** 3 observations above 16.67 ms, 2 at or above 33 ms, longest 50.163 ms. Build CodexLoad971A, player runs TownA, MenuLoadA, StoryWrapA and StoryA, one run each; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save971Chain/logs/slow-frames-135034.tsv (SHA-256 9538c2373ef4f744c3b38486563ddcb814ccc540caa113a68d1b5b4a892f82ab).
 
-**Likely cause:** Mono host, 970A code: 43.5 to 53.7 ms, of it first use of code 27.4 ms (149 methods) and one picture read and decoded 11.6 to 16.7 ms. Precompiled play code (971-frames-2) gave 24.6 to 47.3 ms there. The player still shows 50.2 ms (no decoder started) and 33.4 ms (2 decoders); not attributed in the player.
+**Likely cause:** Mono host, 970A code: 43.5 to 53.7 ms, of it first use of code 27.4 ms (149 methods) and one picture read and decoded 11.6 to 16.7 ms. Precompiled play code (971-frames-2) gave 24.6 to 47.3 ms there. The player still shows 50.2 ms (no decoder started) and 33.4 ms (2 decoders); not attributed in the player. Update 972A: 22.8 and 17.6 ms in a player (one run), FB-689; headless 26 to 40 before, 16.5 to 19.8 ms with the look-ahead, FB-701.
 
 **Likely solution:** Prepare the first pictures of a story in Town (Tools/Artifacts/Save971Frames/wip-story-ahead, for 972), then attribute in a player. Over the 33 ms gate. OPEN.
 
@@ -12588,7 +12627,7 @@ Registered failures: `6877103fdeff03c9ea86d420`
 
 **Where:** 2 observations above 16.67 ms, 1 at or above 33 ms, longest 209.674 ms. Build CodexLoad971A, player runs TownA, MenuLoadA, StoryWrapA and StoryA, one run each; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save971Chain/logs/slow-frames-135034.tsv (SHA-256 9538c2373ef4f744c3b38486563ddcb814ccc540caa113a68d1b5b4a892f82ab).
 
-**Likely cause:** Suspected, not proved: the same cause as SC0510.BIN@37348, the first music is prepared too late (3 decoders started). The event (1019) was put in place by test state.
+**Likely cause:** Suspected, not proved: the same cause as SC0510.BIN@37348, the first music is prepared too late (3 decoders started). The event (1019) was put in place by test state. Update 972: the headless entry by a Town row had the suspected cause (0xBF at 0x4CFBC, 150 to 158 of 184 to 209 ms) and now takes 15.5 to 17.8 ms, FB-701. The 209.7 ms of the player came from the driver option, which swaps the event at SYSTEM4@13E0 and is not covered by the look-ahead. Improved headless only.
 
 **Likely solution:** Attribute; then the story look-ahead for 972. Over the 33 ms gate. OPEN.
 
@@ -12601,9 +12640,9 @@ Registered failures: `6877103fdeff03c9ea86d420`
 
 **Where:** Entry of SC0510 (event 512), whole update 189.9 to 336.9 ms here, of it opcode 0xBF at 0x37348 117 to 189 ms in the note of the task and up to 244.0 ms in load7-SC0510.txt. Headless in the Mono host; not measured in a player. Evidence: Tools/Artifacts/Save971Frames/state.txt and Tools/Artifacts/Save971Frames/wip-story-ahead/state.txt.
 
-**Likely cause:** Proved by sampling: the command starts the codec process (about 50 ms) and decodes the first 1.5 s of music in the command (100 to 115 ms). Restored music prepares the first two music literals in file order; track 0xE of this event is not among them.
+**Likely cause:** Proved by sampling: the command starts the codec process (about 50 ms) and decodes the first 1.5 s of music in the command (100 to 115 ms). Restored music prepares the first two music literals in file order; track 0xE of this event is not among them. Update 972: 201 to 207 ms before and 14.5 to 21.8 ms with the look-ahead, state, picture and sound commands of the whole story identical, FB-701. Improved headless only.
 
-**Likely solution:** Story look-ahead along the event flow (wip-story-ahead, for 972); its final runs gave 46.0 and 25.7 ms, identity of whole stories not compared. Over the 33 ms gate. OPEN.
+**Likely solution:** Story look-ahead along the event flow (wip-story-ahead, for 972); integrated in 972A. Player proof open. OPEN.
 
 | Run | ms | Note |
 |---|---|---|
@@ -12619,7 +12658,7 @@ Registered failures: `6877103fdeff03c9ea86d420`
 
 **Where:** 9 observations above 16.67 ms, 4 at or above 33 ms, longest 156.200 ms. While the Town waits after a load, the adoption of one or a few prepared menu pictures sometimes takes 17 to 46 ms on the main thread without a collection. Also on the base without the 971 patches: 156.2 ms at FELLOW.BIN@EC0 in party-b0-ua.txt. Mono host only; the listed logs are examples, not a full count. Evidence: Tools/Artifacts/Save971Frames/state.txt, Tools/Artifacts/Save971Frames/wip-story-ahead/state.txt.
 
-**Likely cause:** Unknown.
+**Likely cause:** Unknown. Update 972: seen again, 20.3 and 25.9 ms with one collection each, FB-701.
 
 **Likely solution:** Attribute the adoption of a picture, then bound it per update. Over the 33 ms gate. OPEN.
 
@@ -12634,3 +12673,1119 @@ Registered failures: `6877103fdeff03c9ea86d420`
 | Tools/Artifacts/Save971Frames/logs/load8-SC0510-b.txt | 17.600 | adoption of prepared menu pictures; Mono host, no player: TOWN.BIN>TOWN.BIN@BAC ms=17.6 present=0.1 n=7 gc=0 heapKB=16400 readKB=0 adopted=1/17.5 |
 | Tools/Artifacts/Save971Frames/logs/load8-SC0510-b.txt | 37.300 | adoption of prepared menu pictures; Mono host, no player: TOWN.BIN>TOWN.BIN@BAC ms=37.3 present=0.0 n=7 gc=0 heapKB=228 readKB=0 adopted=1/37.2 |
 | Tools/Artifacts/Save971Frames/logs/party-b0-ua.txt | 156.200 | adoption of prepared menu pictures; Mono host, no player: FELLOW.BIN>FELLOW.BIN@EC0 ms=156.2 present=0.0 n=4 gc=0 heapKB=1572 readKB=0 adopted=1/156.0 |
+
+## FB-663: 972A controlled startup/title/setup (open)
+
+**Where:** 134 observations above 16.67 ms, 55 at or above 33 ms, longest 1041.837 ms. At or above 33 ms: LOGO.BIN@28C 54 x, longest 1041.8 ms, TITLE.BIN@26D0 1 x, longest 94.3 ms. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown; not attributed for this build.
+
+**Likely solution:** Keep diagnostic. Attribute and compare again with the shipped raster library in a visible window before a performance conclusion.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal-reset1.tsv | 94.300 | t=1479.430 ms; VM=86.818; present=7.460; ogg=43; lock_source=12.145; TITLE.BIN@26D0; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 125.466 | t=1331.171 ms; VM=97.183; present=28.084; ogg=1; lock_source=6.695; LOGO.BIN@28C; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 62.745 | t=2190.052 ms; VM=0.025; present=62.713; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 17.471 | t=2208.363 ms; VM=0.064; present=17.402; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 111.600 | t=2320.911 ms; VM=0.044; present=111.506; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 45.043 | t=2366.517 ms; VM=0.016; present=45.023; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 38.644 | t=2436.828 ms; VM=0.023; present=38.616; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 32.641 | t=2470.176 ms; VM=0.019; present=32.619; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 18.887 | t=2493.993 ms; VM=0.034; present=18.844; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 68.938 | t=2580.876 ms; VM=0.020; present=68.914; ogg=11; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 22.023 | t=3151.520 ms; VM=0.020; present=21.999; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 77.723 | t=3230.107 ms; VM=0.019; present=77.700; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 26.328 | t=3323.409 ms; VM=0.017; present=26.308; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 24.362 | t=3351.426 ms; VM=0.017; present=24.341; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 16.915 | t=3371.965 ms; VM=0.036; present=16.876; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 17.464 | t=3405.548 ms; VM=0.018; present=17.444; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 18.561 | t=3424.825 ms; VM=0.015; present=18.542; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 19.988 | t=3456.254 ms; VM=0.016; present=19.968; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 18.824 | t=3475.634 ms; VM=0.018; present=18.802; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 99.847 | t=3590.147 ms; VM=0.016; present=99.827; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 19.005 | t=6381.459 ms; VM=19.002; present=0.001; ogg=0; lock_source=none; LOGO.BIN@318; stop=native-modal-Run-submitted |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 32.872 | t=6578.846 ms; VM=22.351; present=10.515; ogg=0; lock_source=none; TITLE.BIN@26D0; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 134.468 | t=1413.582 ms; VM=110.503; present=23.696; ogg=1; lock_source=6.527; LOGO.BIN@28C; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 61.820 | t=2250.932 ms; VM=0.021; present=61.794; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 100.760 | t=2352.534 ms; VM=0.023; present=100.733; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 39.507 | t=2392.586 ms; VM=0.019; present=39.485; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 20.315 | t=2427.686 ms; VM=0.015; present=20.296; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 41.486 | t=2470.663 ms; VM=0.020; present=41.462; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 35.838 | t=2507.237 ms; VM=0.020; present=35.814; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 21.524 | t=2556.059 ms; VM=0.021; present=21.497; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 73.120 | t=2630.449 ms; VM=0.023; present=73.093; ogg=10; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 19.963 | t=2651.378 ms; VM=0.131; present=19.828; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 22.256 | t=3103.949 ms; VM=0.016; present=22.236; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 70.370 | t=3175.403 ms; VM=0.017; present=70.350; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 18.535 | t=3194.550 ms; VM=0.017; present=18.513; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 19.318 | t=3268.346 ms; VM=0.025; present=19.289; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 27.752 | t=3297.031 ms; VM=0.031; present=27.711; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 17.676 | t=3369.521 ms; VM=0.018; present=17.655; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 19.099 | t=3389.181 ms; VM=0.016; present=19.079; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 22.981 | t=3425.443 ms; VM=0.015; present=22.963; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 19.207 | t=3446.027 ms; VM=0.016; present=19.187; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 102.718 | t=3565.594 ms; VM=0.015; present=102.700; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 18.709 | t=6461.310 ms; VM=18.706; present=0.001; ogg=0; lock_source=none; LOGO.BIN@318; stop=native-modal-Run-submitted |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 17.422 | t=6515.818 ms; VM=9.572; present=7.849; ogg=0; lock_source=2.936; LOGO.BIN@318; stop=native-modal-manager-pass |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 16.890 | t=6612.770 ms; VM=16.882; present=0.001; ogg=0; lock_source=15.781; OP.BIN@A8; stop=native-modal-cancellation |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 26.714 | t=6657.266 ms; VM=15.870; present=10.840; ogg=0; lock_source=none; TITLE.BIN@26D0; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 119.726 | t=1314.259 ms; VM=93.245; present=26.261; ogg=1; lock_source=9.269; LOGO.BIN@28C; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 58.316 | t=1754.025 ms; VM=0.017; present=58.296; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 108.816 | t=1863.675 ms; VM=0.024; present=108.788; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 51.571 | t=1915.845 ms; VM=0.016; present=51.552; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 21.619 | t=1938.084 ms; VM=0.020; present=21.594; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 43.684 | t=1982.749 ms; VM=0.021; present=43.660; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 23.128 | t=2006.557 ms; VM=0.019; present=23.105; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 68.753 | t=2133.692 ms; VM=0.021; present=68.729; ogg=5; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 19.849 | t=2572.237 ms; VM=0.021; present=19.823; ogg=1; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 74.351 | t=2647.425 ms; VM=0.015; present=74.332; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 17.141 | t=2665.188 ms; VM=0.019; present=17.118; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 16.716 | t=2726.923 ms; VM=0.025; present=16.686; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 22.362 | t=2750.024 ms; VM=0.019; present=22.337; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 1035.431 | t=3827.684 ms; VM=0.019; present=1035.408; ogg=7; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 279.532 | t=4108.133 ms; VM=0.018; present=279.510; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 17.922 | t=4163.512 ms; VM=0.018; present=17.900; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 19.737 | t=4183.881 ms; VM=0.018; present=19.715; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 95.305 | t=4294.891 ms; VM=0.016; present=95.286; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 19.009 | t=5361.703 ms; VM=19.005; present=0.001; ogg=0; lock_source=none; LOGO.BIN@318; stop=native-modal-Run-submitted |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 28.851 | t=5556.046 ms; VM=21.982; present=6.864; ogg=0; lock_source=none; TITLE.BIN@26D0; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 122.600 | t=1429.683 ms; VM=94.185; present=28.160; ogg=1; lock_source=8.198; LOGO.BIN@28C; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 69.709 | t=1892.209 ms; VM=0.016; present=69.690; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 123.053 | t=2016.123 ms; VM=0.026; present=123.023; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 18.740 | t=2035.576 ms; VM=0.021; present=18.716; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 33.362 | t=2069.606 ms; VM=0.018; present=33.341; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 20.520 | t=2104.543 ms; VM=0.059; present=20.458; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 31.649 | t=2136.956 ms; VM=0.319; present=31.327; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 32.400 | t=2170.253 ms; VM=0.019; present=32.377; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 22.149 | t=2193.327 ms; VM=0.023; present=22.122; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 71.157 | t=2292.103 ms; VM=0.017; present=71.135; ogg=5; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 29.721 | t=2700.953 ms; VM=0.020; present=29.698; ogg=1; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 69.521 | t=2771.318 ms; VM=0.019; present=69.499; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 17.268 | t=2837.421 ms; VM=0.017; present=17.248; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 21.780 | t=2859.969 ms; VM=0.019; present=21.758; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 1041.837 | t=3932.063 ms; VM=0.018; present=1041.815; ogg=7; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 283.967 | t=4216.920 ms; VM=0.066; present=283.860; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 17.657 | t=4235.304 ms; VM=0.018; present=17.636; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 20.565 | t=4268.346 ms; VM=0.019; present=20.542; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 19.556 | t=4288.441 ms; VM=0.017; present=19.535; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 20.866 | t=4309.897 ms; VM=0.016; present=20.847; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 97.686 | t=4408.255 ms; VM=0.018; present=97.665; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 18.251 | t=5505.558 ms; VM=18.248; present=0.001; ogg=0; lock_source=none; LOGO.BIN@318; stop=native-modal-Run-submitted |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 21.430 | t=5663.613 ms; VM=15.049; present=6.379; ogg=0; lock_source=none; TITLE.BIN@26D0; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 124.367 | t=1305.045 ms; VM=95.256; present=28.847; ogg=1; lock_source=7.635; LOGO.BIN@28C; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 61.013 | t=1761.877 ms; VM=0.017; present=60.993; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 111.995 | t=1874.649 ms; VM=0.022; present=111.969; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 30.176 | t=1923.313 ms; VM=0.020; present=30.153; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 20.038 | t=1943.977 ms; VM=0.021; present=20.014; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 32.134 | t=1977.571 ms; VM=0.256; present=31.874; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 35.121 | t=2013.624 ms; VM=0.020; present=35.097; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 70.150 | t=2132.087 ms; VM=0.018; present=70.128; ogg=7; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 19.854 | t=2595.049 ms; VM=0.018; present=19.832; ogg=1; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 70.842 | t=2666.493 ms; VM=0.016; present=70.823; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 28.392 | t=2743.741 ms; VM=0.017; present=28.371; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 23.283 | t=2768.208 ms; VM=0.016; present=23.264; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 844.932 | t=3648.389 ms; VM=0.016; present=844.912; ogg=3; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 21.555 | t=3671.031 ms; VM=0.019; present=21.532; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 20.265 | t=3692.115 ms; VM=0.024; present=20.236; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 18.056 | t=3735.548 ms; VM=0.027; present=18.024; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 25.137 | t=3761.433 ms; VM=0.018; present=25.116; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 20.852 | t=3788.159 ms; VM=0.018; present=20.831; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 43.616 | t=3848.070 ms; VM=0.018; present=43.595; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 19.337 | t=5032.273 ms; VM=19.333; present=0.002; ogg=0; lock_source=none; LOGO.BIN@318; stop=native-modal-Run-submitted |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 22.836 | t=5229.324 ms; VM=15.236; present=7.598; ogg=0; lock_source=none; TITLE.BIN@26D0; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 128.237 | t=1285.980 ms; VM=98.918; present=29.009; ogg=1; lock_source=8.37; LOGO.BIN@28C; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 21.389 | t=1738.428 ms; VM=0.018; present=21.366; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 81.890 | t=1821.476 ms; VM=0.026; present=81.860; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 110.554 | t=1932.989 ms; VM=0.032; present=110.517; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 46.309 | t=1979.944 ms; VM=0.017; present=46.289; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 18.707 | t=1999.182 ms; VM=0.020; present=18.684; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 45.755 | t=2045.852 ms; VM=0.018; present=45.734; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 29.265 | t=2075.751 ms; VM=0.184; present=29.078; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 17.112 | t=2106.917 ms; VM=0.036; present=17.072; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 71.561 | t=2194.563 ms; VM=0.020; present=71.537; ogg=5; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 20.794 | t=2667.660 ms; VM=0.021; present=20.770; ogg=1; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 74.517 | t=2743.514 ms; VM=0.017; present=74.496; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 18.612 | t=2812.158 ms; VM=0.018; present=18.590; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 23.247 | t=2836.056 ms; VM=0.018; present=23.226; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 17.420 | t=2866.628 ms; VM=0.016; present=17.401; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 903.942 | t=3771.218 ms; VM=0.017; present=903.923; ogg=7; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 269.461 | t=4059.913 ms; VM=0.080; present=269.377; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 21.040 | t=4081.582 ms; VM=0.019; present=21.017; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 23.170 | t=4118.034 ms; VM=0.019; present=23.147; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 21.301 | t=4139.860 ms; VM=0.020; present=21.278; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 22.516 | t=4163.080 ms; VM=0.018; present=22.494; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 46.254 | t=4210.333 ms; VM=0.020; present=46.231; ogg=0; lock_source=none; LOGO.BIN@28C; stop=native-graphics-wait-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 18.990 | t=5318.526 ms; VM=18.986; present=0.001; ogg=0; lock_source=none; LOGO.BIN@318; stop=native-modal-Run-submitted |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 23.062 | t=5490.155 ms; VM=15.853; present=7.206; ogg=0; lock_source=none; TITLE.BIN@26D0; stop=native-graphics-wait-requested |
+
+## FB-664: 972A controlled loading and Save/Load UI (open)
+
+**Where:** 73 observations above 16.67 ms, 14 at or above 33 ms, longest 669.244 ms. At or above 33 ms: SAVE.BIN@2D28 7 x, longest 669.2 ms, SBUNKIMOVE.BIN@678 4 x, longest 69.5 ms, SAVE.BIN@8138 3 x, longest 57.2 ms. SAVE.BIN@2D28 is the load update from the Title: 593 to 669 ms (971A 916 to 1048 ms); the two loads from the System menu, 570.6 and 587.8 ms, are in the milestone record. GAP: 40 further updates of the MenuLoadA sessions between 16.67 and 33 ms are only counted (18, 22 and 8 above 16.67; 3, 3 and 2 at or above 33). Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown; not attributed for this build, except the authored parts of a load (Doc/LoadingTimeTargets.md).
+
+**Likely solution:** Keep diagnostic. Attribute and compare again with the shipped raster library in a visible window before a performance conclusion. Loads of story saves stay above 1980 ms (2167.1 and 2307.2): next build.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal-reset1.tsv | 16.830 | t=7134.764 ms; VM=16.800; present=0.029; ogg=0; lock_source=1.767; SBUNKIMOVE.BIN@678; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal-reset1.tsv | 19.789 | t=7624.635 ms; VM=19.752; present=0.033; ogg=0; lock_source=none; SBUNKIMOVE.BIN@5E0; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal-reset1.tsv | 26.066 | t=7837.384 ms; VM=26.051; present=0.012; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal-reset1.tsv | 592.857 | t=9058.961 ms; VM=592.854; present=0.001; ogg=5; lock_source=7.221; SAVE.BIN@2D28; stop=verified-native-load-handoff834 |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 26.925 | t=12603.480 ms; VM=26.874; present=0.019; ogg=0; lock_source=0.569; SBUNKIMOVE.BIN@678; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 17.496 | t=12973.101 ms; VM=17.480; present=0.013; ogg=0; lock_source=none; SBUNKIMOVE.BIN@900; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 20.198 | t=13093.291 ms; VM=20.163; present=0.030; ogg=0; lock_source=none; SBUNKIMOVE.BIN@5E0; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 25.909 | t=13304.948 ms; VM=25.892; present=0.013; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 17.449 | t=13434.523 ms; VM=17.433; present=0.012; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 16.739 | t=13593.613 ms; VM=16.708; present=0.027; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 17.905 | t=13883.176 ms; VM=17.888; present=0.013; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 17.126 | t=13914.636 ms; VM=17.107; present=0.016; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 633.623 | t=14568.298 ms; VM=633.619; present=0.001; ogg=5; lock_source=7.953; SAVE.BIN@2D28; stop=verified-native-load-handoff834 |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 28.040 | t=12740.429 ms; VM=28.009; present=0.017; ogg=0; lock_source=1.986; SBUNKIMOVE.BIN@678; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 23.490 | t=12764.335 ms; VM=20.351; present=3.135; ogg=0; lock_source=none; SBUNKIMOVE.BIN@678; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 20.123 | t=13243.474 ms; VM=20.096; present=0.023; ogg=0; lock_source=none; SBUNKIMOVE.BIN@5E0; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 26.364 | t=13454.225 ms; VM=26.346; present=0.014; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 17.165 | t=13487.695 ms; VM=17.149; present=0.013; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 17.999 | t=13904.506 ms; VM=17.982; present=0.014; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 16.810 | t=13983.809 ms; VM=16.795; present=0.012; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 635.688 | t=14722.242 ms; VM=635.684; present=0.001; ogg=5; lock_source=7.84; SAVE.BIN@2D28; stop=verified-native-load-handoff834 |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 48.632 | t=6452.260 ms; VM=48.604; present=0.016; ogg=0; lock_source=2.249; SBUNKIMOVE.BIN@678; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 22.707 | t=6576.251 ms; VM=22.660; present=0.041; ogg=0; lock_source=none; SBUNKIMOVE.BIN@678; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 18.407 | t=6724.155 ms; VM=18.378; present=0.024; ogg=0; lock_source=none; SBUNKIMOVE.BIN@900; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 16.725 | t=6755.130 ms; VM=16.681; present=0.040; ogg=0; lock_source=none; SBUNKIMOVE.BIN@900; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 24.831 | t=6789.198 ms; VM=24.788; present=0.039; ogg=0; lock_source=none; SBUNKI.BIN@CA8; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 17.963 | t=6848.803 ms; VM=17.904; present=0.056; ogg=0; lock_source=none; SBUNKIMOVE.BIN@900; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 20.888 | t=6973.799 ms; VM=20.844; present=0.033; ogg=0; lock_source=none; SBUNKIMOVE.BIN@5E0; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 28.183 | t=7192.437 ms; VM=28.168; present=0.012; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 18.692 | t=7275.440 ms; VM=18.660; present=0.028; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 17.233 | t=7354.790 ms; VM=17.206; present=0.023; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 17.036 | t=7433.960 ms; VM=17.020; present=0.013; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 18.021 | t=7658.593 ms; VM=18.000; present=0.016; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 17.546 | t=7818.480 ms; VM=17.527; present=0.015; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 657.847 | t=8482.616 ms; VM=657.842; present=0.001; ogg=4; lock_source=9.838; SAVE.BIN@2D28; stop=verified-native-load-handoff834 |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 62.134 | t=6777.920 ms; VM=62.096; present=0.017; ogg=0; lock_source=2.284; SBUNKIMOVE.BIN@678; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 20.540 | t=6836.724 ms; VM=20.502; present=0.034; ogg=0; lock_source=none; SBUNKIMOVE.BIN@678; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 20.873 | t=6992.568 ms; VM=20.825; present=0.044; ogg=0; lock_source=none; SBUNKIMOVE.BIN@900; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 20.814 | t=7102.064 ms; VM=20.397; present=0.412; ogg=0; lock_source=none; SBUNKI.BIN@CA8; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 18.953 | t=7167.197 ms; VM=18.922; present=0.030; ogg=0; lock_source=none; SBUNKIMOVE.BIN@900; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 19.852 | t=7287.698 ms; VM=19.810; present=0.039; ogg=0; lock_source=none; SBUNKIMOVE.BIN@5E0; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 27.195 | t=7501.029 ms; VM=27.179; present=0.012; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 16.709 | t=7581.562 ms; VM=16.693; present=0.013; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 21.676 | t=7604.073 ms; VM=21.657; present=0.015; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 17.651 | t=7758.751 ms; VM=17.634; present=0.014; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 16.882 | t=7887.237 ms; VM=16.866; present=0.012; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 16.677 | t=7950.307 ms; VM=16.661; present=0.013; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 661.832 | t=8791.688 ms; VM=661.828; present=0.001; ogg=5; lock_source=16.022; SAVE.BIN@2D28; stop=verified-native-load-handoff834 |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 58.387 | t=6092.716 ms; VM=58.361; present=0.012; ogg=0; lock_source=5.911; SBUNKIMOVE.BIN@678; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 17.729 | t=6220.789 ms; VM=17.700; present=0.024; ogg=0; lock_source=none; SBUNKIMOVE.BIN@678; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 27.355 | t=6282.991 ms; VM=27.249; present=0.102; ogg=0; lock_source=none; SBUNKIMOVE.BIN@678; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 17.345 | t=6484.178 ms; VM=17.332; present=0.010; ogg=0; lock_source=none; SBUNKIMOVE.BIN@900; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 22.402 | t=6609.704 ms; VM=22.352; present=0.045; ogg=0; lock_source=none; SBUNKIMOVE.BIN@5E0; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 27.807 | t=6821.816 ms; VM=27.786; present=0.017; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 18.245 | t=7033.245 ms; VM=18.228; present=0.013; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 19.160 | t=7066.243 ms; VM=19.139; present=0.018; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 18.855 | t=7113.972 ms; VM=18.829; present=0.021; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 669.244 | t=8121.970 ms; VM=669.239; present=0.001; ogg=6; lock_source=17.918; SAVE.BIN@2D28; stop=verified-native-load-handoff834 |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 69.544 | t=6307.808 ms; VM=69.513; present=0.015; ogg=0; lock_source=14.534; SBUNKIMOVE.BIN@678; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 20.578 | t=6522.956 ms; VM=20.480; present=0.092; ogg=0; lock_source=none; SBUNKIMOVE.BIN@900; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 17.757 | t=6687.833 ms; VM=17.736; present=0.018; ogg=0; lock_source=none; SBUNKIMOVE.BIN@900; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 17.844 | t=6712.950 ms; VM=17.808; present=0.030; ogg=0; lock_source=none; SBUNKIMOVE.BIN@900; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 22.272 | t=6808.429 ms; VM=22.049; present=0.217; ogg=0; lock_source=none; SBUNKIMOVE.BIN@5E0; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 32.619 | t=7028.263 ms; VM=32.597; present=0.019; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 23.502 | t=7245.143 ms; VM=15.652; present=7.845; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 16.934 | t=7269.331 ms; VM=16.911; present=0.020; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 20.555 | t=7369.299 ms; VM=20.537; present=0.014; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 17.654 | t=7414.148 ms; VM=17.637; present=0.014; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 16.911 | t=7590.730 ms; VM=16.895; present=0.013; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 661.681 | t=8320.764 ms; VM=661.677; present=0.001; ogg=5; lock_source=11.928; SAVE.BIN@2D28; stop=verified-native-load-handoff834 |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/Player.log | 50.400 | CANONICAL_MENU970_SLOW session=1 stage=2 update=1884; VM=50.3; present=0.0; SAVE.BIN@8138 |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/Player.log | 57.200 | CANONICAL_MENU970_SLOW session=2 stage=2 update=1747; VM=57.2; present=0.0; SAVE.BIN@8138 |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/Player.log | 55.600 | CANONICAL_MENU970_SLOW session=3 stage=2 update=1901; VM=55.5; present=0.0; SAVE.BIN@8138 |
+
+## FB-665: 972A Save/Load list: SAVE.BIN at 0xB0C (open)
+
+**Where:** 16 observations above 16.67 ms, 16 at or above 33 ms, longest 340.432 ms. At or above 33 ms: SAVE.BIN@B0C 16 x, longest 340.4 ms. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Assumption: mostly lock_source of the test raster library, as in 971A (FB-656); in the longest update 230.4 of 340.4 ms. Not attributed again.
+
+**Likely solution:** Measure with the shipped raster library in a player; not done. Over the 33 ms gate. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal-reset1.tsv | 59.848 | t=7009.573 ms; VM=59.837; present=0.009; ogg=0; lock_source=38.691; SAVE.BIN@B0C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal-reset1.tsv | 47.760 | t=7107.730 ms; VM=47.745; present=0.012; ogg=0; lock_source=none; SAVE.BIN@B0C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/frame-journal.tsv | 301.877 | t=12512.537 ms; VM=301.866; present=0.009; ogg=0; lock_source=204.869; SAVE.BIN@B0C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/frame-journal.tsv | 340.432 | t=12644.217 ms; VM=340.420; present=0.010; ogg=0; lock_source=230.395; SAVE.BIN@B0C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/frame-journal.tsv | 187.815 | t=6339.366 ms; VM=187.804; present=0.009; ogg=0; lock_source=119.932; SAVE.BIN@B0C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 193.829 | t=6433.331 ms; VM=193.817; present=0.010; ogg=0; lock_source=116.577; SAVE.BIN@B0C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/frame-journal.tsv | 161.401 | t=6660.523 ms; VM=161.387; present=0.012; ogg=0; lock_source=112.934; SAVE.BIN@B0C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 68.317 | t=5913.523 ms; VM=68.306; present=0.009; ogg=0; lock_source=22.312; SAVE.BIN@B0C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryUserA/frame-journal.tsv | 64.245 | t=6024.429 ms; VM=64.231; present=0.011; ogg=0; lock_source=none; SAVE.BIN@B0C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 56.306 | t=6128.141 ms; VM=56.296; present=0.008; ogg=0; lock_source=22.703; SAVE.BIN@B0C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/frame-journal.tsv | 53.311 | t=6228.369 ms; VM=53.292; present=0.016; ogg=0; lock_source=none; SAVE.BIN@B0C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/Player.log | 34.900 | CANONICAL_MENU970_SLOW session=1 stage=4 update=3328; VM=34.9; present=0.0; SAVE.BIN@B0C |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/Player.log | 39.400 | CANONICAL_MENU970_SLOW session=1 stage=4 update=3336; VM=39.3; present=0.0; SAVE.BIN@B0C |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/Player.log | 45.800 | CANONICAL_MENU970_SLOW session=2 stage=2 update=316; VM=45.8; present=0.0; SAVE.BIN@B0C |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/Player.log | 49.000 | CANONICAL_MENU970_SLOW session=2 stage=4 update=3232; VM=49.0; present=0.0; SAVE.BIN@B0C |
+| Tools/Artifacts/Frontend576/CodexLoad972MenuLoadA/Player.log | 45.900 | CANONICAL_MENU970_SLOW session=3 stage=2 update=177; VM=45.9; present=0.0; SAVE.BIN@B0C |
+
+## FB-666: 972A saving inside a story: SAVE, SBUNKI, party page and MENU (open)
+
+**Where:** 19 observations above 16.67 ms, 3 at or above 33 ms, longest 71.732 ms. Places: SAVE.BIN@8138 2 x, longest 71.7 ms, SAVE.BIN@33F0 2 x, longest 62.2 ms, FELLOW.BIN@EC0 4 x, longest 42.7 ms, SAVE.BIN@B0C 3 x, longest 26.7 ms, SBUNKIMOVE.BIN@678 2 x, longest 24.0 ms, SBUNKIMOVE.BIN@5E0 2 x, longest 22.7 ms, SBUNKIMOVE.BIN@900 2 x, longest 20.0 ms, SBUNKI.BIN@CA8 1 x, longest 19.3 ms, MENU.BIN@708 1 x, longest 17.3 ms. Player StoryLoadA, original save 67: one save out of a running story; that part of the route was right, the run as a whole is FAIL. First player measurement of this path. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown. Assumption for SAVE.BIN@8138 and part of FELLOW.BIN@EC0: lock_source of the test raster library (44.6 of 71.7 ms; 10.9 of 42.7 ms). SAVE.BIN@33F0 is the capture of the save, no lock time; its parts are not measured.
+
+**Likely solution:** Attribute the capture at SAVE.BIN@33F0, then the first list and page, in the player. Planned after the load of story saves. Over the 33 ms gate. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/Reference/drive964-972-1-story.tsv | 42.656 | t=1802.027 ms; VM=42.589; present=0.064; ogg=0; lock_source=10.877; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/Reference/drive964-972-1-story.tsv | 26.727 | t=2028.992 ms; VM=26.707; present=0.015; ogg=0; lock_source=9.841; SAVE.BIN@B0C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/Reference/drive964-972-1-story.tsv | 22.228 | t=2083.494 ms; VM=22.201; present=0.023; ogg=0; lock_source=none; SAVE.BIN@B0C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/Reference/drive964-972-1-story.tsv | 22.769 | t=2106.923 ms; VM=22.752; present=0.013; ogg=0; lock_source=9.666; SAVE.BIN@B0C; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/Reference/drive964-972-1-story.tsv | 18.057 | t=2176.354 ms; VM=18.029; present=0.024; ogg=0; lock_source=1.367; SBUNKIMOVE.BIN@678; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/Reference/drive964-972-1-story.tsv | 19.268 | t=2523.025 ms; VM=19.250; present=0.015; ogg=0; lock_source=none; SBUNKI.BIN@CA8; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/Reference/drive964-972-1-story.tsv | 19.484 | t=2559.340 ms; VM=19.462; present=0.017; ogg=0; lock_source=none; SBUNKIMOVE.BIN@900; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/Reference/drive964-972-1-story.tsv | 22.747 | t=2680.478 ms; VM=22.710; present=0.032; ogg=0; lock_source=none; SBUNKIMOVE.BIN@5E0; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/Reference/drive964-972-1-story.tsv | 24.390 | t=2890.492 ms; VM=24.385; present=0.001; ogg=0; lock_source=none; SAVE.BIN@33F0; stop=development-pre-save-capture945 |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/Reference/drive964-972-1-story.tsv | 62.209 | t=2953.421 ms; VM=62.204; present=0.001; ogg=0; lock_source=none; SAVE.BIN@33F0; stop=development-pre-save-capture945 |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/Reference/drive964-972-1-story.tsv | 71.732 | t=3762.739 ms; VM=71.716; present=0.015; ogg=0; lock_source=44.56; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/Reference/drive964-972-1-story.tsv | 16.810 | t=3828.308 ms; VM=16.794; present=0.012; ogg=0; lock_source=none; SAVE.BIN@8138; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/Reference/drive964-972-1-story.tsv | 20.742 | t=4433.816 ms; VM=20.727; present=0.011; ogg=0; lock_source=15.195; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/Reference/drive964-972-1-story.tsv | 20.383 | t=4598.318 ms; VM=20.365; present=0.014; ogg=0; lock_source=none; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/Reference/drive964-972-1-story.tsv | 17.668 | t=4836.243 ms; VM=17.656; present=0.010; ogg=0; lock_source=12.472; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/Reference/drive964-972-1-story.tsv | 23.952 | t=5062.608 ms; VM=23.938; present=0.012; ogg=0; lock_source=2.311; SBUNKIMOVE.BIN@678; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/Reference/drive964-972-1-story.tsv | 19.966 | t=5444.754 ms; VM=19.953; present=0.009; ogg=0; lock_source=none; SBUNKIMOVE.BIN@900; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/Reference/drive964-972-1-story.tsv | 20.668 | t=5567.583 ms; VM=20.636; present=0.027; ogg=0; lock_source=none; SBUNKIMOVE.BIN@5E0; stop=native-short-sleep-completed |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/Reference/drive964-972-1-story.tsv | 17.332 | t=5772.555 ms; VM=11.924; present=5.404; ogg=0; lock_source=none; MENU.BIN@708; stop=native-graphics-wait-requested |
+
+## FB-667: 972A restored session: DRAWMINIMAP.BIN at 0x302C (open)
+
+**Where:** 1 observation above 16.67 ms, 1 at or above 33 ms, longest 233.332 ms. Places: DRAWMINIMAP.BIN@302C 1 x, longest 233.3 ms. Journal: MapPartyA drive964-972-1-move. No earlier entry for this place. One move of one unit after a load from the Town (map stage 51): 18 updates at or above 33 ms, 1552 ms in all, of it 953 ms lock_source of the test raster library. Known family of the same drawing: FB-554 to FB-583. Headless (Mono host, same save): 17.7 to 26.4 ms, of it 13 to 19 ms first use of code. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. Assumption: largely lock_source of the test raster library, 150.1 of 233.3 ms in the longest update. The update ended at the step limit, so the offset is where the budget ended, not necessarily the cost.
+
+**Likely solution:** Over the 33 ms gate. Account the time in the player first (first use of code, raster library, compile), then repair; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-move.tsv | 233.332 | t=532.898 ms; VM=233.330; present=0.000; ogg=2; lock_source=150.129; DRAWMINIMAP.BIN@302C; stop=step-limit |
+
+## FB-668: 972A restored session: FIELD.BIN at 0x5284 (open)
+
+**Where:** 7 observations above 16.67 ms, 4 at or above 33 ms, longest 163.791 ms. Places: FIELD.BIN@5284 7 x, longest 163.8 ms. Journal: MapPartyA drive964-972-1-close1, MapPartyA drive964-972-1-close2, MapPartyA drive964-972-1-deploy, MapPartyA drive964-972-1-enter-map, MapPartyA drive964-972-1-move. Same place in earlier builds: FB-509, FB-535, FB-577, FB-623. One move of one unit after a load from the Town (map stage 51): 18 updates at or above 33 ms, 1552 ms in all, of it 953 ms lock_source of the test raster library. Known family of the same drawing: FB-554 to FB-583. Entering the map 55.2 ms; deployment 118.7 and 163.8 ms; headless on original save 142 18.0 to 26.7 ms. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. Assumption: largely lock_source of the test raster library, 103.9 of 163.8 ms in the longest update.
+
+**Likely solution:** Over the 33 ms gate. Account the time in the player first (first use of code, raster library, compile), then repair; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-close1.tsv | 20.219 | t=274.578 ms; VM=20.170; present=0.046; ogg=0; lock_source=0.024; FIELD.BIN@5284; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-close2.tsv | 17.895 | t=279.109 ms; VM=17.850; present=0.044; ogg=0; lock_source=0.024; FIELD.BIN@5284; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-deploy.tsv | 118.725 | t=894.703 ms; VM=118.645; present=0.078; ogg=0; lock_source=60.392; FIELD.BIN@5284; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-deploy.tsv | 163.791 | t=1466.073 ms; VM=163.735; present=0.054; ogg=0; lock_source=103.919; FIELD.BIN@5284; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-enter-map.tsv | 55.204 | t=5325.465 ms; VM=55.187; present=0.015; ogg=1; lock_source=31.701; FIELD.BIN@5284; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-move.tsv | 36.095 | t=1310.331 ms; VM=36.044; present=0.049; ogg=0; lock_source=22.263; FIELD.BIN@5284; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-move.tsv | 26.503 | t=3082.154 ms; VM=26.458; present=0.042; ogg=0; lock_source=14.87; FIELD.BIN@5284; stop=native-short-sleep-pending |
+
+## FB-669: 972A restored session: ENTERMAP.BIN at 0x6E0 (open)
+
+**Where:** 1 observation above 16.67 ms, 1 at or above 33 ms, longest 134.914 ms. Places: ENTERMAP.BIN@6E0 1 x, longest 134.9 ms. Journal: MapPartyA drive964-972-1-enter-map. Same place in earlier builds: FB-497, FB-512, FB-557. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. lock_source of the test raster library is 36.7 of 134.9 ms in the longest update; the rest is not attributed. Assumption from FB-557: music and stage pictures decoded inside the update (3 decoders started here, 3934 KB read).
+
+**Likely solution:** Over the 33 ms gate. Account the time in the player first (first use of code, raster library, compile), then repair; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-enter-map.tsv | 134.914 | t=3362.734 ms; VM=127.062; present=7.847; ogg=3; lock_source=36.702; ENTERMAP.BIN@6E0; stop=native-graphics-wait-requested |
+
+## FB-670: 972A restored session: DRAWMAP.BIN at 0x1510 (open)
+
+**Where:** 1 observation above 16.67 ms, 1 at or above 33 ms, longest 123.734 ms. Places: DRAWMAP.BIN@1510 1 x, longest 123.7 ms. Journal: MapPartyA drive964-972-1-move. No earlier entry for this place. One move of one unit after a load from the Town (map stage 51): 18 updates at or above 33 ms, 1552 ms in all, of it 953 ms lock_source of the test raster library. Known family of the same drawing: FB-554 to FB-583. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. Assumption: largely lock_source of the test raster library, 80.8 of 123.7 ms in the longest update. The update ended at the step limit, so the offset is where the budget ended, not necessarily the cost.
+
+**Likely solution:** Over the 33 ms gate. Account the time in the player first (first use of code, raster library, compile), then repair; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-move.tsv | 123.734 | t=772.450 ms; VM=123.729; present=0.000; ogg=0; lock_source=80.753; DRAWMAP.BIN@1510; stop=step-limit |
+
+## FB-671: 972A restored session: DRAWMINIMAP.BIN at 0x2604 (open)
+
+**Where:** 1 observation above 16.67 ms, 1 at or above 33 ms, longest 114.291 ms. Places: DRAWMINIMAP.BIN@2604 1 x, longest 114.3 ms. Journal: MapPartyA drive964-972-1-move. No earlier entry for this place. One move of one unit after a load from the Town (map stage 51): 18 updates at or above 33 ms, 1552 ms in all, of it 953 ms lock_source of the test raster library. Known family of the same drawing: FB-554 to FB-583. Headless (Mono host, same save): once 19.2 ms. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. Assumption: largely lock_source of the test raster library, 76.4 of 114.3 ms in the longest update. The update ended at the step limit, so the offset is where the budget ended, not necessarily the cost.
+
+**Likely solution:** Over the 33 ms gate. Account the time in the player first (first use of code, raster library, compile), then repair; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-move.tsv | 114.291 | t=648.368 ms; VM=114.287; present=0.000; ogg=0; lock_source=76.372; DRAWMINIMAP.BIN@2604; stop=step-limit |
+
+## FB-672: 972A restored session: DRAWMINIMAP.BIN at 0x24DC (open)
+
+**Where:** 1 observation above 16.67 ms, 1 at or above 33 ms, longest 106.274 ms. Places: DRAWMINIMAP.BIN@24DC 1 x, longest 106.3 ms. Journal: MapPartyA drive964-972-1-move. No earlier entry for this place. One move of one unit after a load from the Town (map stage 51): 18 updates at or above 33 ms, 1552 ms in all, of it 953 ms lock_source of the test raster library. Known family of the same drawing: FB-554 to FB-583. Headless (Mono host, same save): 17.2 to 21.2 ms. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. lock_source of the test raster library is 41.4 of 106.3 ms in the longest update; the rest is not attributed. The update ended at the step limit, so the offset is where the budget ended, not necessarily the cost.
+
+**Likely solution:** Over the 33 ms gate. Account the time in the player first (first use of code, raster library, compile), then repair; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-move.tsv | 106.274 | t=2266.806 ms; VM=106.272; present=0.000; ogg=2; lock_source=41.403; DRAWMINIMAP.BIN@24DC; stop=step-limit |
+
+## FB-673: 972A restored session: SELBOMB.BIN at 0x8C0 (open)
+
+**Where:** 1 observation above 16.67 ms, 1 at or above 33 ms, longest 91.565 ms. Places: SELBOMB.BIN@8C0 1 x, longest 91.6 ms. Journal: MapPartyA drive964-972-1-move. No earlier entry for this place. One move of one unit after a load from the Town (map stage 51): 18 updates at or above 33 ms, 1552 ms in all, of it 953 ms lock_source of the test raster library. Known family of the same drawing: FB-554 to FB-583. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. Assumption: largely lock_source of the test raster library, 57.6 of 91.6 ms in the longest update.
+
+**Likely solution:** Over the 33 ms gate. Account the time in the player first (first use of code, raster library, compile), then repair; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-move.tsv | 91.565 | t=1759.063 ms; VM=91.531; present=0.033; ogg=0; lock_source=57.6; SELBOMB.BIN@8C0; stop=native-short-sleep-pending |
+
+## FB-674: 972A restored session: DRAWMINIMAP.BIN at 0x3460 (open)
+
+**Where:** 1 observation above 16.67 ms, 1 at or above 33 ms, longest 87.356 ms. Places: DRAWMINIMAP.BIN@3460 1 x, longest 87.4 ms. Journal: MapPartyA drive964-972-1-move. No earlier entry for this place. One move of one unit after a load from the Town (map stage 51): 18 updates at or above 33 ms, 1552 ms in all, of it 953 ms lock_source of the test raster library. Known family of the same drawing: FB-554 to FB-583. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. Assumption: largely lock_source of the test raster library, 57.9 of 87.4 ms in the longest update. The update ended at the step limit, so the offset is where the budget ended, not necessarily the cost.
+
+**Likely solution:** Over the 33 ms gate. Account the time in the player first (first use of code, raster library, compile), then repair; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-move.tsv | 87.356 | t=2355.319 ms; VM=87.352; present=0.000; ogg=0; lock_source=57.911; DRAWMINIMAP.BIN@3460; stop=step-limit |
+
+## FB-675: 972A restored session: DRAWMINIMAP.BIN at 0x3B54 (open)
+
+**Where:** 1 observation above 16.67 ms, 1 at or above 33 ms, longest 86.717 ms. Places: DRAWMINIMAP.BIN@3B54 1 x, longest 86.7 ms. Journal: MapPartyA drive964-972-1-move. No earlier entry for this place. One move of one unit after a load from the Town (map stage 51): 18 updates at or above 33 ms, 1552 ms in all, of it 953 ms lock_source of the test raster library. Known family of the same drawing: FB-554 to FB-583. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. Assumption: largely lock_source of the test raster library, 61.2 of 86.7 ms in the longest update. The update ended at the step limit, so the offset is where the budget ended, not necessarily the cost.
+
+**Likely solution:** Over the 33 ms gate. Account the time in the player first (first use of code, raster library, compile), then repair; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-move.tsv | 86.717 | t=2523.045 ms; VM=86.713; present=0.000; ogg=0; lock_source=61.231; DRAWMINIMAP.BIN@3B54; stop=step-limit |
+
+## FB-676: 972A restored session: FIELD.BIN at 0x2A300 (open)
+
+**Where:** 1 observation above 16.67 ms, 1 at or above 33 ms, longest 85.879 ms. Places: FIELD.BIN@2A300 1 x, longest 85.9 ms. Journal: MapPartyA drive964-972-1-move. No earlier entry for this place. One move of one unit after a load from the Town (map stage 51): 18 updates at or above 33 ms, 1552 ms in all, of it 953 ms lock_source of the test raster library. Known family of the same drawing: FB-554 to FB-583. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. Assumption: largely lock_source of the test raster library, 60.3 of 85.9 ms in the longest update. The update ended at the step limit, so the offset is where the budget ended, not necessarily the cost.
+
+**Likely solution:** Over the 33 ms gate. Account the time in the player first (first use of code, raster library, compile), then repair; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-move.tsv | 85.879 | t=858.710 ms; VM=85.875; present=0.000; ogg=0; lock_source=60.344; FIELD.BIN@2A300; stop=step-limit |
+
+## FB-677: 972A restored session: DRAWMINIMAP.BIN at 0x404 (open)
+
+**Where:** 1 observation above 16.67 ms, 1 at or above 33 ms, longest 84.027 ms. Places: DRAWMINIMAP.BIN@404 1 x, longest 84.0 ms. Journal: MapPartyA drive964-972-1-move. No earlier entry for this place. One move of one unit after a load from the Town (map stage 51): 18 updates at or above 33 ms, 1552 ms in all, of it 953 ms lock_source of the test raster library. Known family of the same drawing: FB-554 to FB-583. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. Assumption: largely lock_source of the test raster library, 53.9 of 84.0 ms in the longest update. The update ended at the step limit, so the offset is where the budget ended, not necessarily the cost.
+
+**Likely solution:** Over the 33 ms gate. Account the time in the player first (first use of code, raster library, compile), then repair; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-move.tsv | 84.027 | t=2683.040 ms; VM=84.024; present=0.000; ogg=0; lock_source=53.947; DRAWMINIMAP.BIN@404; stop=step-limit |
+
+## FB-678: 972A restored session: DRAWMINIMAP.BIN at 0x2B6C (open)
+
+**Where:** 1 observation above 16.67 ms, 1 at or above 33 ms, longest 80.894 ms. Places: DRAWMINIMAP.BIN@2B6C 1 x, longest 80.9 ms. Journal: MapPartyA drive964-972-1-move. No earlier entry for this place. One move of one unit after a load from the Town (map stage 51): 18 updates at or above 33 ms, 1552 ms in all, of it 953 ms lock_source of the test raster library. Known family of the same drawing: FB-554 to FB-583. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. Assumption: largely lock_source of the test raster library, 48.9 of 80.9 ms in the longest update. The update ended at the step limit, so the offset is where the budget ended, not necessarily the cost.
+
+**Likely solution:** Over the 33 ms gate. Account the time in the player first (first use of code, raster library, compile), then repair; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-move.tsv | 80.894 | t=940.761 ms; VM=80.890; present=0.000; ogg=0; lock_source=48.897; DRAWMINIMAP.BIN@2B6C; stop=step-limit |
+
+## FB-679: 972A restored session: DRAWMAP.BIN at 0x2574 (open)
+
+**Where:** 1 observation above 16.67 ms, 1 at or above 33 ms, longest 80.284 ms. Places: DRAWMAP.BIN@2574 1 x, longest 80.3 ms. Journal: MapPartyA drive964-972-1-move. No earlier entry for this place. One move of one unit after a load from the Town (map stage 51): 18 updates at or above 33 ms, 1552 ms in all, of it 953 ms lock_source of the test raster library. Known family of the same drawing: FB-554 to FB-583. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. Assumption: largely lock_source of the test raster library, 47.3 of 80.3 ms in the longest update. The update ended at the step limit, so the offset is where the budget ended, not necessarily the cost.
+
+**Likely solution:** Over the 33 ms gate. Account the time in the player first (first use of code, raster library, compile), then repair; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-move.tsv | 80.284 | t=2435.960 ms; VM=80.280; present=0.000; ogg=0; lock_source=47.33; DRAWMAP.BIN@2574; stop=step-limit |
+
+## FB-680: 972A restored session: DRAWMINIMAP.BIN at 0x1CF0 (open)
+
+**Where:** 1 observation above 16.67 ms, 1 at or above 33 ms, longest 73.370 ms. Places: DRAWMINIMAP.BIN@1CF0 1 x, longest 73.4 ms. Journal: MapPartyA drive964-972-1-move. No earlier entry for this place. One move of one unit after a load from the Town (map stage 51): 18 updates at or above 33 ms, 1552 ms in all, of it 953 ms lock_source of the test raster library. Known family of the same drawing: FB-554 to FB-583. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. Assumption: largely lock_source of the test raster library, 46.1 of 73.4 ms in the longest update. The update ended at the step limit, so the offset is where the budget ended, not necessarily the cost.
+
+**Likely solution:** Over the 33 ms gate. Account the time in the player first (first use of code, raster library, compile), then repair; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-move.tsv | 73.370 | t=2597.570 ms; VM=73.366; present=0.000; ogg=0; lock_source=46.062; DRAWMINIMAP.BIN@1CF0; stop=step-limit |
+
+## FB-681: 972A restored session: FIELD.BIN at 0x14DF0 (open)
+
+**Where:** 2 observations above 16.67 ms, 2 at or above 33 ms, longest 65.076 ms. Places: FIELD.BIN@14DF0 2 x, longest 65.1 ms. Journal: MapPartyA drive964-972-1-move. No earlier entry for this place. One move of one unit after a load from the Town (map stage 51): 18 updates at or above 33 ms, 1552 ms in all, of it 953 ms lock_source of the test raster library. Known family of the same drawing: FB-554 to FB-583. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. Assumption: largely lock_source of the test raster library, 36.3 of 65.1 ms in the longest update.
+
+**Likely solution:** Over the 33 ms gate. Account the time in the player first (first use of code, raster library, compile), then repair; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-move.tsv | 65.076 | t=1007.164 ms; VM=59.500; present=5.572; ogg=0; lock_source=36.325; FIELD.BIN@14DF0; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-move.tsv | 54.213 | t=2798.675 ms; VM=49.421; present=4.788; ogg=0; lock_source=32.076; FIELD.BIN@14DF0; stop=native-graphics-wait-requested |
+
+## FB-682: 972A restored session: CALCOCC.BIN at 0x1104 (open)
+
+**Where:** 1 observation above 16.67 ms, 1 at or above 33 ms, longest 59.923 ms. Places: CALCOCC.BIN@1104 1 x, longest 59.9 ms. Journal: MapPartyA drive964-972-1-move. No earlier entry for this place. One move of one unit after a load from the Town (map stage 51): 18 updates at or above 33 ms, 1552 ms in all, of it 953 ms lock_source of the test raster library. Known family of the same drawing: FB-554 to FB-583. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. Assumption: largely lock_source of the test raster library, 36.5 of 59.9 ms in the longest update. The update ended at the step limit, so the offset is where the budget ended, not necessarily the cost.
+
+**Likely solution:** Over the 33 ms gate. Account the time in the player first (first use of code, raster library, compile), then repair; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-move.tsv | 59.923 | t=2743.972 ms; VM=59.920; present=0.000; ogg=0; lock_source=36.513; CALCOCC.BIN@1104; stop=step-limit |
+
+## FB-683: 972A restored session: FIELD.BIN at 0x252B0 (open)
+
+**Where:** 2 observations above 16.67 ms, 2 at or above 33 ms, longest 49.335 ms. Places: FIELD.BIN@252B0 2 x, longest 49.3 ms. Journal: MapPartyA drive964-972-1-move. No earlier entry for this place. One move of one unit after a load from the Town (map stage 51): 18 updates at or above 33 ms, 1552 ms in all, of it 953 ms lock_source of the test raster library. Known family of the same drawing: FB-554 to FB-583. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. Assumption: largely lock_source of the test raster library, 26.2 of 49.3 ms in the longest update.
+
+**Likely solution:** Over the 33 ms gate. Account the time in the player first (first use of code, raster library, compile), then repair; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-move.tsv | 49.335 | t=1272.460 ms; VM=43.742; present=5.590; ogg=0; lock_source=26.202; FIELD.BIN@252B0; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-move.tsv | 39.841 | t=3054.409 ms; VM=34.504; present=5.334; ogg=0; lock_source=17.84; FIELD.BIN@252B0; stop=native-graphics-wait-requested |
+
+## FB-684: 972A restored session: FELLOW.BIN at 0xEC0 (open)
+
+**Where:** 22 observations above 16.67 ms, 1 at or above 33 ms, longest 41.811 ms. Places: FELLOW.BIN@EC0 22 x, longest 41.8 ms. Journal: MapPartyA drive964-972-1-deploy, MapPartyA drive964-972-1-open1, MapPartyA drive964-972-1-units1, MapPartyA drive964-972-1-units2, TownA equip963-frame-journal. Same place in earlier builds: FB-585, FB-621, FB-650, FB-658, FB-662. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. Assumption: largely lock_source of the test raster library, 18.0 of 41.8 ms in the longest update. Collector pauses were the proved cause in 970A (FB-658); not checked for this build.
+
+**Likely solution:** Over the 33 ms gate. Account the time in the player first (first use of code, raster library, compile), then repair; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/Reference/equip963-frame-journal.tsv | 20.390 | t=318.830 ms; VM=20.369; present=0.017; ogg=0; lock_source=4.49; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/Reference/equip963-frame-journal.tsv | 21.179 | t=594.609 ms; VM=21.161; present=0.014; ogg=0; lock_source=7.283; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/Reference/equip963-frame-journal.tsv | 16.758 | t=692.143 ms; VM=16.739; present=0.015; ogg=0; lock_source=4.223; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/Reference/equip963-frame-journal.tsv | 21.235 | t=954.019 ms; VM=21.216; present=0.015; ogg=0; lock_source=8.161; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/Reference/equip963-frame-journal.tsv | 19.474 | t=1057.267 ms; VM=19.452; present=0.019; ogg=0; lock_source=7.223; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/Reference/equip963-frame-journal.tsv | 23.157 | t=1096.763 ms; VM=23.138; present=0.017; ogg=0; lock_source=none; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/Reference-reset1/equip963-frame-journal.tsv | 28.743 | t=276.296 ms; VM=28.722; present=0.017; ogg=0; lock_source=8.306; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/Reference-reset1/equip963-frame-journal.tsv | 18.473 | t=342.562 ms; VM=18.434; present=0.036; ogg=0; lock_source=none; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/Reference-reset1/equip963-frame-journal.tsv | 31.354 | t=607.967 ms; VM=31.335; present=0.015; ogg=0; lock_source=14.307; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/Reference-reset1/equip963-frame-journal.tsv | 20.079 | t=702.396 ms; VM=20.060; present=0.016; ogg=0; lock_source=7.695; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-deploy.tsv | 17.492 | t=319.754 ms; VM=17.449; present=0.038; ogg=0; lock_source=13.928; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-open1.tsv | 18.696 | t=322.799 ms; VM=18.638; present=0.053; ogg=0; lock_source=10.391; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-open1.tsv | 19.234 | t=370.844 ms; VM=0.059; present=19.169; ogg=0; lock_source=none; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-units1.tsv | 41.811 | t=326.513 ms; VM=41.588; present=0.218; ogg=0; lock_source=17.993; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-units1.tsv | 30.120 | t=559.283 ms; VM=30.035; present=0.081; ogg=0; lock_source=none; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-units1.tsv | 28.114 | t=814.628 ms; VM=28.023; present=0.088; ogg=0; lock_source=14.083; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-units1.tsv | 32.094 | t=1321.881 ms; VM=32.043; present=0.048; ogg=0; lock_source=16.773; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-units1.tsv | 29.042 | t=1773.322 ms; VM=28.862; present=0.175; ogg=0; lock_source=14.055; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-units1.tsv | 26.740 | t=2271.761 ms; VM=26.689; present=0.048; ogg=0; lock_source=13.183; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-units2.tsv | 17.997 | t=1218.453 ms; VM=17.938; present=0.054; ogg=0; lock_source=7.713; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-units2.tsv | 18.710 | t=1680.683 ms; VM=18.654; present=0.051; ogg=0; lock_source=7.763; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-units2.tsv | 18.370 | t=2183.396 ms; VM=18.318; present=0.049; ogg=0; lock_source=7.818; FELLOW.BIN@EC0; stop=native-short-sleep-pending |
+
+## FB-685: 972A restored session: AIM.BIN at 0x35C (open)
+
+**Where:** 1 observation above 16.67 ms, 0 at or above 33 ms, longest 31.343 ms. Places: AIM.BIN@35C 1 x, longest 31.3 ms. Journal: MapPartyA drive964-972-1-enter-map. No earlier entry for this place. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. lock_source of the test raster library is 11.3 of 31.3 ms in the longest update; the rest is not attributed.
+
+**Likely solution:** Below the 33 ms gate in this run, above the 16.67 ms target. Account the time in the player first (first use of code, raster library, compile), then repair; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-enter-map.tsv | 31.343 | t=3999.932 ms; VM=18.525; present=12.815; ogg=0; lock_source=11.274; AIM.BIN@35C; stop=native-graphics-wait-requested |
+
+## FB-686: 972A restored session: SELSTAGE.BIN at 0x2FC (open)
+
+**Where:** 1 observation above 16.67 ms, 0 at or above 33 ms, longest 28.202 ms. Places: SELSTAGE.BIN@2FC 1 x, longest 28.2 ms. Journal: MapPartyA drive964-972-1-enter-map. No earlier entry for this place. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. lock_source of the test raster library is 5.7 of 28.2 ms in the longest update; the rest is not attributed.
+
+**Likely solution:** Below the 33 ms gate in this run, above the 16.67 ms target. Account the time in the player first (first use of code, raster library, compile), then repair; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-enter-map.tsv | 28.202 | t=2221.763 ms; VM=28.188; present=0.012; ogg=0; lock_source=5.693; SELSTAGE.BIN@2FC; stop=native-short-sleep-pending |
+
+## FB-687: 972A restored session: ALLMAP.BIN at 0xEF4 (open)
+
+**Where:** 1 observation above 16.67 ms, 0 at or above 33 ms, longest 24.959 ms. Places: ALLMAP.BIN@EF4 1 x, longest 25.0 ms. Journal: MapPartyA drive964-972-1-enter-map. No earlier entry for this place. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved.
+
+**Likely solution:** Below the 33 ms gate in this run, above the 16.67 ms target. Account the time in the player first (first use of code, raster library, compile), then repair; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-enter-map.tsv | 24.959 | t=565.667 ms; VM=19.597; present=5.358; ogg=0; lock_source=0.067; ALLMAP.BIN@EF4; stop=native-graphics-wait-requested |
+
+## FB-688: 972A restored session: SC1150.BIN at 0x2224C (open)
+
+**Where:** 1 observation above 16.67 ms, 0 at or above 33 ms, longest 23.860 ms. Places: SC1150.BIN@2224C 1 x, longest 23.9 ms. Journal: StoryLoadA drive964-972-1-story. No earlier entry for this place. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. Assumption: largely lock_source of the test raster library, 16.7 of 23.9 ms in the longest update.
+
+**Likely solution:** Below the 33 ms gate in this run, above the 16.67 ms target. Attribute the text update; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972StoryLoadA/Reference/drive964-972-1-story.tsv | 23.860 | t=682.498 ms; VM=19.769; present=4.084; ogg=0; lock_source=16.691; SC1150.BIN@2224C; stop=native-timed-text-requested |
+
+## FB-689: 972A restored session: SC1100.BIN at 0x1B2D8 (open)
+
+**Where:** 2 observations above 16.67 ms, 0 at or above 33 ms, longest 22.833 ms. Places: SC1100.BIN@1B2D8 2 x, longest 22.8 ms. Journal: StoryA drive964-travel. Same place in earlier builds: FB-552, FB-620, FB-648, FB-659. 971A: 50.2 and 33.4 ms in a player. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** The first pictures of the story are now prepared ahead in the Town (Save972Ahead). That this lowered the player value is likely, not proved (one run). Rest unknown.
+
+**Likely solution:** Below the 33 ms gate in this run, above the 16.67 ms target. Attribute the text update; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/Reference/drive964-travel.tsv | 22.833 | t=276.951 ms; VM=16.150; present=6.680; ogg=2; lock_source=none; SC1100.BIN@1B2D8; stop=native-graphics-wait-requested |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/Reference/drive964-travel.tsv | 17.624 | t=1407.162 ms; VM=12.643; present=4.979; ogg=0; lock_source=none; SC1100.BIN@1B2D8; stop=native-graphics-wait-requested |
+
+## FB-690: 972A restored session: SC1100.BIN at 0x16C84 (open)
+
+**Where:** 1 observation above 16.67 ms, 0 at or above 33 ms, longest 22.588 ms. Places: SC1100.BIN@16C84 1 x, longest 22.6 ms. Journal: StoryA drive964-travel. No earlier entry for this place. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. Assumption: largely lock_source of the test raster library, 14.3 of 22.6 ms in the longest update.
+
+**Likely solution:** Below the 33 ms gate in this run, above the 16.67 ms target. Attribute the text update; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/Reference/drive964-travel.tsv | 22.588 | t=6928.435 ms; VM=18.249; present=4.337; ogg=0; lock_source=14.271; SC1100.BIN@16C84; stop=native-timed-text-requested |
+
+## FB-691: 972A restored session: SETROOM.BIN at 0xF90 (open)
+
+**Where:** 1 observation above 16.67 ms, 0 at or above 33 ms, longest 21.612 ms. Places: SETROOM.BIN@F90 1 x, longest 21.6 ms. Journal: MapPartyA drive964-972-1-enter-map. No earlier entry for this place. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. The update ended at the step limit, so the offset is where the budget ended, not necessarily the cost.
+
+**Likely solution:** Below the 33 ms gate in this run, above the 16.67 ms target. Account the time in the player first (first use of code, raster library, compile), then repair; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-enter-map.tsv | 21.612 | t=3200.713 ms; VM=21.610; present=0.000; ogg=2; lock_source=0.08; SETROOM.BIN@F90; stop=step-limit |
+
+## FB-692: 972A restored session: SC1100.BIN at 0x16AEC (open)
+
+**Where:** 1 observation above 16.67 ms, 0 at or above 33 ms, longest 21.405 ms. Places: SC1100.BIN@16AEC 1 x, longest 21.4 ms. Journal: StoryA drive964-travel. No earlier entry for this place. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. Assumption: largely lock_source of the test raster library, 12.6 of 21.4 ms in the longest update.
+
+**Likely solution:** Below the 33 ms gate in this run, above the 16.67 ms target. Attribute the text update; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/Reference/drive964-travel.tsv | 21.405 | t=6529.502 ms; VM=17.093; present=4.309; ogg=0; lock_source=12.629; SC1100.BIN@16AEC; stop=native-timed-text-requested |
+
+## FB-693: 972A restored session: SC1100.BIN at 0x18CE0 (open)
+
+**Where:** 1 observation above 16.67 ms, 0 at or above 33 ms, longest 20.642 ms. Places: SC1100.BIN@18CE0 1 x, longest 20.6 ms. Journal: StoryA drive964-travel. No earlier entry for this place. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. Assumption: largely lock_source of the test raster library, 12.1 of 20.6 ms in the longest update.
+
+**Likely solution:** Below the 33 ms gate in this run, above the 16.67 ms target. Attribute the text update; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/Reference/drive964-travel.tsv | 20.642 | t=15836.879 ms; VM=16.330; present=4.309; ogg=0; lock_source=12.115; SC1100.BIN@18CE0; stop=native-timed-text-requested |
+
+## FB-694: 972A restored session: TOWN.BIN at 0xBAC (open)
+
+**Where:** 2 observations above 16.67 ms, 0 at or above 33 ms, longest 19.491 ms. Places: TOWN.BIN@BAC 2 x, longest 19.5 ms. Journal: TownA equip963-frame-journal. Same place in earlier builds: FB-539, FB-587, FB-640, FB-649, FB-657. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. Collector pauses were the proved cause in 970A (FB-658); not checked for this build.
+
+**Likely solution:** Below the 33 ms gate in this run, above the 16.67 ms target. Account the time in the player first (first use of code, raster library, compile), then repair; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/Reference/equip963-frame-journal.tsv | 18.148 | t=1368.796 ms; VM=18.132; present=0.013; ogg=0; lock_source=0.079; TOWN.BIN@BAC; stop=native-short-sleep-pending |
+| Tools/Artifacts/Frontend576/CodexLoad972TownA/Reference-reset1/equip963-frame-journal.tsv | 19.491 | t=1008.232 ms; VM=19.472; present=0.016; ogg=0; lock_source=0.073; TOWN.BIN@BAC; stop=native-short-sleep-pending |
+
+## FB-695: 972A restored session: SC1100.BIN at 0x186E8 (open)
+
+**Where:** 1 observation above 16.67 ms, 0 at or above 33 ms, longest 19.460 ms. Places: SC1100.BIN@186E8 1 x, longest 19.5 ms. Journal: StoryA drive964-travel. No earlier entry for this place. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. Assumption: largely lock_source of the test raster library, 10.5 of 19.5 ms in the longest update.
+
+**Likely solution:** Below the 33 ms gate in this run, above the 16.67 ms target. Attribute the text update; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/Reference/drive964-travel.tsv | 19.460 | t=14039.436 ms; VM=15.280; present=4.177; ogg=0; lock_source=10.503; SC1100.BIN@186E8; stop=native-timed-text-requested |
+
+## FB-696: 972A restored session: SC1100.BIN at 0x16368 (open)
+
+**Where:** 1 observation above 16.67 ms, 0 at or above 33 ms, longest 18.112 ms. Places: SC1100.BIN@16368 1 x, longest 18.1 ms. Journal: StoryA drive964-travel. No earlier entry for this place. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved. Assumption: largely lock_source of the test raster library, 12.1 of 18.1 ms in the longest update.
+
+**Likely solution:** Below the 33 ms gate in this run, above the 16.67 ms target. Attribute the text update; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/Reference/drive964-travel.tsv | 18.112 | t=4545.041 ms; VM=13.737; present=4.373; ogg=0; lock_source=12.063; SC1100.BIN@16368; stop=native-timed-text-requested |
+
+## FB-697: 972A restored session: FIELD.BIN at 0xC590 (open)
+
+**Where:** 1 observation above 16.67 ms, 0 at or above 33 ms, longest 17.386 ms. Places: FIELD.BIN@C590 1 x, longest 17.4 ms. Journal: MapPartyA drive964-972-1-move. No earlier entry for this place. One move of one unit after a load from the Town (map stage 51): 18 updates at or above 33 ms, 1552 ms in all, of it 953 ms lock_source of the test raster library. Known family of the same drawing: FB-554 to FB-583. Headless (Mono host, original save 142): once 16.9 ms. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown, not proved.
+
+**Likely solution:** Below the 33 ms gate in this run, above the 16.67 ms target. Account the time in the player first (first use of code, raster library, compile), then repair; compare with the shipped raster library. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-move.tsv | 17.386 | t=297.512 ms; VM=9.973; present=7.409; ogg=0; lock_source=none; FIELD.BIN@C590; stop=native-graphics-wait-requested |
+
+## FB-698: 972A restored session, other positions with earlier entries (open)
+
+**Where:** 12 observations above 16.67 ms, 0 at or above 33 ms, longest 24.668 ms. Places: SC1100.BIN@1729C 1 x, longest 24.7 ms, SC1100.BIN@1629C 1 x, longest 23.7 ms, SC1100.BIN@160E4 1 x, longest 23.1 ms, SC1100.BIN@16EC4 1 x, longest 21.6 ms, SC1100.BIN@184A8 1 x, longest 21.3 ms, SC1100.BIN@18AA0 1 x, longest 21.2 ms, SC1100.BIN@18268 1 x, longest 20.9 ms, SC1100.BIN@15770 1 x, longest 20.3 ms, SC1100.BIN@1778C 1 x, longest 19.9 ms, SC1100.BIN@180B0 1 x, longest 19.8 ms, SC1100.BIN@16434 1 x, longest 18.2 ms, ALLMAP.BIN@1CB0 1 x, longest 17.3 ms. Earlier entries of the places: ALLMAP.BIN@1CB0 FB-511; SC1100.BIN@15770 FB-593, FB-635; SC1100.BIN@160E4 FB-591, FB-618, FB-651; SC1100.BIN@1629C FB-597; SC1100.BIN@16434 FB-606, FB-638; SC1100.BIN@16EC4 FB-601, FB-631; SC1100.BIN@1729C FB-600, FB-627; SC1100.BIN@1778C FB-607; SC1100.BIN@180B0 FB-626; SC1100.BIN@18268 FB-633; SC1100.BIN@184A8 FB-604; SC1100.BIN@18AA0 FB-603, FB-629. Build CodexLoad972A, one run each of TownA, MenuLoadA, StoryA, StoryLoadA (FAIL of the test driver at the return to the Title), StoryUserA and MapPartyA; private desktop, test raster library, quiet OS session; diagnostic values, never a pass or failure of the 33 ms gate. Evidence: Tools/Artifacts/Save972Chain/logs/slow-frames-010732.tsv (SHA-256 24d8d91d1ef790659906c11483a3c27cc3c9af6e4ac24e3bcff085372cac448b).
+
+**Likely cause:** Unknown; story text updates hold 11 to 15 ms lock_source of the test raster library. Not attributed.
+
+**Likely solution:** Keep diagnostic. Attribute and compare again with the shipped raster library in a visible window before a performance conclusion.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/Reference/drive964-travel.tsv | 20.270 | t=1734.948 ms; VM=15.983; present=4.284; ogg=0; lock_source=11.835; SC1100.BIN@15770; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/Reference/drive964-travel.tsv | 23.100 | t=3269.030 ms; VM=18.889; present=4.208; ogg=0; lock_source=13.277; SC1100.BIN@160E4; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/Reference/drive964-travel.tsv | 23.678 | t=3867.251 ms; VM=19.396; present=4.279; ogg=0; lock_source=15.233; SC1100.BIN@1629C; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/Reference/drive964-travel.tsv | 18.204 | t=5040.617 ms; VM=14.002; present=4.201; ogg=0; lock_source=11.692; SC1100.BIN@16434; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/Reference/drive964-travel.tsv | 21.584 | t=7683.415 ms; VM=17.239; present=4.342; ogg=0; lock_source=12.499; SC1100.BIN@16EC4; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/Reference/drive964-travel.tsv | 24.668 | t=8803.269 ms; VM=19.170; present=5.495; ogg=1; lock_source=13.81; SC1100.BIN@1729C; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/Reference/drive964-travel.tsv | 19.871 | t=9775.052 ms; VM=15.687; present=4.181; ogg=0; lock_source=11.979; SC1100.BIN@1778C; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/Reference/drive964-travel.tsv | 19.787 | t=11216.701 ms; VM=15.594; present=4.190; ogg=0; lock_source=11.465; SC1100.BIN@180B0; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/Reference/drive964-travel.tsv | 20.887 | t=11844.414 ms; VM=16.705; present=4.180; ogg=0; lock_source=12.771; SC1100.BIN@18268; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/Reference/drive964-travel.tsv | 21.301 | t=12936.500 ms; VM=17.006; present=4.292; ogg=0; lock_source=12.838; SC1100.BIN@184A8; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad972StoryA/Reference/drive964-travel.tsv | 21.237 | t=14922.133 ms; VM=16.872; present=4.363; ogg=0; lock_source=12.293; SC1100.BIN@18AA0; stop=native-timed-text-requested |
+| Tools/Artifacts/Frontend576/CodexLoad972MapPartyA/Reference/drive964-972-1-enter-map.tsv | 17.305 | t=1768.256 ms; VM=17.288; present=0.013; ogg=0; lock_source=none; ALLMAP.BIN@1CB0; stop=native-short-sleep-pending |
+
+## FB-699: 972 headless: one move on the map (open)
+
+**Where:** 17 observations above 16.67 ms, 0 at or above 33 ms, longest 26.700 ms. Places: DRAWMINIMAP.BIN@302C, @2604, @24DC (copy of a user save), FIELD.BIN@5284, @22DC4, @C590 and SETARMSTATE.BIN@7A8 (original save 142); old and new source. Evidence: Tools/Artifacts/Save972Party/logs/time2-w*.txt, Tools/Artifacts/Save972Party/state.txt.
+
+**Likely cause:** First use of code is part of it: 13 to 19 of 18 to 26 ms at DRAWMINIMAP.BIN@302C (jit value of the log). The rest is not attributed. The player needs 106 to 233 ms at the three DRAWMINIMAP places, of it 41 to 150 ms lock_source of the test raster library (FB-667, FB-671, FB-672); the rest of the difference is unknown.
+
+**Likely solution:** Attribute in the player first; see the 972A map entries. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save972Party/logs/time2-w1-base-a.txt | 21.900 | one move on the map; Mono host, no player: SLOW 1142 FIELD.BIN>FIELD.BIN@5284 ms=21.9 script=21.7 present=0.1 instructions=51 longest=20C@31528 18.2 nativePresent=0.1 images=2.2 gc=0/full0 pause=0.0 jit=20.8/98 |
+| Tools/Artifacts/Save972Party/logs/time2-w1-base-a.txt | 22.600 | one move on the map; Mono host, no player: SLOW 1142 FIELD.BIN>FIELD.BIN@5284 ms=22.6 script=22.5 present=0.1 instructions=45 longest=20C@31528 19.6 nativePresent=0.3 images=2.7 gc=0/full0 pause=0.0 jit=31.4/5 |
+| Tools/Artifacts/Save972Party/logs/time2-w1-base-a.txt | 22.300 | one move on the map; Mono host, no player: SLOW 1142 FIELD.BIN>FIELD.BIN@22DC4 ms=22.3 script=17.8 present=4.5 instructions=1985 longest=20C@190 5.2 nativePresent=1.0 images=0.0 gc=0/full0 pause=0.0 jit=10.6/31 |
+| Tools/Artifacts/Save972Party/logs/time2-w1-base-a.txt | 16.800 | one move on the map; Mono host, no player: SLOW 1142 FIELD.BIN>SETARMSTATE.BIN@7A8 ms=16.8 script=16.8 present=0.0 instructions=100000 longest=20C@31528 11.8 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=2.0/15 |
+| Tools/Artifacts/Save972Party/logs/time2-w1-base-b.txt | 18.000 | one move on the map; Mono host, no player: SLOW 1142 FIELD.BIN>FIELD.BIN@5284 ms=18.0 script=18.0 present=0.1 instructions=3752 longest=20C@31528 16.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=1.0/13 |
+| Tools/Artifacts/Save972Party/logs/time2-w1-base-b.txt | 16.900 | one move on the map; Mono host, no player: SLOW 1142 FIELD.BIN>FIELD.BIN@C590 ms=16.9 script=8.0 present=8.9 instructions=168 longest=20C@31528 7.5 nativePresent=0.4 images=0.0 gc=0/full0 pause=0.0 jit=0.4/8 |
+| Tools/Artifacts/Save972Party/logs/time2-w1-src-a.txt | 26.700 | one move on the map; Mono host, no player: SLOW 1142 FIELD.BIN>FIELD.BIN@5284 ms=26.7 script=26.6 present=0.1 instructions=85393 longest=1FB@11DC 13.5 nativePresent=0.6 images=0.3 gc=0/full0 pause=0.0 jit=13.4/1 |
+| Tools/Artifacts/Save972Party/logs/time2-w1-src-b.txt | 18.400 | one move on the map; Mono host, no player: SLOW 1142 FIELD.BIN>FIELD.BIN@5284 ms=18.4 script=18.3 present=0.1 instructions=85393 longest=20C@31528 5.9 nativePresent=0.6 images=0.2 gc=1/full0 pause=2.8 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/time2-w2-src-a.txt | 26.400 | one move on the map; Mono host, no player: SLOW user save FIELD.BIN>DRAWMINIMAP.BIN@302C ms=26.4 script=26.4 present=0.0 instructions=100000 longest=1FB@5C4 2.4 nativePresent=3.3 images=0.0 gc=1/full0 pause=2.3 jit=19.3/85 |
+| Tools/Artifacts/Save972Party/logs/time2-w2-src-a.txt | 19.200 | one move on the map; Mono host, no player: SLOW user save DRAWMINIMAP.BIN>DRAWMINIMAP.BIN@2604 ms=19.2 script=19.2 present=0.0 instructions=100000 longest=20C@31528 3.1 nativePresent=1.8 images=0.0 gc=0/full0 pause=0.0 jit=2.5/2 |
+| Tools/Artifacts/Save972Party/logs/time2-w2-src-a.txt | 19.200 | one move on the map; Mono host, no player: SLOW user save SELBOMB.BIN>DRAWMINIMAP.BIN@24DC ms=19.2 script=19.2 present=0.0 instructions=100000 longest=20C@31528 1.5 nativePresent=2.8 images=0.0 gc=0/full0 pause=0.0 jit=2.6/3 |
+| Tools/Artifacts/Save972Party/logs/time2-w2-src-b.txt | 19.300 | one move on the map; Mono host, no player: SLOW user save FIELD.BIN>DRAWMINIMAP.BIN@302C ms=19.3 script=19.3 present=0.0 instructions=100000 longest=20C@31528 1.6 nativePresent=2.9 images=0.0 gc=0/full0 pause=0.0 jit=14.9/84 |
+| Tools/Artifacts/Save972Party/logs/time2-w2-src-b.txt | 17.200 | one move on the map; Mono host, no player: SLOW user save SELBOMB.BIN>DRAWMINIMAP.BIN@24DC ms=17.2 script=17.2 present=0.0 instructions=100000 longest=20C@31528 1.5 nativePresent=2.8 images=0.0 gc=0/full0 pause=0.0 jit=2.6/4 |
+| Tools/Artifacts/Save972Party/logs/time2-w3-src-d.txt | 19.400 | one move on the map; Mono host, no player: SLOW user save FIELD.BIN>DRAWMINIMAP.BIN@302C ms=19.4 script=19.4 present=0.0 instructions=100000 longest=20C@31528 1.7 nativePresent=2.8 images=0.0 gc=1/full0 pause=1.5 jit=14.2/86 |
+| Tools/Artifacts/Save972Party/logs/time2-w3-src-d.txt | 21.200 | one move on the map; Mono host, no player: SLOW user save SELBOMB.BIN>DRAWMINIMAP.BIN@24DC ms=21.2 script=21.2 present=0.0 instructions=100000 longest=20C@8E4 1.9 nativePresent=3.2 images=0.0 gc=0/full0 pause=0.0 jit=2.9/3 |
+| Tools/Artifacts/Save972Party/logs/time2-w4-src-e.txt | 17.700 | one move on the map; Mono host, no player: SLOW user save FIELD.BIN>DRAWMINIMAP.BIN@302C ms=17.7 script=17.7 present=0.0 instructions=100000 longest=20C@31528 1.5 nativePresent=2.7 images=0.0 gc=0/full0 pause=0.0 jit=13.3/81 |
+| Tools/Artifacts/Save972Party/logs/time2-w4-src-e.txt | 18.700 | one move on the map; Mono host, no player: SLOW user save SELBOMB.BIN>DRAWMINIMAP.BIN@24DC ms=18.7 script=18.7 present=0.0 instructions=100000 longest=20C@31528 1.5 nativePresent=3.1 images=0.0 gc=0/full0 pause=0.0 jit=2.7/3 |
+
+## FB-700: 972 headless: first full battle scene, BTL.BIN (open)
+
+**Where:** 345 observations above 16.67 ms, 45 at or above 33 ms, longest 750.800 ms. Longest at BTL.BIN@F288: first pass 671.8 ms with the old source, 750.8 ms (142b) and 31.5 ms (joined run) with the new one; a later pass with the new source 709.9 and 434.5 ms; the many other passes mostly 18 to 38 ms, up to 96.0 ms. BTL.BIN@12454 538.8 and 238.5 ms, @124DC up to 134.3 ms in the joined run, SELACT to BTL.BIN@3F8C 109 to 165 ms. The old source stops at the missing picture, so it has no later passes. Not measured in a player. The machine was not always quiet. Evidence: Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt, lane-src-new-pair-142b.txt, lane-joined-pair-142.txt.
+
+**Likely cause:** Unknown. The log names opcode 0x3 at 0xEE4C or 0xEC14 as the longest instruction of the first pass, and 0xD5 at 0xF288 in the repeated ones; first use of code up to 326 ms.
+
+**Likely solution:** Measure in a player, then attribute. Over the 33 ms gate headless. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 110.300 | joint attack, original save 142; Mono host, no player: SLOW  SELACT.BIN>BTL.BIN@3F8C ms=110.3 script=96.4 present=13.9 instructions=18790 longest=61@4D8 35.1 nativePresent=1.3 images=0.0 gc=0/full0 pause=0.0 jit=69.0/136 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 17.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=17.9 script=0.3 present=17.6 instructions=0 longest= 0.0 nativePresent=0.4 images=0.0 gc=0/full0 pause=0.0 jit=0.2/5 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 26.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=26.9 script=0.1 present=26.8 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=1/full0 pause=12.7 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 27.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=27.0 script=0.1 present=26.9 instructions=0 longest= 0.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 23.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=23.8 script=0.1 present=23.7 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=12.6/10 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 36.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=36.9 script=0.1 present=36.8 instructions=0 longest= 0.0 nativePresent=0.3 images=0.0 gc=0/full0 pause=0.0 jit=13.6/12 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 18.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=18.9 script=0.1 present=18.9 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 34.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=34.0 script=0.1 present=33.9 instructions=0 longest= 0.0 nativePresent=2.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 29.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=29.2 script=0.1 present=29.1 instructions=0 longest= 0.0 nativePresent=1.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 23.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=23.1 script=0.1 present=23.1 instructions=0 longest= 0.0 nativePresent=0.8 images=0.0 gc=0/full0 pause=0.0 jit=11.4/35 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 22.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=22.5 script=0.1 present=22.5 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 19.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=19.9 script=0.7 present=19.2 instructions=0 longest= 0.0 nativePresent=0.7 images=0.0 gc=0/full0 pause=0.0 jit=0.4/2 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 17.600 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=17.6 script=0.1 present=17.5 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 38.600 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=38.6 script=0.1 present=38.5 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 31.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=31.8 script=0.1 present=31.7 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 28.600 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=28.6 script=0.1 present=28.5 instructions=0 longest= 0.0 nativePresent=0.3 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 17.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=17.4 script=0.1 present=17.3 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=9.8/12 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 18.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=18.8 script=0.1 present=18.7 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 20.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=20.4 script=0.1 present=20.3 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 43.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=43.7 script=0.2 present=43.5 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 25.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=25.9 script=0.1 present=25.8 instructions=0 longest= 0.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=21.1/26 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 26.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=26.7 script=0.2 present=26.5 instructions=0 longest= 0.0 nativePresent=0.9 images=0.0 gc=0/full0 pause=0.0 jit=25.4/45 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 28.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=28.8 script=0.1 present=28.7 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=1/full0 pause=4.5 jit=26.1/38 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 82.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@49E8 ms=82.8 script=58.9 present=23.9 instructions=1450 longest=BF@3FB0 11.3 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=11.6/52 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 23.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@49E8 ms=23.5 script=0.1 present=23.4 instructions=0 longest= 0.0 nativePresent=3.7 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 19.300 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@49E8 ms=19.3 script=0.1 present=19.3 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 32.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@49E8 ms=32.8 script=0.2 present=32.7 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 20.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@49E8 ms=20.9 script=0.2 present=20.7 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 24.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@49E8 ms=24.4 script=0.2 present=24.2 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=1/full0 pause=4.6 jit=19.6/47 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 18.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@49E8 ms=18.0 script=0.1 present=17.9 instructions=0 longest= 0.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=16.1/38 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 21.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@49E8 ms=21.9 script=0.1 present=21.8 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=15.2/28 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 17.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@49E8 ms=17.7 script=0.3 present=17.4 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=19.9/36 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 17.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@49E8 ms=17.8 script=0.1 present=17.7 instructions=0 longest= 0.0 nativePresent=0.3 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 19.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@49E8 ms=19.2 script=0.1 present=19.2 instructions=0 longest= 0.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=17.2/49 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 17.300 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@49E8 ms=17.3 script=0.1 present=17.3 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=1.8/1 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 16.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@49E8 ms=16.9 script=0.1 present=16.8 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=18.9/29 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 671.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=671.8 script=671.8 present=0.0 instructions=32395 longest=3@EE4C 624.2 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=326.0/578 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 23.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=23.0 script=23.0 present=0.0 instructions=20 longest=D5@F288 19.4 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 31.600 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=31.6 script=31.6 present=0.1 instructions=20 longest=D5@F288 25.9 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=32.8/62 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 25.300 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=25.3 script=25.3 present=0.0 instructions=20 longest=D5@F288 19.7 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=23.6/58 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 26.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=26.7 script=26.7 present=0.0 instructions=20 longest=D5@F288 23.5 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=3.3/24 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 26.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=26.8 script=26.8 present=0.0 instructions=20 longest=D5@F288 20.4 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=2.8/3 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 26.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=26.2 script=26.2 present=0.0 instructions=20 longest=D5@F288 22.5 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.1/2 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 26.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=26.9 script=26.8 present=0.0 instructions=20 longest=D5@F288 22.1 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.8/13 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 26.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=26.0 script=26.0 present=0.0 instructions=20 longest=D5@F288 21.8 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.9/8 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 27.300 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.3 script=27.2 present=0.0 instructions=20 longest=D5@F288 22.8 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.7/2 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 27.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.1 script=26.7 present=0.4 instructions=20 longest=D5@F288 22.3 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.2/2 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 25.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=25.9 script=25.9 present=0.0 instructions=20 longest=D5@F288 21.4 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 24.300 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=24.3 script=24.3 present=0.0 instructions=20 longest=D5@F288 18.2 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 21.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=21.1 script=21.1 present=0.0 instructions=20 longest=D5@F288 16.6 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 31.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=31.2 script=31.2 present=0.0 instructions=17 longest=D5@F288 26.8 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 27.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.9 script=27.9 present=0.0 instructions=17 longest=D5@F288 25.5 nativePresent=0.1 images=0.0 gc=1/full0 pause=2.2 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-base-old-pair-142b.txt | 27.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.2 script=27.2 present=0.0 instructions=17 longest=D5@F288 24.0 nativePresent=0.4 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 165.200 | joint attack, original save 142; Mono host, no player: SLOW  SELACT.BIN>BTL.BIN@3F8C ms=165.2 script=133.9 present=31.2 instructions=18790 longest=61@4D8 52.0 nativePresent=2.0 images=0.0 gc=0/full0 pause=0.0 jit=80.2/68 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 23.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=23.4 script=0.3 present=23.2 instructions=0 longest= 0.0 nativePresent=10.9 images=0.0 gc=0/full0 pause=0.0 jit=1.0/6 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 20.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=20.4 script=0.4 present=20.0 instructions=0 longest= 0.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 24.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=24.0 script=0.2 present=23.9 instructions=0 longest= 0.0 nativePresent=0.3 images=0.0 gc=2/full0 pause=9.6 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 40.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=40.7 script=0.1 present=40.6 instructions=0 longest= 0.0 nativePresent=2.9 images=0.0 gc=0/full0 pause=0.0 jit=3.7/37 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 31.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=31.4 script=0.1 present=31.3 instructions=0 longest= 0.0 nativePresent=13.8 images=0.0 gc=0/full0 pause=0.0 jit=2.7/19 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 29.300 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=29.3 script=0.1 present=29.2 instructions=0 longest= 0.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.2/1 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 19.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=19.8 script=0.1 present=19.7 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 22.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=22.4 script=0.1 present=22.4 instructions=0 longest= 0.0 nativePresent=0.4 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 26.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=26.9 script=0.1 present=26.8 instructions=0 longest= 0.0 nativePresent=0.4 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 35.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=35.9 script=0.2 present=35.7 instructions=0 longest= 0.0 nativePresent=0.7 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 33.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=33.8 script=2.3 present=31.5 instructions=0 longest= 0.0 nativePresent=0.5 images=0.0 gc=0/full0 pause=0.0 jit=0.1/2 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 32.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=32.1 script=0.1 present=32.0 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 24.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=24.0 script=0.1 present=23.9 instructions=0 longest= 0.0 nativePresent=0.3 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 22.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=22.1 script=0.1 present=22.0 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 23.300 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=23.3 script=0.1 present=23.2 instructions=0 longest= 0.0 nativePresent=0.3 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 49.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=49.4 script=0.1 present=49.3 instructions=0 longest= 0.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 17.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=17.5 script=0.1 present=17.5 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 17.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=17.9 script=0.1 present=17.9 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=13.6/57 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 22.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=22.9 script=0.1 present=22.8 instructions=0 longest= 0.0 nativePresent=0.9 images=0.0 gc=0/full0 pause=0.0 jit=28.6/35 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 24.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=24.4 script=0.1 present=24.3 instructions=0 longest= 0.0 nativePresent=6.9 images=0.0 gc=0/full0 pause=0.0 jit=23.4/61 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 20.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=20.9 script=0.1 present=20.8 instructions=0 longest= 0.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=13.3/31 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 17.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=17.9 script=0.1 present=17.8 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=17.2/27 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 21.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=21.7 script=0.4 present=21.4 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=1/full0 pause=3.9 jit=17.3/16 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 84.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@49E8 ms=84.1 script=58.5 present=25.6 instructions=1450 longest=BF@3FB0 12.2 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=27.7/52 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 17.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@49E8 ms=17.4 script=0.1 present=17.3 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 21.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@49E8 ms=21.9 script=0.1 present=21.9 instructions=0 longest= 0.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 25.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@49E8 ms=25.1 script=0.1 present=25.0 instructions=0 longest= 0.0 nativePresent=5.3 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 21.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@49E8 ms=21.8 script=0.1 present=21.7 instructions=0 longest= 0.0 nativePresent=0.6 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 17.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@49E8 ms=17.2 script=0.1 present=17.1 instructions=0 longest= 0.0 nativePresent=0.4 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 750.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=750.8 script=750.8 present=0.0 instructions=32395 longest=3@EE4C 701.4 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=214.8/486 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 23.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=23.5 script=23.5 present=0.0 instructions=20 longest=D5@F288 19.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 24.600 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=24.6 script=24.5 present=0.0 instructions=20 longest=D5@F288 20.2 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 25.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=25.0 script=24.9 present=0.1 instructions=20 longest=D5@F288 20.8 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 30.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=30.9 script=30.9 present=0.0 instructions=20 longest=D5@F288 26.3 nativePresent=0.3 images=0.0 gc=0/full0 pause=0.0 jit=1.6/11 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 24.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=24.2 script=24.2 present=0.0 instructions=20 longest=D5@F288 18.6 nativePresent=0.3 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 25.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=25.4 script=25.4 present=0.0 instructions=20 longest=D5@F288 19.2 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=5.8/9 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.7 script=27.7 present=0.0 instructions=20 longest=D5@F288 23.1 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.9 script=27.9 present=0.0 instructions=20 longest=D5@F288 24.1 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 25.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=25.5 script=25.5 present=0.0 instructions=20 longest=D5@F288 22.8 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.8 script=27.8 present=0.0 instructions=20 longest=D5@F288 25.1 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.2/2 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 23.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=23.0 script=22.9 present=0.0 instructions=20 longest=D5@F288 20.3 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=1.0/15 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 31.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=31.7 script=31.7 present=0.0 instructions=17 longest=D5@F288 27.7 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 24.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=24.9 script=24.8 present=0.1 instructions=17 longest=D5@F288 20.1 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.1 script=27.1 present=0.1 instructions=17 longest=D5@F288 21.2 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 22.300 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=22.3 script=22.2 present=0.0 instructions=17 longest=D5@F288 17.5 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 538.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@12454 ms=538.8 script=532.4 present=6.4 instructions=63 longest=203@122B8 492.5 nativePresent=1.0 images=0.0 gc=5/full1 pause=11.7 jit=53.3/100 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 22.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@124DC ms=22.4 script=22.4 present=0.0 instructions=31 longest=D5@124DC 17.6 nativePresent=0.5 images=0.0 gc=0/full0 pause=0.0 jit=5.6/2 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 21.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@124DC ms=21.9 script=21.9 present=0.0 instructions=31 longest=D5@124DC 18.7 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=2.5/1 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 20.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@124DC ms=20.7 script=20.7 present=0.0 instructions=31 longest=D5@124DC 15.9 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 22.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@124DC ms=22.2 script=22.1 present=0.1 instructions=29 longest=D5@124DC 19.2 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 23.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@124DC ms=23.0 script=23.0 present=0.0 instructions=29 longest=D5@124DC 20.3 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 18.600 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@124DC ms=18.6 script=18.6 present=0.0 instructions=41 longest=D5@124DC 14.3 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 709.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=709.9 script=709.9 present=0.0 instructions=3307 longest=3@EC14 368.5 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=75.8/146 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 20.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=20.9 script=20.9 present=0.0 instructions=153 longest=D5@F288 17.7 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 30.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=30.7 script=30.7 present=0.0 instructions=550 longest=D5@F288 27.2 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 25.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=25.5 script=25.5 present=0.0 instructions=550 longest=D5@F288 21.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=1.0/7 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 25.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=25.7 script=25.7 present=0.0 instructions=550 longest=D5@F288 21.6 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=1.1/3 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 26.600 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=26.6 script=26.6 present=0.0 instructions=525 longest=D5@F288 22.8 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=1.3/5 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 24.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=24.7 script=24.6 present=0.0 instructions=525 longest=D5@F288 20.6 nativePresent=0.3 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 30.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=30.9 script=30.9 present=0.0 instructions=145 longest=D5@F288 27.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 28.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.4 script=28.4 present=0.0 instructions=145 longest=D5@F288 25.4 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.5 script=27.5 present=0.0 instructions=145 longest=D5@F288 24.8 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.4 script=27.4 present=0.0 instructions=145 longest=D5@F288 25.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.4 script=27.4 present=0.0 instructions=145 longest=D5@F288 24.7 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.5/2 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 26.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=26.8 script=26.8 present=0.0 instructions=145 longest=D5@F288 23.1 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 30.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=30.9 script=30.8 present=0.0 instructions=139 longest=D5@F288 28.2 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 25.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=25.8 script=25.8 present=0.0 instructions=139 longest=D5@F288 22.3 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.600 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.6 script=27.6 present=0.0 instructions=139 longest=D5@F288 24.9 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 28.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.2 script=28.2 present=0.0 instructions=139 longest=D5@F288 26.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 31.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=31.5 script=31.5 present=0.0 instructions=1815 longest=D5@F288 30.8 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=2.1/13 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.5 script=27.5 present=0.0 instructions=153 longest=D5@F288 25.1 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.7 script=27.7 present=0.0 instructions=153 longest=D5@F288 24.8 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 28.600 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.6 script=28.6 present=0.0 instructions=153 longest=D5@F288 26.2 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 23.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=23.9 script=23.8 present=0.0 instructions=530 longest=D5@F288 20.8 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 31.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=31.1 script=31.1 present=0.0 instructions=525 longest=D5@F288 27.9 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.7 script=27.7 present=0.0 instructions=525 longest=D5@F288 24.7 nativePresent=0.3 images=0.0 gc=0/full0 pause=0.0 jit=6.1/13 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 28.300 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.3 script=28.3 present=0.0 instructions=525 longest=D5@F288 25.4 nativePresent=0.3 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.2 script=27.2 present=0.0 instructions=525 longest=D5@F288 24.5 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 28.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.8 script=28.8 present=0.0 instructions=525 longest=D5@F288 26.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 25.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=25.4 script=25.4 present=0.1 instructions=145 longest=D5@F288 22.5 nativePresent=0.3 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 28.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.8 script=28.8 present=0.0 instructions=145 longest=D5@F288 25.7 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 28.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.5 script=28.5 present=0.0 instructions=145 longest=D5@F288 26.3 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 31.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=31.4 script=31.4 present=0.0 instructions=145 longest=D5@F288 28.4 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 29.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=29.4 script=29.4 present=0.0 instructions=145 longest=D5@F288 26.4 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 29.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=29.1 script=29.1 present=0.0 instructions=145 longest=D5@F288 27.1 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 28.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.8 script=28.7 present=0.0 instructions=139 longest=D5@F288 26.8 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.300 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.3 script=27.3 present=0.0 instructions=139 longest=D5@F288 24.3 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 28.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.5 script=28.5 present=0.0 instructions=139 longest=D5@F288 25.9 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 23.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@124DC ms=23.5 script=23.5 present=0.0 instructions=31 longest=D5@124DC 20.5 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 31.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=31.5 script=31.5 present=0.0 instructions=3309 longest=D5@F288 29.3 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=14.0/49 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 25.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=25.2 script=25.2 present=0.0 instructions=153 longest=D5@F288 22.2 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 30.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=30.2 script=30.1 present=0.0 instructions=525 longest=D5@F288 26.7 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.4 script=27.4 present=0.0 instructions=525 longest=D5@F288 24.9 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.1 script=27.0 present=0.0 instructions=525 longest=D5@F288 24.4 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 28.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.0 script=28.0 present=0.0 instructions=525 longest=D5@F288 25.3 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 28.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.0 script=28.0 present=0.0 instructions=525 longest=D5@F288 25.5 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 16.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=16.9 script=16.9 present=0.0 instructions=525 longest=D5@F288 13.3 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.2 script=27.2 present=0.0 instructions=525 longest=D5@F288 24.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 30.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=30.2 script=30.2 present=0.0 instructions=145 longest=D5@F288 27.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 28.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.8 script=28.7 present=0.0 instructions=145 longest=D5@F288 26.2 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=2.6/2 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 24.300 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=24.3 script=24.3 present=0.0 instructions=145 longest=D5@F288 19.3 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 25.300 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=25.3 script=25.3 present=0.0 instructions=145 longest=D5@F288 19.2 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 26.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=26.5 script=26.4 present=0.0 instructions=145 longest=D5@F288 20.5 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.1 script=27.1 present=0.0 instructions=145 longest=D5@F288 23.4 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 31.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=31.4 script=31.4 present=0.0 instructions=1814 longest=D5@F288 30.4 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=5.3/18 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 24.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=24.9 script=24.8 present=0.0 instructions=153 longest=D5@F288 22.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 23.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=23.2 script=23.2 present=0.0 instructions=153 longest=D5@F288 18.2 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 30.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=30.2 script=30.2 present=0.0 instructions=525 longest=D5@F288 27.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 26.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=26.4 script=26.4 present=0.0 instructions=525 longest=D5@F288 23.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 25.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=25.9 script=25.8 present=0.0 instructions=525 longest=D5@F288 22.7 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.8 script=27.8 present=0.0 instructions=525 longest=D5@F288 24.1 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.4 script=27.4 present=0.0 instructions=525 longest=D5@F288 23.9 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 26.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=26.7 script=26.7 present=0.0 instructions=525 longest=D5@F288 23.2 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 31.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=31.2 script=31.1 present=0.0 instructions=145 longest=D5@F288 28.4 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 29.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=29.4 script=29.4 present=0.0 instructions=145 longest=D5@F288 26.8 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 28.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.4 script=28.4 present=0.0 instructions=145 longest=D5@F288 26.2 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 29.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=29.0 script=29.0 present=0.0 instructions=145 longest=D5@F288 26.7 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 28.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.5 script=28.5 present=0.0 instructions=145 longest=D5@F288 26.1 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 28.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.7 script=28.7 present=0.0 instructions=145 longest=D5@F288 26.5 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 29.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=29.0 script=29.0 present=0.0 instructions=32712 longest=D5@F288 27.9 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=2.2/9 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 30.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=30.7 script=30.7 present=0.0 instructions=20 longest=D5@F288 26.9 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 26.300 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=26.3 script=26.3 present=0.0 instructions=20 longest=D5@F288 22.5 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 28.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.1 script=28.0 present=0.0 instructions=20 longest=D5@F288 25.5 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 26.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=26.7 script=26.7 present=0.0 instructions=20 longest=D5@F288 23.8 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 26.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=26.9 script=26.8 present=0.0 instructions=20 longest=D5@F288 24.6 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 30.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=30.7 script=30.6 present=0.0 instructions=20 longest=D5@F288 27.6 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 28.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.7 script=28.6 present=0.0 instructions=20 longest=D5@F288 25.9 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.9 script=27.9 present=0.0 instructions=20 longest=D5@F288 25.5 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 33.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=33.1 script=33.1 present=0.0 instructions=20 longest=D5@F288 30.9 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 23.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=23.4 script=23.4 present=0.0 instructions=20 longest=D5@F288 19.6 nativePresent=0.3 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 16.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=16.7 script=16.7 present=0.0 instructions=20 longest=D5@F288 13.9 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 26.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=26.7 script=26.7 present=0.0 instructions=20 longest=D5@F288 24.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.8 script=27.7 present=0.0 instructions=20 longest=D5@F288 23.9 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 28.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.4 script=28.3 present=0.0 instructions=20 longest=D5@F288 26.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 30.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=30.5 script=30.4 present=0.0 instructions=1815 longest=D5@F288 29.5 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=2.1/8 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 23.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=23.9 script=23.9 present=0.0 instructions=153 longest=D5@F288 21.2 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 30.600 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=30.6 script=30.5 present=0.0 instructions=520 longest=D5@F288 26.7 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.2 script=27.2 present=0.0 instructions=520 longest=D5@F288 24.6 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.5 script=27.5 present=0.0 instructions=520 longest=D5@F288 24.5 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.4 script=27.4 present=0.0 instructions=520 longest=D5@F288 24.4 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.7 script=27.7 present=0.0 instructions=520 longest=D5@F288 25.2 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 31.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=31.4 script=31.4 present=0.0 instructions=145 longest=D5@F288 28.9 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.2 script=27.1 present=0.0 instructions=145 longest=D5@F288 24.7 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 28.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.7 script=28.7 present=0.0 instructions=145 longest=D5@F288 26.6 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 29.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=29.2 script=29.2 present=0.0 instructions=145 longest=D5@F288 26.4 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.0 script=27.0 present=0.0 instructions=145 longest=D5@F288 24.7 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.5/1 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 31.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=31.1 script=31.0 present=0.0 instructions=139 longest=D5@F288 28.4 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 27.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.9 script=27.8 present=0.0 instructions=139 longest=D5@F288 25.8 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-src-new-pair-142b.txt | 47.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>ADDEXP.BIN@838 ms=47.4 script=47.2 present=0.3 instructions=1267 longest=D5@838 43.1 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.3/4 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 109.200 | joint attack, original save 142; Mono host, no player: SLOW  SELACT.BIN>BTL.BIN@3F8C ms=109.2 script=97.4 present=11.8 instructions=18790 longest=61@4D8 27.6 nativePresent=1.1 images=0.0 gc=2/full0 pause=10.7 jit=44.7/99 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 18.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@3F8C ms=18.9 script=0.1 present=18.8 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=1/full0 pause=5.1 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 40.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@49E8 ms=40.7 script=35.5 present=5.2 instructions=1450 longest=BF@3FB0 6.2 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=9.4/55 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 31.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=31.5 script=31.5 present=0.0 instructions=32395 longest=D5@F288 17.5 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=13.9/156 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 26.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=26.2 script=26.2 present=0.0 instructions=20 longest=D5@F288 23.4 nativePresent=0.7 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 28.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.0 script=27.9 present=0.1 instructions=20 longest=D5@F288 25.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 27.600 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.6 script=27.5 present=0.0 instructions=20 longest=D5@F288 25.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 26.600 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=26.6 script=26.5 present=0.0 instructions=20 longest=D5@F288 22.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 26.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=26.7 script=26.7 present=0.0 instructions=20 longest=D5@F288 23.8 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 32.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=32.2 script=32.2 present=0.0 instructions=20 longest=D5@F288 29.2 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 30.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=30.0 script=30.0 present=0.0 instructions=20 longest=D5@F288 27.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 28.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.5 script=28.5 present=0.0 instructions=20 longest=D5@F288 25.5 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 27.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.7 script=27.7 present=0.0 instructions=20 longest=D5@F288 24.4 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 27.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.5 script=27.4 present=0.0 instructions=20 longest=D5@F288 25.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=10.3/46 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 27.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.5 script=27.5 present=0.0 instructions=20 longest=D5@F288 23.3 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=4.0/2 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 26.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=26.0 script=26.0 present=0.0 instructions=20 longest=D5@F288 23.2 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.6/15 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 17.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=17.7 script=17.7 present=0.0 instructions=20 longest=D5@F288 15.1 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 30.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=30.9 script=30.8 present=0.0 instructions=17 longest=D5@F288 28.4 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 27.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.9 script=27.9 present=0.0 instructions=17 longest=D5@F288 25.5 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 29.300 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=29.3 script=29.3 present=0.0 instructions=17 longest=D5@F288 27.3 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 238.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@12454 ms=238.5 script=234.5 present=4.0 instructions=63 longest=203@122B8 219.8 nativePresent=0.8 images=0.0 gc=0/full0 pause=0.0 jit=21.9/80 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 434.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=434.5 script=434.5 present=0.0 instructions=3307 longest=3@EC14 279.1 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=48.8/124 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 23.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=23.8 script=23.8 present=0.0 instructions=153 longest=D5@F288 21.3 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.2/2 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 30.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=30.8 script=30.7 present=0.0 instructions=525 longest=D5@F288 26.9 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 27.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.2 script=27.2 present=0.0 instructions=525 longest=D5@F288 24.4 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 27.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.4 script=27.4 present=0.0 instructions=525 longest=D5@F288 24.4 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=1.8/11 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 27.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.2 script=27.2 present=0.0 instructions=525 longest=D5@F288 24.5 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=3.5/9 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 26.300 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=26.3 script=26.3 present=0.0 instructions=525 longest=D5@F288 23.2 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=4.9/12 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 32.300 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=32.3 script=32.2 present=0.0 instructions=145 longest=20C@F634 27.3 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=1.0/2 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 20.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=20.8 script=20.8 present=0.0 instructions=145 longest=D5@F288 16.9 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 28.300 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.3 script=28.3 present=0.0 instructions=145 longest=D5@F288 20.6 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 18.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=18.0 script=18.0 present=0.0 instructions=145 longest=D5@F288 13.7 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 18.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=18.9 script=18.9 present=0.0 instructions=145 longest=20C@F634 4.1 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 31.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=31.2 script=31.2 present=0.0 instructions=145 longest=D5@F288 28.6 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 24.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=24.1 script=24.1 present=0.0 instructions=145 longest=D5@F288 19.5 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 31.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=31.4 script=31.3 present=0.0 instructions=145 longest=D5@F288 23.5 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 37.600 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=37.6 script=37.6 present=0.0 instructions=145 longest=D5@F288 34.4 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 28.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.7 script=28.7 present=0.0 instructions=145 longest=D5@F288 24.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 28.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.8 script=28.8 present=0.0 instructions=145 longest=D5@F288 24.9 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 26.600 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=26.6 script=26.5 present=0.0 instructions=139 longest=D5@F288 22.8 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=1.9/2 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 19.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=19.5 script=19.5 present=0.0 instructions=139 longest=D5@F288 14.7 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 24.300 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=24.3 script=24.3 present=0.0 instructions=139 longest=D5@F288 20.2 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 19.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=19.9 script=19.9 present=0.0 instructions=139 longest=D5@F288 15.3 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 22.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=22.4 script=22.4 present=0.0 instructions=139 longest=D5@F288 17.2 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 19.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=19.4 script=19.4 present=0.0 instructions=139 longest=D5@F288 16.1 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 19.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=19.0 script=19.0 present=0.0 instructions=139 longest=D5@F288 14.4 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 17.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=17.5 script=17.5 present=0.0 instructions=139 longest=D5@F288 12.6 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 26.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@124DC ms=26.7 script=26.7 present=0.0 instructions=31 longest=D5@124DC 22.7 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 20.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@124DC ms=20.1 script=20.1 present=0.0 instructions=3 longest=D5@124DC 20.0 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 16.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@124DC ms=16.8 script=16.8 present=0.0 instructions=30 longest=D5@124DC 13.4 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 18.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@124DC ms=18.0 script=18.0 present=0.0 instructions=29 longest=D5@124DC 14.5 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 20.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@124DC ms=20.0 script=19.9 present=0.0 instructions=29 longest=D5@124DC 16.3 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 41.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=41.1 script=41.1 present=0.0 instructions=1815 longest=D5@F288 39.4 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=5.5/19 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 22.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F65C ms=22.4 script=22.4 present=0.0 instructions=0 longest= 0.0 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 21.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=21.0 script=21.0 present=0.0 instructions=131 longest=D5@F288 20.7 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 25.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=25.5 script=25.5 present=0.0 instructions=131 longest=D5@F288 24.8 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 20.300 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=20.3 script=20.2 present=0.0 instructions=131 longest=D5@F288 19.5 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 25.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=25.0 script=24.9 present=0.0 instructions=131 longest=D5@F288 24.5 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 37.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=37.1 script=37.1 present=0.0 instructions=131 longest=D5@F288 36.5 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 33.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=33.5 script=33.5 present=0.0 instructions=131 longest=D5@F288 32.8 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 34.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=34.1 script=34.1 present=0.0 instructions=131 longest=D5@F288 33.4 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 22.600 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=22.6 script=22.6 present=0.0 instructions=131 longest=D5@F288 21.9 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 22.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=22.7 script=22.6 present=0.0 instructions=131 longest=D5@F288 22.2 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 34.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=34.7 script=34.6 present=0.1 instructions=131 longest=D5@F288 33.9 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 36.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=36.7 script=36.6 present=0.0 instructions=131 longest=D5@F288 35.4 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 34.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=34.4 script=34.3 present=0.0 instructions=131 longest=D5@F288 33.7 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 30.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=30.1 script=30.1 present=0.0 instructions=131 longest=D5@F288 29.1 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 36.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=36.8 script=36.8 present=0.0 instructions=131 longest=D5@F288 35.7 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 17.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=17.0 script=17.0 present=0.0 instructions=131 longest=D5@F288 16.3 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 48.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=48.0 script=48.0 present=0.0 instructions=131 longest=D5@F288 33.0 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 46.600 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=46.6 script=46.5 present=0.0 instructions=131 longest=D5@F288 46.2 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 40.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=40.9 script=40.9 present=0.0 instructions=131 longest=D5@F288 40.6 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 35.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=35.8 script=35.8 present=0.0 instructions=131 longest=D5@F288 34.4 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.2/1 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 62.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@11BA8 ms=62.0 script=0.0 present=62.0 instructions=0 longest= 0.0 nativePresent=58.5 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 50.600 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@124DC ms=50.6 script=50.5 present=0.0 instructions=31 longest=D5@124DC 48.3 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 134.300 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@124DC ms=134.3 script=134.2 present=0.1 instructions=31 longest=D5@124DC 131.9 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 65.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@124DC ms=65.8 script=65.8 present=0.1 instructions=30 longest=D5@124DC 63.6 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 42.600 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@124DC ms=42.6 script=42.6 present=0.0 instructions=29 longest=D5@124DC 39.7 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 25.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@124DC ms=25.2 script=25.1 present=0.0 instructions=29 longest=D5@124DC 21.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 23.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@124DC ms=23.7 script=23.6 present=0.0 instructions=29 longest=D5@124DC 19.9 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 34.600 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@124DC ms=34.6 script=34.6 present=0.0 instructions=29 longest=D5@124DC 30.7 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 27.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@124DC ms=27.0 script=27.0 present=0.0 instructions=3 longest=D5@124DC 26.0 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 26.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@124DC ms=26.4 script=26.4 present=0.0 instructions=3 longest=D5@124DC 26.3 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 18.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@124DC ms=18.0 script=17.9 present=0.0 instructions=3 longest=D5@124DC 17.8 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 39.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@124DC ms=39.8 script=39.7 present=0.0 instructions=41 longest=20C@12B20 25.8 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 28.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@12578 ms=28.8 script=0.3 present=28.4 instructions=0 longest= 0.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 96.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=96.0 script=96.0 present=0.0 instructions=3309 longest=D5@F288 94.4 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=20.0/46 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 18.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=18.1 script=18.0 present=0.1 instructions=522 longest=D5@F288 14.6 nativePresent=0.4 images=0.0 gc=0/full0 pause=0.0 jit=6.6/12 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 27.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.5 script=27.4 present=0.0 instructions=525 longest=D5@F288 24.8 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 31.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=31.2 script=31.2 present=0.0 instructions=145 longest=D5@F288 28.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 27.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.8 script=27.7 present=0.0 instructions=145 longest=D5@F288 25.5 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 27.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.8 script=27.8 present=0.0 instructions=145 longest=D5@F288 25.5 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 28.300 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.3 script=28.2 present=0.0 instructions=145 longest=D5@F288 25.5 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 31.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=31.4 script=31.4 present=0.0 instructions=139 longest=D5@F288 26.6 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 28.300 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.3 script=28.2 present=0.0 instructions=139 longest=D5@F288 26.2 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 28.300 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.3 script=28.3 present=0.0 instructions=139 longest=D5@F288 25.8 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 29.600 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=29.6 script=29.6 present=0.0 instructions=139 longest=D5@F288 27.7 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 28.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@124DC ms=28.5 script=28.5 present=0.0 instructions=31 longest=20C@12B20 27.8 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 30.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=30.8 script=30.8 present=0.0 instructions=1814 longest=D5@F288 30.0 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=6.5/21 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 25.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=25.9 script=25.9 present=0.0 instructions=153 longest=D5@F288 23.4 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 31.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=31.0 script=31.0 present=0.0 instructions=525 longest=D5@F288 27.5 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 28.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.0 script=28.0 present=0.0 instructions=525 longest=D5@F288 25.2 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 27.300 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.3 script=27.3 present=0.0 instructions=525 longest=D5@F288 24.2 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 27.300 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.3 script=27.3 present=0.0 instructions=525 longest=D5@F288 24.1 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 28.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.1 script=28.0 present=0.1 instructions=145 longest=D5@F288 25.1 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 26.600 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=26.6 script=26.5 present=0.0 instructions=145 longest=D5@F288 23.9 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 31.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=31.1 script=31.0 present=0.0 instructions=139 longest=D5@F288 28.4 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 28.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.5 script=28.5 present=0.0 instructions=139 longest=D5@F288 26.2 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 31.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=31.1 script=31.1 present=0.0 instructions=139 longest=D5@F288 28.7 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 27.900 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.9 script=27.9 present=0.0 instructions=139 longest=20C@F634 27.8 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 19.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=19.5 script=19.5 present=0.0 instructions=139 longest=D5@F288 16.8 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 28.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.8 script=28.8 present=0.0 instructions=139 longest=D5@F288 26.7 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 28.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.8 script=28.8 present=0.0 instructions=32712 longest=D5@F288 27.4 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=0.9/7 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 31.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=31.1 script=31.1 present=0.0 instructions=20 longest=D5@F288 28.2 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 45.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=45.5 script=35.7 present=9.8 instructions=20 longest=D5@F288 33.1 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 24.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=24.8 script=24.8 present=0.0 instructions=20 longest=20C@F634 21.3 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 24.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=24.1 script=24.1 present=0.0 instructions=20 longest=20C@F634 21.9 nativePresent=0.3 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 29.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=29.4 script=29.3 present=0.0 instructions=20 longest=D5@F288 26.9 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 31.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=31.0 script=31.0 present=0.0 instructions=20 longest=D5@F288 28.6 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 27.200 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.2 script=27.2 present=0.0 instructions=20 longest=D5@F288 25.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 29.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=29.4 script=29.4 present=0.0 instructions=20 longest=D5@F288 27.1 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 26.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=26.7 script=26.7 present=0.0 instructions=17 longest=D5@F288 24.4 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 16.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@124DC ms=16.8 script=16.8 present=0.0 instructions=30 longest=D5@124DC 11.9 nativePresent=0.4 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 32.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=32.0 script=32.0 present=0.0 instructions=1815 longest=D5@F288 31.2 nativePresent=0.0 images=0.0 gc=0/full0 pause=0.0 jit=5.1/20 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 28.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.1 script=28.1 present=0.0 instructions=153 longest=D5@F288 25.8 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 27.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.8 script=27.8 present=0.0 instructions=153 longest=D5@F288 25.0 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 29.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=29.1 script=29.1 present=0.0 instructions=153 longest=D5@F288 26.6 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 27.600 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.6 script=27.6 present=0.0 instructions=530 longest=D5@F288 24.5 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 24.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=24.4 script=24.4 present=0.0 instructions=545 longest=D5@F288 21.6 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 30.500 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=30.5 script=30.5 present=0.0 instructions=520 longest=D5@F288 27.0 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 27.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.0 script=27.0 present=0.0 instructions=145 longest=D5@F288 24.4 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 27.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.8 script=27.7 present=0.0 instructions=145 longest=D5@F288 24.8 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 28.100 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.1 script=28.1 present=0.0 instructions=145 longest=D5@F288 25.5 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 28.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.7 script=28.6 present=0.1 instructions=145 longest=D5@F288 25.9 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 27.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.8 script=27.8 present=0.0 instructions=145 longest=D5@F288 24.8 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 25.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=25.7 script=25.7 present=0.0 instructions=145 longest=D5@F288 22.9 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.8/4 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 26.600 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=26.6 script=26.6 present=0.0 instructions=145 longest=D5@F288 23.7 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 30.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=30.7 script=30.7 present=0.0 instructions=139 longest=D5@F288 27.5 nativePresent=0.2 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 27.400 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=27.4 script=27.4 present=0.0 instructions=139 longest=D5@F288 25.2 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 29.000 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=29.0 script=29.0 present=0.0 instructions=139 longest=D5@F288 26.2 nativePresent=0.1 images=0.0 gc=2/full0 pause=2.3 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 28.800 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>BTL.BIN@F288 ms=28.8 script=28.8 present=0.0 instructions=139 longest=D5@F288 26.4 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.0/0 |
+| Tools/Artifacts/Save972Party/logs/lane-joined-pair-142.txt | 46.700 | joint attack, original save 142; Mono host, no player: SLOW  BTL.BIN>ADDEXP.BIN@838 ms=46.7 script=46.3 present=0.3 instructions=1267 longest=D5@838 42.5 nativePresent=0.1 images=0.0 gc=0/full0 pause=0.0 jit=0.2/3 |
+
+## FB-701: 972 headless: story entries from the Town with look-ahead (open)
+
+**Where:** 9 observations above 16.67 ms, 0 at or above 33 ms, longest 25.900 ms. Final source, entries by a Town row: SC0510.BIN@63354 14.5 to 21.8 ms (before 201 to 207), SC1010.BIN@5748C 15.5 to 17.8 (before 184 to 209), SC1100.BIN@1B2D8 16.5 to 19.8 (before 26 to 40). TOWN.BIN@BAC 20.3 and 25.9 ms is the adoption of one menu picture with one collection (FB-662). Headless only; no player entered a story by a Town row with the look-ahead. Not covered: stories called from the map, a battle or another story. Evidence: Tools/Artifacts/Save972Ahead/logs/q4-round.txt (before), q7 to q9, Tools/Artifacts/Save972Ahead/state.txt.
+
+**Likely cause:** Spread over the entry: about 5 to 7 ms each for opcode 0x3 at 0x13E0 and 0xBF.
+
+**Likely solution:** A player route by a real Town row with the next build. OPEN.
+
+| Run | ms | Note |
+|---|---|---|
+| Tools/Artifacts/Save972Ahead/logs/q7-round.txt | 19.800 | final source of the look-ahead; Mono host, no player: SLOW971 r0 t=226.7 TOWN.BIN>SC0510.BIN@63354 ms=19.8 present=1.1 n=351 gc=0 heapKB=3380 readKB=1333 adopted=0/0.0 BF@37348=6.3/1 3@13E0=6.1/1 21C@63354=1.8/1 1A8@37344=1.5/1 61@BAC=0.6/1 1CC@632FC=0.4/1 23D@4ADC=0.3/1 |
+| Tools/Artifacts/Save972Ahead/logs/q7-round.txt | 21.800 | final source of the look-ahead; Mono host, no player: SLOW971 r0 t=231.0 TOWN.BIN>SC0510.BIN@63354 ms=21.8 present=1.0 n=351 gc=0 heapKB=3364 readKB=1333 adopted=0/0.0 3@13E0=7.1/1 BF@37348=6.8/1 1A8@37344=2.3/1 21C@63354=1.6/1 61@BAC=0.5/1 1CC@632FC=0.4/1 23D@4ADC=0.3/1 |
+| Tools/Artifacts/Save972Ahead/logs/q7-round.txt | 21.700 | final source of the look-ahead; Mono host, no player: SLOW971 r0 t=257.0 TOWN.BIN>SC0510.BIN@63354 ms=21.7 present=1.0 n=351 gc=0 heapKB=3304 readKB=1333 adopted=0/0.0 3@13E0=6.5/1 BF@37348=6.5/1 21C@63354=3.1/1 1A8@37344=1.5/1 1CC@632FC=0.6/1 61@BAC=0.6/1 20C@BD0=0.4/1 |
+| Tools/Artifacts/Save972Ahead/logs/q7-round.txt | 21.500 | final source of the look-ahead; Mono host, no player: SLOW971 r0 t=252.4 TOWN.BIN>SC0510.BIN@63354 ms=21.5 present=1.1 n=351 gc=0 heapKB=2636 readKB=1333 adopted=0/0.0 BF@37348=7.1/1 3@13E0=7.1/1 1A8@37344=1.8/1 21C@63354=0.8/1 61@BAC=0.6/1 1CC@632FC=0.5/1 20C@4A94=0.4/1 |
+| Tools/Artifacts/Save972Ahead/logs/q8-round.txt | 19.800 | final source of the look-ahead; Mono host, no player: SLOW971 r0 t=224.7 TOWN.BIN>SC1100.BIN@1B2D8 ms=19.8 present=4.2 n=364 gc=0 heapKB=2268 readKB=638 adopted=0/0.0 3@13E0=5.9/1 216@1C3C8=2.9/1 1CC@1B280=2.4/1 21C@1B2D8=1.7/1 61@BAC=0.6/1 20C@BD0=0.4/1 23D@4ADC=0.3/1 |
+| Tools/Artifacts/Save972Ahead/logs/q8-round.txt | 17.800 | final source of the look-ahead; Mono host, no player: SLOW971 r0 t=232.2 TOWN.BIN>SC1010.BIN@5748C ms=17.8 present=0.8 n=365 gc=0 heapKB=3320 readKB=740 adopted=0/0.0 3@13E0=5.6/1 BF@4CFBC=4.8/1 1A8@4CFB8=1.8/1 21C@5748C=1.3/1 1CC@57434=0.7/1 61@BAC=0.6/1 20C@BD0=0.4/1 |
+| Tools/Artifacts/Save972Ahead/logs/q9-round.txt | 20.300 | final source of the look-ahead; Mono host, no player: SLOW971 r0 t=533.8 TOWN.BIN>TOWN.BIN@BAC ms=20.3 present=0.0 n=7 gc=1 heapKB=-43392 readKB=0 adopted=1/20.2 C8@BAC=20.3/1 CD@B38=0.0/1 |
+| Tools/Artifacts/Save972Ahead/logs/q9-round.txt | 17.100 | final source of the look-ahead; Mono host, no player: SLOW971 r0 t=257.8 TOWN.BIN>SC1100.BIN@1B2D8 ms=17.1 present=3.7 n=364 gc=0 heapKB=2144 readKB=638 adopted=0/0.0 3@13E0=5.0/1 216@1C3C8=2.6/1 1CC@1B280=1.7/1 21C@1B2D8=1.6/1 61@BAC=0.6/1 20C@BD0=0.4/1 23D@4ADC=0.3/1 |
+| Tools/Artifacts/Save972Ahead/logs/q9-round.txt | 25.900 | final source of the look-ahead; Mono host, no player: SLOW971 r0 t=556.9 TOWN.BIN>TOWN.BIN@BAC ms=25.9 present=0.0 n=7 gc=1 heapKB=-38372 readKB=0 adopted=1/25.7 C8@BAC=25.8/1 CD@B38=0.0/1 |

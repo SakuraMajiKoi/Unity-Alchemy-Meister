@@ -77,19 +77,18 @@ internal static partial class NativeSaveReload954Tests
         return lines.ToArray();
     }
     // One moment of a story: saved block, place in the script, log, message records, saved cells and what the screen shows.
-    internal sealed record Look971(string Name,string Script,string Block,string Stop,string Text,string Records,int Glyphs,int[] Integers,string[] Strings,string[] Pictures,string[] Outside); // Outside: the picture without the message text.
-    private const int MessageTop971=390; // Speaker name and text (records 59000.. and 55000..) lie below this row.
+    internal sealed record Look971(string Name,string Script,string Block,string Stop,string Text,string Records,int Glyphs,int[] Integers,string[] Strings,string[] Pictures);
     private static Look971 See971(Play956 play,string name,Sys4VmTrace at)
     {
-        var vm=play.Vm;var pixels=new byte[Sys4CanonicalDeviceStack.Width*Sys4CanonicalDeviceStack.Height*4];var shown=new HashSet<string>();var outside=new HashSet<string>();
+        var vm=play.Vm;var pixels=new byte[Sys4CanonicalDeviceStack.Width*Sys4CanonicalDeviceStack.Height*4];var shown=new HashSet<string>();
         string Print()=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(pixels),0,8);
         // The pointer rests off every button. The waiting sign blinks, so a moment is the set of its pictures.
         play.Input(new Sys4InputSnapshot(true,false,false,false,4,4));var clock=Stopwatch.StartNew();
-        while(clock.ElapsedMilliseconds<1600){play.Pass();if(clock.ElapsedMilliseconds>500){play.Live.CaptureNativeRestorePresentation897(pixels);shown.Add(Print());Array.Clear(pixels,MessageTop971*Sys4CanonicalDeviceStack.Width*4,(Sys4CanonicalDeviceStack.Height-MessageTop971)*Sys4CanonicalDeviceStack.Width*4);outside.Add(Print());}}
+        while(clock.ElapsedMilliseconds<1600){play.Pass();if(clock.ElapsedMilliseconds>500){play.Live.CaptureNativeRestorePresentation897(pixels);shown.Add(Print());}}
         play.Input(Sys4InputSnapshot.AvailableIdle);var log=vm.CaptureNativeHistory950();
         Console.WriteLine("LOOK971 "+name+" "+at.ActiveScriptName+"@"+vm.NativeContextBlockWord5800C(1).ToString("X")+" size="+(log.Records.Length==0?0:log.Records[^1].Size)+" font="+play.Live.Fonts!.Session.CurrentNode+" G306C="+play.Session.G(0x306C));
         return new(name,at.ActiveScriptName+"",vm.NativeContextBlockWord5800C(1).ToString("X"),at.StopByteOffset.ToString("X"),log.Records.Length==0?"":Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(log.Records[^1].Text),0,8),
-            HashOf(vm.NativeAdvText!.InspectCurrentMessageRecords680())[..16],Enumerable.Range(55000,1000).Count(n=>play.Live.Core.Registry.TryGetExisting(n,out _)),Live956(play),Live.Get<Dictionary<uint,string>>(vm,"_globalStrings").Where(s=>s.Key<play.Session.SavedStrings).OrderBy(s=>s.Key).Select(s=>s.Key+"="+S.Sha(System.Text.Encoding.Unicode.GetBytes(s.Value))[..12]).ToArray(),shown.OrderBy(x=>x,StringComparer.Ordinal).ToArray(),outside.OrderBy(x=>x,StringComparer.Ordinal).ToArray());
+            HashOf(vm.NativeAdvText!.InspectCurrentMessageRecords680())[..16],Enumerable.Range(55000,1000).Count(n=>play.Live.Core.Registry.TryGetExisting(n,out _)),Live956(play),Live.Get<Dictionary<uint,string>>(vm,"_globalStrings").Where(s=>s.Key<play.Session.SavedStrings).OrderBy(s=>s.Key).Select(s=>s.Key+"="+S.Sha(System.Text.Encoding.Unicode.GetBytes(s.Value))[..12]).ToArray(),shown.OrderBy(x=>x,StringComparer.Ordinal).ToArray());
     }
     // The first row of the choice, by the pointer.
     private static Sys4VmTrace Choose971(Play956 play)
@@ -100,14 +99,13 @@ internal static partial class NativeSaveReload954Tests
     }
     private static Sys4VmTrace On971(Play956 play)=>play.Vm.ReplayActiveScript698==53?Choose971(play):Next971(play);
     // Three (or more) further moments of an uninterrupted game against the ones after the load.
-    // font: the first message behind a load of a story that began in play. It keeps the font size of the screen that was there before
-    // (CALLBACK_LOAD sets none), the next message has the story's own; so the glyph cells differ, not the text, their number or the rest.
-    private static void Same971(S.Checks c,Look971 a,Look971 b,HashSet<int> listing,bool font=false)
+    // 972: the first message behind a load too: its text state is the one of the calling session, which the save menu set (SAVE@26D0..277C).
+    private static void Same971(S.Checks c,Look971 a,Look971 b,HashSet<int> listing)
     {
         string where=b.Name+" "+b.Script+"@"+b.Block;
         c.Check((a.Script,a.Block,a.Stop)==(b.Script,b.Block,b.Stop),"place: "+where+" expected "+a.Script+"@"+a.Block+"/"+a.Stop);
-        c.Check(a.Text==b.Text&&a.Glyphs==b.Glyphs&&(font||a.Records==b.Records),"text and message records: "+where+" "+b.Text+"/"+b.Records+" expected "+a.Text+"/"+a.Records);
-        c.Check(font?a.Outside.Intersect(b.Outside).Any():a.Pictures.Intersect(b.Pictures).Any(),(font?"the picture around the text: ":"the picture: ")+where+" "+string.Join(",",b.Pictures)+" expected "+string.Join(",",a.Pictures));
+        c.Check(a.Text==b.Text&&a.Glyphs==b.Glyphs&&a.Records==b.Records,"text and message records: "+where+" "+b.Text+"/"+b.Records+" expected "+a.Text+"/"+a.Records);
+        c.Check(a.Pictures.Intersect(b.Pictures).Any(),"the picture: "+where+" "+string.Join(",",b.Pictures)+" expected "+string.Join(",",a.Pictures));
         var cells=Enumerable.Range(0,a.Integers.Length).Where(n=>a.Integers[n]!=b.Integers[n]&&!listing.Contains(n)).ToArray();
         c.Check(cells.Length==0,"saved integers: "+where+" different "+cells.Length+" "+string.Join(" ",cells.Take(16).Select(n=>n.ToString("X")+":"+a.Integers[n]+">"+b.Integers[n])));
         var words=a.Strings.Except(b.Strings).Concat(b.Strings.Except(a.Strings)).Select(x=>int.Parse(x.Split('=')[0])).Distinct().Where(n=>!listing.Contains(-1-n)).ToArray();
@@ -219,10 +217,10 @@ internal static partial class NativeSaveReload954Tests
                     var differ=Enumerable.Range(0,cells.Item1.Length).Where(n=>cells.Item1[n]!=loaded.Integers[n]).ToArray();c.Check(cells.Item1.Length==play.Session.SavedIntegers&&differ.Length==0,"all "+cells.Item1.Length+" saved integers equal the held state; different: "+differ.Length+" "+string.Join(" ",differ.Take(16).Select(n=>n.ToString("X"))));
                     looks=JsonSerializer.Deserialize<List<Look971>>(File.ReadAllText(looksPath))!;var listing=cells.Item3.ToHashSet();
                     listing.Add(0x306C);listing.Add(0x4F8);listing.Add(0x7EA3D);foreach(int n in new[]{7,123}){listing.Add(-1-n);listing.Add(-1-0xD2-n);} // CALLBACK_LOAD@7C; the labels were written behind the save.
-                    bool font=slot==5;Same971(c,looks[0],first with{Name="after the load"},listing,font);
+                    Same971(c,looks[0],first with{Name="after the load"},listing);
                     if(own==7)
                     {
-                        var a=Save(8);byte[] again=saves.ReadSlot(8)!;var rest=Unexplained968(file,again,play,out var summary);if(font)rest=rest.Where(x=>!System.Text.RegularExpressions.Regex.IsMatch(x,@"^Records\.Word\[([2-5]|9|10)\]\[5[5-9]\d\d\d\] ")).ToArray();Console.WriteLine("RELOADED971 "+summary);
+                        var a=Save(8);byte[] again=saves.ReadSlot(8)!;var rest=Unexplained968(file,again,play,out var summary);Console.WriteLine("RELOADED971 "+summary);
                         c.Check(a.Result==0&&rest.Length==0,"the loaded moment saves as it was loaded, except for explained cells ("+summary+"); unexplained: "+rest.Length+" "+string.Join(" ",rest.Take(12)));listing.UnionWith(Listing971(play));Leave("the loaded message");
                     }
                     for(int n=1;n<looks.Count;n++){at=On971(play);Same971(c,looks[n],See971(play,"moment "+n+" after the load",at),listing);}

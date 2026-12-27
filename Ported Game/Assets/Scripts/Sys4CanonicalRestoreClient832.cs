@@ -81,6 +81,7 @@ internal sealed class Sys4CanonicalRestoreClient832 : IDisposable
         var r=new Sys4CanonicalRestoreClient832(preparation,100000);
         using var facts953=Sys4GdiFontFacts953.Begin(true); // 963: all installed fonts are checked beside the load's first stages
         using var stamps963=(preparation.GuardedVfs788 as Kamidori.Vfs.IReadOnlyVfsFileStamps953)?.KeepFileStamps953(); // one metadata read per file for the whole load
+        using var sources972=preparation.ReadSourcesAhead972(); // 972: helpers read the script files while the first owners are made
         try
         {
             var vm=preparation.Candidate;
@@ -104,6 +105,7 @@ internal sealed class Sys4CanonicalRestoreClient832 : IDisposable
                 catalog793:catalog,observedCatalog794:observedCatalog,prepareContinuation820:true,prepareHostInput834:prepareHostInput834,
                 guardedStory907:story897,costs934:costs934);
             costs934?.Record("session-ready");
+            var early972=r.StartTransitionMusic972(); // the codec workers begin before the source initializers run
             var prefix=preparation.RunAdmittedPrefix(r.sound,r.session.RestoreGraphics788!,64,4096);
             costs934?.Record("prefix");
             if(prefix.Stop!=Sys4NativeInitializationStop718.UnadmittedAudio||prefix.Opcode!=0xb7)
@@ -131,7 +133,7 @@ internal sealed class Sys4CanonicalRestoreClient832 : IDisposable
             r.session.VoiceAhead968=new Sys4CanonicalVoiceAhead968(r.session,r.sound);
             if(story&&vm.NativeSavedSource716(1) is {} voiced)r.session.VoiceAhead968.PrepareStory(voiced.Script,vm.NativeSavedInstructionByte716);
             // 963: the codec workers decode the first music buffers while the fonts are prepared; no VM step lies between.
-            var music963=r.StartTransitionAudio963();
+            var music963=r.StartTransitionAudio963(early972);
             r.session.PrepareNativeRestoreFontRegion838();
             costs934?.Record("font-region");
             r.PrepareTransitionAudio851(music963);
@@ -139,6 +141,7 @@ internal sealed class Sys4CanonicalRestoreClient832 : IDisposable
             r.session.RestoredMusic964=new Sys4CanonicalRestoredMusic964(r.session,r.sound,r.TransitionMusicIds851);
             r.session.RestoredPictures964=Sys4CanonicalRestoredPictures964.Create(r.session);
             if(r.session.RestoreStoryGuard892==null)r.session.AttachRestoredStory964(preparation,sceneSafety964,story965=>{r.session.RestoredMusic964!.PrepareStory(story965);r.session.VoiceAhead968!.PrepareStory(story965,-1);});
+            if(r.session.RestoreStoryGuard892==null)r.session.StoryAhead971=Sys4CanonicalStoryAhead971.Create(r.session);
             if(story&&!story897)
             {
                 r.session.RestoredStory964!.AdmitSaved965(unchecked((int)preparation.StoryProfile907.Source.Id),vm.NativeSavedInstructionByte716);
@@ -166,15 +169,20 @@ internal sealed class Sys4CanonicalRestoreClient832 : IDisposable
             throw;
         }
     }
-    private (Sys4CanonicalLoopMusicPreparation Loops,int[] Ids,List<System.Threading.Tasks.Task> Joins,int Track,int Mode) StartTransitionAudio963()
+    private (Sys4CanonicalLoopMusicPreparation Loops,int[] Ids,List<System.Threading.Tasks.Task> Joins,int Track,int Mode) StartTransitionAudio963((Sys4CanonicalLoopMusicPreparation Loops,int[] Ids) early)
     {
         var s=Session;var host=Sound;
         int track=s.Core.Vm.AudioState.BgmSoundId,mode=host.Pcm.Mode40C;
-        var ids=Sys4CanonicalTownTransition673.PlanTransitionMusic851(s.Closure);
+        // 972: again, over the same coordinator: a copy that the restored music start has taken meanwhile is replaced, the others are the ones begun before.
+        return (early.Loops,early.Ids,early.Loops.Start(early.Ids),track,mode);
+    }
+    private (Sys4CanonicalLoopMusicPreparation Loops,int[] Ids) StartTransitionMusic972()
+    {
+        var host=Sound;var ids=Sys4CanonicalTownTransition673.PlanTransitionMusic851(Session.Closure);
         // Same owned coordinator, candidate cache and setup deadline as the
         // canonical bootstrap. No live start, VM step, input or clock sample.
         var loops=new Sys4CanonicalLoopMusicPreparation(host.PrepareBattleMusicCandidate,host.Streams.IsPendingOrUnclaimed,60000);
-        return (loops,ids,loops.Start(ids),track,mode);
+        loops.Start(ids);return (loops,ids);
     }
     private void PrepareTransitionAudio851((Sys4CanonicalLoopMusicPreparation Loops,int[] Ids,List<System.Threading.Tasks.Task> Joins,int Track,int Mode) started)
     {

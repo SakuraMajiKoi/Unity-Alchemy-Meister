@@ -87,6 +87,7 @@ internal static class MenuImageClosure957Tests
         var bases=new SortedSet<uint>(closure.Values.SelectMany(x=>x.Script.Instructions).Where(i=>i.Opcode is 0x61 or 0x12C or 0x12F&&i.ArgumentCount>=3&&i.Argument(1).Type==3).Select(i=>i.Argument(1).RawValue));
         bases.Add(GalleryCgCatalog.CategoryTableBase); // the end of the Gallery's resource table, whose own scripts are not prepared here
         bool Available(int id,uint key,bool divided)=>s.Cold.Loader!.HasVariant(id,key,divided)||!divided&&key==0&&s.MenuImages957?.Admits(id)==true;
+        bool Planned(int id,uint key,bool divided)=>s.Cold.Images!.Deferred963?.Has(id,key,divided)==true; // 972: prepared at its command
         Console.WriteLine("FIELDSTATE G0="+vm.CaptureGlobalDataSnapshot().Integers.GetValueOrDefault(0u)+" G428C="+globals.GetValueOrDefault(0x428Cu)+" G428D="+globals.GetValueOrDefault(0x428Du));
         if(restored!=4&&(globals.GetValueOrDefault(0u)==4||new[]{0x428Cu,0x428Du,0x320Au}.Any(cell=>globals.GetValueOrDefault(cell)!=0)))failures.Add("save "+slot+" holds a Field or event picture state outside Field");
         foreach(var (mode,name) in Modes)
@@ -117,7 +118,7 @@ internal static class MenuImageClosure957Tests
                     foreach(var source in sources)
                     {
                         IEnumerable<int> wanted=source.Kind switch{"literal"=>new[]{source.Literal},"table"=>Cells(source),_=>Array.Empty<int>()};
-                        foreach(int want in wanted){ids.Add(want);foreach(uint key in keys)if(!Available(want,key,i.Opcode==0x249)){if(!missing.TryGetValue(want,out var where))missing[want]=where=new();where.Add(at+(source.Kind=="table"?"["+source.Base.ToString("X")+"/"+source.Stride+"+"+source.Column+"]":""));}}
+                        foreach(int want in wanted){ids.Add(want);foreach(uint key in keys)if(!Available(want,key,i.Opcode==0x249)&&!Planned(want,key,i.Opcode==0x249)){if(!missing.TryGetValue(want,out var where))missing[want]=where=new();where.Add(at+(source.Kind=="table"?"["+source.Base.ToString("X")+"/"+source.Stride+"+"+source.Column+"]":""));}}
                     }
                 }
             }
@@ -131,6 +132,9 @@ internal static class MenuImageClosure957Tests
             foreach(var group in missing.GroupBy(x=>string.Join(" ",x.Value)).OrderBy(x=>x.Key))Console.WriteLine("  MISSING "+group.Count()+" at "+group.Key+": "+string.Join(",",group.Take(12).Select(x=>x.Key)));
             foreach(string u in unknown)Console.WriteLine("  UNKNOWN "+u);
             failures.AddRange(unknown.Where(u=>u.Contains(":?column")).Select(u=>"save "+slot+" mode "+mode+" unresolved column "+u));
+            // 972: a map can be entered after every load; there the party menu asks for the pictures that OtherState excuses elsewhere.
+            // Its battles ask for both pictures of a common attack (BTL@11E40, @121B0). Only the companion of an event picture stays excused (SAVE@2FB8).
+            if(mode==4)failures.AddRange(missing.SelectMany(m=>m.Value.Where(at=>!at.StartsWith("SAVE.BIN@312C",StringComparison.Ordinal)).Select(at=>"save "+slot+" mode "+mode+" not available: "+m.Key+" at "+at)));
             if(mode!=4)failures.AddRange(missing.SelectMany(m=>m.Value.Where(at=>!OtherState(at)).Select(at=>"save "+slot+" mode "+mode+" not available: "+m.Key+" at "+at)));
             Console.WriteLine("  tables "+string.Join(" ",tables.Select(x=>x.Key+":"+x.Value)));
         }

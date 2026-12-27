@@ -182,6 +182,7 @@ internal sealed partial class Sys4NativeAdvText
     {
         if(sealedPreparation||!sources.SourceSetupAllowed)throw new InvalidOperationException("Inactive ADV ruby preparation required.");
         var record=font.RequireSecondaryFont448();
+        if(rubyReadings971.Contains(reading)&&rubyFont448.AsSpan().SequenceEqual(record))return; // 971: everything below is there already
         if(rubyFont448!=null&&!rubyFont448.AsSpan().SequenceEqual(record))throw new NotSupportedException("Native ruby font448 changed during preparation.");
         var bytes=Sys4TextEncoding.ShiftJis.GetBytes(reading);var wanted=new List<uint>();
         var units=RubyUnits(bytes,out var mapped);
@@ -197,13 +198,14 @@ internal sealed partial class Sys4NativeAdvText
         var length=mapped.Length;if(length==0)return;
         if(length>1){var key=RubyKey(mapped,length);if(!rubyStrings.ContainsKey(key))rubyStrings.Add(key,Sys4PreparedNativeFont.MeasureAnsi(record,mapped));}
         var nonblank=units.Where(c=>!RubyIsBlank(c)).Distinct().Where(c=>!rubyGlyphs.ContainsKey(c)).Select(c=>(uint)c).ToArray();
-        if(nonblank.Length==0)return;
+        if(nonblank.Length==0){rubyReadings971.Add(reading);return;}
         var record355C8=font.RubyFont355C8Record();
         if(rubyFont355C8!=null&&!rubyFont355C8.AsSpan().SequenceEqual(record355C8))throw new NotSupportedException("Native ruby font355C8 changed during preparation.");
         var glyphs=Sys4PreparedNativeFont.Prepare(record355C8,nonblank,new[]{shared.Format});
         foreach(var c in nonblank)rubyGlyphs.Add((ushort)c,glyphs.GetGlyph(c,shared.Format));
-        rubyFont355C8=record355C8;rubyAscent355C8=glyphs.Ascent;
+        rubyFont355C8=record355C8;rubyAscent355C8=glyphs.Ascent;rubyReadings971.Add(reading);
     }
+    private readonly HashSet<string> rubyReadings971=new HashSet<string>(StringComparer.Ordinal); // readings that PrepareRuby has completed for rubyFont448
     //4590D0 single-byte class: printable20..7E and A0..DF keep the byte;other non-lead bytes draw as20.
     private static byte RubySingle(byte b)=>b>=0x20&&b<0x7f||b>=0xa0&&b<=0xdf?b:(byte)0x20;
     //004592C0..0045935B, the same at 00456AA4..00456B31: a lead byte pairs with the next byte as lead<<8|trail. mapped: the bytes measured as a whole.

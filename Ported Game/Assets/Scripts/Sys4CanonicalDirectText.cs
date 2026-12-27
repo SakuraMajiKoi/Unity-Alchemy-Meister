@@ -402,7 +402,7 @@ internal sealed partial class Sys4CanonicalDirectText
     // Only for the profile that draws it: another font or effect asks for itself.
     private bool PrepareMissing965(Sys4PreparedNativeDirectText profile, string text)
     {
-        if (!Sys4CanonicalSession.Drawable957(text)) return false;
+        if (!Sys4CanonicalSession.Drawable957(text)) return false; Finish972();
         var began = System.Diagnostics.Stopwatch.GetTimestamp(); var wanted = new SortedSet<uint>(); Chars(text, wanted); wanted.ExceptWith(Characters);
         if (wanted.Count > 0)
         {
@@ -417,7 +417,7 @@ internal sealed partial class Sys4CanonicalDirectText
     // existing packet ids/strings unchanged). Returns {new strings, new characters, new packets}.
     internal int[] PrepareStrings(IReadOnlyCollection<string> texts)
     {
-        using var facts953=Sys4GdiFontFacts953.Begin();
+        Finish972(); using var facts953=Sys4GdiFontFacts953.Begin();
         var fresh = texts.Where(t => !Strings.Contains(t)).Distinct(StringComparer.Ordinal).ToArray(); var wanted = new SortedSet<uint>();
         foreach (var t in fresh) Chars(t, wanted); wanted.ExceptWith(Characters); var added = 0;
         foreach (var n in signatureNodes) added += PrepareSignaturePackets(graph.Node(n), wanted);
@@ -449,28 +449,32 @@ internal sealed partial class Sys4CanonicalDirectText
     // startup profiles. Returns the new effect-3 profiles (the caller applies the prepared ellipses). The session reseals the profiles.
     internal List<Sys4PreparedNativeDirectText> ExtendNodes(IEnumerable<int> appendedNodes)
     {
+        Finish972();
         var nodes = appendedNodes.Where(n => Sizes.Contains(graph.Node(n).Size)).ToArray(); var ellipse = new List<Sys4PreparedNativeDirectText>();
         using var facts953 = Sys4GdiFontFacts953.Begin(); session.BeginProfileExtension();
         foreach (var n in nodes) { var f = graph.Node(n); if (!packetSigs.Add(Keys953(f).Sig)) continue; signatureNodes.Add(n); Packets += PrepareSignaturePackets(f, Characters); }
         Signatures = packetSigs.Count; foreach (var profile in profileList) profile.SelectAppendedPackets(); // as PrepareStrings: existing profiles scan appended packets
         // The appended strings are the same for every new profile: one lookup table, admitted once per vocabulary key.
         var appendedPanel953 = appended.Count == 0 ? null : new Sys4PreparedNativeDirectText.PreparedPanel953(appended.ToArray()); var appendedVocabularies953 = new Dictionary<string, Sys4PreparedNativeDirectText.PreparedVocabulary>(StringComparer.Ordinal);
+        var alike971 = new Dictionary<string, Alike971>(ByReference<string>.Instance); Sys4PreparedNativeFontFamilyHistory? lastHistory = null; string? lastFace = null; var family = 0;
         foreach (var n in nodes)
         {
-            var f = graph.Node(n); var (rawKey, sig) = Keys953(f);
+            var f = graph.Node(n); var (rawKey, sig) = Keys953(f); if (!alike971.TryGetValue(sig, out var alike)) alike971.Add(sig, alike = new Alike971(sig));
             if (!metricsBySig.TryGetValue(rawKey, out var metrics)) { metrics = Sys4PreparedNativeFont.Prepare(f.Layout.CopyRecord(0), new uint[] { 0x20, 0x8140 }, new[] { 0 }); metricsBySig.Add(rawKey, metrics); }
-            var family = f.History.FindPrimary(Sys4TextEncoding.ShiftJis.GetBytes(f.Face));
+            if (!ReferenceEquals(f.History, lastHistory) || f.Face != lastFace) { family = f.History.FindPrimary(Sys4TextEncoding.ShiftJis.GetBytes(f.Face)); lastHistory = f.History; lastFace = f.Face; }
             foreach (var effect in Effects)
             {
                 var profile = new Sys4PreparedNativeDirectText(vm, sources, writer, session.Shared, metrics, f.Size, f.Aspect, family, 1, f.Layout.ReferenceAdvance, f.Layout.ReferenceAscent, session, n, effect);
-                var vocabularyKey = sig + ":" + effect;
+                var vocabularyKey = alike.Keys[effect]; var vocabulary = alike.Panel[effect];
                 // Signatures omit family history: reuse a cached vocabulary only while it still matches this profile exactly.
-                if (!vocabularies.TryGetValue(vocabularyKey, out var vocabulary) || !vocabulary.Matches(profile)) { vocabulary = profile.PrepareVocabulary(encodedPanel); vocabularies[vocabularyKey] = vocabulary; }
+                if ((vocabulary == null && !vocabularies.TryGetValue(vocabularyKey, out vocabulary)) || !vocabulary!.Matches(profile)) { vocabulary = profile.PrepareVocabulary(encodedPanel); vocabularies[vocabularyKey] = vocabulary; }
+                alike.Panel[effect] = vocabulary;
                 profile.UsePreparedVocabulary(vocabulary);
                 if (appendedPanel953 != null)
                 {
-                    if (!appendedVocabularies953.TryGetValue(vocabularyKey, out var extra) || !extra.Matches(profile)) { extra = profile.PrepareVocabulary(appendedPanel953); appendedVocabularies953[vocabularyKey] = extra; }
-                    profile.UseAppendedVocabulary953(extra);
+                    var extra = alike.Appended[effect];
+                    if ((extra == null && !appendedVocabularies953.TryGetValue(vocabularyKey, out extra)) || !extra!.Matches(profile)) { extra = profile.PrepareVocabulary(appendedPanel953); appendedVocabularies953[vocabularyKey] = extra; }
+                    alike.Appended[effect] = extra; profile.UseAppendedVocabulary953(extra);
                 }
                 profile.UseNumericTemplates(preparedNumericTemplates);
                 session.PrepareTextProfile(n, effect, profile); profileList.Add(profile); profileKeys953.Add(vocabularyKey); if (effect == 3) { EllipseProfiles.Add(profile); ellipse.Add(profile); } Profiles++;
@@ -479,6 +483,12 @@ internal sealed partial class Sys4CanonicalDirectText
         Metrics = metricsBySig.Count; ExtendedNodes += nodes.Length;
         session.SealTextProfiles();
         return ellipse;
+    }
+    // 971: the entries of the two vocabulary tables for one signature object, by effect (0..3); an entry is still compared with every profile.
+    private sealed class Alike971
+    {
+        internal readonly string[] Keys = new string[4]; internal readonly Sys4PreparedNativeDirectText.PreparedVocabulary?[] Panel = new Sys4PreparedNativeDirectText.PreparedVocabulary?[4], Appended = new Sys4PreparedNativeDirectText.PreparedVocabulary?[4];
+        internal Alike971(string sig) { for (var effect = 0; effect < 4; effect++) Keys[effect] = sig + ":" + effect; }
     }
     internal int ExtendedNodes { get; private set; }
 }

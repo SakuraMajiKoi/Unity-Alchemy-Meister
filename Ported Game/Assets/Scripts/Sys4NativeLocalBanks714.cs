@@ -51,6 +51,14 @@ internal sealed class Sys4NativeLocalBanks714
         var counts=Measure(source,boundaries,maximumNativeWords,out long words);
         return new Sys4NativeLocalBanks714(counts,words);
     }
+    // 972: the measured extent of one immutable source. Its owner keeps the bytes private, so they need no second identity check.
+    internal readonly struct Extent972
+    {
+        private readonly int[] counts;private readonly long words;
+        internal Extent972(ReadOnlySpan<byte> source,Sys4NativeInstructionBoundaries711 boundaries,int maximumNativeWords)
+        {counts=Measure(source,boundaries,maximumNativeWords,out words);}
+        internal Sys4NativeLocalBanks714 Create()=>new Sys4NativeLocalBanks714((int[])counts.Clone(),words);
+    }
     internal static long MeasureNativeWords(ReadOnlySpan<byte> source,
         Sys4NativeInstructionBoundaries711 boundaries,int maximumNativeWords)
     {Measure(source,boundaries,maximumNativeWords,out long words);return words;}

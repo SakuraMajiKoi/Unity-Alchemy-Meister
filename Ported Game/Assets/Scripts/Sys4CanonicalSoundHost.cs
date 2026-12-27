@@ -207,7 +207,7 @@ internal class Sys4CanonicalSoundHost : IDisposable
         var factory=new Sys4NativeOggSoundFactory(bank,()=>{var at=System.Diagnostics.Stopwatch.GetTimestamp();var started=Voice968.Loading is int voice?VoiceStreams968.CreateVoice968(voice):Streams.CreateCodec();
             if(Voice968.Loading!=null&&started is IDisposable owned)voiceCodecs968.Add(owned);
             WorkerStartMs.Add((System.Diagnostics.Stopwatch.GetTimestamp()-at)*1000.0/System.Diagnostics.Stopwatch.Frequency);return started;},Diagnostics.Add);
-        factory.RetireCodec=codec=>{if(voiceCodecs968.Remove(codec))VoiceStreams968.Retire968(codec);else codec.Dispose();};
+        Sys4WorkerStart972.Ready();factory.RetireCodec=codec=>(voiceCodecs968.Remove(codec)?VoiceStreams968:Streams).Retire968(codec); // 972: the music too; the end of its process took 3 to 5 ms of the next play command
         pcmSound=new Sys4NativeDirectSoundPcmSound(Protocol,bank,factory,Diagnostics.Add);
         // 00415A20 order: 00469DB0 selector, 0046DE80 PCM bind, 0048A0B0 SE bind and +414, then the voice bind (00415D93). The voice
         // switch +414 is stored where the session is attached.

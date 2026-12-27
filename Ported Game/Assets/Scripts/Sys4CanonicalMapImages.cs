@@ -9,7 +9,7 @@ namespace Kamidori.Scripting
 // C3 gate-3 owner chain, slice 6 (second part of Doc/ProductionActivationInventory.md step 5): the FIELD and first-battle image/creation planner over the prepared
 // closure, in the canonical route's order: SETMAPTEX map/layer/object textures (+ READICON column 6) -> DRAWMINIMAP size recipes -> DRAWCHP portraits (columns 0..2,
 // divided) -> DRAWCH unit sprites (column 7, key 0xFF00) -> FIELD slot142 column 8 -> literal 0x1F8 creations -> BTL literal key -1 sites -> BTL battlers
-// (columns 11..14) -> BTL column 9 (divided) and master column 15. Image ids come only from literal 0x55 writes in prepared closure scripts; every load site they feed
+// (columns 11..14) -> BTL column 9 (divided) and master columns 15 and 16. Image ids come only from literal 0x55 writes in prepared closure scripts; every load site they feed
 // is checked structurally (fails closed). Append-namespace ids (nonzero high byte) are prepared only when mounted (668); others are reported unprepared.
 internal sealed class Sys4CanonicalMapImages
 {
@@ -33,6 +33,8 @@ internal sealed class Sys4CanonicalMapImages
     internal bool MapPrepared;
 
     private static void Require(bool ok, string why) { if (!ok) throw new InvalidOperationException("Canonical map images: " + why); }
+    // 972: the instruction at an authored byte offset; a missing one fails as before.
+    private static Sys4Instruction At972(Sys4Script script, int offset) => script.TryGetInstruction(offset, out var found) ? found : script.Instructions.Single(i => i.ByteOffset == offset);
 
     internal static Sys4CanonicalMapImages Prepare(IReadOnlyDictionary<int, Sys4ResolvedScript> scripts, Sys4CanonicalDeviceStack device, Sys4PreparedTargetRaster raster, Sys4PreparedSpriteRasterHost sprite,
         Sys4PreparedNativeSurfaceCreation creator, Sys4PreparedCachedImageLoader? loader, Func<int, bool, Sys4NativeImageRgba> prepareImage, Func<int, uint, Sys4NativeImageRgba> prepareKeyedImage,
@@ -50,7 +52,7 @@ internal sealed class Sys4CanonicalMapImages
         var r = new Sys4CanonicalMapImages();
         if (!scripts.TryGetValue(SetMapTex, out var setMapTex)) { completed(r); yield break; }
         r.MapPrepared = true;
-        var sm = setMapTex.Script.Instructions; Sys4Instruction At(int o) => sm.Single(i => i.ByteOffset == o);
+        var sm = setMapTex.Script.Instructions; Sys4Instruction At(int o) => At972(setMapTex.Script, o);
         bool Load(Sys4Instruction i, int op, int a0type, uint a0, int slotType, uint slot) => i.Opcode == op && i.ArgumentCount == 3 && i.Argument(0).Type == a0type && i.Argument(0).RawValue == a0 && i.Argument(1).Type == slotType && (slotType != 0 || i.Argument(1).RawValue == slot);
         bool Lookup(int o, uint b) => At(o).Opcode == 0x61 && At(o).Argument(1).Type == 3 && At(o).Argument(1).RawValue == b;
         Require(Load(At(0x58), 0x1f9, 3, 0x140414, 0, 62) && Load(At(0x90), 0x1f9, 3, 0x140415, 0, 63) && Load(At(0xC8), 0x1f9, 0, 13360, 0, 64) && Load(At(0x100), 0x1f9, 0, 17566, 0, 65) && At(0x320).Argument(2).RawValue == 20
@@ -62,9 +64,17 @@ internal sealed class Sys4CanonicalMapImages
             "SETMAPTEX authors map 0x140414/5->62/63, literals 13360/17566, layer loop 1..19 over 0x140432 (alternate 0x2A3629) into 82+i, 0x249 object textures from 0x2A363E[0x1404AA[k]], append literals 0x0300047C/0x0300047D->282/283 only when 0x321E&0x20");
         // Table extents end at the next authored indexed base (0x2A363E, 0x2A36A2 per the effective 0x61 base inventory).
         bool In(uint g, uint lo, uint count) => g >= lo && g < lo + count;
-        var writes = scripts.Values.ToArray().SelectMany(s => Sys4ScriptSources953.Plan968(s.Script).LiteralWrites.Select(i => (s.Script, i))).ToArray();
-        IEnumerable<int> MasterColumn(Func<uint, bool> column) => writes.Where(w => w.i.Argument(0).RawValue is var g && (g >= 0x2B10BC && g < 0x2B570C && column((g - 0x2B10BC) % 17) || g >= 0x2D3018 && g < 0x2DB4E8 && column((g - 0x2D3018) % 17)))
-            .Select(w => unchecked((int)w.i.Argument(1).RawValue)).Where(v => v > 0);
+        // 972: one pass over all literal writes. master: those into the two master tables, by column; writes: those into the other tables asked for below. Both keep the order.
+        var writes = new List<(Sys4Script Script, Sys4Instruction i)>(); var master = new List<(uint Column, int Value, bool Second)>();
+        foreach (var s in scripts.Values)
+            foreach (var i in Sys4ScriptSources953.Plan968(s.Script).LiteralWrites)
+            {
+                var g = i.Argument(0).RawValue;
+                if (g >= 0x2B10BC && g < 0x2B570C) master.Add(((g - 0x2B10BC) % 17, unchecked((int)i.Argument(1).RawValue), false));
+                else if (g >= 0x2D3018 && g < 0x2DB4E8) master.Add(((g - 0x2D3018) % 17, unchecked((int)i.Argument(1).RawValue), true));
+                else if (g is >= 0x140414 and < 0x140446 or >= 0x2A3629 and < 0x2A36A2 or >= 0x2A4193 and < 0x2A4193 + 1000 or >= 0x3B1680 and < 0x3B1680 + 1000 or >= 0x538C4 and < 0x53BB2) writes.Add((s.Script, i));
+            }
+        IEnumerable<int> MasterColumn(Func<uint, bool> column) => master.Where(w => column(w.Column)).Select(w => w.Value).Where(v => v > 0);
         var plain = writes.Where(w => In(w.i.Argument(0).RawValue, 0x140414, 2) || In(w.i.Argument(0).RawValue, 0x140433, 19) || In(w.i.Argument(0).RawValue, 0x2A3629, 0x2A363E - 0x2A3629)).Select(w => unchecked((int)w.i.Argument(1).RawValue)).Where(v => v > 0).Concat(new[] { 13360, 17566, unchecked((int)AppendMapSheet282), unchecked((int)AppendMapSheet283) });
         // READICON (called by SETMAPTEX and DRAWCHP after literal FD42D=6) loads 0x2D3018[0x642C9[..]][FD42D] or 0x2B10BC[0x2A9B8B][FD42D] (stride17) into slot FD437, key -1;
         // reload skipped when 0x216 reports the same resource. Image ids: literal writes into column6 of either table (extent to the next indexed base 0x2DB4E8/0x2B570C).
@@ -102,7 +112,7 @@ internal sealed class Sys4CanonicalMapImages
         // key local E = -1 (0x51@0x294), undivided. Image ids: literal writes into 0x2A4193..+1000 (HAINIT and mounted $n$HAINIT records).
         if (scripts.TryGetValue(SetHallTex, out var setHallTex))
         {
-            var sh = setHallTex.Script.Instructions; Sys4Instruction H(int o) => sh.Single(i => i.ByteOffset == o);
+            var sh = setHallTex.Script.Instructions; Sys4Instruction H(int o) => At972(setHallTex.Script, o);
             Require(H(0x25C).Opcode == 0x61 && H(0x25C).Argument(0).Type == 12 && H(0x25C).Argument(0).RawValue == 1 && H(0x25C).Argument(1).Type == 3 && H(0x25C).Argument(1).RawValue == 0x2A4193
                 && H(0x240).Opcode == 0x50 && H(0x240).Argument(1).Type == 0 && H(0x240).Argument(1).RawValue == 72
                 && H(0x294).Opcode == 0x51 && H(0x294).Arguments.Select(x => x.RawValue).SequenceEqual(new uint[] { 0xE, 0, 1 })
@@ -123,7 +133,7 @@ internal sealed class Sys4CanonicalMapImages
         // is immediately followed by its literal global4288 write (MPINIT pairs); one fresh occurrence per authored size and slot (retired ones are re-created).
         if (scripts.TryGetValue(DrawMiniMap, out var miniMap))
         {
-            var mm = miniMap.Script.Instructions; Sys4Instruction M(int o) => mm.Single(i => i.ByteOffset == o);
+            var mm = miniMap.Script.Instructions; Sys4Instruction M(int o) => At972(miniMap.Script, o);
             bool Lit(Sys4Argument x, uint v) => x.Type == 0 && x.RawValue == v; bool Glob(Sys4Argument x, uint v) => x.Type == 3 && x.RawValue == v;
             Require(M(0x9C).Opcode == 0x52 && Glob(M(0x9C).Argument(1), 0x4287) && Lit(M(0x9C).Argument(2), 10) && M(0xB8).Opcode == 0x50 && Glob(M(0xB8).Argument(0), 0x2A2DE2) && Lit(M(0xB8).Argument(1), 32)
                 && M(0xD4).Opcode == 0x52 && Glob(M(0xD4).Argument(1), 0x4288) && Lit(M(0xD4).Argument(2), 10) && M(0xF0).Opcode == 0x50 && Glob(M(0xF0).Argument(0), 0x2A2DE3) && Lit(M(0xF0).Argument(1), 32)
@@ -148,7 +158,7 @@ internal sealed class Sys4CanonicalMapImages
         var portraitIds = new List<int>();
         if (scripts.TryGetValue(DrawChp, out var drawChp))
         {
-            var dp = drawChp.Script.Instructions; Sys4Instruction D(int o) => dp.Single(i => i.ByteOffset == o);
+            var dp = drawChp.Script.Instructions; Sys4Instruction D(int o) => At972(drawChp.Script, o);
             Require(D(0x418).Opcode == 0x249 && D(0x418).Argument(1).RawValue == 69 && D(0x3D0).Opcode == 0x12c && D(0x3D0).Argument(1).RawValue == 0x538C4 && D(0x3D0).Argument(3).RawValue == 15 && D(0x3D0).Argument(4).Type == 9 && D(0x3D0).Argument(4).RawValue == 1
                 && new[] { (0x284, 2u), (0x2DC, 1u), (0x2FC, 0u) }.All(c => D(c.Item1).Opcode == 0x55 && D(c.Item1).Argument(0).Type == 9 && D(c.Item1).Argument(0).RawValue == 1 && D(c.Item1).Argument(1).Type == 0 && D(c.Item1).Argument(1).RawValue == c.Item2)
                 && dp.Count(i => i.Opcode == 0x55 && i.Argument(0).Type == 9 && i.Argument(0).RawValue == 1) == 3,
@@ -161,7 +171,7 @@ internal sealed class Sys4CanonicalMapImages
         // Column8 of 0x538C4 is filled only by the same SETCH/SETEN row copies (verified above for column7), so its sources are master column8 literal writes.
         if (scripts.TryGetValue(Field, out var fieldScript))
         {
-            var fi = fieldScript.Script.Instructions; Sys4Instruction F(int o) => fi.Single(i => i.ByteOffset == o);
+            var fi = fieldScript.Script.Instructions; Sys4Instruction F(int o) => At972(fieldScript.Script, o);
             Require(F(0x1BEC4).Opcode == 0x12c && F(0x1BEC4).Argument(0).Type == 12 && F(0x1BEC4).Argument(0).RawValue == 3 && F(0x1BEC4).Argument(1).RawValue == 0x538C4 && F(0x1BEC4).Argument(2).Type == 3 && F(0x1BEC4).Argument(2).RawValue == 0x538C2
                 && F(0x1BEC4).Argument(3).RawValue == 15 && F(0x1BEC4).Argument(4).Type == 0 && F(0x1BEC4).Argument(4).RawValue == 8 && F(0x1BEF0).Opcode == 0x51 && F(0x1BEF0).Arguments.Select(x => x.RawValue).SequenceEqual(new uint[] { 0x542E, 0, 1 })
                 && F(0x1BF0C).Opcode == 0x1f9 && F(0x1BF0C).Argument(0).Type == 12 && F(0x1BF0C).Argument(0).RawValue == 3 && F(0x1BF0C).Argument(1).RawValue == 142 && F(0x1BF0C).Argument(2).Type == 9 && F(0x1BF0C).Argument(2).RawValue == 0x542E,
@@ -192,7 +202,7 @@ internal sealed class Sys4CanonicalMapImages
         if (r.TargetCreations > 0) device.Targets.SelectCurrent(-1);
         r.MapSummaryPixels = r.MapPixels; r.MapMilliseconds = mapWatch.Elapsed.TotalMilliseconds;
         if (!prepareBattle || !scripts.TryGetValue(Btl, out var btl)) { completed(r); yield break; }
-        var bi = btl.Script.Instructions; Sys4Instruction B(int o) => bi.Single(i => i.ByteOffset == o);
+        var bi = btl.Script.Instructions; Sys4Instruction B(int o) => At972(btl.Script, o);
         // BTL loads four literal images whose key operand is set to -1 by the immediately preceding `sub local,0,1` (0x1F9@0x1354 13360->64, 0x1F9@0x3E0C 13363->43,
         // 0x249@0x67EC 13366->192, 0x249@0x6824 13367->193). Key -1 is the plain (0) variant, 0x249 the divided loader. Only that proven pattern is prepared.
         var literal = 0;
@@ -239,12 +249,18 @@ internal sealed class Sys4CanonicalMapImages
         }
         // BTL 0x249@0x110C8 loads 0x538C4[unit][9] divided with key -1 (0x12C@0x11080 literal column 9; preceding sub 0,1); 669J: 0x249@0x11868 loads column 10
         // (0x12C@0x11820), not 9 - see below;
-        // BTL 0x1F9@0x11E40/0x121B0 load master 0x2D3018[642C9[2D2845]][15] (0x12C@0x11DC8 stride 17 column 15) plain with key -1.
+        // 972: an attack that two units make together (0x8F@0xD2C0 when 0x3B0AC8[skill] names a pair) loads the attacker's column 15 with 0x1F9@0x11E40 and its partner's
+        // column 16 with 0x1F9@0x121B0, both plain with key -1. Each comes from 0x2D3018[642C9[2D2845]], and from 0x2B10BC[2A9B8B] where that cell is 0.
         Require(B(0x11080).Opcode == 0x12c && B(0x11080).Argument(1).RawValue == 0x538C4 && B(0x11080).Argument(3).RawValue == 15 && B(0x11080).Argument(4).Type == 0 && B(0x11080).Argument(4).RawValue == 9
-            && B(0x110C8).Opcode == 0x249 && B(0x110C8).Argument(0).Type == 12 && B(0x110C8).Argument(0).RawValue == 0 && B(0x110AC).Opcode == 0x51 && B(0x110AC).Argument(1).RawValue == 0 && B(0x110AC).Argument(2).RawValue == 1
-            && B(0x11DC8).Opcode == 0x12c && B(0x11DC8).Argument(1).RawValue == 0x2D3018 && B(0x11DC8).Argument(3).RawValue == 17 && B(0x11DC8).Argument(4).Type == 0 && B(0x11DC8).Argument(4).RawValue == 15
-            && B(0x11E40).Opcode == 0x1f9 && B(0x11E24).Opcode == 0x51 && B(0x11E24).Argument(1).RawValue == 0 && B(0x11E24).Argument(2).RawValue == 1,
-            "BTL 0x249@0x110C8 loads 0x538C4[unit][9] divided, 0x1F9@0x11E40 loads master 0x2D3018[row][15] plain, both with key -1");
+            && B(0x110C8).Opcode == 0x249 && B(0x110C8).Argument(0).Type == 12 && B(0x110C8).Argument(0).RawValue == 0 && B(0x110AC).Opcode == 0x51 && B(0x110AC).Argument(1).RawValue == 0 && B(0x110AC).Argument(2).RawValue == 1,
+            "BTL 0x249@0x110C8 loads 0x538C4[unit][9] divided with key -1");
+        bool Cell(int at, uint table, uint column) => B(at) is var x && x.Opcode == 0x12c && x.Argument(1).Type == 3 && x.Argument(1).RawValue == table && x.Argument(3).Type == 0 && x.Argument(3).RawValue == 17 && x.Argument(4).Type == 0 && x.Argument(4).RawValue == column;
+        bool Keep(int at) => B(at) is var x && x.Opcode == 0x55 && x.Argument(0).Type == 9 && x.Argument(0).RawValue == 0xFDA && x.Argument(1).Type == 12 && x.Argument(1).RawValue == 0;
+        bool Shown(int minus, int at, uint slot) => B(minus).Opcode == 0x51 && B(minus).Arguments.Select(x => x.RawValue).SequenceEqual(new uint[] { 0xFEB, 0, 1 }) && B(at) is var x && x.Opcode == 0x1f9
+            && x.Argument(0).Type == 9 && x.Argument(0).RawValue == 0xFDA && x.Argument(1).Type == 0 && x.Argument(1).RawValue == slot && x.Argument(2).Type == 9 && x.Argument(2).RawValue == 0xFEB;
+        Require(Cell(0x11CD0, 0x2B10BC, 15) && Keep(0x11CFC) && Cell(0x11D64, 0x2D3018, 15) && Cell(0x11DC8, 0x2D3018, 15) && Keep(0x11DF4) && Shown(0x11E24, 0x11E40, 0x2B)
+            && Cell(0x12040, 0x2B10BC, 16) && Keep(0x1206C) && Cell(0x120D4, 0x2D3018, 16) && Cell(0x12138, 0x2D3018, 16) && Keep(0x12164) && Shown(0x12194, 0x121B0, 0x2C),
+            "BTL 0x1F9@0x11E40/0x121B0 load master column 15/16 of 0x2D3018, or of 0x2B10BC where that is 0, plain with key -1 into slots 43/44");
         // 669F battle frame-sheet animations (BTANINIT kind != 0; offsets of the effective ENG_Patched BTL.BIN 8687a3d9…): 0x249@0x10BA4 loads G3B6E2B[family] divided with key local FED = -1 (0x51@0x10B88) after
         // the kind test 0x61@0x10AD4/0x5A@0x10AF0 (kind 1 takes 0x249@0x10B44 with literal key 0xFF00 instead; no authored kind-1 family exists, so it fails closed).
         Require(B(0x10AB8).Opcode == 0xa0 && B(0x10AD4).Opcode == 0x61 && B(0x10AD4).Argument(1).RawValue == 0x3B6E31 && B(0x10AF0).Opcode == 0x5a && B(0x10AF0).Argument(2).Type == 0 && B(0x10AF0).Argument(2).RawValue == 1
@@ -271,11 +287,12 @@ internal sealed class Sys4CanonicalMapImages
             if (loader != null && loader.HasVariant(id, 0u, true)) continue;
             var prepared = prepareImage(id, true); r.Column9Count++; r.MapPixels += (long)prepared.Width * prepared.Height; r.BattleFacts.Add(new Fact(FactKind.Column9, 0, id, true, 0, prepared)); yield return 0;
         }
-        foreach (var id in writes.Where(w => w.i.Argument(0).RawValue is var g && g >= 0x2D3018 && g < 0x2DB4E8 && (g - 0x2D3018) % 17 == 15).Select(w => unchecked((int)w.i.Argument(1).RawValue)).Where(v => v > 0).Distinct().OrderBy(v => v))
+        foreach (var (site, column) in new[] { (0x11E40, 15u), (0x121B0, 16u) })
+        foreach (var id in MasterColumn(c => c == column).Distinct().OrderBy(v => v))
         {
             if (Sys4CanonicalScriptClosure.AppendUnmounted(id, scripts)) { r.BattlerAppendUnprepared.Add(id); continue; }
             if (loader != null && loader.HasVariant(id, 0u, false)) continue;
-            var prepared = prepareImage(id, false); r.Column15Count++; r.MapPixels += (long)prepared.Width * prepared.Height; r.BattleFacts.Add(new Fact(FactKind.Column15, 0, id, false, 0, prepared)); yield return 0;
+            var prepared = prepareImage(id, false); r.Column15Count++; r.MapPixels += (long)prepared.Width * prepared.Height; r.BattleFacts.Add(new Fact(FactKind.Column15, site, id, false, 0, prepared)); yield return 0;
         }
         completed(r);
     }

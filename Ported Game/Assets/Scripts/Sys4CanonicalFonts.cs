@@ -70,9 +70,14 @@ internal sealed class Sys4CanonicalFonts
         using var facts = Sys4GdiFontFacts953.Begin(true);
         var catalog = observed.Create794(); var graph = new Sys4PreparedNativeFontGraph(Initial, catalog, 0, 1, 1, 0);
         var stage = Startup965.Of(catalog, Initial, loaded, AuthoredFaces, true, true); if (!stage.Sized) return;
-        int text = stage.Prepare(graph)[2][0]; var at = graph.Node(text);
-        var regionFaces = RegionFaces965(catalog, stage.Faces, configured, at.Face);
-        Region965(graph, new Sys4NativeFontTransitionKey(text, 0, at.Size, at.Weight, at.Aspect, at.Face), stage.Sizes, stage.Weights, stage.Aspects, regionFaces);
+        int[][] made = stage.Prepare(graph); int text = made[2][0]; var at = graph.Node(text);
+        void Region(Sys4NativeFontTransitionKey key) => Region965(graph, key, stage.Sizes, stage.Weights, stage.Aspects, RegionFaces965(catalog, stage.Faces, configured, key.Face));
+        // 972: the load starts at the text state of its caller. SAVE.BIN@26D0..273C selects size and weight of the sized nodes and the face 0x279.
+        if (configured.Length > 0 && Present965(catalog, configured[0]))
+        {
+            var sized = graph.Node(made[0][0]); text = new Sys4NativeTextCaller972(sized.Size, configured[0], sized.Weight, sized.Aspect, 0, 0, 0, 0, 0, 0, 0).Walk(graph, Region); at = graph.Node(text);
+        }
+        Region(new Sys4NativeFontTransitionKey(text, 0, at.Size, at.Weight, at.Aspect, at.Face));
     }
     // The startup stage: its inputs, its key and its build, for a session and for the helper alike.
     private sealed class Startup965
@@ -84,12 +89,12 @@ internal sealed class Sys4CanonicalFonts
             var r = new Startup965 { catalog = catalog, initial = initial, authored = authoredFaces.ToArray(), followInit2 = followInit2, prepareCatalog = prepareCatalog };
             r.Sized = followInit2 && prepareCatalog && r.authored.Append(initial.Face).Distinct().Any(f => Found(catalog, f));
             if (!r.Sized) return r;
-            var closure = scripts.ToArray(); var ins = closure.SelectMany(s => s.Script.Instructions).ToArray();
+            var closure = scripts.ToArray(); var ins = closure.SelectMany(s => Sys4ScriptSources953.Plan968(s.Script).FontCommands).ToArray(); // 972: only the font commands are asked for below
             r.Sizes = ins.Where(i => i.Opcode == 0x75 && i.ArgumentCount == 1 && i.Argument(0).Type == 0).Select(i => unchecked((int)i.Argument(0).RawValue)).Distinct().OrderBy(x => x).ToArray();
             r.Weights = ins.Where(i => i.Opcode == 0x2bd && i.ArgumentCount == 1 && i.Argument(0).Type == 0).Select(i => i.Argument(0).RawValue != 0 ? 700 : 0).Distinct().OrderBy(x => x).ToArray();
             r.Aspects = ins.Where(i => i.Opcode == 0x2db && i.ArgumentCount == 1).Select(i => { Require(i.Argument(0).Type == 0, "literal 0x2DB aspect"); return unchecked((int)i.Argument(0).RawValue); }).Distinct().OrderBy(x => x).ToArray();
             // SELFONT.BIN@0x2E68 (config font chooser) selects an enumerated local face string: not cold-preparable, fails closed if reached.
-            Require(closure.Where(s => s.LogicalId != "SELFONT.BIN").SelectMany(s => s.Script.Instructions).Where(i => i.Opcode == 0x1a5).All(i => i.Argument(0).Type == 5 && i.Argument(0).RawValue is 0x279 or 0x27A),
+            Require(closure.Where(s => s.LogicalId != "SELFONT.BIN").SelectMany(s => Sys4ScriptSources953.Plan968(s.Script).FontCommands).Where(i => i.Opcode == 0x1a5).All(i => i.Argument(0).Type == 5 && i.Argument(0).RawValue is 0x279 or 0x27A),
                 "prepared closure 0x1A5 operands are only the configured faces 0x279/0x27A");
             r.Faces = r.authored.Distinct().Where(f => Found(catalog, f)).OrderBy(f => f, StringComparer.Ordinal).ToArray();
             return r;

@@ -53,7 +53,16 @@ internal sealed class Sys4CanonicalVoiceAhead968
     // The voices that the commands from this place on can play, the nearest first. returns: the places behind the calls that led here.
     // known: the event number, or a flag that this script never writes. Such a branch is decided already, so its other side
     // is followed only if the first one has no voice (another script may still write the global before the branch).
-    internal static List<int> Next970(Sys4Script script,int place,Func<int,int>? returns,int count,Func<uint,int?>? known=null)
+    internal static List<int> Next970(Sys4Script script,int place,Func<int,int>? returns,int count,Func<uint,int?>? known=null)=>Follow971(script,place,returns,count,known,VoiceOf);
+    internal static readonly Func<Sys4Instruction,int> VoiceOf=i=>i.Opcode==0xC4&&i.Argument(0).Type==0?unchecked((int)i.Argument(0).RawValue):-1;
+    // 971: the same walk finds the next music and the next pictures. A story writes the picture into a global before its picture routine.
+    internal static readonly Func<Sys4Instruction,int> MusicOf=i=>i.Opcode is 0xB7 or 0xBF&&i.ArgumentCount==1&&i.Argument(0).Type==0&&(int)i.Argument(0).RawValue>0?(int)i.Argument(0).RawValue:-1;
+    internal static readonly Func<Sys4Instruction,int> PictureOf=i=>i.Opcode==0x55&&i.ArgumentCount==2&&i.Argument(0) is {Type:3,RawValue:StoryPicture}&&i.Argument(1).Type==0&&(int)i.Argument(1).RawValue>0?(int)i.Argument(1).RawValue:-1;
+    internal const uint StoryPicture=0xFD41B;
+    // From a place of the running script (its callers are known) or of one that is not running yet.
+    internal List<int> Next971(Sys4Script script,int place,int count,Func<Sys4Instruction,int> pick,bool running)=>Follow971(script,place,running?vm.ReturnPlace970:null,count,Unwritten(script),pick);
+    // pick: the number that one command names, or -1.
+    internal static List<int> Follow971(Sys4Script script,int place,Func<int,int>? returns,int count,Func<uint,int?>? known,Func<Sys4Instruction,int> pick)
     {
         // Kept for the next call: this runs in displayed updates and must not leave garbage.
         var ids=new List<int>();var open=ways??=new Queue<(int Place,int Level)>();var late=lateWays??=new Queue<(int Place,int Level)>();var changed=changedCells??=new HashSet<uint>();open.Clear();late.Clear();changed.Clear();
@@ -75,7 +84,7 @@ internal sealed class Sys4CanonicalVoiceAhead968
         {
             if(open.Count==0){if(late.Count==0||ids.Count>0)break;var other=late.Dequeue();Go(other.Place,other.Level);continue;}
             var (at,level)=open.Dequeue();if(!script.TryGetInstruction(at,out var i))continue;
-            int behind=at+4+i.ArgumentCount*8;
+            int behind=at+4+i.ArgumentCount*8;if(pick(i) is >=0 and var id&&!ids.Contains(id))ids.Add(id);
             switch(i.Opcode)
             {
                 case 0x8C:Branch(i.Argument(0),behind,level);break;
@@ -90,9 +99,6 @@ internal sealed class Sys4CanonicalVoiceAhead968
                 case 0x8F:Branch(i.Argument(0),behind,-1);Go(behind,level);break; // level -1: its end leads to the place behind this call
                 case 0x5:if(level>=0&&returns!=null&&returns(level) is >=0 and var back)Go(back,level+1);break;
                 case 0x1:case 0x2:case 0x9:break; // the script ends
-                case 0xC4:
-                    if(i.Argument(0).Type==0&&unchecked((int)i.Argument(0).RawValue) is var id&&!ids.Contains(id))ids.Add(id);
-                    Go(behind,level);break;
                 default:if(i.Opcode==0x55&&i.Argument(0).Type==3)changed.Add(i.Argument(0).RawValue);Go(behind,level);break;
             }
         }
@@ -101,13 +107,14 @@ internal sealed class Sys4CanonicalVoiceAhead968
     private (string? Name,(int Offset,int Id)[] Plays) Facts(Sys4Script script)
     {
         if(!known.TryGetValue(script,out var facts))
-            known.Add(script,facts=(name(script),script.Instructions.Where(x=>x.Opcode==0xC4&&x.ArgumentCount==1&&x.Argument(0).Type==0).Select(x=>(x.ByteOffset,unchecked((int)x.Argument(0).RawValue))).ToArray()));
+            known.Add(script,facts=(name(script),Sys4CanonicalStoryFacts972.Of(script).Voices));
         return facts;
     }
-    private readonly Dictionary<Sys4Script,HashSet<uint>> written=new Dictionary<Sys4Script,HashSet<uint>>();
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Sys4Script,HashSet<uint>> written=new System.Runtime.CompilerServices.ConditionalWeakTable<Sys4Script,HashSet<uint>>();
+    internal static HashSet<uint> WrittenOnce971(Sys4Script script)=>written.GetValue(script,s=>Written970(s)); // a script never changes
     private Func<uint,int?> Unwritten(Sys4Script script)
     {
-        if(!written.TryGetValue(script,out var cells))written.Add(script,cells=Written970(script));
+        var cells=WrittenOnce971(script);
         return cell=>cell!=Event&&cells.Contains(cell)?null:Global(cell); // a story names the event after itself at its end
     }
     // The globals that a command of the script names as anything but a source.
@@ -119,7 +126,7 @@ internal sealed class Sys4CanonicalVoiceAhead968
         return cells;
     }
     // Commands of a story after which some time passes: text, its wait, a picture, a transition, a pause, a menu.
-    private static bool Waits970(uint opcode)=>opcode is 0x6E or 0x196 or 0x72 or 0x21C or 0x28 or 0xC8 or 0x3;
+    internal static bool Waits970(uint opcode)=>opcode is 0x6E or 0x196 or 0x72 or 0x21C or 0x28 or 0xC8 or 0x3;
     private void Before(Sys4Script script,Sys4Instruction i)
     {
         bool play=i.Opcode is 0xC4 or 0x1BD or 0x2C0,entered=!ReferenceEquals(script,last);if(!play&&!entered&&!Waits970(i.Opcode)||!play&&!entered&&!history&&ReferenceEquals(i,asked))return; // a pause in a loop asks once

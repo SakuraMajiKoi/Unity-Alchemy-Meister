@@ -47,6 +47,7 @@ Historical details and superseded claims remain in [the archived instructions](.
 
 - `Original Translated Game/` is immutable: no modification, rename, deletion, extraction into it, patching, reformatting or bulk processing. Inspection is read-only; execution must be demonstrably non-mutating.
 - User grants read-only research/runtime access to all original game files, including necessary parsing/decoding. Older MVB010-only permission and per-file prompts are superseded; do not inspect unrelated content.
+- User decision 2026-12-26: reading anything in the workspace, user session logs included, needs no permission. This widens no write or run permission; the limits for AppData and the backed-up `- Copy` sibling below stay.
 - This permission does not authorize original processes that can modify installed/AppData saves, or waive content quarantine and isolated-process restrictions.
 - `Ported Game/Original Game/` is replaceable, read-only, ignored runtime input. Never patch, reorganize or use it for generated outputs.
 - `Original Save Games/` is immutable native-format evidence. Inspect/copy bytes only; never overwrite, migrate in place, use it as a writable save root or write tests into it.

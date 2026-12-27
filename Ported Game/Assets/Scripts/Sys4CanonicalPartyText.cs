@@ -36,6 +36,42 @@ internal static class Sys4CanonicalPartyText
         internal bool AuthorsFace;
         internal readonly SortedSet<string> UiStrings=new(StringComparer.Ordinal);
         internal int[] HistoryReplaySizes=Array.Empty<int>();
+        private volatile Steps971? steps;
+        // Once, after the plan is complete. Read only.
+        internal Steps971 Steps=>steps??=new Steps971(this);
+    }
+    // 971: what the text preparation of a plan asks for, in its order, decided once: a text whose characters all occur in earlier shown texts has
+    // nothing left to prepare (Sys4NativeAdvText.Coverage953) and is only counted. Holds only while no text is refused; Plain says that none can be.
+    internal sealed class Steps971
+    {
+        internal sealed class Part{internal string[] Shows=Array.Empty<string>();internal (string? Base,string Reading)[] Rubies=Array.Empty<(string?,string)>();internal int Shown,Held;}
+        internal readonly Part[] Scripts;internal readonly string[] Ui;internal readonly int UiHeld;internal readonly bool Plain=true;
+        internal Steps971(Plan plan)
+        {
+            var known=new Dictionary<string,Sys4PreparedTextTokens940>(StringComparer.Ordinal);var codes=new HashSet<uint>();var accepted=false;var plain=true;
+            Sys4PreparedTextTokens940 Tokens(string text)
+            {
+                if(known.TryGetValue(text,out var made))return made;known.Add(text,made=new Sys4PreparedTextInput940(Sys4TextEncoding.ShiftJis.GetBytes(text)).Parsed);
+                foreach(var t in made.Tokens)if(t.Truncated||!t.Wide&&(t.Code<0x20||t.Code==0x7f))plain=false;return made;
+            }
+            bool Holds(string text){var tokens=Tokens(text).Tokens;if(!accepted)return false;foreach(var t in tokens)if(!codes.Contains(t.Code))return false;return true;}
+            Scripts=plan.Scripts.Select(script=>
+            {
+                var part=new Part();var shows=new List<string>();var rubies=new List<(string?,string)>();
+                foreach(var i in script.Instructions)
+                    if(i.Opcode==0x6e&&i.ArgumentCount==2&&i.Argument(1).Type==2&&script.TryGetDataString(i.Argument(1).RawValue,out var text))
+                    {
+                        part.Shown++;if(Holds(text!)){part.Held++;continue;}
+                        shows.Add(text!);accepted=true;foreach(var t in Tokens(text!).Tokens)codes.Add(t.Code);
+                    }
+                foreach(var i in script.Instructions)
+                    if(i.Opcode==0x196&&i.ArgumentCount==3&&i.Argument(1).Type==2&&i.Argument(2).Type==2&&script.TryGetDataString(i.Argument(1).RawValue,out var shown)&&script.TryGetDataString(i.Argument(2).RawValue,out var reading))
+                    {var held=Holds(shown!);if(held)part.Held++;rubies.Add((held?null:shown,reading!));}
+                part.Shows=shows.ToArray();part.Rubies=rubies.ToArray();return part;
+            }).ToArray();
+            var ui=new List<string>();foreach(var text in plan.UiStrings)if(Holds(text))UiHeld++;else ui.Add(text);
+            Ui=ui.ToArray();Plain=plain;
+        }
     }
     internal const int FellowResource=17527;
     private static void Require(bool ok,string why){if(!ok)throw new InvalidOperationException("Party text preparation: "+why);}

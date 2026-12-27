@@ -58,10 +58,11 @@ internal sealed class Sys4PreparedNativeDirectTextState
             ids.Add(grouped953+1);
         }
     }
-    internal Sys4GlyphPacketSelection937.Snapshot SelectPackets(byte[] raw,int size,int aspect,bool query,int index,int pitch,uint box)
+    internal Sys4GlyphPacketSelection937.Snapshot SelectPackets(byte[] raw,int size,int aspect,bool query,int index,int pitch,uint box)=>SelectPackets(raw,new Sys4GdiFontFacts953.Record(raw),size,aspect,query,index,pitch,box);
+    internal Sys4GlyphPacketSelection937.Snapshot SelectPackets(byte[] raw,Sys4GdiFontFacts953.Record record,int size,int aspect,bool query,int index,int pitch,uint box)
     {
         if(!sources.SourceSetupAllowed)throw new InvalidOperationException("Packet index selection requires inactive source setup.");
-        var record=new Sys4GdiFontFacts953.Record(raw);var key=(record,size,aspect,query,query?index:0,query?pitch:0,query?box:0u);
+        var key=(record,size,aspect,query,query?index:0,query?pitch:0,query?box:0u);
         if(!selections.TryGetValue(key,out var selection)){selection=new PacketSelection();selections.Add(key,selection);}
         bool Matches(Sys4PreparedNativeDirectGlyph p)=>query?p.MatchesQuery(raw,size,aspect,0,index,pitch,box):p.MatchesBase(raw,size,aspect,0);
         PacketIndexQueries++;
@@ -227,31 +228,47 @@ internal sealed class Sys4PreparedNativeDirectText:ISys4PreparedNativeTextComman
             throw new ArgumentException("Direct text requires inactive same VM/source/pool/writer owner and proven aspect/effect.");
         this.vm=vm;this.sources=sources;this.writer=writer;this.shared=shared;this.baseFont=baseFont;
         requested=requestedSize;aspect=native313D0;effect=nativeEffect;familyIndex=existingFamilyIndex;extentMode=blankExtentMode;this.referenceAdvance=referenceAdvance;this.fontSession=fontSession;this.fontNode=fontNode;
-        var raw=baseFont.CopySelectedLogFont();rawHeight=BitConverter.ToInt32(raw,0);weight=BitConverter.ToInt32(raw,16);
-        var length=Array.IndexOf(raw,(byte)0,28,32)-28;face=Sys4TextEncoding.ShiftJis.GetString(raw,28,length);
+        var font971=Selected971.Of(baseFont);var raw=font971.Raw;rawHeight=font971.Height;weight=font971.Weight;face=font971.Face;
         if(fontSession!=null)
         {
-            var node=fontSession.PreparedNode(fontNode);var ansiFace=new byte[length];Buffer.BlockCopy(raw,28,ansiFace,0,length);
-            if(node.History.FindPrimary(ansiFace)!=familyIndex||node.Layout.ReferenceAdvance!=referenceAdvance||node.Layout.ReferenceAscent!=referenceAscent||node.Gdi.MetricWord(4,4)!=baseFont.Ascent)
+            var node=fontSession.PreparedNode(fontNode);
+            if(font971.Family(node.History)!=familyIndex||node.Layout.ReferenceAdvance!=referenceAdvance||node.Layout.ReferenceAscent!=referenceAscent||node.Gdi.MetricWord(4,4)!=baseFont.Ascent)
                 throw new ArgumentException("Native direct profile must use selected history and owned base/reference metrics.");
         }
         baselineAscent=aspect==1?referenceAscent:baseFont.Ascent;
         styleEpoch=vm.TextState.StyleChangeCount;faceEpoch=vm.TextState.FontFaceSetCount;weightEpoch=vm.TextState.FontWeightSetCount;effectEpoch=vm.TextState.NativeField55CSetCount;aspectEpoch=vm.TextState.NativeField313D0SetCount;
-        SelectPackets(raw);
+        SelectPackets(font971);
         if(requested<1||requested>4096||familyIndex<1||familyIndex>4094||selectedPackets.Count==0||
-            !(fontSession==null?Current():fontSession.KnowsTextProfile(fontNode,effect,raw,requested,aspect,weight,face)))
+            !(fontSession==null?Current():fontSession.KnowsTextProfile(fontNode,effect,raw,requested,aspect,weight,face,ref font971.Proven)))
             throw new ArgumentException("Captured direct profile must match current logical/native font and existing history.");
     }
-    private void SelectPackets(byte[] raw)
+    // 971: what every profile reads out of its base font, once per font object. A font, its selected record, a family history and a layout never
+    // change after they are made; Raw and the ANSI name stay in here and are only read.
+    private sealed class Selected971
+    {
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Sys4PreparedNativeFont,Selected971> known=new();
+        internal static Selected971 Of(Sys4PreparedNativeFont font)=>known.GetValue(font,f=>new Selected971(f.CopySelectedLogFont()));
+        internal readonly byte[] Raw;internal readonly Sys4GdiFontFacts953.Record Record;internal readonly int Height,Weight;internal readonly string Face;private readonly byte[] ansi;
+        internal Sys4PreparedNativeFontLayout? Proven; // the last layout whose selected record was compared with Raw and is the same
+        private sealed class Asked{internal readonly Sys4PreparedNativeFontFamilyHistory History;internal readonly int Family;internal Asked(Sys4PreparedNativeFontFamilyHistory history,int family){History=history;Family=family;}}
+        private volatile Asked? asked971;
+        private Selected971(byte[] raw)
+        {
+            Raw=raw;Record=new Sys4GdiFontFacts953.Record(raw);Height=BitConverter.ToInt32(raw,0);Weight=BitConverter.ToInt32(raw,16);
+            var length=Array.IndexOf(raw,(byte)0,28,32)-28;Face=Sys4TextEncoding.ShiftJis.GetString(raw,28,length);ansi=new byte[length];Buffer.BlockCopy(raw,28,ansi,0,length);
+        }
+        internal int Family(Sys4PreparedNativeFontFamilyHistory history){var last=asked971;if(last==null||!ReferenceEquals(last.History,history))asked971=last=new Asked(history,history.FindPrimary(ansi));return last.Family;}
+    }
+    private void SelectPackets(Selected971 font)
     {
         var node=fontSession?.PreparedNode(fontNode);
-        selectedPackets=shared.SelectPackets(raw,requested,aspect,node!=null,node?.CatalogIndex??0,node?.CatalogPitch??0,node==null?0u:unchecked((uint)node.Layout.ReadIntReferenceBox()));
+        selectedPackets=shared.SelectPackets(font.Raw,font.Record,requested,aspect,node!=null,node?.CatalogIndex??0,node?.CatalogPitch??0,node==null?0u:unchecked((uint)node.Layout.ReadIntReferenceBox()));
     }
     // Script-load boundary: select packets appended to the shared pool since the last scan (same matching rule; existing selections unchanged).
     internal void SelectAppendedPackets()
     {
         if(drawing||!sources.SourceSetupAllowed)throw new InvalidOperationException("Inactive direct text owner required to select appended packets.");
-        SelectPackets(baseFont.CopySelectedLogFont());
+        SelectPackets(Selected971.Of(baseFont));
     }
     public bool IsOwnedBy(Sys4Vm owner,Sys4NativeSurfaceGeometryRegistry table)=>ReferenceEquals(owner,vm)&&ReferenceEquals(table,sources);
     internal bool IsBoundToFontSession(Sys4PreparedNativeFontSession owner,int node,int nativeEffect)=>ReferenceEquals(owner,fontSession)&&fontNode==node&&effect==nativeEffect;

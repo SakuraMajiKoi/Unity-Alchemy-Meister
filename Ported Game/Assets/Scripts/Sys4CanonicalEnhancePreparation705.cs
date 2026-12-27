@@ -24,8 +24,8 @@ internal static class Sys4CanonicalEnhancePreparation705
   // Remaining three loads use the already-prepared ordinary item-icon bank.
   Match(0x788C,0x61,(12,1),(3,0x2DB4E8),(9,8833));Match(0x7FA0,0x61,(12,1),(3,0x2DB4E8),(3,0x2D2846));Match(0x8274,0x61,(12,1),(3,0x2DB4E8),(9,8833));
   var ids=new SortedSet<int>();
-  foreach(var source in scripts.Values)foreach(var i in source.Script.Instructions)
-   if(i.Opcode==0x55&&i.ArgumentCount==2&&i.Argument(0).Type==3&&i.Argument(0).RawValue==GridAsset&&i.Argument(1).Type==0&&unchecked((int)i.Argument(1).RawValue)>0)
+  foreach(var source in scripts.Values)foreach(var i in Sys4ScriptSources953.Plan968(source.Script).LiteralWrites)
+   if(i.Argument(0).RawValue==GridAsset&&unchecked((int)i.Argument(1).RawValue)>0)
     ids.Add(unchecked((int)i.Argument(1).RawValue));
   if(ids.Count==0)throw new InvalidOperationException("Enhance705 lacks authored clothing grid producers");
   return ids.ToArray();

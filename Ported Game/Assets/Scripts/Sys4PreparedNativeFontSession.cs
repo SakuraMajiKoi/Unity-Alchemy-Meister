@@ -414,11 +414,13 @@ internal sealed class Sys4PreparedNativeFontSession:ISys4PreparedNativeFontSelec
   shared.ApplyFontRebuild(node.Layout);CurrentNode=next;CurrentHistory=node.History;RebuildGeneration++;return true;
  }
  internal Sys4PreparedNativeFontNode PreparedNode(int id)=>graph.Node(id);
- internal bool KnowsTextProfile(int id,int nativeEffect,byte[] raw,int size,int nativeAspect,int nativeWeight,string selectedFace)
+ // 971 proven: the layout that these raw bytes were last found equal to; layouts never change.
+ internal bool KnowsTextProfile(int id,int nativeEffect,byte[] raw,int size,int nativeAspect,int nativeWeight,string selectedFace,ref Sys4PreparedNativeFontLayout? proven)
  {
   if((uint)id>=(uint)graph.Count||(uint)nativeEffect>3)return false;var node=graph.Node(id);
   if(node.Size!=size||node.Weight!=nativeWeight||node.Aspect!=nativeAspect||!string.Equals(node.Face,selectedFace,StringComparison.Ordinal))return false;
-  for(var b=0;b<60;b++)if(node.Layout.ReadByte(b)!=raw[b])return false;return true;
+  if(ReferenceEquals(node.Layout,proven))return true;
+  for(var b=0;b<60;b++)if(node.Layout.ReadByte(b)!=raw[b])return false;proven=node.Layout;return true;
  }
  internal bool IsCurrentTextProfile(int id,int nativeEffect)=>!changing&&EpochCurrent&&id==CurrentNode&&nativeEffect==vm.TextState.NativeField55C;
  internal void PrepareTextProfile(int id,int nativeEffect,Sys4PreparedNativeDirectText profile)

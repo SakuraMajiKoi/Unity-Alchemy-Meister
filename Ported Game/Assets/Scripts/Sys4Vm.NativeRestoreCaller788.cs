@@ -23,6 +23,7 @@ internal sealed class Sys4NativeRestoreCaller788
     // 964: the graphics device belongs to the process, not to a save. Native writes the shader level B614 only when the
     // window starts (484DF0, then 481D70 from 4067D0); the load 40FAA0 calls neither, so the loaded game keeps the level.
     internal (byte[] Alpha201,byte[] Blur203)? Effects964 {get;set;}
+    internal Sys4NativeTextCaller972? Text972 {get;set;} // null: a caller without a native text object
     private readonly uint[]? viewMatrix;
     internal Sys4NativeRestoreCaller788(uint flags,uint random,ulong time,int count,int skip,int? root,
         Sys4NativeInputCallbacks.Snapshot788? callbacks,Sys4NativeDeviceInput.Snapshot788? device,uint[]? matrix,Sys4NativeScriptLoadGuard.Snapshot797? scriptGuard797=null,
@@ -65,8 +66,9 @@ public sealed partial class Sys4Vm
         }
         return new Sys4NativeRestoreCaller788(NativeHostFlagsA5198,RandomState,TimerState.VirtualTimeMilliseconds,
             InputState.NativeActionCount,TextState.NativeField13DC,TryReadNativeInitialRootRun(out int root)?root:null,
-            _nativeInputCallbacks?.Capture788(budget),device?.Capture788(budget),matrix,nativeScriptLoadGuard?.Capture797(),NativeHostField635D8,NativeHostCallbackQueueCount,NativeHostCallbackActive,nativeAdvText?.Config.Capture819(),InteractiveMessageWaits,MessageWindowAlpha,NativeField59390,TextState.NativeField7207C,TextState.NativeField73D14,MouseRegionState.CaptureNativeLoadCaller886(),new Sys4NativeRestorePointer886(InputState)){Effects964=_nativeSurfaceTransitionQueue?.Effects964};
+            _nativeInputCallbacks?.Capture788(budget),device?.Capture788(budget),matrix,nativeScriptLoadGuard?.Capture797(),NativeHostField635D8,NativeHostCallbackQueueCount,NativeHostCallbackActive,nativeAdvText?.Config.Capture819(),InteractiveMessageWaits,MessageWindowAlpha,NativeField59390,TextState.NativeField7207C,TextState.NativeField73D14,MouseRegionState.CaptureNativeLoadCaller886(),new Sys4NativeRestorePointer886(InputState)){Effects964=_nativeSurfaceTransitionQueue?.Effects964,Text972=CallerText972()};
     }
+    private Sys4NativeTextCaller972? CallerText972()=>nativeFontCommands is Sys4PreparedNativeFontSession?Sys4NativeTextCaller972.Of(TextState,nativeAdvLayouts):null;
     internal void RequireNativeRestoreCallerUnchanged788(Sys4NativeRestoreCaller788 snapshot,Sys4Script source,Sys4Instruction at,
         Sys4NativeDeviceInput? device,Sys4PreparedConfiguredViewHost? view)
     {
@@ -93,6 +95,7 @@ public sealed partial class Sys4Vm
             throw new InvalidOperationException("Native restore caller message close state changed during preparation.");
         if(snapshot.Mouse886!=null&&!snapshot.Mouse886.Matches(MouseRegionState)||snapshot.Pointer886.HasValue&&!snapshot.Pointer886.Value.Matches(InputState))
             throw new InvalidOperationException("Native restore caller mouse/pointer changed during preparation.");
+        if(!Equals(snapshot.Text972,CallerText972()))throw new InvalidOperationException("Native restore caller text state changed during preparation.");
     }
     internal Sys4NativeDeviceInput BindNativeRestoreCaller788(Sys4NativeRestoreCaller788 snapshot)
     {

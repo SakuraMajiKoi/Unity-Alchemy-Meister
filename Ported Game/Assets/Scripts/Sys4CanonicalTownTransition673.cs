@@ -26,7 +26,7 @@ internal static class Sys4CanonicalTownTransition673
             if(i.Argument(0).Type==0)result.Add(((int)i.Argument(0).RawValue,i.Opcode==0x249));
         // SIINIT's background and 30 location overlays. Marker graphics use master column7 (same source as map unit graphics).
         foreach(var r in scripts.Values)
-        foreach(var i in r.Script.Instructions.Where(i=>i.Opcode==0x55&&i.ArgumentCount==2&&i.Argument(0).Type==3&&i.Argument(1).Type==0))
+        foreach(var i in Sys4ScriptSources953.Plan968(r.Script).LiteralWrites)
         {
             var g=i.Argument(0).RawValue;var id=unchecked((int)i.Argument(1).RawValue);
             if(id>0&&(g==0x13EACC||g>=0x13EACF&&g<0x13EAED||g>=0x2B10BC&&g<0x2B570C&&(g-0x2B10BC)%17==7))result.Add((id,false));
@@ -53,8 +53,8 @@ internal static class Sys4CanonicalTownTransition673
         var ids=new SortedSet<int>(Sys4CanonicalLoopMusicPreparation.Collect(map));
         ids.UnionWith(Sys4CanonicalLoopMusicPreparation.Collect(town));
         foreach(var s in scripts.Values)
-        foreach(var i in s.Script.Instructions)
-            if(i.Opcode==0x55&&i.ArgumentCount==2&&i.Argument(0).Type==3&&i.Argument(0).RawValue==cell&&i.Argument(1).Type==0)
+        foreach(var i in Sys4ScriptSources953.Plan968(s.Script).LiteralWrites)
+            if(i.Argument(0).RawValue==cell)
                 ids.Add(unchecked((int)i.Argument(1).RawValue));
         return ids.ToArray();
     }

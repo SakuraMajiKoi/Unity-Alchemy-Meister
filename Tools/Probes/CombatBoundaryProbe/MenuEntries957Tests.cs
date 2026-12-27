@@ -153,10 +153,10 @@ internal static class MenuEntries957Tests
         Console.WriteLine((failures.Count==0?"PASS":"FAIL")+"957_MENU_EQUIVALENCE compared="+compared+" failures="+failures.Count);
         if(failures.Count!=0)throw new InvalidDataException("Menu equivalence 957:\n"+string.Join("\n",failures));
     }
-    internal static void Restore(string root,string output,int slot,Action<Sys4CanonicalRestoreClient832,int> use,Action<Sys4CanonicalSession>? beforeFirst962=null,bool sceneSafety964=false)
+    internal static void Restore(string root,string output,int slot,Action<Sys4CanonicalRestoreClient832,int> use,Action<Sys4CanonicalSession>? beforeFirst962=null,bool sceneSafety964=false,string? fixture972=null)
     {
         Directory.CreateDirectory(output);
-        string fixture="Ported Game\\Saves\\NativeImport710\\InputsA\\SAVE\\SAVE"+slot.ToString("00")+".DAT";
+        string fixture=fixture972??"Ported Game\\Saves\\NativeImport710\\InputsA\\SAVE\\SAVE"+slot.ToString("00")+".DAT";
         RestoreSession788Tests.Run(root,output,true,true,owned832:true,fixture907:fixture,live946:(prep,caller,music,sound,files,catalog,_)=>
         {
             string empty=Path.Combine(output,"Listing");Directory.CreateDirectory(empty);var watch=System.Diagnostics.Stopwatch.StartNew();var costs=new Sys4CanonicalLoadCosts934();
@@ -183,7 +183,7 @@ internal static class MenuEntries957Tests
         internal double Worst{get;private set;}
         // Passes above the 60 FPS goal, with their split: script work or presentation, the longest single instruction, collector and compiler time.
         internal const double Goal=16.67;
-        internal readonly List<string> Slow=new();internal string Label="";
+        internal readonly List<string> Slow=new();internal string Label="";internal List<(string At,double Ms)>? Passes972;
         private long instructionAt,longest;private string running="",longestName="";
         private void Clock(Sys4Script source,Sys4Instruction i)
         {
@@ -199,7 +199,7 @@ internal static class MenuEntries957Tests
             var tick=client.Game.Tick(client.Game.CanonicalWorkPending?default:client.Session.RestoreInputBridge834!.Observe(input));var t=tick.Trace;EndInstruction(System.Diagnostics.Stopwatch.GetTimestamp());double script=clock.Elapsed.TotalMilliseconds;
             if(tick.Status!=GameTickStatus.Advanced)throw new Stopped("stopped "+t.ActiveScriptName+"/"+t.StopByteOffset.ToString("X")+"/"+t.StopLabel+" via "+string.Join(">",seen.TakeLast(6)));
             if(!client.Game.CanonicalWorkPending)client.Game.PresentCanonicalFrame();
-            double all=clock.Elapsed.TotalMilliseconds;Worst=Math.Max(Worst,all);
+            double all=clock.Elapsed.TotalMilliseconds;Worst=Math.Max(Worst,all);Passes972?.Add((from+">"+t.ActiveScriptName+"@"+t.StopByteOffset.ToString("X"),all));
             if(all>Goal)Slow.Add(Label+" "+from+">"+t.ActiveScriptName+"@"+t.StopByteOffset.ToString("X")+" ms="+all.ToString("F1")+" script="+script.ToString("F1")+" present="+(all-script).ToString("F1")+" instructions="+t.FrameExecutedInstructionCount+" longest="+longestName+" "+(longest*1000.0/System.Diagnostics.Stopwatch.Frequency).ToString("F1")
                 +" nativePresent="+((Sys4RasterTiming.PresentTicks-shown)*1000.0/System.Diagnostics.Stopwatch.Frequency).ToString("F1")+" images="+((images==null?0:images.OnDemandMilliseconds+images.AdoptedMilliseconds)-prepared).ToString("F1")+" gc="+(GC.CollectionCount(0)+GC.CollectionCount(1)+GC.CollectionCount(2)-before)+"/full"+(GC.CollectionCount(2)-full)+" pause="+(GC.GetTotalPauseDuration()-pause).TotalMilliseconds.ToString("F1")+" jit="+(System.Runtime.JitInfo.GetCompilationTime()-jit).TotalMilliseconds.ToString("F1")+"/"+(System.Runtime.JitInfo.GetCompiledMethodCount()-methods));
             if(t.FrameExecutedInstructionCount==0||Sys4CanonicalFrameHost.IsBlockedHostPass(t))Thread.Sleep(1);

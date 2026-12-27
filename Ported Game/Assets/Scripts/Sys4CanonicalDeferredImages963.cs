@@ -152,14 +152,16 @@ internal sealed class Sys4CanonicalDeferredImages963
     // 964: the pictures of a place that the scripts have just chosen, on one worker. Their commands take the finished pixels as
     // above. A new choice forgets what the former one left unused; that is then decoded at its command as before.
     private Task? place964;private int placeNumber964;private Planned[] placed964=Array.Empty<Planned>();
-    internal int PlaceAhead964(IReadOnlyCollection<int> ids)
+    // 972: units names pictures of which only the ordinary form is wanted (the party menu); the map loads the divided one itself.
+    internal int PlaceAhead964(IReadOnlyCollection<int> ids,IReadOnlyCollection<int>? units=null)
     {
         if(stopped)return 0;
+        bool Wanted(Planned p)=>ids.Contains(p.Resource)||units!=null&&!p.Divided&&p.Key==0&&units.Contains(p.Resource);
         int number=Interlocked.Increment(ref placeNumber964);
         foreach(var p in placed964)
-            if(!p.Adopted&&p.Decoded.IsValueCreated&&!ids.Contains(p.Resource))
+            if(!p.Adopted&&p.Decoded.IsValueCreated&&!Wanted(p))
                 pending[(p.Resource,p.Key,p.Divided)]=order[p.Index]=new Planned(this,p.Index,p.Resource,p.Key,p.Divided,p.Physical);
-        var chosen=placed964=order.Where(p=>p!=null&&ids.Contains(p.Resource)).Select(p=>p!).ToArray();
+        var chosen=placed964=order.Where(p=>p!=null&&Wanted(p)).Select(p=>p!).ToArray();
         if(chosen.Length==0)return 0;
         var before=place964;
         place964=Task.Run(()=>

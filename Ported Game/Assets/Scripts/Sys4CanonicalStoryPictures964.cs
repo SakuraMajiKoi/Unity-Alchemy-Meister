@@ -49,7 +49,7 @@ internal sealed class Sys4CanonicalStoryPictures964
     {
         if(session.Cold.Loader!.HasVariant(id,key,divided))return;
         long began=System.Diagnostics.Stopwatch.GetTimestamp();
-        if(session.SceneSafety964 is{Active:true} safety)safety.Picture(id,key,divided);else session.Cold.Images!.Prepare(id,key,divided,session.Keys.Next());
+        if(session.SceneSafety964 is{Active:true} safety)safety.Picture(id,key,divided);else{session.StoryAhead971?.Join(id);session.Cold.Images!.Prepare(id,key,divided,session.Keys.Next());}
         Pictures++;PictureWorstMilliseconds=Math.Max(PictureWorstMilliseconds,(System.Diagnostics.Stopwatch.GetTimestamp()-began)*1000.0/System.Diagnostics.Stopwatch.Frequency);
     }
 }

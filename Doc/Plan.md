@@ -10,9 +10,34 @@ Current route to functional saving (2026-12-26, sessions 946 to 969). L5 passes 
 6. One build that saves, exits, restarts and loads (L5): passes remain CodexLoad960B, 963B and 964F in their recorded test-raster/private-desktop scope. The 965A/966A focused player runs do not establish another restart.
 7. Save UI and user acceptance (L6): open. The 965A user test covers only load, save to a different state, and load that state; slot 66/story choice, sound details and other menus were not tested. 966A was not tried by the user.
 
+## 972A status (27 December 2026)
+
+`CodexLoad972A`, Unity 6000.5.8f1, assembly SHA-256 `8aac26eb655b1b70e520c50954d14b4b7e538556cc7a920ea13e55efe1ed3062`. Seventeen patches on commit `6285791`, 80 files (27 new), uncommitted; manifest version 14, 410 files. Root start file `Play Development Saves 972A.cmd` (SHA-256 `2a04c9ce98fd23c8ef2653aca269f1cb1aa7e9bc8c9001e1a01d9f7539dcb50b`); 971A is archived. **No user result for 972A.** Record: `Tools/Artifacts/Save972Chain/milestone972A.json`.
+
+New:
+
+- The text state of the calling session is kept over a load, so a loaded story shows its text as before (`Tools/Artifacts/Save972Text`). Repairs the user's 971A mismatch.
+- The party page opens on a combat map entered after a Town load (`Save972Party`, patches 1 and 2). Repairs the stop of 970A.
+- Pictures of a joint attack of two units (`Save972Party`, patches 3 and 4). Headless only, original save 142.
+- Shorter loads (`Save972Load`, with `Save971Load/971-2-texts`).
+- Story entries prepared ahead in the Town (`Save972Ahead`). Headless only: SC0510 207 to about 16 ms, SC1010 209 to about 16 to 18, SC1100 40 to about 17 to 20.
+
+Evidence: focused headless lanes, one Unity build, six player routes, one run each, test raster library and private desktop. PASS: TownA, MenuLoadA, StoryA, StoryUserA, MapPartyA. **FAIL: StoryLoadA** (registry a97ce7f1fe55260375b91df2): the test driver is not named in `Sys4CanonicalRestoreLive835.Stopped`; what came before the return to the Title was right.
+
+Times: start 8.78 s; first load 1.82 s, reload 1.78 s, menu loads 1.78 and 1.77 s, below the 1.98 s target; save 1.59 s; party page on the map 200 and 158 ms. Loads of story saves from the Title 2.17 and 2.31 s: target missed. Frames: FB-663 to FB-701.
+
+Limits:
+
+- Not run in a player: return to the Title out of a story, load of a story save made by the port, joint attack, a story entered by a real Town row with the look-ahead.
+- Over 33 ms in a player: entering the map 134.9 ms, deployment up to 163.8, one move 18 updates and 1552 ms in all (953 ms of it lock time of the test raster library), first party page on the map 41.8; saving inside a story up to 71.7. Headless the first full battle scene has updates up to 751 ms.
+- Refused as before: a load out of a story, New Game sessions, saves after day 30, a proportional font with a story save at an opening bracket (313D8).
+- No comparison with the original; shipped raster library not measured. No L6, C3, performance or broad Save/Load acceptance; no broad suite. C3 stays OPEN.
+
+Next actionable step: (1) the user's test of 972A; a mismatch comes first. (2) Account the map stalls (entering, deployment, move) in the player, then repair. (3) Name Drive972 in `Sys4CanonicalRestoreLive835.Stopped`, then StoryLoadA again with the next build and a story by a real Town row. (4) Loads of story saves below 1.98 s, then the frames of saving inside a story. (5) Font change 0x75@6F3C, font 313D8, the refused saves and loads, missing voices. (6) The two combat mismatches of 970A when the user says so.
+
 ## 971A status (26 December 2026)
 
-`CodexLoad971A`, Unity 6000.5.8f1, assembly SHA-256 `d3011edf0989bcfd66120d7c178a9576790c243cffcbb082e026a14b06094549`. Thirteen patches on commit `d7e11da`, 46 files (14 new), uncommitted; manifest version 13, 379 files. Root start file `Play Development Saves 971A.cmd` (SHA-256 `1a8dcc41a4be8c724d78945da7701684b6558367011623aab6e09dbd89169313`); 970A is archived. **The user has not tested 971A.** Record: `Tools/Artifacts/Save971Chain/milestone971A.json`.
+`CodexLoad971A`, Unity 6000.5.8f1, assembly SHA-256 `d3011edf0989bcfd66120d7c178a9576790c243cffcbb082e026a14b06094549`. Thirteen patches on commit `d7e11da`, 46 files (14 new), now commit `6285791`; manifest version 13, 379 files. Former root start file `Play Development Saves 971A.cmd`, now archived (SHA-256 `1a8dcc41a4be8c724d78945da7701684b6558367011623aab6e09dbd89169313`); 970A is archived. **User result, 26 December: a load of a story save returns to the same message, but the story text is wrong and nearly unreadable: FAIL (repaired in 972A, user confirmation open). A load is not offered inside a story, outside it works: fine for the user.** Record: `Tools/Artifacts/Save972Status/user-report-971A-story-text.json`, `Tools/Artifacts/Save971Chain/milestone971A.json`.
 
 New:
 
@@ -28,10 +53,10 @@ Limits:
 
 - Saving inside a story and the movie failure ran headless only. The line wrap ran in a player in one story at font size 22; its event (SC1010, 1019) was put in place by test state.
 - Refused as before: a load out of a story, saves of a story in another state than the two named, New Game sessions, the automatic save of ALLMAP.
-- Not proved: the text size of the first message after a load of a story save (24 in the port, the following ones 22). Open: the choice box of original save 62 differs from the port.
+- Wrong: the text state after a load of a story save (size 24 instead of 22, colour, weight, spacing), repaired in 972A. Open: the choice box of original save 62 differs from the port.
 - No comparison with the original; shipped raster library not measured. No L6, C3, performance or broad Save/Load acceptance; no broad suite. C3 stays OPEN.
 
-Next actionable step: (1) the user's test of 971A; a mismatch comes first. (2) Build 972: story look-ahead (`Tools/Artifacts/Save971Frames/wip-story-ahead/`), load time by the ranking in `Tools/Artifacts/Save971Load/state.txt`, text patch 971-2 after four or more quiet timing pairs, font change 0x75@6F3C. (3) The two combat mismatches of 970A when the user says so.
+Former next step (see 972A): (1) the user's test of 971A; a mismatch comes first. (2) Build 972: story look-ahead (`Tools/Artifacts/Save971Frames/wip-story-ahead/`), load time by the ranking in `Tools/Artifacts/Save971Load/state.txt`, text patch 971-2 after four or more quiet timing pairs, font change 0x75@6F3C. (3) The two combat mismatches of 970A when the user says so.
 
 ## 970A status (26 December 2026)
 
@@ -46,6 +71,8 @@ New:
 - CONFIG inside a story (opcodes 0x82 and 0x83).
 
 Evidence: focused headless lanes, one Unity build and three player routes (TownA, StoryA, MenuLoadA), each PASS, on the test raster library and a private desktop. Times: `Doc/LoadingTimeTargets.md` (start 8.71 s, loads 2.56 to 2.72 s, target 1.98 s missed). Frames: FB-645 to FB-652; over 33 ms after a load: SC1100.BIN@1B2D8 49.6 ms, TOWN.BIN@BAC 44.5 ms, FELLOW.BIN@EC0 42.0 ms.
+
+User report, confirmed 26 December: 970A stopped on the combat map when the party menu was opened (FELLOW.BIN@88AC). Repaired in 972A, user confirmation open. Record: `Tools/Artifacts/Save972Status/user-report-970A-party-menu-stop.json`.
 
 Limits:
 

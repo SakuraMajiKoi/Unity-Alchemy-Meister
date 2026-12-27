@@ -247,6 +247,12 @@ internal sealed class Sys4CanonicalMenuImages957
     }
     // 962: called by the session owner after each VM pass. A pass that ends at the authored sleep C8 has started
     // that sleep, which runs on its own thread; so the adoption fills it instead of coming before it.
+    // 972: pictures that a click can ask for next go to the front. Their command prepares them itself if it comes first.
+    internal void First972(IReadOnlyCollection<int> ids)
+    {
+        var first=ids.Where(waiting.Contains).Distinct().ToArray();if(first.Length==0)return;
+        var rest=waiting.Where(id=>!first.Contains(id)).ToArray();waiting.Clear();foreach(int id in first)waiting.Enqueue(id);foreach(int id in rest)waiting.Enqueue(id);
+    }
     internal void AfterPass962(Sys4VmTrace trace){if(trace.StopOpcode==0xC8&&trace.FrameExecutedInstructionCount>0)Idle();}
     private void Adopt(Sys4PreparedNativeImagePreparation.DecodedImage957 image)
     {

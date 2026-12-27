@@ -118,7 +118,7 @@ internal static class RestoredPlay963Tests
     private static int G(Sys4Vm vm,uint k)=>vm.TryGetGlobalInteger(k,out int n)?n:0;
     // lost: the party is handed over to the other side, which counts as a lost map in this stage; its scenario 11911 ends in SYSTEM4's 009.
     // FIELD's own AI plays the party (fixture 670); the run ends after the first complete exchange back on the map.
-    private static string Battle(Sys4CanonicalRestoreClient832 client,MenuEntries957Tests.Player p,bool lost=false)
+    internal static string Battle(Sys4CanonicalRestoreClient832 client,MenuEntries957Tests.Player p,bool lost=false)
     {
         var vm=client.Session.Core.Vm;Sys4Script? live=null;void Find(Sys4Script source,Sys4Instruction i){if(i.ByteOffset==0x5284&&i.Opcode==0xC8)live=source;}
         vm.ManagedInstruction+=Find;p.Settle();vm.ManagedInstruction-=Find;var own=client.Session.Closure[17735];Console.WriteLine("FIELD same object as the prepared one="+ReferenceEquals(live,own.Script));
@@ -159,7 +159,7 @@ internal static class RestoredPlay963Tests
             if(auto.Completed)throw new InvalidDataException("autoplay ended "+auto.Outcome+" without a battle");
         }
     }
-    internal static string Stage(Sys4CanonicalRestoreClient832 client,MenuEntries957Tests.Player p,int mode)
+    internal static string Stage(Sys4CanonicalRestoreClient832 client,MenuEntries957Tests.Player p,int mode,int skip972=0)
     {
         var vm=client.Session.Core.Vm;string at=p.Settle();Console.WriteLine("START "+at);
         if(mode==6){p.Press(true);at=p.Settle();Console.WriteLine("LEAVE "+at);}
@@ -172,6 +172,7 @@ internal static class RestoredPlay963Tests
             for(int r=2;r<p.L(0x27F);r++)
             {
                 int[] row;try{row=CanonicalWorkshop674.Point(p.L,r,0xE,0x12,0x1A2,0x206,0x27F);}catch(InvalidOperationException){continue;}
+                if(skip972-->0)continue; // 972: a later stage of the lists
                 p.Hover(row);p.Press(false,row);at=p.Settle();Console.WriteLine("ROW "+r+" "+at+" stage="+G(vm,0x378B)+" mode="+G(vm,0));
                 for(int n=0;n<12&&p.last is "MES.BIN" or "AIM.BIN";n++){p.Press(false);at=p.Settle();Console.WriteLine("NEXT "+at+" mode="+G(vm,0));}
                 if(p.last=="ORGANIZE.BIN")

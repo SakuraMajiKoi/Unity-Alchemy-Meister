@@ -37,8 +37,13 @@ internal sealed class Sys4NativeImageRgba
     internal static long KeptHits964,KeptEvicted964; // diagnostics, under the same lock
     internal static bool DiagnosticOriginal963;
     internal static void ForgetKept963(){lock(kept963){kept963.Clear();order964.Clear();keptBytes963=0;}}
-    internal static Sys4NativeImageRgba DecodeKept963(VfsEntry entry,int nativeDisplayBits)
+    internal static Sys4NativeImageRgba DecodeKept963(VfsEntry entry,int nativeDisplayBits)=>DecodeKept963(entry,nativeDisplayBits,out _);
+    // 972: made: this call added the image. Its owner may take it out again if nobody asked for it.
+    internal static void ForgetKept972(Sys4NativeImageRgba image)
+    {lock(kept963)for(var node=order964.Last;node!=null;node=node.Previous)if(ReferenceEquals(node.Value.Image,image)){order964.Remove(node);kept963.Remove(node.Value.Key);keptBytes963-=image.Pixels.Length;return;}}
+    internal static Sys4NativeImageRgba DecodeKept963(VfsEntry entry,int nativeDisplayBits,out bool made)
     {
+        made=false;
         if(nativeDisplayBits!=32||DiagnosticOriginal963||VfsEntry.DiagnosticReadObserver850!=null||entry.Identity963 is not {} key)return Decode(entry.ReadAllBytes(),nativeDisplayBits);
         lock(kept963)if(kept963.TryGetValue(key,out var known)){order964.Remove(known);order964.AddLast(known);KeptHits964++;return known.Value.Image;}
         var image=Decode(entry.ReadAllBytes(),nativeDisplayBits);if(image.Pixels.Length>KeptBound963)return image;
@@ -47,7 +52,7 @@ internal sealed class Sys4NativeImageRgba
             if(kept963.TryGetValue(key,out var other))return other.Value.Image; // decoded twice at the same time
             for(;keptBytes963+image.Pixels.Length>KeptBound963;KeptEvicted964++)
             {var oldest=order964.First!;order964.RemoveFirst();kept963.Remove(oldest.Value.Key);keptBytes963-=oldest.Value.Image.Pixels.Length;}
-            kept963.Add(key,order964.AddLast((key,image)));keptBytes963+=image.Pixels.Length;return image;
+            kept963.Add(key,order964.AddLast((key,image)));keptBytes963+=image.Pixels.Length;made=true;return image;
         }
     }
     // buffers: optional reuse of the working arrays and of the pixel array, which may then be larger than the image; the caller returns it after its upload.

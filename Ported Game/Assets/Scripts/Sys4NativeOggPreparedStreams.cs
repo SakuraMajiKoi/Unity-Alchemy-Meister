@@ -122,7 +122,7 @@ internal sealed partial class Sys4NativeOggPreparedStreams : IDisposable
             // Used copies of a long session are forgotten here; their streams belong to the live decoders.
             foreach (var used in preparing.Where(t => t.Status == TaskStatus.RanToCompletion && t.Result.Claimed).ToArray()) { preparing.Remove(used); sources964.Remove(used); unused965.Remove(used); }
             var copy = resource.CopyFresh();
-            var ahead = Task.Run(() =>
+            var ahead = Sys4WorkerStart972.Run(() =>
             {
                 try { return Record(copy, bank, mode); }
                 catch (Exception setup) when (!(setup is RetainedWorker964))
@@ -140,8 +140,30 @@ internal sealed partial class Sys4NativeOggPreparedStreams : IDisposable
             {
                 var old = waiting[0]; var transcript = old.Result; transcript.Claimed = true;
                 ahead964.Remove(old); preparing.Remove(old); sources964.Remove(old); unused965.Remove(old); Released964++;
-                preparing.Add(Task.Run(() => { transcript.Worker.Discard(); return new Transcript { Name = transcript.Name, Claimed = true }; }));
+                preparing.Add(Sys4WorkerStart972.Run(() => { transcript.Worker.Discard(); return new Transcript { Name = transcript.Name, Claimed = true }; }));
             }
+        }
+    }
+    // 972: the waiting or working copies of a resource that nobody will ask for: each ends its codec process on a worker. Its task stays owned until then.
+    internal int Release972(Sys4NativePcmResource resource, int mode)
+    {
+        var key = (resource.SourceId, resource.LogicalId, mode);
+        lock (gate)
+        {
+            if (disposed) return 0;
+            var own = ahead964.Where(t => sources964.TryGetValue(t, out var source) && source == key && (t.Status == TaskStatus.RanToCompletion ? !t.Result.Claimed : !t.IsCompleted)).ToArray();
+            foreach (var old in own)
+            {
+                ahead964.Remove(old); preparing.Remove(old); sources964.Remove(old); unused965.Remove(old); Released964++;
+                if (old.Status == TaskStatus.RanToCompletion) old.Result.Claimed = true; // no decoder may take it now
+                preparing.Add(Sys4WorkerStart972.Run(async () =>
+                {
+                    var transcript = await old.ConfigureAwait(false); // a worker that could not be discarded stays a failure of this owner
+                    if (transcript.Worker != null) transcript.Worker.Discard();
+                    return new Transcript { Name = transcript.Name, Claimed = true };
+                }));
+            }
+            return own.Length;
         }
     }
     internal const int WaitingCopies964 = 6; // host bound: three for a place, the next ones of a story, one more choice

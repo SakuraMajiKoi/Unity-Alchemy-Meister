@@ -73,6 +73,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
     }
     private static Sys4CanonicalDrive964.Route Drive964=>Sys4CanonicalDrive964.Read(Environment.GetCommandLineArgs());
     private static ISys4CanonicalRestoreDriver932? Driver956()=>request956==null||request956.Test==Sys4DevelopmentSaves956.Test.None?null:
+        Sys4CanonicalDrive972.Read(Environment.GetCommandLineArgs()) is var route972&&route972!=Sys4CanonicalDrive972.Route.None?new Sys4CanonicalDrive972(route972,request956,Saves956,reportDirectory):
         request956.Test==Sys4DevelopmentSaves956.Test.Menu?new Sys4CanonicalMenuDriver970(request956,Saves956,reportDirectory,handoffs970):
         Drive964==Sys4CanonicalDrive964.Route.Stop?new Sys4CanonicalDrive964(Drive964,reportDirectory):new Sys4CanonicalSaveDriver956(request956,Saves956,reportDirectory,request956.Test==Sys4DevelopmentSaves956.Test.Load||engineResets!=0);
     // Opcode 009. The shared files are written and the running state is kept for

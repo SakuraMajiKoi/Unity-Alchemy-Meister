@@ -48,10 +48,13 @@ internal static class Sys4ScriptSources953
         }
     }
     // Boundary and native-size admission depend only on the bytes and the limit.
-    internal static Sys4NativeAuxiliarySource791 Auxiliary(int id,string name,byte[] bytes,int maximumNativeWords)
+    internal static Sys4NativeAuxiliarySource791 Auxiliary(int id,string name,byte[] bytes,int maximumNativeWords)=>Auxiliary(id,name,bytes,maximumNativeWords,out _);
+    // 972: hash is the SHA-256 of bytes, which a caller would compute once more.
+    internal static Sys4NativeAuxiliarySource791 Auxiliary(int id,string name,byte[] bytes,int maximumNativeWords,out byte[] hash)
     {
+        hash=Sys4Sha256Bytes961.Hash(bytes);
         if(DiagnosticOriginal953||maximumNativeWords<0||bytes.Length>Capacity)return new Sys4NativeAuxiliarySource791(id,name,bytes,maximumNativeWords);
-        var sha=Hash(bytes);var key=new Key(id,name,maximumNativeWords,sha);
+        var sha=Convert.ToBase64String(hash);var key=new Key(id,name,maximumNativeWords,sha);
         lock(gate)if(auxiliary.TryGetValue(key,out var found)){Hits++;return found;}
         var made=new Sys4NativeAuxiliarySource791(id,name,bytes,maximumNativeWords,()=>Parse(new Key(id,name,-1,sha),bytes));
         lock(gate)
@@ -110,9 +113,10 @@ internal static class Sys4ScriptSources953
         internal readonly Sys4Instruction[] LiteralWrites;    // 0x55 global <- literal
         internal readonly Sys4Instruction[] LiteralCreations; // 0x1F8 with four literal operands and kind 0..2
         internal readonly Sys4Instruction[] FontQueries;      // 0x192 of a configured face name (0x279, 0x27A) and a data string
+        internal readonly Sys4Instruction[] FontCommands;     // 972: 0x75, 0x2BD, 0x2DB and 0x1A5, all of them
         internal PlanFacts968(Sys4Script script)
         {
-            var writes=new List<Sys4Instruction>();var creations=new List<Sys4Instruction>();var fonts=new List<Sys4Instruction>();
+            var writes=new List<Sys4Instruction>();var creations=new List<Sys4Instruction>();var fonts=new List<Sys4Instruction>();var commands=new List<Sys4Instruction>();
             var ins=script.Instructions;int count=ins.Count;
             for(var k=0;k<count;k++)
             {
@@ -121,10 +125,11 @@ internal static class Sys4ScriptSources953
                 {
                     case 0x55:if(i.ArgumentCount==2&&i.Argument(0).Type==3&&i.Argument(1).Type==0)writes.Add(i);break;
                     case 0x192:if(i.ArgumentCount==2&&i.Argument(0).Type==5&&i.Argument(0).RawValue is 0x279 or 0x27a&&i.Argument(1).Type==2)fonts.Add(i);break;
+                    case 0x75:case 0x2bd:case 0x2db:case 0x1a5:commands.Add(i);break;
                     case 0x1f8:if(i.ArgumentCount==4&&i.Argument(0).Type==0&&i.Argument(1).Type==0&&i.Argument(2).Type==0&&i.Argument(3).Type==0&&i.Argument(3).RawValue<=2)creations.Add(i);break;
                 }
             }
-            LiteralWrites=writes.ToArray();LiteralCreations=creations.ToArray();FontQueries=fonts.ToArray();
+            LiteralWrites=writes.ToArray();LiteralCreations=creations.ToArray();FontQueries=fonts.ToArray();FontCommands=commands.ToArray();
         }
     }
     private static readonly ConditionalWeakTable<Sys4Script,PlanFacts968> planFacts968=new();
