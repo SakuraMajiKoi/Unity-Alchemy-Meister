@@ -200,6 +200,19 @@ internal static partial class NativeSaveReload954Tests
                 beforeFirst834:s=>{if(menu956!=null)menu956(s);else Sys4CanonicalSaveCaller945.Attach(s,empty,town?Sys4CanonicalRestoreModes837.Town:Sys4CanonicalRestoreModes837.Workshop871);Watch.AttachSession(s);},prepareHostInput834:true,sceneSafety964:sceneSafety964);
             Watch.Mark("first complete frame");
         }
+        // 974: around a session that another one of this process has built.
+        internal Session(string root,string output,string name,Kamidori.Vfs.IReadOnlyVfs vfs,byte[] index,Sys4CanonicalRestoreClient832 client,State loaded)
+        {
+            this.name=name;empty=Path.Combine(output,"EmptyListing"+name);Directory.CreateDirectory(empty);var admission=Sys4NativeGameAdmission711.FromIndex(index);SavedIntegers=admission.SavedLength(0);SavedStrings=admission.SavedLength(2);
+            (sound970,files970)=Hosts974(root,vfs,index);Watch=new Live.Watch("");Loaded=loaded;Client=client;
+        }
+        internal static State Values974(Sys4Vm vm)=>Values(vm);
+        internal static (Func<Sys4NativeLoadPreparation733,Sys4CanonicalSoundHost>,Sys4CanonicalRuntimeFiles) Hosts974(string root,Kamidori.Vfs.IReadOnlyVfs vfs,byte[] index)
+        {
+            string art=Path.Combine(root,"Tools/Artifacts/CombatC3Animated"),worker=Path.Combine(art,"OggCodecWorker489Final/Build/kamidori_ogg_codec_worker489.exe"),codec=Path.Combine(art,"ManagedOgg384Final/x86/ogg_codec_candidate382.dll");
+            return(p=>new Sys4CanonicalSoundHost(vfs,index,worker,"e09309c56d34c91c454fae988559ce840792ce21934446e330cf24ae98d74f0b",codec,IntPtr.Zero,true,true,Sys4NativePcmPrecision.Single24,p.SoundInput,p.Candidate.AudioState.NativeSavedSeManager729),
+                Sys4CanonicalRuntimeFiles.LoadMovieVideo657(Path.Combine(root,"Tools/Artifacts/Frontend576/CodexLoad944A/Build/KamidoriPort_Data/StreamingAssets",Sys4CanonicalRuntimeFiles.MovieVideo657Directory)));
+        }
         private sealed class Timing:IDisposable
         {
             internal readonly Sys4NativeTimingHost Host=new();

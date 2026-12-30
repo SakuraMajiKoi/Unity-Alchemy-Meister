@@ -14,7 +14,7 @@ namespace Kamidori.Scripting
 // clock, a file or a random number, writes a field of another type or a thread-static one. A name that no longer exists is skipped.
 // The names come from recorded first loads (saves 5, 1 and 32, methods of 0.2 ms and more; Tools/Artifacts/Review966/warm/scripts/gen.py)
 // and from reading the player's own part. Methods that the compiler made from a named one (lambdas, local functions) are included.
-internal static class Sys4LoadCodeWarm966
+internal static partial class Sys4LoadCodeWarm966
 {
     private static int ran;
     internal static int Methods,Missing;internal static double Milliseconds; // diagnostics
@@ -23,7 +23,7 @@ internal static class Sys4LoadCodeWarm966
     {
         if(Interlocked.Exchange(ref ran,1)!=0)return;
         var watch=Stopwatch.StartNew();
-        (Methods,Missing)=Compile971(Runtime,Scripting,pause);
+        (Methods,Missing)=Compile971(Runtime,Scripting,pause);var story=Compile971(Runtime974,Scripting974,pause);Methods+=story.Methods;Missing+=story.Missing;
         Milliseconds=watch.Elapsed.TotalMilliseconds;
     }
     // The two tables of one list: how many methods were compiled, how many of its types do not exist.

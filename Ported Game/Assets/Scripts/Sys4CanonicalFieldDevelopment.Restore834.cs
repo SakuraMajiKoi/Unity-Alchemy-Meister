@@ -127,7 +127,8 @@ internal static partial class Sys4CanonicalFieldDevelopment
                 throw new InvalidOperationException("Invalid candidate touched the old canonical session.");
             UnityEngine.Debug.Log("CANONICAL_RESTORE835_REJECT rejected=True oldOwnerUnchanged=True candidateOnlyIntervention=True guarded=True shippingLoad=False");
         }
-        if(menu970){(restoreMenu970 as Sys4CanonicalMenuDriver970)?.Leaving(oldView);Saves956.RetireForLoad970();}
+        if(menu970){(restoreMenu970 as Sys4CanonicalMenuDriver970)?.Leaving(oldView);(restoreMenu970 as Sys4CanonicalDrive972)?.Leaving(oldView);}
+        LeaveNewGame974(oldView);bool saves974=menu970||saves956?.LoadWaits974==true;if(saves974)Saves956.RetireForLoad970(); // 974: a started session has its save owner too.
         try{owner.ReplaceVerifiedNativeLoad834(next);}
         catch(InjectedHandoffFailure835)when(restoreFailure835)
         {
@@ -139,7 +140,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
             return true;
         }
         if(oldGame.HasCanonicalSession||oldSound?.Retired729!=true)throw new InvalidOperationException("The old canonical owner did not retire.");
-        if(menu970)Saves956.CommitLoad970();
+        if(saves974)Saves956.CommitLoad970();
         if(restoreInputTest835&&!menu970)
         {
             bool rejected=false;try{owner.ReplaceVerifiedNativeLoad834(next);}catch(InvalidOperationException){rejected=true;}

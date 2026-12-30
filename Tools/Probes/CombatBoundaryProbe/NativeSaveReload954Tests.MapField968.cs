@@ -118,7 +118,7 @@ internal static partial class NativeSaveReload954Tests
         }
         var surfaces=play.Live.Core.Registry.Surfaces;var words=Live.Get<uint[]>(surfaces,"descriptorBackup");const int row=999;var kept=words.AsSpan(row*5,5).ToArray();
         Refused("a picture to load again","picture row "+row,()=>{words[row*5]=17529;words[row*5+2]=1;},()=>kept.CopyTo(words,row*5));
-        int day=play.Session.G(Day);Refused("a day above the load limit","from day 31",()=>vm.SetGlobalInteger(Day,31),()=>vm.SetGlobalInteger(Day,day));
+        int day=play.Session.G(Day);Refused("a negative day","from day -1",()=>vm.SetGlobalInteger(Day,-1),()=>vm.SetGlobalInteger(Day,day));
         // The mode cell of the other screen: the running script does not fit it.
         Refused("a script that is not the main screen","not the main screen",()=>{Closed968(c,play,mode);vm.SetGlobalInteger(0,mode==Map968?Field968:Map968);},()=>vm.SetGlobalInteger(0,mode));
         var boundary=vm.NativeSaveBoundary709;int cutoff=boundary.Cutoff;boundary.ReturnedTo(cutoff-1);play.Route.Save(9);play.Until(()=>play.Route.Completed,"no save point");

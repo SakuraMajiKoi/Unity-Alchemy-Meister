@@ -24,7 +24,8 @@ public sealed partial class Sys4Vm
         return CollectNativeFrames945(cutoff);
     }
     // 964: the context record of a script that a running opcode 3 loads, for a
-    // session continued from a save (its saved contexts are records already).
+    // session continued from a save (its saved contexts are records already), and for
+    // one that the player started (974: its root is a record from the first call on).
     // Native 419F90 passes its own slot as the load parent (41A026) and selects
     // the next slot (41A02D); the loader 40E6B0 stores that parent in 57FEC
     // (40E775), clears 59524 (40E782) and both history ends (40E796, 40E7A3) and
@@ -33,7 +34,7 @@ public sealed partial class Sys4Vm
     // without a record itself, or a slot that a preloaded context still holds.
     private Sys4NativeContext? RecordLiveCall964(Sys4ResolvedScript resolved,int parent)
     {
-        if(!nativeRestoreCallersStaged815||_nativeInputCallbacks==null||_activeNativeContextId!=parent||_nativeInputSlot!=parent+1||
+        if(!SaveContexts974||_nativeInputCallbacks==null||_activeNativeContextId!=parent||_nativeInputSlot!=parent+1||
             _nativeInputSlot>=Sys4NativeInputCallbacks.ContextCount||_nativeContexts.ContainsKey(_nativeInputSlot))return null;
         var record=new Sys4NativeContext(resolved){LiveCall964=true,NativeLoadParent57FEC=parent,NativeRestoreFlag59524=0,NativeFirstHistory71F30=-1,NativeLastHistory71FD0=-1};
         _nativeContexts.Add(_nativeInputSlot,record);return record;
@@ -55,7 +56,7 @@ public sealed partial class Sys4Vm
             int? resume=null;
             if(slot<cutoff||_activeNativeContextId!=cutoff)
             {
-                var matches=callers.Where(f=>f.NativeContextId==slot&&f.ScriptId==context.Resolved.NumericId&&ReferenceEquals(f.Script,context.Resolved.Script)).ToArray();
+                var matches=callers.Where(f=>f.NativeContextId==slot&&(f.ScriptId==context.Resolved.NumericId||FreshRootFrame974(f,slot))&&ReferenceEquals(f.Script,context.Resolved.Script)).ToArray();
                 if(matches.Length!=1)throw new InvalidOperationException("Native caller source/identity is unavailable or ambiguous.");
                 var caller=matches[0];
                 if(slot<cutoff&&(!ProvedCaller964(caller,slot)||!caller.NativeCallByte944.HasValue||

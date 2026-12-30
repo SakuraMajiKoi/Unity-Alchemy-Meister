@@ -65,6 +65,41 @@ internal sealed class CanonicalStoryLoad972:IDisposable
     private static string Hash(byte[] bytes)=>BitConverter.ToString(Sys4Sha256Bytes961.Hash(bytes),0,8).Replace("-","").ToLowerInvariant();
     public void Dispose()=>save?.Dispose();
 }
+// 973: a load chosen inside a running story, by input only. From a Town session first its third row, which starts a story there (original
+// save 5), and three messages; a story session as it is. Then the Load side of the story's menu, the row of the slot, Yes. The load ends the
+// session, so this never completes; a refusal fails the run.
+internal sealed class CanonicalLoadInside973:IDisposable
+{
+    private const int SettleMs=600,PassLimit=60000,TownRow=2,TownMessages=3; // Test choices and the bound of a broken route, not native values.
+    private readonly Sys4CanonicalSession session;private readonly Sys4Vm vm;private readonly Action<Sys4InputSnapshot> input;private readonly Action<string> look;private readonly int slot;private readonly bool town;
+    private readonly System.Diagnostics.Stopwatch still=new System.Diagnostics.Stopwatch();private RouteTrace? trace;private RouteTableClick? row;private CanonicalSave956? menu;private int answered=-1,shown,passes;
+    internal CanonicalLoadInside973(Sys4CanonicalSession session,Action<Sys4InputSnapshot> input,Action<string> look,int slot)
+    {
+        this.session=session;vm=session.Core.Vm;this.input=CanonicalInputTimes963.Watch(input);this.look=look;this.slot=slot;
+        town=vm.TryGetGlobalInteger(0,out int mode)&&mode==Sys4CanonicalRestoreModes837.Town;
+    }
+    private int L(uint key)=>vm.TryGetLocalInteger(key,out int n)?n:throw new InvalidOperationException("Town live geometry missing.");
+    internal void Step(Sys4VmTrace t)
+    {
+        if(menu!=null)
+        {
+            if(++passes>PassLimit)throw new InvalidOperationException("LoadInside973 did not load slot "+slot+".");
+            menu.Step(t);if(menu.Completed)throw new InvalidOperationException("The load of slot "+slot+" inside a story was refused.");return;
+        }
+        if(Sys4CanonicalFrameHost.IsBlockedHostPass(t)||Sys4CanonicalFrameHost.IsInstructionBudgetPass(t))return;
+        if(++passes>PassLimit)throw new InvalidOperationException("LoadInside973 did not finish at "+t.ActiveScriptName+"/"+t.StopByteOffset.ToString("X")+" shown="+shown);
+        if(town&&row==null){trace=new RouteTrace(vm);row=new RouteTableClick("Load973 town row",CanonicalWorkshop674.Point(L,TownRow,0xB,0xF,0x19F,0x203,0x267),TownRow,1,input);row.Step(vm,trace,passes,false);return;}
+        if(row!=null&&!row.Complete){row.Step(vm,trace!,passes,false);return;}
+        if(t.ActiveScriptName=="BUNKI.BIN")throw new InvalidOperationException("LoadInside973 met a choice after "+shown+" messages.");
+        if(!CanonicalStoryLoad972.Waits(t)||vm.NativeMessageWaitCompletions==answered)return;
+        if(!still.IsRunning){still.Restart();return;}
+        if(still.ElapsedMilliseconds<SettleMs)return;
+        still.Reset();look(shown==0?"story":"story"+shown);
+        if(shown++<(town?TownMessages:0)){answered=vm.NativeMessageWaitCompletions;var device=session.RestoreDeviceInput788!;device.QueueMouseMessage(0,true);device.QueueMouseMessage(0,false);return;}
+        passes=0;menu=new CanonicalSave956(session,input,()=>session.RestoreNativePresents827);menu.Load(slot);
+    }
+    public void Dispose(){menu?.Dispose();trace?.Detach();}
+}
 // From the idle Town of a loaded save: the first stage of the world map that opens, the Party page with every unit, back,
 // one unit deployed if none stands there, one move, and the Party page again. The user's stop of 970A was the first page.
 internal sealed class CanonicalMapParty972:IDisposable

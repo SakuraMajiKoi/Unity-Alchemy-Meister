@@ -308,7 +308,7 @@ internal sealed partial class Sys4NativeOggPreparedStreams : IDisposable
         // Include faulted/canceled tasks, not only still-running work. A timeout
         // cannot authorize disposal of the downstream bank/pool/window.
         Sys4OwnedTaskRetirement.JoinAndRetire(all,retirementDeadlineMilliseconds,
-            transcript=>{if(!transcript.Claimed)transcript.Worker.Discard();});
+            transcript=>{if(!transcript.Claimed)Discard974(transcript.Worker);});
         lock(gate)retired=true;
         }
         catch(Exception failure)
@@ -317,6 +317,9 @@ internal sealed partial class Sys4NativeOggPreparedStreams : IDisposable
             lock(failedRetirements)failedRetirements.Add(this);throw;
         }
     }
+
+    // 974: an unused worker is its own process; while another session takes over, nothing of this one waits until it is gone.
+    private static void Discard974(Sys4NativeOggCodecWorker worker){if(!Sys4RasterDevices971.After974(worker.Discard))worker.Discard();}
 
     // In-memory stand-in for the channel's buffer during preparation: one contiguous lock region per request; playback succeeds.
     private sealed class MemoryPlayback : ISys4NativeSoundBufferPlayback, ISys4NativeSoundStreamBuffer

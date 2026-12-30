@@ -64,7 +64,9 @@ internal static class Text972Tests
     // What SAVE.BIN@26D0..277C leaves behind before it asks for the load: size 22, fill FFFFFF, face 279, bold, secondary size 8, line spacing 10; effect
     // and edge are cells of the running game (FD498..FD49A, as CHECKCONFIG writes them: 545454, 3, 1); aspect 1 is SYSTEM4@330.
     // For test callers that are no running game. A null stays what it was before: a caller without a text object.
-    internal static Sys4NativeTextCaller972 Caller(Sys4Vm candidate)=>new(22,candidate.TryGetGlobalString(0x279,out var face)&&face.Length>0?face:Sys4CanonicalFonts.ProfileFace,700,1,3,0xFFFFFF,0x545454,10,8,1,1){Layouts=Layouts()};
+    // 974: OtherFace, when set, is the font that the caller of the load has chosen.
+    internal static string OtherFace="";
+    internal static Sys4NativeTextCaller972 Caller(Sys4Vm candidate)=>new(22,OtherFace.Length>0?OtherFace:candidate.TryGetGlobalString(0x279,out var face)&&face.Length>0?face:Sys4CanonicalFonts.ProfileFace,700,1,3,0xFFFFFF,0x545454,10,8,1,1){Layouts=Layouts()};
     // The layouts as SYSTEM4 leaves them: cursors 079 @33C..470, records of text 213 @4A0 and of the name @60C and @628. The ranges of 2 to 7 are calculated there and stay empty here.
     private static Sys4NativeAdvLayouts.Caller972 Layouts()
     {

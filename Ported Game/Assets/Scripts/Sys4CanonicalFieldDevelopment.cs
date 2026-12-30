@@ -472,7 +472,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
         string listRoot956=OwnSlots956?Saves956.DirectoryPath:Path.Combine(saveRoot734,"NativeImport710","InputsA","SAVE");
         listing734=titleLoad734Requested?new Sys4NativeSaveMetadataListing734(listRoot956,Sys4NativeGameAdmission711.FromIndex(client.Inputs.CopySettings())):null;
         vm.AttachNativeSaveListing(listing734 is {} metadata734?metadata734:new Sys4NativeSaveListing(saveRoot734));
-        if(titleLoad735Requested&&OwnSlots956)vm.AttachNativeSaveThumbnail735(Sys4CanonicalSaveCaller956.Thumbnails(client.Prepared,Saves956,client.Inputs.DrawMode,false));
+        if(titleLoad735Requested&&OwnSlots956)vm.AttachNativeSaveThumbnail735(Sys4CanonicalSaveCaller956.Thumbnails(client.Prepared,Saves956,client.Inputs.DrawMode,true)); // 974: this session saves too.
         else if(titleLoad735Requested)
         {
             var session735=client.Prepared;var sources735=session735.Core.Registry.Surfaces;
@@ -501,7 +501,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
             Sys4CanonicalLoadCaller736.Validate(save);
             Sys4CanonicalLoadCaller736.RequireSources(vfs);
             Sys4CanonicalLoadCaller736.ValidateConfirmation(client.Prepared.Closure[17466].Script);
-            if(OwnSlots956)input.EnableOwnLoads956(vm,save,slot=>Saves956.Admission(slot)!=null); // Inspected when its row is pressed.
+            if(OwnSlots956){Sys4CanonicalSaveFresh974.Attach(client.Prepared,save,Saves956,input);Saves956.Ahead974.Watch(vm,save);} // A slot is inspected when its row is pressed.
             else if(originalSlot946 is not {} slot946)Sys4CanonicalLoadCaller736.RequireFixture(Path.Combine(saveRoot734,"NativeImport710","InputsA","SAVE"),RestoreSlot837);
             else
             {
@@ -530,7 +530,10 @@ internal static partial class Sys4CanonicalFieldDevelopment
         int? titleLoad744FlushStart=null;
         int? titleLoad745PollStart=null;
         int? titleLoad746SortStart=null;
-        vm.ManagedInstruction+=(script,instruction)=>{
+        bool loading974=false;Action<Sys4Script,Sys4Instruction> observe974=null!;observe974=(script,instruction)=>{
+            // 974: a save in this session runs the same timed list (D3@80EC to D5@8138) before; the load's prelude is the last run of it.
+            if(titleLoad739Requested&&ReferenceEquals(script,save)&&instruction.Opcode==0xd3&&instruction.ByteOffset==0x80ec)
+                titleLoad742OriginStart=titleLoad744FlushStart=titleLoad745PollStart=titleLoad746SortStart=null;
             if(titleLoad739Requested&&ReferenceEquals(script,save)&&instruction.Opcode==0xd5&&instruction.ByteOffset==0x8138&&!titleLoad742OriginStart.HasValue)
             {
                 titleLoad742OriginStart=vm.TimerState.TimedBranchOriginSamples742;
@@ -544,7 +547,16 @@ internal static partial class Sys4CanonicalFieldDevelopment
             if(ReferenceEquals(script,save)&&Sys4CanonicalSaveListingGuard.Forbidden(instruction))
             {
                 if(titleLoad735Requested&&instruction.Opcode==0x1AF&&instruction.ByteOffset==0x6c5c&&vm.NativeSaveThumbnail735!=null)return;
+                if(Sys4CanonicalSaveFresh974.Decided(vm,script,instruction))return;
                 SelectOwnSlot956(vm);
+                if(!loading974&&instruction.Opcode==0x1a1&&saves956?.LoadsFromStarted974(vm)==true)
+                {
+                    // A load that fails before its handover leaves the game as it is and tells the player.
+                    loading974=true;
+                    try{Saves956.LoadFromStarted974(script,instruction,ownSlot956,()=>observe974(script,instruction),()=>titleLoad742OriginStart=titleLoad744FlushStart=titleLoad745PollStart=titleLoad746SortStart=null);}
+                    finally{loading974=false;}
+                    return;
+                }
                 if(titleLoad736Requested&&Sys4CanonicalLoadCaller736.InternalCallAllowed(vm,instruction,RestoreSlot837))return;
                 if(titleLoad736Requested&&Sys4CanonicalLoadCaller736.ConfirmationCallAllowed(vm,instruction,RestoreSlot837))
                 {Sys4CanonicalDeviceStack.PrepareNext971(client.Prepared);Sys4CanonicalLoadAhead965.Begin(client.Prepared,client.Inputs.System4,vfs,LoadAheadWords966,()=>ReadLoadAhead966(Path.Combine(saveRoot734,"NativeImport710","InputsA")));return;}
@@ -692,6 +704,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
             if(ReferenceEquals(script,field)&&ReferenceEquals(instruction,publication)&&arrivalPublication>=0)
                 fieldPublicationBefore=prepared.Presenter.Publication.PublishedFrames;
         };
+        vm.ManagedInstruction+=observe974;
         if(debugMap is {} variant)
         {
             var entry=Sys4CanonicalDebugFieldEntry.Of(variant);

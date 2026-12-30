@@ -55,10 +55,11 @@ internal sealed class Sys4NativeSaveMetadataListing734 : ISys4NativeSaveMetadata
     {
         if(!Directory.Exists(root))throw new NotSupportedException("Native root creation is not admitted; read-only root must exist.");
         Queries++;
-        FileStream file;
+        FileStream file;string path=Path.Combine(root,Sys4NativeSaveListing.SlotFileName(slot));
+        if(!File.Exists(path))return new Sys4NativeSlotMetadata734(1); // 974: the same answer without an exception for each empty row.
         try
         {
-            file=new FileStream(Path.Combine(root,Sys4NativeSaveListing.SlotFileName(slot)),
+            lock(Kamidori.Runtime.Sys4SaveListAhead974.Files)file=new FileStream(path,
                 FileMode.Open,FileAccess.Read,FileShare.None,1,FileOptions.None);
         }
         catch(Exception e)when(e is IOException or UnauthorizedAccessException)

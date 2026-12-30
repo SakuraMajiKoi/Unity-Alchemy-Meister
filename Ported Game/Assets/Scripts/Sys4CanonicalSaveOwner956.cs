@@ -52,7 +52,7 @@ internal sealed class Sys4CanonicalSaveOwner956
         {
             // Nothing pressed for the notice reaches the script: the guard holds
             // every press until all buttons were released after the answer.
-            session.RestoreInputBridge834?.SuppressEnteringConfirm834();
+            (session.RestoreInputBridge834??session.SaveInput974)?.SuppressEnteringConfirm834();
             if(!answered959())return;
             answered959=null;Conclude();return;
         }

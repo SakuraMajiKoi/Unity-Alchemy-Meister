@@ -178,9 +178,11 @@ internal static partial class NativeSaveReload954Tests
         play.Input(new Sys4InputSnapshot(true,false,true,false,4,4));answered=true;for(int n=0;n<20;n++)moved|=play.Pass().ActiveScriptName!="SAVE.BIN";
         c.Check(idle=="SAVE.BIN"&&!moved&&asked>60,"no click reaches the list while the notice is open, nor the one that answers it: asked="+asked);
         play.Input(Sys4InputSnapshot.AvailableIdle);for(int n=0;n<20;n++)play.Pass();File.WriteAllBytes(Path_(8),good);
-        // Inside a story the Load side stays closed, with its reason.
-        int now=play.Session.G(0),said=notices.Count;vm.SetGlobalInteger(0,1);bool open=Sys4CanonicalSaveCaller956.MenuEntryAllowed(vm,7,_=>true);saves.RefusedRow970(vm,7);vm.SetGlobalInteger(0,now);
-        c.Check(!open&&notices.Count==said+1&&notices[^1].Contains("inside a story"),"a story keeps the Load side closed: "+notices[^1]);
+        // 973: a story has the Load side as the main screens have it. Outside them it stays closed, with its reason (mode 0: none of them).
+        int now=play.Session.G(0),said=notices.Count;vm.SetGlobalInteger(0,1);bool story=Sys4CanonicalSaveCaller956.MenuEntryAllowed(vm,7,_=>true);
+        vm.SetGlobalInteger(0,0);bool open=Sys4CanonicalSaveCaller956.MenuEntryAllowed(vm,7,_=>true);saves.RefusedRow970(vm,7);vm.SetGlobalInteger(0,now);
+        c.Check(story,"a story has the Load side");
+        c.Check(!open&&notices.Count==said+1&&notices[^1].Contains("not possible here"),"another screen keeps the Load side closed: "+notices[^1]);
         // The script's own message for a save that needs a newer game (SAVE@2168, L27C).
         play.Leave();Newer970(c,play,8);
         // And then everything still works.

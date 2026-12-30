@@ -80,7 +80,7 @@ internal sealed class Sys4CanonicalDevelopmentTiming
         if(recordedClock!=null)throw new InvalidOperationException("Development timing already has its recorded owner.");
         var result=WorkspaceHostClockJournal.Record(input,virtualOrigin,Sample,ShortSleep,ShortCompleted,Tail,Modal,Timed);
         recordedClock=result.Clock;
-        if(!recordInitialization){recordedClock.StopRecordingForDevelopmentLive();recordingStopped=true;}
+        if(!recordInitialization){recordedClock.StopRecordingForDevelopmentLive();recordingStopped=true;recordedClock.UseDataSource974(realSample);}
         return result;
     }
     internal void CompleteInitialization(Sys4TimerState timer)

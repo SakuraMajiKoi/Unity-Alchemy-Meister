@@ -78,7 +78,12 @@ internal sealed class Sys4CanonicalFonts
             var sized = graph.Node(made[0][0]); text = new Sys4NativeTextCaller972(sized.Size, configured[0], sized.Weight, sized.Aspect, 0, 0, 0, 0, 0, 0, 0).Walk(graph, Region); at = graph.Node(text);
         }
         Region(new Sys4NativeFontTransitionKey(text, 0, at.Size, at.Weight, at.Aspect, at.Face));
+        // 974: the load asks Windows for the metrics of these fonts too (Sys4CanonicalDirectText.Slices966 and ExtendNodes); here they enter the same store of answers.
+        var asked = new HashSet<Sys4GdiFontFacts953.Record>();
+        for (var n = 0; n < graph.Count; n++) { var raw = graph.Node(n).Layout.CopyRecord(0); if (asked.Add(new Sys4GdiFontFacts953.Record(raw))) Sys4PreparedNativeFont.Prepare(raw, new uint[] { 0x20, 0x8140 }, new[] { 0 }); }
+        AheadMetrics974 = asked.Count;
     }
+    internal static int AheadMetrics974; // diagnostic
     // The startup stage: its inputs, its key and its build, for a session and for the helper alike.
     private sealed class Startup965
     {

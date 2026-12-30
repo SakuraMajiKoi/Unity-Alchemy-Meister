@@ -9,6 +9,7 @@ using Kamidori.Scripting;
 //   history  the page is opened from its button of the message window, drawn, and left to the same message
 //   font     right click, CONFIG, text page, another game font (0x279) by the authored chooser, back to the message
 //   fontsign the same without the test input: also draws the waiting sign again (opcodes 0x83, 0x82)
+//   fontprop as fontsign, but a proportional font, whose opening brackets stand by 313D8 (974)
 //   older    with font: the page directly behind the change, only lines from before it
 //   history2 the page again, with lines from before and from after the change
 //   end      the story to its end and ordinary play behind it
@@ -66,20 +67,20 @@ internal static class StoryText965Tests
             if(records.EndsWith("records="))Console.WriteLine("HISTORY "+name+" the message had no records before, now "+after.Split(',').Length);
             else Check(after==records,name+": the message is unchanged");
         }
-        private void Font(bool authored)
+        private void Font(bool authored,bool proportional=false)
         {
             string face=Face;int nodes=s.Adv!.PartyNodes.Length;Mouse(1);Until(t=>p.last=="FELLOW.BIN","menu");p.Settle();
             Table(4);Check(p.last=="CONFIG1.BIN","CONFIG: "+p.last);Table(1);Check(p.last=="CONFIG2.BIN","text page: "+p.last);Table(50);Check(p.last=="SELFONT.BIN","chooser: "+p.last);
             int G(uint k)=>vm.TryGetGlobalInteger(k,out int n)?n:0;var fonts=s.Fonts!.Session.Graph.Catalog;int from=p.L(0x40A),now=p.L(0x410);
-            // Rows 4.. show the faces from L40A on, L410 is the present one. A face with fixed pitch would stop at the next opening bracket
-            // (alignment 313D8 is not recovered), so another one is taken.
-            int row=Enumerable.Range(4,p.L(0x40F)).First(r=>from+r-4!=now&&(fonts.Pitch(from+r-4)&1)!=0);
+            // Rows 4.. show the faces from L40A on, L410 is the present one. Bit 0 of the pitch is set for a fixed face;
+            // a proportional one centres its letters and stopped at the next opening bracket before 974.
+            int row=Enumerable.Range(4,p.L(0x40F)).First(r=>from+r-4!=now&&(fonts.Pitch(from+r-4)&1)!=0==!proportional);
             
             // Test input: CONFIG2@76F8 draws the waiting sign again only with G306E set, by opcodes 0x83 and 0x82, which are missing. Without
             // it the whole authored change runs, with the redraw of the message in the new font.
             int sign=G(0x306E);if(!authored)vm.SetGlobalInteger(0x306E,0);Table(row,G(0xFD493),G(0xFD494));if(!authored)vm.SetGlobalInteger(0x306E,sign);Check(p.last=="CONFIG2.BIN","chosen: "+p.last);
             Check(Face!=face&&Face.Length>0,"another game font");p.Press(true);p.Settle();if(p.last=="FELLOW.BIN")p.Press(true);Until(Waits,"back to the story"); // CONFIG closes to the first menu page
-            Console.WriteLine("FONT row="+row+" changed="+(Face!=face)+" partyNodes="+nodes+">"+s.Adv.PartyNodes.Length+" "+State);
+            foreach(var x in s.RestoreFontSelection838!.Extensions)Console.WriteLine("EXTENSION "+x);Console.WriteLine("FONT row="+row+" changed="+(Face!=face)+" partyNodes="+nodes+">"+s.Adv.PartyNodes.Length+" "+State);
         }
         internal string Play(string[] steps)
         {
@@ -89,7 +90,7 @@ internal static class StoryText965Tests
             {
                 case "history":case "history2":History(step);Next(1);break;
                 case "older":break; // with font: the page directly behind the change, only lines from before it
-                case "font":case "fontsign":{int node=s.Fonts!.Session.CurrentNode;Font(step=="fontsign");if(steps.Contains("older"))History("older");Next(loaded?0:3);Check(s.Fonts.Session.CurrentNode!=node,"later lines use the new font");break;}
+                case "font":case "fontsign":case "fontprop":{int node=s.Fonts!.Session.CurrentNode;Font(step!="font",step=="fontprop");if(steps.Contains("older"))History("older");Next(loaded?0:3);Check(s.Fonts.Session.CurrentNode!=node,"later lines use the new font");break;}
                 case "end":
                 {
                     int away=0;clicked=-1;Until(t=>{if(t.StopLabel=="native-message-wait-pending"&&vm.NativeMessageWaitCompletions!=clicked){clicked=vm.NativeMessageWaitCompletions;Mouse(0);}away=entered&&!s.RestoredStory964!.Running&&t.StopOpcode==0xC8&&p.last!="SYSTEM4.BIN"?away+1:0;return away>200;},"end of the story",150);

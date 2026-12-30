@@ -155,7 +155,6 @@ internal sealed partial class Sys4NativeAdvText
    {
     var ch=HistoryUnit(bytes,bytes.Length,ref at,out var nb);if(RubyIsBlank(ch))continue; //20 and 8140 draw nothing and have no packet.
     if(!packetIds.ContainsKey((id,ch)))throw new NotSupportedException("Native message redraw glyph packet unprepared unitBytes="+nb+" record="+index);
-    if(nb==2&&node.CatalogIndex>=0&&(node.CatalogPitch&1)==0&&CentringClass(ch)==1)throw new NotSupportedException("Native message redraw opening-bracket alignment (313D8) remains unrecovered");
     asked.Require(id,ch);
    }
   }

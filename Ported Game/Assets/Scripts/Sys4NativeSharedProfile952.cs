@@ -17,6 +17,8 @@ internal sealed class Sys4NativeSharedProfile952
     internal readonly Sys4NativeSharedStartup767? Maps;internal readonly Sys4NativeCatalogUse952 Catalog;
     internal readonly Sys4NativeSharedOrigin952 Origin;private readonly Sys4NativeReadTextDb.Snapshot764? readText;
     private readonly Sys4NativeSharedSnapshot762? running;private bool claimed;
+    // 974: opcode 009 leaves the ten sound identities (SE+4BC) alone, so the next session begins with them. Null: not known.
+    internal bool Restarted974=>running!=null;internal int[]? SoundIdentities974;
     internal int StringCount=>Maps?.StringCount??running?.StringCount??0;
     internal int ReadTextScripts=>readText?.ScriptCount??0;
     private Sys4NativeSharedProfile952(Sys4NativeSharedStartup767? maps,Sys4NativeCatalogUse952 catalog,Sys4NativeReadTextDb.Snapshot764? text,Sys4NativeSharedOrigin952 origin,Sys4NativeSharedSnapshot762? running=null)

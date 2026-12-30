@@ -10,9 +10,34 @@ Current route to functional saving (2026-12-26, sessions 946 to 969). L5 passes 
 6. One build that saves, exits, restarts and loads (L5): passes remain CodexLoad960B, 963B and 964F in their recorded test-raster/private-desktop scope. The 965A/966A focused player runs do not establish another restart.
 7. Save UI and user acceptance (L6): open. The 965A user test covers only load, save to a different state, and load that state; slot 66/story choice, sound details and other menus were not tested. 966A was not tried by the user.
 
+## 973A status (27 December 2026)
+
+`CodexLoad973A`, Unity 6000.5.8f1, assembly SHA-256 `27a14f65b7fdedf1d7dedd742102cbed76c226f5a24c2f03ba7875793d438a63`. Five patches on commit `28f2a22` (= build 972A), 13 files (2 new), uncommitted; manifest version 15, 412 files (`Tools/Artifacts/Save973Chain/composed-base.json`). Root start file `Play Development Saves 973A.cmd` (SHA-256 `b897a63bf2d483e45a93b23cbdbdb984f1fe92d6012ae3c8c8c8c42a729312a4`); 972A is archived. **No user result for 973A.**
+
+New:
+
+- Load is open inside a story (`Sys4Vm.LoadModeOpen973`); the existing 970 handover retires the story. Repairs the user's 972A refusal.
+- Battle and other movie soundtracks are audible (`Sys4CanonicalMovieStack.Runtime973`; the hit sound is in the movie). The level follows the Music setting. Silent without Unity and in quiet or batch runs. **Never heard in a player.**
+- One log line per movie run, `CANONICAL_MOVIE973_RUN`; the test driver handles opcode 009 in Drive972.
+
+Evidence: headless `--movie-sound973` 4/4 (old fails) and the story-load cases (new pass, base fails); one Unity build; five player routes, one run each, test raster library and private desktop. PASS: TownA, InsideUserA, InsideTownC. **FAIL: InsideTownA, InsideTownB** (seed folder of the run; registry), rerun as InsideTownC.
+
+Times: start to Title 8.53 s; first load 1.85 s, reload 1.76 s, save 1.60 s; from inside a story to a Town save 1.73 s (twice), below the 1.98 s target. Story saves 2.32 s from the Title and 2.06 s from inside a story: target missed. Frames: 155 updates above 16.67 ms, 52 at or above 33 ms (FrameBudgetLedger).
+
+Limits:
+
+- Not run in a player: refused load, load while a movie plays, a story above Map or Field, battle; return to the Title out of a story, load of a story save made by the port, joint attack. Native stop and fade on a load inside a story are not recovered.
+- A New Game session denies the numbered Save and Load rows with no notice (`Sys4CanonicalDevelopmentInput.cs:106`; no save owner before a restore), so a New Game player cannot save. By reading only.
+- Battle pace: the user suspects it is faster than the original; no evidence either way. The current player was never measured against the original.
+- Refused as before: saves after day 30, a proportional font with a story save at an opening bracket (313D8).
+- Older test harnesses without the quiet flags would now play sound: check before running one.
+- No comparison with the original; shipped raster library not measured. No L6, C3, performance or broad Save/Load acceptance; no broad suite. C3 stays OPEN.
+
+Next actionable step: (1) the user's test of 973A (load inside a story, hit sounds, pace); a mismatch comes first. (2) Loads of story saves below 1.98 s. (3) A save owner for the New Game session and its handover. (4) Frames of the Save/Load list (SAVE.BIN@B0C, now also inside stories) and of the load update (SAVE.BIN@2D28). (5) Font change 0x75@6F3C, font 313D8, saves after day 30, missing voices.
+
 ## 972A status (27 December 2026)
 
-`CodexLoad972A`, Unity 6000.5.8f1, assembly SHA-256 `8aac26eb655b1b70e520c50954d14b4b7e538556cc7a920ea13e55efe1ed3062`. Seventeen patches on commit `6285791`, 80 files (27 new), uncommitted; manifest version 14, 410 files. Root start file `Play Development Saves 972A.cmd` (SHA-256 `2a04c9ce98fd23c8ef2653aca269f1cb1aa7e9bc8c9001e1a01d9f7539dcb50b`); 971A is archived. **No user result for 972A.** Record: `Tools/Artifacts/Save972Chain/milestone972A.json`.
+`CodexLoad972A`, Unity 6000.5.8f1, assembly SHA-256 `8aac26eb655b1b70e520c50954d14b4b7e538556cc7a920ea13e55efe1ed3062`. Seventeen patches on commit `6285791`, 80 files (27 new), uncommitted; manifest version 14, 410 files. Root start file `Play Development Saves 972A.cmd` (SHA-256 `2a04c9ce98fd23c8ef2653aca269f1cb1aa7e9bc8c9001e1a01d9f7539dcb50b`); 971A is archived. **User result, 27 December: party menu and loading a story work; Load chosen inside a story is refused (FAIL); combat map without perceived stalls; animated battle without hit sounds (FAIL), pace believed faster, unconfirmed.** Both failures repaired in 973A, user confirmation open (`Tools/Artifacts/Save973Chain/user-result-972A.md`). Record: `Tools/Artifacts/Save972Chain/milestone972A.json`.
 
 New:
 
@@ -33,7 +58,7 @@ Limits:
 - Refused as before: a load out of a story, New Game sessions, saves after day 30, a proportional font with a story save at an opening bracket (313D8).
 - No comparison with the original; shipped raster library not measured. No L6, C3, performance or broad Save/Load acceptance; no broad suite. C3 stays OPEN.
 
-Next actionable step: (1) the user's test of 972A; a mismatch comes first. (2) Account the map stalls (entering, deployment, move) in the player, then repair. (3) Name Drive972 in `Sys4CanonicalRestoreLive835.Stopped`, then StoryLoadA again with the next build and a story by a real Town row. (4) Loads of story saves below 1.98 s, then the frames of saving inside a story. (5) Font change 0x75@6F3C, font 313D8, the refused saves and loads, missing voices. (6) The two combat mismatches of 970A when the user says so.
+Former next step (see 973A): (1) the user's test of 972A; a mismatch comes first. (2) Account the map stalls (entering, deployment, move) in the player, then repair. (3) Name Drive972 in `Sys4CanonicalRestoreLive835.Stopped`, then StoryLoadA again with the next build and a story by a real Town row. (4) Loads of story saves below 1.98 s, then the frames of saving inside a story. (5) Font change 0x75@6F3C, font 313D8, the refused saves and loads, missing voices. (6) The two combat mismatches of 970A when the user says so.
 
 ## 971A status (26 December 2026)
 

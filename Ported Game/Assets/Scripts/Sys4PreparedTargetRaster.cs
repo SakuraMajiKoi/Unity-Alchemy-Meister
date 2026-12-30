@@ -103,6 +103,9 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
     // For the thread of Sys4RasterDevices971 only, on a device that no raster owns yet or any more.
     internal static IntPtr CreateNative971(Sys4NativeDeviceParameters parameters,int kind,int vertex,out int result,out int stage)
     {result=sys4_target_create_native(in parameters,kind,vertex,out var made);stage=sys4_target_initialization_stage();return result<0?IntPtr.Zero:made;}
+    // Every source texture of this device, for its end in steps. A source that is being written stays with the device.
+    private List<(ulong Native,long Bytes)> Pictures974()
+    {var all=new List<(ulong,long)>(sources.Count);foreach(var p in sources)if(!p.Value.WriteLocked)all.Add((p.Value.NativeKey971(p.Key),4L*p.Value.Width*p.Value.Height));return all;}
     internal static void DestroyNative971(IntPtr native)=>sys4_target_destroy(native);
     internal static bool PrepareNative971(IntPtr native,ulong key,int width,int height,int edge,byte[] rgba)=>sys4_target_prepare_source(native,key,width,height,edge,rgba,rgba.Length)>=0;
     internal static void PreloadNative971(IntPtr native)=>sys4_target_preload_sources(native,out _);
@@ -440,7 +443,7 @@ internal sealed class Sys4PreparedTargetRaster : IDisposable
         // 669T diagnostic split of the read: GetRenderTargetData (waits for queued GPU work) versus lock/convert/unlock (QPC ticks = Stopwatch ticks on Windows).
         Check(sys4_target_read_timing(context,out var gpu,out var copy));Sys4RasterTiming.PhaseTicks[5]+=gpu;Sys4RasterTiming.PhaseTicks[6]+=copy;
     }
-    public void Dispose(){if(context==IntPtr.Zero)return;Ready();var native=Native;if(device971==null)sys4_target_destroy(native);else{context=device971.Context=IntPtr.Zero;Sys4RasterDevices971.Retire(native);}context=IntPtr.Zero;}
+    public void Dispose(){if(context==IntPtr.Zero)return;Ready();var native=Native;if(device971==null)sys4_target_destroy(native);else{context=device971.Context=IntPtr.Zero;Sys4RasterDevices971.Retire(native,device971,Pictures974());}context=IntPtr.Zero;}
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_raster_abi();
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_backbuffer_abi();
     [DllImport("sys4_target_raster",CallingConvention=CallingConvention.Cdecl)]private static extern int sys4_target_prepare_backbuffer(IntPtr context,ulong key,out uint width,out uint height,out uint format);

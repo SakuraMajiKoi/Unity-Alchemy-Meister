@@ -22,7 +22,9 @@ internal sealed class Sys4CanonicalLoadAdmission946
     internal const string Flag="--canonical-original-slot";
     internal const int MaximumSlot=(Sys4CanonicalDevelopmentInput.SaveLastPage-Sys4CanonicalDevelopmentInput.SaveFirstPage+1)*Sys4CanonicalDevelopmentInput.SaveRows-1; // 21 authored tabs x 10 rows: 0..209.
     private const int MaximumBytes=64*1024*1024; // Host allocation ceiling of the existing private load, not a native constant.
-    internal const int MaximumDay=30; // Same bound as Sys4CanonicalRestoreClient832 and the story profile.
+    // 974: the cell counts the days since the last settlement and has no upper bound of its own. TOWN@1CCC/276C/44C8 and ALLMAP@F0C ask only
+    // "30 or more"; a rest of three days or a stage goes beyond it (TOWN@1E1C/228, FIELD@A00), CHECKREWARD@BF0 sets it to 0 again.
+    internal const int MaximumDay=int.MaxValue;
     internal int Slot{get;}
     internal string DatSha{get;}
     internal string IniSha{get;}
@@ -82,7 +84,7 @@ internal sealed class Sys4CanonicalLoadAdmission946
         if(story?!Sys4CanonicalStoryRestoreProfile907.IsEvent965(catalogue as IReadOnlyVfs??throw new NotSupportedException("Slot946 requires the installed event table."),source)
             :catalogue.GetNumericLogicalId(source)!=Sys4CanonicalRestoreModes837.Source855(mode))
             throw new NotSupportedException("Slot946 saved source does not match its mode.");
-        if(day<0||day>MaximumDay)throw new NotSupportedException("Slot946 saved day is outside 0..30.");
+        if(day<0||day>MaximumDay)throw new NotSupportedException("Slot946 saved day is negative.");
         if(slot.Resources764.PrimaryReloadCount!=0||!story&&slot.Resources764.SecondaryReloadCount!=0)
             throw new NotSupportedException("Slot946 refuses saved image reloads: saved images unproved.");
         return (mode,day);
@@ -115,17 +117,23 @@ internal sealed class Sys4CanonicalLoadAdmission946
     }
 
     // Setup inspection reads metadata (for a story also the event table), but no frame script.
-    internal static Sys4CanonicalLoadAdmission946 Inspect(IReadOnlyVfs vfs,int slot,byte[] dat,byte[] ini)
+    // 974: known and opened are the same facts of the same files, made before (Sys4SaveListAhead974); without them they are read here.
+    internal static Sys4CanonicalLoadAdmission946 Inspect(IReadOnlyVfs vfs,int slot,byte[] dat,byte[] ini,Sys4CanonicalRegisteredSources? known=null,Sys4NativeSaveContainer710.Document? opened=null)
     {
         if(vfs==null||dat==null||ini==null)throw new ArgumentNullException();
         if(!Sys4CanonicalLoadCaller736.AdmittedSlot837(slot))throw new ArgumentOutOfRangeException(nameof(slot));
         if(vfs is not IReadOnlyVfsResourceCatalog catalogue)throw new NotSupportedException("Load admission requires catalogue metadata.");
         if(dat.Length>MaximumBytes||ini.Length>MaximumBytes)throw new InvalidDataException("Load input exceeds explicit host budget.");
-        var saved=Sys4NativeSaveSlot710.Read(Sys4NativeSaveContainer710.ReadKept966(dat,MaximumBytes));
-        Sys4NativeLoadPreparation733.DemandSavedFrames(Sys4CanonicalRegisteredSources.Read(vfs),catalogue,saved);
+        var saved=Sys4NativeSaveSlot710.Read(opened??Sys4NativeSaveContainer710.ReadKept966(dat,MaximumBytes));
+        Sys4NativeLoadPreparation733.DemandSavedFrames(known??Sys4CanonicalRegisteredSources.Read(vfs),catalogue,saved);
         var (mode,day)=CheckFrames(saved,catalogue);
         return new Sys4CanonicalLoadAdmission946(slot,Hash(dat),Hash(ini),mode,day);
     }
+    // 974: for the helper of the list. It keeps out of the documents that a load keeps (ReadKept966) until its row is pressed.
+    internal static Sys4NativeSaveContainer710.Document Open974(byte[] dat)
+    {if(dat.Length>MaximumBytes)throw new InvalidDataException("Load input exceeds explicit host budget.");return Sys4NativeSaveContainer710.Read(dat,MaximumBytes);}
+    internal static void Keep974(byte[] dat,Sys4NativeSaveContainer710.Document opened)=>Sys4NativeSaveContainer710.Keep974(dat,MaximumBytes,opened);
+    internal bool Same974(byte[] dat)=>Hash(dat)==DatSha;
     internal void RequireInput(int slot,ReadOnlySpan<byte> dat,ReadOnlySpan<byte> ini)
     {
         if(slot!=Slot||Hash(dat.ToArray())!=DatSha||Hash(ini.ToArray())!=IniSha)

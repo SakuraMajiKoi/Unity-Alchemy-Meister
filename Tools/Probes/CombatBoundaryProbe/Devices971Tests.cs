@@ -54,9 +54,9 @@ internal static class Devices971Tests
         Reserve(second);using(var refused=Load("refused",plan.Length)){}
         Check(!Sys4RasterDevices971.Waiting&&Sys4RasterDevices971.Made-Sys4RasterDevices971.Ended==1,"after a refused load only the running device lives");
         Check(Enumerable.Range(0,plan.Length).All(n=>Pixels(one,(ulong)n+1).AsSpan().SequenceEqual(expected[n])),"and its pictures are unchanged");
-        // The next load replaces the running session: the old device has ended when the scope has.
+        // The next load replaces the running session: the old device ends behind it (974).
         Reserve(first);var two=Load("second",plan.Length);int ended=Sys4RasterDevices971.Ended;using(Sys4RasterDevices971.Handover())one.Dispose();
-        Check(Sys4RasterDevices971.Ended==ended+1,"the replaced device has ended with the handover");Check(Enumerable.Range(0,plan.Length).All(n=>Pixels(two,(ulong)n+1).AsSpan().SequenceEqual(expected[n])),"and the new one keeps its pictures");
+        Check(Until(()=>Sys4RasterDevices971.Ended==ended+1),"the replaced device ends");Check(Enumerable.Range(0,plan.Length).All(n=>Pixels(two,(ulong)n+1).AsSpan().SequenceEqual(expected[n])),"and the new one keeps its pictures");
         // Confirmed at once, other parameters, another origin, a broken plan, no reserve.
         Reserve(second);var quick=Load("at once",-1,false);quick.Dispose();
         var narrow=parameters;object boxed=narrow;var word=typeof(Sys4NativeDeviceParameters).GetFields(System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public).First(f=>f.Name.Contains("Width"));

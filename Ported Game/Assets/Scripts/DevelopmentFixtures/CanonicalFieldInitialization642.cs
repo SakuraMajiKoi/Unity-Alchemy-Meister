@@ -17,6 +17,7 @@ internal sealed class CanonicalFieldInitialization642:IDisposable
     private readonly HashSet<int> cancelled=new HashSet<int>();
     private CanonicalFirstBattleRoute587? route;
     private int titleIdle,hoverCallback,x,y;
+    private readonly bool creationReady974; // The Title profile of the player has enabled the creation of surfaces itself.
     private bool hoverStaged;
     private long opPublishedBefore;
     private bool opSeen;
@@ -45,8 +46,8 @@ internal sealed class CanonicalFieldInitialization642:IDisposable
     private void DetachDebug(){if(!debugSubscribed)return;client.Prepared.Core.Vm.ManagedInstruction-=ObserveDebugInstruction;debugSubscribed=false;}
     internal readonly List<string> DebugEvents=new();
     internal CanonicalFirstBattleRoute587? Route=>route;
-    internal CanonicalFieldInitialization642(Sys4CanonicalBootstrapClient client,Sys4NativeDeviceInput input,Action<Sys4InputSnapshot> stageInput,bool accelerated,Sys4CanonicalDebugFieldEntry.Variant? debug=null)
-    {this.debug=debug;this.client=client??throw new ArgumentNullException(nameof(client));this.input=input??throw new ArgumentNullException(nameof(input));this.stageInput=stageInput??throw new ArgumentNullException(nameof(stageInput));this.accelerated=accelerated;if(accelerated)reveal=new CanonicalDevelopmentReveal651(down=>input.QueueMouseMessage(0,down));}
+    internal CanonicalFieldInitialization642(Sys4CanonicalBootstrapClient client,Sys4NativeDeviceInput input,Action<Sys4InputSnapshot> stageInput,bool accelerated,Sys4CanonicalDebugFieldEntry.Variant? debug=null,bool creation974=false)
+    {creationReady974=creation974;this.debug=debug;this.client=client??throw new ArgumentNullException(nameof(client));this.input=input??throw new ArgumentNullException(nameof(input));this.stageInput=stageInput??throw new ArgumentNullException(nameof(stageInput));this.accelerated=accelerated;if(accelerated)reveal=new CanonicalDevelopmentReveal651(down=>input.QueueMouseMessage(0,down));}
     private static void Require(bool ok,string why){if(!ok)throw new InvalidOperationException("Canonical FIELD initialization: "+why);}
     internal void Observe(Sys4VmTrace trace)
     {
@@ -88,7 +89,7 @@ internal sealed class CanonicalFieldInitialization642:IDisposable
             stageInput(new Sys4InputSnapshot(true,true,false,false,x,y));debugCallback=vm.TimerState.CallbackDispatchCount;debugStage=DebugStage.Press;DebugEvents.Add("title-press-staged");return;
         }
         Require(client.Prepared.Closure.TryGetValue(17524,out var aim),"prepared AIM closure");
-        route=new CanonicalFirstBattleRoute587(vm,input,client.Prepared.Closure.Values,aim!,()=>client.Prepared.Creator.EnableOnDemandKind0(()=>client.Prepared.Keys.Next()),stageInput,
+        route=new CanonicalFirstBattleRoute587(vm,input,client.Prepared.Closure.Values,aim!,()=>{if(!creationReady974)client.Prepared.Creator.EnableOnDemandKind0(()=>client.Prepared.Keys.Next());},stageInput,
             stopAtFirstField:true,startupIdlePasses:accelerated?1:64,firstMessagePendingPasses:accelerated?1:40,laterMessagePendingPasses:accelerated?1:2);
         route.BeginFromVerifiedTitleHover(trace,x,y);
     }

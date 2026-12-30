@@ -26,12 +26,17 @@ namespace Kamidori.Runtime
 // 970: next means along the jumps, calls and both sides of a branch. One script holds many events (SC1100: 27 ends, 107 voices), so
 // the next voice in the file mostly belongs to another event. Every command that waits asks again: by then more branches are decided.
 // Units speak from a table of 30 voices for each kind of unit (2A9B8C): the Field uses columns 0, 1 and 3 for the units on the map,
-// a battle columns 7 to 23 for its two units. Only reading; a voice that was not foreseen is decoded by its command as before.
+// a battle columns 7 to 23 for its two units, a raised level column 24 (974). Only reading; a voice that was not foreseen is decoded by its command as before.
 internal sealed class Sys4CanonicalVoiceAhead968
 {
     internal const uint Event=0xFEC10,UnitVoices=0x2A9B8C,UnitKind=0x53BB2,UnitState=0x53C16,BattleUnits=0xF29C8,SampleVoices=0xFE824;
+    // 974: SHOWGROW@3B0 speaks in its first pass, so its callers prepare it: ADDEXP counts the experience of unit 2A9B89 (about 160 ms before),
+    // SHOWCC shows a message about kind 2A9B8B, a battle (most levels rise there) has the time of the whole scene.
+    // Column 22 is the line of a unit without health (BTL@D090), so it comes after the lines of the attacks. ROOM needs nothing:
+    // it never writes the locals 111 to 115 that it reads for its voices (ROOM@28C, @FE8), so it plays none.
+    internal const uint RaisedUnit=0x2A9B89,RaisedKind=0x2A9B8B;private const int GrowthColumn=24;
     internal const int Columns=30,FieldUnits=50,StoryVoicesAhead=8,FieldVoices=24; // the last two are host values
-    private static readonly int[] FieldColumns={3,1,0},BattleColumns=new[]{22}.Concat(Enumerable.Range(7,15)).Append(23).ToArray();
+    private static readonly int[] FieldColumns={3,1,0},BattleColumns=Enumerable.Range(7,15).Append(23).Append(22).Append(GrowthColumn).ToArray();
     private const int FollowedInstructions=8000; // host value: about 0.1 ms
     private const uint HistoryMessages=0x276,HistoryPosition=0x277;private const int HistoryRows=6; // HISTORY 0x2460..0x2540: rows 9 to 14
     private readonly Sys4Vm vm;private readonly Action<IEnumerable<int>,int> want;private readonly Func<Sys4Script,string?> name;
@@ -144,6 +149,8 @@ internal sealed class Sys4CanonicalVoiceAhead968
         else switch(facts.Name)
         {
             case "BTL.BIN":foreach(int column in BattleColumns)for(uint side=0;side<2;side++)ids.Add(UnitVoice(Global(BattleUnits+side),column));break;
+            case "ADDEXP.BIN":if(entered)ids.Add(UnitVoice(Global(RaisedUnit),GrowthColumn));break;
+            case "SHOWCC.BIN":if(entered)ids.Add(KindVoice(Global(RaisedKind),GrowthColumn));break;
             case "FIELD.BIN":ids.AddRange(FieldColumns.SelectMany(column=>Enumerable.Range(0,FieldUnits).Where(n=>(Global(UnitState+(uint)n)&1)!=0).Select(n=>UnitVoice(n,column))).Where(id=>id>0).Distinct().Take(FieldVoices));break;
             // The messages on the page, the one under the pointer can be heard again.
             case "HISTORY.BIN":ids.AddRange(HistoryPage());break;
@@ -156,8 +163,8 @@ internal sealed class Sys4CanonicalVoiceAhead968
     private IEnumerable<int> HistoryPage(){var (messages,position)=Page();return Enumerable.Range(0,HistoryRows).Select(n=>vm.HistoryVoice970(messages-position-HistoryRows+n));}
     private int UnitVoice(int unit,int column)
     {
-        if((uint)unit>=0x64)return 0;int kind=Global(UnitKind+(uint)unit);
-        return kind<=0||kind>=1000?0:Global(UnitVoices+(uint)(kind*Columns+column));
+        return (uint)unit>=0x64?0:KindVoice(Global(UnitKind+(uint)unit),column);
     }
+    private int KindVoice(int kind,int column)=>kind<=0||kind>=1000?0:Global(UnitVoices+(uint)(kind*Columns+column));
 }
 }

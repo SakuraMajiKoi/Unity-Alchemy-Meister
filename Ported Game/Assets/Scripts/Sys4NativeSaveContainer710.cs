@@ -16,20 +16,25 @@ internal static class Sys4NativeSaveContainer710
     // Entry k*256+n: byte n followed by k zero bytes.
     private static uint[] Tables963(uint[] one,bool reflected)
     {
-        var all=new uint[1024];Array.Copy(one,all,256);
-        for(int n=256;n<1024;n++){uint v=all[n-256];all[n]=reflected?(v>>8)^one[v&255]:(v<<8)^one[v>>24];}
+        var all=new uint[2048];Array.Copy(one,all,256);
+        for(int n=256;n<2048;n++){uint v=all[n-256];all[n]=reflected?(v>>8)^one[v&255]:(v<<8)^one[v>>24];}
         return all;
     }
-    // 963: 42FD60 and42FDB0 over the same bytes, four bytes a step.
+    // 963: 42FD60 and42FDB0 over the same bytes; 974: eight bytes a step.
     internal static void Checksums963(ReadOnlySpan<byte> bytes,out uint msb,out uint lsb)
     {
         uint a=uint.MaxValue,b=uint.MaxValue;var m=MsbTables963;var l=LsbTables963;
         var words=System.Runtime.InteropServices.MemoryMarshal.Cast<byte,uint>(bytes);
         if(!BitConverter.IsLittleEndian)words=default;
-        foreach(uint word in words)
+        words=words.Slice(0,words.Length&~1);
+        for(int n=0;n<words.Length;n+=2)
         {
-            a^=BinaryPrimitives.ReverseEndianness(word);a=m[768+(int)(a>>24)]^m[512+(int)(a>>16&255)]^m[256+(int)(a>>8&255)]^m[(int)(a&255)];
-            b^=word;b=l[768+(int)(b&255)]^l[512+(int)(b>>8&255)]^l[256+(int)(b>>16&255)]^l[(int)(b>>24)];
+            // The first word meets the state, the second only follows it: its lowest byte is the first of the four.
+            uint word=words[n],next=words[n+1];b^=word;
+            a=m[1792+(int)((a>>24)^(word&255))]^m[1536+(int)((a>>16&255)^(word>>8&255))]^m[1280+(int)((a>>8&255)^(word>>16&255))]^m[1024+(int)((a&255)^(word>>24))]^
+                m[768+(int)(next&255)]^m[512+(int)(next>>8&255)]^m[256+(int)(next>>16&255)]^m[(int)(next>>24)];
+            b=l[1792+(int)(b&255)]^l[1536+(int)(b>>8&255)]^l[1280+(int)(b>>16&255)]^l[1024+(int)(b>>24)]^
+                l[768+(int)(next&255)]^l[512+(int)(next>>8&255)]^l[256+(int)(next>>16&255)]^l[(int)(next>>24)];
         }
         foreach(byte value in bytes.Slice(words.Length*4)){a=(a<<8)^m[(int)((a>>24)^value)];b=(b>>8)^l[(int)((b^value)&255)];}
         msb=~a;lsb=~b;
@@ -53,9 +58,12 @@ internal static class Sys4NativeSaveContainer710
             for(var node=kept966.First;node!=null;node=node.Next)
                 if(node.Value.Budget==maximumExpandedBytes&&file.SequenceEqual(node.Value.File)){kept966.Remove(node);kept966.AddFirst(node);KeptHits966++;return node.Value.Document;}
         var own=file.ToArray();var document=Read(own,maximumExpandedBytes);
-        lock(kept966){kept966.AddFirst((own,maximumExpandedBytes,document));if(kept966.Count>Kept966)kept966.RemoveLast();}
+        Keep974(own,maximumExpandedBytes,document);
         return document;
     }
+    // 974: a document that a helper read from exactly these bytes with this budget.
+    internal static void Keep974(byte[] own,int maximumExpandedBytes,Document document)
+    {lock(kept966){kept966.AddFirst((own,maximumExpandedBytes,document));if(kept966.Count>Kept966)kept966.RemoveLast();}}
     internal static Document Read(ReadOnlySpan<byte> file,int maximumExpandedBytes)
     {
         if(maximumExpandedBytes<8)throw new ArgumentOutOfRangeException(nameof(maximumExpandedBytes));
@@ -76,10 +84,12 @@ internal static class Sys4NativeSaveContainer710
         for(int source=0,target=0;source<encoded.Length;source+=8,target+=4)
         {
             uint divisor=divisorState&0xffff,high=U(encoded,source),low=U(encoded,source+4);
-            if(divisor==0||high%divisor!=0||low%divisor!=0)
+            if(divisor==0)throw new InvalidDataException("Native pair division is invalid.");
+            uint first=high/divisor,second=low/divisor;
+            if(first*divisor!=high||second*divisor!=low) // 974: a remainder, without dividing again
                 throw new InvalidDataException("Native pair division is invalid.");
-            uint word=unchecked((high/divisor)*0x10000+low/divisor)^xor;
-            BinaryPrimitives.WriteUInt32LittleEndian(transport.AsSpan(target,4),word);
+            uint word=unchecked(first*0x10000+second)^xor;
+            transport[target]=(byte)word;transport[target+1]=(byte)(word>>8);transport[target+2]=(byte)(word>>16);transport[target+3]=(byte)(word>>24);
             xor=unchecked(xor+0x0b0b0b0b);divisorState=unchecked(divisorState+0xb02);
         }
         if(transport.Length<12)throw new InvalidDataException("Missing native compression header.");
@@ -93,40 +103,38 @@ internal static class Sys4NativeSaveContainer710
             if(sourceBytes!=expandedBytes)throw new InvalidDataException("Native raw length differs from expanded length.");
             expanded=sourceBlock.ToArray();
         }
-        else expanded=Expand(sourceBlock,(int)expandedBytes);
+        else expanded=Expand974(transport,12,12+(int)sourceBytes,(int)expandedBytes);
         Check(expanded.AsSpan(8),U(expanded,0),U(expanded,4));
         return new Document(file.Slice(0,0x124).ToArray(),expanded,file.Slice((int)end).ToArray(),version,subtype);
     }
-    internal static byte[] Expand(ReadOnlySpan<byte> source,int length)
+    internal static byte[] Expand(ReadOnlySpan<byte> source,int length)=>Expand974(source.ToArray(),0,source.Length,length);
+    // 974: no copy of the ring. Its cursor starts at0xFEE and moves with the output, so ring byte i was written 1 to 4096 output bytes ago
+    // or not at all. 42FB13 zeroes only0xFEE bytes. Do not invent the remaining initial dictionary bytes; references to those before a
+    // write fail closed.
+    private static byte[] Expand974(byte[] source,int input,int end,int length)
     {
-        var ring=new byte[0x1000];var known=new bool[0x1000];
-        // 42FB13 zeroes only0xFEE bytes. Do not invent the remaining initial
-        // dictionary bytes; references to those before a write fail closed.
-        for(int n=0;n<0xfee;n++)known[n]=true;
-        var output=new byte[length];int input=0,at=0,cursor=0xfee;uint flags=0;
-        while(input<source.Length&&at<length)
+        var output=new byte[length];int at=0;uint flags=0;
+        while(input<end&&at<length)
         {
             flags>>=1;
             if((flags&0x100)==0)flags=(uint)(source[input++]|0xff00);
             if((flags&1)!=0)
             {
-                if(input>=source.Length)throw new InvalidDataException("Truncated native literal.");
-                byte value=source[input++];output[at++]=value;ring[cursor]=value;known[cursor]=true;cursor=(cursor+1)&0xfff;
+                if(input>=end)throw new InvalidDataException("Truncated native literal.");
+                output[at++]=source[input++];
             }
             else
             {
-                if(source.Length-input<2)throw new InvalidDataException("Truncated native match.");
+                if(end-input<2)throw new InvalidDataException("Truncated native match.");
                 int first=source[input++],second=source[input++],read=first|((second&0xf0)<<4),count=(second&15)+3;
                 if(count>length-at)throw new InvalidDataException("Native match exceeds output extent.");
-                for(int n=0;n<count;n++)
-                {
-                    int index=(read+n)&0xfff;
-                    if(!known[index])throw new InvalidDataException("Native match needs unproved initial dictionary bytes.");
-                    byte value=ring[index];output[at++]=value;ring[cursor]=value;known[cursor]=true;cursor=(cursor+1)&0xfff;
-                }
+                int from=at-1-((0xfee+at-read-1)&0xfff),stop=at+count;
+                for(;from<0&&at<stop;from++,read++,at++) // before the first output byte: the zeroed start, already zero in the output
+                    if((read&0xfff)>=0xfee)throw new InvalidDataException("Native match needs unproved initial dictionary bytes.");
+                while(at<stop)output[at++]=output[from++];
             }
         }
-        if(input!=source.Length||at!=length)throw new InvalidDataException("Native decompression did not consume exact extents.");
+        if(input!=end||at!=length)throw new InvalidDataException("Native decompression did not consume exact extents.");
         return output;
     }
     internal static uint U(ReadOnlySpan<byte> bytes,int offset)=>BinaryPrimitives.ReadUInt32LittleEndian(bytes.Slice(offset,4));

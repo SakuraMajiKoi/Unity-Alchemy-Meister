@@ -44,6 +44,7 @@ public sealed class Sys4AudioState
     internal bool NativeSeAttached=>nativeSe!=null;
     internal bool NativeSavedSeIdentitiesKnown729 {get;private set;}
     internal Sys4NativeSeManager? NativeSavedSeManager729=>NativeSavedSeIdentitiesKnown729?nativeSe as Sys4NativeSeManager:null;
+    internal Sys4NativeSeManager? NativeSeManager974=>nativeSe as Sys4NativeSeManager;
     //Fresh blocked candidate only: one canonical SE owner, initially unbound.
     //Raw saved IDs are known; caller buffers/backend/config are not inferred.
     internal void RestoreNativeSavedSeIdentities729(System.ReadOnlySpan<int> identities)

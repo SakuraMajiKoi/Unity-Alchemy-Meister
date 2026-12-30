@@ -15,14 +15,17 @@ internal sealed class CanonicalSave956:IDisposable
 {
     private const int PassLimit=20000; // Bound of a broken route, not a native time.
     private readonly Sys4CanonicalSession session;private readonly Sys4Vm vm;private readonly Action<Sys4InputSnapshot> input;private readonly Func<int> publications;
+    private readonly Sys4NativeDeviceInput? device; // 974: a started session has its device from its host.
+    private Sys4NativeDeviceInput Device=>device??session.RestoreDeviceInput788!;private Sys4CanonicalDevelopmentInput Bridge=>session.RestoreInputBridge834??session.SaveInput974!;
     private readonly RouteTrace trace;private readonly int mode;private readonly bool tabs; // tabs: the right-click menu of Town and Map.
     private RouteTableClick? click;
     private readonly CanonicalRightClick964 right;private int slot=-1,passes,mark,before;private bool confirm,asked,leaving,titling,rowPressed,loading,switching;private int denied,refusals;private readonly Dictionary<string,int> presses=new();
     internal bool Completed{get;private set;}=true;
     internal bool Asked=>asked; // The script showed its own question.
     internal string Idle{get;private set;}="";
-    internal CanonicalSave956(Sys4CanonicalSession session,Action<Sys4InputSnapshot> input,Func<int> publications)
+    internal CanonicalSave956(Sys4CanonicalSession session,Action<Sys4InputSnapshot> input,Func<int> publications,Sys4NativeDeviceInput? device974=null)
     {
+        device=device974;
         this.session=session??throw new ArgumentNullException(nameof(session));vm=session.Core.Vm;this.input=input;right=new CanonicalRightClick964(input);this.publications=publications;
         if(session.SaveOwner956==null||!vm.TryGetGlobalInteger(0,out int mode)||!Sys4Vm.SaveModeOpen971(mode))throw new InvalidOperationException("Save956 route needs a restored main screen with its save owner.");
         this.mode=mode;tabs=story||mode is Sys4CanonicalRestoreModes837.Town or Sys4CanonicalRestoreModes837.Map;
@@ -37,7 +40,7 @@ internal sealed class CanonicalSave956:IDisposable
     }
     internal void Load(int slot,bool confirm=true)
     {
-        Save(slot,confirm);loading=true;denied=session.RestoreInputBridge834!.DeniedGestures;refusals=vm.NativeLoadRefusals970;
+        Save(slot,confirm);loading=true;denied=Bridge.DeniedGestures;refusals=vm.NativeLoadRefusals970;
     }
     internal void Leave(){if(!Completed)throw new InvalidOperationException("Save956 route is busy.");leaving=true;Completed=false;passes=0;right.Reset();mark=-1;}
     // Town, or from 972 a story: right click, Title tab, Yes if the script asks. 009 ends the session, so this never completes.
@@ -48,7 +51,7 @@ internal sealed class CanonicalSave956:IDisposable
     }
     private bool story=>mode==Sys4CanonicalStoryRestoreProfile891.Mode;
     // The message wait takes window messages, not the pointer sample.
-    private bool waitsMessage;private void OpenStory(){if(waitsMessage){if(right.Busy)return;mark=publications();session.RestoreDeviceInput788!.QueueMouseMessage(1,true);session.RestoreDeviceInput788.QueueMouseMessage(1,false);waitsMessage=false;}else right.Step();}
+    private bool waitsMessage;private void OpenStory(){if(waitsMessage){if(right.Busy)return;mark=publications();Device.QueueMouseMessage(1,true);Device.QueueMouseMessage(1,false);waitsMessage=false;}else right.Step();}
     private int L(uint key)=>vm.TryGetLocalInteger(key,out int n)?n:vm.ReadReplayOperand698(new Sys4Argument(9,key));
     // The menus hit-test only after the pointer moved, and remember their own last
     // position across a child menu. The same button therefore gets another pixel.
@@ -80,7 +83,7 @@ internal sealed class CanonicalSave956:IDisposable
             if(at.Length!=0||right.Busy)right.Step();
             return;
         }
-        if(loading&&at=="SAVE.BIN"&&rowPressed&&(session.RestoreInputBridge834!.DeniedGestures>denied||vm.NativeLoadRefusals970>refusals)){Finish(at);return;}
+        if(loading&&at=="SAVE.BIN"&&rowPressed&&(Bridge.DeniedGestures>denied||vm.NativeLoadRefusals970>refusals)){Finish(at);return;}
         if(!titling&&(switching||at=="SAVE.BIN"&&vm.TryGetGlobalInteger(0xFD40F,out int side)&&side!=(loading?1:0)))
         {
             // The list shows the other side: back to its menu first.

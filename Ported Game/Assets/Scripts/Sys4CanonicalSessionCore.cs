@@ -36,7 +36,7 @@ internal sealed class Sys4CanonicalSessionCore
         var vm = new Sys4Vm();
         if(sharedStartup767!=null&&sharedProfile952!=null)throw new ArgumentException("One shared start owner only.",nameof(sharedProfile952));
         if(sharedStartup767!=null)vm.BindNativeSharedStartup767(sharedStartup767);
-        if(sharedProfile952!=null)vm.BindNativeSharedProfile952(sharedProfile952);
+        if(sharedProfile952!=null){vm.BindNativeSharedProfile952(sharedProfile952);vm.AdmitFreshSaves974(sharedProfile952);}
         vm.OpcodeAudit707=Sys4OpcodeAudit707.AttachFromCommandLine(); vm.EnableNativeInputBankShadow(); vm.StartRootScript(system4, rootName);
         if (initialRootRun) vm.InitializeNativeInitialRootRun(initialRootRunValue);
         var manager = new Sys4NativeGraphicsWaitState(vm.TransitionState);

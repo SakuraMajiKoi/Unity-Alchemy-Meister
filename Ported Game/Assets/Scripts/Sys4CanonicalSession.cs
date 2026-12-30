@@ -254,6 +254,7 @@ internal sealed partial class Sys4CanonicalSession : IDisposable
             if(s.Sound?.StoredInput739!=null)s.Sound.Attach(vm,journal,s.InputOrdinal,()=>Movies?.Runtime.CurrentPlaybackCount??0);
             vm.AttachRecordedNativePresentation(journal.Bind(s.InputOrdinal), s.BindInput(journal,requireDevice:true), journal.BindBgm(s.InputOrdinal, s.Sound?.Music ?? s.FallbackBgm), () => !vm.AudioState.QueryChannelPlaying(12), Wait, core.Queue, // 00404C80
                 surface => Sys4NativeQueueTargetPreparation.Prepare(sources, surface), Device.Range);
+            vm.StartFreshDataClock974();
             vm.AttachNativeTargetTransition(Device.Transition);
             if(s.Sound?.StoredInput739==null)s.Sound?.Attach(vm,journal,s.InputOrdinal,()=>Movies?.Runtime.CurrentPlaybackCount??0);
         }

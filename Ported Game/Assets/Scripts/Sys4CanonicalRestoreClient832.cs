@@ -90,7 +90,7 @@ internal sealed class Sys4CanonicalRestoreClient832 : IDisposable
             if(story897&&!story)throw new NotSupportedException("The guarded story diagnostic requires a save made inside a story.");
             if(!preparation.SavedMode834.HasValue||!preparation.SavedDays834.HasValue||
                 !vm.TryGetGlobalInteger(0,out int mode)||mode!=Sys4CanonicalRestoreModes837.RequireSaved(preparation)||
-                !vm.TryGetGlobalInteger(Sys4CanonicalRestoreAction829.ElapsedDays,out int days)||days!=preparation.SavedDays834.Value||days<0||days>30)
+                !vm.TryGetGlobalInteger(Sys4CanonicalRestoreAction829.ElapsedDays,out int days)||days!=preparation.SavedDays834.Value||days<0)
                 throw new NotSupportedException("Owned restoration requires its admitted saved mode/day state.");
             r.ExpectedDays=days;
             r.timing=new Sys4NativeTimingHost();

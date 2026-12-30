@@ -31,9 +31,8 @@ public sealed partial class Sys4Vm
             if(AudioState.NativeBgm is {} bgm)music=bgm.DesiredTrack;
             else Unproved(Sys4NativeSaveField948.MusicTrack,"no native music owner is attached");
             //VM+144D8 = SE manager+4BC, ten identities.
-            var effects=new int[Sys4NativeSavePacket947.SoundEffectCount];
-            if(AudioState.NativeSavedSeManager729 is {} se)for(int n=0;n<effects.Length;n++)effects[n]=se.ReadIdentity(n);
-            else Unproved(Sys4NativeSaveField948.SoundEffects,"channel identities are not known");
+            var effects=SaveSoundIdentities974()??new int[0];
+            if(effects.Length==0)Unproved(Sys4NativeSaveField948.SoundEffects,"channel identities are not known");
 
             var registry=_nativeRangeRenderPass?.NativeRecordRegistry;var view=_nativeRangeRenderPass?.ConfiguredViewState;
             //VM+415C: legacy descriptor backup. Only48CFE0 and opcode71
@@ -60,7 +59,8 @@ public sealed partial class Sys4Vm
             RefuseUnprovedStorySave971(frames,primary,secondary,Unproved);
 
             //Bank lengths are S4IC header+F0. Every saved cell must be known.
-            var integers=ReadOnlySpan<int>.Empty;int integerCount=checked((int)admission.SavedLength(0));
+            var integers=ReadOnlySpan<int>.Empty;int integerCount=checked((int)admission.SavedLength(0)); // 974: in a started session an unwritten cell is a proved zero.
+            if(freshSaves974)integers=FreshIntegers974(integerCount);else
             if(integerCount>_globalIntegers.NativeValues.Length)Unproved(Sys4NativeSaveField948.Integers,"the live bank is shorter than its saved length");
             else
             {
@@ -71,13 +71,14 @@ public sealed partial class Sys4Vm
             var floats=new uint[checked((int)admission.SavedLength(1))];
             for(int n=0;n<floats.Length;n++)
             {
-                if(!_globalFloats.TryGetValue((uint)n,out float value)){Unproved(Sys4NativeSaveField948.Floats,"cell "+n+" is not known");break;}
+                if(!_globalFloats.TryGetValue((uint)n,out float value)&&!freshSaves974){Unproved(Sys4NativeSaveField948.Floats,"cell "+n+" is not known");break;}
                 floats[n]=unchecked((uint)BitConverter.SingleToInt32Bits(value));
             }
             var strings=new byte[checked((int)admission.SavedLength(2))][];
             for(int n=0;n<strings.Length;n++)
             {
-                if(!_globalStrings.TryGetValue((uint)n,out var text)||text==null){Unproved(Sys4NativeSaveField948.Strings,"entry "+n+" is not known");break;}
+                if(!_globalStrings.TryGetValue((uint)n,out var text)&&freshSaves974)text="";
+                if(text==null){Unproved(Sys4NativeSaveField948.Strings,"entry "+n+" is not known");break;}
                 if(!Sys4NativeSaveText948.TryEncode(text,out strings[n],out var reason)){Unproved(Sys4NativeSaveField948.Strings,"entry "+n+" "+reason);break;}
             }
             //Banks3/4 are raw process addresses. Zero is proved only as "no

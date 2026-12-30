@@ -57,7 +57,7 @@ internal sealed class Sys4CanonicalStoryRestoreProfile907
         =>preparation==null?throw new ArgumentNullException(nameof(preparation)):preparation.StoryProfile907;
     internal static Sys4CanonicalStoryRestoreProfile907 Validate(Sys4NativeLoadPreparation733 p)
     {
-        if(p.SavedMode834!=Sys4CanonicalStoryRestoreProfile891.Mode||!p.SavedDays834.HasValue||p.SavedDays834<0||p.SavedDays834>30||
+        if(p.SavedMode834!=Sys4CanonicalStoryRestoreProfile891.Mode||!p.SavedDays834.HasValue||p.SavedDays834<0||
             p.Cutoff!=1||p.RootScriptId!=0||p.Sources.Count!=3||p.SavedResources764.PrimaryReloadCount!=0)
             throw new NotSupportedException("Story metadata is outside its authenticated two-frame development layout.");
         bool Has(uint id,string name,string hash)

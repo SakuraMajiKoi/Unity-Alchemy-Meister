@@ -75,8 +75,26 @@ internal sealed class WorkspaceHostClockJournal
         // session keeps having no replay. Initialization and completion stay refused.
         internal void AllowUnrecordedDataSaves956()
         {
+            if(dataSample974!=null)return;
             if(IsReplay||journal.rawSource770==Sys4RawClockSource770.Unavailable)throw new InvalidOperationException("Development saves require the live admitted raw clock.");
             journal.unrecordedDataSaves956=true;
+        }
+        // 974: a started development session runs on an accelerated or shifted clock without a journal. Its Data owner (play time)
+        // still samples the real uptime, as native 4304C0 and 430500 do; the session's own time is not touched by it.
+        private Func<uint>? dataSample974;
+        internal void UseDataSource974(Func<uint> uptime)
+        {
+            if(uptime==null)throw new ArgumentNullException(nameof(uptime));
+            if(IsReplay||!journal.developmentLiveUnrecorded||dataSample974!=null||journal.rawSource770!=Sys4RawClockSource770.Unavailable)throw new InvalidOperationException("A separate Data source is only for one unrecorded development clock.");
+            dataSample974=uptime;
+        }
+        private uint ObserveData974(int input,Action? beforeSample,Action<uint,ulong>? publish,Action? fault)
+        {
+            if(input<lastInput)throw new InvalidDataException("Host-clock input order regressed.");
+            rawTransactionActive778=true;
+            try{beforeSample?.Invoke();uint raw=dataSample974!();publish?.Invoke(raw,Time);return raw;}
+            catch{fault?.Invoke();throw;}
+            finally{rawTransactionActive778=false;}
         }
         internal uint NativeSample=>lastHost;
         internal ISys4RecordedHostClock Bind(Func<int> inputIndex)=>new BoundClock(this,inputIndex);
@@ -220,7 +238,7 @@ internal sealed class WorkspaceHostClockJournal
             {this.clock=clock;this.inputIndex=inputIndex??throw new ArgumentNullException(nameof(inputIndex));}
             public ulong Time=>clock.Time;
             public uint Observe(Sys4ClockOperation operation)=>clock.Observe(inputIndex(),(Purpose)operation);
-            public Sys4RawClockSource770 RawSource770=>clock.journal.rawSource770;
+            public Sys4RawClockSource770 RawSource770=>clock.dataSample974!=null?Sys4RawClockSource770.NativeWinmmTimeGetTime:clock.journal.rawSource770;
             public uint ObserveRaw770(Sys4DataClockOperation770 operation)=>clock.ObserveRaw770(inputIndex(),(Purpose)operation);
             public uint ObserveData778(Sys4DataClockOperation770 operation,Action beforeSample,Action<uint,ulong> publish,Action fault)
             {
@@ -284,6 +302,7 @@ internal sealed class WorkspaceHostClockJournal
             RequireNoDataTransaction778();
             if(purpose is not (Purpose.DataInitialization770 or Purpose.DataCompletion770 or Purpose.DataSave770))
                 throw new ArgumentException("A raw Data observation requires its explicit operation.",nameof(purpose));
+            if(dataSample974!=null)return ObserveData974(input,beforeSample,publish,fault);
             if(journal.rawSource770==Sys4RawClockSource770.Unavailable||journal.developmentLiveUnrecorded&&!(journal.unrecordedDataSaves956&&purpose==Purpose.DataSave770))
                 throw new InvalidOperationException("Recorded raw Data-clock provenance is unavailable.");
             if(input<lastInput)throw new InvalidDataException("Host-clock input order regressed.");

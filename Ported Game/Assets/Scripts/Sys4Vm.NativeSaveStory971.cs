@@ -19,6 +19,9 @@ public sealed partial class Sys4Vm
     private Func<int,bool>? saveStoryEvents971; // The scenarios of the event table; null: no story owner.
     // Where the Save side is open: the main screens, and a story, whose moment is checked at the held 19E.
     internal static bool SaveModeOpen971(int mode)=>SaveMenuMode956(mode)||mode==Sys4CanonicalStoryRestoreProfile891.Mode;
+    // 973: where the Load side is open. A numbered load replaces every context (40FAA0), so a story needs no moment of its
+    // own for it: the running session retires as a whole, after the loaded one has been built and checked beside it.
+    internal static bool LoadModeOpen973(int mode)=>SaveModeOpen971(mode);
     internal enum StoryMoment971{None,Message,Choice}
     // Read from the live contexts of the held 19E: SYSTEM4, the scenario, BUNKI at a choice, MENU, SAVE.
     internal StoryMoment971 SaveStoryMoment971()
@@ -49,7 +52,7 @@ public sealed partial class Sys4Vm
         else if(SaveStoryMoment971()==StoryMoment971.None)unproved(F,"saving in a story is supported at a waiting message and at a choice only");
         else if(frames.Length!=0&&(frames.Length!=2||frames[1].BlockIndex<0||frames[1].ReturnIndices.Length==0))
             unproved(F,"the story has not shown a message yet");
-        if(!TryGetGlobalInteger(Sys4CanonicalRestoreAction829.ElapsedDays,out int day)||day<0||day>Sys4CanonicalLoadAdmission946.MaximumDay)
+        if(!TryReadSaveCell974(Sys4CanonicalRestoreAction829.ElapsedDays,out int day)||day<0||day>Sys4CanonicalLoadAdmission946.MaximumDay)
             unproved(Sys4NativeSaveField948.Integers,"loading a save from day "+day+" is not supported yet");
         // No original save shows what a running movie leaves in its picture row.
         if(_nativeRangeRenderPass?.NativeRecordRegistry?.Surfaces is {} surfaces)

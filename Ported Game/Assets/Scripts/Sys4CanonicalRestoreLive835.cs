@@ -61,6 +61,7 @@ internal sealed class Sys4CanonicalRestoreLive835:IDisposable
     {
         if(test is Sys4CanonicalSaveDriver956 saves956){saves956.Stopped(tick);return;} // Its Title test expects 009.
         if(test is Sys4CanonicalDrive964 drive964){drive964.Stopped(tick);return;} // So does its lost map.
+        if(test is Sys4CanonicalDrive972 drive972){drive972.Stopped(tick);return;} // And the Title entry of its story (973).
         // 009 returns to the Title, but only a session with development saves can hand its shared state over.
         if(candidate!=null&&test==null&&Sys4CanonicalFieldDevelopment.Restart956(tick,candidate.Outcome.Client.Session.Core.Vm,true))return;
         // The view shows the notice and closes the session (964). No way back to the Title from here: it is

@@ -31,8 +31,9 @@ public sealed partial class Sys4Vm
     internal Sys4NativeSharedProfile952? CaptureNativeSharedRestart952(int maximumBytes)
     {
         RequireRunning964();using var lease=EnterOwnerCapture();if(NativeCatalogUse952==null||NativeSharedOrigin952==null)return null;
-        return Sys4NativeSharedProfile952.FromRunning(Sys4NativeSharedSnapshot762.Capture(_currentDataIntegers,_currentDataStrings,maximumBytes),
+        var next=Sys4NativeSharedProfile952.FromRunning(Sys4NativeSharedSnapshot762.Capture(_currentDataIntegers,_currentDataStrings,maximumBytes),
             NativeCatalogUse952.Copy(),NativeReadText764.Capture764(maximumBytes),NativeSharedOrigin952);
+        next.SoundIdentities974=SaveSoundIdentities974();return next;
     }
     // The database, its key and the file origin belong to the process, not to
     // the slot: a loaded candidate continues with an independent copy. The load

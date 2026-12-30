@@ -28,12 +28,35 @@ internal sealed class Sys4CanonicalMovieStack : IDisposable
 
     private Sys4CanonicalMovieStack(Sys4PreparedBattleMovieRuntime runtime, WorkspaceMovieJournal journal,bool restoreFrameOnly817=false) { Runtime = runtime; Journal = journal;RestoreFrameOnly817=restoreFrameOnly817; }
 
+    // 973: the soundtrack of a movie is game audio; the hit sounds of an animated battle are in it (BTL@433A loads such a movie, 236). Its volume is the
+    // native policy of Configure. Automated runs stay silent at the helper itself: the quiet mode mutes an operating system session only after that
+    // session exists (Sys4CanonicalDiagnosticQuiet, every 30 frames). A host without Unity is a test and stays silent too.
+    internal static bool? Silent973; // tests; null: decided by the host
+    private static bool SilentHost973()
+    {
+        if(Silent973 is bool set)return set;
+#if UNITY_5_3_OR_NEWER
+        var args=Environment.GetCommandLineArgs();
+        return Array.IndexOf(args,"-batchmode")>=0||Array.IndexOf(args,"--canonical-diagnostic-quiet")>=0||Array.IndexOf(args,"--canonical-title-restore836-startup-test")>=0;
+#else
+        return true;
+#endif
+    }
+    private static Sys4PreparedBattleMovieRuntime Runtime973(Sys4Vm vm,IReadOnlyVfs vfs,string helperExecutable)
+    {
+        var runtime=new Sys4PreparedBattleMovieRuntime(vm,vfs,helperExecutable,SilentHost973(),false);
+#if UNITY_5_3_OR_NEWER
+        runtime.Ran973=UnityEngine.Debug.Log; // one line for each movie that runs
+#endif
+        return runtime;
+    }
+
     // Fresh empty backend for a separately validated restored nonmovie frame.
     // No opening sources, fresh-root journal or modal VM attachment is granted.
     internal static Sys4CanonicalMovieStack CreateRestoreFrameOnly817(Sys4CanonicalSessionCore core,Sys4CanonicalDeviceStack device,IReadOnlyVfs vfs,Sys4CanonicalRuntimeFiles files)
     {
         if(core==null||device==null||vfs==null||files==null)throw new ArgumentNullException();
-        var runtime=new Sys4PreparedBattleMovieRuntime(core.Vm,vfs,files.MovieHelper,true,false){ProfileNativeFrameCosts=true};
+        var runtime=Runtime973(core.Vm,vfs,files.MovieHelper);runtime.ProfileNativeFrameCosts=true;
         try
         {
             runtime.EnableNativeGraphicsWait(core.Vm.TimerState.ObserveNativeManager);
@@ -58,7 +81,7 @@ internal sealed class Sys4CanonicalMovieStack : IDisposable
         if (device == null) throw new ArgumentNullException(nameof(device));
         var vm = core.Vm;
         // 963: a runtime whose bridges were started earlier (Start963) holds the same sources; the request below then only joins them.
-        var runtime = started963 ?? new Sys4PreparedBattleMovieRuntime(vm, vfs, helperExecutable, true, false);
+        var runtime = started963 ?? Runtime973(vm, vfs, helperExecutable);
         runtime.ProfileNativeFrameCosts = profileFrameCosts;
         try
         {
@@ -80,7 +103,7 @@ internal sealed class Sys4CanonicalMovieStack : IDisposable
     // loaded or run, and the VM's movie owners are bound in Create, at the same point as before. The caller retires the runtime when Create is not reached.
     internal static Sys4PreparedBattleMovieRuntime Start963(Sys4Vm vm, IReadOnlyVfs vfs, string helperExecutable, IReadOnlyList<Sys4BattleMovieCatalog.Source> sources, out System.Threading.Tasks.Task ready)
     {
-        var runtime = new Sys4PreparedBattleMovieRuntime(vm, vfs, helperExecutable, true, false);
+        var runtime = Runtime973(vm, vfs, helperExecutable);
         ready = runtime.PrepareSourcesAsync(sources);
         return runtime;
     }
@@ -266,7 +289,8 @@ internal sealed class Sys4CanonicalMovieStack : IDisposable
     // Owned retirement (RetireAsync, bounded): retires every prepared bridge and helper process this stack started.
     public void Dispose()
     {
-        var task = Runtime.RetireAsync();
+        bool helpers = Runtime.OnlyHelpersLeft974; var task = Runtime.RetireAsync();
+        if (helpers && Sys4RasterDevices971.After974(task)) return; // while another session takes over; the next retirement waits for it
         if (!task.Wait(15000)) throw new TimeoutException("Owned movie retirement deadline");
         task.GetAwaiter().GetResult();
     }

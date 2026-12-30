@@ -84,6 +84,8 @@ internal sealed class Sys4NativeSaveSlot710
         if(index>=(uint)BankCounts[0])throw new InvalidDataException("Integer was not persisted in this native slot.");
         return I(Container.Payload.Span,checked(BankOffsets[0]+(int)index*4));
     }
+    // 974: the saved words of bank 0 in one piece, as Integer(0..n-1) gives them.
+    internal ReadOnlySpan<byte> IntegerWords974()=>Container.Payload.Span.Slice(BankOffsets[0],checked(BankCounts[0]*4));
     internal void RequireCompleteCandidate()
     {
         throw new InvalidOperationException("Native slot owner adoption, unsaved runtime knownness, shared/read-text state and graphics/audio/clock reconstruction are not yet verified; active session preserved.");

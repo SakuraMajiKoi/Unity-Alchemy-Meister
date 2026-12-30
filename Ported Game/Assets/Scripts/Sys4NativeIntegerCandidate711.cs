@@ -19,6 +19,7 @@ internal static class Sys4NativeIntegerCandidate711
         long cells=(long)admission.RuntimeBound(0)+1;
         if(maximumCells<0||cells>maximumCells||cells>int.MaxValue)
             throw new InvalidDataException("Native integer candidate exceeds the caller allocation budget.");
+        if(slot.BankCounts[0]<=cells&&Sys4IntegerCells.Dense974((int)cells,slot.IntegerWords974()) is {} whole)return whole; // the same cells in one piece
         var result=new Sys4IntegerCells();
         result.FillRange(0,(int)cells,0);
         for(uint index=0;index<(uint)slot.BankCounts[0];index++)

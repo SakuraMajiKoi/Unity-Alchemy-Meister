@@ -3271,6 +3271,7 @@ public sealed partial class Sys4Vm
         }
 
         var resumeOffset = instruction.ByteOffset + 4 + instruction.ArgumentCount * 8;
+        AdoptFreshRoot974();
         _externalFrames.Push(new Sys4ExternalFrame(_activeScript, _instructionsByOffset, resumeOffset,
             _returnStack, _localIntegers, _localFloats, _localIntegerPointers, _localStrings, _localStringPointers,
             EntryControlState, _activeScriptId, _activeScriptName, _activeNativeContextId, false,

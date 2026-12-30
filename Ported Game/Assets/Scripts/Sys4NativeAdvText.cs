@@ -46,7 +46,7 @@ internal sealed partial class Sys4NativeMessageConfig
 // D3D 462DD0/460250 ->450AC0 reveal) and 0x6F (0041C580 ->45B0A0).
 // Glyph packets are prepared outside gameplay at the live font node; drawing
 // never creates GDI objects. Wrap (57C==1 overflow), aspect0/2, 548==0, 55C==0,
-// line-layout mode (L.70==1), DBCS openers (45C560==1/313D8) and nonblank/DBCS ruby glyphs fail closed.
+// line-layout mode (L.70==1) and nonblank/DBCS ruby glyphs fail closed.
 // DBCS (45B710 nb=2): SelectObject(44C) instead of51B70, full313E8 advance, no52320 rebuild;460250 GGO on 44C.
 // 0x196 (0041D3C0) ruby: 45B710 tail 4590D0 over the base records with the secondary font448.
 internal sealed partial class Sys4NativeAdvText
@@ -347,8 +347,6 @@ internal sealed partial class Sys4NativeAdvText
                 }
                 //Only units native actually draws need packets/alignment (the overflowing unit is never drawn).
                 if(!DrawsNothing970(ch)&&!packetIds.ContainsKey((plan.Id,ch))){UnpreparedNode=plan.Id;UnpreparedUnitBytes=nb;throw new NotSupportedException("Native ADV glyph packet unprepared.");}
-                if(nb==2&&plan.Node.CatalogIndex>=0&&(plan.Node.CatalogPitch&1)==0&&CentringClass(ch)==1)
-                    throw new NotSupportedException("Native ADV opening-bracket 45C560==1 alignment (313D8) remains unrecovered.");
                 if(!DrawsNothing970(ch))asked.Require(plan.Id,ch);
                 if(nb==1){var behind=FontAfter(plan,0,size,bytes,at+1,length,asked);if(behind.Id!=plan.Id)steps.Enqueue(plan=behind);} //0045BF6A before the advance 0045BFBB.
                 x=unchecked(x+plan.Advance(nb));drawn++;
@@ -557,9 +555,9 @@ internal sealed partial class Sys4NativeAdvText
             var glyph=packet.Glyph;var esi=x;
             if(node.CatalogIndex>=0&&(node.CatalogPitch&1)==0)
             {
-                //313D0==1:45C560 -1 centres in 313D4/4 (SBCS) or 313D4/2 (DBCS,00460997);0 (closers) keeps x;1 refused in preflight.
+                //313D0==1:45C560 -1 centres in 313D4/4 (SBCS) or 313D4/2 (DBCS,00460997);0 (closers) keeps x;1 (openers) stands at the right edge of the reference box, see Opener974.
                 var centring=CentringClass(ch);
-                if(centring==1)throw new NotSupportedException("Native ADV opening-bracket 45C560==1 alignment (313D8) remains unrecovered.");
+                if(centring==1)esi=Opener974(node,glyph,x);
                 if(centring==-1)
                 {
                     var cell=Ftol((double)(vm.TextState.FontSize/(ch<0x100?4.0f:2.0f))*f38+0.5);

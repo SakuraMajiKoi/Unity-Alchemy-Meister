@@ -35,17 +35,29 @@ internal sealed class Sys4NativeSaveThumbnail735
         admits959=admits??throw new ArgumentNullException(nameof(admits));adopt959=adopt??throw new ArgumentNullException(nameof(adopt));
     }
     // The token of the real picture, or -1. Every doubt ends in the black source.
+    // 974: pictures decoded before the list asks for them, for the hash that is computed here. Null: decoded here.
+    internal Kamidori.Runtime.Sys4SaveListAhead974? Ahead974{get;set;}private byte[]? file974;
+    internal static string Sha(byte[] file)=>BitConverter.ToString(Sys4Sha256Bytes961.Hash(file)).Replace("-","").ToLowerInvariant();
+    private int seen974;
+    // Owner thread, outside the list: one picture of the look-ahead becomes a source now instead of in the frame of the list.
+    internal void Adopt974()
+    {
+        if(adopt959==null||!sources.SourceSetupAllowed||Ahead974?.Next(ref seen974) is not {} next||pictures959.ContainsKey(next.Sha))return;
+        Source974(next.Sha,next.Rgba);
+    }
+    private int Source974(string sha,byte[] rgba)
+    {int token=PictureTokens+pictures959.Count;adopt959!(token,rgba,sha);pictures959.Add(sha,token);return token;}
     private int Picture959(FileStream file)
     {
         if(admits959?.Invoke(opened959) is not {} wanted||file.Length!=Sys4NativeSaveThumbnail955.FileBytes)return -1;
         try
         {
-            var bytes=new byte[Sys4NativeSaveThumbnail955.FileBytes];int got=0;
+            var bytes=file974??=new byte[Sys4NativeSaveThumbnail955.FileBytes];int got=0;
             while(got<bytes.Length){int n=file.Read(bytes,got,bytes.Length-got);if(n==0)return -1;got+=n;}
-            string sha=BitConverter.ToString(Sys4Sha256Bytes961.Hash(bytes)).Replace("-","").ToLowerInvariant();
+            string sha=Sha(bytes);
             if(wanted!=AnyPicture959&&wanted!=sha)return -1;
             if(!pictures959.TryGetValue(sha,out int token))
-            {token=PictureTokens+pictures959.Count;adopt959!(token,Sys4NativeSaveThumbnail955.Decode(bytes),sha);pictures959.Add(sha,token);}
+                token=Source974(sha,Ahead974?.Picture(sha,bytes)??Sys4NativeSaveThumbnail955.Decode(bytes));
             return token;
         }
         catch(Exception e)when(e is IOException or NotSupportedException){return -1;}
@@ -91,7 +103,7 @@ internal sealed class Sys4NativeSaveThumbnail735
             var name=Path.GetFileName(path);
             if(!name.StartsWith("SAVE",StringComparison.OrdinalIgnoreCase)||!name.EndsWith(".STH",StringComparison.OrdinalIgnoreCase)||!int.TryParse(name.Substring(4,name.Length-8),out _))continue;
             Header h;
-            try{using var file=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.None,1,FileOptions.None);h=ReadHeader(file);}
+            try{lock(Kamidori.Runtime.Sys4SaveListAhead974.Files){using var file=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.None,1,FileOptions.None);h=ReadHeader(file);}}
             catch(Exception e)when(AllowMissing956&&(e is NotSupportedException or IOException or UnauthorizedAccessException)){continue;} // Load answers for it.
             PreparedHeaders++;
             if(prepared.ContainsKey(h.Key))continue;
@@ -106,8 +118,9 @@ internal sealed class Sys4NativeSaveThumbnail735
     {
         if(!Directory.Exists(root))throw new NotSupportedException("Read-only thumbnail root must exist; creation is forbidden.");
         Queries++;opened959=slot;
-        var name=Path.ChangeExtension(Sys4NativeSaveListing.SlotFileName(slot),"STH");
-        try{return new FileStream(Path.Combine(root,name),FileMode.Open,FileAccess.Read,FileShare.None,1,FileOptions.None);}
+        var path=Path.Combine(root,Path.ChangeExtension(Sys4NativeSaveListing.SlotFileName(slot),"STH"));
+        if(!File.Exists(path))return null;
+        try{lock(Kamidori.Runtime.Sys4SaveListAhead974.Files)return new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.None,1,FileOptions.None);}
         catch(Exception e)when(e is IOException or UnauthorizedAccessException){return null;}
     }
     internal int Load(FileStream file,int destination)

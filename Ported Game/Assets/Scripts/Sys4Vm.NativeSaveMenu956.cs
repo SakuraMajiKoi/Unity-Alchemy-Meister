@@ -34,7 +34,7 @@ public sealed partial class Sys4Vm
         // The saved screen itself, not only the mode cell: a story that runs on Map or Field stays refused.
         else if(frames.Length!=0&&(frames.Length!=2||frames[1].ScriptId!=(mode==Sys4CanonicalRestoreModes837.Map?MapScript968:FieldScript968)))
             unproved(Sys4NativeSaveField948.Frames,"the running script is not the main screen of this mode");
-        if(!TryGetGlobalInteger(Sys4CanonicalRestoreAction829.ElapsedDays,out int day)||day<0||day>Sys4CanonicalLoadAdmission946.MaximumDay)
+        if(!TryReadSaveCell974(Sys4CanonicalRestoreAction829.ElapsedDays,out int day)||day<0||day>Sys4CanonicalLoadAdmission946.MaximumDay)
             unproved(Sys4NativeSaveField948.Integers,"loading a save from day "+day+" is not supported yet");
         int first=Array.FindIndex(primary,r=>r.Reload),second=Array.FindIndex(secondary,r=>r.Reload);
         if(first>=0)unproved(Sys4NativeSaveField948.PrimaryRows,"picture row "+first+" must be loaded again; loading such a save is not supported yet");
@@ -46,11 +46,11 @@ public sealed partial class Sys4Vm
         if(source==null||admitsSlot==null)throw new ArgumentNullException();
         using var lease=EnterOwnerCapture();
         bool Is(Sys4Instruction i,int n,uint type,uint value)=>i.Argument(n).Type==type&&i.Argument(n).RawValue==value;
-        // Only a restored session: a new game has no proved save boundary here.
-        if(saveCapturePhase945!=0||!nativeSaveCandidateIncomplete712||!nativeRestoreCallersStaged815||
+        // A restored session, or one started with its shared profile (974).
+        if(saveCapturePhase945!=0||!(nativeSaveCandidateIncomplete712&&nativeRestoreCallersStaged815||freshSaves974)||
             !source.TryGetInstruction(0x33F0,out var save)||save.Opcode!=0x19E||save.ArgumentCount!=2||!Is(save,0,9,4)||!Is(save,1,9,0x13B)||
             !source.TryGetInstruction(0x34C0,out var picture)||picture.Opcode!=0x1AE||picture.ArgumentCount!=3||!Is(picture,0,9,4)||!Is(picture,1,9,0x13B)||!Is(picture,2,0,195))
-            throw new InvalidOperationException("Save956 requires a restored session and its source-authenticated SAVE script.");
+            throw new InvalidOperationException("Save956 requires a restored or started session and its source-authenticated SAVE script.");
         saveMenuSlots956=admitsSlot;saveStoryEvents971=storyEvents971;saveCaptureSource945=source;saveCaptureWorkshop945=true;saveCapturePhase945=1;
     }
     // Between two passes, while 19E is held. The next pass executes the held

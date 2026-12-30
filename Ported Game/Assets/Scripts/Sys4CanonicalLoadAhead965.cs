@@ -57,6 +57,7 @@ internal static class Sys4CanonicalLoadAhead965
     {
         internal Sys4CanonicalFonts Fonts=null!;internal string[] Configured=Array.Empty<string>(),Text=Array.Empty<string>();internal int Scripts;internal IReadOnlyVfs Vfs=null!;
         internal Part FontPart=null!;internal Part? PlanPart;internal Part[] Parts=Array.Empty<Part>();
+        internal Action? Last974; // after the parts: a load does not wait for it
         internal volatile bool Urgent;private readonly List<Lanes> open=new List<Lanes>();
         internal bool Same(Sys4CanonicalFonts fonts,string[] configured,string[] text,int scripts,IReadOnlyVfs vfs)=>ReferenceEquals(Fonts,fonts)&&ReferenceEquals(Vfs,vfs)&&Scripts==scripts&&
             Configured.SequenceEqual(configured,StringComparer.Ordinal)&&Text.SequenceEqual(text,StringComparer.Ordinal);
@@ -96,6 +97,7 @@ internal static class Sys4CanonicalLoadAhead965
                 if(old!=null&&old.FontPart.Working)old.FontPart.Wait(); // one font store
                 try{if(!next.Urgent)startMusic();}catch(Exception e){Failure("start-music",e);}
                 foreach(var part in next.Parts)part.Run();
+                next.Last974?.Invoke();
             });
         }
         catch(Exception e)when(e is not OutOfMemoryException){Failure("title",e);} // the running Title goes on
@@ -124,6 +126,13 @@ internal static class Sys4CanonicalLoadAhead965
         // A load's closure has the root script too.
         var loaded=scripts.Values.Append(new Sys4ResolvedScript(0,"SYSTEM4.BIN",system4)).ToArray();
         var parts=new List<Part>{new Part("code",()=>Sys4LoadCodeWarm966.Run())};
+        // 974: what the Save/Load list itself needs comes first: it opens before a save can be chosen.
+        if(title.Core.Vm.NativeSaveThumbnail735?.Ahead974 is {} list)
+        {
+            int page=title.Core.Vm.TryGetGlobalInteger(0x4F1,out int shown)?shown:0; // G4F1: the page that SAVE opens
+            parts.Add(new Part("saves",()=>list.PreparePage(page,()=>r.Urgent)));r.Last974=()=>list.OpenAll(()=>r.Urgent);
+        }
+        parts.Add(new Part("menu-code",Sys4MenuCodeWarm974.Run));
         r.FontPart=new Part("fonts",()=>{var watch=System.Diagnostics.Stopwatch.StartNew();source.PrepareLoadAhead965(observed,loaded,r.Configured);FontMilliseconds=watch.Elapsed.TotalMilliseconds;});
         if(vfs is IReadOnlyVfsConcurrentReads953{ConcurrentReads953:true})
         {

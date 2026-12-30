@@ -47,6 +47,9 @@ internal sealed class Sys4SaveNotice959
     // 970: a save that the port does not load from the running game. The original has no message there, so this is always the port's own.
     internal static Sys4SaveNotice959 ForLoad970(int slot,string reason)=>new Sys4SaveNotice959(slot,false,"LoadRefused",DevelopmentCaption,"Slot "+slot+" was not loaded.\n"+reason+"\nThe game continues.","");
 
+    // 974: a row of the Save side at a place where the port does not save yet.
+    internal static Sys4SaveNotice959 ForSave974(int slot,string reason)=>new Sys4SaveNotice959(slot,false,"SaveRefused",DevelopmentCaption,"Slot "+slot+" was not saved.\n"+reason+"\nThe game continues.","");
+
     // The native box stands for a file that could not be opened or written.
     private static bool FileProblem(Store.Reason reason)=>reason is Store.Reason.DiskFull or Store.Reason.Locked or Store.Reason.AccessDenied or Store.Reason.FileError;
     internal static Sys4SaveNotice959 For(Sys4CanonicalSaveOwner956.Attempt attempt,NativeTexts? texts)

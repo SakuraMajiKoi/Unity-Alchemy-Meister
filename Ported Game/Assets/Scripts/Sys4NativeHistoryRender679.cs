@@ -143,7 +143,6 @@ internal sealed partial class Sys4NativeAdvText
    {
     var ch=HistoryUnit(bytes,end,ref at,out var nb);
     if(!DrawsNothing970(ch)&&!packetIds.ContainsKey((plan.Id,ch)))throw new NotSupportedException("Native history glyph packet unprepared node="+plan.Id+" unitBytes="+nb+" record="+n+" control="+(ch<0x20)+" preparedAtOtherNode="+packetIds.Keys.Any(k=>k.Item2==ch));
-    if(nb==2&&plan.Node.CatalogIndex>=0&&(plan.Node.CatalogPitch&1)==0&&CentringClass(ch)==1)throw new NotSupportedException("Native history opener alignment313D8 remains unrecovered");
     if(!DrawsNothing970(ch))asked.Require(plan.Id,ch);
     if(nb==1){var behind=FontAfter(plan,0,size,bytes,at+1,end,asked);if(behind.Id!=plan.Id)steps.Enqueue(plan=behind);}
    }

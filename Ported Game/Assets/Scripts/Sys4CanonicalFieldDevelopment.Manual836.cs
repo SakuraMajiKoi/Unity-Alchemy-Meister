@@ -79,6 +79,7 @@ internal static partial class Sys4CanonicalFieldDevelopment
             UnityEngine.Debug.Log("CANONICAL_TEST966_TITLE engineStartToTitleMs="+Sys4CanonicalDrive964.Ms(UnityEngine.Time.realtimeSinceStartupAsDouble*1000-held)+
                 " processStartToTitleMs="+Sys4CanonicalDrive964.Ms((DateTime.Now-System.Diagnostics.Process.GetCurrentProcess().StartTime).TotalMilliseconds-held)+" heldMs="+Sys4CanonicalDrive964.Ms(held)+" ahead=["+Sys4CanonicalLoadAhead965.Done966+"]");
         }
+        if(DriveNewGame974(view,t))return false; // The rest of the pass is that of a player's New Game.
         if(titleLoad734==null)
         {
             titleLoad734=new CanonicalTitleLoad734(client,snapshot=>staged=snapshot);

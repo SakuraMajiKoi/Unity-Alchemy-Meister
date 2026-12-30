@@ -191,6 +191,7 @@ internal sealed class Sys4CanonicalDeviceStack : IDisposable
     // 971: the player is asked whether to load: the next session's device begins, with the pictures that a load prepares.
     internal static void PrepareNext971(Sys4CanonicalSession running)
     {
+        Sys4CanonicalLoadFade974.Watch(running);
         try
         {
             if (running.Device is not { } device) return; Func<Sys4RasterDevices971.Picture[]> plan;

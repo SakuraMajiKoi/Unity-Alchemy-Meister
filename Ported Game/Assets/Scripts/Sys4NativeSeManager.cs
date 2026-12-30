@@ -20,6 +20,8 @@ internal sealed class Sys4NativeSeManager : ISys4NativeSeOwner
 {
     internal const int SavedReloadChannelCount728=10; //0048A200@48A24B.
     private readonly int[] identity4BC = new int[Sys4NativeSoundBankProtocol.ChannelCount];
+    private readonly bool[] written974 = new bool[Sys4NativeSoundBankProtocol.ChannelCount]; // By a command of this session.
+    internal bool Written974(int channel) => written974[channel];
     private ISys4NativePcmSound? sound408;
     private ISys4NativePcmCatalog? resources40C;
     private object? context410;
@@ -71,6 +73,7 @@ internal sealed class Sys4NativeSeManager : ISys4NativeSeOwner
             (resource as ISys4NativeResourceHandle)?.Close();
             throw new NotSupportedException("Native SE load failure throws after closing its resource.");
         }
+        written974[channel] = true;
         identity4BC[channel] = soundId; // Native stores the original operand value.
         return 1;
     }
@@ -84,6 +87,7 @@ internal sealed class Sys4NativeSeManager : ISys4NativeSeOwner
         if (sound408 == null) return 1;
         if (!(sound408 is ISys4NativeSoundUnload unload)) throw new NotSupportedException("SE stop requires the native unload owner.");
         unload.UnloadChannel(channel);
+        written974[channel] = true;
         identity4BC[channel] = 0;
         return 1;
     }

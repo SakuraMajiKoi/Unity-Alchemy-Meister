@@ -32,6 +32,7 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
     private sealed class Playback
     {
         internal Prepared Prepared=null!;
+        internal int Delay973;internal int? Attenuation973;
         internal Pool Pool=null!;
         internal Sys4MovieSurfaceBinding Binding=null!;
         internal Sys4PreparedMovieFrames.Identity PublicationKey=null!;
@@ -58,6 +59,7 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
     private readonly IReadOnlyVfs vfs;
     private readonly string executable;
     private readonly bool muteResearch;
+    internal Action<string>? Ran973; // the line of a movie that starts: what, where, when
     private readonly bool systemClock;
     private readonly Func<uint> managerClock;
     private Sys4NativeSurfaceGeometryRegistry? canonicalSources;
@@ -346,7 +348,7 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
             playback.Lifecycle=new Sys4PreparedMovieLifecycle(vm.RenderState,owner,playback.Binding,()=>Start(playback),()=>Return(playback));
         }
         playback.Audio=new Sys4PreparedMovieAudio(vm.RenderState.MovieState,owner,
-            attenuation=>playback.Gain=ApplyGain(playback.Gain,prepared,muteResearch?-10000:attenuation));
+            attenuation=>{int given=muteResearch?-10000:attenuation;playback.Attenuation973=given;playback.Gain=ApplyGain(playback.Gain,prepared,given);});
         playback.NativeMute=()=>playback.Audio.SetVolume(0);
         playback.NativeStop=()=>prepared.Bridge.QueryNativeStopSecondsAsync(prepared.Key);
         playback.NativeSeek=async seconds=>{await playback.Gain.ConfigureAwait(false);await prepared.Bridge.SeekNativeSecondsAsync(prepared.Key,seconds).ConfigureAwait(false);};
@@ -372,6 +374,8 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
         await playback.Gain.ConfigureAwait(false);
         playback.SubmittedWall=1000.0*System.Diagnostics.Stopwatch.GetTimestamp()/System.Diagnostics.Stopwatch.Frequency;
         playback.SubmittedClock=unchecked((uint)vm.TimerState.VirtualTimeMilliseconds);
+        Ran973?.Invoke("CANONICAL_MOVIE973_RUN resource="+playback.PublicationKey.ResourceId+" surface="+playback.PublicationKey.SurfaceId+" flags="+playback.Flags+
+            " delay="+playback.Delay973+" attenuation="+playback.Attenuation973+" clockMs="+playback.SubmittedClock+" wallMs="+playback.SubmittedWall.ToString("F0",System.Globalization.CultureInfo.InvariantCulture));
         var reply=await (nativeWaitPass!=null?playback.Prepared.Bridge.RunNativeAsync(playback.Prepared.Key,playback.Flags):
             playback.Prepared.Bridge.ControlAsync(playback.Prepared.Key,3,playback.Flags)).ConfigureAwait(false);
         playback.RunAcknowledgementMilliseconds=1000.0*System.Diagnostics.Stopwatch.GetTimestamp()/System.Diagnostics.Stopwatch.Frequency-playback.SubmittedWall;
@@ -415,7 +419,7 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
     public void Schedule(int surfaceId,int flags,int rawDelay)
     {
         var playback=playbacks[surfaceId];playback.Flags=flags;
-        playback.ScheduledClock=unchecked((uint)vm.TimerState.VirtualTimeMilliseconds);
+        playback.ScheduledClock=unchecked((uint)vm.TimerState.VirtualTimeMilliseconds);playback.Delay973=rawDelay;
         if(!playback.Lifecycle.Schedule(flags,rawDelay))throw new InvalidOperationException("Movie schedule owner stale.");
         vm.RenderState.MovieState.MarkNativePresence(); //00421EF1 after successful load/configure/schedule.
     }
@@ -530,6 +534,16 @@ public sealed class Sys4PreparedBattleMovieRuntime : ISys4MovieRuntime, ISys4Mov
             began=ProfileNativeFrameCosts?System.Diagnostics.Stopwatch.GetTimestamp():0;
             if(playback.Lifecycle.Publish(playback.PublicationKey,playback.Pixels)){playback.Sequence=sequence;PublishedFrameCount++;}
             if(ProfileNativeFrameCosts)LastNativePublicationTicks+=System.Diagnostics.Stopwatch.GetTimestamp()-began;
+        }
+    }
+    // 974: nothing is under way that a retirement would have to wait for, except the end of the helper processes: RetireAsync has then done its
+    // whole part on this runtime, its VM and its pictures when it returns.
+    internal bool OnlyHelpersLeft974
+    {
+        get
+        {
+            if(retirement!=null||modalCancellation!=null||managerWork!=null&&!managerWork.IsCompletedSuccessfully)return false;
+            foreach(var leases in pools.Values)foreach(var pool in leases)if(!pool.Ready.IsCompleted)return false;return true;
         }
     }
     public Task RetireAsync()

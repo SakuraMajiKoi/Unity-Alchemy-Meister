@@ -85,6 +85,37 @@ Four focused player runs (TownA, MenuLoadA, StoryWrapA, StoryA), one run each, t
 - Time account of a load: about 972 ms are authored, namely the closing of the question (about 330 ms) and SAVE.BIN@8138 (628 to 642 ms). The load update SAVE.BIN@2D28 now takes 916 to 1048 ms from the Title (970A: 1347 to 1597 ms). The tail (old session retires, first pictures) takes about 200 to 250 ms. Source: `Tools/Artifacts/Save971Load/state.txt` and the journals of the four runs.
 - Workshop, Map and Field loads from the System menu have no player time. Test raster and private desktop: not the shipped raster library, not a visible window, not user timings.
 
+## State of build CodexLoad972A, 27 December 2026
+
+Six focused player runs, one run each, test raster library, private desktop, quiet OS session: comparison evidence, not user acceptance. Added on 27 December with the 973A records. The user tested 972A and gave no times. StoryLoadA is FAIL as a run (test driver at the return to the Title). Source: `Tools/Artifacts/Save972Chain/logs/times-final.txt` (SHA-256 `35d1a8667bca6365f8383e2824d3d0fe2e89f56c387a933e689824af9dc5cc0e`) and `Tools/Artifacts/Save972Chain/milestone972A.json`.
+
+| Path (TownA) | Target | 972A | 971A | Result |
+|---|---|---|---|---|
+| Process start to Title | about 5 s (decision of 24 December) | 8.78 s | 8.50 s | missed |
+| First load, click to controllable | 1.98 s | 1.82 s | 2.15 s | met in this run |
+| Save, click to controllable | none set | 1.59 s | 1.61 s | measured |
+| Reload of the own save | 1.98 s | 1.78 s | 2.07 s | met in this run |
+
+- Loads from the System menu out of Town (MenuLoadA): 1.78 and 1.77 s (load update 0.57 and 0.59 s); first load of that run from the Title 1.84 s; saves 1.60, 1.52 and 1.51 s.
+- Story saves from the Title: 2.17 s (original save 67, StoryLoadA) and 2.31 s (the user's slot 3, StoryUserA). Both miss 1.98 s.
+- Town loads of other runs: StoryA 1.81 s, MapPartyA 1.80 s. A save inside a story (StoryLoadA) 1.91 s. Party page on the combat map 200 and 158 ms.
+
+## State of build CodexLoad973A, 27 December 2026
+
+Three passing focused player runs (TownA, InsideUserA, InsideTownC), one run each, test raster library, private desktop, average processor load before them 7 to 16 %: comparison evidence, not user acceptance. InsideTownA and InsideTownB failed at start (seed folder of the run) and give no time. No user result and no user times. Source: `Tools/Artifacts/Save973Chain/logs/times-final.txt` (SHA-256 `249086ad9c2b9047841a32e5b1156b17912a566e3d7e960d6f08b6cee84a394c`) and `Tools/Artifacts/Save973Chain/composed-base.json`.
+
+| Path (TownA) | Target | 973A | 972A | Result |
+|---|---|---|---|---|
+| Process start to Title | about 5 s (decision of 24 December) | 8.53 s | 8.78 s | missed |
+| First load (original save 5), click to controllable | 1.98 s | 1.85 s | 1.82 s | met in this run |
+| Save, click to controllable | none set | 1.60 s | 1.59 s | measured |
+| Reload of the own save | 1.98 s | 1.76 s | 1.78 s | met in this run |
+
+- Story save of the user's slot 3 from the Title: 2.32 s (InsideUserA; 972A 2.31 s): missed.
+- Load chosen inside a story (new): to a Town save 1.73 s (InsideUserA) and 1.73 s (InsideTownC), met; to a story save 2.06 s (InsideTownC), missed. The load update inside a story takes 604, 566 and 594 ms.
+- First load of InsideTownC, from the Title: 1.86 s.
+- Test raster and private desktop: not the shipped raster library, not a visible window, not user timings.
+
 ## Targets and state of build CodexLoad964F
 
 Times are from the seven focused players of 24 December 2026 (test raster library, private desktop).

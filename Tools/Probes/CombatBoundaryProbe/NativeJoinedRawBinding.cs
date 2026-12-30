@@ -1238,14 +1238,13 @@ var deviationMax=new int[4];var idleLoop=true;var idleCallbacks=new List<int>();
                   var okWrap=wErr==null&&l1.GlyphCount==gw+80;
                   for(var k=0;okWrap&&k<80;k++){if((int)l1.Word(0x24)<wx+adv11){wx=(int)l1.Word(0x1c);wy+=vm.TextState.NativeField564+vm.TextState.FontSize;wraps++;}var g=l1.Glyph(gw-1+k);okWrap=g[1]==wx&&g[2]==wy&&g[3]==wx+adv11;wx+=adv11;}
                   Syn(okWrap&&wraps>0&&advText.WrapCount==w0+wraps,"45B710 auto line-feed wrap:80 units wrap "+wraps+"x onto L.1C/size+564 as the independent pen oracle predicts:"+wErr);}
-                 // Double-byte immediate fixture:with 45C560 centring gated on (catalog index>=0,pitch bit0 clear) an opener refuses (313D8 unrecovered) without mutation;
-                 // otherwise one 313E8-wide record,no per-glyph 52320 rebuild,one more double-byte glyph.
+                 // Double-byte immediate fixture:with 45C560 centring gated on (catalog index>=0,pitch bit0 clear) an opener stands at the right edge of the box 313D8 (974, was refused);
+                 // in both cases one 313E8-wide record,no per-glyph 52320 rebuild,one more double-byte glyph.
                  if(nodeOk){var gd=l1.GlyphCount;var rb=advText.SameNodeRebuilds;var db0=advText.DoubleByteGlyphs;var px=l1.Glyph(gd-1)[1];string? dErr=null;
                   try{advText.ShowImmediate(1,"「",0x80000000u);}catch(NotSupportedException e){dErr=e.Message;}
                   var centred=startupFont.Current.CatalogIndex>=0&&(startupFont.Current.CatalogPitch&1)==0;var wide=(int)(short)startupFont.Current.Layout.ReferenceAdvance;
-                  Syn(centred?dErr=="Native ADV opening-bracket 45C560==1 alignment (313D8) remains unrecovered."&&l1.GlyphCount==gd&&advText.DoubleByteGlyphs==db0
-                     :dErr==null&&l1.GlyphCount==gd+1&&l1.Glyph(gd-1)[3]-l1.Glyph(gd-1)[1]==wide&&l1.Glyph(gd)[1]==px+wide&&advText.SameNodeRebuilds==rb&&advText.DoubleByteGlyphs==db0+1,
-                     "double-byte opener immediate draw (centring "+(centred?"on:refused":"off:drawn")+"):"+dErr);}
+                  Syn(dErr==null&&l1.GlyphCount==gd+1&&l1.Glyph(gd-1)[3]-l1.Glyph(gd-1)[1]==wide&&l1.Glyph(gd)[1]==px+wide&&advText.SameNodeRebuilds==rb&&advText.DoubleByteGlyphs==db0+1,
+                     "double-byte opener immediate draw (centring "+(centred?"on":"off")+"):"+dErr);}
                  if(nodeOk){
                   // Timed 0x6E (0041C410,14E98!=0):45B710 records only,A5198 0x20000000,71F2C and 44C8C0(14E98) on 6390C;then 004070A0 per pass.
                   Sys4Script Txt(string t)=>new(script.Header,new[]{new Sys4Instruction(60,0x6e,"adv-text-fixture",new[]{new Sys4Argument(0,1),new Sys4Argument(2,0x40)})},76,null,new Dictionary<uint,string>{[0x40]=t});

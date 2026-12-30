@@ -2638,6 +2638,32 @@
       "subsystem": "Unity canonical session driver / FIELD route frame budget (537 diagnostic iteration)",
       "test": "Test-UnityCanonicalSession533.ps1 -Profile field"
     },
+    "0398e19d11ea0b3c218f1994": {
+      "build": null,
+      "candidate_family": "a09c2dc84e97b519de04bbc7",
+      "cause": null,
+      "classification": "observed-failure",
+      "normalized_signature": "load973 user3:user0: message and picture hash after the in-story load differ from the expected one",
+      "occurrences": {
+        "d72da594dd2f91cbcd6f37cd": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save973Load/logs/lane-src-user3-user0-b.txt",
+            "sha256": "c3c30c737b4b8b3d9fbd182b5c0524aeaae4d389405eb36ab61c93f4af31e731"
+          },
+          "measurements": {
+            "context": "runs b (22:50) and c (22:51) failed alike, run d (22:52) passes; 18 checks, 1 failure"
+          },
+          "raw_signature": "FAIL973 load of user0 inside user3: message TOWN.BIN@1BE/BAC /e3c30d287bd57cfa/0 expected TOWN.BIN@1BE/BAC /0a97ccc8d1e499f1/0",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save973Chain/composed-base.json"
+          ]
+        }
+      },
+      "resolution": "run d passes; what was changed is not recorded",
+      "subsystem": "test",
+      "test": "Save973Load headless story load inside a story, user3:user0"
+    },
     "03a6a590a8f500a9b46f96c9": {
       "build": "CodexRoom689B",
       "candidate_family": "8044dbcacb274da3c04df8a3",
@@ -3933,6 +3959,32 @@
       "resolution": "resolved",
       "subsystem": "canonical Party description text",
       "test": "658 Party actions Unity diagnostic (ClaudePartyActions657A)"
+    },
+    "0a50cda4ef6d83edf757583b": {
+      "build": null,
+      "candidate_family": "a70b6b8f0a398c889dfc60e1",
+      "cause": "Test fault: a quadratic loop in the new test itself (Save973Load/state.txt, 23:10:55).",
+      "classification": "observed-failure",
+      "normalized_signature": "load973 lane refused-67-05: time limit (exit 124)",
+      "occurrences": {
+        "b1e3c8e434a010605736b4f2": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save973Load/logs/lanes.tsv",
+            "sha256": "8e9e5cb3ff3e7580ac87c96d5b92d5851c4bb236e6baabcbf9d096bbb6da7a03"
+          },
+          "measurements": {
+            "context": "six runs with exit 124 from 22:57:56 to 23:09:41 (refused-67-05, -b to -f; 241, 102, 131, 176, 111, 71 s), then refused-g exit 0 at 23:10:55. The rule allows the same unchanged failure at most twice; this lane ran more often (process failure). What changed between the six runs is not recorded."
+          },
+          "raw_signature": "22:57:56\tsrc\trefused-67-05\texit=124\ts=241 | 23:00:10\tsrc\trefused-b\texit=124\ts=102 | 23:02:46\tsrc\trefused-c\texit=124\ts=131 | 23:05:48\tsrc\trefused-d\texit=124\ts=176 | 23:08:05\tsrc\trefused-e\texit=124\ts=111 | 23:09:41\tsrc\trefused-f\texit=124\ts=71 | 23:10:55\tsrc\trefused-g\texit=0\ts=48",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save973Chain/composed-base.json"
+          ]
+        }
+      },
+      "resolution": "resolved, test corrected (refused-g and the composed lane comp-refused pass)",
+      "subsystem": "test",
+      "test": "Save973Load headless story load inside a story, lane refused 67:05"
     },
     "0a5c8984b86f78fbb7f6c8ac": {
       "build": null,
@@ -10842,6 +10894,32 @@
       "resolution": "resolved",
       "subsystem": "native-save-load",
       "test": "957 review: Map stage list of save 23"
+    },
+    "30e6fba5b8389e4688fded0e": {
+      "build": "8aac26eb655b1b70e520c50954d14b4b7e538556cc7a920ea13e55efe1ed3062",
+      "candidate_family": "b45e3ddf2d37aa2ac269b9b9",
+      "cause": "The port did not offer a load from inside a story: the session log gives the reason \"Loading is not possible inside a story yet.\" The 971A record that this was fine for the user is superseded.",
+      "classification": "User-reported mismatch",
+      "normalized_signature": "User report: 972A refuses to load from inside a running story",
+      "occurrences": {
+        "3edd34bc7712206573afc03e": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save973Status/user-report-972A-load-in-story.json",
+            "sha256": "db4486319a1d02b50e94edacfbffc63b75fa2da8aa4d49a3048d674f21ae8039"
+          },
+          "measurements": {
+            "context": "user test 2026-12-27; session log CANONICAL_LOAD970_REFUSED slot=0; reproduced headless on the old source (Save973Load/logs/lane-oldt-user3-user0.txt and lane-oldt-menuload-refused.txt, expected failures)"
+          },
+          "raw_signature": "  \"userWords\": \"972A worked for party menu and loading a story. It refused to load within a story.\",",
+          "recorded_build": "8aac26eb655b1b70e520c50954d14b4b7e538556cc7a920ea13e55efe1ed3062",
+          "supporting_manifests": [
+            "Tools/Artifacts/Save973Chain/composed-base.json"
+          ]
+        }
+      },
+      "resolution": "repaired in 973A (headless; players InsideUserA and InsideTownC pass); user confirmation open",
+      "subsystem": "user-report",
+      "test": "User test 972A Load chosen inside a running story"
     },
     "30eb989b17a5f8edd4c4191e": {
       "build": null,
@@ -21005,6 +21083,28 @@
       "subsystem": "performance",
       "test": "CodexLoad862MapPlayerA oldTitle"
     },
+    "6d8df8a29b2f0bd83d70e973": {
+      "build": "27a14f65b7fdedf1d7dedd742102cbed76c226f5a24c2f03ba7875793d438a63+d0813347eddec7328cc5d2a63f62332339b02fe0f80f0fb874e2e609de09b403",
+      "candidate_family": "b35508bcb8527c30bb6a6da6",
+      "cause": "Test setup, not the build: the seeded save folder held SAVE00.DAT without the shared SAVE.DAT (Save973Chain/state.txt, 23:46:27).",
+      "classification": "Retained milestone runner failure",
+      "normalized_signature": "FAIL_EXCEPTION: IOException: The save folder has no SAVE.DAT but holds SAVE00.DAT; it is not a new folder.",
+      "occurrences": {
+        "4117b8dd23beaab3c7cd774a": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save973/InsideTownB/results/player-CodexLoad973AInsideTownB-failure.json",
+            "sha256": "8fa747849e7e83257ce3d924906a5945f1d48ada38a1d98255af48d0199bfcdc"
+          },
+          "measurements": {},
+          "raw_signature": "Mono path[0] = 'D:/Downloads/Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)/Kamidori Alchemy Meister - Copy/Tools/Artifacts/Frontend576/TestRaster973InsideTownB/Build/KamidoriPort_Data/Managed'\nMono config path = 'D:/Downloads/Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)/Kamidori Alchemy Meister - Copy/Tools/Artifacts/Frontend576/TestRaster973InsideTownB/Build/MonoBleedingEdge/etc'\nCodeReloadManager initialized\nInput System module state changed to: Initialized.\n[Physics::Module] Initialized fallback backend.\n[Physics::Module] Id: 0xdecafbad\nInitialize engine version: 6000.5.8f1 (5cb7df797b7d)\n[Subsystems] Discovering subsystems at path D:/Downloads/Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)/Kamidori Alchemy Meister - Copy/Tools/Artifacts/Frontend576/TestRaster973InsideTownB/Build/KamidoriPort_Data/UnitySubsystems\n[D3D12 Device Filter] Vendor Name: NVIDIA\n[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 4050 Laptop GPU\n[D3D12 Device Filter] Driver Version: 32.0.16.1078\n[D3D12 Device Filter] Feature Level: 12.2\n[D3D12 Device Filter] Graphics Memory: 5920 MB\n[D3D12 Device Filter] Processor Count: 12\n[D3D12 Device Filter] Device Type: Discrete\nGfxDevice: creating device client; kGfxThreadingModeSplitJobs\nd3d12: failed to query info queue interface (0x80004002).\nDirect3D:\n    Version:         Direct3D 12 [level 12.2]\n    Renderer:        NVIDIA GeForce RTX 4050 Laptop GPU (ID=0x28a1)\n    Vendor:          NVIDIA\n    VRAM:            5920 MB\n    App VRAM Budget: 5152 MB\n    Driver:          32.0.16.1078\nBegin MonoManager ReloadAssembly\n- Finished resetting the current domain, in  0.026 seconds\n[Physics::Module] Selected backend.\n[Physics::Module] Name: PhysX\n[Physics::Module] Id: 0xf2b8ea05\n[Physics::Module] SDK Version: 4.1.2\n[Physics::Module] Integration Version: 1.0.0\n[Physics::Module] Threading Mode: Multi-Threaded\nCANONICAL_DIAGNOSTIC_QUIET audio=session-muted hideCalls=0\n<RI> Initializing input.\n\n<RI> Input initialized.\n\nUnloadTime: 0.745600 ms\nCANONICAL_THREADPOOL_MIN requested=256 workers=256 io=200 applied=True previous=12/12 max=1200/200\nCANONICAL_FRAME_JOURNAL D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Artifacts\\Frontend576\\CodexLoad973AInsideTownB\\frame-journal.tsv\nCANONICAL_VFS append=[Original:APPEND01,Original:APPEND02,Original:APPEND03] patch=[Original:Patch] mods=[] mounted=1,2,3\nIOException: The save folder has no SAVE.DAT but holds SAVE00.DAT; it is not a new folder.\n  at Kamidori.Runtime.Sys4NativeSaveStore949.SeedShared956 (System.Byte[] shared, System.Byte[] readText) [0x000c0] in <d0c091b7bf754a728f09f276f175dfae>:0 \n  at Kamidori.Runtime.Sys4DevelopmentSaves956..ctor (Kamidori.Runtime.Sys4DevelopmentSaves956+Request request, Kamidori.Vfs.IReadOnlyVfs vfs, System.Byte[] index, System.String importRoot, System.String workspace, System.Action`1[T] log, System.Func`1[TResult] localTime, System.Action`2[T1,T2] observe) [0x0026a] in <d0c091b7bf754a728f09f276f175dfae>:0 \n  at Kamidori.Runtime.Sys4CanonicalFieldDevelopment.OpenSaves956 (System.String root, Kamidori.Vfs.IReadOnlyVfs vfs, Kamidori.Runtime.Sys4CanonicalBootstrapClient+Host host) [0x00042] in <d0c091b7bf754a728f09f276f175dfae>:0 \n  at Kamidori.Runtime.Sys4CanonicalFieldDevelopment.Prepare () [0x00490] in <d0c091b7bf754a728f09f276f175dfae>:0 \n  at Kamidori.Runtime.Sys4CanonicalUnityActivation.Initialize (System.Action suspendLegacy, System.Func`1[TResult] prepare, System.Action resume) [0x000f6] in <d0c091b7bf754a728f09f276f175dfae>:0 \n  at Kamidori.Title.TitleScreen.Awake () [0x0002a] in <d0c091b7bf754a728f09f276f175dfae>:0 \nUnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)\nUnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)\nUnityEngine.DebugLogHandler:LogException(Exception, Object)\nUnityEngine.Logger:LogException(Exception, Object)\nUnityEngine.Debug:LogException(Exception)\nKamidori.Title.TitleScreen:Awake()\nUnityEngine.GameObject:Internal_AddComponentWithType_Injected(IntPtr, Type)\nUnityEngine.GameObject:Internal_AddComponentWithType(Type)\nUnityEngine.GameObject:AddComponent(Type)\nUnityEngine.GameObject:.ctor(String, Type[])\nKamidori.Title.TitleScreen:Bootstrap()\n\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False device=00000000 counts=32/32\n",
+          "recorded_build": "27a14f65b7fdedf1d7dedd742102cbed76c226f5a24c2f03ba7875793d438a63+d0813347eddec7328cc5d2a63f62332339b02fe0f80f0fb874e2e609de09b403",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "seed corrected (imported SAVE.DAT and RT.DAT); InsideTownC passes",
+      "subsystem": "native-save-load",
+      "test": "973 973 focused player check InsideTownB; test raster library, private desktop; build CodexLoad973A: player-CodexLoad973AInsideTownB"
+    },
     "6d9ac1e7d4a0b1b94f559870": {
       "build": null,
       "candidate_family": "dcf1027f7a72d6a657b3ac7e",
@@ -21912,6 +22012,28 @@
       "subsystem": "Sound gain491 physical oracle",
       "test": "SoundGain491Dev2"
     },
+    "7339d5b8d36c86d333fb38c4": {
+      "build": "a8ea4c1f2216cc25bd8bfbb1e482a0a173e57c209d1a87edf13a20ccef9e4589+d0813347eddec7328cc5d2a63f62332339b02fe0f80f0fb874e2e609de09b403",
+      "candidate_family": "8719397c943d426e1a5831a6",
+      "cause": null,
+      "classification": "Retained milestone runner failure",
+      "normalized_signature": "FAIL_EXCEPTION: InvalidOperationException: Time963 has no start.",
+      "occurrences": {
+        "7cf74e09209bdb3ac2201b6c": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save974/NewGameA/results/player-CodexLoad974ANewGameA-failure.json",
+            "sha256": "c5d335804ad1f3f57f574b9b7393b9c61204ee8df4d07af476c027aec8a1c9e2"
+          },
+          "measurements": {},
+          "raw_signature": "Mono path[0] = 'D:/Downloads/Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)/Kamidori Alchemy Meister - Copy/Tools/Artifacts/Frontend576/TestRaster974NewGameA/Build/KamidoriPort_Data/Managed'\nMono config path = 'D:/Downloads/Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)/Kamidori Alchemy Meister - Copy/Tools/Artifacts/Frontend576/TestRaster974NewGameA/Build/MonoBleedingEdge/etc'\nCodeReloadManager initialized\nInput System module state changed to: Initialized.\n[Physics::Module] Initialized fallback backend.\n[Physics::Module] Id: 0xdecafbad\nInitialize engine version: 6000.5.8f1 (5cb7df797b7d)\n[Subsystems] Discovering subsystems at path D:/Downloads/Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)/Kamidori Alchemy Meister - Copy/Tools/Artifacts/Frontend576/TestRaster974NewGameA/Build/KamidoriPort_Data/UnitySubsystems\n[D3D12 Device Filter] Vendor Name: NVIDIA\n[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 4050 Laptop GPU\n[D3D12 Device Filter] Driver Version: 32.0.16.1078\n[D3D12 Device Filter] Feature Level: 12.2\n[D3D12 Device Filter] Graphics Memory: 5920 MB\n[D3D12 Device Filter] Processor Count: 12\n[D3D12 Device Filter] Device Type: Discrete\nGfxDevice: creating device client; kGfxThreadingModeSplitJobs\nd3d12: failed to query info queue interface (0x80004002).\nDirect3D:\n    Version:         Direct3D 12 [level 12.2]\n    Renderer:        NVIDIA GeForce RTX 4050 Laptop GPU (ID=0x28a1)\n    Vendor:          NVIDIA\n    VRAM:            5920 MB\n    App VRAM Budget: 5152 MB\n    Driver:          32.0.16.1078\nBegin MonoManager ReloadAssembly\n- Finished resetting the current domain, in  0.027 seconds\n[Physics::Module] Selected backend.\n[Physics::Module] Name: PhysX\n[Physics::Module] Id: 0xf2b8ea05\n[Physics::Module] SDK Version: 4.1.2\n[Physics::Module] Integration Version: 1.0.0\n[Physics::Module] Threading Mode: Multi-Threaded\nCANONICAL_DIAGNOSTIC_QUIET audio=session-muted hideCalls=0\n<RI> Initializing input.\n\n<RI> Input initialized.\n\nUnloadTime: 0.962700 ms\nCANONICAL_THREADPOOL_MIN requested=256 workers=256 io=200 applied=True previous=12/12 max=1200/200\nCANONICAL_FRAME_JOURNAL D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Artifacts\\Frontend576\\CodexLoad974ANewGameA\\frame-journal.tsv\nCANONICAL_VFS append=[Original:APPEND01,Original:APPEND02,Original:APPEND03] patch=[Original:Patch] mods=[] mounted=1,2,3\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False device=00000000 counts=32/32\nCANONICAL_SAVE956_OPEN userFolder=False seededFromImport=True slots=0 iniSha256=80572ef02779de243a612401d857843aabfbe45d4f10687b7d291c409f697f50 iniSource=NativeImport710/InputsA/SYS4REG.INI shippingSave=False\nCANONICAL_SAVE956_PROFILE source=files shared=Imported readText=Imported integers=125251 strings=460 scripts=310\nCANONICAL_SETUP_STAGE timing-ready elapsedMs=63 sinceStartupMs=523\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False device=00000000 counts=1024/576\nCANONICAL_SETUP_STAGE cold-resources elapsedMs=283 sinceStartupMs=742\nCANONICAL_SETUP_STAGE script-closure elapsedMs=410 sinceStartupMs=869\nCANONICAL_SETUP_STAGE first-pass-ready elapsedMs=755 sinceStartupMs=1214\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=1/1\nCANONICAL_START966 firstPictureMs=1393\nCANONICAL_SETUP_STAGE map-images elapsedMs=1349 sinceStartupMs=1809\nCANONICAL_SETUP_STAGE party-images elapsedMs=1601 sinceStartupMs=2060\nCANONICAL_SETUP_STAGE info-images elapsedMs=1645 sinceStartupMs=2104\nCANONICAL_SETUP_STAGE config-images elapsedMs=1672 sinceStartupMs=2132\nCANONICAL_SETUP_STAGE save-images elapsedMs=1676 sinceStartupMs=2136\nCANONICAL_SETUP_STAGE history-images elapsedMs=1678 sinceStartupMs=2137\nCANONICAL_SETUP_STAGE fonts elapsedMs=1802 sinceStartupMs=2262\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=100/100\nCANONICAL_SETUP_STAGE adv-text elapsedMs=2361 sinceStartupMs=2820\nCANONICAL_SETUP_STAGE session-built elapsedMs=3781 sinceStartupMs=4240\nCANONICAL_SETUP_STAGE opening-movies-prepared elapsedMs=3793 sinceStartupMs=4252\nCANONICAL_SETUP_STAGE se-retained elapsedMs=3815 sinceStartupMs=4275\nCANONICAL_SETUP_STAGE music-prepared elapsedMs=3825 sinceStartupMs=4285\nCANONICAL_SAVE956_PROFILE_BOUND strings=460 added=24 readTextScripts=310 beforeFrames=True shippingLoad=False\nCANONICAL_SETUP_STAGE bootstrap-returned elapsedMs=3830\nCANONICAL_SETUP_STAGE save-listing elapsedMs=3845\nCANONICAL_SETUP_STAGE font-selection elapsedMs=3857\nCANONICAL_FIELD_DEVELOPMENT_PREPARED setupMs=3861.4143\nCANONICAL_MANUAL836_STAGE source=LOGO.BIN opcode=21C byte=652 initializing=True handedOff=False publications=164 legacy=False guarded=True\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=200/200\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=300/300\nCANONICAL_START966 firstPictureMs=1393 waitPasses=314 waitEndMs=5466 heldMs=0 lastStepPass=164 steps inputs-timing=15.2/15.2 sound=74.0/74.0 core=144.1/144.1 cold=127.6/127.6 first-scripts=70.3/70.3 first-movies=22.9/22.9 first-fonts=228.0/228.0 first-text=23.0/23.0 =0.1/0.1 scripts-helper=0.8/0.8 scripts=2.3/1.4@4 helpers=4.7/4.7 map-images=224.6/93.1@386 party-images=39.0/39.0 info-images=19.3/19.3 config-save-images=5.1/5.1 history-images=7.5/7.5 town-images=7.7/7.7 map-menu-images=4.7/4.7 shop-images=1.8/1.8 arena-images=1.7/1.7 workshop-images=5.1/5.1 movies-helper=2.3/2.3 music-start=65.2/65.2 fonts-helper=0.0/0.0 fonts=5.7/5.7 plans-helper=0.0/0.0 direct-text=116.5/68.3@46 party-text-plan=0.1/0.1 adv-text=1337.8/985.8@98 menu-sheets=12.8/12.8 preload=0.3/0.3 attach-movies=11.6/11.6 title-music=0.0/0.0 sound-effects=15.7/15.7 music=3.5/3.5 draw-observer=0.5/0.5 file-stamps=0.0/0.0 development=35.4/35.4\nCANONICAL_MOVIE973_RUN resource=17458 surface=42 flags=131076 delay=0 attenuation=-10000 clockMs=5056 wallMs=7022\nCANONICAL_MANUAL836_STAGE source=OP.BIN opcode=20F byte=168 initializing=True handedOff=False publications=316 legacy=False guarded=True\nCANONICAL_MOVIE973_RUN resource=17715 surface=42 flags=131076 delay=0 attenuation=-10000 clockMs=5120 wallMs=7111\nCANONICAL_MANUAL836_STAGE source=TITLE.BIN opcode=21C byte=9936 initializing=True handedOff=False publications=319 legacy=False guarded=True\nCANONICAL_TITLE688_READY; real local input at TITLE; shipping Save/Load disabled\nCANONICAL_MANUAL836_TITLE_READY visible=True initializing=False inputHandedOff=True manualStartupBranch=True guarded=True\nCANONICAL_DRIVE964_FRAMES part=974-title updates=478 above16=0 atLeast33=0 worstMs=12.0 first=1.9/0.1/0.0\nCANONICAL_FIELD_MOVIE_BATCH 13650@149 busyWorkers=30 busyIo=0 minWorkers=256\nCANONICAL_MANUAL836_STAGE source=GAMESTART.BIN opcode=25 byte=2760 initializing=False handedOff=True publications=376 legacy=False guarded=True\nCANONICAL_DRIVE964_SLOW part=974-opening update=325 milliseconds=33.9 vm=33.8 present=0.0 source=GAMESTART.BIN byte=AC8\nCANONICAL_DRIVE964_SLOW part=974-opening update=386 milliseconds=17.9 vm=17.9 present=0.0 source=GAMESTART.BIN byte=AC8\nCANONICAL_FIELD_MOVIE_BATCH 13651@309 busyWorkers=32 busyIo=0 minWorkers=256\nCANONICAL_FIELD_MOVIE_BATCH 13652@475 busyWorkers=34 busyIo=0 minWorkers=256\nCANONICAL_FIELD_MOVIE_BATCH 13653@639 busyWorkers=34 busyIo=0 minWorkers=256\nCANONICAL_FIELD_MOVIE_BATCH 13654@806 busyWorkers=35 busyIo=0 minWorkers=256\nCANONICAL_FIELD_MOVIE_BATCH 13655@972 busyWorkers=36 busyIo=0 minWorkers=256\nCANONICAL_DRIVE964_SLOW part=974-opening update=563 milliseconds=25.6 vm=25.6 present=0.0 source=GAMESTART.BIN byte=C34\nCANONICAL_DRIVE964_SLOW part=974-opening update=574 milliseconds=32.9 vm=32.9 present=0.0 source=GAMESTART.BIN byte=C34\nCANONICAL_FIELD_MOVIE_BATCH 13656@1131 busyWorkers=37 busyIo=0 minWorkers=256\nCANONICAL_DRIVE964_SLOW part=974-opening update=622 milliseconds=20.3 vm=20.3 present=0.0 source=GAMESTART.BIN byte=67AC\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=400/400\nCANONICAL_FIELD_MOVIE_BATCH 13657@1303 busyWorkers=38 busyIo=0 minWorkers=256\nCANONICAL_FIELD_MOVIE_BATCH 13658@1467 busyWorkers=39 busyIo=0 minWorkers=256\nCANONICAL_DRIVE964_SLOW part=974-opening update=648 milliseconds=18.7 vm=18.7 present=0.0 source=GAMESTART.BIN byte=67AC\nCANONICAL_FIELD_MOVIE_BATCH 13659@1633 busyWorkers=41 busyIo=0 minWorkers=256\nCANONICAL_DRIVE964_SLOW part=974-opening update=671 milliseconds=17.1 vm=17.1 present=0.0 source=GAMESTART.BIN byte=67AC\nCANONICAL_FIELD_MOVIE_BATCH 13660@1800 busyWorkers=41 busyIo=0 minWorkers=256\nCANONICAL_DRIVE964_SLOW part=974-opening update=687 milliseconds=17.5 vm=17.4 present=0.0 source=GAMESTART.BIN byte=67AC\nCANONICAL_FIELD_MOVIE_BATCH 13661@1962 busyWorkers=43 busyIo=0 minWorkers=256\nCANONICAL_DRIVE964_SLOW part=974-opening update=692 milliseconds=18.9 vm=18.9 present=0.0 source=GAMESTART.BIN byte=67AC\nCANONICAL_DRIVE964_SLOW part=974-opening update=697 milliseconds=16.8 vm=16.8 present=0.0 source=GAMESTART.BIN byte=67AC\nCANONICAL_FIELD_MOVIE_BATCH 13662@2140 busyWorkers=43 busyIo=0 minWorkers=256\nCANONICAL_FIELD_MOVIE_BATCH 13663@2300 busyWorkers=45 busyIo=0 minWorkers=256\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=500/500\nCANONICAL_FIELD_MOVIE_BATCH 17516@2465 busyWorkers=46 busyIo=0 minWorkers=256\nCANONICAL_FIELD_MOVIE_BATCH 17517@2655 busyWorkers=45 busyIo=0 minWorkers=256\nCANONICAL_FIELD_MOVIE_BATCH 17518@2823 busyWorkers=46 busyIo=0 minWorkers=256\nCANONICAL_FIELD_MOVIE_BATCH 17519@2986 busyWorkers=48 busyIo=0 minWorkers=256\nCANONICAL_FIELD_MOVIE_BATCH 17520@3146 busyWorkers=48 busyIo=0 minWorkers=256\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=600/600\nCANONICAL_FIELD_MOVIE_BATCH 17521@3306 busyWorkers=49 busyIo=0 minWorkers=256\nCANONICAL_FIELD_MOVIE_BATCH 17539@3451 busyWorkers=50 busyIo=0 minWorkers=256\nCANONICAL_MANUAL836_STAGE source=SC0000.BIN opcode=21C byte=536348 initializing=False handedOff=True publications=644 legacy=False guarded=True\nCANONICAL_FIELD_MOVIE_BATCH 17540@3604 busyWorkers=55 busyIo=0 minWorkers=256\nCANONICAL_FIELD_MOVIE_BATCH 17541@3765 busyWorkers=58 busyIo=0 minWorkers=256\nCANONICAL_FIELD_MOVIES_READY sources=24 ms=3911 elapsedMs=9574 afterHandoff=true\nCANONICAL_FIELD_MOVIE_BATCH 17542@3911 busyWorkers=52 busyIo=0 minWorkers=256\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=700/700\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=800/800\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=900/900\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=1000/1000\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=1100/1100\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=1200/1200\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=1300/1300\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=1400/1400\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=1500/1500\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=1600/1600\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=1700/1700\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=1800/1800\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=1900/1900\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=2000/2000\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=2100/2100\nCANONICAL_DRIVE964_SLOW part=974-opening update=2359 milliseconds=23.1 vm=17.3 present=5.7 source=SC0000.BIN byte=34E4\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=2200/2200\nCANONICAL_DRIVE974_FIRST startToMessageMs=15226.1 script=SC0000.BIN\nCANONICAL_DRIVE964_SLOW part=974-opening update=2474 milliseconds=19.9 vm=19.9 present=0.0 source=SC0000.BIN byte=3518\nCANONICAL_DRIVE964_SLOW part=974-opening update=2475 milliseconds=17.3 vm=12.7 present=4.6 source=SC0000.BIN byte=3518\nCANONICAL_DRIVE964_SLOW part=974-opening update=2476 milliseconds=17.6 vm=17.6 present=0.0 source=SC0000.BIN byte=3518\nCANONICAL_DRIVE964_SLOW part=974-opening update=2487 milliseconds=23.1 vm=23.1 present=0.0 source=SC0000.BIN byte=3518\nCANONICAL_DRIVE964_SLOW part=974-opening update=2512 milliseconds=19.5 vm=19.4 present=0.0 source=SC0000.BIN byte=3518\nCANONICAL_DRIVE974_MESSAGE state=size=22;weight=700;fill=FFFFFF;edge=545454;effect=3;spacing=10;secondary=8;namePen=1,1 message=block=D16;text=879c26323ee7e660;glyphs=81/996497807bf7518c;name=0/e3b0c44298fc1c14\nCANONICAL_DRIVE964_FRAMES part=974-opening updates=2531 above16=16 atLeast33=1 worstMs=33.9 first=0.1/0.1/0.0\nCANONICAL_MANUAL836_STAGE source=FELLOW.BIN opcode=C8 byte=3776 initializing=False handedOff=True publications=2213 legacy=False guarded=True\nCANONICAL_DRIVE964_SLOW part=974-save update=18 milliseconds=74.1 vm=74.1 present=0.0 source=FELLOW.BIN byte=EC0\nCANONICAL_DRIVE964_SLOW part=974-save update=42 milliseconds=21.1 vm=21.1 present=0.0 source=FELLOW.BIN byte=EC0\nCANONICAL_MANUAL836_STAGE source=SAVE.BIN opcode=C8 byte=2828 initializing=False handedOff=True publications=2217 legacy=False guarded=True\nCANONICAL_DRIVE964_SLOW part=974-save update=43 milliseconds=31.5 vm=31.5 present=0.0 source=SAVE.BIN byte=B0C\nCANONICAL_MANUAL836_STAGE source=SBUNKIMOVE.BIN opcode=D5 byte=1656 initializing=False handedOff=True publications=2219 legacy=False guarded=True\nCANONICAL_MANUAL836_STAGE source=SBUNKI.BIN opcode=C8 byte=3240 initializing=False handedOff=True publications=2254 legacy=False guarded=True\nCANONICAL_DRIVE964_SLOW part=974-save update=83 milliseconds=18.9 vm=18.9 present=0.0 source=SBUNKI.BIN byte=CA8\nCANONICAL_DRIVE964_SLOW part=974-save update=84 milliseconds=25.7 vm=25.7 present=0.0 source=SBUNKI.BIN byte=CA8\nCANONICAL_MANUAL836_STAGE source=SBUNKIMOVE.BIN opcode=D5 byte=2304 initializing=False handedOff=True publications=2258 legacy=False guarded=True\nCANONICAL_DRIVE964_SLOW part=974-save update=89 milliseconds=21.4 vm=21.4 present=0.0 source=SBUNKIMOVE.BIN byte=900\nCANONICAL_DRIVE964_SLOW part=974-save update=104 milliseconds=19.8 vm=19.8 present=0.0 source=SBUNKIMOVE.BIN byte=5E0\nCANONICAL_MANUAL836_STAGE source=SAVE.BIN opcode=19E byte=13296 initializing=False handedOff=True publications=2294 legacy=False guarded=True\nCANONICAL_DRIVE964_SLOW part=974-save update=124 milliseconds=31.5 vm=31.5 present=0.0 source=SAVE.BIN byte=33F0\nCANONICAL_SAVE956_BEGIN slot=7 existed=False black=False milliseconds=45.4\nCANONICAL_DRIVE964_SLOW part=974-save update=125 milliseconds=57.5 vm=57.5 present=0.0 source=SAVE.BIN byte=33F0\nCANONICAL_DRIVE964_SLOW part=974-save update=155 milliseconds=26.9 vm=26.9 present=0.0 source=SAVE.BIN byte=33F0\nCANONICAL_DRIVE964_SLOW part=974-save update=164 milliseconds=16.7 vm=16.7 present=0.0 source=SAVE.BIN byte=33F0\nCANONICAL_SAVE956_RESULT slot=7 result=0 picture=0 state=Saved reason=None existed=False retired=False datSha256=6e3348b33a0676100381ae49f35f07fdb4af3debf2c525337c77fefe23a19607 passes=45 beginMs=45.4 longestPollMs=1.2 totalMs=496.9\nCANONICAL_DRIVE964_SLOW part=974-save update=170 milliseconds=71.3 vm=71.2 present=0.0 source=SAVE.BIN byte=8138\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=2300/2300\nCANONICAL_DRIVE964_SLOW part=974-save update=209 milliseconds=17.1 vm=17.0 present=0.0 source=SAVE.BIN byte=8138\nCANONICAL_MANUAL836_STAGE source=FELLOW.BIN opcode=C8 byte=3776 initializing=False handedOff=True publications=2335 legacy=False guarded=True\nCANONICAL_DRIVE964_SLOW part=974-save update=211 milliseconds=31.8 vm=31.7 present=0.0 source=FELLOW.BIN byte=EC0\nCANONICAL_DRIVE974_SAVED slot=7 clickToControllableMs=1635.4 beginMs=45.4 datSha256=6e3348b33a0676100381ae49f35f07fdb4af3debf2c525337c77fefe23a19607\nCANONICAL_DRIVE964_FRAMES part=974-save updates=211 above16=14 atLeast33=3 worstMs=74.1 first=7.7/0.1/0.0\nCANONICAL_MANUAL836_STAGE source=SAVE.BIN opcode=C8 byte=2828 initializing=False handedOff=True publications=2338 legacy=False guarded=True\nCANONICAL_DRIVE964_SLOW part=974-refusal update=18 milliseconds=40.3 vm=40.3 present=0.0 source=SAVE.BIN byte=B0C\nCANONICAL_MANUAL836_STAGE source=SBUNKIMOVE.BIN opcode=D5 byte=1656 initializing=False handedOff=True publications=2340 legacy=False guarded=True\nCANONICAL_MANUAL836_STAGE source=SBUNKI.BIN opcode=C8 byte=3240 initializing=False handedOff=True publications=2374 legacy=False guarded=True\nCANONICAL_DRIVE964_SLOW part=974-refusal update=57 milliseconds=19.8 vm=19.8 present=0.0 source=SBUNKI.BIN byte=CA8\nCANONICAL_MANUAL836_STAGE source=SBUNKIMOVE.BIN opcode=D5 byte=2304 initializing=False handedOff=True publications=2378 legacy=False guarded=True\nCANONICAL_DRIVE964_SLOW part=974-refusal update=63 milliseconds=17.7 vm=17.6 present=0.0 source=SBUNKIMOVE.BIN byte=900\nCANONICAL_DRIVE964_SLOW part=974-refusal update=76 milliseconds=19.5 vm=19.5 present=0.0 source=SBUNKIMOVE.BIN byte=5E0\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=2400/2400\nCANONICAL_MANUAL836_STAGE source=SAVE.BIN opcode=19E byte=13296 initializing=False handedOff=True publications=2412 legacy=False guarded=True\nCANONICAL_DRIVE964_SLOW part=974-refusal update=96 milliseconds=28.8 vm=28.7 present=0.0 source=SAVE.BIN byte=33F0\nCANONICAL_SAVE956_RESULT slot=8 result=4 picture=0 state=None reason=None existed=False retired=False datSha256=none passes=0 beginMs=0.0 longestPollMs=0.0 totalMs=3.3 refusal=Sys4NativeSaveRefusal947: Native save packet refused; Integers: Integers UNPROVED: loading a save from day -1 is not supported yet | HeaderLocalTime UNPROVED: not observed because the capture is incomplete | HeaderPlaySeconds UNPROVED: not observed because the capture is incomplete\nCANONICAL_SAVE956_NOTICE slot=8 kind=Refused nativeText=False shown=False\nCANONICAL_DRIVE964_SLOW part=974-refusal update=97 milliseconds=47.6 vm=47.6 present=0.0 source=SAVE.BIN byte=B0C\nCANONICAL_DRIVE974_REFUSED slot=8 result=4 file=False plantedDay=True menu=SAVE.BIN\nCANONICAL_DRIVE964_FRAMES part=974-refusal updates=97 above16=6 atLeast33=2 worstMs=47.6 first=8.7/9.8/8.2\nCANONICAL_MANUAL836_STAGE source=FELLOW.BIN opcode=C8 byte=3776 initializing=False handedOff=True publications=2427 legacy=False guarded=True\nCANONICAL_DRIVE964_SLOW part=974-load update=43 milliseconds=24.9 vm=24.9 present=0.0 source=FELLOW.BIN byte=EC0\nCANONICAL_MANUAL836_STAGE source=SAVE.BIN opcode=C8 byte=2828 initializing=False handedOff=True publications=2431 legacy=False guarded=True\nCANONICAL_DRIVE964_SLOW part=974-load update=142 milliseconds=40.8 vm=40.8 present=0.0 source=SAVE.BIN byte=B0C\nCANONICAL_SAVE956_SLOT_ADMITTED slot=7 mode=1 day=0 datSha256=6e3348b33a0676100381ae49f35f07fdb4af3debf2c525337c77fefe23a19607 iniSha256=80572ef02779de243a612401d857843aabfbe45d4f10687b7d291c409f697f50 milliseconds=17.9\nCANONICAL_DRIVE964_SLOW part=974-load update=148 milliseconds=26.6 vm=26.6 present=0.0 source=SAVE.BIN byte=B0C\nCANONICAL_MANUAL836_STAGE source=SBUNKIMOVE.BIN opcode=D5 byte=1656 initializing=False handedOff=True publications=2433 legacy=False guarded=True\nCANONICAL_DRIVE964_SLOW part=974-load update=151 milliseconds=30.4 vm=30.4 present=0.0 source=SBUNKIMOVE.BIN byte=678\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False device=00000000 counts=1024/576\nCANONICAL_MANUAL836_STAGE source=SBUNKI.BIN opcode=C8 byte=3240 initializing=False handedOff=True publications=2470 legacy=False guarded=True\nCANONICAL_MANUAL836_STAGE source=SBUNKIMOVE.BIN opcode=D5 byte=2304 initializing=False handedOff=True publications=2474 legacy=False guarded=True\nCANONICAL_DRIVE964_SLOW part=974-load update=200 milliseconds=20.5 vm=20.4 present=0.0 source=SBUNKIMOVE.BIN byte=900\nCANONICAL_DRIVE964_SLOW part=974-load update=215 milliseconds=20.7 vm=20.6 present=0.0 source=SBUNKIMOVE.BIN byte=5E0\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=2500/2500\nCANONICAL_MANUAL836_STAGE source=SAVE.BIN opcode=D5 byte=33080 initializing=False handedOff=True publications=2509 legacy=False guarded=True\nCANONICAL_DRIVE964_SLOW part=974-load update=234 milliseconds=31.9 vm=31.9 present=0.0 source=SAVE.BIN byte=8138\nCANONICAL_DRIVE964_SLOW part=974-load update=240 milliseconds=18.7 vm=18.7 present=0.0 source=SAVE.BIN byte=8138\nCANONICAL_DRIVE964_SLOW part=974-load update=256 milliseconds=17.1 vm=17.1 present=0.0 source=SAVE.BIN byte=8138\nCANONICAL_DRIVE964_SLOW part=974-load update=263 milliseconds=16.8 vm=16.8 present=0.0 source=SAVE.BIN byte=8138\nCANONICAL_TITLE_LOAD744_INPUT flushes=1 pending=0 inputSlot=3 guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD745_MANAGER polls=41 cursor=41 pending=0 guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD746_SORT sorts=1 rows=42 profile=nativeInput guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD742_CLOCK originSamplesDelta=1 observedPortTick=26735 originalEpochKnown=False guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD739_CALLER_COHERENT master=6100 music=7100 paired=7100 guarded=True shippingLoad=False\nCANONICAL_LOAD946_ADMITTED slot=7 mode=1 day=0 datSha256=6e3348b33a0676100381ae49f35f07fdb4af3debf2c525337c77fefe23a19607 iniSha256=80572ef02779de243a612401d857843aabfbe45d4f10687b7d291c409f697f50 sourcesPinned=True beforePrivateDevices=True seMusicFurnitureIdsChecked=False shippingLoad=False\nCANONICAL_TITLE_LOAD740_PREPARED_SOUND_COHERENT beforePrivateDevices=True guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD762_SHARED integers=125251 strings=460 authoredPagePresent=True canonicalMapsBound=True nativePreservation=False guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD764_OWNERS readTextScripts=310 queue=0 capacity=256 primaryResources=0 secondaryResources=2 canonicalReadText=True independent=True metadataOnly=True nativePreservation=False guarded=True shippingLoad=False\nCANONICAL_LOAD964_STORY events=278 registeredScenes=ordinary sceneSafety=False beforeReplacement=True shippingLoad=False\nCANONICAL_LOAD965_SAVED_STORY source=SC0000.BIN pictures=2 running=True beforeReplacement=True shippingLoad=False\nCANONICAL_DRIVE972_SESSION route=NewGame load=1 mode=1 day=0\nCANONICAL_RESTORE835_FIRST complete=1 milliseconds=25.3002\nCANONICAL_RESTORE835_COST milliseconds=25.096300000000003 source=SC0000.BIN opcode=6E byte=13540 complete=True guarded=True\nCANONICAL_RESTORE834_VERIFIED savedMode=1 savedDay=0 receiptReady=True firstUnityFrameReady=True callerUnchanged=True guarded=True shippingLoad=False\nCANONICAL_LOAD974_VERIFIED slot=7 beforeReplacement=True milliseconds=625.8\nCANONICAL_RESTORE835_REJECT rejected=True oldOwnerUnchanged=True candidateOnlyIntervention=True guarded=True shippingLoad=False\nCANONICAL_DRIVE964_FRAMES part=974-load updates=274 above16=10 atLeast33=1 worstMs=40.8 first=9.9/12.4/5.8\nCANONICAL_DRIVE974_LEAVING loadUpdateMs=629.0 fromNewGame=True\nCANONICAL_RESTORE835_WINDOW boundAfterOldRetirement=True sameDevice=True guarded=True shippingLoad=False\nCANONICAL_LOAD970_SAVES_BOUND saveOwner=next sharedFilesWritten=False\nCANONICAL_RESTORE835_DUPLICATE rejected=True activeOwnerUnchanged=True guarded=True shippingLoad=False\nCANONICAL_DRIVE964_SLOW part=972-1-after-load update=9 milliseconds=18.4 vm=12.7 present=5.7 source=SC0000.BIN byte=34E4\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=2600/2600\nCANONICAL_STOP964 place=\"SC0000.BIN @3524, opcode 06F\" error=InvalidOperationException sessionClosed=True savingClosed=True noticeShown=True\nInvalidOperationException: Time963 has no start.\n  at Kamidori.Runtime.Fixtures.CanonicalInputTimes963.Since (System.Int64 from) [0x0001d] in <281dad800a094ad5a9c0c9309ed1e133>:0 \n  at Kamidori.Runtime.Sys4CanonicalDrive964.Times (System.Int32 number) [0x00005] in <281dad800a094ad5a9c0c9309ed1e133>:0 \n  at Kamidori.Runtime.Sys4CanonicalDrive972.Updated (Kamidori.Runtime.Sys4CanonicalUnityView view) [0x00180] in <281dad800a094ad5a9c0c9309ed1e133>:0 \n  at Kamidori.Runtime.Sys4CanonicalRestoreLive835.Updated (Kamidori.Runtime.Sys4CanonicalUnityView view) [0x00017] in <281dad800a094ad5a9c0c9309ed1e133>:0 \n  at Kamidori.Runtime.Sys4CanonicalUnityView.Update () [0x0033d] in <281dad800a094ad5a9c0c9309ed1e133>:0 \n\n",
+          "recorded_build": "a8ea4c1f2216cc25bd8bfbb1e482a0a173e57c209d1a87edf13a20ccef9e4589+d0813347eddec7328cc5d2a63f62332339b02fe0f80f0fb874e2e609de09b403",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-save-load",
+      "test": "974 974 focused player check NewGameA; test raster library, private desktop; build CodexLoad974A: player-CodexLoad974ANewGameA"
+    },
     "7345554320d2a084e52e2c8f": {
       "build": "CodexLoad932C",
       "candidate_family": "49e34fcc8deb95b5786170d5",
@@ -22335,6 +22457,28 @@
       "resolution": "unresolved",
       "subsystem": "native movie callback / Unity Tier2",
       "test": "Test-UnityPreparedType0Queue.ps1 -FrameQueue (canonical native movie callback warm)"
+    },
+    "761b95191fa9a7e8231602aa": {
+      "build": "27a14f65b7fdedf1d7dedd742102cbed76c226f5a24c2f03ba7875793d438a63+d0813347eddec7328cc5d2a63f62332339b02fe0f80f0fb874e2e609de09b403",
+      "candidate_family": "a63546b3dd7b1b8919ad639f",
+      "cause": "Test setup, not the build: the seeded save folder of the run lacked the writer marker owner949 (Save973Chain/state.txt, 23:45:21).",
+      "classification": "Retained milestone runner failure",
+      "normalized_signature": "FAIL_EXCEPTION: IOException: Existing folder does not belong to this writer.",
+      "occurrences": {
+        "82d860109a6b144e37ef008d": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save973/InsideTownA/results/player-CodexLoad973AInsideTownA-failure.json",
+            "sha256": "15ef2ea9fc71b1330d7009767a919467653e0d0522b850616591af5e9043b8cc"
+          },
+          "measurements": {},
+          "raw_signature": "Mono path[0] = 'D:/Downloads/Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)/Kamidori Alchemy Meister - Copy/Tools/Artifacts/Frontend576/TestRaster973InsideTownA/Build/KamidoriPort_Data/Managed'\nMono config path = 'D:/Downloads/Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)/Kamidori Alchemy Meister - Copy/Tools/Artifacts/Frontend576/TestRaster973InsideTownA/Build/MonoBleedingEdge/etc'\nCodeReloadManager initialized\nInput System module state changed to: Initialized.\n[Physics::Module] Initialized fallback backend.\n[Physics::Module] Id: 0xdecafbad\nInitialize engine version: 6000.5.8f1 (5cb7df797b7d)\n[Subsystems] Discovering subsystems at path D:/Downloads/Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)/Kamidori Alchemy Meister - Copy/Tools/Artifacts/Frontend576/TestRaster973InsideTownA/Build/KamidoriPort_Data/UnitySubsystems\n[D3D12 Device Filter] Vendor Name: NVIDIA\n[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 4050 Laptop GPU\n[D3D12 Device Filter] Driver Version: 32.0.16.1078\n[D3D12 Device Filter] Feature Level: 12.2\n[D3D12 Device Filter] Graphics Memory: 5920 MB\n[D3D12 Device Filter] Processor Count: 12\n[D3D12 Device Filter] Device Type: Discrete\nGfxDevice: creating device client; kGfxThreadingModeSplitJobs\nd3d12: failed to query info queue interface (0x80004002).\nDirect3D:\n    Version:         Direct3D 12 [level 12.2]\n    Renderer:        NVIDIA GeForce RTX 4050 Laptop GPU (ID=0x28a1)\n    Vendor:          NVIDIA\n    VRAM:            5920 MB\n    App VRAM Budget: 5152 MB\n    Driver:          32.0.16.1078\nBegin MonoManager ReloadAssembly\n- Finished resetting the current domain, in  0.029 seconds\n[Physics::Module] Selected backend.\n[Physics::Module] Name: PhysX\n[Physics::Module] Id: 0xf2b8ea05\n[Physics::Module] SDK Version: 4.1.2\n[Physics::Module] Integration Version: 1.0.0\n[Physics::Module] Threading Mode: Multi-Threaded\nCANONICAL_DIAGNOSTIC_QUIET audio=session-muted hideCalls=0\n<RI> Initializing input.\n\n<RI> Input initialized.\n\nUnloadTime: 0.897600 ms\nCANONICAL_THREADPOOL_MIN requested=256 workers=256 io=200 applied=True previous=12/12 max=1200/200\nCANONICAL_FRAME_JOURNAL D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Artifacts\\Frontend576\\CodexLoad973AInsideTownA\\frame-journal.tsv\nCANONICAL_VFS append=[Original:APPEND01,Original:APPEND02,Original:APPEND03] patch=[Original:Patch] mods=[] mounted=1,2,3\nIOException: Existing folder does not belong to this writer.\n  at Kamidori.Runtime.Sys4NativeSaveStore949.Open (System.String root, System.Action`2[T1,T2] observe) [0x000c9] in <d0c091b7bf754a728f09f276f175dfae>:0 \n  at Kamidori.Runtime.Sys4NativeSaveStore949.OpenIsolatedTest (System.Boolean developmentOptIn, System.String absoluteRoot, System.Action`2[T1,T2] observe) [0x000bb] in <d0c091b7bf754a728f09f276f175dfae>:0 \n  at Kamidori.Runtime.Sys4DevelopmentSaves956..ctor (Kamidori.Runtime.Sys4DevelopmentSaves956+Request request, Kamidori.Vfs.IReadOnlyVfs vfs, System.Byte[] index, System.String importRoot, System.String workspace, System.Action`1[T] log, System.Func`1[TResult] localTime, System.Action`2[T1,T2] observe) [0x00162] in <d0c091b7bf754a728f09f276f175dfae>:0 \n  at Kamidori.Runtime.Sys4CanonicalFieldDevelopment.OpenSaves956 (System.String root, Kamidori.Vfs.IReadOnlyVfs vfs, Kamidori.Runtime.Sys4CanonicalBootstrapClient+Host host) [0x00042] in <d0c091b7bf754a728f09f276f175dfae>:0 \n  at Kamidori.Runtime.Sys4CanonicalFieldDevelopment.Prepare () [0x00490] in <d0c091b7bf754a728f09f276f175dfae>:0 \n  at Kamidori.Runtime.Sys4CanonicalUnityActivation.Initialize (System.Action suspendLegacy, System.Func`1[TResult] prepare, System.Action resume) [0x000f6] in <d0c091b7bf754a728f09f276f175dfae>:0 \n  at Kamidori.Title.TitleScreen.Awake () [0x0002a] in <d0c091b7bf754a728f09f276f175dfae>:0 \nUnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)\nUnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)\nUnityEngine.DebugLogHandler:LogException(Exception, Object)\nUnityEngine.Logger:LogException(Exception, Object)\nUnityEngine.Debug:LogException(Exception)\nKamidori.Title.TitleScreen:Awake()\nUnityEngine.GameObject:Internal_AddComponentWithType_Injected(IntPtr, Type)\nUnityEngine.GameObject:Internal_AddComponentWithType(Type)\nUnityEngine.GameObject:AddComponent(Type)\nUnityEngine.GameObject:.ctor(String, Type[])\nKamidori.Title.TitleScreen:Bootstrap()\n\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False device=00000000 counts=32/32\n",
+          "recorded_build": "27a14f65b7fdedf1d7dedd742102cbed76c226f5a24c2f03ba7875793d438a63+d0813347eddec7328cc5d2a63f62332339b02fe0f80f0fb874e2e609de09b403",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "seed corrected; the next run InsideTownB failed on a second seed fault; InsideTownC passes",
+      "subsystem": "native-save-load",
+      "test": "973 973 focused player check InsideTownA; test raster library, private desktop; build CodexLoad973A: player-CodexLoad973AInsideTownA"
     },
     "76b617cd807720dd0b249872": {
       "build": "747tooling",
@@ -32575,6 +32719,32 @@
       "subsystem": "Room694",
       "test": "CodexRoom694PlayerViewerB-performance"
     },
+    "ac67dd2087cfa35197ac5c1a": {
+      "build": null,
+      "candidate_family": "de7e7a656e204dc04606847c",
+      "cause": "Launch error of the lane script: the probe binary was not where the command looked.",
+      "classification": "observed-failure",
+      "normalized_signature": "load973 lane could not start: CombatBoundaryProbe.exe not found (exit 127)",
+      "occurrences": {
+        "572fc194cf645731659821e1": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save973Load/logs/lane-src-user3-user0-a.txt",
+            "sha256": "e4eae6090eeeb0b286b0a7a2869803260cbda242e6858e375fe0a10d4ae61dd0"
+          },
+          "measurements": {
+            "context": "no test executed"
+          },
+          "raw_signature": "timeout: failed to run command './CombatBoundaryProbe.exe': No such file or directory",
+          "recorded_build": null,
+          "supporting_manifests": [
+            "Tools/Artifacts/Save973Chain/composed-base.json"
+          ]
+        }
+      },
+      "resolution": "the next run of the lane executed",
+      "subsystem": "test",
+      "test": "Save973Load headless story load inside a story, user3:user0 launch"
+    },
     "ac989d121b1095e28ae1c22c": {
       "build": "frozen945HeadlessE",
       "candidate_family": "fb33b9736aff6de67ecb906c",
@@ -42093,6 +42263,28 @@
       "subsystem": "native-save-load",
       "test": "Save929 collection metadata"
     },
+    "c7ee735e72a5444ef9b2356d": {
+      "build": "a8ea4c1f2216cc25bd8bfbb1e482a0a173e57c209d1a87edf13a20ccef9e4589+d0813347eddec7328cc5d2a63f62332339b02fe0f80f0fb874e2e609de09b403",
+      "candidate_family": "3461b1c4805c3a2c321d9307",
+      "cause": null,
+      "classification": "Retained milestone runner failure",
+      "normalized_signature": "FAIL_VERIFIER: AssertionError: marker order ['open', 'first', 'started', 'title', 'titlehold', 'page', 'story', 'start', 'window', 'loadtime', 'ring', 'weaponoff', 'frames', 'worn', 'changed', 'begin', 'result', 'savetime', 'saved', 'continued', 'shared', 'reset', 'running', 'page2', 'fromtitle', 'bound', 'loaded', 'found', 'loadtime2', 'weaponon', 'again', 'closed', 'retired', 'complete'] seen at [2491, 3308, 5281, 6790, 7021, 7353, 9685, 9806, 11852, 12060, 12382, 12488, 12601, 12675, 12819, 13071, 13146, 13381, 13438, 13679, 14064, 14290, 14680, 17002, 20996, 21305, 19567, 19803, 21478, 21799, 21985, 22287, 22325, 22388]",
+      "occurrences": {
+        "1e4eea623cd489b1df52ed35": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save974/TownA/results/player-CodexLoad974ATownA-failure.json",
+            "sha256": "b9009a835a91614cb7d6676063b9fafb9824f6db4b3156e1e227df8a044e85b0"
+          },
+          "measurements": {},
+          "raw_signature": "Traceback (most recent call last):\n  File \"D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Automation\\Run-SaveMilestone.py\", line 773, in drive\n    outcome = evaluate(log(), run, v)\n  File \"D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Automation\\Run-SaveMilestone.py\", line 828, in evaluate\n    check(positions == sorted(positions), f\"marker order {v['order']} seen at {positions}\")\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Automation\\Run-SaveMilestone.py\", line 811, in check\n    raise AssertionError(message)\nAssertionError: marker order ['open', 'first', 'started', 'title', 'titlehold', 'page', 'story', 'start', 'window', 'loadtime', 'ring', 'weaponoff', 'frames', 'worn', 'changed', 'begin', 'result', 'savetime', 'saved', 'continued', 'shared', 'reset', 'running', 'page2', 'fromtitle', 'bound', 'loaded', 'found', 'loadtime2', 'weaponon', 'again', 'closed', 'retired', 'complete'] seen at [2491, 3308, 5281, 6790, 7021, 7353, 9685, 9806, 11852, 12060, 12382, 12488, 12601, 12675, 12819, 13071, 13146, 13381, 13438, 13679, 14064, 14290, 14680, 17002, 20996, 21305, 19567, 19803, 21478, 21799, 21985, 22287, 22325, 22388]\n\nMono path[0] = 'D:/Downloads/Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)/Kamidori Alchemy Meister - Copy/Tools/Artifacts/Frontend576/TestRaster974TownA/Build/KamidoriPort_Data/Managed'\nMono config path = 'D:/Downloads/Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)/Kamidori Alchemy Meister - Copy/Tools/Artifacts/Frontend576/TestRaster974TownA/Build/MonoBleedingEdge/etc'\nCodeReloadManager initialized\nInput System module state changed to: Initialized.\n[Physics::Module] Initialized fallback backend.\n[Physics::Module] Id: 0xdecafbad\nInitialize engine version: 6000.5.8f1 (5cb7df797b7d)\n[Subsystems] Discovering subsystems at path D:/Downloads/Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)/Kamidori Alchemy Meister - Copy/Tools/Artifacts/Frontend576/TestRaster974TownA/Build/KamidoriPort_Data/UnitySubsystems\n[D3D12 Device Filter] Vendor Name: NVIDIA\n[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 4050 Laptop GPU\n[D3D12 Device Filter] Driver Version: 32.0.16.1078\n[D3D12 Device Filter] Feature Level: 12.2\n[D3D12 Device Filter] Graphics Memory: 5920 MB\n[D3D12 Device Filter] Processor Count: 12\n[D3D12 Device Filter] Device Type: Discrete\nGfxDevice: creating device client; kGfxThreadingModeSplitJobs\nd3d12: failed to query info queue interface (0x80004002).\nDirect3D:\n    Version:         Direct3D 12 [level 12.2]\n    Renderer:        NVIDIA GeForce RTX 4050 Laptop GPU (ID=0x28a1)\n    Vendor:          NVIDIA\n    VRAM:            5920 MB\n    App VRAM Budget: 5152 MB\n    Driver:          32.0.16.1078\nBegin MonoManager ReloadAssembly\n- Finished resetting the current domain, in  0.026 seconds\n[Physics::Module] Selected backend.\n[Physics::Module] Name: PhysX\n[Physics::Module] Id: 0xf2b8ea05\n[Physics::Module] SDK Version: 4.1.2\n[Physics::Module] Integration Version: 1.0.0\n[Physics::Module] Threading Mode: Multi-Threaded\nCANONICAL_DIAGNOSTIC_QUIET audio=session-muted hideCalls=0\n<RI> Initializing input.\n\n<RI> Input initialized.\n\nUnloadTime: 1.063100 ms\nCANONICAL_THREADPOOL_MIN requested=256 workers=256 io=200 applied=True previous=12/12 max=1200/200\nCANONICAL_FRAME_JOURNAL D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Artifacts\\Frontend576\\CodexLoad974ATownA\\frame-journal.tsv\nCANONICAL_VFS append=[Original:APPEND01,Original:APPEND02,Original:APPEND03] patch=[Original:Patch] mods=[] mounted=1,2,3\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False device=00000000 counts=32/32\nCANONICAL_SAVE956_OPEN userFolder=False seededFromImport=True slots=0 iniSha256=80572ef02779de243a612401d857843aabfbe45d4f10687b7d291c409f697f50 iniSource=NativeImport710/InputsA/SYS4REG.INI shippingSave=False\nCANONICAL_SAVE956_PROFILE source=files shared=Imported readText=Imported integers=125251 strings=460 scripts=310\nCANONICAL_SETUP_STAGE timing-ready elapsedMs=63 sinceStartupMs=509\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False device=00000000 counts=1024/576\nCANONICAL_SETUP_STAGE cold-resources elapsedMs=285 sinceStartupMs=729\nCANONICAL_SETUP_STAGE script-closure elapsedMs=426 sinceStartupMs=870\nCANONICAL_SETUP_STAGE first-pass-ready elapsedMs=788 sinceStartupMs=1232\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=1/1\nCANONICAL_START966 firstPictureMs=1414\nCANONICAL_SETUP_STAGE map-images elapsedMs=1767 sinceStartupMs=2211\nCANONICAL_SETUP_STAGE party-images elapsedMs=2026 sinceStartupMs=2471\nCANONICAL_SETUP_STAGE info-images elapsedMs=2067 sinceStartupMs=2512\nCANONICAL_SETUP_STAGE config-images elapsedMs=2095 sinceStartupMs=2540\nCANONICAL_SETUP_STAGE save-images elapsedMs=2097 sinceStartupMs=2541\nCANONICAL_SETUP_STAGE history-images elapsedMs=2098 sinceStartupMs=2542\nCANONICAL_SETUP_STAGE fonts elapsedMs=2191 sinceStartupMs=2635\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=100/100\nCANONICAL_SETUP_STAGE adv-text elapsedMs=2779 sinceStartupMs=3224\nCANONICAL_SETUP_STAGE session-built elapsedMs=3230 sinceStartupMs=3674\nCANONICAL_SETUP_STAGE opening-movies-prepared elapsedMs=3244 sinceStartupMs=3689\nCANONICAL_SETUP_STAGE se-retained elapsedMs=3260 sinceStartupMs=3704\nCANONICAL_SETUP_STAGE music-prepared elapsedMs=3272 sinceStartupMs=3717\nCANONICAL_SAVE956_PROFILE_BOUND strings=460 added=24 readTextScripts=310 beforeFrames=True shippingLoad=False\nCANONICAL_SETUP_STAGE bootstrap-returned elapsedMs=3277\nCANONICAL_TITLE_LOAD735_PREPARED headers=179 bytes=9666 guarded=True\nCANONICAL_LOAD946_INSPECTED slot=5 mode=3 day=0 datSha256=55affcea192aeca03e23ad504357c89c39226cbc2192c15d2aaf06c207c97f4e iniSha256=80572ef02779de243a612401d857843aabfbe45d4f10687b7d291c409f697f50 metadataOnly=True shippingLoad=False\nCANONICAL_SETUP_STAGE save-listing elapsedMs=3359\nCANONICAL_SETUP_STAGE font-selection elapsedMs=3371\nCANONICAL_FIELD_DEVELOPMENT_PREPARED setupMs=3374.9455\nCANONICAL_MANUAL836_STAGE source=LOGO.BIN opcode=21C byte=652 initializing=True handedOff=False publications=124 legacy=False guarded=True\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=200/200\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=300/300\nCANONICAL_START966 firstPictureMs=1414 waitPasses=314 waitEndMs=6441 heldMs=0 lastStepPass=124 steps inputs-timing=14.0/14.0 sound=75.3/75.3 core=144.6/144.6 cold=141.2/141.2 first-scripts=71.4/71.4 first-movies=21.5/21.5 first-fonts=242.8/242.8 first-text=26.0/26.0 =0.1/0.1 scripts-helper=0.9/0.9 scripts=2.3/1.4@4 helpers=4.3/4.3 map-images=230.6/132.9@386 party-images=32.9/32.9 info-images=23.3/23.3 config-save-images=2.4/2.4 history-images=2.2/2.2 town-images=6.4/6.4 map-menu-images=5.0/5.0 shop-images=6.5/6.5 arena-images=1.3/1.3 workshop-images=4.0/4.0 movies-helper=1.9/1.9 music-start=45.1/45.1 fonts-helper=0.0/0.0 fonts=5.0/5.0 plans-helper=0.0/0.0 direct-text=118.8/66.9@46 party-text-plan=0.1/0.1 adv-text=375.9/283.7@99 menu-sheets=13.6/13.6 preload=0.3/0.3 attach-movies=14.5/14.5 title-music=0.0/0.0 sound-effects=8.9/8.9 music=3.8/3.8 draw-observer=0.6/0.6 file-stamps=0.0/0.0 development=102.0/102.0\nCANONICAL_MOVIE973_RUN resource=17458 surface=42 flags=131076 delay=0 attenuation=-10000 clockMs=5056 wallMs=7927\nCANONICAL_MOVIE973_RUN resource=17715 surface=42 flags=131076 delay=0 attenuation=-10000 clockMs=5120 wallMs=8017\nCANONICAL_MANUAL836_STAGE source=OP.BIN opcode=20F byte=168 initializing=True handedOff=False publications=316 legacy=False guarded=True\nCANONICAL_MANUAL836_STAGE source=TITLE.BIN opcode=21C byte=9936 initializing=True handedOff=False publications=319 legacy=False guarded=True\nCANONICAL_TITLE688_READY; real local input at TITLE; shipping Save/Load disabled\nCANONICAL_MANUAL836_TITLE_READY visible=True initializing=False inputHandedOff=True manualStartupBranch=True guarded=True\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=400/400\nCANONICAL_TEST966_TITLE engineStartToTitleMs=7172.5 processStartToTitleMs=8949.8 heldMs=5005.4 ahead=[code=119 menu-code=19 sources=311 plans=590 fonts=181 pictures=484 files=819 play-code=48]\nCANONICAL_MANUAL836_STAGE source=SAVE.BIN opcode=C8 byte=2828 initializing=False handedOff=True publications=473 legacy=False guarded=True\nCANONICAL_TITLE_LOAD873_PAGE page=0 row=5 slot=5 guarded=True\nCANONICAL_MANUAL836_STAGE source=SBUNKIMOVE.BIN opcode=D5 byte=1656 initializing=False handedOff=True publications=476 legacy=False guarded=True\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False device=00000000 counts=1024/576\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=500/500\nCANONICAL_MANUAL836_STAGE source=SBUNKI.BIN opcode=C8 byte=3240 initializing=False handedOff=True publications=516 legacy=False guarded=True\nCANONICAL_TITLE_LOAD736_CONFIRM rows=2 row=0 guarded=True\nCANONICAL_MANUAL836_STAGE source=SBUNKIMOVE.BIN opcode=D5 byte=2304 initializing=False handedOff=True publications=520 legacy=False guarded=True\nCANONICAL_MANUAL836_STAGE source=SAVE.BIN opcode=D5 byte=33080 initializing=False handedOff=True publications=561 legacy=False guarded=True\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=600/600\nCANONICAL_TITLE_LOAD744_INPUT flushes=1 pending=0 inputSlot=2 guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD745_MANAGER polls=41 cursor=41 pending=0 guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD746_SORT sorts=1 rows=42 profile=nativeInput guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD742_CLOCK originSamplesDelta=1 observedPortTick=12214 originalEpochKnown=False guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD739_CALLER_COHERENT master=6100 music=7100 paired=7100 guarded=True shippingLoad=False\nCANONICAL_LOAD946_ADMITTED slot=5 mode=3 day=0 datSha256=55affcea192aeca03e23ad504357c89c39226cbc2192c15d2aaf06c207c97f4e iniSha256=80572ef02779de243a612401d857843aabfbe45d4f10687b7d291c409f697f50 sourcesPinned=True beforePrivateDevices=True seMusicFurnitureIdsChecked=False shippingLoad=False\nCANONICAL_TITLE_LOAD740_PREPARED_SOUND_COHERENT beforePrivateDevices=True guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD762_SHARED integers=125251 strings=460 authoredPagePresent=True canonicalMapsBound=True nativePreservation=False guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD764_OWNERS readTextScripts=310 queue=0 capacity=256 primaryResources=0 secondaryResources=0 canonicalReadText=True independent=True metadataOnly=True nativePreservation=False guarded=True shippingLoad=False\nCANONICAL_LOAD964_STORY events=278 registeredScenes=ordinary sceneSafety=False beforeReplacement=True shippingLoad=False\nCANONICAL_SAVE956_TEST_START slot=7 mode=3 day=0 money=4333 items=1292 stateSha256=3639439323048a7bc6d859ddd2dbfc2f8d5963c6a4cc58057bf498301c4ced0c\nCANONICAL_RESTORE835_FIRST complete=14 milliseconds=72.412900000000008\nCANONICAL_RESTORE835_COST milliseconds=16.3119 source=TOWN.BIN opcode=C8 byte=2988 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=3.9410000000000003 source=TOWN.BIN opcode=C8 byte=2988 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=2.343 source=TOWN.BIN opcode=C8 byte=2988 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=2.2267 source=TOWN.BIN opcode=C8 byte=2988 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=2.1025 source=TOWN.BIN opcode=C8 byte=2988 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=2.2364 source=TOWN.BIN opcode=C8 byte=2988 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=5.7838 source=TOWN.BIN opcode=C8 byte=2988 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=3.1027 source=TOWN.BIN opcode=C8 byte=2988 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=3.3025 source=TOWN.BIN opcode=C8 byte=2988 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=3.782 source=TOWN.BIN opcode=C8 byte=2988 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=2.8111 source=TOWN.BIN opcode=C8 byte=2988 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=4.448 source=TOWN.BIN opcode=C8 byte=2988 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=3.9888000000000003 source=TOWN.BIN opcode=C8 byte=2988 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=15.8975 source=TOWN.BIN opcode=C8 byte=2988 complete=True guarded=True\nCANONICAL_RESTORE834_VERIFIED savedMode=3 savedDay=0 receiptReady=True firstUnityFrameReady=True callerUnchanged=True guarded=True shippingLoad=False\nCANONICAL_RESTORE835_REJECT rejected=True oldOwnerUnchanged=True candidateOnlyIntervention=True guarded=True shippingLoad=False\nCANONICAL_RESTORE835_WINDOW boundAfterOldRetirement=True sameDevice=True guarded=True shippingLoad=False\nCANONICAL_RESTORE835_DUPLICATE rejected=True activeOwnerUnchanged=True guarded=True shippingLoad=False\nCANONICAL_EQUIP963_LOADTIME phase=first engineStartToTitleMs=12180.8 clickToControllableMs=1748.6\nCANONICAL_MOVIE973_RUN resource=17515 surface=197 flags=0 delay=0 attenuation=-10000 clockMs=14248 wallMs=16956\nCANONICAL_MOVIE973_RUN resource=17515 surface=197 flags=0 delay=0 attenuation=-10000 clockMs=14607 wallMs=17314\nCANONICAL_EQUIP963_ACTION name=ring item=1853 clickToAcceptedMs=97.0 clickToControllableMs=100.2 movies=1\nCANONICAL_EQUIP963_ACTION name=weapon-off item=1001 clickToAcceptedMs=103.7 clickToControllableMs=108.7 movies=1\nCANONICAL_EQUIP963_FRAMES updates=1820 above16=4 atLeast33=0 worstMs=21.3\nCANONICAL_EQUIP963_WORN member=1;worn=0,1853,0;ring=1/1;weapon=1001:1/0 sha256=c24a9e6322b212eb602ebf6527f865ed3933fe5e6a9014560882f44f667cbd8b\nCANONICAL_SAVE956_TEST_CHANGED mode=3 day=0 money=4333 items=1293 stateSha256=62769cee1f274150f28dc29075bc65b84092eec3dd6fdfd32b9f8d7cd79b8f74\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=700/700\nCANONICAL_SAVE956_BEGIN slot=7 existed=False black=False milliseconds=49.4\nCANONICAL_SAVE956_RESULT slot=7 result=0 picture=0 state=Saved reason=None existed=False retired=False datSha256=a599d90a6f3c1f67011b71cee5f3587fccf71c9d4846b8ff493430349582a4ec passes=1398 beginMs=49.4 longestPollMs=1.2 totalMs=463.9\nCANONICAL_EQUIP963_SAVETIME clickToControllableMs=1552.0\nCANONICAL_SAVE956_TEST_SAVED slot=7 datSha256=a599d90a6f3c1f67011b71cee5f3587fccf71c9d4846b8ff493430349582a4ec stateSha256=62769cee1f274150f28dc29075bc65b84092eec3dd6fdfd32b9f8d7cd79b8f74 asked=True heldUpdates=1399 longestHeldUpdateMs=50.5\nCANONICAL_SAVE956_TEST_CONTINUED menu=TOWN.BIN updates=17983 sha256=d403de62057786cd0cb2ccd719f2080eb34e2f115b3dc8a7ae00057960910f6b sameState=True ordinaryInput=True\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=800/800\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=900/900\nCANONICAL_SAVE956_SHARED state=Saved reason=None sharedSha256=2146748377195ce6f5ba44cdacd00b0f1d041514125a1da70a0b39b4e9c1cb04 readTextSha256=e951287b9503236a3edf750d57befc3e18520b7c826c6ffa5f699ed9c78a89ef milliseconds=331.6\nCANONICAL_ENGINE_RESET_REQUESTED script=54 offset=70C resets=1 restored=True\nCANONICAL_FRAME_JOURNAL D:\\Downloads\\Kamidori Alchemy Meister (Aroduc 1.1 plus tweaks)\\Kamidori Alchemy Meister - Copy\\Tools\\Artifacts\\Frontend576\\CodexLoad974ATownA\\frame-journal-reset1.tsv\nCANONICAL_VFS append=[Original:APPEND01,Original:APPEND02,Original:APPEND03] patch=[Original:Patch] mods=[] mounted=1,2,3\nCANONICAL_SAVE956_PROFILE source=running\nCANONICAL_SETUP_STAGE timing-ready elapsedMs=14 sinceStartupMs=21374\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False device=00000000 counts=1024/576\nCANONICAL_SETUP_STAGE cold-resources elapsedMs=152 sinceStartupMs=21513\nCANONICAL_SETUP_STAGE script-closure elapsedMs=192 sinceStartupMs=21552\nCANONICAL_SETUP_STAGE map-images elapsedMs=268 sinceStartupMs=21628\nCANONICAL_SETUP_STAGE party-images elapsedMs=522 sinceStartupMs=21883\nCANONICAL_SETUP_STAGE info-images elapsedMs=537 sinceStartupMs=21898\nCANONICAL_SETUP_STAGE config-images elapsedMs=554 sinceStartupMs=21915\nCANONICAL_SETUP_STAGE save-images elapsedMs=554 sinceStartupMs=21915\nCANONICAL_SETUP_STAGE history-images elapsedMs=554 sinceStartupMs=21915\nCANONICAL_SETUP_STAGE fonts elapsedMs=901 sinceStartupMs=22261\nCANONICAL_SETUP_STAGE adv-text elapsedMs=1005 sinceStartupMs=22366\nCANONICAL_SETUP_STAGE session-built elapsedMs=1246 sinceStartupMs=22607\nCANONICAL_SETUP_STAGE opening-movies-prepared elapsedMs=1248 sinceStartupMs=22609\nCANONICAL_SETUP_STAGE se-retained elapsedMs=1258 sinceStartupMs=22619\nCANONICAL_SETUP_STAGE music-prepared elapsedMs=1258 sinceStartupMs=22619\nCANONICAL_SAVE956_PROFILE_BOUND strings=460 added=24 readTextScripts=310 beforeFrames=True shippingLoad=False\nCANONICAL_SETUP_STAGE bootstrap-returned elapsedMs=1258\nCANONICAL_SETUP_STAGE save-listing elapsedMs=1263\nCANONICAL_SETUP_STAGE font-selection elapsedMs=1271\nCANONICAL_FIELD_DEVELOPMENT_PREPARED setupMs=1271.3915\nCANONICAL_MANUAL836_STAGE source=TITLE.BIN opcode=21C byte=9936 initializing=True handedOff=False publications=1 legacy=False guarded=True\nCANONICAL_TITLE688_READY; real local input at TITLE; shipping Save/Load disabled\nCANONICAL_MANUAL836_TITLE_READY visible=True initializing=False inputHandedOff=True manualStartupBranch=True guarded=True\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=1000/1000\nCANONICAL_TEST966_TITLE engineStartToTitleMs=22999.1 processStartToTitleMs=24777.0 heldMs=5000.3 ahead=[code=0 saves=11 menu-code=0 sources=265 plans=13 fonts=65 pictures=107 files=667 play-code=0]\nCANONICAL_MANUAL836_STAGE source=SAVE.BIN opcode=C8 byte=2828 initializing=False handedOff=True publications=155 legacy=False guarded=True\nCANONICAL_TITLE_LOAD873_PAGE page=0 row=7 slot=7 guarded=True\nCANONICAL_SAVE956_SLOT_ADMITTED slot=7 mode=3 day=0 datSha256=a599d90a6f3c1f67011b71cee5f3587fccf71c9d4846b8ff493430349582a4ec iniSha256=80572ef02779de243a612401d857843aabfbe45d4f10687b7d291c409f697f50 milliseconds=14.5\nCANONICAL_MANUAL836_STAGE source=SBUNKIMOVE.BIN opcode=D5 byte=1656 initializing=False handedOff=True publications=158 legacy=False guarded=True\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False device=00000000 counts=1024/576\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=1100/1100\nCANONICAL_MANUAL836_STAGE source=SBUNKI.BIN opcode=C8 byte=3240 initializing=False handedOff=True publications=197 legacy=False guarded=True\nCANONICAL_TITLE_LOAD736_CONFIRM rows=2 row=0 guarded=True\nCANONICAL_MANUAL836_STAGE source=SBUNKIMOVE.BIN opcode=D5 byte=2304 initializing=False handedOff=True publications=201 legacy=False guarded=True\nCANONICAL_MANUAL836_STAGE source=SAVE.BIN opcode=D5 byte=33080 initializing=False handedOff=True publications=240 legacy=False guarded=True\nCANONICAL_TITLE_LOAD744_INPUT flushes=1 pending=0 inputSlot=2 guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD745_MANAGER polls=41 cursor=41 pending=0 guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD746_SORT sorts=1 rows=42 profile=nativeInput guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD742_CLOCK originSamplesDelta=1 observedPortTick=6853 originalEpochKnown=False guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD739_CALLER_COHERENT master=6100 music=7100 paired=7100 guarded=True shippingLoad=False\nCANONICAL_LOAD946_ADMITTED slot=7 mode=3 day=0 datSha256=a599d90a6f3c1f67011b71cee5f3587fccf71c9d4846b8ff493430349582a4ec iniSha256=80572ef02779de243a612401d857843aabfbe45d4f10687b7d291c409f697f50 sourcesPinned=True beforePrivateDevices=True seMusicFurnitureIdsChecked=False shippingLoad=False\nCANONICAL_TITLE_LOAD740_PREPARED_SOUND_COHERENT beforePrivateDevices=True guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD762_SHARED integers=125251 strings=460 authoredPagePresent=True canonicalMapsBound=True nativePreservation=False guarded=True shippingLoad=False\nCANONICAL_TITLE_LOAD764_OWNERS readTextScripts=310 queue=0 capacity=256 primaryResources=0 secondaryResources=0 canonicalReadText=True independent=True metadataOnly=True nativePreservation=False guarded=True shippingLoad=False\nCANONICAL_LOAD964_STORY events=278 registeredScenes=ordinary sceneSafety=False beforeReplacement=True shippingLoad=False\nCANONICAL_SAVE956_LOADED slot=7 mode=3 day=0 money=4333 items=1293 datSha256=a599d90a6f3c1f67011b71cee5f3587fccf71c9d4846b8ff493430349582a4ec stateSha256=62769cee1f274150f28dc29075bc65b84092eec3dd6fdfd32b9f8d7cd79b8f74 sameAsSaved=True\nCANONICAL_EQUIP963_FOUND member=1;worn=0,1853,0;ring=1;weapon=1001:1 sameAsSaved=True\nCANONICAL_RESTORE835_FIRST complete=8 milliseconds=72.551\nCANONICAL_RESTORE835_COST milliseconds=1.9508 source=TOWN.BIN opcode=C8 byte=2988 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=8.1188 source=TOWN.BIN opcode=C8 byte=2988 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=2.9147000000000003 source=TOWN.BIN opcode=C8 byte=2988 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=8.3387000000000011 source=TOWN.BIN opcode=C8 byte=2988 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=14.5295 source=TOWN.BIN opcode=C8 byte=2988 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=11.1234 source=TOWN.BIN opcode=C8 byte=2988 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=2.8399 source=TOWN.BIN opcode=C8 byte=2988 complete=True guarded=True\nCANONICAL_RESTORE835_COST milliseconds=21.7272 source=TOWN.BIN opcode=C8 byte=2988 complete=True guarded=True\nCANONICAL_RESTORE834_VERIFIED savedMode=3 savedDay=0 receiptReady=True firstUnityFrameReady=True callerUnchanged=True guarded=True shippingLoad=False\nCANONICAL_LOAD974_VERIFIED slot=7 beforeReplacement=True milliseconds=511.2\nCANONICAL_RESTORE835_REJECT rejected=True oldOwnerUnchanged=True candidateOnlyIntervention=True guarded=True shippingLoad=False\nCANONICAL_RESTORE835_WINDOW boundAfterOldRetirement=True sameDevice=True guarded=True shippingLoad=False\nCANONICAL_LOAD970_SAVES_BOUND saveOwner=next sharedFilesWritten=False\nCANONICAL_RESTORE835_DUPLICATE rejected=True activeOwnerUnchanged=True guarded=True shippingLoad=False\nCANONICAL_EQUIP963_LOADTIME phase=second engineStartToTitleMs=12180.9 clickToControllableMs=1672.8\n\nKAMIDORI_TEST_RASTER variant=test-raster-ex9-dynamic-2 shippedLibrary=False present=08760878 counts=1200/1200\nCANONICAL_MOVIE973_RUN resource=17515 surface=197 flags=0 delay=0 attenuation=-10000 clockMs=8834 wallMs=32491\nCANONICAL_EQUIP963_ACTION name=weapon-on item=1001 clickToAcceptedMs=101.2 clickToControllableMs=104.9 movies=1\nCANONICAL_EQUIP963_FRAMES updates=1058 above16=4 atLeast33=0 worstMs=24.6\nCANONICAL_EQUIP963_AGAIN member=1;worn=1001,1853,0;ring=1/1;weapon=1001:0/1\nCANONICAL_SAVE956_SHARED state=Saved reason=None sharedSha256=f2ddc85901fbe6a9beacf64452abdc83920ee82cc0cb51d5e78cc8879c6fb160 readTextSha256=e951287b9503236a3edf750d57befc3e18520b7c826c6ffa5f699ed9c78a89ef milliseconds=325.9\nCANONICAL_SAVE956_CLOSED stopped=True\nCANONICAL_EQUIP963_RETIRED session=True sound=True timing=True\nCANONICAL_SAVE956_TEST_COMPLETE shippingSave=False\n[Physics::Module] Cleanup current backend.\n[Physics::Module] Id: 0xf2b8ea05\nInput System module state changed to: ShutdownInProgress.\nInput Polling Thread exited.\nInput System module state changed to: Shutdown.\nCodeReloadManager destroyed\n",
+          "recorded_build": "a8ea4c1f2216cc25bd8bfbb1e482a0a173e57c209d1a87edf13a20ccef9e4589+d0813347eddec7328cc5d2a63f62332339b02fe0f80f0fb874e2e609de09b403",
+          "supporting_manifests": []
+        }
+      },
+      "resolution": "unresolved",
+      "subsystem": "native-save-load",
+      "test": "974 974 focused player check TownA; test raster library, private desktop; build CodexLoad974A: player-CodexLoad974ATownA"
+    },
     "c84cd375d0935b5c44b2dbdb": {
       "build": "DADFA53FAB5065440E9001C6623EDBF8D56222B9BC2B9B6C21394473D12B9280",
       "candidate_family": "cfea8d3a316d748258b6e55d",
@@ -48845,6 +49037,32 @@
       "subsystem": "native-save-load",
       "test": "Save767 source-selection-review"
     },
+    "e9e4062527d2312422b47dd4": {
+      "build": "8aac26eb655b1b70e520c50954d14b4b7e538556cc7a920ea13e55efe1ed3062",
+      "candidate_family": "b47268cb1978afe3f6b85800",
+      "cause": "The movie stack played movies with the research mute on (Save973Load/state.txt, AUDIO973); the hit sound is in the battle movie.",
+      "classification": "User-reported mismatch",
+      "normalized_signature": "User report: hit sounds are missing in the animated battle",
+      "occurrences": {
+        "a9e84ef6a7007705922a703e": {
+          "evidence": {
+            "path": "Tools/Artifacts/Save973Status/user-report-972A-hit-sounds.json",
+            "sha256": "9702193eb8ec2275bdd4a5cc6e3d1409d913c7eea4abb609a03b430c5b4617c8"
+          },
+          "measurements": {
+            "context": "user test 2026-12-27; the same report suspects a battle pace faster than the original, unconfirmed; reproduced headless on the old source (Save973Load/logs/lane-audold-sound2.txt, 3 of 4 checks fail)"
+          },
+          "raw_signature": "  \"userWords\": \"No stalls or hitches perceived during the combat map. Defect only remains during animated battle (I believe it is faster than original but it is difficult to judge without hit sounds)\",",
+          "recorded_build": "8aac26eb655b1b70e520c50954d14b4b7e538556cc7a920ea13e55efe1ed3062",
+          "supporting_manifests": [
+            "Tools/Artifacts/Save973Chain/composed-base.json"
+          ]
+        }
+      },
+      "resolution": "repaired in 973A, headless only, never heard in a player; user confirmation open",
+      "subsystem": "user-report",
+      "test": "User test 972A animated battle hit sounds"
+    },
     "ea09c278f7b89db22ee2a1a1": {
       "build": "932C-building",
       "candidate_family": "775ed9d17b705b35a0aff134",
@@ -52468,6 +52686,7 @@
     "1dd583e991ad6d8647fdc217": "pinned",
     "1e1f41d054cabe76c8c82ce7": "pinned",
     "1e4dd6d3c7f3653b84e9ffd1": "pinned",
+    "1e4eea623cd489b1df52ed35": "pinned",
     "1e59b42619bebf73128975b3": "pinned",
     "1e5aba063f78aebbbb40ad18": "pinned",
     "1e7e6c2fbe7911874ee592a3": "pinned",
@@ -52699,6 +52918,7 @@
     "3e94f65a878a212a4ecf02ad": "pinned",
     "3ea52c88b0ced3f0862f5c0b": "pinned",
     "3edbbf6eee57757349c58d84": "pinned",
+    "3edd34bc7712206573afc03e": "pinned",
     "3edfa0467f6ac260c8d9b152": "pinned",
     "3eef0fdcfa555907dc7a942d": "pinned",
     "3f0b355bddddc183d4aca924": "pinned",
@@ -52720,6 +52940,7 @@
     "40cb6e90ff84a43b4d21f0f9": "pinned",
     "4100abe9a11d4ed2e3f6963b": "pinned",
     "411367fa3039a8a4ad150a3a": "pinned",
+    "4117b8dd23beaab3c7cd774a": "pinned",
     "412ec9ac952d4e0ad02eaeb8": "pinned",
     "413061d1d10b4d32ed443a7c": "pinned",
     "414274563b6b133e517f2a23": "pinned",
@@ -52888,6 +53109,7 @@
     "56c8c5f3f540cc8a94b3937a": "pinned",
     "56d2901031b605fa6a8d81da": "pinned",
     "5704527aef2036c48bb7e64e": "pinned",
+    "572fc194cf645731659821e1": "pinned",
     "578a692e6bd76557b1e02d86": "pinned",
     "579e2b57a30728e24621081d": "pinned",
     "579fedb73789684b2abd8b8d": "pinned",
@@ -53160,6 +53382,7 @@
     "7c5de04d6a1c4ef5694e3912": "pinned",
     "7cb640a29027a9475e646724": "pinned",
     "7cd8d93f35fda6c0a7c2d590": "pinned",
+    "7cf74e09209bdb3ac2201b6c": "pinned",
     "7d99a4bf5dd7f42d1dbdc71d": "pinned",
     "7da686ac457474815dbe3c79": "pinned",
     "7dd056f30e45bb992dee85cd": "pinned",
@@ -53213,6 +53436,7 @@
     "82b0b3452a54184f5190e1c2": "pinned",
     "82b968c183ca3c16cf2d6608": "pinned",
     "82c34888b2e0a3183b486608": "pinned",
+    "82d860109a6b144e37ef008d": "pinned",
     "82e0944027ad48b9c97d3c02": "pinned",
     "82f1abf37bed66f1edcd6204": "pinned",
     "82f713a0717dbe56b51c87f4": "pinned",
@@ -53475,6 +53699,7 @@
     "a953b935e95892d8ba4da0e7": "pinned",
     "a98b96856cb973e51218ea21": "pinned",
     "a9cf5a8ed5fea1ebc3fadf4c": "pinned",
+    "a9e84ef6a7007705922a703e": "pinned",
     "aa445ac86e03c853868d4da9": "pinned",
     "aa9f7bd6a1c2ca79ed58fd31": "pinned",
     "aaa66961b5d2496f5b4b42a3": "pinned",
@@ -53539,6 +53764,7 @@
     "b1c7d67b1d511ba88d1f3609": "pinned",
     "b1ddc0a101e502fc63020a41": "pinned",
     "b1dddc2c2bba6c7303c027a1": "pinned",
+    "b1e3c8e434a010605736b4f2": "pinned",
     "b1e4eb447552b4e9eba47e4d": "pinned",
     "b24301252028371e6ce310e1": "pinned",
     "b25610457292e91455d096db": "pinned",
@@ -53803,6 +54029,7 @@
     "d6d12a74d4e4fc5c8fd6b2ee": "pinned",
     "d6e88638b685e095d2793f0d": "pinned",
     "d7095c8fd766b6dc87a8a333": "pinned",
+    "d72da594dd2f91cbcd6f37cd": "pinned",
     "d7547443e8e7eb7018debf59": "pinned",
     "d7b85427a2d153eae1fb526d": "pinned",
     "d7c01fc69a1144ff33ab882a": "pinned",
@@ -54344,6 +54571,7 @@
     "1dd583e991ad6d8647fdc217": "536bdfe77c13c7664d92019c",
     "1e1f41d054cabe76c8c82ce7": "af7be60d63a17204b9f109d6",
     "1e4dd6d3c7f3653b84e9ffd1": "771cdd9f2af6cdd66797310c",
+    "1e4eea623cd489b1df52ed35": "c7ee735e72a5444ef9b2356d",
     "1e59b42619bebf73128975b3": "082ade7a1bafeff7a3d419c3",
     "1e5aba063f78aebbbb40ad18": "8f2bad0fefc5431895d557a2",
     "1e7e6c2fbe7911874ee592a3": "a797f03119ae3677c660bee0",
@@ -54584,6 +54812,7 @@
     "3e94f65a878a212a4ecf02ad": "39e50d9876421a691c122797",
     "3ea52c88b0ced3f0862f5c0b": "d2c0ee04e41d0e35c0d2e859",
     "3edbbf6eee57757349c58d84": "4a11b0d75c85691e837cf90c",
+    "3edd34bc7712206573afc03e": "30e6fba5b8389e4688fded0e",
     "3edfa0467f6ac260c8d9b152": "7e984a8afb63b7602a41b749",
     "3eef0fdcfa555907dc7a942d": "59ce360e681130c26f0971a0",
     "3f0b355bddddc183d4aca924": "6a32ce282bee9745788be231",
@@ -54605,6 +54834,7 @@
     "40cb6e90ff84a43b4d21f0f9": "daba792f720e99dbd48f7c42",
     "4100abe9a11d4ed2e3f6963b": "17031b9e515041b60b4cabc9",
     "411367fa3039a8a4ad150a3a": "a2aebe472ba918d9e8fbaa25",
+    "4117b8dd23beaab3c7cd774a": "6d8df8a29b2f0bd83d70e973",
     "412ec9ac952d4e0ad02eaeb8": "73d0fb4fa8b8a934930f6e6f",
     "413061d1d10b4d32ed443a7c": "a92446da285b7119a1c23393",
     "414274563b6b133e517f2a23": "9932458f3dc80364092649ea",
@@ -54777,6 +55007,7 @@
     "56c8c5f3f540cc8a94b3937a": "2d73e06b43bf1d36dbf19cda",
     "56d2901031b605fa6a8d81da": "4743070b640b4ad2114574aa",
     "5704527aef2036c48bb7e64e": "afa686b11aa3f4a4fed21bc8",
+    "572fc194cf645731659821e1": "ac67dd2087cfa35197ac5c1a",
     "578a692e6bd76557b1e02d86": "bcaf9e16c49e025c53ad8131",
     "579e2b57a30728e24621081d": "add406117f32d10151d388dc",
     "579fedb73789684b2abd8b8d": "e0df9f4172459a5ba6b80f0f",
@@ -55060,6 +55291,7 @@
     "7cb640a29027a9475e646724": "3d6b794420173554964648b1",
     "7ccad9d8622564ab44d70a3d": "700367a8ca797240b8312824",
     "7cd8d93f35fda6c0a7c2d590": "1f08eca00ab4f8db02cbf339",
+    "7cf74e09209bdb3ac2201b6c": "7339d5b8d36c86d333fb38c4",
     "7d99a4bf5dd7f42d1dbdc71d": "756bfdf69ed2922192efcbd2",
     "7da686ac457474815dbe3c79": "5a80d39aeec5c4f68f09156a",
     "7dd056f30e45bb992dee85cd": "5c38c408463a218667bcb6f8",
@@ -55115,6 +55347,7 @@
     "82b0b3452a54184f5190e1c2": "44fed1b1906002fa98c5373d",
     "82b968c183ca3c16cf2d6608": "b4c0a34fb89f443f68d77e15",
     "82c34888b2e0a3183b486608": "ed09e84b3c5f68432b4a9403",
+    "82d860109a6b144e37ef008d": "761b95191fa9a7e8231602aa",
     "82e0944027ad48b9c97d3c02": "df05b2eb715c15049748fab8",
     "82f1abf37bed66f1edcd6204": "402718fe216e5f80945737a6",
     "82f713a0717dbe56b51c87f4": "5e5b9837e59753f45b4a6b15",
@@ -55387,6 +55620,7 @@
     "a98b96856cb973e51218ea21": "a4e1446bc48c28cf385b6343",
     "a9c72a1ed21839cd96540dcf": "5f3973416656fbdbcbf6f59d",
     "a9cf5a8ed5fea1ebc3fadf4c": "fec7fcebf082127c996c964d",
+    "a9e84ef6a7007705922a703e": "e9e4062527d2312422b47dd4",
     "aa445ac86e03c853868d4da9": "ca7902947ce74e6483be1f99",
     "aa9f7bd6a1c2ca79ed58fd31": "337651fffc391b4cca4f50ff",
     "aaa66961b5d2496f5b4b42a3": "02dcb75b0cfa6fe4a63f8d29",
@@ -55454,6 +55688,7 @@
     "b1cbafebd9a0ae8a59a28a00": "06acf181e7bd51411bb34ba4",
     "b1ddc0a101e502fc63020a41": "52474375aa5e4186df1f86f3",
     "b1dddc2c2bba6c7303c027a1": "583e29ee054cdf6c087d5ec7",
+    "b1e3c8e434a010605736b4f2": "0a50cda4ef6d83edf757583b",
     "b1e4eb447552b4e9eba47e4d": "6994b428b94dd0acd26cb505",
     "b24301252028371e6ce310e1": "6601bce6bf039307e571d62b",
     "b25610457292e91455d096db": "cb57a6aaca573d489e8776ed",
@@ -55729,6 +55964,7 @@
     "d6d12a74d4e4fc5c8fd6b2ee": "fb43e5c64d752ceb82bb010d",
     "d6e88638b685e095d2793f0d": "938375e379b29ab4e0457462",
     "d7095c8fd766b6dc87a8a333": "e8bb9890e2d7b61506facc51",
+    "d72da594dd2f91cbcd6f37cd": "0398e19d11ea0b3c218f1994",
     "d7547443e8e7eb7018debf59": "a81dbed9aabc8f16f2dc4f35",
     "d7b85427a2d153eae1fb526d": "f59ec4a13124935a16c99e78",
     "d7c01fc69a1144ff33ab882a": "ddd379dfeb6f4a51a829fab3",

@@ -11,6 +11,7 @@ ProbeProcessSafety.Initialize();
 if(MovieRetire971Tests.Helper(args))return;
 if(args.Length==6&&args[2]=="--movie-cancel971"){MovieRetire971Tests.Cancel(args[0],int.Parse(args[3]),int.Parse(args[4]),int.Parse(args[5]));return;}
 if(args.Length==3&&args[2].StartsWith("--movie-retire971",StringComparison.Ordinal)){MovieRetire971Tests.Run(args[1],args[2].Length>18?args[2][18..]:"");return;}
+if(args.Length==3&&args[2]=="--movie-sound973"){MovieSound973Tests.Run(args[0],args[1]);return;}
 args=StageModes952.Expand(args);
 if(args.Length==3&&args[2]=="--persistent-config918"){PersistentConfig918Tests.Run(args[0],args[1]);return;}
 if(args.Length==3&&args[2]=="--persistent-state918"){PersistentState918Tests.Run(args[0],args[1]);return;}
@@ -108,6 +109,7 @@ if(args.Length==4&&args[2]=="--menu-image-reader957"){MenuImageReader957Tests.Ru
 if(args.Length==4&&args[2]=="--menu-image-passes962"){MenuImagePasses962Tests.Run(args[0],args[1],args[3]);return;}
 if(args.Length is 3 or 4&&args[2]=="--load972"){Load972Tests.Run(args[0],args[1],args.Length==4?args[3]:"");return;}
 if(args.Length==3&&args[2]=="--play-code971"){PlayCodeWarm971Tests.Run();return;}
+if(args.Length==3&&args[2]=="--save-list974"){SaveListAhead974Tests.Run(args[0],args[1]);return;}
 if(args.Length==3&&args[2]=="--story-ahead971"){StoryAhead971Tests.Run(args[0],args[1]);return;}
 if(args.Length==3&&args[2]=="--story-ahead972"){StoryAhead972Tests.Run(args[0],args[1]);return;}
 if(args.Length==4&&args[2]=="--menu-stage-lists957"){MenuImageReader957Tests.StageLists(args[0],args[1],args[3]);return;}
@@ -287,7 +289,14 @@ if(args.Length==3&&args[2]=="--opcode-reach964"){OpcodeReach964Tests.Run(args[0]
 if(args.Length==3&&args[2]=="--plain-wait965"){WaitVoice965Tests.Wait(args[0],args[1]);return;}
 if(args.Length==3&&args[2]=="--opcodes970"){Opcodes970Tests.Run(args[0]);return;}
 if(args.Length==4&&args[2]=="--text972"){Text972Tests.Run(args[0],args[1],args[3]);return;}
+if(args.Length==3&&args[2]=="--devices974"){Load974Tests.Devices();return;}
+if(args.Length==3&&args[2]=="--integers974"){Load974Tests.Integers();return;}
+if(args.Length==4&&args[2]=="--story-load973"){NativeSaveReload954Tests.StoryLoad973(args[0],args[1],args[3]);return;}
+if(args.Length==4&&args[2]=="--new-game974"){NativeSaveReload954Tests.NewGame974(args[0],args[1],args[3]);return;}
 if(args.Length==4&&args[2]=="--drive972"){NativeSaveReload954Tests.Drive972(args[0],args[1],args[3]);return;}
+if(args.Length==4&&args[2]=="--opener974"){NativeSaveReload954Tests.Opener974(args[0],args[1],args[3]);return;}
+if(args.Length==4&&args[2]=="--day974"){NativeSaveReload954Tests.Day974(args[0],args[1],args[3]);return;}
+if(args.Length==4&&args[2]=="--voice-battle974"){VoiceBattle974Tests.Run(args[0],args[1],args[3]);return;}
 if(args.Length==4&&args[2]=="--wrap971"){Wrap971Tests.Run(args[0],args[1],args[3]);return;}
 if(args.Length==4&&args[2]=="--blank970"){Blank970Tests.Run(args[0],args[1],args[3]);return;}
 if(args.Length==4&&args[2]=="--story970"){Story970Tests.Run(args[0],args[1],args[3]);return;}

@@ -192,8 +192,8 @@ internal static class LoadAdmission946Tests
         Variant(s=>{Script(s,1,17624);Integer(s,0,1);},"does not match its mode","load callback under story mode",true);
         foreach(int mode in new[]{2,4,6})Variant(s=>Integer(s,0,mode),"does not match its mode","Town source under mode "+mode);
         foreach(int mode in new[]{0,5,7,-1,int.MinValue})Variant(s=>Integer(s,0,mode),"mode is not admitted","unknown mode "+mode);
-        foreach(int day in new[]{31,-1,int.MaxValue})Variant(s=>Integer(s,Day,day),"outside 0..30","day "+day);
-        foreach(int day in new[]{0,30}){var s=Parse();Integer(s,Day,day);Check(Sys4CanonicalLoadAdmission946.CheckFrames(s,catalogue)==(3,day),"boundary day "+day);}
+        foreach(int day in new[]{-1,int.MinValue})Variant(s=>Integer(s,Day,day),"day is negative","day "+day);
+        foreach(int day in new[]{0,30,31,33,int.MaxValue}){var s=Parse();Integer(s,Day,day);Check(Sys4CanonicalLoadAdmission946.CheckFrames(s,catalogue)==(3,day),"boundary day "+day);}
         Variant(s=>s.BankCounts[0]=Day,"mode/day words are missing","integer bank ends before the day word");
         {var s=Parse();s.BankCounts[0]=Day+1;Check(Sys4CanonicalLoadAdmission946.CheckFrames(s,catalogue).Day==townAdmission.Day,"day word is the last saved integer");}
         Variant(s=>Script(s,0,17734),"two-frame SYSTEM4","root other than SYSTEM4");

@@ -14,7 +14,7 @@ namespace Kamidori.Scripting
 // only gets source pictures, each under the hash of its file, its colour key and its tile size, which together decide every byte.
 // The candidate takes it if its parameters are the same, and a picture only where all of these agree; it makes everything else itself.
 // Bounds: one reserve, at most 256 MB of pictures (as many bytes again in video memory), ended after 60 s without use.
-internal static class Sys4RasterDevices971
+internal static partial class Sys4RasterDevices971
 {
     internal const long PictureBound=256L<<20;internal const int StepBytes=2<<20,DeadlineMilliseconds=15000;internal static int IdleMilliseconds=60000; // host bounds; the second one is static for its test only
     internal const ulong FirstNativeKey=1UL<<48; // above every key of a session (Sys4HostKeyCursor)
@@ -37,6 +37,7 @@ internal static class Sys4RasterDevices971
         // Each picture once: two sources of a session never share a texture.
         internal bool Take(Sys4NativeImageRgba image,uint key,int edge,out ulong native)
         {native=0;if(!pictures.TryGetValue((image.SourceSha256,key,edge,image.Width,image.Height),out var same)||same.Count==0)return false;native=same.Pop();return true;}
+        internal IEnumerable<(ulong Native,long Bytes)> Left974(){foreach(var p in pictures)foreach(var native in p.Value)yield return(native,4L*p.Key.Width*p.Key.Height);} // in the device, not taken by its session
     }
     private sealed class Reserve
     {
@@ -130,27 +131,25 @@ internal static class Sys4RasterDevices971
         finally{Thread.CurrentThread.Priority=prior;MakeMilliseconds=watch.Elapsed.TotalMilliseconds;r.Touch();r.Done.Set();}
     }
     private static void DropIdle(){Reserve? old=null;lock(gate)if(reserve is {} r&&r.Done.IsSet&&r.Idle){old=r;reserve=null;}if(old!=null)End(old.Device);}
-    // While one session replaces another, its old device ends beside the rest of its retirement, and the end of the scope waits for it: ended
-    // behind the first frames of the new session it held one of them up (158 ms seen). Every other end is waited for at once, and the reserve
-    // ends with it, so that no device is left at the end of the process.
+    // While one session replaces another, its old device ends beside the rest of its retirement. In one piece behind the first frames of the new
+    // session it held one of them up (158 ms seen), so its pictures go first, in small steps (974), and nobody waits for it before the next
+    // retirement. Every other end is waited for at once, and the reserve ends with it, so that no device is left at the end of the process.
     internal readonly struct HandoverScope:IDisposable
     {
         public void Dispose()
         {
-            if(--handover>0||ending==null)return;var waiting=ending;ending=null;
-            foreach(var done in waiting)Join(done);
+            handover--;
         }
     }
-    internal static HandoverScope Handover(){handover++;return default;}
-    [ThreadStatic] private static List<ManualResetEventSlim>? ending;
+    internal static HandoverScope Handover(){JoinEnding974();handover++;return default;}
     private static void Join(ManualResetEventSlim done){if(!done.Wait(DeadlineMilliseconds))throw new TimeoutException("Owned device retirement deadline.");}
-    internal static void Retire(IntPtr context)
+    internal static void Retire(IntPtr context,Device? owner=null,IReadOnlyCollection<(ulong Native,long Bytes)>? pictures=null)
     {
         var device=new Device{Context=context};var done=new ManualResetEventSlim();void Last(){try{End(device);}finally{done.Set();}}
-        if(handover>0){Post(Last);(ending??=new List<ManualResetEventSlim>()).Add(done);return;}
+        if(handover>0){EndInSteps974(device,owner,pictures,Last);lock(gate)ending974.Add(done);return;}
         Reserve? old;lock(gate){old=reserve;reserve=null;}
         if(old!=null){old.Cancelled=true;Post(()=>End(old.Device));}
-        Post(Last);Join(done);
+        Post(Last);JoinEnding974();Join(done);
     }
     internal static bool Waiting{get{lock(gate)return reserve!=null;}}
 }
